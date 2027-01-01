@@ -3,15 +3,15 @@ import test from "node:test";
 import {collectOutdoorSiteAccess,outdoorSiteRules,verifyOutdoorSitePage} from "../scripts/swedish-outdoor-site-access.mjs";
 const now="2027-01-01T17:41:00Z";
 const esc=s=>s.replace(/&/gu,"&amp;").replace(/</gu,"&lt;").replace(/>/gu,"&gt;");
-const html=(p,lines=p.evidence,canonical=p.url)=>"<html><head><title>"+esc(p.title)+"</title><link rel='canonical' href='"+canonical+"'></head><body><main>"+p.headings.map(x=>"<h1>"+esc(x)+"</h1>").join("")+lines.map(x=>"<p>"+esc(x)+"</p>").join("")+"</main></body></html>";
+const html=(p,lines=p.evidence,canonical=p.canonical??p.url)=>"<html><head><title>"+esc(p.title)+"</title>"+(canonical?"<link rel='canonical' href='"+canonical+"'>":"")+"</head><body><main>"+p.headings.map(x=>"<h1>"+esc(x)+"</h1>").join("")+lines.map(x=>"<p>"+esc(x)+"</p>").join("")+"</main></body></html>";
 const map=new Map(outdoorSiteRules.flatMap(r=>r.pages.map(p=>[p.url,html(p)]))),fetch=async u=>map.get(u),attempt=async(u,fn)=>{try{return await fn()}catch{return undefined;}};
 function target(r,grouped=false){
- const s={id:r.id,name:r.name,website:r.site,environment:"outdoor",address:r.address,amenities:{sauna:{available:true},cafe:{available:true}},visit:{notes:["Annan uppgift"],links:[{title:"Övrig info",url:r.site}]}};
+ const s={id:r.id,name:r.name,website:r.site,environment:r.environment??"outdoor",address:r.address,amenities:{sauna:{available:true},cafe:{available:true}},visit:{notes:["Annan uppgift"],links:[{title:"Övrig info",url:r.site}]}};
  const f={id:r.id,name:r.name,operator:r.operator,municipalityCode:r.code,sections:[s]};
  if(grouped&&r.parent){const p=r.parent;return {...f,id:p.id,name:p.name,sections:[{id:p.id,name:p.name,website:p.site,address:r.address,environment:"indoor",amenities:{gym:{available:true},accessible:{available:true}}},s]};}
  return f;
 }
-test("exact public gym and outdoor entry accessibility rules preserve all other fields and accept only exact single/paired targets",async()=>{
+test("exact public gym, outdoor rest deck and entry accessibility rules preserve all other fields and accept only exact single/paired targets",async()=>{
  for(const r of outdoorSiteRules){
   assert.ok(r.guidance.length<=500,"Catalogue amenity guidance limit");
   for(const grouped of [false,true]){
@@ -29,6 +29,7 @@ test("exact public gym and outdoor entry accessibility rules preserve all other 
    assert.equal(verifyOutdoorSitePage(html(p),p),true);
    assert.equal(verifyOutdoorSitePage(html(p,[]),p),false);
    assert.equal(verifyOutdoorSitePage(html(p,p.evidence,"https://example.com/"),p),false);
+   if(r.field==="relaxArea"&&/soldäck|solterrass/iu.test(p.evidence.join(" ")))assert.equal(verifyOutdoorSitePage(html(p,[...p.evidence,"Soldäcket är permanent stängt."]),p),false);
   }
  }
 });

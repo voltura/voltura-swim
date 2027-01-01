@@ -26,9 +26,44 @@ export const outdoorSiteRules=[
   pages:[
    {url:"https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/tillganglighet-.html",title:"Tillgänglighet - Lugnet",headings:["Tillgänglighet"],evidence:["Vid entrén finns en hiss som går mellan alla våningsplan i byggnaden, inklusive entré till utebad."]},
    {url:"https://www.lugnet.se/aktiviteter/bad/utebad.html",title:"Utebad - Lugnet",headings:["Utebad"],evidence:["Du kan välja att enbart betala in dig till utebadet - eller att betala in dig till både badhuset och utebadet."]}
-  ],guidance:"Lugnets tillgänglighetsinformation anger en hiss från badhusets entré mellan byggnadens våningsplan, inklusive entrén till utebadet. Uppgiften avser entréhissen och vägen till utebadets entré, inte hissens aktuella drift, tillgängliga omklädningsrum vid utebadet eller vatteninträde i utomhusbassängerna. Fråga personalen om aktuell tillgänglighet."}
+  ],guidance:"Lugnets tillgänglighetsinformation anger en hiss från badhusets entré mellan byggnadens våningsplan, inklusive entrén till utebadet. Uppgiften avser entréhissen och vägen till utebadets entré, inte hissens aktuella drift, tillgängliga omklädningsrum vid utebadet eller vatteninträde i utomhusbassängerna. Fråga personalen om aktuell tillgänglighet."},
+ {id:"medley-simstadion",name:"Simstadion",operator:"Medley",code:"1383",address:"Strandgatan 23",site:"https://www.medley.se/simstadion/",field:"relaxArea",source:"https://www.medley.se/simstadion/bad/",
+  pages:[
+   {url:"https://www.medley.se/simstadion/bad/",title:"Bad i Simstadion – Medley",headings:["Bad & upplevelser i Varberg"],evidence:["Stort soldäck och stora grönområden så här finns det gott om plats att solbada, fika eller läsa."]},
+   {url:"https://visitvarberg.se/uppleva/simstadion",title:"Simstadion | Visit Varberg",headings:["Simstadion"],evidence:["Stort soldäck och stora grönområden så här finns det gott om plats att solbada, fika eller läsa."]}
+  ],guidance:"Simstadion i Varberg har ett särskilt utomhussoldäck för solbad, fika eller läsning enligt Medley och Visit Varberg. Uppgiften avser soldäcket, inte en separat inomhusrelax eller sittplats vid ett visst besök. Kontrollera utebadets säsong och tillgång."},
+ {id:"billingebadet",name:"Billingebadet",operator:"Skövde kommun",code:"1496",address:"Alphyddevägen",site:"https://www.skovde.se/uppleva-gora/fritidsaktiviteter/billingebadet",field:"relaxArea",source:"https://www.skovde.se/uppleva-gora/fritidsaktiviteter/billingebadet",
+  pages:[
+   {url:"https://www.skovde.se/uppleva-gora/fritidsaktiviteter/billingebadet",canonical:"",title:"Billingebadet",headings:["Billingebadet"],evidence:["På badet finns även tillgång till soldäck, stor gräsyta intill plaskpoolen"]},
+   {url:"https://www.vastsverige.com/billingen/barmark/billingebadet/",title:"Bada på Billingebadet",headings:["Billingebadet"],evidence:["Här finns tillgång till soldäck, stor gräsyta intill plaskpoolen"]}
+  ],guidance:"Billingebadet har ett särskilt utomhussoldäck enligt Skövde kommun och den regionala besöksinformationen. Uppgiften avser soldäcket, inte en separat inomhusrelax eller tillgång till sittplats vid ett visst besök. Kontrollera utebadets aktuella säsong."},
+ {id:"hamnbadet-jubileumsparken",name:"Hamnbadet i Jubileumsparken",operator:"Göteborgs stad",code:"1480",address:"Frihamnen 4",site:"https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/badplatser/hitta-badplatser-utomhusbad?id=5770",field:"relaxArea",source:"https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/badplatser/hitta-badplatser-utomhusbad?id=5770",
+  pages:[
+   {url:"https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/badplatser/hitta-badplatser-utomhusbad?id=5770",canonical:"",title:"Hamnbadet i Jubileumsparken - Hitta badplatser, utomhusbad - Göteborgs Stad",headings:["Hamnbadet i Jubileumsparken"],evidence:["en yta med duschar och soldäck.","Omkring bassängerna finns trädäck att promenera på"]},
+   {url:"https://www.goteborg.com/platser/allmanna-badet-i-jubileumsparken",title:"Hamnbad i Jubileumsparken – flytande utomhuspooler i Göteborg",headings:["Hamnbadet i Jubileumsparken"],evidence:["Runt bassängerna finns soldäck, bryggor och träpromenader som binder samman badet med resten av Jubileumsparken."]}
+  ],guidance:"Göteborgs stad beskriver en särskild yta med duschar och soldäck vid Hamnbadets bassänger, skild från trädäcken för promenader. Uppgiften avser det utomhusbaserade soldäcket, inte separat inomhusrelax eller tillgång till sittplats vid ett visst besök. Kontrollera aktuella öppettider."},
+ {id:"alvsbyns-sportcenter",name:"Älvsbyns sportcenter",operator:"Älvsbyns kommun",code:"2560",address:"Badhusgatan 2",site:"https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/",environment:"indoor",field:"relaxArea",source:"https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/simhallsregler/",
+  pages:[
+   {url:"https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/simhallsregler/",title:"Simhallsregler | Älvsbyns kommun",headings:["Simhallsregler"],evidence:["Under sommarmånaderna – Solterrassen Nyttja gärna vår fina solterrass, med utgång från stora bassängområdet. Där finns bord och stolar."]},
+   {url:"https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/",title:"Simhall | Älvsbyns kommun",headings:["Simhall"],evidence:["Simhallen innehåller förutom en stor simbassäng även bubbelpool, ångbastu"]}
+  ],guidance:"Älvsbyns simhall har en utomhussolterrass med bord och stolar, med utgång från stora bassängområdet enligt kommunens simhallsregler. Terrassen beskrivs under sommarmånaderna. Det är inte en uppgift om separat inomhusrelax, vinteröppen terrass eller lediga sittplatser vid ett visst besök."},
+ {id:"boda-sands-badland",name:"Böda Sands Badland",operator:"Böda Sand Beach Resort",code:"0885",address:"Bödasandsallén 11",site:"https://www.bodasand.se/gora/bad/badlandet/",field:"relaxArea",source:"https://www.bodasand.se/gora/bad/badlandet/",
+  pages:[
+   {url:"https://www.bodasand.se/gora/bad/badlandet/",title:"Äventyrsbad, badland & boka pool på Öland hos Böda Sand | Böda Sand",headings:["Vattenäventyr på Öland i Böda Sands badland"],evidence:["Vårt poolområde har ett rymligt soldäck med solstolar och en takterrass för dig som vill njuta lite extra av utsikten."]},
+   {url:"https://www.oland.se/badlandet-pa-boda-sand",title:"Badlandet på Böda Sand | Öland",headings:["Badlandet på Böda Sand"],evidence:["Böda Sands poolområde har ett rymligt soldäck med solstolar, en takterrass för dig som vill njuta lite extra av utsikten","Bödasandsallén 11"]}
+  ],guidance:"Böda Sands Badland har ett särskilt utomhussoldäck med solstolar och en takterrass för utsikten enligt operatören och Ölands besöksinformation. Uppgiften avser utomhusytorna, inte en separat inomhusrelax eller tillgång till solstol eller plats vid ett visst besök. Kontrollera säsong och aktuell tillgång."},
+ {id:"lysekils-kallbadhus",name:"Lysekils Kallbadhus",operator:"Kallbadhusets Vänner",code:"1484",address:"Carlavägen 4",site:"https://lysekilkallbadhus.se/bastu/",field:"relaxArea",source:"https://lysekilkallbadhus.se/bastu/",
+  pages:[
+   {url:"https://lysekilkallbadhus.se/bastu/",title:"Bastu och kalla bad i Lysekil - Lysekil Kallbadhus",headings:["Det bästa av två världar.Bastu och kalla bad i Lysekil."],evidence:["Respektera tiderna för dam, herr och mix även på soldäcket mellan bastun och trappan ut mot fjorden.","Icke-medlemmar kan prova på att bada med eller utan bastu vid enstaka tillfällen under ordinarie öppettider."]},
+   {url:"https://strandflickorna.com/decemberdoppet-avklarat/",title:"Decemberdoppet avklarat! - Strandflickorna",headings:["Decemberdoppet avklarat!"],evidence:["I Lysekil har vi ett anrikt nakenbad – Kallbadhuset – där herrar badar för sig och damer för sig","Det finns även soldäck och utedusch på ”nakis” som vi locals kallar det."]}
+  ],guidance:"Kallbadhuset i Lysekil har ett särskilt utomhussoldäck mellan bastun och trappan mot fjorden. Kallbadhusets regler för dam-, herr- och mixtider gäller även däcket. Uppgiften avser utomhusytan, inte separat inomhusrelax eller sittplats vid ett visst besök. Icke-medlemmar kan prova bad vid enstaka tillfällen under ordinarie öppettider enligt föreningen."},
+ {id:"burgsviks-havsbastu",name:"Burgsviks Havsbastu",operator:"Föreningen Burgsviks Havsbastu",code:"0980",address:"Burgsviks hamn 6",site:"https://burgsvikshavsbastu.se/",field:"relaxArea",source:"https://burgsvikshavsbastu.se/om-burgsviks-havsbastu-1.html",
+  pages:[
+   {url:"https://burgsvikshavsbastu.se/om-burgsviks-havsbastu-1.html",title:"Om Burgsviks havsabastu",headings:[],evidence:["Utanför finns ett soldäck och trappa ner till vattnet.","Burgsviks Hamn nr 6"]},
+   {url:"https://www.burgsvikshamn.se/startsida",canonical:"",title:"Burgsviks Hamn",headings:["Välkommen till Burgsviks hamn","Vi utvecklar en förstklassig hamn i Burgsvik"],evidence:["I Hamnområdet hittar du krogen Guldkaggen och Burgsviks havsbastu båda med utsikt över havet."]}
+  ],guidance:"Burgsviks Havsbastu har ett särskilt soldäck utanför bastun med trappa ner till havet enligt föreningen. Uppgiften avser utomhusytan vid havsbastun, inte ett separat inomhusvilrum, den privata samlingslokalen eller tillgång till sittplats vid ett visst besök. Kontrollera de allmänna bastutiderna."}
 ];
-const fits=(s,r)=>s?.id===r.id&&s.name===r.name&&s.address===r.address&&s.website===r.site&&s.environment==="outdoor"&&!s.reservationOnly;
+const fits=(s,r)=>s?.id===r.id&&s.name===r.name&&s.address===r.address&&s.website===r.site&&s.environment===(r.environment??"outdoor")&&!s.reservationOnly;
 function target(f,r){
  if(f?.operator!==r.operator||f.municipalityCode!==r.code)return -1;
  if(f.id===r.id&&f.name===r.name&&f.sections?.length===1&&fits(f.sections[0],r))return 0;
@@ -41,7 +76,7 @@ const unavailable=/(?:utegymmet|gymmet|hissen) (?:är|har) (?:tillfälligt |perm
 export function verifyOutdoorSitePage(html,p){
  let a;
  try{a=nordicPageFingerprint(html,p.url);}catch{return false;}
- return a.canonical===p.url&&a.title===p.title&&JSON.stringify(a.headings)===JSON.stringify(p.headings)&&p.evidence.every(v=>a.text.includes(v))&&!unavailable.test(a.text);
+ return a.canonical===(p.canonical??p.url)&&a.title===p.title&&JSON.stringify(a.headings)===JSON.stringify(p.headings)&&p.evidence.every(v=>a.text.includes(v))&&!unavailable.test(a.text)&&!(p.evidence.some(v=>/soldäck|solterrass/iu.test(v))&&/(?:soldäcket|solterrassen|takterrassen) (?:är|har) (?:tillfälligt |permanent )?(?:stäng|avstäng|upphör|tagits bort)/iu.test(a.text));
 }
 const owned=(s,r)=>fits(s,r)&&s.amenities?.[r.field]?.source?.url===r.source&&s.amenities[r.field].guidance===r.guidance;
 const independent=(s,r)=>fits(s,r)&&!owned(s,r)&&(typeof s.amenities?.[r.field]?.available==="boolean"||s.amenities?.[r.field]?.available===null&&s.amenities[r.field].source)?s.amenities[r.field]:undefined;
@@ -57,7 +92,7 @@ export async function collectOutdoorSiteAccess(f,previous,stamp,fetchOfficial,tr
  let checks;
  if(within&&!recent)checks=await Promise.all(r.pages.map(p=>trySource(p.url,async()=>verifyOutdoorSitePage(await fetchOfficial(p.url),p))));
  const value=within&&(checks?.every(v=>v===true)?{available:true,source:{url:r.source,checkedAt:stamp},validTo,guidance:r.guidance}:(!checks||checks.every(v=>v!==false))&&prior&&now-Date.parse(prior.source.checkedAt)<7*86400000?prior:undefined);
- const visit=s.visit??{notes:[],links:[]},links=r.pages.map(p=>({title:p.url===r.source?(r.field==="gym"?"Gym vid badanläggningen":"Tillgänglighet vid utebadets entré"):"Aktuell information om anläggningen",url:p.url}));
+ const visit=s.visit??{notes:[],links:[]},links=r.pages.map(p=>({title:p.url===r.source?(r.field==="gym"?"Gym vid badanläggningen":r.field==="relaxArea"?"Soldäck eller solterrass vid badet":"Tillgänglighet vid utebadets entré"):"Aktuell information om anläggningen",url:p.url}));
  const notes=visit.notes.filter(n=>n!==r.guidance),vlinks=visit.links.filter(l=>!links.some(x=>x.url===l.url&&x.title===l.title));
  if(value){notes.push(r.guidance);for(const l of links)if(!vlinks.some(v=>v.url===l.url))vlinks.push(l);}
  if(!value&&!owned(s,r)&&!visit.notes.includes(r.guidance))return f;

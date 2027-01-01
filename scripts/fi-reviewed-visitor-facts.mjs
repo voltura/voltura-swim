@@ -57,6 +57,16 @@ const lahtiExistingInventory = [
       ...(section==="fi-nastolan-uimahalli"&&{divingTower:"Lahden kaupungin 11.2.2026 hankesuunnitelman nykytilaselvityksen mukaan kiinteä hyppytorni on neljästä uimahallista vain Lahden uimahallissa. Nastolan nykyisen hallin allasluettelo tarkistettiin 1.1.2027; tieto ei koske altaan reunalta hyppäämisen tai lähtötelineiden sääntöjä."})}}]}));
 
 const reviewedVisitorFacts = [
+  // Exact current operator's separately dated LUX event, no standing
+  // public timetable or ordinary price inferred. The ordinary and whole
+  // sauna tariffs retain their own independent source and date.
+  {section:"fi-solvallan-rantasaunat",name:"Solvallan rantasaunat",code:"049",
+    address:"Nuuksiontie 82, 02820 Espoo",website:"https://saunat.fi/lippu/solvallan-rantasaunat/",
+    environment:"indoor",reservationOnly:true,entries:[{
+      sectionId:"fi-solvallan-rantasaunat",url:"https://www.solvalla.fi/fi/lux-noux-2027",
+      checkedAt:"2027-01-01T17:56:32.904Z",digest:"8b69e3a8c56474c5e8a9fc718200cf42d2b0eb8ebee7b6a223a394363e059763",
+      scopedNote:"Solvallan 1.1.2027 tarkistetussa LUX Nuuksio -erikoisohjelmassa rantasauna ja avanto on ilmoitettu pe 5.2.2027 klo 15–21 ja la 6.2.2027 klo 12–21, tapahtuman tavallinen lippu 14 €/hlö. Varaa etukäteen; vapaita vuoroja voi ostaa myös vastaanotosta. Tämä tieto koskee vain kyseisiä tapahtumapäiviä, ei jatkuvaa saunavuoroa tai yleistä hinnastoa. Tarkista saatavuus järjestäjältä."
+    }]},
   {"section":"fi-harjanvatsan-talviuintipaikka-salo","name":"Härjänvatsan talviuintipaikka","code":"734","address":"Silvantie 2, 25390 Kiikala","website":"https://salo.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/uimarannat/talviuinti/","environment":"mixed",entries:[
       // Current owner winter listing updated 15.12.2026: https://salo.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/uimarannat/talviuinti/
       // 2027-01-01T15:38:23.347Z 4aa0ce57810474a09004ac0ba2fc3ac0e52780a770267558da608804c109c459; separate complete municipal gyms
@@ -3892,6 +3902,17 @@ const reviewedVisitorFacts = [
         digest:"23a9b1e918f51a41f687526b91950d5145768215a22385c0c970d25147cbd005",
         plannedNotice:{from:"2027-01-01",ongoing:true,
           text:"Ähtärin kaupungin ja konkurssipesän tiedotteen 12.6.2026 mukaan viereinen Hotelli Mesikämmen on suljettu eikä tarjoa majoitus- tai ravintolapalveluita. Kaupunki varoittaa harhaanjohtavista varausverkkosivuista. Loiske on erillinen kaupungin uimahalli, jota hotellin sulku ei koske; tarkista uimahallin omat aukioloajat."}},
+      // Current city full five named pools and explicit sole designated jumping area deep end starting blocks. Independent actual completed 2024 designer and exact hall
+      // https://studiopuisto.fi/work/loiske/ digest 20240eed171f525ee2d2b32fc45f7412bfbbf99ea181740e1275b1279693e084; official 2025 tourism brochure p7 full deep-end
+      // view three starting blocks 1/2/3 https://visitahtari.fi/wp-content/uploads/2025/03/Ahtarin-matkailulehti-kesa-talvi.pdf; active LIPAS613252
+      // https://api.lipas.fi/v2/sports-sites/613252 May31 2024 same five precise types and reported three 1m apparatus match documented start blocks, not elevated
+      // towers. No inference solely from pool depth or blanks.
+      // Finished hall launch municipal property manager explicitly visitor pool/changing floor and exclusively technical basement,
+      // https://yle.fi/a/74-20089773 digest 1e5098164721627af41bca0f08e93c537111ea6b9a63990f7005d2a075853636; current exact full owner visitor rooms.
+      // Separate current public city gym room Lukiontie 4a https://www.ahtari.fi/index.php/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/liikuntahalli
+      // digest 223f848b9eb1fc9143ee2e90dbd06393769a04318d307588896bc6f0874b8512; independent Bodyplace Yrittajantie7 https://www.bodyplace.fi/
+      // digest e8426ae55fa94a23851dbb1f94a4a7fb7590ec8ac4048d9bb4d85bbe3eeb6701. Exact no ordinary gym within current hall building only.
+      {"url":"https://www.ahtari.fi/index.php/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli-loiske","sectionId":"fi-loiske-ahtari","checkedAt":"2027-01-01T17:50:00.000Z","digest":"9126b3ec422a07c0d756874c4e770e2b1edc059e4a03c79006e663fdff6ac071","scoped111Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"divingTower":false,"gym":false},"amenityNotes":{"divingTower":"Loiskeen nykyisessä uimahallissa ei ole erillistä kiinteää hyppytornia. Kaupungin allaskuvauksen mukaan kuntoaltaan syvässä päädyssä on lähtötelineet, joista saa hypätä radalla 1. Turvallisuusohjeet rajoittavat hyppäämisen kuntoaltaan syvään päähän; noudata uimavalvojan ohjeita. Ei käyttöaikatakuuta.","gym":"Loiskeen nykyisessä uimahallirakennuksessa ei ole erillistä yleisölle tarkoitettua omatoimista kuivakuntosalia. Uimahallin kävijätilat ovat allas-, sauna-, pukeutumis- ja pesutiloja; kellari on tekninen tila. Kaupungin erillinen liikuntahalli on Lukiontiellä ja Bodyplace-kuntosali Yrittäjäntiellä. Vesijumppa ja kuntouinti kuuluvat Loiskeen omaan tarjontaan; kyseessä ei ole viereisen hotellin tai muiden palvelujen arvio."}},
     ] },
   { section: "fi-loyly-helsinki", name: "Löyly",
     code: "091", environment: "indoor", address: "Hernesaarenranta 4, Helsinki",
@@ -5236,6 +5257,12 @@ const reviewedVisitorFacts = [
         checkedAt: "2026-12-30T04:25:58.206Z",
         digest: "6c375c766ed4775f987d7adbe4e2134d194613c1e0965a0f2cc34dafe640a3a5",
         note: "Ota oma pyyhe ja uima-asu mukaan. Halli ei tällä hetkellä vuokraa niitä." },
+      // Current Swedish city exact hoppsvikt 1m and klattervagg 3m, Finnish current complete four pools https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/uimahalli/altaat/
+      // digest 29e4ddfbba9786e781efc8a4dd4d60d6a7eb3356e10bb2e822248403f2488b49; current reopen Nov2 https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/uimahalli/ digest
+      // 8f0dfb8180be45fdfeb26424772ead6d536e4d21b231865c4f620014f09e2cd5; active exact LIPAS505787 https://api.lipas.fi/v2/sports-sites/505787 Sep11 2024 complete four
+      // and sole reported 1m apparatus; UKTY historic technical card p181 https://ukty.fi/wp-content/uploads/2021/02/hallikortit.pdf one reported 1m corroboration, no
+      // inference from blank fields alone. Preserve existing independent geometry and jumping rules.
+      {"url":"https://www.raseborg.fi/idrott-halsomotion-och-friluftsliv/simhallen/bassanger/","sectionId":"fi-tammisaaren-uimahalli","checkedAt":"2027-01-01T17:50:00.000Z","digest":"3b0f42d1190bdaee9fa6ab50577d3570909c757db388b633e72a11a344ff40c3","scoped111Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"divingTower":false},"amenityNotes":{"divingTower":"Tammisaaren uimahallin nykyisessä allasosastossa ei ole erillistä kiinteää hyppytornia. Ison altaan kaupungin ilmoittamat välineet ovat metrin joustava hyppylauta ja erillinen kolmen metrin kiipeilyseinä. Hyppy- ja kiipeilypaikkojen käyttö määräytyy henkilökunnan ohjeiden mukaan; niiden aukioloa ei taata."}},
     ] },
   { section: "fi-tampereen-uintikeskus", name: "Tampereen uintikeskus",
     code: "837", environment: "indoor", address: "Joukahaisenkatu 7A, 33540 TAMPERE",
@@ -5509,6 +5536,13 @@ const reviewedVisitorFacts = [
       {url:"https://oulainen.fi/sisaliikuntapaikat",sectionId:"fi-uimahalli-lahde",
         checkedAt:"2027-01-01T14:30:37.460Z",digest:"9aa0829487176ecd5c46f81dbc82a71e0ee618ad9d05c6bdafac2d9a4cea18fa",negativeProofThrough:"2027-06-30",
         amenities:{gym:false},amenityNotes:{gym:"Kaupungin sisäliikuntapaikkaluettelon ja uimahallin palvelukuvauksen (tarkistettu 1.1.2027) perusteella Lähteessä ei ole omaa yleisön omatoimikuntosalia. Kaupungin kuntosalit sijaitsevat erikseen Oula Areenassa (Kotimarjalankatu 1) ja yläkoulussa (Oulaistenkatu 58). Yksityiset Vahva Ote, Buusti ja Taukokangas ovat erillisiä kohteita. Tämä ei rajoita uimahallin vesiliikuntaa."}},
+      // Current municipal booking exhaustive five ordinary named basins plus sole 1m springboard; current owner Jan11–May23 2027 programme
+      // https://oulainen.fi/uimahalli-lahde digest bc9d02bea9b23faa013d5017483ab4ec503177bb4e4a82c97db1dc355f63a6e6 and active exact LIPAS529636
+      // https://api.lipas.fi/v2/sports-sites/529636 Dec22 2025 complete five/sole reported 1m apparatus. State Sports Council commissioned 2013 study p32 explicitly
+      // fixed tower removed from new hall planning https://www.liikuntaneuvosto.fi/wp-content/uploads/2019/09/Kuntalaisten-kokemustieto-liikuntapaikka_www_2013.pdf SHA
+      // 3394f24a5033c74fb080aef1455961d533e525ec1a5f2427c188b4051695a040; 2026 existing structure/energy repairs scope and current owner same physical facility no
+      // contrary tower, no future condition claim.
+      {"url":"https://oulainen.asio.fi/onlinekalenteri/oulainen/guest.php?av=&kt=tila%2C1501","sectionId":"fi-uimahalli-lahde","checkedAt":"2027-01-01T17:50:00.000Z","digest":"fddfd245a8c2f30ce79f1e5479e2332912443ceb7198ec43e9ccf62da90ab6be","scoped111Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"divingTower":false},"amenityNotes":{"divingTower":"Uimahalli Lähteessä ei ole nykyisen allasosaston erillistä kiinteää hyppytornia. Kuntoaltaassa on metrin korkeudella ponnahduslauta (ilmoitettu enimmäispaino 113 kg). Noudata aina uimavalvojan ohjeita; ponnahduslaudan käyttöaikaa ei taata."}},
     ] },
   { section: "fi-uimahalli-pikkusaimaa", name: "Uimahalli PikkuSaimaa",
     code: "740", environment: "indoor", address: "Uimahallinkatu 2, 57100 SAVONLINNA",
@@ -6135,6 +6169,11 @@ const reviewedVisitorFacts = [
         digest: "12e7d9f7d5cafebea5c3dc5b5123f96b91185cda38dca3a01ee96d0ee476109d",
         amenityNotes: { accessible: "Ulko-ovella on ramppi, pesutiloissa suihkutuoleja ja monitoimialtaassa allashissi." },
         amenities: { accessible: true } },
+      // Current Aug2026 city full rules native PDF SHA; current complete five-pool city published inventory https://www.ylojarvi.fi/urheilutalo-uimahalli/ digest
+      // c324e3c0a2f832e7fb25a2d0ed03a7d49d1e128fee6622afbd0286dc5c39cbb0 public web text exact multipurpose springboard; adopted Mar13 2024 municipal technical board
+      // explicitly only springboard current existing site https://ylojarvi10.oncloudos.com/cgi/DREQUEST.PHP?id=2024490-17&page=meetingitem digest
+      // 582ce5dac18f25057ae5ac27072982e67026fe917e66ec4284ec0d6b3cf9e235. Exact current scope fixed rigid tower not all jumping or future construction.
+      {"url":"https://www.ylojarvi.fi/wp-content/uploads/2026/09/Ylojarven-uimahallin-toimintaohjeet_8-2026-alkaen.pdf","sectionId":"fi-ylojarven-urheilutalon-uimahalli","checkedAt":"2027-01-01T17:50:00.000Z","digest":"f56ab4aeba0989c02a64a76ec9fde63ad502e36d1d67b016ae3820b1cf7cbb26","scoped111Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"divingTower":false},"amenityNotes":{"divingTower":"Ylöjärven urheilutalon uimahallissa ei ole nykyisen allasosaston kiinteää hyppytornia; monitoimialtaan ponnahduslauta on erillinen väline. Kaupungin elokuusta 2026 voimassa olevat ohjeet sallivat hyppäämisen merkityiltä paikoilta altaiden päädyistä ja ohjaavat ponnahduslaudan käyttöä. Noudata henkilökunnan ohjeita; ei käyttöaikatakuuta."}},
     ] },
   { section: "fi-yrjonkatu", name: "Yrjönkadun uimahalli",
     code: "091", environment: "indoor", address: "Yrjönkatu 21 b, 00100 Helsinki",
@@ -6750,6 +6789,14 @@ const reviewedVisitorFacts = [
       // neighbouring hotel separate gym https://www.nettimokki.com/vuokatti/lomahuoneisto-kivilinna-vuokatti/52403/ digest
       // a0cfd4b208ede4d3c9422fa81f06679f4af139a86ebacd1d0b98e10e0f1e1815. No hotel access/price/hotTub inference.
       {"url":"https://vuokatti.fi/aktiviteetti/kuntosali-ja-jumpat/","sectionId":"fi-honkalinna-sauna-vuokatti","checkedAt":"2027-01-01T17:37:00.000Z","digest":"00099aa4636b2ea90e073d6a8b71ef44bf9519910bac6f9e8935a21aa6cdcb24","scoped110Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Honkalinnan yleisen panoraamasaunan ja ulkoaltaan käyntiin ei kuulu itsenäistä sisäkuntosalia tässä saunarakennuksessa. Hotel Aateli Lakesiden erillinen kuntosali sijaitsee Suvikkaantie 6:ssa; tarkista sen omat käyttöehdot."}},
+    ]},
+
+  {"section":"fi-saunaravintola-flou-tampere","name":"Saunaravintola FLOU","code":"837","address":"Jalkasaarentie 7, 33230 Tampere","website":"https://www.flousauna.fi/sauna/","environment":"indoor",entries:[
+      // Current native public owner same floating boat winter shared fireplace lounge; exact public sauna https://www.flousauna.fi/sauna/ digest
+      // f3b41a1410c06418fa1b24b9b40f3d657bec7ea765b46020232be59e096028d4 and municipality approved same vessel dedicated cooling terraces and fireplace room plan
+      // https://tampere.cloudnc.fi/download/noname/%7Bba8d0db8-48e6-4b06-9d47-5dee0b679c86%7D/8324108 SHA
+      // 0c4690b1f715f42c77ab72bca3a77313c4b20ed109a95074751eb5cd4baa0cff. No private Premium tub or operating-time guarantee.
+      {"url":"https://www.flousauna.fi/","sectionId":"fi-saunaravintola-flou-tampere","checkedAt":"2027-01-01T17:50:00.000Z","digest":"b4af02d171afdec54befc9615703afc0ad4e477935bb3f0465d0ae510eedec3a","scoped111Positive":true,"positiveProofThrough":"2027-06-30","amenities":{"relaxArea":true},"amenityNotes":{"relaxArea":"FLOU:n yhteisessä yleisessä saunapalvelussa on oleskeluun tarkoitettu takkahuone/lounge sekä saunojen vilvoitteluterassit. Kelluva kohde on talvella Pyynikin Rosendahlin laiturissa ja kesällä Ratinassa; tarkista kauden sijainti ja palvelut toimijalta. Erillinen yksityinen Premium-oleskelutila ei sisälly tähän väitteeseen eikä istumapaikkoja taata."}},
     ]},
 
 ];

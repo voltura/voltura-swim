@@ -17,6 +17,34 @@ const austevoll="https://www.austevollbadet.no/";
 const austratt="https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall";
 const rows=[
   ...kvinnheradAbsenceRows,
+  // Current Fýri exact public pool / business pages and independent
+  // completed developer project identify ordinary indoor and outdoor
+  // pools; SkiStar's current public conference offer explicitly confirms
+  // exactly two swimming pools (17:55:05.331Z digest dc17dc666586d34bb56271d1d4cf5367902e2fa5fadbeec191d40c9469ef09b7).
+  // Current operator pool page native 17:55:02.532Z digest
+  // 2afe2b2b91bfaf9e1659b5d4063cd4fac305023a72bf20836ecf463990970f8f.
+  {sectionId:"no-fyri-pool-club",website:"https://fyrinorway.com/pool-club/",
+    destination:["Fýri Pool Club","Fýri Resort","3326","Fýri Pool Club","Totteskogen 55, 3560 Hemsedal","mixed",true],
+    url:"https://abinvest.no/en/projects/fyri-resort-of-hemsedal",
+    checkedAt:"2027-01-01T17:55:03.865Z",digest:"5b7f6979f2880e5cb870d1c073ba20f701a975f3df695079d07ec8646a745688",
+    proof:"The resort features conference facilities for up to 460 people, a fitness centre, and the Pool Club with both indoor and outdoor pools.",
+    basinSource:"https://fyrinorway.com/pool-club/",
+    basins:[["Innebasseng","leisure",undefined,[35,35]],["Utebasseng","leisure",undefined,[35,35]]],
+    guidance:"Fýri Pool Club har to ordinære oppvarmede bassenger, ett inne og ett ute, med publisert vanntemperatur 35 °C. Dette samsvarer med utviklerens ferdigstilte anlegg og SkiStars aktuelle beskrivelse. Eget varmt boblekar eller boblebasseng utover disse bassengene er ikke del av det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+  // Current complete municipal facility menu explicitly names main,
+  // child and therapy, and each has a distinct owner physical page.
+  // Regional Visit Telemark native current 17:57:45.098Z digest
+  // f67dad906cadb4c43b1def4b5405826b9def82d6370cd2bd88edbc8c193a3096
+  // independently identifies the same three ordinary pools. No use of
+  // incomplete national registry or unavailable alternate tourism pages.
+  {sectionId:"no-frolandia-bad",website:"https://www.froland.kommune.no/frolandia/",
+    destination:["Frolandia bad","Froland kommune","4214","Frolandia bad","Jomåsveien 33, 4820 Froland","indoor",false],
+    url:"https://www.froland.kommune.no/frolandia/bad/fasiliteter/",
+    checkedAt:"2027-01-01T17:55:33.750Z",digest:"ee57d91a61cc1b99ececd95cad8fde8e595b65674685fc0d5d957207f87e0be4",
+    proof:"Kafé Badebutikk Barnebasseng Idrettsbasseng Terapibasseng Vannsklie Stupetårn",
+    basinSource:"https://www.froland.kommune.no/frolandia/bad/fasiliteter/",
+    basins:[["Idrettsbasseng","lap",25,27,"temperatureMinimum"],["Terapibasseng","leisure",undefined,[34,35]],["Barnebasseng","leisure",undefined,[32,34]]],
+    guidance:"Frolandia beskriver tre ordinære basseng: idrettsbasseng, varmt terapibasseng og barnebasseng. Den aktuelle regionale reiselivsbeskrivelsen bekrefter de samme tre. Eget varmt boblekar eller boblebasseng utover disse er ikke en del av det dokumenterte anlegget. De to varme bassengene beholdes; dette sier ikke om vanlige massasjedyser finnes eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
   // Current landlord Furusetbyen exact complete public premises, and
   // MOVA independently confirms the same two public pools/sauna in
   // its linked member offer. City venue identity is unchanged; preserve
@@ -450,7 +478,7 @@ export const norwegianOrdinaryPoolReviews=rows.map(({proof,guidance,...row})=>({
   ...row,until,norwegianOrdinaryPoolValidTo:validTo,absent:["hotTub"],
   amenities:{hotTub:proof},amenityGuidance:{hotTub:guidance}
 }));
-export function recordNorwegianOrdinaryPoolAbsence(section,review,source){
+export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluatedAt=source.checkedAt){
   const pin=norwegianOrdinaryPoolReviews.find(r=>r.sectionId===section.id);
   // The exact Kolvereid owner names two ordinary basins in its current
   // inventory, but historical records only attach lane provenance; no
@@ -460,6 +488,14 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source){
   const nesset=pin?.sectionId==="no-nesset-folkebad";
   const hokksund=pin?.sectionId==="no-hokksund-svommehall";
   const elverum=pin?.sectionId==="no-elverum-svommehall";
+  // A normal Fet SK geometry refresh independently reconfirmed the
+  // unchanged Østersund measured pool after this complete municipal
+  // layout attestation. Accept only that exact conventional shape and
+  // same owner receipt through the actual evaluation clock. The absence
+  // keeps its original proof date; no other review's provenance changes.
+  const ostersund=pin?.sectionId==="no-ostersund-svommehall";
+  const fyri=pin?.sectionId==="no-fyri-pool-club";
+  const frolandia=pin?.sectionId==="no-frolandia-bad";
   const hokksundLap=section.pools?.[0],hokksundFacts=section.sources?.facts;
   const nessetTemp=section.pools?.[0]?.temperatureSource;
   const naroysundLane=section.pools?.find(p=>p.name==="Hovedbasseng")?.lanesSource;
@@ -473,9 +509,14 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source){
       isDeepStrictEqual(hokksundLap.lanesSource,{url:pin.basinSource,checkedAt:"2026-12-07T22:48:28.115Z"})&&
       hokksundFacts?.url===pin.basinSource&&Number.isFinite(Date.parse(hokksundFacts.checkedAt))&&
       section.pools.every(pool=>isDeepStrictEqual(pool.temperatureSource,hokksundFacts))
+    : ostersund ? measurements?.url===pin.basinSource&&
+      Number.isFinite(Date.parse(measurements.checkedAt))&&
+      Date.parse(measurements.checkedAt)<=Date.parse(evaluatedAt)&&Date.parse(evaluatedAt)<Date.parse(until)&&
+      isDeepStrictEqual(section.pools,[{name:"Svømmebasseng",kind:"lap",length:16+2/3,depth:[1.3,2.5]}])
     : measurements?.url===pin?.basinSource&&Number.isFinite(Date.parse(measurements?.checkedAt))&&
-      Date.parse(measurements.checkedAt)<=Date.parse(elverum?"2027-01-01T16:55:16.848Z":pin.checkedAt);
-  if(!pin||!isDeepStrictEqual(pin,review)||section.environment!=="indoor"||
+      Date.parse(measurements.checkedAt)<=Date.parse((fyri||frolandia)?evaluatedAt:elverum?"2027-01-01T16:55:16.848Z":pin.checkedAt)&&
+      (!(fyri||frolandia)||Date.parse(evaluatedAt)<Date.parse(until));
+  if(!pin||!isDeepStrictEqual(pin,review)||section.environment!==(fyri?"mixed":"indoor")||
     section.website!==pin.website||section.name!==pin.destination[3]||section.address!==pin.destination[4]||
     Boolean(section.reservationOnly)!==pin.destination[6]||section.poolCount!==pin.count||
     !measurementWitness||
@@ -513,6 +554,18 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source){
       const daleUnknown=pin.sectionId==="no-dalebadet"&&name==="Svømmebasseng";
       const elvetangenUnknown=pin.sectionId==="no-elvetangenbadet"&&["Treningsbasseng","Opplæringsbasseng"].includes(name);
       if((!austrattUnknown&&!naroysundUnknown&&!vossUnknown&&!hjeltefjordUnknown&&!elverumUnknown&&!ostersundUnknown&&!senjaUnknown&&!daleUnknown&&!elvetangenUnknown&&!kvinnheradUnknown)||pool.temperatureSource!==undefined||((senjaUnknown||daleUnknown||elvetangenUnknown)&&pool.temperatureMinimumSource!==undefined))return false;
+    }else if(frolandia||fyri){
+      const subpage=fyri?pin.basinSource:pin.basinSource+({Idrettsbasseng:"idrettsbasseng/",Terapibasseng:"terapibasseng/",Barnebasseng:"barnebasseng/"}[name]);
+      const main=field==="temperatureMinimum";
+      const own=main?pool.temperatureMinimumSource:pool.temperatureSource;
+      const valid=receipt=>receipt?.url===subpage&&Number.isFinite(Date.parse(receipt.checkedAt))&&
+        Date.parse(receipt.checkedAt)<=Date.parse(evaluatedAt);
+      // Exact independent same-source renewals are accepted without
+      // replacing or restamping their measurements. New geometry, a
+      // different named pool or a different receipt needs review.
+      const exact=main?{name,kind,length,temperatureMinimum:temp,temperatureMinimumSource:own,lanes:6,lanesSource:pool.lanesSource}:
+        {name,kind,temperature:temp,temperatureSource:own};
+      if(!isDeepStrictEqual(pool,exact)||!valid(own)||(main&&!valid(pool.lanesSource)))return false;
     }else if(elverum&&name==="Svømmebasseng"){
       if(pool.width!==12.5||!isDeepStrictEqual(pool[field],temp)||
         pool.temperatureSource?.url!=="https://www.medley.no/dokumenter/innbydelser/2026/Desember/20261205ElverumSvOmmingJulesvOm2026I.pdf"||

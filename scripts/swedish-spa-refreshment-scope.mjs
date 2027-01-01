@@ -67,6 +67,19 @@ export function verifySpaRefreshmentPage(html,p){
  return a.canonical===p.url&&a.title===p.title&&a.headings.length===p.headings.length&&a.headings.every((h,i)=>h===p.headings[i])&&p.evidence.every(v=>a.text.includes(v));
 }
 const fits=(s,r)=>s?.id===r.id&&s.name===r.name&&s.website===r.site&&s.address===r.address&&s.environment===r.environment;
+// Only these three exact legacy registered spa-amenity rules matched snacks or
+// a bar as café. The registered collector subsequently runs refreshSpaAmenities;
+// identify the same retired claim there without a second source request.
+const retiredLegacyCafeClaims={
+ "haga-slott-spa":{evidence:"erbjuder vi även tilltugg och drycker"},
+ "hogberga-gard-havsspa":{evidence:"^I baren finns öl, vin, snacks och cider och för den som önskar erbjuder vi sköna spa-behandlingar[.]$"},
+ "smygehus-havsbad-spa":{selector:"p:contains('Beställ enkelt i matsalen, baren eller i spabaren')",evidence:"^Beställ enkelt i matsalen, baren eller i spabaren [–-] varje dag från kl[.] 14[.]00[.]$"}
+};
+export function retiredSpaCafePage(section,venue,report){
+ const r=spaRefreshmentRules.find(x=>x.id===venue?.id),claim=retiredLegacyCafeClaims[venue?.id];
+ return Boolean(r&&claim&&venue.name===r.name&&venue.operator===r.operator&&venue.municipalityCode===r.code&&venue.address===r.address&&fits(section,r)&&
+  report?.url===r.pages[0].url&&report.keys.includes("cafe")&&report.selector===claim.selector&&report.evidence?.cafe===claim.evidence&&report.unavailableEvidence?.cafe===undefined);
+}
 const owned=(a,r)=>a?.available===true&&a.source?.url===r.pages[0].url;
 const independent=(a,r)=>typeof a?.available==="boolean"&&a.source?.url&&a.source.url!==r.pages[0].url&&Number.isFinite(Date.parse(a.source.checkedAt));
 // The exact registered legacy café rules matched only the lounge refreshments

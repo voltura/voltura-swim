@@ -2919,6 +2919,10 @@ export const finnishTicketTables = [
     url: "https://www.naantalispa.fi/kylpylan-altaat/",
     checkedAt: "2026-12-31T11:06:23.284Z",
     digest: "04d56130ef7c23c88217bb83f5bd1c8e525fa8eb69825af302a6045a0152aebc",
+    // Current native ordinary tariff independently rechecked; previous proof remains historical.
+    currentProof: { checkedAt: "2027-01-01T17:51:59.555Z", digest: "fcb1e9d0f1af5b7967919c250be048b097afe666acb2eba47ee24f02251636c1",
+      evidence: ["Hotellin asukkaille kylpylän käyttö on maksutonta", "Aikuiset 30,- (su-to) | 35,- (pe-la) Hinta sisältää OLOfitness-kuntosalin käytön", "Hoidon yhteydessä: 15,- (su-to) | 18,- (pe-la)", "Eläkeläishinta 10,- | Edun saa eläkeläiskorttia näyttämällä Voimassa ma–pe klo 8–15", "Lapset 4–12 v aikuisen seurassa: 9,- (su-to) | 13,- (pe-la) Lapset alle 4 v. veloituksetta aikuisen seurassa", "Kylpyläkäynnin kesto 3 h", "Perhelippu 2 aikuista + 2 lasta 4–12 v: 60,- (su-to) | 78,- (pe-la)", "Pe–la klo 20–22 K18"],
+    },
     evidence: ["Hotellin asukkaille kylpylän käyttö on maksutonta", "Aikuiset 30,- (su-to) | 35,- (pe-la) Hinta sisältää OLOfitness-kuntosalin käytön", "Hoidon yhteydessä: 15,- (su-to) | 18,- (pe-la)", "Eläkeläishinta 10,- | Edun saa eläkeläiskorttia näyttämällä Voimassa ma–pe klo 8–15", "Lapset 4–12 v aikuisen seurassa: 9,- (su-to) | 13,- (pe-la) Lapset alle 4 v. veloituksetta aikuisen seurassa", "Kylpyläkäynnin kesto 3 h", "Perhelippu 2 aikuista + 2 lasta 4–12 v: 60,- (su-to) | 78,- (pe-la)", "Pe–la klo 20–22 K18"],
     offers: [{ title: "Kylpyläkäynti (3 h)", prices: ["Aikuinen 30 € (su–to) / 35 € (pe–la), sis. OLOfitness-kuntosali", "Lapsi 4–12 v 9 € (su–to) / 13 € (pe–la); alle 4 v veloituksetta", "Perhelippu (2 aikuista + 2 lasta 4–12 v) 60 € (su–to) / 78 € (pe–la)", "Eläkeläinen ma–pe klo 8–15: 10 €, sis. OLOfitness-kuntosali"], terms: ["Hotellin asukkaille kylpylän käyttö maksutonta.", "Pe–la klo 20–22 vain yli 18-vuotiaille.", "Saunahuolto 7.–21.12.2026: uudet saunat ja pukutilat poissa käytöstä 13.–21.12.; sisäänpääsy tuolloin aikuinen 18 €, lapsi 4–12 v 5 €. Allasosasto avoinna normaalisti.", "Aukioloaikoja ei ole vahvistettu viralliselta sivulta; joulun aukiolo vahvistamatta (unconfirmed)."] }],
     previousUrl: "https://www.naantalispa.fi/kylpylan-altaat/",
@@ -3074,6 +3078,10 @@ export const finnishTicketTables = [
     url: "https://www.padasjoki.fi/hyvinvointi-ja-kulttuuri/vapaa-aika-ja-liikunta/uimahalli-jokihelmi",
     checkedAt: "2026-12-31T17:19:32.400Z",
     digest: "7ce044f156cad7a32b06f81fff3ec4fa3b2769dfa5bd83ca89a5061af2fb1802",
+    // Current native ordinary tariff independently rechecked; previous proof remains historical.
+    currentProof: { checkedAt: "2027-01-01T17:51:59.461Z", digest: "25d7a3909728727461ebc02598deace0ac8d91150b1a98ee456b8baedfbd93a7",
+      evidence: ["Aikuiset Kertamaksu 5,00 € Arkisin klo 14-16 4,00 €", "Sarjalippu / 10 krt 40,00 € Sarjalippu / 10 krt ark. 14-16 30,00 € Kausikortti / 1 kk 30,00 € Uintilisä (kuntosalin yht.) 2,00 €", "Lapset 4-17v ja padasjokelaiset eläkeläiset Kertamaksu 2,00 € Sarjalippu / 10 krt 15,00 € Kausikortti / 3kk 25,00 €", "Ohjaus Ohjausmaksu 3,00 € Ohjaus sarjalippu / 10 krt 20,00 €"],
+    },
     evidence: ["Aikuiset Kertamaksu 5,00 € Arkisin klo 14-16 4,00 €", "Sarjalippu / 10 krt 40,00 € Sarjalippu / 10 krt ark. 14-16 30,00 € Kausikortti / 1 kk 30,00 € Uintilisä (kuntosalin yht.) 2,00 €", "Lapset 4-17v ja padasjokelaiset eläkeläiset Kertamaksu 2,00 € Sarjalippu / 10 krt 15,00 € Kausikortti / 3kk 25,00 €", "Ohjaus Ohjausmaksu 3,00 € Ohjaus sarjalippu / 10 krt 20,00 €"],
     offers: [{ title: "Kertauinti", scope: "Yleisuinti", prices: ["Aikuinen 5,00 €", "Aikuinen arkisin klo 14–16: 4,00 €", "4–17-vuotiaat ja padasjokelaiset eläkeläiset 2,00 €"], terms: ["Ohjausmaksu 3,00 € koskee ohjausta. Tilausuinnit ja kuntosali hinnoitellaan erikseen."] }],
     updated:[{title:"Yleisuinti ja sarjaliput",scope:"Yleisuinti",prices:["Aikuinen 5,00 €; arkisin klo 14–16 4,00 €","4–17-vuotiaat ja padasjokelaiset eläkeläiset 2,00 €","Aikuisten sarjalippu 10 kertaa 40 €; arkisin klo 14–16 30 €","Aikuisten kausikortti 1 kk 30 €","4–17-vuotiaiden ja padasjokelaisten eläkeläisten sarjalippu 10 kertaa 15 €, kausikortti 3 kk 25 €","Uinti kuntosalin yhteydessä +2 €"],terms:["Tilausuinnit ja kuntosali hinnoitellaan erikseen."]},
@@ -3884,6 +3892,13 @@ export const finnishTicketTables = [
     url: "https://saunat.fi/lippu/solvallan-rantasaunat/",
     checkedAt: "2026-12-30T09:23:23.983Z",
     digest: "bdadafd43e1c5825fe1cebed6e955ea4934a42067a90355ef4291fdc4630a864",
+    // Current owner confirms individual public places are bookable; the
+    // actual existing section is reservation-only, not a walk-in venue.
+    currentProof: {checkedAt:"2027-01-01T17:55:28.733Z",
+      digest:"bdadafd43e1c5825fe1cebed6e955ea4934a42067a90355ef4291fdc4630a864",
+      reservationOnly:true,
+      evidence:["Yleinen saunavuoro: 11 € / kerta", "Alennusryhmät (opiskelijat, eläkeläiset ja varusmiehet): 9 € / kerta", "10x kortti: 88 €", "Yleisiä saunavuoroja 1–2 kertaa viikossa."],
+    },
     evidence: ["Yleinen saunavuoro: 11 € / kerta", "10x kortti: 88 €"],
     offers: [{ title: "Yleiset saunavuorot — Hinnat", prices: ["Yleinen saunavuoro 11 € / kerta", "Alennusryhmät (opiskelijat, eläkeläiset ja varusmiehet) 9 € / kerta", "10x kortti 88 €"], terms: ["Yleisiä saunavuoroja 1–2 kertaa viikossa; ajankohdat varauskalenterista."] }],
     through: "2027-02-04",
@@ -6564,4 +6579,60 @@ finnishTicketTables.push({
       prices:["Kuukausilippu 20 €","Kausilippu 100 €"],
       terms:["Talviuinnin kausilipulla 20 % alennus saunavuoroista; sauna ei sisälly talviuintilippuun.","Valaistu avanto sekä lämmitetyt pukuhuoneet ja suihkut; tarkista olosuhteet ja aukiolo erikseen."]},
   ],
+});
+
+
+// Exact current operator tariff revision observed Jan 1; the operator did
+// not specify an effective date. Keep the historical edition until the
+// actual observation and replace only its owned exact ordinary sauna row.
+const rauhaPrior111 = finnishTicketTables.find(item => item.section === "fi-rauha-sauna-lounge-pori");
+rauhaPrior111.retiredAt = "2027-01-01T17:52:07.518Z";
+const rauhaCurrentPrices111 = {
+  "Kertakäynti aikuiset ja yli 12-vuotiaat ma–to 14,90 €": "Kertakäynti aikuiset ja yli 12-vuotiaat ma–to 15,90 €",
+  "Kertakäynti pe–su ja pyhäpäivät 16,90 €": "Kertakäynti pe–su ja pyhäpäivät 17,90 €",
+  "10-kortti 129 €": "10-kortti 139 €",
+  "25-kortti 299 €": "25-kortti 319 €",
+};
+finnishTicketTables.push({
+  ...rauhaPrior111, retiredAt: undefined, checkedAt: "2027-01-01T17:52:07.518Z",
+  digest: "77ae299098a75cb0971df9b34879010b682c1f22c3f47a6a7c5bb37edc1fbd5d",
+  evidence: [
+    "Ma - To: 15,90 € Pe - Su & Pyhäpäivät: 17,90 €",
+    "5–12-vuotiaat: vanhemman seurassa –50 % normaalihintaisesta uintilipusta -Alle 5-vuotiaat: maksuton sisäänpääsy",
+    "Opiskelijat: -10% opiskelijakortilla normaalihintaisesta uintilipusta Eläkeläiset: -10% normaalihintaisesta uintilipusta",
+    "10-kortti 139,00 € 25-kortti 319,00 €",
+    "Sauna-aikamme on max. 2 h per käynti.",
+    "Tiistain aamusauna Aikuiset ja yli 12-vuotiaat: 12,90 € 5-12-vuotiaat: -50 % Eläkeläinen & opiskelija: 9,90 €",
+    "Emme ota kassalla vastaan käteistä.",
+  ],
+  offers: rauhaPrior111.updated,
+  updated: rauhaPrior111.updated.map(row => ({ ...row,
+    prices: row.prices.map(price => rauhaCurrentPrices111[price] ?? price),
+  })),
+});
+
+
+// The current direct owner gives whole-sauna rental products separately
+// from the public booking provider's individual place price. Do not assign
+// the group price to an ordinary ticket or alter reservation access mode.
+const solvallaPrior111 = finnishTicketTables.find(item => item.section === "fi-solvallan-rantasaunat");
+finnishTicketTables.push({
+  section: solvallaPrior111.section, owner: solvallaPrior111.owner,
+  operator: solvallaPrior111.operator, code: solvallaPrior111.code,
+  name: solvallaPrior111.name, website: solvallaPrior111.website,
+  address: solvallaPrior111.address, environment: solvallaPrior111.environment,
+  reservationOnly: true,
+  url: "https://www.solvalla.fi/fi/rantasauna", checkedAt: "2027-01-01T17:57:09.541Z",
+  digest: "b5ae318674f8dcd101a4eb89bccde328d25b096047ee62a4d598e7d5725ca79a",
+  evidence: [
+    "10–15 henkilöä · alkaen 295 € / 1,5 h",
+    "4–6 henkilöä · 215 € / 1,5 h",
+    "Pyyhkeitä voi vuokrata etukäteen hintaan 5 euroa per pyyhe.",
+    "Järjestämme tiettyinä päivinä avoimia saunavuoroja, joissa varaat paikan koko saunan sijaan.",
+  ],
+  supplementalAdmission:{url:solvallaPrior111.url, offers:solvallaPrior111.offers},
+  offers:[{title:"Yksityinen koko rantasaunan vuokraus (ei yleinen saunalippu)",
+    scope:"Yksityinen ryhmävaraus, koko suuri tai pieni rantasauna 1,5 tunniksi.",
+    prices:["Suuri rantasauna, 10–15 henkilöä, alkaen 295 € / 1,5 h","Pieni rantasauna, 4–6 henkilöä, 215 € / 1,5 h","Pyyhevuokra etukäteen 5 €/pyyhe"],
+    terms:["Yksityinen tilavaraus, ei yksittäisen kävijän pääsymaksu.","Sauna lämmitetty varausajan alkaessa; ilmoittautuminen Solvalla Centerin vastaanottoon."]}],
 });

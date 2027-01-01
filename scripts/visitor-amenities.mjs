@@ -1,6 +1,7 @@
 import { load } from "cheerio";
 import { hogbyDaySpaService } from "./hogby-day-spa-services.mjs";
 import { hotelSpaBrowserSource } from "./hotel-spa-browser-source.mjs";
+import { retiredSpaCafePage } from "./swedish-spa-refreshment-scope.mjs";
 
 const patterns = {
   divingTower: [/\b(?:(?:med|ett) hopptorn|(?:har|finns) (?:ett )?hopptorn|hopptornet är öppet|hopptorn finns på \d+|hoppbassäng med hopptorn på \d+|hopptorn om \d+ meter|hoppbassäng.{0,65}\d+-ans hopptorn|barnplask, hopptorn, svikter)\b/iu],
@@ -158,7 +159,14 @@ export async function refreshSpaAmenities(section, prior, venue, fetchOfficial, 
         report.selector === '.et_pb_text_inner:has(>h2:contains("Boka privat spa"))' &&
         report.evidence?.cafe === "^Möjlighet att beställa något enklare att äta och något gott i glasen$" &&
         report.keys.includes("cafe"));
-    const sources = reports.filter(report => report.keys.includes(key) && report !== duvaFood);
+    const retiredRefreshment = key === "cafe" && reports.find(report => retiredSpaCafePage(section, venue, report));
+    const sources = reports.filter(report => report.keys.includes(key) && report !== duvaFood && report !== retiredRefreshment);
+    if (retiredRefreshment) {
+      const owned = value => value?.available === true && value.source?.url === retiredRefreshment.url;
+      const independent = value => typeof value?.available === "boolean" && value.source?.url && value.source.url !== retiredRefreshment.url && Number.isFinite(Date.parse(value.source.checkedAt));
+      if (owned(current)) amenities[key] = independent(old) ? old : { available: null };
+      else if (current?.available == null && independent(old)) amenities[key] = old;
+    }
     if (duvaFood) {
       const owned = value => value?.available === true && value.source?.url === duvaFood.url;
       if (owned(current)) {

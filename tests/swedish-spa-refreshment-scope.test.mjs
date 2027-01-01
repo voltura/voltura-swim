@@ -59,3 +59,42 @@ test("Smygehus exact registered café source is retired during Swedish visitor f
  assert.ok(out.sections[0].visit.notes.includes(r.notes[1]));
  assert.deepEqual(out.sections[0].amenities.relaxArea,f.sections[0].amenities.relaxArea);
 });
+
+test("real registered collection order does not resurrect the three retired snack or bar cafe rules",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const {refreshSpaAmenities}=await import("../scripts/visitor-amenities.mjs");
+ const {collectVerifiedSwedishFilters}=await import("../scripts/swedish-verified-visitor-filters.mjs");
+ const venues=JSON.parse(readFileSync(new URL("../data/registered-venues.json",import.meta.url),"utf8"));
+ for(const r of spaRefreshmentRules.filter(x=>x.id!=="gyllene-hornet-pool")){
+  const venue=venues.find(x=>x.id===r.id),f=target(r),old={...f.sections[0],sources:{facts:{checkedAt:now}},amenities:{...f.sections[0].amenities,sauna:{available:true},gym:{available:true}}};
+  if(r.id!=="smygehus-havsbad-spa")old.amenities.sauna={available:true,source:{url:r.pages[0].url,checkedAt:now}};
+  if(r.id==="haga-slott-spa")old.amenities.relaxArea={available:true,source:{url:r.pages[0].url,checkedAt:now}};
+  f.sections=[old];
+  const early=await collectVerifiedSwedishFilters(f,old,now,fetch,attempt);
+  assert.deepEqual(early.sections[0].amenities.cafe,{available:null});
+  const read=async u=>{if(u==="https://hagaslott.se/spa/")return html(r.pages[0],[...r.pages[0].evidence,"torr- och ångbastu"]);if(map.has(u))return map.get(u);throw Error("unrelated transport");};
+  const late=await refreshSpaAmenities(early.sections[0],old,venue,read,attempt,now);
+  assert.deepEqual(late.cafe,{available:null},r.id);
+  assert.deepEqual(late.sauna,old.amenities.sauna);
+  assert.deepEqual(late.gym,old.amenities.gym);
+  assert.deepEqual(late.relaxArea,old.amenities.relaxArea);
+  assert.ok(early.sections[0].visit.notes.includes(r.notes[0]));
+  const lateTransport=await refreshSpaAmenities(early.sections[0],old,venue,async()=>{throw Error("transport");},attempt,now);
+  assert.deepEqual(lateTransport.cafe,{available:null});
+  const directLate=await refreshSpaAmenities(old,old,venue,read,attempt,now);
+  assert.deepEqual(directLate.cafe,{available:null});
+  for(const available of [true,false]){
+   const independent={available,source:{url:"https://example.com/independent-cafe",checkedAt:now}};
+   const prior={...old,amenities:{...old.amenities,cafe:independent}};
+   const current={...early.sections[0],amenities:{...early.sections[0].amenities,cafe:independent}};
+   assert.deepEqual((await refreshSpaAmenities(current,old,venue,read,attempt,now)).cafe,independent);
+   assert.deepEqual((await refreshSpaAmenities(early.sections[0],prior,venue,read,attempt,now)).cafe,independent);
+  }
+  const incorrect={...early.sections[0],address:"Fel adress"};
+  const legacy=await refreshSpaAmenities(incorrect,old,venue,read,attempt,now);
+  assert.equal(legacy.cafe.available,true,"wrong address may not retire the configured rule");
+  const revised={...venue,spaAmenityPages:venue.spaAmenityPages.map(p=>p.url===r.pages[0].url?{...p,evidence:{...p.evidence,cafe:"^Här finns ett ordinarie café[.]$"},selector:undefined}:p)};
+  const revisedRead=async u=>u===r.pages[0].url?html(r.pages[0],["Här finns ett ordinarie café."]):read(u);
+  assert.equal((await refreshSpaAmenities(early.sections[0],old,revised,revisedRead,attempt,now)).cafe.available,true,"new independently explicit café proof is not retired");
+ }
+});

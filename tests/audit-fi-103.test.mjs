@@ -46,6 +46,15 @@ function snapshot(review) {
     assert.equal(section.address,"Saunakylä, Jämsä");
     section.reservationOnly=true;
   }
+  // Solvalla's historical seed omitted the current exact prebooked
+  // public programme mode; the separate event is not walk-in pool access.
+  if(section.id==="fi-solvallan-rantasaunat"&&review.entries.some(e=>e.scopedNote)){
+    assert.equal(section.reservationOnly,undefined);
+    assert.equal(review.reservationOnly,true);
+    assert.equal(review.address,"Nuuksiontie 82, 02820 Espoo");
+    assert.equal(review.website,"https://saunat.fi/lippu/solvallan-rantasaunat/");
+    section.reservationOnly=true;
+  }
   // Current independently verified Lehtimäki pool is restricted to arranged school/therapy sessions.
   if (section.id === "fi-lehtimaen-opiston-uimahalli") section.reservationOnly = true;
   if (section.id === "fi-oulun-saunalautta-hehku") delete section.reservationOnly;
@@ -69,6 +78,9 @@ function snapshot(review) {
     assert.equal(section.visit.notes.filter(n => n === prior).length, 1);
     assert.deepEqual(section.sources.facts, {url:"https://ekvas.fi/saunat/",checkedAt:"2026-12-12T00:00:00.000Z"});
     assert.equal(section.sources.visit, undefined);
+  } else if(section.id==="fi-solvallan-rantasaunat"&&review.entries.some(e=>e.scopedNote)){
+    assert.deepEqual(section.visit.notes,["Yleisiä vuoroja voi varata verkosta. Naisten ja miesten vuorot ovat eri saunoissa."]);
+    assert.equal(section.sources.visit,undefined);
   } else if (!review.entries.some(e => e.retireNotes && !e.priorVisitDate)) section.visit.notes = [];
   delete section.sources.visit;
   for (const entry of review.entries) {
@@ -352,6 +364,19 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       const { url, checkedAt } = entry;
       assert.equal(new URL(url).protocol, "https:");
       assert.ok(Date.parse(checkedAt) < Date.parse(now));
+      if(section.id==="fi-solvallan-rantasaunat"&&entry.scopedNote){
+        const prior=fi.facilities.find(f=>f.id===section.id).sections[0];
+        assert.equal(entry.url,"https://www.solvalla.fi/fi/lux-noux-2027");
+        assert.equal(entry.checkedAt,"2027-01-01T17:56:32.904Z");
+        assert.match(entry.scopedNote,/5\.2\.2027.*6\.2\.2027.*14 €\/hlö/);
+        assert.deepEqual(section.visit.notes,[...prior.visit.notes,entry.scopedNote]);
+        assert.deepEqual(section.visit.links,[...prior.visit.links,{title:"Käyntitiedot",url:entry.url}]);
+        assert.equal(section.sources.visit,undefined);
+        assert.deepEqual(section.admission,prior.admission);
+        const wrong=structuredClone(catalogue),w=wrong.facilities[0].sections.find(s=>s.id===section.id);
+        w.reservationOnly=false;w.visit=structuredClone(prior.visit);
+        applyDecemberReview(wrong,fi,now);assert.deepEqual(w.visit,prior.visit);
+      }
       if (entry.correctMuukonsaariPierVisit) {
         assert.equal(section.id, "fi-muukonsaaren-sauna-lappeenranta");
         assert.ok(pierBefore);
