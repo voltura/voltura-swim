@@ -68,7 +68,7 @@ const vocoSpa = {
   url: "https://stockholmkistahotel.com/spas", canonicalOptional: true, region: "body",
   pageTitle: "Spa, Pool & Sauna in Kista, Stockholm | voco Stockholm - Kista", title: "SPA & Gym",
 };
-const reviewed = new Map([
+const reviewedEntries = [
   ["hotell-havsbaden-grisslehamn", [
     { key: "cafe", url: "https://hotellhavsbaden.se/spa/spabaren", render: true, cacheDaily: true,
       region: "body", title: "Spabarenrefections & snacks", pageTitle: "Spabaren | Hotell Havsbaden Grisslehamn", rowSelector: "p",
@@ -498,6 +498,11 @@ const reviewed = new Map([
         /Du bokar wellnessavdelningen under 2 timmar/u],
       note: "Wellnessavdelningen med jacuzzi, bastu och lounge bokas separat för det egna sällskapet i två timmar.",
       linkTitle: "Boka Daftös wellnessavdelning" },
+    { key: "gym", url: "https://www.dafto.se/gora/semester-med-aktiviteter", region: "body",
+      pageTitle: "Semester på Västkusten med barn | Aktiviteter | Daftö", title: "Semester full av aktiviteter på Västkusten", rowSelector: "p",
+      proof: [/^Vi har ett härligt utegym som passar dem flesta[.] Kicka igång dagen med att träna och önskar du en gruppträningsinstruktör så fixar vi en instruktör som genomför passet[.]$/u],
+      note: "Daftö Resort har ett utegym på resortområdet. Kontrollera tillträde för daggäster som inte bor på resorten.",
+      linkTitle: "Daftö Resort – utegym och aktiviteter" },
   ]],
   ["ramsele-tempererade-bad", [
     { key: "hotTub", url: "https://www.ramselecamping.net/",
@@ -701,13 +706,6 @@ const reviewed = new Map([
         /^Vita Sandars Camping är en familjecamping där det alltid finns något att göra[.] Förutom lekplatser och utegym finns flera andra aktiviteter på området, till exempel äventyrsgolf, trampbilar och bad vid Vänern eller i poolen[.]$/u],
       note: "Vita Sandars Camping har utegym på campingområdet. Kontrollera om det får användas av badets daggäster.",
       linkTitle: "Vita Sandars Camping – utegym" },
-  ]],
-  ["dafto-resort-poolomrade", [
-    { key: "gym", url: "https://www.dafto.se/gora/semester-med-aktiviteter", region: "body",
-      pageTitle: "Semester på Västkusten med barn | Aktiviteter | Daftö", title: "Semester full av aktiviteter på Västkusten", rowSelector: "p",
-      proof: [/^Vi har ett härligt utegym som passar dem flesta[.] Kicka igång dagen med att träna och önskar du en gruppträningsinstruktör så fixar vi en instruktör som genomför passet[.]$/u],
-      note: "Daftö Resort har ett utegym på resortområdet. Kontrollera tillträde för daggäster som inte bor på resorten.",
-      linkTitle: "Daftö Resort – utegym och aktiviteter" },
   ]],
   ["ljungbyheds-friluftsbad", [
     { key: "gym", url: "https://www.klippan.se/uppleva--gora/idrott--fritid/fritidsanlaggningar/utomhusanlaggningar",
@@ -1025,7 +1023,9 @@ const reviewed = new Map([
       proof: [/^I babysim badar du tillsammans med ditt barn i en trygg miljö\. Genom lek och handledning av utbildade instruktörer övas vattenvana och vattensäkerhet\./u],
       booking: "https://www.vnsk.se/start/?ID=343691" },
   ]],
-]);
+];
+const reviewed = new Map(reviewedEntries);
+if (reviewed.size !== reviewedEntries.length) throw new Error("Duplicate reviewed Swedish visitor facility");
 
 // Keep each temperature attached to its own table row. Sitevision often
 // wraps each cell in a paragraph, which otherwise produces duplicate values.
