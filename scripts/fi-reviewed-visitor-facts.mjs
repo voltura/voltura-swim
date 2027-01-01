@@ -3926,6 +3926,10 @@ const reviewedVisitorFacts = [
       { url: "https://www.lainesauna.fi/yleinen-sauna/",
         checkedAt: "2026-12-30T04:24:10.590Z",
         correctedAddress: "Nissiläntie 21, 90650 Oulu" },
+      // Current exact operator-owned public catalogue actively advertises named 2h instructor-led exercise. Independent current instructor native page
+      // https://www.yogafeenix.fi/1_10_joogakurssit-ja-saunajooga.html SHA256 f88584023ba982b7b91ac50ea93b0a3145343db76f86d0cf163c8c58cf9a6d81 checked 2027-01-01T23:30:02.949Z
+      // explicitly names Lainesauna at Nissiläntie 21, advance booking, 20-minute seated exercise. No announced 2027 time or available slot claimed.
+      {"url":"https://lainesauna.johku.com/","sectionId":"fi-lainesauna","checkedAt":"2027-01-01T23:31:39.821Z","digest":"ef8ec33d7a54f81a88686cd60ef398e6a5f83d96b502836c3fbc71e819904453","scoped125Positive":true,"positiveProofThrough":"2027-04-30","amenities":{"classes":true},"amenityNotes":{"classes":"Lainesaunan omassa tuoteluettelossa on ennakkoon varattava ohjattu saunajooga Yoga Feenixin ohjaajan kanssa. Kahden tunnin palveluun sisältyy noin 20 minuutin jooga saunassa kahdessa ryhmässä (enintään 14 osallistujaa yhteensä). Tarkista erillisen ryhmätunnin toteutuminen ja vapaat ajat etukäteen; vuoden 2027 ajankohtia ei ole vahvistettu eikä tavallisen saunalipun mahdolliseen sisältöön ole vahvistettu ohjausta."}},
     ] },
   { section: "fi-lahden-uimahalli", name: "Lahden uimahalli",
     code: "398", environment: "indoor", address: "Svinhufvudinkatu 8, 15110 LAHTI",
