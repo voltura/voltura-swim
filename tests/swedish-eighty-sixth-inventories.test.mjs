@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { reviewedFilterArticles } from "../scripts/reviewed-filter-articles.mjs";
 import { swedishAmenityArticle } from "../scripts/swedish-amenity-article.mjs";
 import { swedishAmenityReviews } from "../scripts/swedish-amenity-reviews.mjs";
-const expected = [["norra-svartso-bastu","relaxArea",true,"2027-06-30"],["norra-svartso-bastu","cafe",false,"2027-05-31"],["finnhamns-bastu","cafe",false,"2027-05-31"],["nattaro-servicehus-bastu","cafe",false,"2027-05-31"]];
+const expected = [["arholma-osterhamn-bastu","cafe",false,"2027-05-31"],["norra-svartso-bastu","relaxArea",true,"2027-06-30"],["norra-svartso-bastu","cafe",false,"2027-05-31"],["finnhamns-bastu","cafe",false,"2027-05-31"],["nattaro-servicehus-bastu","cafe",false,"2027-05-31"]];
 const read = async (_key, fn) => { try { return await fn(); } catch { return undefined; } };
 for (const [id,key,value,validTo] of expected) test(id+" exact reviewed current physical own facility scope preserves independent records and expires",async()=>{
  const review=swedishAmenityReviews.find(r=>r.sectionId===id&&r.key===key);
