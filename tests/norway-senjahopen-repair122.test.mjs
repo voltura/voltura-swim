@@ -8,7 +8,8 @@ import {applyReviewedSections} from "../scripts/nordic-reviewed-sections.mjs";
 import {nordicReviewedArticles} from "../scripts/nordic-reviewed-articles.mjs";
 import {collectionHealth} from "../scripts/collection-health.mjs";
 import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
-const before="2027-01-01T21:14:27.698Z",at="2027-01-01T23:00:00Z",source={url:pin.url,checkedAt:pin.checkedAt};
+// Historical regression: isolate the precise article receipt before later independently reviewed tariff/visitor rules.
+const before="2027-01-01T21:14:27.698Z",at="2027-01-01T21:14:27.700Z",source={url:pin.url,checkedAt:pin.checkedAt};
 const find=c=>c.facilities.find(f=>f.id===pin.sectionId);
 async function verify(c){
   applyReviewedSections(c,catalogue,before);applyReviewedSections(c,catalogue,before);
