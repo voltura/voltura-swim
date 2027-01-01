@@ -3,6 +3,24 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+
+  // Lillesand's public municipal rental link directly identifies BookUp
+  // row 4312, and the active hall description names the 3 m tower
+  // separately from the 1 m springboard. The national procurement record
+  // https://doffin.no/notices/2023-635255 explicitly specifies a fixed
+  // platform, and the municipality's completed acquisition is confirmed
+  // on page 33 of its 2026 audit (not a planned-only construction):
+  // https://www.sk-revisjon.no/wp-content/uploads/2026/01/Forvaltningsrevisjonsrapport-offentlige-anskaffelser-Lillesand-kommune.pdf
+  // Current tower proof is the exact public facility listing, not the
+  // historical procurement alone.
+  {sectionId:"no-lillesand-svommehall",website:"https://www.lillesand.kommune.no/svommehall.html",
+    destination:["Lillesand svømmehall","Lillesand kommune","4215","Lillesand svømmehall","Prestholt 30, 4790 Lillesand","indoor",false],
+    url:"https://www.lillesand.kommune.no/IdrettsanleggLeieOgTreningspriser.html",
+    checkedAt:"2027-01-01T06:23:27.239Z",digest:"1968a2b2969728955f3dac2eb4a1aba1c9c6b4659d5fcfdd01cc8c3b39aceadc",
+    lillesandBookup:true,amenities:{divingTower:"3 meter stupetårn. 1 meter sviktbrett."},
+    amenityGuidance:{divingTower:"Kommunens anleggsbeskrivelse oppgir 3 m stupetårn og separat 1 m sviktbrett. Det nye 3 m tårnet har fast plattform ifølge anskaffelsen, og kommunerevisjonen bekrefter innkjøpet. Avklar når tårnet er åpent ved folkebad."},
+    visitProof:"3 meter stupetårn.",visitLinkTitle:"Lillesand kommune – anleggsbeskrivelse av stupetårn i BookUp"},
+
   // Same Muritunet property, independent separate public fitness operation;
   // the named gym and café are not purported add-ons to ordinary pool tickets.
   {sectionId:"no-muritunet-svommebasseng",website:"https://www.muritunet.no/offentleg-bading",

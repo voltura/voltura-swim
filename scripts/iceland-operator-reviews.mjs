@@ -6,6 +6,36 @@ import {icelandLateOperatorFacts} from "./iceland-late-operator-facts.mjs";
 // Dated, section-specific observations. The recurring check requires the same
 // operator, venue and complete visible article before updating its date.
 export const icelandOperatorAmenities = [
+  // Regulator's issued 12-year operating licence at Ennisbraut 11 (2025),
+  // not the old 2022 lease-termination proposal; municipality confirms
+  // ongoing Sólarsport activity in June 2026 and its location upstairs.
+  // https://www.snb.is/is/frettir/kraftur-i-snaefellsbae-um-helgina-tvo-aflraunamot-i-olafsvik
+  // https://www.snb.is/static/files/eldra/2020/12/fricc81stundabc3a6klingur2020.pdf#page=29
+  {sectionId:"is-sundlaug-olafsvikur",destination:["Sundlaug Ólafsvíkur","","3714","Sundlaug Ólafsvíkur","Ennisbraut 11, 355 Ólafsvík","mixed",false],
+    website:"https://www.snb.is/is/thjonusta/ithrottir-og-tomstundir/sundlaugar/sundlaug-snaefellsbaejar",
+    url:"https://www.akranes.is/static/files/fundargerdir/baejarstjorn/1416/195.fundargerdheilbrigdisnefndarvesturlandsfra28.mai2025.pdf",checkedAt:"2027-01-01T06:29:32.114Z",digest:"e04b89c638f92cb9538e58fc484ee85a31c4deda2745a761b406060063509228",pdfPage:1,until:"2037-03-27T00:00:00Z",
+    visitLinkTitle:"Sólarsport – útgefið starfsleyfi",visitProof:"Sólarsport ehf. Ennisbraut 11 í Ólafsvík"},
+  // The municipality's current business directory gives the same street
+  // address for the independent gym and municipal pool, and its approved
+  // fire strategy explicitly says the gym is in the same building.
+  // https://www.grundarfjordur.is/static/files/brunavarnaraaetlun-slokkvilids-grundarfjardar-samthykkt-af-baejarstjorn-11.-mai-2021-stadfest-3.desember-2021.pdf#page=34
+  {sectionId:"is-sundlaug-grundarfjardar",destination:["Sundlaug Grundarfjarðar","","3709","Sundlaug Grundarfjarðar","Borgarbraut 19, 350 Grundarfirði","outdoor",false],
+    website:"https://www.grundarfjordur.is/is/eng/sports-leisure-activities/grundarfjordur-sports-center",
+    url:"https://www.grundarfjordur.is/is/mannlif/atvinnulif/thjonusta-i-grundarfirdi",checkedAt:"2027-01-01T06:27:10.140Z",digest:"343d45743ba8f5132d6d9e0ac7100fe9b8479ee8db290258d2ab273575b7e79f",
+    amenities:{gym:"Líkamsræktin Líkamsrækt og spinning Borgarbraut 19"},
+    amenityGuidance:{gym:"Sveitarfélagið skráir Líkamsræktina við Borgarbraut 19, sama heimilisfang og sundlaugin. Samþykkt brunavarnaáætlun staðfestir að líkamsræktin sé í sama húsi. Líkamsrækt og spinning eru í boði hjá sjálfstæðum rekstraraðila; staðfestið aðgang, opnun og gjöld þar. Ekki er staðfest að aðgangur að líkamsrækt fylgi sundmiða."},
+    visitLinkTitle:"Líkamsræktin við sundlaugina",visitProof:"Líkamsræktin Líkamsrækt og spinning Borgarbraut 19"},
+  // The regional tourist board names a separate smaller natural pool down by
+  // the shore, and the linked national venue profile explicitly names its hot
+  // stone-built pot. The municipality confirms the same seasonal site and operator.
+  // https://www.westfjords.is/is/thjonusta/sundlaugin-birkimel
+  {sectionId:"is-sundlaugin-a-birkimel",destination:["Sundlaugin á Birkimel","","4604","Sundlaugin á Birkimel","Barðarstrandarvegur, 451 Patreksfirði","outdoor",false],
+    website:"https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/sundlaugin-a-birkimel/",
+    url:"https://laug.is/laug/sundlaugin-a-birkimel",checkedAt:"2027-01-01T06:17:43.728Z",digest:"fef85020aad549e29575a23bc7a78719a50246f0218ee8cb4b0da25aeda6bbca",
+    unknownPrior:{hotTub:{url:"https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/sundlaugin-a-birkimel/",checkedAt:"2026-12-10T21:30:00.000Z"}},
+    amenities:{hotTub:"Laugin samanstendur af einni steyptri sundlaug og glæsilegum potti sem liggur neðar í fjörunni og er hlaðinn úr náttúrugrjóti. Þar getur fólk látið líða úr sér í heitu vatni og notið útsýnisins til fjallanna."},
+    amenityGuidance:{hotTub:"Heitur pottur úr náttúrugrjóti neðar í fjörunni, við steyptu laugina á Birkimel. Nákvæmt vatnshitastig er óstaðfest og aðstaðan er árstíðabundin; þetta staðfestir ekki vetraropnun."},
+    visitLinkTitle:"Sundlaugin á Birkimel – heitur pottur",visitProof:"glæsilegum potti sem liggur neðar í fjörunni"},
   // The regional venue profile and current municipal pool page both describe
   // a designated shared children-and-relaxation basin, distinct from lap pool.
   // This is a wet family relaxation space, not an adult-only spa or dry lounge.

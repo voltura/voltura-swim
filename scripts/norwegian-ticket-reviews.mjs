@@ -8,6 +8,21 @@ import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+
+  // Operator published the new 2027 table after the earlier year rollover
+  // checks. Validate only the exact single-entry table and related terms,
+  // not fluctuating visitor counts and water-temperature telemetry.
+  {sectionId:"no-ado-arena",website:"https://adoarena.no/",
+    destination:["AdO arena","AdO arena","4601","AdO arena","Lungegårdskaien 40, 5015 Bergen","indoor",false],
+    url:"https://adoarena.no/billetter/",checkedAt:"2027-01-01T06:30:15.249Z",
+    digest:"384f3761df73d8c1d1085d248563d37d520eaa34f06af3ea7c05c674415744aa",ado2027Tariff:true,until:"2027-12-30T23:00:00Z",
+    proofs:["Gjeldende priser for året 2027","Enkeltbilletter Man-Fre Uti til lunsj! (hverdager kl.11-14)* Helg/Ferie","Voksen 185,- 90,- 215,-","*Gjelder ikke i skoleferier/på helligdager"],
+    previous:{url:"https://adoarena.no/billetter/",checkedAt:"2026-12-30T11:16:28.142Z",title:"Priser og billetter",scope:"2026 · hverdag / helg og ferie",prices:["Voksen 180 / 210 kr · ungdom 13–19 år 95 / 105 kr","Barn 4–12 år 85 / 95 kr · småbarn 0–3 år 50 kr"],terms:[]},
+    previousAlternatives:[{url:"https://adoarena.no/billetter/",checkedAt:"2026-12-12T09:54:04.750Z",title:"Priser og billetter",scope:"2026 · hverdag / helg og ferie",prices:["Voksen 180 / 210 kr · ungdom 13–19 år 95 / 105 kr","Barn 4–12 år 85 / 95 kr · småbarn 0–3 år 50 kr"],terms:[]}],
+    offer:{title:"AdO arena – enkeltbilletter 2027",scope:"Mandag–fredag / hverdagslunsj 11–14 / helg og ferie",
+      prices:["Voksen – 185 / 90 / 215 kr","Ungdom 13–19 år – 100 / 50 / 110 kr","Barn 4–12 år – 90 / 45 / 100 kr","Småbarn 0–3 år – 55 / 30 / 55 kr","Familie (2+2) – 420 / 210 / 470 kr"],
+      terms:["De tre prisene i hver rad gjelder henholdsvis ordinær hverdag, hverdagslunsj kl. 11–14 og helg/ferie. Lunsjprisen gjelder ikke i skoleferier eller på helligdager.","60 kr per ekstra barn på familiebillett. Ledsagerbevis kan benyttes. Barn fra skolealder (6 år og 1. klasse) kan ikke bruke garderoben til motsatt kjønn."]}},
+
   // The final decision's point 17.5 may modify fees for certain child
   // and elderly services. Publish the exact adopted ordinary adult
   // indoor price only; no assumptions about the discounted audiences.

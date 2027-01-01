@@ -109,7 +109,17 @@ const vinslov2027Docs=[
   ["https://diariet.hassleholm.se/download/document?filename=UHJvdG9rb2xsICg0OSkuc2lnbmVyYWQucHViLnBkZg%3D%3D&id=37210","cc34bb3b92fced0993f86e2f53b2c410f0ea86ea70003510d70bf86112886d47"],
   [vinslov2027Tariff,"75b76904b48462f4d8e0bf2bf818fd6f3cd21a21a4a065133577f9e516305b6f"],
 ];
+// Katrineholm's current KFS 4.11, §132 adopted 16 Nov 2026, has
+// document history and explicit 2027 commencement on p2 and the indexed
+// ordinary Simhallen single visits on p4 (not venue hire or family passes).
+const katrineholm2027Tariff="https://www.katrineholm.se/download/18.17038c8a1a235896d297cb5c/1796918221961/Hyror%20och%20avgifter%20i%20kommunens%20lokaler%20och%20fritidsanl%C3%A4ggningar,%20KF%202026-11-16,%20%C2%A7%20132.pdf";
 const owned = new Map([
+  ["duveholmshallens-simhall",{url:katrineholm2027Tariff+"#page=4",scope:"Duveholmshallen, entré simhallen",
+    docs:[
+      ["https://www.katrineholm.se/download/18.63d976d91a22c6710a198/1796042666556/Kommunfullm%C3%A4ktiges%20protokoll%202026-11-16.pdf","3e30d6a3a94b4551bb1d04953ea4d6c2a2ff9491b8303c5a6a65cb60c8857400"],
+      [katrineholm2027Tariff,"735c6c3ac11056f63159f14c0051d0dcbceeaa7c892c23411e5205436e32d663"]],
+    prices:["Barn 0–7 år – 20 kr","Ungdom 8–17 år – 55 kr","Vuxen – 80 kr"],
+    terms:["Kommunfullmäktiges beslut 16 november 2026 § 132, gällande från 1 januari 2027."]}],
   ["vinslovs-friluftsbad",{url:vinslov2027Tariff+"#page=7",scope:"Vinslövs friluftsbad, ordinarie entré",docs:vinslov2027Docs,
     prices:["Vuxen – 80 kr","Barn/ungdom 7–17 år – 40 kr","Barn 3–6 år – 20 kr","Pensionär/funktionsnedsättning – 60 kr","Barn 0–2 år – gratis","Grupp (max 5 personer, minst 1 och högst 2 vuxna) – 200 kr"],
     terms:["Kommunens beslutade ordinarie taxa från 1 januari 2027, före eventuell sponsring. Besökssidan från föregående säsong anger halverad entré genom Sparbanksstiftelsen Vinslöv; 2027 års sponsring och faktiskt pris är ännu inte bekräftade. Kontrollera pris och öppettider inför sommarsäsongen. Samtliga besökare betalar entré enligt tillämplig kategori."]}],

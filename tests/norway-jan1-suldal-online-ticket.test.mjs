@@ -1,0 +1,54 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {suldalBookingUrl,suldalActivitiesUrl,suldalActivityPricesUrl,suldalObserved,suldalBookingOffer,verifySuldalOperator,selectSuldalActivity,verifySuldalPrices,readSuldalBooking,applySuldalBookingObservation,applySuldalBookingTariff,suldalTariffRoute} from "../scripts/norwegian-suldal-booking-ticket.mjs";
+import {norwegianTariffRoute,verifyNorwegianTariff,applyVerifiedNorwegianTariff} from "../scripts/norwegian-reviewed-admission.mjs";
+import {reviewSlot} from "../scripts/nordic-review-slots.mjs";
+import {admissionVisible} from "../src/model.ts";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const website="https://www.suldal-bad.no/",start="2027-01-03T12:00:00+01:00",end="2027-01-03T14:00:00+01:00",at="2027-01-01T06:47:00Z";
+const html='<html><head><title>Eit bad for alle | Suldal Bad</title><link rel="canonical" href="'+website+'"></head><body><main><p>Billettar blir lagt ut sirka ei veke på førehand</p><p>*På vanlege vekedagar er det dropp-inn som alltid</p><a href="'+suldalBookingUrl+'">Kjøp billett</a><a href="'+suldalBookingUrl.slice(0,-1)+'">Kjøp billett</a></main></body></html>';
+const event={EventDateID:5787,EventID:46,EventTypID:24,EventType:"2",EventTypeName:"Enkeltbillett",EventTypeGroupName:"Billett",EventCategoryID:6,EventAnlaggningID:1,AnlaggningNamn:"Suldal",SectionName:"Hele bassenget 3/3",EventName:"Enkeltbilletter",EventName2:"",EventNames:"Enkeltbilletter",EventStatus:3,HasNumberedSection:0,InterestQueue:false,GroupEvent:true,SingleBookingOccupied:false,isWholeDayActivity:false,AmountLeft:15,BookableAmount:15,DateStart:start,DateEnd:end,StartTime:"12:00",Duration:120,onlineDate:"2026-12-14T13:44:37.473+01:00",offlineDate:start};
+const activities=(rows=[event])=>({loggedin:false,activities:rows,user:{irrelevant:"discard"}});
+const prices=[["Enkeltbillett Vaksen Web",185],["Enkeltbillett Barn 3-15 år (t.o.m 15år) Web",120],["Enkeltbillett Honnør Webb",140],["Enkeltbillett Skuleungdom 15-18 år Web",140],["Enkeltbillett Student max 26 år Web",140],["Enkeltbillett Barn under 3 Web",0]].map(([ArticleName,Price])=>({ArticleName,Price,serviceavgift1_kr:15,SectionId:0}));
+const fixture=(seen)=>async(input,opts)=>{
+ const u=String(input);seen.push([u,opts.method,opts.body?JSON.parse(opts.body):null]);assert.equal(opts.redirect,"error");assert.equal(new Headers(opts.headers).has("cookie"),false);assert.equal(new Headers(opts.headers).has("authorization"),false);
+ const body=u===website?html:u===suldalActivitiesUrl?JSON.stringify(activities()):JSON.stringify(prices);
+ assert.ok([website,suldalActivitiesUrl,suldalActivityPricesUrl].includes(u));
+ const r=new Response(body,{status:200,headers:{"content-type":u===website?"text/html":"application/json"}});Object.defineProperty(r,"url",{value:u});return r;
+};
+const site=()=>{const c=structuredClone(catalogue),f=c.facilities.find(f=>f.id==="no-suldal-bad");return [c,f,f.sections[0]];};
+test("Exact operator link, currently available future single-ticket occurrence and all mandatory fee rows",()=>{
+ assert.doesNotThrow(()=>verifySuldalOperator(html));
+ for(const bad of [html.replace("actorsmartbook.no","other.invalid"),html.replace("*På vanlege vekedagar","No current day scope"),html.replace("<a href","<a hidden href")])assert.throws(()=>verifySuldalOperator(bad));
+ assert.deepEqual(selectSuldalActivity(activities(),at),{id:event.EventDateID,start,end});
+ for(const bad of [{...event,EventTypeName:"Familiebillett"},{...event,EventStatus:2},{...event,AnlaggningNamn:"Another venue"},{...event,AmountLeft:0},
+  {...event,onlineDate:"2027-01-02T00:00:00+01:00"},{...event,offlineDate:"2027-01-03T11:00:00+01:00"},{...event,DateStart:"2027-01-02T12:00:00+01:00",DateEnd:"2027-01-02T14:00:00+01:00",offlineDate:"2027-01-02T12:00:00+01:00"}])assert.throws(()=>selectSuldalActivity(activities([bad]),at));
+ assert.throws(()=>selectSuldalActivity(activities([event,event]),at));
+ assert.throws(()=>selectSuldalActivity({...activities(),loggedin:true},at));
+ assert.doesNotThrow(()=>verifySuldalPrices(prices));
+ for(const bad of [prices.slice(1),[...prices,prices[0]],prices.map((x,i)=>i===0?{...x,serviceavgift1_kr:0}:x),prices.map((x,i)=>i===0?{...x,ArticleName:"Day spa"}:x)])assert.throws(()=>verifySuldalPrices(bad));
+});
+test("Only three exact anonymous reads; budget exhaustion aborts before next read; quote expires before its visit",async()=>{
+ const seen=[],verified=await readSuldalBooking(at,fixture(seen));
+ assert.deepEqual(seen,[[website,"GET",null],[suldalActivitiesUrl,"POST",{ticketNumber:null,filter:{event_id:null,event_category_id:null,weekday:null},showCampaign:true}],[suldalActivityPricesUrl,"POST",{activityId:event.EventDateID}]]);
+ assert.deepEqual(verified.offer,suldalBookingOffer(at,start,end));
+ assert.equal(admissionVisible(verified.offer,new Date(Date.parse(at)+86400001)),false);
+ assert.ok(Date.parse(start)>Date.parse(at)+36*3600000);
+ assert.match(verified.offer.scope,/2027-01-03 kl\. 12:00–14:00/);
+ assert.match(verified.offer.terms[0],/15 kr per billett/);assert.match(verified.offer.terms[1],/ikke en reservasjon.*drop-in/);
+ assert.deepEqual(verified.offer.prices,["Vaksen – 200 kr","Barn 3–15 år – 135 kr","Honnør – 155 kr","Skuleungdom 15–18 år – 155 kr","Student maks 26 år – 155 kr","Barn under 3 år – 15 kr"]);
+ const partial=[];let budget=2;assert.equal(await readSuldalBooking(at,fixture(partial),()=>budget-->0),false);assert.equal(partial.length,2);
+ const [c,f,s]=site();assert.equal(applySuldalBookingObservation(f,s,{facility:f,section:s},at),true);assert.deepEqual(s.admission,[suldalBookingOffer(suldalObserved,start,end)]);validateMarketCatalogue("no",c,true);
+ assert.equal(applySuldalBookingTariff(s,[suldalBookingUrl],at,verified),true);assert.deepEqual(s.admission,[verified.offer]);
+ const [,foreign,fs]=site();fs.address="Other venue";assert.equal(applySuldalBookingObservation(foreign,fs,{facility:foreign,section:fs},at),false);
+ const [,independent,is]=site();is.admission=[{url:"https://another.invalid",checkedAt:at,title:"Independent tariff",scope:"Different current price",prices:["100 kr"],terms:[]}];assert.equal(applySuldalBookingObservation(independent,is,{facility:independent,section:is},at),false);assert.equal(applySuldalBookingTariff(is,[suldalBookingUrl],at,verified),false);
+ const [,expired,es]=site();assert.equal(applySuldalBookingObservation(expired,es,{facility:expired,section:es},new Date(Date.parse(suldalObserved)+86400000).toISOString()),false);
+ let planned;assert.equal(suldalTariffRoute(f,new Date(at),(...args)=>planned=args),undefined);assert.equal(planned[3],suldalBookingUrl);
+ const now=new Date("2027-01-01T06:30:00Z");while(reviewSlot(now.toISOString())%24!==17)now.setTime(now.getTime()+30*60000);
+ const [,fresh]=site();assert.deepEqual(norwegianTariffRoute(fresh,now),[suldalBookingUrl]);
+ const route=await verifyNorwegianTariff([suldalBookingUrl],()=>{throw Error("Not an ordinary tariff page");},fixture([]),()=>true,at);
+ assert.deepEqual(route,verified);const [,target,ts]=site();assert.equal(applyVerifiedNorwegianTariff(ts,[suldalBookingUrl],at,route),true);
+ assert.equal(norwegianTariffRoute(target,new Date("2027-02-01T00:00:00Z")),undefined);
+ if(process.env.VOLTURA_LIVE_NORWAY)assert.deepEqual((await readSuldalBooking(at)).offer,verified.offer);
+});

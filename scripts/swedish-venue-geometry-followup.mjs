@@ -2,6 +2,29 @@ import {load} from "cheerio";
 import {nordicPageFingerprint} from "./nordic-page-fingerprint.mjs";
 
 const entries=[
+  ["stora-bla-tanumstrand",{
+    website:"https://tanumstrand.se/storabla/",
+    url:"https://www.mynewsdesk.com/no/tanumstrand/pressreleases/traening-och-halloween-med-nassim-al-fakir-1627476",
+    title:"Träning och halloween med Nassim Al Fakir | TanumStrand",
+    heading:"Träning och halloween med Nassim Al Fakir",
+    address:"TanumStrand hotellet",name:"Familjebassäng med vattenrutschkana",kind:"leisure",
+    multiSection:true, facilityName:"Stora Blå",operator:"TanumStrand SPA & Resort",municipalityCode:"1435",
+    // Operator-authored announcement of the completed family-pool
+    // renovation specifies the pool and slides independently. The spa
+    // trade association repeats the indoor measurement in its named
+    // contemporary member listing, and the operator identifies the
+    // same unique indoor pool today. Never treat slide length as proof.
+    proof:["Det nyrenoverade familjebadet ”Stora Blå” med 25-metersbassäng, rutschkanor och bubbelpool väntar på alla badsugna."],
+    publication:"2016-10-31 07:03:00",length:25,
+    confirmations:[
+      {url:"https://svenskaspahotell.se/barnvanligt-pa-spa/",
+       title:"Barnvänligt på Spa - Svenska Spahotell",heading:"Barnvänligt på Spa",
+       proof:["Här finns en inomhusbassäng Stora Blå, 25 meter med rutschbana, perfekt för ett lyckat familjebad."]},
+      {url:"https://tanumstrand.se/storabla/",
+       title:"TanumStrand SPA & Resort - Stora Blå - för hela familjen",heading:"Familjebadet Stora Blå",
+       proof:["Stora Blå är vårt familjebad med en inomhus simbassäng som är byggd i lutande plan, 25 meter rutschbana, bubbelpool och en grund del för de minsta."]},
+    ],
+  }],
   ["aquasund-malmo",{
     website:"https://aquasund.se/malmo/",url:"https://aquasund.se/malmo/",
     title:"Malmö - Aquasund",heading:"Babysim & Simskola i centrala Malmö",
@@ -86,10 +109,20 @@ export function reviewedVenueGeometry(html,id) {
   validateArticle(html,r);
   return {length:r.length,...(r.depth&&{depth:r.depth}),...(r.lanes&&{lanes:r.lanes})};
 }
+export function tanumstrandGeometryRoute(f,s){
+  const r=rules.get("stora-bla-tanumstrand");
+  return f.id==="stora-bla-tanumstrand"&&f.name===r.facilityName&&f.operator===r.operator&&f.municipalityCode===r.municipalityCode&&
+    s.id===f.id&&s.website===r.website&&s.address===r.address&&s.environment==="indoor"&&s.pools?.length===1&&
+    s.pools[0].name===r.name&&s.pools[0].kind===r.kind&&(s.pools[0].quantity??1)===1?r.url:undefined;
+}
 export async function collectReviewedVenueGeometry(facility,previous,stamp,fetchOfficial,trySource){
   const r=rules.get(facility.id);
-  if(!r||facility.sections.length!==1)return facility;
-  const s=facility.sections[0];
+  if(!r||!r.multiSection&&facility.sections.length!==1)return facility;
+  if(r.multiSection&&(facility.name!==r.facilityName||facility.operator!==r.operator||facility.municipalityCode!==r.municipalityCode))return facility;
+  const matches=facility.sections.filter(s=>s.id===facility.id);
+  if(matches.length!==1)return facility;
+  const s=matches[0];
+  if(r.multiSection&&!tanumstrandGeometryRoute(facility,s))return facility;
   if(s.id!==facility.id||s.website!==r.website||s.address!==r.address||s.pools?.length!==1)return facility;
   const match=p=>p?.name===r.name&&(p.kind===r.kind||facility.id==="billesholms-simhall"&&p.kind===undefined)&&(p.quantity??1)===1;
   const pool=s.pools[0];
@@ -116,5 +149,5 @@ export async function collectReviewedVenueGeometry(facility,previous,stamp,fetch
   for(const l of [{title:"Bassängmått – verifierad uppgift",url:r.url},...(r.corroboration?[{title:"Kompletterande information om anläggningen",url:r.corroboration}]:[]),
     ...(r.confirmations??[]).map(c=>({title:"Kompletterande information om bassängens renovering",url:c.url}))])
     if(!links.some(x=>x.url===l.url))links.push(l);
-  return {...facility,sections:[{...s,pools:[measured],sources:{...s.sources,poolMeasurements:source},visit:{...visit,links}}]};
+  return {...facility,sections:facility.sections.map(v=>v===s?{...s,pools:[measured],sources:{...s.sources,poolMeasurements:source},visit:{...visit,links}}:v)};
 }

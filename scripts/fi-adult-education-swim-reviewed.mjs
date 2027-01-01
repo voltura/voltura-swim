@@ -80,4 +80,20 @@ export const adultEducationSwimReviews = [
     proof:"Tampereen uintikeskus, Vauvauinti la klo 8:00 Tampereen uintikeskus, Joukahaisenkatu 7    2027-01-16 2027-05-22 2026-2027 2026-08-01 2027-07-31 Kevätlukukausi 2027-01-16 2027-05-22 6 08:00 08:30",
     guidance:"Tampereen kaupungin ohjattu vauvauinti Tampereen uintikeskuksessa, lauantain klo 8–8.30 ryhmän julkaistu kurssijakso 16.1.–22.5.2027. Vauva vähintään 3 kk ja 5 kg. Tarkista ilmoittautuminen, mahdolliset vapaat paikat, maksu ja tarkat päivät kaupungilta. Ei yleisöuintiaika.",
   },
+  {
+    market:"fi",facilityId:"fi-harjavallan-uimahalli",sectionId:"fi-harjavallan-uimahalli",key:"sauna",
+    destination:["Harjavallan uimahalli","Harjavalta","079","Harjavallan uimahalli","Yhdyskatu 2, 29200 Harjavalta","indoor",false],
+    website:"https://www.harjavalta.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-uimahalli/",
+    // The active municipal adult-education programme explicitly confirms sauna
+    // use after the pool session. The city's earlier event also independently
+    // identifies sauna facilities in this same swimming hall:
+    // https://www.harjavalta.fi/harjavallan-liikunta-ja-uimahalli-perheellesi-yksityiskayttoon-illaksi/
+    // The current source establishes physical sauna availability for course
+    // visitors only, not a public sauna-only price or separate opening hours.
+    url:adultEducationCourseUrl("sataopisto.opistopalvelut.fi-13425"),
+    checkedAt:"2027-01-01T06:22:36.206Z",validTo:"2027-03-13",
+    digest:"bbbc5ff9420d9c181816eb862ebfe59ee9b2a02e8233d9803d97a944a625acc6",
+    proof:"Allasajan jälkeen saa jäädä rauhassa saunomaan ja peseytymään.",
+    guidance:"Sataopiston kevään 2027 vauvauintiryhmän kuvauksessa vahvistetaan saunominen allasajan jälkeen Harjavallan liikunta- ja uimahallissa. Saunan erillisiä yleisövuoroja tai pääsymaksua ei ole tässä lähteessä ilmoitettu.",
+  },
 ];

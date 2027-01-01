@@ -7,7 +7,16 @@ const stodeDirectory="https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion
 const centralPrice="https://www.medley.se/centralbadet/priser/";
 const centralVenue="https://www.medley.se/centralbadet/utomhusbad/";
 const centralTown="https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/badplatser";
+const storsjoTown="https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html";
+const storsjoVenue="https://www.storsjobadet.se/upplev/sommarbadet/";
+const storsjoPrice="https://www.storsjobadet.se/priser-oppettider/";
 const specs={
+  "storsjobadet-sommarbad":{
+    facility:"storsjobadet",venue:storsjoVenue,url:storsjoPrice,name:"Storsjöbadet",
+    proof:["Umgås hela dagen med kompisarna eller familjen på vårt sommarbad.","Utomhusbadet öppnar när sommarlovet börjar och stänger när det är slut."],
+    rows:["Barn 0 – 2 år (inkl.badblöja)","Barn 3 – 11 år","Ungdom 12 – 17 år","Vuxen","Familj 1+1","Familj 2+1"],
+    terms:["Storsjöbadets publicerade gemensamma engångsentré; kommunen beskriver utomhusbadet som en del av anläggningen och prislistan gäller alla som går in i anläggningen. Ingen separat sommarbadstaxa anges; kontrollera pris och öppettider inför sommarsäsongen."],
+  },
   "medley-centralbadet-utomhusbad":{
     facility:"medley-centralbadet",venue:centralVenue,url:centralPrice,name:"Centralbadet",
     proof:["Njut av Centralbadets alla utomhusbassänger och aktiviteter för hela familjen."],
@@ -60,6 +69,29 @@ export async function collectCommonSeasonalOutdoorAdmission(rule,read){
   }
   if(!canonicalAt(a,s.url)||!canonicalAt(b,s.venue)||!s.proof.every(p=>normal(b("body").text()).includes(p))||
     !b("a[href]").toArray().some(e=>{try{return new URL(b(e).attr("href"),s.venue).href===s.url}catch{return false}}))throw Error("Missing named common bath seasonal scope");
+  if(s.facility==="storsjobadet"){
+    const town=load(await read(storsjoTown)), heading=named(town,"h2","Storsjöbadet"), scope=heading.closest(".lp-collapsable-container");
+    if(named(b,"h1","Solbad och fika med vännerna").length!==1||named(a,"h1","Priser & öppettider").length!==1||
+      !canonicalAt(town,storsjoTown)||named(town,"h1","Badhus").length!==1||heading.length!==1||scope.length!==1||
+      !normal(scope.text()).includes("utomhusbad, bubbelpooler, relaxavdelning och gym.")||
+      !scope.find("a[href]").toArray().some(e=>town(e).attr("href")==="https://www.storsjobadet.se/")||
+      named(a,"p","Alla som går in i anläggningen betalar entré.").length!==1)throw Error("Missing Storsjöbadet current whole-facility scope");
+    const priceHeading=named(a,"h3","Priser"), tables=priceHeading.nextAll("figure").find("table");
+    const table=tables.filter((_,e)=>normal(a(e).find("tr").first().children("th,td").first().text())==="Engångentré");
+    const tableNames=tables.toArray().map(e=>normal(a(e).find("tr").first().children("th,td").first().text()));
+    if(priceHeading.length!==1||tableNames.join("|")!=="Engångentré|Värdekort 12 ggr|Abonnemang"||table.length!==1||
+      priceHeading.nextAll("h2,h3,h4").length||
+      priceHeading.nextAll("p").toArray().some(e=>/\b(?:pris|taxa|entréavgift)\b.{0,30}\b(?:2026|utomhusbad|sommarbad)\b/iu.test(normal(a(e).text()))))
+      throw Error("Missing Storsjöbadet single-visit table or separate seasonal tariff");
+    const rows=table.find("tr").toArray().map(r=>a(r).children("th,td").toArray().map(e=>normal(a(e).text())));
+    if(rows[0]?.join("|")!=="Engångentré|Pris")throw Error("Unexpected Storsjöbadet single-visit heading");
+    const prices=s.rows.map(label=>{
+      const matches=rows.filter(r=>r[0]===label);
+      if(matches.length!==1||matches[0].length!==2||!/^\d+:-$/u.test(matches[0][1]))throw Error("Missing Storsjöbadet single-visit fare");
+      return label+" – "+matches[0][1];
+    });
+    return {prices,terms:[...s.terms]};
+  }
   if(s.facility==="medley-centralbadet"){
     const town=load(await read(centralTown)), namedTown=named(town,"h3","Centralbadet, Medley").closest(".hiq-collapse");
     if(named(b,"h1","Utomhusbad på Centralbadet i Norrköping").length!==1||named(a,"h1","Priser Centralbadet").length!==1||namedTown.length!==1||

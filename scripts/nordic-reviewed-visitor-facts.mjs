@@ -1,3 +1,4 @@
+import {applySuldalBookingObservation} from "./norwegian-suldal-booking-ticket.mjs";
 import {bskSeasonUrl,bskSeasonDigest} from "./danish-bsk-baby-source.mjs";
 import {applyForestBookingObservation} from "./forest-lagoon-booking-ticket.mjs";
 import { federationCoursePages } from "./norwegian-federation-courses.mjs";
@@ -33,6 +34,7 @@ export const nordicVisitorReviews = Map.groupBy([...danishVisitorReviews, ...dan
 export function applyNordicVisitorReview(market, facility, section, entry, checkedAt) {
   let changed = applyNordicPoolReview(market, facility, section, entry, checkedAt);
   if(market==="is"&&applyForestBookingObservation(facility,section,entry,checkedAt))changed=true;
+  if(market==="no"&&applySuldalBookingObservation(facility,section,entry,checkedAt))changed=true;
   if (recoverSkeidalaugTemperature(market, facility, section, entry, checkedAt)) changed = true;
   if (retireExpiredIcelandicPriceNotes(market, facility, section, entry, checkedAt)) changed = true;
   if (applyKlausturHotTubNotice(market, facility, section, entry, checkedAt)) changed = true;
@@ -140,8 +142,12 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         review.url==="https://www.comwell.com/hoteller/comwell-hotel-borupgaard/spa"&&
         review.digest==="554224512d87733ce6f526773586aa5fe69eb4ad21895170f5286f8f2ad9d81b"&&
         courseEnd==="2027-01-24"&&review.until==="2027-01-24T23:00:00Z"&&key==="classes";
+      const oebroFofWitness=review.sectionId==="dk-oebro-hallen-kurbad"&&
+        review.url==="https://aftenskole.nu/Koebenhavn/Hold/Varmtvandstraening"&&review.fofRelaxCourse===true&&
+        review.digest==="3ffa984a14370a94e2a8d8d1fc041e9fed5d382b0d0a4668733e0f9efe08dac2"&&
+        courseEnd==="2027-02-01"&&review.until==="2027-02-01T23:00:00Z"&&key==="classes";
       if(!available||!proof||!["classes","babysim"].includes(key)||review.sectionId!==section.id||
-          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness&&!frisinnWitness&&!borupgaardWitness)||
+          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness&&!frisinnWitness&&!borupgaardWitness&&!oebroFofWitness)||
           !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd)||!Number.isFinite(Date.parse(courseEnd))||
           !Number.isFinite(timestamp)||timestamp<Date.parse(review.checkedAt)||
           new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(timestamp))>courseEnd||

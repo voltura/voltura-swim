@@ -2495,6 +2495,17 @@
       "requiredPriceRows": 3,
       "priceRows": "^Entré, dagbiljett",
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.katrineholm.se/download/18.17038c8a1a235896d297cb5c/1796918221961/Hyror%20och%20avgifter%20i%20kommunens%20lokaler%20och%20fritidsanl%C3%A4ggningar,%20KF%202026-11-16,%20%C2%A7%20132.pdf#page=4",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "duveholmshallens-simhall",
+      "heading": "Duveholmshallen, entré simhallen",
+      "requiredPriceRows": 3,
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "eddahallen": [
@@ -10467,6 +10478,15 @@
       "selector": "table:has(tr:first-child :contains('Engångentré'))",
       "rows": "tr",
       "terms": "^(?:Röd avgång|Vuxen\\+|Ungdom\\+).*"
+    }
+  ],
+  "storsjobadet-sommarbad": [
+    {
+      "url": "https://www.storsjobadet.se/priser-oppettider/",
+      "title": "Storsjöbadet – gemensam engångsentré, utomhus under sommarsäsongen",
+      "format": "commonSeasonalOutdoorDay",
+      "seasonalOutdoorVenue": "storsjobadet-sommarbad",
+      "requiredPriceRows": 6
     }
   ],
   "storsjohallen-aquarena": [

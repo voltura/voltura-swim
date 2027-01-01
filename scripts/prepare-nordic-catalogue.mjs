@@ -319,7 +319,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           break;
         }
         if (verified) {
-          applyVerifiedNorwegianTariff(section, tariffs, checkedAt);
+          applyVerifiedNorwegianTariff(section, tariffs, checkedAt, verified);
           candidate.facilities[index] = structuredClone(facility);
           candidate.generatedAt = checkedAt;
         }

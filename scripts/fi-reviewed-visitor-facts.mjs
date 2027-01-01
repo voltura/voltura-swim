@@ -3,6 +3,35 @@
 import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 
 export const finnishVisitorReviews = [
+  { section: "fi-rautalammin-uimahalli", name: "Rautalammin uimahalli", code: "686",
+    environment: "indoor", address: "Koulutie 14, 77700 Rautalampi",
+    website: "https://api.lipas.fi/v1/sports-places/508202",
+    entries: [
+      // 2 Dec committee's decision was conditional on the council not
+      // modifying the pool budget. The 15 Dec adopted budget enumerates
+      // its amendments; no amendment to the swimming hall is recorded:
+      // https://rautalampi.cloudnc.fi/fi-FI/Toimielimet/Kunnanvaltuusto/Kokous_15122026/Talousarvio_vuodelle_2027_ja_taloussuunn(39366)
+      // Keep this advance season guidance separate from explicit daily
+      // public hours and exact exceptions, which require current timetables.
+      { url: "https://rautalampi.cloudnc.fi/fi-FI/Toimielimet/Hyvinvointilautakunta/Kokous_2122026/Uimahallin_aukiolo_kevaalla_2027_seka_ka(39333)",
+        checkedAt: "2027-01-01T06:33:29.693Z",
+        digest: "69dd8ad47c44ba3205636e6b3b831b7b30dc8fc9cab0c471fb8a8edfb877f25e",
+        plannedNotice: { from: "2027-05-15", to: "2027-08-31",
+          text: "Kunnan julkaistujen päätösten mukaan kevätkausi päättyy 14.5.2027 ja seuraava kausi on 1.9.2027–12.5.2028. Tarkista yksittäiset uintivuorot ja poikkeukset uimahallilta." } },
+    ] },
+  { section: "fi-saunaravintola-kaihu-mikkeli", name: "Saunaravintola Kaihu", code: "491",
+    environment: "mixed", address: "Pursialankatu 5, 50100 Mikkeli",
+    website: "https://mikkelipuisto.fi/saunaravintola-kaihu/",
+    entries: [
+      // Kaihu's own calendar lists exactly five 2027 sauna-yoga sessions;
+      // its homepage independently names the same dates.
+      { url: "https://mikkelipuisto.fi/tapahtuma/saunajooga-kaihulla/", checkedAt: "2027-01-01T06:27:06.982Z",
+        digest: "91caf020787c650ff317c4abe4967c6e2b003e529302943a170c935486ff3c4c",
+        sectionId: "fi-saunaravintola-kaihu-mikkeli", courseValidTo: "2027-05-29",
+        amenities: { classes: true },
+        classGuidance: "Saunajoogaa Kaihulla lauantaisin 30.1., 27.2., 27.3., 24.4. ja 29.5.2027 klo 11–11.45. Hinta 20 €/hlö, paikat varattava etukäteen soittamalla; tarkista saatavuus. Joogan jälkeen voi saunoa ja vilvoitella klo 13 asti. Ei tavallinen saunavuoro." },
+    ] },
+
   { section: "fi-usva-spa-helsinki", name: "USVA Spa by Terhen", code: "091",
     environment: "indoor", address: "Mannerheimintie 5, 00100 Helsinki",
     website: "https://usvaspa.fi/",
@@ -92,6 +121,14 @@ export const finnishVisitorReviews = [
           { name: "Opetusallas", kind: "teaching", add: true },
           { name: "Terapia-allas", kind: "therapy", add: true, temperatureMinimum: 30 },
         ] },
+      // The local respiratory-health association advertises this exact
+      // public paid class at the campus pool, expressly for nonmembers too.
+      // It is a separately arranged group, not restored public swimming.
+      { url: "https://www.hengitysyhdistys.fi/jarviseutu/", checkedAt: "2027-01-01T06:25:38.075Z",
+        digest: "86d15a87d8d96ef100f606e775b15ba1bd75fdcaac52435fd680a4e0819a943f",
+        sectionId: "fi-lehtimaen-opiston-uimahalli", courseValidTo: "2027-04-06",
+        amenities: { classes: true },
+        classGuidance: "Järviseudun Hengitysyhdistyksen ohjattu allasjumppa Lehtimäen Opiston uimahallissa tiistaisin klo 17–18 kevätkaudella 12.1.–6.4.2027. Myös ei-jäsenille 8 €/kerta (jäsenille 6 €); varmista osallistumisen ehdot ja tarkat päivät yhdistykseltä. Ei yleisöuintiaika." },
     ] },
 
   { section: "fi-saunatemppeli-tampere", name: "Saunatemppeli", code: "837",
@@ -2378,6 +2415,14 @@ export const finnishVisitorReviews = [
         note: "Monitoimiallasta voi käyttää vesijumppien ja uimakoulujen välissä myös varauskyltin ollessa esillä. Poistu altaasta ohjauksen alkaessa.",
         classGuidance: "Hydrohex-jumppanäyttö on asiakkaiden käytössä koko päivän.",
         amenities: { classes: true } },
+      // Current homepage still lists the 9 Dec notice, not its separate
+      // 2024 incident. Recheck the homepage (the archived dated article
+      // alone would not demonstrate that the announcement is still shown).
+      // https://www.rajamaen-uh.fi/naisten-hoyrysauna-toistaiseksi-pois-kaytosta-2/
+      { url:"https://www.rajamaen-uh.fi/", checkedAt:"2027-01-01T06:40:07.110Z",
+        digest:"1e212f078eb3ffac25d6009a2bb5f67162b2e379ec73f45329f5bee83fe70ee0",
+        plannedNotice:{from:"2026-12-09", ongoing:true,
+          text:"Uimahallin 9.12.2026 julkaistu ja 1.1.2027 edelleen etusivulla näkyvä tiedote: naisten höyrysauna on teknisen vian vuoksi toistaiseksi pois käytöstä. Tarkista korjauksen tilanne uimahallilta. Tiedote koskee vain naisten höyrysaunaa."} },
     ] },
   { section: "fi-rantakylan-uimahalli", name: "Rantakylän uimahalli",
     code: "167", environment: "indoor", address: "Pataluodonkatu 2, 80160 JOENSUU",

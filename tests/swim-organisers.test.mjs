@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { swimOrganiserCollector, swimOrganiserPages } from "../scripts/swim-organisers.mjs";
 import { swimOrganiserReviews } from "../scripts/swim-organisers-reviewed.mjs";
 import { swimOrganiserArticle } from "../scripts/swim-organisers-source.mjs";
+import { isAdultEducationCourse } from "../scripts/fi-adult-education-swim.mjs";
 import { documentedAmenity, sectionAmenity } from "../src/model.ts";
 
 const url = "https://school.example/course";
@@ -140,7 +141,23 @@ test("reviewed course data has one source per section and field, scoped to an ap
     const token = [market, sectionId, key].join("/");
     assert.ok(!typed.has(token), token);
     typed.add(token);
-    assert.ok(["classes", "babysim"].includes(key));
+    if (key === "sauna") {
+      // Only a Finnish live adult-education swimming course can document
+      // its explicitly described, separately scoped sauna access here.
+      // Require matching baby-swim primary course proof and identical
+      // destination, source digest and expiry, not a generic amenity key.
+      assert.equal(market,"fi");
+      assert.equal(review.available ?? true,true);
+      assert.ok(isAdultEducationCourse(review.url));
+      assert.ok(limit);
+      assert.match(review.proof,/saunomaan/u);
+      const course=swimOrganiserReviews.find(r=>r.market===market && r.sectionId===sectionId &&
+        r.key==="babysim" && r.url===review.url);
+      assert.ok(course,token);
+      assert.equal(review.digest,course.digest);
+      assert.equal(review.validTo,course.validTo);
+      assert.deepEqual(review.destination,course.destination);
+    } else assert.ok(["classes", "babysim"].includes(key));
     assert.match(review.digest, /^[a-f0-9]{64}$/u);
     assert.match(review.url, /^https:\/\//u);
     assert.ok(review.proof.trim());

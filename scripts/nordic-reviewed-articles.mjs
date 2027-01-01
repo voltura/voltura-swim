@@ -1,4 +1,7 @@
+import {ado2027TariffUrl,readAdo2027Tariff} from "./norwegian-ado-2027-tariff.mjs";
+import {lillesandBookupUrl,readLillesandBookup} from "./norwegian-lillesand-bookup.mjs";
 import {knapstadBookupUrl,readKnapstadBookup} from "./norwegian-knapstad-bookup.mjs";
+import {oebroFofPortalUrl,readOebroFofCourses} from "./danish-fof-relax-source.mjs";
 import {roxDaypassUrl,readRoxDaypass} from "./danish-rox-daypass-source.mjs";
 import {humlehoejTowerUrl,readHumlehoejTower,fredericiaTowerPhoto,readFredericiaTower} from "./danish-diving-photo-source.mjs";
 import {danishFoodCafeUrls,readDanishFoodCafe,dragoerCafeUrl,readDragoerCafe} from "./danish-food-cafe-source.mjs";
@@ -74,10 +77,13 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.url===saebyTariffUrl&&rule.saebyPosters===true)page.readDocument=readSaebyTariff;
     if(rule.url===bskSeasonUrl&&rule.bskSeasonPoster===true)page.readDocument=readBskSeason;
     if(rule.knapstadBookup===true&&rule.url===knapstadBookupUrl)page.readDocument=readKnapstadBookup;
+    if(rule.lillesandBookup===true&&rule.url===lillesandBookupUrl)page.readDocument=readLillesandBookup;
+    if(rule.ado2027Tariff===true&&rule.url===ado2027TariffUrl)page.readDocument=readAdo2027Tariff;
     if(rule.humlehoejTowerPhoto===true&&rule.url===humlehoejTowerUrl)page.readDocument=readHumlehoejTower;
     if(rule.fredericiaTowerPhoto===true&&rule.url===fredericiaTowerPhoto)page.readDocument=readFredericiaTower;
     if(rule.roxDaypassCalendar===true&&rule.url===roxDaypassUrl)page.readDocument=readRoxDaypass;
     if(rule.dragoerCafe===true&&rule.url===dragoerCafeUrl)page.readDocument=readDragoerCafe;
+    if(rule.fofRelaxCourse===true&&rule.url===oebroFofPortalUrl)page.readDocument=readOebroFofCourses;
     if(rule.foodCafeRegistration===true&&danishFoodCafeUrls.includes(rule.url))page.readDocument=readDanishFoodCafe;
     if(rule.url===vorbasseTariffUrl&&rule.vorbassePoster===true)page.readDocument=readVorbasseTariff;
     if(rule.url===sauna85TariffUrl&&rule.cssTariff===true)page.readDocument=readSauna85Tariff;

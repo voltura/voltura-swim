@@ -1,3 +1,5 @@
+import { tanumstrandGeometryRoute } from "./swedish-venue-geometry-followup.mjs";
+import { campingMemberPoolRoute } from "./swedish-camping-member-pool.mjs";
 import { ornskoldsvikProgrammeRoute } from "./swedish-ornskoldsvik-programmes.mjs";
 import admissions from "../data/admission-sources.json" with { type: "json" };
 import accessibility from "../data/accessibility-sources.json" with { type: "json" };
@@ -46,6 +48,10 @@ export async function collectionRoutes(catalogue, now, refresh) {
       for (const page of swedishAmenityPages(f, s, today)) {
         plan(s.id, "filters", "swedishAmenities", page.url, page.keys);
       }
+      const tanumPool=tanumstrandGeometryRoute(f,s);
+      if(tanumPool)plan(s.id,"dimensions","tanumstrandPoolGeometry",tanumPool);
+      const campingPool=campingMemberPoolRoute(f,s);
+      if(campingPool)plan(s.id,"dimensions","campingMemberPool",campingPool);
       const programme = ornskoldsvikProgrammeRoute(f,s);
       if(programme) plan(s.id,"filters","ornskoldsvikPublicProgramme",programme.url,programme.keys);
       const v = registered.get(s.id);

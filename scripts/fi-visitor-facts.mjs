@@ -90,10 +90,13 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
   // prove that any day is closed. No closure or amenity outage is inferred.
   // Keep another source's notices and any superseding report intact.
   if (entry.plannedNotice && Array.isArray(section.notices) &&
-      checkedAt.slice(0, 10) <= entry.plannedNotice.to &&
+      (entry.plannedNotice.ongoing === true && entry.plannedNotice.from && entry.plannedNotice.to === undefined ||
+       checkedAt.slice(0, 10) <= entry.plannedNotice.to) &&
       !section.notices.some(n => n.url === entry.url)) {
-    const { from, to, text } = entry.plannedNotice;
-    section.notices.push({ from, to, text, url: entry.url });
+    const { from, to, text, ongoing } = entry.plannedNotice;
+    // An explicitly open-ended, scoped notice is not a closure of the
+    // section or global amenity; never invent an end date.
+    section.notices.push({ from, ...(to && { to }), ...(ongoing === true && { ongoing }), text, url: entry.url });
     changed = true;
   }
   for (const [key, available] of Object.entries(entry.amenities ?? {})) {

@@ -11,6 +11,21 @@ const cafes=new Map([
   [registry+"/575609",{id:575609,name:"Cafe Vestbad",address:"Nykær 26",postcode:"2605",city:"Brøndby"}],
   [registry+"/645374",{id:645374,name:"Østervrå hallens Cafeteria",address:"Bredgade 6",postcode:"9750",city:"Østervrå",license:true}],
   [registry+"/714803",{id:714803,name:"Taastrup Svømmehal",address:"Parkvej 78",postcode:"2630",city:"Taastrup",club:true}],
+  [registry+"/1358786",{id:1358786,name:"Valbyhallen Cafe og catering",address:"Julius Andersens Vej 1A",postcode:"2450",city:"København SV",corroboration:[
+    {url:"https://bistro-vh.dk/",digest:"bef8ecdb93363b12a3a76b8b99723109fc49b3e489f367138595315616d9d447",proofs:[
+      "Velkommen til Bistroen i Valby Hallen. Vi tilbyder en sund og varieret menu med gode smagsoplevelser",
+      "Vi tilbyder en sund og varieret menu med gode smagsoplevelser, serveret i hyggelige og afslappede omgivelser.",
+      "Åbningstider Mandag Tirsdag Onsdag Torsdag Fredag Lørdag Søndag",
+      "Se vores rapport hos Fødevarestyrelsen https://www.findsmiley.dk/1358786"]},
+  ]}],
+  [registry+"/1406770",{id:1406770,name:"Ajax Københavns Cafeteria",address:"Enghavevej 90",postcode:"2450",city:"København SV",corroboration:[
+    {url:"https://kulturogfritidv.kk.dk/husene-i-kultur-og-fritid-v/bavnehoej-idraetsanlaeg/om-os/banebooking/baneoversigt",digest:"fcac381ea9e21140ab1bfd66021cf19663e3d975394dbc04c56e571a8e8c1617",proofs:[
+      "A = Bavnehøj Hallen B = Bavnehøj Friluftsbad",
+      "Hovedindgangen til Bavnehøj Idrætsanlæg og Friluftsbad finder du på Enghavevej 90. Fra hovedindgangen kommer du direkte ind i foyeren"]},
+    {url:"https://lykkeliga.dk/event/jul-paa-vesterbro-koebenhavn-2027/",digest:"b58d857a8ef89ec3a554f86e30a91d618f9103bafd4ea7ee97b29d0b7b3b51fb",proofs:[
+      "Og Bavnehøj Hallens cafeteria står klar med en dejlig julemenu til de julesultne",
+      "19 december, 2026Klokken: 10:00 - 14:30Sted: Bavnehøj HallenAdresse: Enghavevej 90, København Arrangeret af: Ajax Happy Kidz"]},
+  ]}],
 ]);
 export const danishFoodCafeUrls=[...cafes.keys()];
 
@@ -103,6 +118,15 @@ export async function readDanishFoodCafe(url,fetchImpl=fetch){
     if(fingerprint.digest!=="0269dd3ac6f8d7288a3088b794a5f95ae8979cd92c18324510f5fd4d71016389"||
         !fingerprint.text.includes(witness))throw Error("Taastrup staff cafe proof changed");
     projection.clubCafe=witness;
+  }
+  if(c.corroboration){
+    projection.corroboration=[];
+    for(const witness of c.corroboration){
+      const fingerprint=reviewedArticleFingerprint(await strictRead(witness.url,"html","text/html",fetchImpl),witness.url);
+      if(fingerprint.digest!==witness.digest||!witness.proofs.every(proof=>fingerprint.text.includes(proof)))
+        throw Error("Registered cafe corroboration changed");
+      projection.corroboration.push({url:witness.url,proofs:witness.proofs});
+    }
   }
   return Buffer.from(JSON.stringify(projection));
 }

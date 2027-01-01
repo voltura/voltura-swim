@@ -1,5 +1,22 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+
+  // Oslo municipality's directly delivered existing-facility inventory
+  // (KVU bad Oslo vest, part 1, p. 8) explicitly records this private
+  // pool at 17 × 9 m. The current on-site course provider independently
+  // describes the same Torjusbakken 19 basin as approximately 17 × 9 m.
+  // Nominal structural dimensions only; the newer independent 29°C
+  // approximate water report retains its source, rather than the old
+  // municipal inventory's 28°C.
+  {sectionId:"no-montebello-bad-og-trim",website:"https://montebellobad.no/",
+    destination:["Montebello bad og trim","Montebello bad og trim","0301","Montebello bad og trim","Torjusbakken 19, 0378 Oslo","indoor",false],
+    url:"https://www.oslo.kommune.no/get-file/110117/a2102b4e75596f19708314a7914d2c44aabc14a7da2beb0b903eb32b91452687",
+    checkedAt:"2027-01-01T06:33:32.920Z",digest:"c9744524d351fff81f17e2d2b9a29b49be6be94cb4b792923e5c3dd917212d1b",pdfPage:8,
+    geometryPriorSource:{url:"https://montebellobad.no/",checkedAt:"2026-12-12T12:02:45.860Z"},
+    geometryPrior:[{name:"Svømmebasseng",kind:"leisure"}],
+    pools:[{name:"Svømmebasseng",kind:"leisure",measuredLength:17,width:9,
+      proof:"Montebello bad og trim Ullern 28 grader 17m x 9m Privat"}]},
+
   // The municipality's public BookUp listing explicitly identifies the
   // same school/folkebad and one 12.5 x 10 m basin at approximately 28 C.
   // Universell utforming alone does not establish water-entry access.

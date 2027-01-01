@@ -1,3 +1,4 @@
+import {suldalBookingUrl,suldalTariffRoute,readSuldalBooking,applySuldalBookingTariff} from "./norwegian-suldal-booking-ticket.mjs";
 import { isNorefjellBathPair } from "./norwegian-norefjell-boseter.mjs";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
@@ -563,6 +564,7 @@ export function norwegianTariffFingerprint(facility, html, url = facility.sectio
 }
 
 export function norwegianTariffRoute(facility, now, plan) {
+  if(facility.id==="no-suldal-bad")return suldalTariffRoute(facility,now,plan);
   const section = facility.sections[0];
   const day = oslo.format(now);
   if (facility.id === "no-dalen-svommehall" && day < "2027-01-10") return;
@@ -602,7 +604,8 @@ export function norwegianTariffRoute(facility, now, plan) {
 
 // Called on the isolated draft only after every planned page and poster
 // matched. The ordinary route advances just the verification timestamp.
-export function applyVerifiedNorwegianTariff(section, urls, checkedAt) {
+export function applyVerifiedNorwegianTariff(section, urls, checkedAt, verified) {
+  if(urls[0]===suldalBookingUrl)return applySuldalBookingTariff(section,urls,checkedAt,verified);
   if (section.id === drammenCurrent.id && Date.parse(checkedAt) >= drammenCurrent.reviewed) {
     if (!isDeepStrictEqual(urls, [drammenCurrent.url]) ||
         ![drammenCurrent.previous, drammenCurrent.offer].some(offer => matchesDrammenOffer(section, offer)) ||
@@ -645,6 +648,7 @@ async function verifyPoster(poster, fetchImpl) {
 // Return false only on budget exhaustion. Source failures are isolated by
 // the caller, so they cannot suppress a successful hours or amenity check.
 export async function verifyNorwegianTariff(urls, page, fetchImpl, canStartSource, checkedAt = new Date().toISOString()) {
+  if(isDeepStrictEqual(urls,[suldalBookingUrl]))return readSuldalBooking(checkedAt,fetchImpl,canStartSource);
   for (const url of urls) {
     if (!canStartSource()) return false;
     const poster = posters[url];

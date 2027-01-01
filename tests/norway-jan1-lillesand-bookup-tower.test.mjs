@@ -1,0 +1,37 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {lillesandBookupUrl,lillesandPoolUrl,lillesandBookupSearch,projectLillesandTower,verifyLillesandMunicipalPages,readLillesandBookup} from "../scripts/norwegian-lillesand-bookup.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {nordicVisitorReviews,recordNordicVisitorFacts} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const id="no-lillesand-svommehall",at="2027-01-01T06:47:00Z",rule=nordicVisitorReviews.get(id).find(r=>r.lillesandBookup);
+const link="https://www.bookup.no/Utleie/#___/view:list/id:4312/part:/place:/q:lillesand/cids:/people:/r:52/mod:book";
+const directory='<html><head><title>Idrettsanlegg leie og treningstider - LILLESAND KOMMUNE</title></head><body><main><p>På <a href="'+link+'">nettsiden bookup.no Lenke til et annet nettsted.</a></p></main></body></html>';
+const venue='<html><head><title>Svømmehall - LILLESAND KOMMUNE</title></head><body><main><p>Lillesand kommunes svømmehall er en del av Møglestuhallen.</p><p>Hovedbassenget er 25m x 12,5m og holder en temperatur på ca 28 grader.</p><p>Kjøp av billett gir adgang til basseng og badstu i 1 time.</p></main></body></html>';
+const row={Id:4312,ClientId:38933,Title:"Møglestuhallen svømmehall",IsActive:true,Status:0,PrivateListed:false,DisablePublicDisplay:false,Address:{StreetAddress:"Møglestu",PostalCode:"4790",PostalArea:"LILLESAND"},Description:"Svømmehall med lite varmtvannsbassen og 25-meters basseng med 8 baner.<br/>3 meter stupetårn.<br/>1 meter sviktbrett."};
+const payload=(rows=[row])=>({IsValid:true,Status:"GetListByParams",Count:rows.length,RentObjects:rows});
+const projection={id:4312,clientId:38933,name:"Møglestuhallen svømmehall",address:"Møglestu, 4790 LILLESAND",tower:"3 meter stupetårn.",springboard:"1 meter sviktbrett."};
+test("Møglestu requires exact municipal rental crosswalk and distinct current tower, never merely a springboard",()=>{
+ assert.doesNotThrow(()=>verifyLillesandMunicipalPages(directory,venue));
+ for(const broken of [directory.replace("4312","4313"),directory.replace("<a href","<a hidden href"),directory.replace("bookup.no","other.invalid"),directory.replace("På ","")])assert.throws(()=>verifyLillesandMunicipalPages(broken,venue));
+ assert.throws(()=>verifyLillesandMunicipalPages(directory,venue.replaceAll("Møglestuhallen","Other school")));
+ assert.deepEqual(projectLillesandTower(payload()),projection);
+ for(const changed of [{...row,ClientId:1},{...row,PrivateListed:true},{...row,DisablePublicDisplay:true},{...row,Address:{...row.Address,PostalCode:"4780"}},{...row,Description:row.Description.replace("3 meter stupetårn.","3 meter sviktbrett.")},{...row,Description:row.Description.replace("3 meter stupetårn.","<s>3 meter stupetårn.</s>")},{...row,Description:row.Description+"<br/>3 meter stupetårn."}])assert.throws(()=>projectLillesandTower(payload([changed])));
+ assert.throws(()=>projectLillesandTower(payload([row,row])));
+});
+test("Read only exact anonymous public routes; independently stronger proof and all other fields survive",async()=>{
+ const seen=[];const mock=async(input,opts)=>{const u=String(input);seen.push(u);assert.equal(opts.method??"GET","GET");assert.equal(new Headers(opts.headers).has("cookie"),false);assert.equal(new Headers(opts.headers).has("authorization"),false);
+   const body=u===lillesandBookupSearch?JSON.stringify(payload([{...row,UnrelatedContact:"discard me"}])):u===lillesandBookupUrl?directory:venue;
+   const r=new Response(body,{status:200,headers:{"content-type":u===lillesandBookupSearch?"application/json":"text/html"}});Object.defineProperty(r,"url",{value:u});return r;};
+ const b=await readLillesandBookup(lillesandBookupUrl,mock);assert.deepEqual(JSON.parse(new TextDecoder().decode(b)),projection);
+ assert.deepEqual(seen,[lillesandBookupUrl,lillesandPoolUrl,lillesandBookupSearch]);
+ const c=structuredClone(catalogue),f=c.facilities.find(f=>f.id===id),s=f.sections[0],page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));assert.ok(page);
+ const before=structuredClone(s);applyNordicReviewedArticle(page,s,b,at);
+ assert.equal(s.amenities.divingTower.available,true);assert.match(s.amenities.divingTower.guidance,/fast plattform/);
+ assert.deepEqual(s.amenities.divingTower.source,{url:lillesandBookupUrl,checkedAt:at});assert.deepEqual(s.pools,before.pools);assert.deepEqual(s.admission,before.admission);validateMarketCatalogue("no",c,true);
+ assert.throws(()=>applyNordicReviewedArticle(page,structuredClone(before),new TextEncoder().encode(JSON.stringify({...projection,tower:"3 meter sviktbrett."})),at));
+ before.amenities.divingTower={available:false,source:{url:"https://independent.invalid",checkedAt:at}};
+ recordNordicVisitorFacts(before,rule,{url:rule.url,checkedAt:rule.checkedAt});assert.equal(before.amenities.divingTower.available,false);
+ if(process.env.VOLTURA_LIVE_NORWAY)assert.deepEqual(JSON.parse(new TextDecoder().decode(await readLillesandBookup(lillesandBookupUrl))),projection);
+});
