@@ -17,6 +17,36 @@ const austevoll="https://www.austevollbadet.no/";
 const austratt="https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall";
 const rows=[
   ...kvinnheradAbsenceRows,
+  // Independent current hotel partner confirms the three ordinary
+  // conventional pools at Hardangerbadet (native23:20:11.389Z
+  // 08d5bccf5499d6bf7051cdc18a53c00aa3411c33ebabb3857eb826604999dcf0).
+  // Current owner bath article identifies the same three (native
+  // 23:20:06.869Z b7734ae40283e9d67d80f49232b5f333d14e04f1dd0e468a3f10520ef4571848).
+  // Preserve the operator's current nominal temperatures and dimensions;
+  // the hotel partner's older values are not independent replacements.
+  {sectionId:"no-hardangerbadet",website:"https://www.hardangerbadet.no/",
+    destination:["Hardangerbadet","Hardangerbadet","4622","Hardangerbadet","Hardangerfjordvegen 615, 5610 Øystese","indoor",false],
+    url:"https://www.hardangerbadet.no/om-hardangerbadet/hardangerbadet-eigedom/",
+    checkedAt:"2027-01-01T23:20:06.968Z",digest:"1a2c4e7d557df2ddde32baafb18afe90f8ab38c2a624308dd77de97e8519e059",
+    proof:"Symjeanlegget, med 25 metersbasseng, familiebasseng og terapibasseng, er kjerna i anlegget.",
+    basinSource:"https://www.hardangerbadet.no/ta-deg-eit-hardangerbad/",
+    basins:[["Treningsbasseng","lap",25,28],["Familiebasseng","leisure",undefined,29],["Terapi- og opplæringsbasseng","teaching",12.5,33,"temperatureApproximate"]],
+    guidance:"Hardangerbadet og eigedomsselskapet beskriver tre ordinære basseng: treningsbasseng, familiebasseng og terapi- og opplæringsbasseng. Det tilknyttede hotellet bekrefter dette. Eget varmt boblekar eller boblebasseng er ikke en del av det dokumenterte ordinære anlegget. Plaskekulp, motstrømskanal og sklieutløp er egne attraksjoner, ikke et dokumentert boblekar. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+  // The actual ordinary municipal pool inventory retains the same two
+  // named 25m and 12.5m basins, with active public hours corroborated
+  // January 1. Two independent whole-built-project inventories:
+  // native23:21:25.681Z 46bcaa71f0e9543df8243fc68464f1c0785694a8c30ff5fac8d70790c210a6b9
+  // https://www.godeidrettsanlegg.no/forbildeanlegg/holmen-svommehall
+  // and native23:21:25.913Z b7149eca13435bcdb3eb87a5b764f8b70cc902b3fa4daa8cf0b78e59286f3c19
+  // https://www.futurebuilt.no/forbildeprosjekter/holmen-svoemmehall.
+  // Engineering consultant independently explicitly confirms two pools.
+  {sectionId:"no-holmen-svommehall",website:"https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/",
+    destination:["Holmen svømmehall","Asker kommune","3203","Holmen svømmehall","Devikveien 6, 1394 Nesbru","indoor",false],
+    url:"https://opvc.no/holmen-svommehall/",checkedAt:"2027-01-01T23:21:26.251Z",digest:"46b84c4ec10b32739bc4cca546fc23cb8e6116cdf010e878c905b6f647df5ece",
+    proof:"Holmen svømmehall er et moderne svømmeanlegg med to bassenger",
+    basinSource:"https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/fakta-om-holmen-svommehall/",
+    basins:[["Hovedbasseng","lap",25,[27.5,27.5]],["Varmtvannsbasseng","leisure",12.5,34,"temperatureApproximate"]],
+    guidance:"Asker kommune og de komplette ferdigstilte anleggsbeskrivelsene dokumenterer to ordinære basseng i Holmen svømmehall: 25-meters hovedbasseng og eget 12,5-meters varmtvannsbasseng. Eget varmt boblekar eller boblebasseng er ikke en del av det dokumenterte ordinære anlegget. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
   // Ordinary public waterpark exact full owner attraction inventory,
   // native23:17:22.216Z 50d2da2e5189b1b98ac0aadfdba1a7a09cdf7584b287e249ed28e646386a5e00:
   // 25m/30°C and child34°C with integrated massage shower/fountain.
@@ -828,7 +858,9 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
   const stord=pin?.sectionId==="no-stord-svommehall";
   const nesodden=pin?.sectionId==="no-nesodden-folkebad";
   const tysvaer=pin?.sectionId==="no-tysvaertunet-badeanlegg";
-  const currentReceipt=tysvaer||nesodden||fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord||rakkestad||undarheim||stavanger||fjordline;
+  const hardanger=pin?.sectionId==="no-hardangerbadet";
+  const holmen=pin?.sectionId==="no-holmen-svommehall";
+  const currentReceipt=hardanger||holmen||tysvaer||nesodden||fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord||rakkestad||undarheim||stavanger||fjordline;
   const validReceipt=(receipt,url)=>receipt?.url===url&&Number.isFinite(Date.parse(receipt.checkedAt))&&
     Date.parse(receipt.checkedAt)<=Date.parse(evaluatedAt);
   const hokksundLap=section.pools?.[0],hokksundFacts=section.sources?.facts;
@@ -893,6 +925,12 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
         ...(name==="Konkurransebasseng"?{lanes:8,lanesSource:pool.lanesSource}:{})};
       if(field!=="unknown"||!isDeepStrictEqual(pool,shape)||
         name==="Konkurransebasseng"&&!validReceipt(pool.lanesSource,pin.basinSource))return false;
+    }else if(hardanger||holmen){
+      const lap=name===(hardanger?"Treningsbasseng":"Hovedbasseng");
+      const exact={name,kind,...(length!==undefined?{length}:{}),[field]:temp,temperatureSource:pool.temperatureSource,
+        ...(lap?{lanes:hardanger?6:8,lanesSource:pool.lanesSource}:{})};
+      if(!isDeepStrictEqual(pool,exact)||!validReceipt(pool.temperatureSource,pin.basinSource)||
+        (lap&&!validReceipt(pool.lanesSource,pin.basinSource)))return false;
     }else if(nesodden||tysvaer){
       if(!isDeepStrictEqual(pool,{name,kind,...(length!==undefined?{length}:{}),temperature:temp,temperatureSource:pool.temperatureSource})||!validReceipt(pool.temperatureSource,pin.basinSource))return false;
     }else if(stinta||undarheim){
