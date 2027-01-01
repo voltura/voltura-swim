@@ -176,6 +176,58 @@ const rows=[
  "absent": [
   "hotTub"
  ]
+},
+ {
+ "sectionId": "dk-hornslet-svoemmehal",
+ "website": "https://hornsletif.dk/svoemning/svoemning-offentlig-adgang/",
+ "destination": [
+  "Hornslet Svømmehal",
+  "Hornslet IF",
+  "706",
+  "Hornslet Svømmehal",
+  "Ballesvej 6, 8543 Hornslet",
+  "indoor",
+  false
+ ],
+ "poolNames": [
+  "25 m bassin"
+ ],
+ "url": "https://www.syddjurs.dk/media/equhyklo/budgethaefte-2026-syddjurs-kommune.pdf",
+ "validTo": "2027-04-30",
+ "checkedAt": "2027-01-01T23:20:00Z",
+ "pages": [
+  [
+   "https://www.syddjurs.dk/oplev-syddjurs/sport-og-fritid/idraetsfaciliteter/svoemmehaller",
+   "ebe95af00a22f591d832ebcf42600bb0eda9b5e56810d84d797c0310db3be020"
+  ],
+  [
+   "https://hornsletif.dk/svoemning/svoemning-offentlig-adgang/",
+   "6fd380679325edec03f735880652978018588d5bea7c56a5a6477ede37962d00"
+  ],
+  [
+   "https://aabendagsorden.syddjurs.dk/meeting/attachment/72920",
+   "b96c56fb8cb81984ce89f0b1885181c8cd0ebbc5689ae52f4498c261fc533c2f",
+   null,
+   "pdf",
+   6997045
+  ],
+  [
+   "https://www.syddjurs.dk/media/equhyklo/budgethaefte-2026-syddjurs-kommune.pdf",
+   "849f6223b32ac93a29af4f0f5d577c7003b40b61b255c52a58fc99f7a7c505db",
+   null,
+   "pdf",
+   7484812
+  ]
+ ],
+ "amenities": {
+  "hotTub": "Kommunens helhedsplan fra 2024 dokumenterer den eksisterende svømmehal ved Hornslet Skole med ét 25-meterbassin og traditionel omklædning (s. 14). Kommunens aktuelle facilitetsbeskrivelse bekræfter udtrykkeligt, at hallen består af ét 25-meterbassin. Budget 2026 beskriver opgraderingen ved svømmehallen som gangareal ved hallen (s. 55); nye bassininstallationer er ikke denne ombygningsopgave. Den aktuelle forening bekræfter fortsat offentlig svømning i hallen."
+ },
+ "amenityGuidance": {
+  "hotTub": "Den dokumenterede almindelige svømmehal på Hornslet Skole består af ét 25-meterbassin og har ikke et særskilt varmt spabad. Den kommunale skoleombygning omfatter opgradering af gangarealet ved svømmehallen. Dette siger ikke noget om andre faciliteter eller om den aktuelle adgang under arbejdet."
+ },
+ "absent": [
+  "hotTub"
+ ]
 }
 ];
 // Exact composite proofs bind the complete ordinary physical scope, and do

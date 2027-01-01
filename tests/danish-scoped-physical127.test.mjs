@@ -22,7 +22,7 @@ test("Physical source readers reject wrong routes and fabricated matching snippe
 });
 test("One scoped physical answer only resolve exact section slots and expire",async()=>{
  for(const r of reviews){
-  const after=r.danishScopedPhysical127ValidTo==="2027-05-31"?"2027-06-01T12:00:00Z":"2027-07-01T12:00:00Z";
+  const after=r.danishScopedPhysical127ValidTo==="2027-04-30"?"2027-05-01T12:00:00Z":r.danishScopedPhysical127ValidTo==="2027-05-31"?"2027-06-01T12:00:00Z":"2027-07-01T12:00:00Z";
   const retained=seed.facilities.find(f=>f.id===(r.facilityId??r.sectionId)),f=structuredClone(retained),s=f.sections.find(s=>s.id===r.sectionId);
   const entry={facility:retained,section:retained.sections.find(s=>s.id===r.sectionId)},source={url:r.url,checkedAt:r.checkedAt};
   for(const key of Object.keys(r.amenities))s.amenities[key]={available:null};
