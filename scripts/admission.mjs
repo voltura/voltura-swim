@@ -5,6 +5,7 @@ import { collectSimrishamn2027Admission } from "./simrishamn-adopted-2027-admiss
 import { collectAllehallenOutdoorDay } from "./allehallen-outdoor-admission.mjs";
 import { load } from "cheerio";
 import { collectOsterasOutdoorDayAdmission, collectFagerstaOutdoorDayAdmission, cachedFagerstaOutdoorDayAdmission, collectGoteborgOutdoorDayAdmission, cachedGoteborgOutdoorDayAdmission, collectGoteborgCommonAdmission, cachedGoteborgCommonAdmission } from "./jan1-extension-current-admission.mjs";
+import { parseOxieAdmission } from "./oxie-current-admission.mjs";
 import { collectJan1CurrentPublicAdmission } from "./jan1-current-public-admission.mjs";
 import { parseAnsia2027Admission, parseSaby2027Admission, parseOrkelljungaHolidayOffer, collectSkepparholmenBreakfastOffer } from "./jan1-seasonal-admission.mjs";
 import { cachedJan1ApprovedMunicipalAdmission, collectJan1ApprovedMunicipalAdmission, isJan1ApprovedMunicipalOwner } from "./jan1-approved-municipal-admission.mjs";
@@ -361,6 +362,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if (active) values = parseOrkelljungaHolidayOffer(await fetchOfficial(rule.url), rule);
   } else if (rule.format === "jan1SkepparholmenBreakfast") {
     if (active) values = await collectSkepparholmenBreakfastOffer(rule, fetchOfficial, today);
+  } else if (rule.format === "oxieCurrentAdmission") {
+    if (active) values = parseOxieAdmission(await fetchOfficial(rule.url), rule, today);
   } else if (rule.format === "jan1CurrentPublicAdmission") {
     if (active) values = await collectJan1CurrentPublicAdmission(rule, fetchOfficial, today);
   } else if (rule.format === "jan1Saby2027") {
@@ -488,6 +491,12 @@ const publicDayEditionPairs = new Map([
   ["strandangsbadet",{url:"https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Idrottsanlaggningar-och-bad/Avgifter/",oldTitle:"Dagkort 2026 – Strandängsbadet",currentTitle:"Publicerad kommunal dagkortstaxa"}],
 ]);
 function inactivePublicDayEdition(facility,section,rule,today) {
+  // The new sea-bath price is a distinct 2027 public product, not an
+  // empty historical or future placeholder alongside independent sauna fees.
+  if(facility.id==="badholmarna-bovallstrand"&&section.id===facility.id&&
+    rule.url==="https://www.badholmarna.se/"&&rule.title==="Fri entré – havsbadet"&&
+    rule.format==="jan1CurrentPublicAdmission"&&rule.currentPublicVenue===section.id&&
+    rule.validFrom==="2027-01-01"&&rule.validTo==="2027-12-31")return today<rule.validFrom||today>rule.validTo;
   const pair=publicDayEditionPairs.get(section.id);
   if(!pair||facility.id!==section.id||rule.url!==pair.url)return false;
   const historical=rule.title===pair.oldTitle&&rule.validTo==="2026-12-31";
@@ -548,6 +557,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         if (rule.format === "jan1OsterasOutdoorDay" && (facility.id !== "osterasbadet" || section.id !== "osterasbadet-utebadet")) throw Error("Incorrect Österåsbadet outdoor admission attachment");
         if (rule.format === "jan1OrkelljungaHoliday" && (facility.id !== "orkelljunga-simhall" || section.id !== "orkelljunga-simhall")) throw Error("Incorrect Örkelljunga holiday admission attachment");
         if (rule.format === "jan1SkepparholmenBreakfast" && (facility.id !== "skepparholmen-nacka-spa" || section.id !== "skepparholmen-nacka-spa")) throw Error("Incorrect Skepparholmen package attachment");
+        if (rule.format === "oxieCurrentAdmission" && (facility.id !== "oxievangsbadet" || section.id !== "oxievangsbadet")) throw Error("Incorrect Oxievångsbadet admission attachment");
         if (rule.format === "jan1CurrentPublicAdmission" && (facility.id !== rule.currentPublicVenue || section.id !== rule.currentPublicVenue)) throw Error("Incorrect current public admission attachment");
         if (rule.format === "jan1Saby2027" && (facility.id !== "saby-sim-och-sporthall" || section.id !== "saby-sim-och-sporthall")) throw Error("Incorrect Säby admission attachment");
         if (rule.format === "jan1Ansia2027" && (facility.id !== "ansia-badpark" || section.id !== "ansia-badpark")) throw Error("Incorrect Ansia seasonal admission attachment");

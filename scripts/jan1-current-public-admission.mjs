@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { normal } from "./stockholm.mjs";
+import { bullsjonsRates, collectBullsjonsAdmission } from "./bullsjons-public-admission.mjs";
+import { badholmarnaHome, collectBadholmarnaPublicAccess } from "./badholmarna-public-access.mjs";
 
 const skurupHome = "https://vattnetshusskurup.se/";
 const skurupMunicipality = "https://www.skurup.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsbadet";
@@ -19,6 +21,8 @@ const nattaroSauna="https://nattaro.se/aktiviteter/basta-pa-var-o/";
 const svartsoOperator="https://www.svartsonorra.se/boka-var-bastu/";
 const svartsoBooking="https://evarto.se/activities/svartso-skargaardshotell-vandrarhem-bastu-vid-norra-svartsos-strand";
 const owned = new Map([
+  ["bullsjons-bassang",{url:bullsjonsRates,title:"Publicerade badentrépriser – Bullsjöns bassäng",scope:"Tempererad utomhusbassäng (ej sjöbad)",count:2}],
+  ["badholmarna-bovallstrand",{url:badholmarnaHome,title:"Fri entré – havsbadet",scope:"Havsbadet (ej bastu)",count:1}],
   ["nattaro-servicehus-bastu",{url:nattaroHarbour,title:"Bokningspris – bastun vid servicehuset",scope:"Privat bastubokning – servicehuset",count:1}],
   ["norra-svartso-bastu",{url:svartsoBooking,title:"Gruppbokning av bastu via Evarto",scope:"Privat bastubokning via Evarto",count:4}],
   ["ingmarso-bastubad",{url:ingmarsoPrice,title:"Bokningspris för privat bastusällskap",scope:"Privat bastubokning",count:4}],
@@ -49,6 +53,8 @@ export async function collectJan1CurrentPublicAdmission(rule, read, today, finge
   if (!item || rule.url!==item.url || rule.heading!==item.scope || rule.title!==item.title ||
       rule.requiredPriceRows!==item.count || rule.validFrom!=="2027-01-01" || rule.validTo!=="2027-12-31") throw Error("Unexpected current public admission owner");
   if (today<rule.validFrom || today>rule.validTo) return {prices:[],terms:[]};
+  if(rule.currentPublicVenue==="bullsjons-bassang")return collectBullsjonsAdmission(rule,read);
+  if(rule.currentPublicVenue==="badholmarna-bovallstrand")return collectBadholmarnaPublicAccess(rule,read);
   const page=await read(rule.url), $=load(page);
   if (rule.currentPublicVenue==="nattaro-servicehus-bastu") {
     const operator=load(await read(nattaroSauna));

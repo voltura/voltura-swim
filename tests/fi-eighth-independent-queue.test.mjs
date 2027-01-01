@@ -92,14 +92,25 @@ test("Scoped cafés and winter saunas fill only the requested unknown amenity",(
   }
 });
 
-test("Coffee-machine and order-only refreshments, and an older unsupported no-sauna observation, do not become affirmative filters",()=>{
+test("Unsupported legacy refreshment and sauna observations remain blocked; only distinct reviewed sources qualify",()=>{
   for(const [id,key] of [["fi-kauniaisten-uimahalli","cafe"],["fi-usva-spa-helsinki","cafe"],["fi-sahanlammen-talviuintipaikka","sauna"],["fi-vesannon-talviuintipaikka","sauna"]]){
     const r=finnishVisitorReviews.find(r=>r.section===id);
     // USVA subsequently supplied distinct, exact same-hotel café-partner
     // evidence; the older order-only refreshment source still cannot set it.
+    // The later Sahanlampi review explicitly corroborates an older official
+    // no-sauna statement with the current city-owned PTV inventory and the
+    // exact current winter bathing cabin. The Vesanto review confirms the
+    // completed mobile sauna project with the current municipal season.
+    // Allow only those newly proved, explicitly scoped sources and values.
+    const allowed = {
+      "fi-usva-spa-helsinki": {key:"cafe",value:true,url:"https://usvaspa.fi/memberships/"},
+      "fi-sahanlammen-talviuintipaikka": {key:"sauna",value:false,url:"https://www.suomi.fi/palvelut/uimarannat-ja-avannot-seinajoen-kaupunki/5299ba45-4ceb-461e-a732-b4239af850ac",proofAt:"2027-01-01T07:26:28.345Z"},
+      "fi-vesannon-talviuintipaikka": {key:"sauna",value:true,url:"https://vesanto.fi/hyvinvointi/liikunta-ja-ulkoilu/puistot-ja-uimarannat/talviuintipaikka/",proofAt:"2027-01-01T07:25:48.614Z"},
+    }[id];
     assert.ok(!r?.entries.some(e=>e.checkedAt>="2027-01-01T02:44:00Z"&&
       Object.hasOwn(e.amenities??{},key)&&
-      !(id==="fi-usva-spa-helsinki"&&key==="cafe"&&e.url==="https://usvaspa.fi/memberships/")));
+      !(allowed&&key===allowed.key&&e.amenities[key]===allowed.value&&e.url===allowed.url&&
+        (!allowed.proofAt||e.checkedAt===allowed.proofAt))));
   }
 });
 test("Kimmel event classes expire after the last verified programme, independently of admission",()=>{

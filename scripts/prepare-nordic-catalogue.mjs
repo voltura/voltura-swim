@@ -1,3 +1,7 @@
+import {applyHelsinkiTourismHolidayHours} from "./fi-helsinki-tourism-holiday-hours.mjs";
+import {applyViiluHolidayProgramme} from "./fi-viilu-holiday-hours.mjs";
+import {applyPeurunkaHolidayProgramme} from "./fi-peurunka-holiday-hours.mjs";
+import {applyReviewedOrimattilaProgramme} from "./fi-orimattila-2027-hours.mjs";
 import { migrateNautholsvikAddress, needsNautholsvikAddressCorrection } from "./iceland-nautholsvik-address.mjs";
 import {migrateHiltonSpaOperator,matchesFormerHilton,hiltonId,hiltonTransitionAt} from "./iceland-hilton-transition.mjs";
 import {parseAdlonGuestHours,ownsAdlonGuestHours,adlonTicket} from "./aland-adlon-guest-hours.mjs";
@@ -1339,6 +1343,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       ? "append-only" : "skip";
   })) candidate.generatedAt = checkedAt;
   if (applyDecemberReview(candidate, reviewedSeed, checkedAt)) candidate.generatedAt = checkedAt;
+  if (reviewedSeed && applyReviewedOrimattilaProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
+  if (reviewedSeed && applyPeurunkaHolidayProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
+  if (reviewedSeed && applyViiluHolidayProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
+  if (reviewedSeed && applyHelsinkiTourismHolidayHours(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (retireExpiredDanishYearTickets(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyReviewedFinnishTickets(candidate, checkedAt, report)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyReviewedFinnishTicketDocuments(candidate, checkedAt, report)) candidate.generatedAt = checkedAt;

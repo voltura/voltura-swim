@@ -86,6 +86,15 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     section.sources.visit = source;
     changed = true;
   }
+  // An exact reviewed supplement is guidance, not a positive filter. Keep
+  // all independent notes and their original timestamp and append its own link.
+  if (entry.scopedNote && entry.sectionId === section.id && Array.isArray(section.visit?.notes) &&
+      Array.isArray(section.visit?.links) && !section.visit.notes.includes(entry.scopedNote)) {
+    section.visit.notes.push(entry.scopedNote);
+    if (!section.visit.links.some(link => link.url === entry.url))
+      section.visit.links.push({ title: "Käyntitiedot", url: entry.url });
+    changed = true;
+  }
   // A published repair plan is useful advance information, but does not
   // prove that any day is closed. No closure or amenity outage is inferred.
   // Keep another source's notices and any superseding report intact.

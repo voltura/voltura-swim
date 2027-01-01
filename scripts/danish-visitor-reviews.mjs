@@ -1,6 +1,19 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    // Standing club instruction is corroborated by the December report on
+    // the municipal 2027 booking allocation; neither is a public timetable.
+    // https://egedaldagblad.dk/article/ganlose-svommeklub-rykker-til-kl-16-i-friluftsbadet-saa-badet-er-aabent-for-alle-69655
+    // Reviewed 2027-01-01: b181d982b845af521724dcc9b7ab9a09bc3a0c79ae106082c563b07dae99913c
+    sectionId:"dk-ganloese-friluftsbad",
+    website:"https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/ganloese-friluftsbad",
+    destination:["Ganløse Friluftsbad","Egedal Kommune","240","Ganløse Friluftsbad",null,"outdoor",false],
+    url:"https://ganlose-svom.dk/velkommen-i-klubben",checkedAt:"2027-01-01T07:29:01.456Z",
+    digest:"c5df914b4f0ddd1ec9d48465a06e76fdb3c3487d4be40bc064ad07e9a990a1d3",
+    amenities:{classes:"De fleste hold svømmer to dage om ugen, du skal således ikke vælge mellem de to dage."},
+    amenityGuidance:{classes:"Ganløse Svømmeklub tilbyder sæsonbaserede svømmehold for børn og voksne i Ganløse Friluftsbad. Klubmedlemskab og særskilt tilmelding kræves. Friluftsbadet er vinterlukket. Lokale nyheder bekræfter klubbens tildelte tider i sommeren 2027; se klubben for den endelige holdplan og priser."},
+  },
+  {
     // The club's persistent programme explicitly names its local outdoor bath.
     // The town's current calendar corroborates resumption in May:
     // https://ugerlose.dk/det-sker.html (checked 2027-01-01).

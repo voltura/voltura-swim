@@ -3,6 +3,64 @@
 import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 
 export const finnishVisitorReviews = [
+  { section:"fi-aurinkolahden-talviuintipaikka-helsinki",name:"Aurinkolahden talviuintipaikka",code:"091",
+    environment:"outdoor",address:"Lohikallionranta 31, 00990 Helsinki",
+    website:"https://aurinkolahti.fi/talviuinti",
+    entries:[
+      // The city reports that winter bathing reopened in October 2026,
+      // but the separate sauna project is still at 90%; no exact opening
+      // date is confirmed. The project links the actual operator's site,
+      // which lists winter swim membership as not including sauna.
+      // https://aurinkolahti.fi/talviuinti
+      {url:"https://omastadi.hel.fi/results/178",checkedAt:"2027-01-01T07:28:51.743Z",
+        digest:"e5e2c36949c1df7fa4251227fdaee258c9733f871093eff7bb155cecefd7076e",
+        plannedNotice:{from:"2027-01-01",ongoing:true,
+          text:"Helsingin kaupungin 1.1.2027 tarkistetussa hanketiedotteessa sauna on tarkoitus avata alkuvuodesta 2027; sähkötyöt on viimeistelty, mutta tarkkaa avauspäivää ei ole vahvistettu. Talviuinti alkoi jo 1.10.2026. Varmista saunan avaaminen ja erilliset käyttöehdot toimijalta ennen sauna- ja uintikäyntiä."}},
+    ]},
+  { section:"fi-vesannon-talviuintipaikka",name:"Kirkonkylän talviuintipaikka",code:"921",
+    environment:"outdoor",address:"Rantatie, Vesanto",
+    website:"https://vesanto.fi/hyvinvointi/liikunta-ja-ulkoilu/puistot-ja-uimarannat/talviuintipaikka/",
+    entries:[
+      // Current 2026–27 municipal visitor guidance lists the movable
+      // operator sauna. The completed 1.10.2024–31.8.2026 funded project
+      // independently confirms it was delivered and used by winter swimmers.
+      // https://maaseutuverkosto.fi/projects/perakarrysauna-ja-talviuintipaikan-infran-parantaminen/
+      // Reviewed 2027-01-01T07:25:49.818Z: f11793915be223f9d884e63687c7f56d0b29bc42af1120074dd04ea74aa07641
+      {url:"https://vesanto.fi/hyvinvointi/liikunta-ja-ulkoilu/puistot-ja-uimarannat/talviuintipaikka/",checkedAt:"2027-01-01T07:25:48.614Z",
+        digest:"95010411cb1efcf95c844b3b351babd37bff70c39859235558019ecca74275b9",
+        amenities:{sauna:true},
+        amenityNotes:{sauna:"Vesannon Ladun siirrettävä saunakärry on palvellut talviuimareita. Kauden 2026–2027 kunnallinen ohje ohjaa sopimaan käytännöistä Ladun saunakärryvastaavien kanssa; varmista, onko sauna paikan päällä ja lämmin ennen käyntiä. Kunnan uimakopin kausimaksu ja maksuton avanto ovat erillisiä."}},
+    ]},
+  { section:"fi-sahanlammen-talviuintipaikka",name:"Sahanlammen talviuintipaikka",code:"743",
+    environment:"outdoor",address:"Vapaudentie 4, 60100 Seinäjoki",
+    website:"https://www.seinajoki.fi/avantouintikausi-on-alkanut-sahanlammella/",
+    entries:[
+      // Visit Seinäjoki's 2024 accessible brochure, p.18, explicitly
+      // says the Sahalampi winter bathing site has no sauna. The city's
+      // live 2026/27 service register names the sauna sites as Tanelinlampi
+      // and Veneskoski, and the same city winter bathing cabin as separate.
+      // https://visitseinajoki.fi/wp-content/uploads/2023/01/Visit-seinajoki-matkailuesite-s36-5-2024-saavutettava.pdf
+      // https://www.seinajoki.fi/kulttuuri-ja-liikunta/liikunta/liikunta-ja-ulkoilupaikat/uimarannat-ja-avannot/
+      // Reviewed 2027-01-01T07:26:28.030Z: 0c6fa5eef67d90edc29a7d46ec186f37ae3317759b891bbfaabf60a311052186
+      // Current general plan is still under development, not an opened sauna.
+      // https://www.seinajoki.fi/asuminen-ja-ymparisto/kaupunkisuunnittelu-ja-kaavoitus/kaupunkisuunnittelu/sahanlammen-yleissuunnittelu/
+      {url:"https://www.suomi.fi/palvelut/uimarannat-ja-avannot-seinajoen-kaupunki/5299ba45-4ceb-461e-a732-b4239af850ac",checkedAt:"2027-01-01T07:26:28.345Z",
+        digest:"4f25e9dd62458fccb55c4fcdad73fcd34dc3f108c45c7c1c213e5f252f5b9bd0",
+        amenities:{sauna:false},
+        amenityNotes:{sauna:"Sahanlammen talviuintipaikka on saunaton. Kaupungin 1.1.2027 tarkistetuissa käyntitiedoissa paikkaan tuodaan talveksi pukukoppi; saunat ovat muissa kohteissa Tanelinlammella ja Veneskoskella. Sahanlammen tulevan yleissuunnitelman palveluita ei lasketa avoimiksi."}},
+    ]},
+  { section:"fi-siltamaen-uimahalli",name:"Siltamäen uimahalli",code:"091",
+    environment:"indoor",address:"Jousimiehentie 3, 00740 Helsinki",
+    website:"https://www.urheiluhallit.fi/hallit/siltamaki/",
+    entries:[
+      // The exact operator's current visitor schedule explicitly says the
+      // pool lift is out of service until further notice. This is a scoped
+      // access warning, not a closure of the hall or all accessible features.
+      {url:"https://www.urheiluhallit.fi/aukioloajat/siltamaki/",checkedAt:"2027-01-01T07:21:02.592Z",
+        digest:"681edfad217b2a549cc2bd4b6c41d9bd9ab1c1972ddf86b8465f0f269463261f",
+        plannedNotice:{from:"2027-01-01",ongoing:true,
+          text:"Allashissi on toimijan 1.1.2027 tarkistetun tiedotteen mukaan toistaiseksi pois käytöstä. Jos tarvitset allashissiä, varmista sen toimintakunto ennen käyntiä. Uimahallin muun esteettömyyden tai julkisen uintivuoron sulusta ei ole kyse."}},
+    ]},
   { section:"fi-mukkulan-kartanon-rantasaunat",name:"Mukkulan Kartanon rantasaunat",code:"398",
     environment:"mixed",address:"Niemenkatu 30, 15240 Lahti",website:"https://www.mukkulankartano.fi/fi/rantasauna",
     entries:[
@@ -3385,6 +3443,15 @@ export const finnishVisitorReviews = [
           { name: "Kuumavesiallas", kind: "leisure", add: true, temperature: [38, 38] },
           { name: "Kylmävesirooppi", kind: "leisure", add: true, temperature: [6, 8] },
         ] },
+      // Current operator has a designated sauna for gentle yoga moves.
+      // The municipality's introduction describes selectable screen guidance;
+      // this is self-directed, not a scheduled live-instructor class.
+      // https://visitkauhava.fi/uusi-paanu-spa-on-hyvinvoinnin-keidas/
+      // Reviewed 2027-01-01T07:22:19.704Z: ec5cd75cfb97df0e04dec28da10b3100dbe2ecbead7712d77521a6853acb307a
+      {url:"https://harmankylpyla.fi/paanun-saunat/",checkedAt:"2027-01-01T07:22:38.292Z",
+        digest:"88bf02177c09358d984c8f63212a382c77d8784c4436850f0a1a0e199b164887",
+        sectionId:"fi-paanu-relax-spa",
+        scopedNote:"Paanun omassa joogasaunassa voi tehdä lempeitä saunajoogaliikkeitä omatoimisesti. Ajantasainen näyttöohjeiden saatavuus ja ohjaajan vetämät tunnit eivät ole vahvistettuja. Paanu on erillinen kylpyläosasto ja vaatii oman lipun."},
     ] },
   { section: "fi-jarvela-lieto", name: "Järvelä",
     code: "423", environment: "mixed", address: null,

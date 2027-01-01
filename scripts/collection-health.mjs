@@ -1,5 +1,5 @@
 import { askimCompetitionNoticeRoute } from "./askim-competition-notice.mjs";
-import { tanumstrandGeometryRoute } from "./swedish-venue-geometry-followup.mjs";
+import { kantarellGeometryRoute, tanumstrandGeometryRoute } from "./swedish-venue-geometry-followup.mjs";
 import { campingMemberPoolRoute } from "./swedish-camping-member-pool.mjs";
 import { ornskoldsvikProgrammeRoute } from "./swedish-ornskoldsvik-programmes.mjs";
 import admissions from "../data/admission-sources.json" with { type: "json" };
@@ -53,6 +53,8 @@ export async function collectionRoutes(catalogue, now, refresh) {
       if(askimNotice)plan(s.id,"status","askimCompetitionNotice",askimNotice,undefined,"2027-01-15");
       const tanumPool=tanumstrandGeometryRoute(f,s);
       if(tanumPool)plan(s.id,"dimensions","tanumstrandPoolGeometry",tanumPool);
+      const kantarellPool=kantarellGeometryRoute(f,s);
+      if(kantarellPool)plan(s.id,"dimensions","kantarellPoolGeometry",kantarellPool);
       const campingPool=campingMemberPoolRoute(f,s);
       if(campingPool)plan(s.id,"dimensions","campingMemberPool",campingPool);
       const programme = ornskoldsvikProgrammeRoute(f,s);

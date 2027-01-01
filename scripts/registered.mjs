@@ -23,6 +23,10 @@ import { collectYstadPasses, parseSwedishDayProgramme } from "./swedish-day-prog
 import { collectLateSwedishBabyCourse, lateSwedishHoliday } from "./swedish-late-holiday.mjs";
 import { vaggerydWinterEdition } from "./vaggeryd-winter-edition.mjs";
 import { weekdays, weekdayStart, months, bookingHidden, minutes, clockRanges, dateOf, lines, heading, addOverride, combineSwimWindows, weeklyCell, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
+import { refreshUmeaAdoptedSummerHours } from "./umea-adopted-summer-hours.mjs";
+import { refreshOxieSpringMotionHours } from "./oxie-spring-motion-hours.mjs";
+import { laholmMorningSwim } from "./laholm-morning-swim.mjs";
+import { refreshBadholmarnaPublicHours } from "./badholmarna-public-access.mjs";
 import { parseSeason, parseSatraBrunnSwim, parseSpaDayHours, martenslundPensionerId, removeObsoleteMartenslundHours, parseMoraHotelSpa, parseHallstabergetSpa, parseStrawberrySpaHours, parseArlandaPool, parseElementsSundsvall, parseSanktJorgenPoolClub, parseVanaSpa, parseElementsGoteborg, parseHotelSkansenSpa, parseElementsUmea, parseElementsStockholm, parseRonnebyGardenSpa } from "./swedish-spa-season.mjs";
 import { hallstavikHolidayNotices, hallstavikHolidayUrl, listedAdmission, municipalExceptions, rimboHolidayNotice, rimboRestrictedHolidayNotice } from "./municipal-exceptions.mjs";
 import { createHash } from "node:crypto";
@@ -19241,7 +19245,13 @@ function parseLaholmIndoor($, _venue, source, today) {
     addOverride(exceptions, hours[1], date, []);
     addOverride(exceptions, hours[2], date, sessions);
   });
-  return { hours, exceptions };
+  const morning = hours[0].validTo === "2026-12-20" && laholmMorningSwim($, source, today);
+  if (morning) {
+    // All previously parsed ordinary rows still require complete weekdays.
+    if (hours.some(group => group.week.some(day => day === null))) throw new Error("Incomplete Laholm ordinary timetable");
+    hours.push(morning);
+  }
+  return { hours, exceptions, ...(morning && { datedOnly: true }) };
 }
 
 function parseLaholmOutdoors($, venue, source, today) {
@@ -24010,7 +24020,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             return parsed;
           }) : undefined]);
         if (venue.format === "almungeEvents") almungeIndex = hoursCalendar ?? null;
-        if (["hannabadet", "flens-simhall", "savar-simhall", "storsjohallen-aquarena"].includes(venue.id)) supplementalOpeningPage = openingHtml;
+        if (["hannabadet", "flens-simhall", "savar-simhall", "storsjohallen-aquarena", "obbolabadet", "umelagun"].includes(venue.id)) supplementalOpeningPage = openingHtml;
         const prior = fallback?.sections[0];
         const previouslyFetchedHours = prior?.sources.hours?.url === hours && prior.sources.hours.checkedAt;
         if (!openingHtml && venue.hoursOptional && prior?.hours.length
@@ -24304,6 +24314,21 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (!verified && venue.id === martenslundPensionerId) fallback = removeObsoleteMartenslundHours(fallback);
       let facility = verified ?? fallback;
+      if(facility&&["obbolabadet","umelagun"].includes(venue.id)) {
+        const [section]=facility.sections;
+        const reviewed=await refreshUmeaAdoptedSummerHours(section,previousSection,supplementalOpeningPage,fetchOfficial,trySource,stamp,today);
+        facility={...facility,sections:[reviewed,...facility.sections.slice(1)]};
+      }
+      if(facility&&venue.id==="oxievangsbadet") {
+        const [section]=facility.sections;
+        const reviewed=await refreshOxieSpringMotionHours(section,supplementalOpeningPage,fetchOfficial,trySource,stamp,today);
+        facility={...facility,sections:[reviewed,...facility.sections.slice(1)]};
+      }
+      if(facility&&venue.id==="badholmarna-bovallstrand") {
+        const [section]=facility.sections;
+        const reviewed=await refreshBadholmarnaPublicHours(section,previousSection,fetchOfficial,trySource,stamp,today);
+        facility={...facility,sections:[reviewed,...facility.sections.slice(1)]};
+      }
       if (facility) facility = await collectVerifiedSwedishFilters(facility, previousSection, stamp, fetchOfficial, trySource, today);
       if (facility && venue.id === "tibro-varmbadhus") {
         const [section] = facility.sections;

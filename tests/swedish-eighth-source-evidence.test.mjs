@@ -54,8 +54,8 @@ test("reviewed new visitor amenities have unique destination keys and preserve p
 });
 
 test("Scoped visit warnings preserve independent evidence and never claim accessible pools or ordinary café",async()=>{
-  assert.deepEqual(swedishPartialAccessNotes.map(r=>r.sectionId).sort(), ["arbra-simhall","blommenhof-skogens-ro","brosarps-gastgifveri-spa","farna-herrgard-spa","jarvsobaden-spa","marstrands-havshotell-kontrasternas-spa"]);
-  assert.ok(!swedishAmenityReviews.some(r=>r.sectionId==="blommenhof-skogens-ro"&&r.key==="cafe"));
+  assert.deepEqual(swedishPartialAccessNotes.map(r=>r.sectionId).sort(), ["arbra-simhall","blommenhof-skogens-ro","brosarps-gastgifveri-spa","farna-herrgard-spa","jarvsobaden-spa","marstrands-havshotell-kontrasternas-spa","skonhetsfabriken-the-treat","the-nest-downtown-camper"]);
+  for(const id of ["blommenhof-skogens-ro","skonhetsfabriken-the-treat","the-nest-downtown-camper"])assert.ok(!swedishAmenityReviews.some(r=>r.sectionId===id&&r.key==="cafe"));
   const {refreshSweden,pages}=reviewedFilterArticles(swedishPartialAccessNotes,html=>html,"swedishAmenities");
   for(const row of swedishPartialAccessNotes){
     const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=row.destination;

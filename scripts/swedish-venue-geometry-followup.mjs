@@ -115,7 +115,97 @@ export function tanumstrandGeometryRoute(f,s){
     s.id===f.id&&s.website===r.website&&s.address===r.address&&s.environment==="indoor"&&s.pools?.length===1&&
     s.pools[0].name===r.name&&s.pools[0].kind===r.kind&&(s.pools[0].quantity??1)===1?r.url:undefined;
 }
+// The municipality's completed 2018 inauguration describes four physical
+// pools, not one 50 m pool or three separate pools. Its current venue page
+// still specifies the beach-entry family bath. The total contractor also
+// documents these exact dimensions independently.
+const kantarell = {
+  url:"https://www.mynewsdesk.com/se/kristianstads_kommun/pressreleases/kantarellbadet-nyinvigs-6-juni-2512819",
+  title:"Kantarellbadet nyinvigs 6 juni | Kristianstads kommun",heading:"Kantarellbadet nyinvigs 6 juni",
+  publication:"2018-05-21 13:00:00",
+  proof:[
+    "Friluftsbadet Kantarellbadet har byggts om och öppnar för säsongen med festlig invigning den 6 juni!",
+    "Åtta 25-meters motions-/tävlingsbanor med 1,1–1,8 meters vattendjup",
+    "En undervisningsbassäng, som mäter 12,5 x 8 meter med 0,8–1,1 meters vattendjup.",
+    "En familjebassäng som mäter 12x17 meter och sluttar hela bassänglängden till 1,1 meters djup.",
+    "En mindre barnbassäng, som blir en plask- och lekyta på 3x6 meter, med 0,3 meters vattendjup.",
+    "bassängen startar i marknivå och sluttar sedan ner",
+  ],
+  current:{
+    url:"https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/kantarellbadet.4929.html",
+    title:"Kantarellbadet | Kristianstads kommun",heading:"Kantarellbadet",
+    proof:["Barnbassängen på Kantarellbadet i Åhus","familjebad med sluttande botten"],
+  },
+  contractor:"https://entreprenad.malmsten.com/sv/referenser",
+};
+const kantarellPools = [
+  {name:"25-metersbassäng",kind:"lap",length:25,depth:[1.1,1.8]},
+  {name:"Undervisningsbassäng",kind:"teaching",length:12.5,width:8,depth:[0.8,1.1]},
+  {name:"Barnbassäng",kind:"leisure",length:6,width:3,depth:[0.3,0.3]},
+  {name:"Familjebassäng",kind:"leisure",length:17,width:12,depth:[0,1.1]},
+];
+export function kantarellGeometryRoute(f,s){
+  if(f.id!=="kantarellbadet"||f.name!=="Kantarellbadet"||f.operator!=="Kristianstads kommun"||f.municipalityCode!=="1290"||
+    f.sections.length!==1||s.id!==f.id||s.name!==f.name||s.address!=="Badvägen 9"||s.environment!=="outdoor"||
+    s.website!==kantarell.current.url||![3,4].includes(s.pools?.length))return;
+  const expected=kantarellPools.slice(0,s.pools.length);
+  if(expected.every(p=>s.pools.filter(q=>q.name===p.name&&q.kind===p.kind&&(q.quantity??1)===1).length===1))return kantarell.url;
+}
+function exactKantarellPools(section) {
+  return section?.pools?.length===4&&kantarellPools.every(p=>section.pools.some(q=>q.name===p.name&&q.kind===p.kind&&
+    q.length===p.length&&q.width===p.width&&JSON.stringify(q.depth)===JSON.stringify(p.depth)));
+}
+async function collectKantarellGeometry(f,previous,stamp,fetchOfficial,trySource){
+  const s=f.sections[0];
+  if(!kantarellGeometryRoute(f,s))return f;
+  const source=s.sources?.poolMeasurements;
+  const priorSource=previous?.id===s.id&&previous.website===s.website&&previous.address===s.address
+    ? previous.sources?.poolMeasurements:undefined;
+  if([source,priorSource].some(item=>item&&
+    (item.url!==kantarell.url||Date.parse(item.checkedAt)>Date.parse(stamp))))return f;
+  for(const old of s.pools){
+    const p=kantarellPools.find(x=>x.name===old.name);
+    if(["length","width","depth"].some(key=>old[key]!==undefined&&p[key]!==undefined&&
+      JSON.stringify(old[key])!==JSON.stringify(p[key])))return f;
+  }
+  const last=[s,previous].find(x=>x?.id===s.id&&x.website===s.website&&x.address===s.address&&exactKantarellPools(x)&&
+    x.sources?.poolMeasurements?.url===kantarell.url&&Number.isFinite(Date.parse(x.sources.poolMeasurements.checkedAt))&&
+    Date.parse(x.sources.poolMeasurements.checkedAt)<=Date.parse(stamp));
+  const recent=last&&Date.parse(stamp)-Date.parse(last.sources.poolMeasurements.checkedAt)<7*86400000;
+  // A completed successful contradictory page is not a transport failure.
+  // Only failed transport can preserve already verified measurements.
+  const read=recent?undefined:await trySource(kantarell.url,async()=>{
+    const archived=await fetchOfficial(kantarell.url);
+    const current=await fetchOfficial(kantarell.current.url);
+    const matchesProof=(html,r)=>{
+      const a=nordicPageFingerprint(html,r.url);
+      if(a.canonical!==r.url||a.title!==r.title||a.headings.filter(h=>h===r.heading).length!==1)
+        return false;
+      if(r.publication){
+        const $=load(html);
+        if($("time[datetime]").length!==1||$("time[datetime]").attr("datetime")!==r.publication)return false;
+      }
+      return r.proof.every(x=>a.text.split(x).length===2);
+    };
+    return matchesProof(archived,kantarell)&&matchesProof(current,kantarell.current)
+      ? {confirmed:true}:{changed:true};
+  });
+  if(read?.changed)return f;
+  const evidence=read?.confirmed?{url:kantarell.url,checkedAt:stamp}:last?.sources.poolMeasurements;
+  if(!evidence)return f;
+  const pools=kantarellPools.map(p=>{
+    const existing=s.pools.find(x=>x.name===p.name);
+    return {...existing,...p};
+  });
+  const visit=s.visit??{notes:[],links:[]},links=[...visit.links];
+  for(const link of [
+    {title:"Kommunens bassängmått efter renoveringen",url:kantarell.url},
+    {title:"Entreprenörens dokumenterade bassängrenovering",url:kantarell.contractor},
+  ])if(!links.some(x=>x.url===link.url))links.push(link);
+  return {...f,sections:[{...s,pools,visit:{...visit,links},sources:{...s.sources,poolMeasurements:evidence}}]};
+}
 export async function collectReviewedVenueGeometry(facility,previous,stamp,fetchOfficial,trySource){
+  if(facility.id==="kantarellbadet")return collectKantarellGeometry(facility,previous,stamp,fetchOfficial,trySource);
   const r=rules.get(facility.id);
   if(!r||!r.multiSection&&facility.sections.length!==1)return facility;
   if(r.multiSection&&(facility.name!==r.facilityName||facility.operator!==r.operator||facility.municipalityCode!==r.municipalityCode))return facility;

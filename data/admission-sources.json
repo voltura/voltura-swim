@@ -113,6 +113,17 @@
   ],
   "badholmarna-bovallstrand": [
     {
+      "url": "https://www.badholmarna.se/",
+      "title": "Fri entré – havsbadet",
+      "format": "jan1CurrentPublicAdmission",
+      "currentPublicVenue": "badholmarna-bovallstrand",
+      "heading": "Havsbadet (ej bastu)",
+      "requiredPriceRows": 1,
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
+    },
+    {
       "url": "https://www.badholmarna.se/bastu/",
       "title": "Fredagsbastu: engångsentré och kort",
       "selector": "#fredagsbastu .prose",
@@ -2096,8 +2107,14 @@
   ],
   "bullsjons-bassang": [
     {
-      "url": "https://www.malungscamping.se/att-gora/",
-      "title": "Priser och badentré"
+      "url": "https://malungscamping.com/att-gora",
+      "title": "Publicerade badentrépriser – Bullsjöns bassäng",
+      "format": "jan1CurrentPublicAdmission",
+      "currentPublicVenue": "bullsjons-bassang",
+      "heading": "Tempererad utomhusbassäng (ej sjöbad)",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 2
     }
   ],
   "burea-badhus": [
@@ -8748,17 +8765,12 @@
     {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Oppettider--priser/Pris-engangsbesok.html",
       "title": "Priser och badentré",
-      "prices": true,
-      "heading": "Pris för bad",
-      "rows": "tr",
-      "priceColumns": [
-        "Vuxen 18+",
-        "Ungdom 12–17",
-        "Barn 4–11",
-        "Barn 0–3"
-      ],
-      "priceRows": "^Bad\\b",
-      "validTo": "2026-12-31"
+      "format": "oxieCurrentAdmission",
+      "oxieProduct": "bath",
+      "heading": "Ordinarie badentré – engångsbesök",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
     },
     {
       "url": "https://motenmedborgarportal.malmo.se/welcome-sv/namnder-styrelser/fritidsnamnden/mote-2026-11-24/agenda/prislista-2027-efter-aupdf?downloadMode=download#page=10",
@@ -8784,6 +8796,46 @@
         "labels": "^Bad$",
         "count": 1
       }
+    },
+    {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Oppettider--priser/Pris-engangsbesok.html",
+      "title": "Babybad drop-in",
+      "format": "oxieCurrentAdmission",
+      "oxieProduct": "baby",
+      "heading": "Babybad drop-in (inte ordinarie badentré)",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Traning--motionssim/Vattentraning.html",
+      "title": "Vattenträning drop-in – våren 2027",
+      "format": "oxieCurrentAdmission",
+      "oxieProduct": "water",
+      "heading": "Vattengympa och cirkelträning, drop-in",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-04-29",
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Relax--avkoppling/Relaxkvallar-drop-in.html",
+      "title": "Relaxkväll drop-in – engångsbesök",
+      "format": "oxieCurrentAdmission",
+      "oxieProduct": "relax",
+      "heading": "Relaxkväll för vuxna från 18 år",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Relax--avkoppling/Familjerelax-drop-in.html",
+      "title": "Familjerelax drop-in",
+      "format": "oxieCurrentAdmission",
+      "oxieProduct": "family",
+      "heading": "Familjerelax (sista fredagen i månaden)",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 3
     }
   ],
   "pajala-badhus": [

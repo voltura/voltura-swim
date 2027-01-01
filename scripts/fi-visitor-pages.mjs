@@ -46,7 +46,7 @@ export function finnishVisitorPages(market, facility, checkedAt, planning = fals
           (entry.courseValidTo && dateIn({checkedAt}) > entry.courseValidTo) ||
           (!planning && !scheduled(entry, checkedAt))) continue;
       const keys = Object.keys(entry.amenities ?? {});
-      if (entry.note || entry.plannedNotice) keys.push("visitor");
+      if (entry.note || entry.scopedNote || entry.plannedNotice) keys.push("visitor");
       if (entry.admission) keys.push("admission");
       if (entry.newPool || entry.geometry) keys.push("dimensions");
       if (entry.lieksaTemperatureCorrection || entry.pools?.some(p => p.temperature || p.temperatureMinimum !== undefined ||

@@ -1,3 +1,7 @@
+import {helsinkiTourismHolidayRoute} from "./fi-helsinki-tourism-holiday-hours.mjs";
+import {viiluHolidayRoute} from "./fi-viilu-holiday-hours.mjs";
+import {peurunkaHolidayRoute} from "./fi-peurunka-holiday-hours.mjs";
+import {orimattila2027Route} from "./fi-orimattila-2027-hours.mjs";
 import {hiltonId,hiltonTransitionAt,hiltonCurrentRoute,hiltonCurrentUrl} from "./iceland-hilton-transition.mjs";
 import {vollaHolidayRoute} from "./norwegian-volla-holiday.mjs";
 import { adlonGuestRoute, adlonId } from "./aland-adlon-guest-hours.mjs";
@@ -172,9 +176,9 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   if (danish?.matches && !danish.matches(facility, section)) return { filtersOnly: true };
   const finnishPool = market === "fi" ? finnishPools.find(entry => entry.id === facility.id &&
     (!entry.reviewedFrom || new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" }).format(now) >= entry.reviewedFrom)) : undefined;
-  const localEdition = savitaipaleCurrentRoute(winterPostersCurrentRoute(pieksamakiSpringRoute(publicJanuaryRoute(vesihiisiRoute(finnishPool, now), now), now), now), now);
+  const localEdition = peurunkaHolidayRoute(orimattila2027Route(savitaipaleCurrentRoute(winterPostersCurrentRoute(pieksamakiSpringRoute(publicJanuaryRoute(vesihiisiRoute(finnishPool, now), now), now), now), now), now), now);
   const finnish = localEdition
-    ? spaReopeningRoute(kemiSpringRoute(p1JanuaryMunicipalRoute(p1YearEndRoute(finnishSaunaRoute(finnishYearEndRoute(localEdition, now), now), now), now), now), now)
+    ? helsinkiTourismHolidayRoute(viiluHolidayRoute(spaReopeningRoute(kemiSpringRoute(p1JanuaryMunicipalRoute(p1YearEndRoute(finnishSaunaRoute(finnishYearEndRoute(localEdition, now), now), now), now), now), now), now), now)
     : undefined;
   if (finnish?.matches && !finnish.matches(facility,section)) return finnish.reviewedFrom ? { filtersOnly: true } : undefined;
   if (finnish?.destination && !finnish.destination(facility, section) ||

@@ -1,0 +1,52 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import catalogue from "../public/pilots/fi/catalog.v1.json" with {type:"json"};
+import {availability,hoursFor} from "../src/availability.ts";
+import {winterDocument} from "../scripts/nordic-winter-document.mjs";
+import {winterAccessPools} from "../scripts/finnish-winter-access-hours.mjs";
+import {peurunkaHolidayRoute,peurunkaHolidayUrl,applyPeurunkaHolidayProgramme} from "../scripts/fi-peurunka-holiday-hours.mjs";
+import {nordicRoute} from "../scripts/nordic-routes.mjs";
+const id="fi-peurungan-kylpyla",date="2027-01-01T10:00:00Z",url="https://peurunka.fi/kylpyla/";
+const prior=()=>structuredClone(catalogue.facilities.find(f=>f.id===id));
+const wrap=f=>({market:"fi",facilities:[f]});
+const source={url,checkedAt:date};
+const html=(title,url,body)=>`<html><head><title>${title}</title><link rel="canonical" href="${url}"></head><body><main>${body}</main></body></html>`;
+const page=html("Kylpylä - Peurunka",url,`<h1>Peurungan kylpylä</h1><a href="${peurunkaHolidayUrl}">Lue lisää</a>`);
+const event=html("Kylpylässä jouluinen tunnelmavalaistus - Peurunka",peurunkaHolidayUrl,"<h1>Kylpylässä jouluinen tunnelmavalaistus</h1><p>5.12.2026 – 6.1.2027.</p><p>Teeman mukainen tunnelmavalaistus kylpylän aukioloaikojen mukaan päivittäin klo 8-21 (jouluaattona 24.12. klo 8-20).</p>");
+const proofs={main:winterDocument(page).digest,event:winterDocument(event).digest};
+const original=winterAccessPools.find(r=>r.id===id);
+const route=()=>peurunkaHolidayRoute(original,new Date(date),proofs);
+
+test("Peurunka linked dated spa event resolves January 1 and Epiphany without changing the general published programme",()=>{
+ const f=prior(),s=f.sections[0],r=route();assert.ok(r.matches(f,s));
+ const result=r.parse(page,source,id,event);assert.ok(r.ownsPrevious(s,result,new Date(date)));
+ Object.assign(s,{hours:result.hours,exceptions:result.exceptions,sources:{...s.sources,hours:source,hoursSupplement:result.hoursSupplement}});
+ assert.deepEqual(hoursFor(s,s.hours[0],"2027-01-01"),[{start:480,end:1260}]);
+ assert.deepEqual(hoursFor(s,s.hours[0],"2027-01-06"),[{start:480,end:1260}]);
+ assert.notEqual(availability(f,new Date(date),true).kind,"unconfirmed");
+ assert.ok(s.exceptions.every(e=>e.source.url===peurunkaHolidayUrl));
+ assert.ok(r.ownsPrevious(s,result,new Date(date)));
+ const expired=peurunkaHolidayRoute(original,new Date("2027-01-07T08:00:00Z"));
+ assert.equal(expired.extraUrl,original.extraUrl);
+ s.sources.hours={url,checkedAt:"2027-01-07T08:00:00Z"};
+ expired.applyDetails(f,s,{});
+ assert.equal(s.sources.hoursSupplement,undefined);
+ assert.equal(peurunkaHolidayRoute(original,new Date("2027-01-01T07:19:00Z")),original);
+});
+test("Peurunka holiday proof rejects changed event, hidden links, altered prior and wrong facility",()=>{
+ const r=route();assert.throws(()=>r.parse(page,source,id,event.replace("8-21","10-21")));
+ assert.throws(()=>r.parse(page,source,"other",event));
+ assert.throws(()=>r.parse(page,{...source,checkedAt:"2027-01-07T08:00:00Z"},id,event));
+ const hidden=page.replace("<a href=","<a hidden href=");
+ assert.throws(()=>peurunkaHolidayRoute(original,new Date(date),{...proofs,main:winterDocument(hidden).digest}).parse(hidden,source,id,event));
+ const f=prior();f.sections[0].hours[0].week[0][0].start=900;assert.equal(applyPeurunkaHolidayProgramme(wrap(f),date),false);
+ const other=prior();other.sections[0].address="different";assert.equal(applyPeurunkaHolidayProgramme(wrap(other),date),false);
+});
+test("Peurunka frozen proof is once-only, preserves prior admission and uses real collector route",()=>{
+ const f=prior(),s=f.sections[0],prices=structuredClone(s.admission);
+ assert.equal(applyPeurunkaHolidayProgramme(wrap(f),date),true);
+ assert.equal(s.sources.hours.checkedAt,"2027-01-01T07:19:25.568Z");
+ assert.deepEqual(s.admission,prices);assert.equal(applyPeurunkaHolidayProgramme(wrap(f),date),false);
+ assert.equal(applyPeurunkaHolidayProgramme(wrap(prior()),"2027-01-02T10:00:00Z"),false);
+ const actual=nordicRoute("fi",f,new Date(date),false);assert.equal(actual.finnish.extraUrl,peurunkaHolidayUrl);
+});

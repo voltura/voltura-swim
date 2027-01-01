@@ -1,5 +1,15 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  // Meløy kommune's own local profiling programme ("Meløy tett på")
+  // reports around 34°C specifically in the therapy pool. The current
+  // municipal operator names that same warm/therapy pool as 12.5 m.
+  // Leave the separate main 25 m basin's temperature and lanes untouched.
+  {sectionId:"no-meloy-fritidsbad",website:"https://www.meloy.kommune.no/fritidsbad",
+    destination:["Meløy fritidsbad","Meløy kommune","1837","Meløy fritidsbad","Ørnesveien 9, 8160 Glomfjord","indoor",false],
+    url:"https://www.meloy.no/bygdene/glomfjord/",checkedAt:"2027-01-01T07:28:00.000Z",
+    digest:"e70d71e78d5b81b9d94d2fd3a8d34c41d1934846a674f4eb59a615fd90c86ce4",
+    pools:[{name:"12.5 m basseng",length:12.5,kind:"teaching",temperatureApproximate:34,
+      proof:"I tillegg har de et terapibasseng som holder rundt 34 grader, noe som passer ypperlig for de minste."}]},
 
   // The actual 2017 replacement pool supplier names the municipal customer
   // and existing Eidebakken school, corroborated by the school's current
@@ -1243,6 +1253,23 @@ export const norwegianPoolReviews = [
       { name: "Svømmebasseng", kind: "lap", add: true, measuredLength: 25, proof: "Bassenget er 25 m langt og har stupetårn på 5 m, samt stupebrett på 3 m og 1 m. To baner blir forbeholdt svømmere" },
     ],
   },
+  // Totenbadet's two independently named warm activity basins each
+  // have their own official detail page and 35°C published value.
+  // Massage jets are not evidence of a separate whirlpool or pool depth.
+  {sectionId:"no-totenbadet",website:"https://www.totenbadet.no/",
+    destination:["Totenbadet","Totenbadet","3443","Totenbadet","Storgata 4, 2830 Raufoss","indoor",false],
+    url:"https://www.totenbadet.no/tjernet",checkedAt:"2027-01-01T07:25:00.000Z",
+    digest:"8671f4c475cb24ae18ccd146ac053073d7045ce059f5dcfccfb3d5480edf4756",
+    inventory:["Svømmebasseng"],
+    pools:[{name:"Tjernet",kind:"leisure",add:true,temperatureApproximate:35,
+      proof:"Aktivitetsbasseng med mange muligheter for vanntrim og massasje. Bassenget holder 35 grader."}]},
+  {sectionId:"no-totenbadet",website:"https://www.totenbadet.no/",
+    destination:["Totenbadet","Totenbadet","3443","Totenbadet","Storgata 4, 2830 Raufoss","indoor",false],
+    url:"https://www.totenbadet.no/kulpen",checkedAt:"2027-01-01T07:25:00.000Z",
+    digest:"74785e2e3f6b33a95c8f13ce430076b490e504b9fb13690d111b82ee42780340",
+    inventory:["Svømmebasseng","Tjernet"],
+    pools:[{name:"Kulpen",kind:"leisure",add:true,temperatureApproximate:35,
+      proof:"Aktivitetsbasseng som inneholder vannmassasje for rygg og mage, samt en vannkanon for hals- og nakkemassasje. Bassenget holder 35 grader!"}]},
   {
     sectionId: "no-tromsobadet",
     website: "https://www.tromsobadet.no/",
@@ -1273,6 +1300,19 @@ export const norwegianPoolReviews = [
       { name: "Konkurransebasseng", kind: "lap", add: true, measuredLength: 25, proof: "Anlegget består 25 meters konkurransebasseng" },
     ],
   },
+  // The local tourism authority's current page explicitly identifies the
+  // separate teaching basin with a wheelchair ramp at nominal 34°C.
+  // The municipal facility page independently confirms the named teaching
+  // pool and ramp at this same hall. The lap pool is not assigned the
+  // tourism page's 28°C, since the 2025 club event reported 27°C there.
+  {sectionId:"no-vennesla-svommehall",
+    website:"https://www.vennesla.kommune.no/kulturhuset/tjenester/svommehall-og-idrettsanlegg/svommehall/",
+    destination:["Vennesla Svømmehall","Vennesla kommune","4223","Vennesla Svømmehall","Skolevegen 7, 4700 Vennesla","indoor",false],
+    url:"https://www.visitvennesla.no/vennesla-svmmehall",checkedAt:"2027-01-01T07:22:23.000Z",
+    digest:"77a2969f5e90dbef2944e8353179a09b17d3ad181a8020f67b6e2b57591017b2",
+    inventory:["Konkurransebasseng"],
+    pools:[{name:"Opplæringsbasseng",kind:"teaching",add:true,temperatureApproximate:34,
+      proof:"Det er i tillegg et opplæringsbasseng som holder 34 grader, med rullestolrampe."}]},
   // Current course provider identifies both venues independently by exact address.
   // Its approximate dimensions are not a replacement for measured geometry,
   // in particular the operator's own documented 12.5 × 6 m Sagene pool.
@@ -1379,5 +1419,15 @@ export const norwegianPoolReviews = [
     geometryPrior:[{name:"Idrettsbasseng",kind:"lap"},{name:"Småbarnsbasseng",kind:"leisure"},{name:"Bølgebasseng",kind:"leisure"},{name:"Boblebad inne",kind:"leisure"},{name:"Velværebasseng",kind:"leisure"},{name:"Kaldkulp",kind:"leisure"}],
     pools:[{name:"Idrettsbasseng",kind:"lap",measuredLength:25,proof:"Sørlandsbadet 25m basseng · anleggsnummer 51814 · Lengde: 25 m"},{name:"Småbarnsbasseng",kind:"leisure"},{name:"Bølgebasseng",kind:"leisure"},{name:"Boblebad inne",kind:"leisure"},{name:"Velværebasseng",kind:"leisure"},{name:"Kaldkulp",kind:"leisure"}],
   },
+  // Region Lister's current public venue feature identifies 34°C specifically
+  // in the wellness section, its heated pool and separate seawater cold
+  // plunge. The operator's independent 2021 case study also states 34°C
+  // in that wellness water. Do not assign the generic 30°C to other basins.
+  {sectionId:"no-sorlandsbadet",website:"https://sorlandsbadet.no/",
+    destination:["Sørlandsbadet","Sørlandsbadet","4225","Sørlandsbadet","Agnefestveien 200, 4580 Lyngdal","indoor",false],
+    url:"https://regionlister.no/historier/badebyen/",checkedAt:"2027-01-01T07:27:00.000Z",
+    digest:"4e282d3e851773c08e56ca7b1029bd49d11093638fb83fc6d7c43527418cc52e",
+    pools:[{name:"Velværebasseng",kind:"leisure",temperatureApproximate:34,
+      proof:"34° i velværeavdelingen, 18 år og oppover"}]},
 
 ];

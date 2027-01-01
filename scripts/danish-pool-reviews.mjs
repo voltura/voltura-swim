@@ -3,6 +3,27 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 // Individual basin details as shown on the operator page at the listed review date.
 export const danishPoolReviews = [
   {
+    sectionId:"dk-skodsborg",website:"https://skodsborg.dk/spaoplevelser-spa-day/",
+    destination:["Kurhotel Skodsborg Spa","Kurhotel Skodsborg","230","Kurhotel Skodsborg Spa","Skodsborg Strandvej 139, 2942 Skodsborg","mixed",false],
+    url:"https://skodsborg.dk/spaogfitness/gravidtraening/",checkedAt:"2027-01-01T07:29:01.508Z",
+    digest:"2373ba9829de6b79a3111ad34a0829ffa646529038c71bd9e9be9a025f0f330f",
+    inventory:["Svømmebassin"],
+    pools:[{name:"Privat varmtvandsbassin (tilmeldt gravidtræning)",kind:"teaching",restricted:true,add:true,
+      temperature:[33,33],proof:"Træningen foregår i et privat varmtvandsbassin (33 grader)."}],
+  },
+  {
+    // Aqua-baby's current venue-specific FAQ states the water temperature
+    // of its separately enrolled baby swimming sessions. No assumption
+    // about the other public basins or general admission temperature.
+    sectionId:"dk-slagelse-svoemmehal",website:"https://svoemmehal.slagelse.dk/",
+    destination:["Slagelse Svømmehal","Slagelse Kommune","330","Slagelse Svømmehal","Antvorskov Alle 133, 4200 Slagelse","indoor",false],
+    url:"https://www.aqua-baby.dk/slagelse",checkedAt:"2027-01-01T07:19:31.676Z",
+    digest:"49aa388670ffecf9cbcc7d712e08965292ec412a0f6d9f75f4d9128bbbd5604f",
+    inventory:["25 m bassin"],
+    pools:[{name:"Varmtvandsbassin (Aqua-baby, tilmeldt babysvømning)",kind:"teaching",restricted:true,add:true,
+      temperature:[33,34],proof:"Hvor varmt og dybt er vandet i Slagelse Svømmehal? Vandet er 33–34 °C varmt, og bassinet er 130–140 cm dybt."}],
+  },
+  {
     sectionId:"dk-landal-sohojlandet",website:"https://www.landal.dk/park/sohojlandet/dagsgaester",
     destination:["Landal Søhøjlandet Badeland","Landal","740","Landal Søhøjlandet Badeland","Lille Amerika 10, 8883 Gjern","indoor",false],
     url:"https://www.landal.dk/park/sohojlandet/pa-og-omkring-ferieparken",

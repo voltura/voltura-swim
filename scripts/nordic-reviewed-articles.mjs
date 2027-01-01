@@ -1,3 +1,4 @@
+import {bellahoejOutdoorTariffUrl,readBellahoejOutdoorTariff} from "./danish-bellahoej-outdoor-tariff.mjs";
 import {ado2027TariffUrl,readAdo2027Tariff} from "./norwegian-ado-2027-tariff.mjs";
 import {lillesandBookupUrl,readLillesandBookup} from "./norwegian-lillesand-bookup.mjs";
 import {knapstadBookupUrl,readKnapstadBookup} from "./norwegian-knapstad-bookup.mjs";
@@ -60,6 +61,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
       bySection.get(id).push(page);
     }
     const page = pages.get(token);
+    if(rule.bellahoejOutdoorTariff===true&&rule.url===bellahoejOutdoorTariffUrl)page.readDocument=readBellahoejOutdoorTariff;
     if(rule.inventoryDocument===true)page.readDocument=readAlandInventory;
     if(rule.snackoComposite===true)page.readDocument=readSnackoSaunaTicket;
     if(rule.url===norwegianRegistryUrl&&rule.registryId)page.readDocument=readNorwegianRegistry;

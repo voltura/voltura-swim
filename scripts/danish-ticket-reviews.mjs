@@ -1,6 +1,19 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const danishTicketReviews = [
   {
+    sectionId:"dk-bellahoej",website:"https://svoemkbh.kk.dk/swimming-facilities/open-air-pools/bellahoej",
+    destination:["Bellahøj Friluftsbad","Københavns Kommune","101","Bellahøj Friluftsbad","Bellahøjvej 1–3, 2700 Brønshøj","outdoor",false],
+    url:"https://svoemkbh.kk.dk/nyheder/nye-priser-i-2027?language=da",
+    checkedAt:"2027-01-01T07:14:19.546Z",digest:"d226d571de028e609ba87395c2eba6cd6886700673df529ff91955f7fcc3884c",
+    bellahoejOutdoorTariff:true,until:"2027-08-31T22:00:00Z",
+    proofs:["Voksen – Enkeltbillet 58 60","Barn (7-14 år) – Enkeltbillet (2) 31 32","Alle børn under 7 år har gratis adgang."],
+    offer:{title:"Entré 2027",scope:"Almindelig kommunal enkeltbillet til Bellahøj Friluftsbad",
+      prices:["Voksen 60 kr.","Barn 7–14 år 32 kr.","Børn under 7 år gratis"],
+      terms:["Kommunens takstkatalog og særskilte friluftsbadspolitik bekræfter almindelig takst. Indgang via Bellahøj Svømmestadion; friluftsbadet henviser til samme billetsystem.",
+        "Friluftsbadets sæson er 1. juni–31. august. Vinterlukket; kontrollér aktuelle sommeråbningstider og billetvilkår før besøg.",
+        "Grøn tid, særkort og andre billetprodukter er ikke bekræftet særskilt for friluftsbadet."]},
+  },
+  {
     sectionId:"dk-aeroe-svoemmehal",website:"https://www.aeroekommune.dk/mit-liv/kultur-og-fritidsliv/svoemmehal",
     url:"https://www.visitaeroe.dk/aeroe/explore/ferieaabent-i-aeroe-svoemmehal-gdk1140605",checkedAt:"2027-01-01T01:39:30.417Z",from:"2027-02-15T09:00:00Z",until:"2027-02-21T23:00:00Z",
     destination:["Ærø Svømmehal","Ærø Kommune","492","Ærø Svømmehal","Markgade 1, 5960 Marstal","indoor",false],

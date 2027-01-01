@@ -1,0 +1,23 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { parseBullsjonsAdmission } from "../scripts/bullsjons-public-admission.mjs";
+import { collectJan1CurrentPublicAdmission } from "../scripts/jan1-current-public-admission.mjs";
+const rates="https://malungscamping.com/att-gora",camping="https://malungscamping.com/malungscamping",town="https://malung-salen.se/kultur-och-fritid/badplatser";
+const rateHtml='<head><title>Att göra i Malung – aktiviteter vid Malungs Camping</title><meta property="og:title" content="Att göra i Malung"></head><h1>Aktiviteter för alla</h1><a href="/malungscamping">MalungsCamping</a><article><div><h2>Bad &amp; pool</h2><span>Sommar</span></div><p>Ta med en picknickkorg, duka upp och njut av ett svalkande dopp längs Bullsjöns strand — vår allmänna badplats är öppen när du vill.</p><p>Vill du vara garanterad varmvatten rekommenderar vi vår tempererade utomhuspool. Priser för badgäster: vuxen 60 kr, barn 30 kr.</p><p>Utomhuspoolen är stängd från den 24/8 och öppnar igen i juni.</p></article>';
+const campingHtml='<head><title>Boende på Malungs Camping – stugor, vagn- och tältplatser</title><meta property="og:title" content="Boende på Malungs Camping"></head><h1>Mysiga boenden i alla former</h1><a href="/att-gora">Att göra</a><p>Telefon +46 (0)280-22044, val 1. Mån–fre kl. 10.00–16.00. Övriga tider nås vi via jourtelefon på plats.</p>';
+const townHtml='<head><link rel="canonical" href="/kultur-och-fritid/badplatser"></head><main><h1>Badplatser</h1><div class="sv-text-portlet-content"><h2>Bullsjöns bassäng på Malungs Camping</h2><p>Öppet: Alla dagar 11–19</p><p>Kontakt: 0280-220 44</p></div></main>';
+const rule=JSON.parse(await readFile(new URL("../data/admission-sources.json",import.meta.url),"utf8"))["bullsjons-bassang"][0];
+test("Bullsjön public pool tariff comes from the current named operator, not the free lake beach or a season pass",async()=>{
+ const price=parseBullsjonsAdmission(rateHtml,campingHtml,townHtml);
+ assert.deepEqual(price.prices,["Vuxen – 60 kr","Barn – 30 kr"]);
+ assert.match(price.terms[0],/Åldersgräns för barnpriset anges inte/);assert.match(price.terms[1],/Kontrollera aktuella priser/);
+ const read=async url=>({[rates]:rateHtml,[camping]:campingHtml,[town]:townHtml})[url];
+ assert.deepEqual(await collectJan1CurrentPublicAdmission(rule,read,"2027-01-01"),price);
+ assert.deepEqual(await collectJan1CurrentPublicAdmission(rule,read,"2028-01-01"),{prices:[],terms:[]});
+ assert.throws(()=>parseBullsjonsAdmission(rateHtml.replace("Priser för badgäster","Priser för campinggäster"),campingHtml,townHtml),/admission rows/);
+ assert.throws(()=>parseBullsjonsAdmission(rateHtml.replace("<article>","<article hidden>"),campingHtml,townHtml),/scope/);
+ assert.throws(()=>parseBullsjonsAdmission(rateHtml,campingHtml.replace("22044","22055"),townHtml),/scope/);
+ assert.throws(()=>parseBullsjonsAdmission(rateHtml,campingHtml,townHtml.replace("Bullsjöns bassäng","Annat bad")),/scope/);
+ assert.throws(()=>parseBullsjonsAdmission(rateHtml.replace("öppnar igen i juni","öppnar inte nästa år"),campingHtml,townHtml),/scope/);
+});
