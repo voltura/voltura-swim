@@ -49,7 +49,10 @@ export const saunaRenewals = [
     environment: "indoor",
     url: "https://katismaansaari.fi/aukioloajat/",
     website: "https://katismaansaari.fi/sauna/",
-    proof: "176f2b96832ed91bce0df6ac2e26d9929664de610bec6e5d3fd246256bb3b851",
+    // Current native owner 2027-01-01 reaffirms ordinary hours and
+    // Jan 1/2/6; the earlier Dec 31 exception remains historical evidence.
+    // The independently pinned sauna supplement is unchanged.
+    proof: "4b7d6d3538d5eb20323eae8cce97d74850edfb05496dc4b006651e690a207691",
     prior: "8e52edf20bf66a6c1d06af0796d7b48ccca5d28ec4cd7f2625bb39cb3189c9ce",
     currentPrior:["f2e3c7c1090ec24f06c9df4b3dbbc0a586fc187979dc672e1d8e2da8da7ffb1b"],
     supplement:{url:"https://katismaansaari.fi/sauna/",proof:"c87afdeb589a054d0f3c238071643075e9b43fea1e8d3458e5ef057d7c8cad1a"},

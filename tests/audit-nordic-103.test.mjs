@@ -235,6 +235,35 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         assert.equal(apply(observed),false);assert.deepEqual(section,original);
         continue;
       }
+      if(review.romskogCafeScope121===true){
+        // A restaurant-only false positive is an exact owned-value correction,
+        // not an ordinary new visitor-note proof. Keep historical and independent
+        // evidence rather than artificially clearing the section.
+        assert.equal(seed.market,"no");assert.equal(section.id,"no-romskog-spa");
+        assert.equal(review.withdraw.cafe.url,review.url);
+        assert.equal(review.withdraw.cafe.checkedAt,review.checkedAt);
+        assert.equal(review.withdraw.cafe.proof,"Lunsj kl 12–16 À la carte / Middag kl 18:00–21:00");
+        const receipt={url:review.url,checkedAt:review.checkedAt};
+        const tooEarly=new Date(Date.parse(review.checkedAt)-1).toISOString();
+        assert.equal(isNordicReviewDestination(seed.market,draft,section,entry,review,tooEarly),false);
+        section.amenities.cafe={available:true,source:receipt};
+        const original=structuredClone(section);
+        assert.equal(recordNordicVisitorFacts(section,review,{url:review.url,checkedAt:tooEarly}),false);
+        assert.deepEqual(section,original);
+        section.website="https://example.test/other";
+        assert.equal(recordNordicVisitorFacts(section,review,receipt),false);
+        section.website=original.website;
+        assert.ok(recordNordicVisitorFacts(section,review,receipt));
+        original.amenities.cafe={available:null};
+        if(!original.visit.notes.includes(review.note))original.visit.notes.push(review.note);
+        if(!original.visit.links.some(x=>x.url===review.url&&x.title===review.visitLinkTitle))original.visit.links.push({url:review.url,title:review.visitLinkTitle});
+        assert.deepEqual(section,original);
+        assert.equal(recordNordicVisitorFacts(section,review,receipt),false);
+        section.amenities.cafe={available:true,source:{url:"https://example.test/independent-cafe",checkedAt:observed}};
+        const independent=structuredClone(section);
+        assert.equal(recordNordicVisitorFacts(section,review,receipt),false);assert.deepEqual(section,independent);
+        continue;
+      }
       if (review.note) {
         section.visit = { ...section.visit, notes: [] };
         delete section.sources.visit;
@@ -414,6 +443,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.absent.includes(key),key==="hotTub");
           assert.equal(review.danishScopedPhysical119ValidTo,"2027-05-31");
           assert.equal(review.until,"2027-05-31T22:00:00Z");
+        }
+        if(review.danishScopedPhysical121ValidTo!==undefined){
+          assert.ok(["dk-manon.hotTub","dk-la-banchina.hotTub","dk-skagen-kultur-og-fritidscenter.hotTub","dk-vejlefjord.hotTub","dk-nimat-spa.divingTower"].includes(name));
+          assert.equal(review.absent.includes(key),section.id!=="dk-vejlefjord");
+          assert.equal(review.danishScopedPhysical121ValidTo,"2027-06-30");
+          assert.equal(review.until,"2027-06-30T22:00:00Z");
         }
         if(review.danishScopedPhysical120ValidTo!==undefined){
           assert.equal(name,"dk-amazing-space-angleterre.hotTub");
@@ -632,6 +667,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(review.danishScopedPhysical118ValidTo&&{validTo:review.danishScopedPhysical118ValidTo}),
           ...(review.danishScopedPhysical119ValidTo&&{validTo:review.danishScopedPhysical119ValidTo}),
           ...(review.danishScopedPhysical120ValidTo&&{validTo:review.danishScopedPhysical120ValidTo}),
+          ...(review.danishScopedPhysical121ValidTo&&{validTo:review.danishScopedPhysical121ValidTo}),
           ...(review.danishScopedPhysical110ValidTo&&{validTo:"2027-06-30"}),
           ...(review.sofiebadetScopeValidTo&&{validTo:"2027-06-30"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),

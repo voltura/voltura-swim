@@ -1,3 +1,4 @@
+import { bohusgardenAdmission } from "./swedish-bohusgarden.mjs";
 import { isVenjanSpringRule, parseVenjanSpringAdmission } from "./venjan-spring-2027.mjs";
 import {currentErsbodaAdmission} from "./ersboda-public-admission.mjs";
 import { collectKusthotelletSpaBrunch } from "./kusthotellet-spa-brunch-admission.mjs";
@@ -366,6 +367,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if (rule.pdfTable && active) {
       values.prices = await readAdmissionPdf(bytes, rule.pdfTable);
     }
+  } else if (rule.format === "bohusgardenOvernight") {
+    if (active) values=bohusgardenAdmission(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "venjanSpring2027") {
     if(active) values=parseVenjanSpringAdmission(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "jan1GoteborgCommon2027") {
@@ -585,6 +588,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         }
       } : fetchOfficial;
       const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => {
+        if(rule.format==="bohusgardenOvernight" && (facility.id!=="bohusgarden" || section.id!==rule.bohusVenue)) throw Error("Incorrect Bohusgården overnight admission attachment");
         if(rule.format==="ersbodaVerifiedOpening")return currentErsbodaAdmission(facility,section,rule,stamp,today);
         const resortAdmissionOwner = resortAdmissionOwners.get(rule.format);
         if (resortAdmissionOwner && (facility.id !== resortAdmissionOwner || section.id !== resortAdmissionOwner)) throw Error("Incorrect resort admission product attachment");

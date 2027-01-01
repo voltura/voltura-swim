@@ -1,0 +1,22 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {dalenTariff121 as r,isDalenTariff121} from "../scripts/norwegian-dalen-tariff121.mjs";
+import {recordNordicTicket} from "../scripts/nordic-reviewed-tickets.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const now="2027-01-01T22:30:00Z";
+test("Dalen exact current public club prices keep prior offer and no other physical or schedule fields",()=>{
+ const f=structuredClone(seed.facilities.find(f=>f.id===r.sectionId)),s=f.sections[0];
+ s.address=r.destination[4];s.admission=[structuredClone(r.previous)];
+ const before=structuredClone(s),page=nordicReviewedArticles("no",f,now,true).find(p=>p.url===r.url);
+ assert.ok(page.rules.includes(r));assert.ok(page.keys.includes("admission"));
+ assert.ok(isDalenTariff121(r));assert.equal(isDalenTariff121({...r,digest:"other"}),false);
+ assert.equal(recordNordicTicket(s,r,{url:r.url,checkedAt:now},true),true);
+ assert.deepEqual(s.admission,[{url:r.url,checkedAt:now,...r.offer}]);
+ const after=structuredClone(s);after.admission=before.admission;assert.deepEqual(after,before);
+ assert.throws(()=>applyNordicReviewedArticle(page,s,"<title>Different club</title><p>Voksen 30 kr</p>",now));
+ const independent=structuredClone(before);independent.admission[0].prices=["Voksen 35 kr"];
+ assert.equal(recordNordicTicket(independent,r,{url:r.url,checkedAt:now},true),false);
+ validateMarketCatalogue("no",{...seed,facilities:[f],cardThumbnails:undefined});
+});

@@ -8,6 +8,8 @@ import {danishScopedPhysical117Reviews} from "./danish-scoped-physical117.mjs";
 import {danishScopedPhysical118Reviews} from "./danish-scoped-physical118.mjs";
 import {danishScopedPhysical119Reviews} from "./danish-scoped-physical119.mjs";
 import {danishScopedPhysical120Reviews} from "./danish-scoped-physical120.mjs";
+import {danishValhalBridge121Review} from "./danish-valhal-bridge121.mjs";
+import {danishScopedPhysical121Reviews} from "./danish-scoped-physical121.mjs";
 import {danishScopedPhysical110Reviews} from "./danish-scoped-physical110.mjs";
 import {sofiebadetScopeReview} from "./danish-sofiebadet-scope.mjs";
 import {naestvedPublicGymUrl,naestvedPublicGymDigest,naestvedPublicGymProof} from "./danish-naestved-public-gym.mjs";
@@ -44,6 +46,8 @@ export const danishVisitorReviews = [
   ...danishScopedPhysical118Reviews,
   ...danishScopedPhysical119Reviews,
   ...danishScopedPhysical120Reviews,
+  ...danishScopedPhysical121Reviews,
+  danishValhalBridge121Review,
   ...danishScopedPhysical110Reviews,
   sofiebadetScopeReview,
   {

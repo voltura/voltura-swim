@@ -5,6 +5,8 @@ import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 import { adaptedAccessReviews } from "./fi-adapted-venue-source.mjs";
 import {withReviewedSeparateIndoorWhirlpool,reviewedSeparateIndoorWhirlpoolAdditionalReviews} from "./fi-reviewed-separate-indoor-whirlpools.mjs";
 import {withKatariinaPoolScope} from "./fi-katariina-pool-scope.mjs";
+import {withFiSpaPhysical121,fiSpaPhysical121AdditionalReviews} from "./fi-spa-physical121.mjs";
+import {withFiSpaTowers121Extra} from "./fi-spa-towers121-extra.mjs";
 
 // Kurikka's exact standing village profile (published 2021) says the
 // city organizes children's swimming school at this pool in summer.
@@ -4393,6 +4395,13 @@ const reviewedVisitorFacts = [
       // a18109deb3d8a520deb48e88c1191918064b2f69489eea7a826f5d76cb0f8b53; current same building after handover Yle https://yle.fi/a/74-20092747 digest
       // 15e0269aff696b9972f7a69bd39f236b0e523bd11e9b87369ffba075cd5bf479. Preserve other guided owner treatments, terrace, city park sports.
       {"url":"https://livelife.fi/sauna-avanto/","sectionId":"fi-myllysaaren-sauna-lappeenranta","checkedAt":"2027-01-01T17:14:00.000Z","digest":"6607d909895d538192a90279fdfd8f154516fdecb16f68a3081b8a80f1735b4e","scoped109Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Myllysaaren yleisen rantasaunan omassa saunarakennuksessa ei ole itsenäistä sisäkuntosalia. Myllysaaren ulkokuntoilu- ja muut liikuntapaikat ovat erillisiä.","hotTub":"Myllysaaren yleisen rantasaunan yhteydessä ei ole erillistä lämmintä poreallasta. Uiminen tapahtuu Saimaassa, eivätkä uimalan erilliset palvelut sisälly tähän tietoon."}},
+      // Current exact sauna owner describes sausage and soft-drink sales for
+      // terrace grilling and own snacks; city tourism distinguishes the beach
+      // cafe from the sauna: https://www.visitlappeenranta.fi/fi/Nae-ja-koe/Seikkailuja-isoille-ja-pienille/Myllysaari
+      // SHA 2c6435cfcc0f314c2546196b6722a25127df845a353a3ec94fac0729fd321e78;
+      // regional exact sauna scope https://gosaimaa.com/myllysaaren-sauna/
+      // SHA 266eca2828d7a67bfef1d24331a4f7bd2febbef80dcf20626cefd8f2d9845b80.
+      { url:"https://livelife.fi/sauna-avanto/",sectionId:"fi-myllysaaren-sauna-lappeenranta",checkedAt:"2027-01-01T20:37:42.628Z",digest:"6607d909895d538192a90279fdfd8f154516fdecb16f68a3081b8a80f1735b4e",withdrawLegacyFoodSaleCafe:true },
     ] },
   { section: "fi-myyrmaen-uimahalli", name: "Myyrmäen uimahalli",
     code: "092", environment: "indoor", address: "Myyrmäenraitti 4, 01600 VANTAA",
@@ -5714,6 +5723,14 @@ const reviewedVisitorFacts = [
         checkedAt: "2026-12-30T04:25:58.303Z",
         digest: "48eefcd3b5b807f059e46a603659df0bed3bbcf7e3003e1abb44d405b8a7a3d3",
         note: "Kuntouintialtaassa on allasnostin. Kysy etukäteen nostimen siirtämisestä terapia-altaalle." },
+      // Complete adopted municipal indoor sports room allocation section 3.1 explicitly different Putaan gym versus own pool mirror hall, pools and fireplace
+      // https://www.tornio.fi/wp-content/uploads/2025/03/liikuntapaikkavuorojen-jakoperusteet-25.pdf SHA
+      // 1d345546974ed60448d4922acaf3ba71d87513dc99ced8a2fe845673cc5d029c; current owner Putaan distinct gym and current address Viidankatu 20
+      // https://www.tornio.fi/kulttuuri-ja-vapaa-aika/liikunta/sisaliikuntapaikat/putaan-liikuntahalli/ SHA
+      // 4479e526bb7a524e7cd966d2fd437aacb2c77c28fd07626bb7d4ff2352ee23af; independent completed full renovation same exact water hall
+      // https://www.systemair.com/fi-fi/asiantuntemus/referenssit/tornion-uimahalli SHA a39ac1d0a965302b298be2dc156e3e91b090fd25073c9619f2e6c42632aeb3fb. No broader
+      // campus claim; preserve mirror hall and classes.
+      {"url":"https://www.tornio.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/","sectionId":"fi-tornion-uimahalli-kylpyla","checkedAt":"2027-01-01T20:53:40.654Z","digest":"48eefcd3b5b807f059e46a603659df0bed3bbcf7e3003e1abb44d405b8a7a3d3","scoped121Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Tornion uimahallin omissa yleisöuintitiloissa ei ole erillistä kuntosalia. Putaan liikuntahallin kuntosali on erillinen liikuntatila Viidankatu 20:ssä. Uimahallissa on erikseen varattava peilisali, allastilat ja takkahuone; ohjattu vesiliikunta säilyy omana palvelunaan."}},
     ] },
   { section: "fi-tropiclandia", name: "Tropiclandia",
     code: "905", environment: "indoor", address: "Kesäpolku 1, 65170 Vaasa",
@@ -6050,6 +6067,12 @@ const reviewedVisitorFacts = [
         checkedAt: "2026-12-30T04:24:42.583Z",
         digest: "8a00169c9ee8894d41c1969b0f0899d88f8c653a8229048aa30a84c143d341c7",
         note: "Toisen kerroksen yhteiseen panoraamasaunaan mennään uima-asussa. Käynti on kuntouintialtaan kulmalta." },
+      // Current native operator full named water/sauna/changing/cafe/meeting premises. Independent actual completed project consultant explicitly full facilities
+      // https://www.nsconsulting.fi/ajankohtaista.html SHA 0ef251162c44c90d96cb1cc4aca4be8db2b375b48d29c6eddb68b49d4707d972; current municipality completed same
+      // underground site https://www.lempaala.fi/lempaala-tietoa/kehittamistoiminta/valmistuneet-hankkeet/uimahalli-kylpyla/ SHA
+      // 88af38588606ad37fba78765ce3cf0d89cf5b27726be12ad162faaaa793b4377; distinct EasyFit operator https://www.easyfit.fi/ideapark-lempaala/ SHA
+      // bd996bbedd398b829294a3bbb6108f354aeb19dfabf7862a6ddef98dee2b21c2. Scope ordinary underground Louhi pool/spa only, not nearby mall or private classes.
+      {"url":"https://vesimaailmalouhi.fi/tilat/","sectionId":"fi-vesimaailma-louhi","checkedAt":"2027-01-01T20:49:11.889Z","digest":"8a00169c9ee8894d41c1969b0f0899d88f8c653a8229048aa30a84c143d341c7","scoped121Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Vesimaailma Louhen omissa maanalaisissa uimahalli- ja kylpylätiloissa ei ole erillistä kuntosalia. Ideaparkin EasyFit on erillisen toimijan kuntosali, eikä se kuulu tähän uimahallin tilatietoon. Louhen omat vesiliikuntaryhmät säilyvät erillisenä palveluna."}},
     ] },
   { section: "fi-vesipuisto-serena", name: "Vesipuisto Serena",
     code: "049", environment: "mixed", address: "Tornimäentie 10, 02970 Espoo",
@@ -7542,6 +7565,16 @@ const reviewedVisitorFacts = [
       {"url":"https://koski.fi/kunnan-uimaranta-ja-sauna/","sectionId":"fi-liipolanjarven-talviuintipaikka","checkedAt":"2027-01-01T20:01:00.000Z","digest":"6276bb42b6329fb551b54c3b5885c12776c583d913c4cabee94d038794d8a097","scoped119Amenity":true,"negativeProofThrough":"2027-05-09","amenities":{"gym":false,"hotTub":false,"cafe":false},"amenityNotes":{"gym":"Liipolanjärven tämän talvikauden tavalliseen yleiseen saunapalveluun kuuluvat saunarakennus ja rannan tukitilat, ei omaa omatoimikuntosalia. Kunnan erillinen kuntosali ja ulkoliikuntapaikat säilyvät erillisinä.","hotTub":"Liipolanjärven tämän talvikauden yleisen saunavuoron yhteydessä ei ole erillistä lämmintä poreallasta; uinti tapahtuu luonnonvedessä. Muut erilliset tilaisuudet eivät kuulu arvioon.","cafe":"Liipolanjärven tämän talvikauden omatoimisessa yleisessä sauna- ja talviuintipalvelussa ei ole omaa kahvilapalvelua. Rannan erillinen kesäkioski on kesäkauden palvelu; takkatupa ja omatoiminen grillaus säilyvät erillisinä."}},
     ]},
 
+  {section:"fi-mallassauna-oulu",name:"Mallassauna",code:"564",environment:"mixed",address:"Pikisaarentie 15, 90100 Oulu",website:"https://mallassauna.fi/",entries:[
+    // Current owner describes beer restaurant, brewery shop and courtyard
+    // saunas; regional tourism confirms the exact restaurant scope
+    // https://visitoulu.fi/product/hailuodon-panimon-ravintola-mallassauna/
+    // SHA b7c5abfa4fb43299f3facbbf2cb4c67eb6f85542bea4f3daf9d3f4f6613dd3d1.
+    // National current exact listing as restaurant
+    // https://www.visitfinland.com/en/product/7e6884fe-6c90-4dd0-b4d3-28260ad8d053/restaurant-mallassauna/
+    // SHA 189423f81a3e1e72cfb1a8cccca5e9c2b17dacd1c9ef13961c0b615f9257bfba.
+    {url:"https://mallassauna.fi/",sectionId:"fi-mallassauna-oulu",checkedAt:"2027-01-01T20:33:00.000Z",digest:"afde8928e2f30f320ccb53de1de193a247f58e0df4446ec1c9006acec7d7ee59",withdrawLegacyFoodSaleCafe:true},
+  ]},
 ];
 
 
@@ -7573,4 +7606,4 @@ export const finnishVisitorReviews=[
   }),
   ...adaptedBySection.values(),
   ...reviewedSeparateIndoorWhirlpoolAdditionalReviews,
-].map(withReviewedSeparateIndoorWhirlpool).map(withKatariinaPoolScope);
+].map(withReviewedSeparateIndoorWhirlpool).map(withKatariinaPoolScope).map(withFiSpaPhysical121).concat(fiSpaPhysical121AdditionalReviews).map(withFiSpaTowers121Extra);

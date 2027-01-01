@@ -9280,6 +9280,78 @@
     ]
   },
   {
+    "id": "bohusgarden-spa",
+    "facilityId": "bohusgarden",
+    "name": "Bohusgården Hotell & Konferens – Spa",
+    "operator": "Bohusgården Hotell & Konferens",
+    "hotel": "Bohusgården Hotell & Konferens",
+    "municipalityCode": "1485",
+    "directory": "https://www.vastsverige.com/uddevalla/produkter/bohusgarden-hotell-konferens/",
+    "format": "bohusgardenSlots",
+    "url": "https://bohusgarden.se/sv/spa",
+    "address": "Nordens väg 6",
+    "district": "Uddevalla",
+    "location": [
+      58.3381762,
+      11.9098276
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "groups": [
+      {
+        "label": "Spa – bokningspass",
+        "kind": "swim"
+      }
+    ],
+    "reservationOnly": true,
+    "photoSources": [],
+    "contactSourceOnly": true,
+    "contactUrl": "https://bohusgarden.se/sv/kontakta-oss",
+    "contactSelector": "html:has(head link[rel=canonical][href='https://bohusgarden.se/sv/kontakta-oss']) main .cms-text-content:has(a[href='mailto:info@bohusgarden.se'])",
+    "booking": [
+      {
+        "title": "För hotellgäster – kontakta bokningen",
+        "url": "https://bohusgarden.se/sv/kontakta-oss"
+      }
+    ]
+  },
+  {
+    "id": "bohusgarden-poolomrade",
+    "facilityId": "bohusgarden",
+    "name": "Bohusgården poolområde",
+    "operator": "Bohusgården Hotell & Konferens",
+    "hotel": "Bohusgården Hotell & Konferens",
+    "municipalityCode": "1485",
+    "directory": "https://www.vastsverige.com/uddevalla/produkter/bohusgarden-hotell-konferens/",
+    "format": "bohusgardenSlots",
+    "url": "https://bohusgarden.se/sv/spa",
+    "address": "Nordens väg 6",
+    "district": "Uddevalla",
+    "location": [
+      58.3381762,
+      11.9098276
+    ],
+    "environment": "mixed",
+    "pools": [],
+    "groups": [
+      {
+        "label": "Poolområde – bokningspass",
+        "kind": "swim"
+      }
+    ],
+    "reservationOnly": true,
+    "photoSources": [],
+    "contactSourceOnly": true,
+    "contactUrl": "https://bohusgarden.se/sv/kontakta-oss",
+    "contactSelector": "html:has(head link[rel=canonical][href='https://bohusgarden.se/sv/kontakta-oss']) main .cms-text-content:has(a[href='mailto:info@bohusgarden.se'])",
+    "booking": [
+      {
+        "title": "För hotellgäster – kontakta bokningen",
+        "url": "https://bohusgarden.se/sv/kontakta-oss"
+      }
+    ]
+  },
+  {
     "id": "hotell-lappland-sele-spa-club",
     "name": "Hotell Lappland Sele Spa Club",
     "operator": "Hotell Lappland",

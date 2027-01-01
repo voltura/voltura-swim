@@ -18,6 +18,10 @@ test("spa classifications cover the reviewed sections in both legacy and checked
   assert.equal(currentExisting["hotell-lappland-pool-relax"],undefined);
   assert.ok(!sections.some(section=>section.id==="hotell-lappland-sele-spa-club"));
   delete currentExisting["hotell-lappland-sele-spa-club"];
+  // The newer Bohusgården guest-only spa is likewise a new catalogue section.
+  assert.deepEqual(currentExisting["bohusgarden-spa"],{url:"https://bohusgarden.se/sv/spa",name:"Bohusgården Spa"});
+  assert.ok(!sections.some(section=>section.id==="bohusgarden-spa"||section.id==="bohusgarden-poolomrade"));
+  delete currentExisting["bohusgarden-spa"];
   assert.deepEqual(sources(sections),{...currentExisting,"hotell-lappland-pool-relax":{url:"https://www.hotelllappland.se/spa",name:"Sele Spa Club"}});
   const legacy = structuredClone(checkedIn);
   for (const section of legacy.facilities.flatMap(facility => facility.sections)) {

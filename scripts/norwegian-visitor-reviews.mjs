@@ -1,3 +1,4 @@
+import {romskogCafeScope121} from "./norwegian-romskog-cafe-scope121.mjs";
 import {norwegianScoped118Reviews} from "./norwegian-scoped-physical118.mjs";
 import {norwegianPublicGym117Reviews} from "./norwegian-public-gym-117.mjs";
 import {norwegianOperationalNotices111,norwegianOperationalNotices113} from "./norwegian-2027-operational-notices.mjs";
@@ -2752,17 +2753,7 @@ export const norwegianVisitorReviews = [
       relaxArea: "I vår spaavdeling finner du alt fra tørrbadstue til dampbadstue, badstue på flytebrygge og vedfyrt badstue med utsikt over Vortungen.",
     },
   },
-  {
-    sectionId: "no-romskog-spa",
-    website: "https://romskogspa.no/dagspa/",
-    destination: ["Rømskog Spa","Rømskog Hotell Spa & Resort","3226","Rømskog Spa","Eikestadveien 95, 1950 Rømskog","mixed",true],
-    digest: "0a2d487b0dc7fb76f616f0c33e2de3cf54123992053adec867b0539a8dbe66e7",
-    url: "https://romskogspa.no/restaurant/",
-    checkedAt: "2026-12-30T06:38:46.070Z",
-    amenities: {
-      cafe: "Lunsj kl 12–16 À la carte / Middag kl 18:00–21:00 Vårt velrenommerte kjøkken er inspirert av nærheten til lokale produsenter.",
-    },
-  },
+  romskogCafeScope121,
   {
     sectionId: "no-roykenbadet",
     website: "https://www.roykenbadet.no/",

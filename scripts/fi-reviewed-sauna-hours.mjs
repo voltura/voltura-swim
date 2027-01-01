@@ -1237,7 +1237,11 @@ export const saunaReviews = [
     name: "INRA-majan sauna",
     environment: "mixed",
     url: "https://www.rinva.fi/inra-maja/",
-    proof: "7a19530708432221ab719ca3d4cbc301bd0cf0f766de5ae62ce22c21079d2299",
+    // Native current standing Saturday hours; association homepage
+    // independently reaffirms the same ordinary swimming/sauna session.
+    // https://www.rinva.fi/ SHA 60a3af05b2082b7edc3e345171472f9933baf373ef8ee8fac2a8516ee8de637f
+    // The old 2026 fee is not renewed; holiday and last-entry proof unchanged.
+    proof: "cac4bba593e8858b7d745c67174f3705dcd77b27c5937f75ef7eac0181c640bc",
     prior: "bbcad3cf6192b7da33845122432950954aec32dbced86ea0ce39c76d134665e6",
     currentPrior:["160f2975526ae35595c53126dc5b1998fc969d447bcac507e03e4523f7192f43"],
     through: "2027-01-31",

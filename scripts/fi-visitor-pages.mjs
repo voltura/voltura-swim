@@ -20,7 +20,12 @@ import { matchesFinnishVisitorReview, matchesFinnishVisitorSite, recordFinnishVi
 
 const byFacility = Map.groupBy(finnishVisitorReviews, r => r.facility ?? r.section);
 const pages = finnishVisitorReviews.flatMap(r => r.entries.filter(e => e.digest&&!e.adaptedAccessPair));
-const slots = weeklyReviewSlots(pages.map(e => e.url));
+// New scoped spa evidence supplements existing sources without moving
+// any previously deployed weekly visitor or tariff slots. Existing shared
+// URLs keep their original slots; new exact physical sources use their own lane.
+const slots = weeklyReviewSlots(pages.filter(e=>!e.spaPhysical121).map(e => e.url));
+const spaPhysical121Slots=weeklyReviewSlots(pages.filter(e=>e.spaPhysical121&&!e.spaPhysical121Extra&&!slots.has(e.url)).map(e=>e.url));
+const spaTowers121ExtraSlots=weeklyReviewSlots(pages.filter(e=>e.spaPhysical121Extra&&!slots.has(e.url)&&!spaPhysical121Slots.has(e.url)).map(e=>e.url));
 // Separate weekly source lane: new accessibility pairs never shift an existing source slot.
 const adaptedAccessSlots=weeklyReviewSlots(adaptedAccessReviews.flatMap(r=>r.entries.map(e=>e.url)));
 const tariffs = stableFinnishTariffSlots(pages.filter(e => e.admission).map(e => e.url), "visitor");
@@ -30,6 +35,8 @@ function scheduled(entry, checkedAt) {
   // twice a day per tariff, leaving time to recover after a missed run.
   const slot = reviewSlot(checkedAt);
   if(entry.adaptedAccessPair)return slot===adaptedAccessSlots.get(entry.url);
+  if(entry.spaPhysical121Extra&&!slots.has(entry.url)&&!spaPhysical121Slots.has(entry.url))return slot===spaTowers121ExtraSlots.get(entry.url);
+  if(entry.spaPhysical121&&!slots.has(entry.url))return slot===spaPhysical121Slots.get(entry.url);
   return tariffs.has(entry.url) ? slot % 24 === tariffs.get(entry.url) % 24 : slot === slots.get(entry.url);
 }
 
@@ -55,8 +62,8 @@ export function finnishVisitorPages(market, facility, checkedAt, planning = fals
       const keys = Object.keys(entry.amenities ?? {});
       if (entry.note || entry.scopedNote || entry.plannedNotice) keys.push("visitor");
       if (entry.admission) keys.push("admission");
-      if (entry.newPool || entry.geometry || entry.katariinaPoolScope) keys.push("dimensions");
-      if (entry.lieksaTemperatureCorrection || entry.katariinaPoolScope && entry.sectionId==="fi-kotkan-uimala-katariina" || entry.pools?.some(p => p.temperature || p.temperatureMinimum !== undefined ||
+      if (entry.newPool || entry.geometry || entry.katariinaPoolScope || entry.spaPhysical121==="jarvi") keys.push("dimensions");
+      if (["regatta","jarvi","naantali"].includes(entry.spaPhysical121) || entry.lieksaTemperatureCorrection || entry.katariinaPoolScope && entry.sectionId==="fi-kotkan-uimala-katariina" || entry.pools?.some(p => p.temperature || p.temperatureMinimum !== undefined ||
           p.temperatureApproximate !== undefined || p.temperatureRangeApproximate)) keys.push("temperature");
       result.push({ sectionId: section.id, url: entry.url, keys, review, entry,
         ...(entry.pdf && { readDocument: visitorDocument }),

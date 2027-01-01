@@ -5369,6 +5369,24 @@
       "title": "Boka dagspa och se pris"
     }
   ],
+  "bohusgarden-spa": [
+    {
+      "url": "https://bohusgarden.se/sv/spa",
+      "title": "Övernattande gäster – spa och poolområde",
+      "format": "bohusgardenOvernight",
+      "bohusVenue": "bohusgarden-spa",
+      "requiredPriceRows": 1
+    }
+  ],
+  "bohusgarden-poolomrade": [
+    {
+      "url": "https://bohusgarden.se/sv/spa",
+      "title": "Övernattande gäster – spa och poolområde",
+      "format": "bohusgardenOvernight",
+      "bohusVenue": "bohusgarden-poolomrade",
+      "requiredPriceRows": 2
+    }
+  ],
   "hotell-lappland-sele-spa-club": [
     {
       "url": "https://www.hotelllappland.se/spa",

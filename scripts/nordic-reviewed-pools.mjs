@@ -1,3 +1,4 @@
+import { recordRomskogNamedPartial121 } from "./norwegian-hitra-romskog-physical121.mjs";
 import {recordKvinnheradNamedPool} from "./norwegian-kvinnherad-pool-inventory.mjs";
 import {oelgodPermitReview,recordOelgodPermit,recordOelgodTemperatureReview} from "./danish-oelgod-permit.mjs";
 import {saudahallenOutdoorGeometryReview,recordSaudahallenOutdoorGeometry} from "./norwegian-saudahallen-outdoor-geometry.mjs";
@@ -359,6 +360,7 @@ function recordFordeNamedExpansion116(section,review,source){
 }
 
 export function recordNordicPoolReview(section, review, source, rechecked = false) {
+  if(review.romskogPartialInventory121)return recordRomskogNamedPartial121(section,review,source,rechecked);
   if(review.fordehusetNamedExpansion116)return recordFordeNamedExpansion116(section,review,source);
   if(review.kvinnheradNamedTeaching===true)return recordKvinnheradNamedPool(section,review,source);
   if(review.geometryOelgodPermit)return recordOelgodPermit(section,review,source,rechecked);

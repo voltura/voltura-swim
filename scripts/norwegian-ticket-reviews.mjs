@@ -1,3 +1,4 @@
+import {dalenTariff121} from "./norwegian-dalen-tariff121.mjs";
 import {hitra2027TariffUrl,hitra2027TariffProofs} from "./norwegian-hitra-2027-tariff.mjs";
 import {sommarland2027CardsUrl} from "./norwegian-sommarland-2027-season-cards.mjs";
 import {bolgenPeriodCardsUrl} from "./norwegian-bolgen-period-cards.mjs";
@@ -16,6 +17,7 @@ import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  dalenTariff121,
   // Current public day-spa category (native 18:52:36.855Z) linked
   // directly by the owner from https://www.krageroresort.no/spa
   // (18:52:49.630Z c79f9dcb80b0b13e2332295f8631d9285d01fdcab2dbaba4f33d2276fe93dfa0).

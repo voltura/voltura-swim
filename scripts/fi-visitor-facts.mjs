@@ -9,6 +9,8 @@ import {dateIn} from "./finnish-pool-hours-shared.mjs";
 import {adaptedAccessMatches} from "./fi-adapted-venue-source.mjs";
 import {matchesReviewedSeparateIndoorWhirlpool,reviewedSeparateIndoorWhirlpoolSiteAlias} from "./fi-reviewed-separate-indoor-whirlpools.mjs";
 import {recordKatariinaPoolScope} from "./fi-katariina-pool-scope.mjs";
+import {recordFiSpaPhysical121,matchesRegattaPhysical121} from "./fi-spa-physical121.mjs";
+import {recordFiSpaTowers121Extra} from "./fi-spa-towers121-extra.mjs";
 import {recordFiCulturalProgrammeNote,recordFiCulturalCashierRecovery} from "./fi-cultural-programme-notes114.mjs";
 
 // Individually reviewed current owner inventories, independently
@@ -359,6 +361,8 @@ export function matchesFinnishVisitorReview(review, facility, section) {
 // visitor notes. Fill gaps from dated, venue-specific reviews independently.
 export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked = false) {
   if(entry.culturalProgrammeNote)return recordFiCulturalProgrammeNote(section,entry,checkedAt);
+  if(entry.spaPhysical121Extra)return recordFiSpaTowers121Extra(section,entry,checkedAt);
+  if(entry.spaPhysical121)return recordFiSpaPhysical121(section,entry,checkedAt);
   if (!(Date.parse(entry.checkedAt) <= Date.parse(checkedAt))) return false;
   const source = { url: entry.url, checkedAt: rechecked ? checkedAt : entry.checkedAt };
   const renewing = prior => rechecked && prior?.url === entry.url &&
@@ -991,6 +995,16 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped119Amenity&&!scoped119Amenity)continue;
+    // Exact public self-service/non-gym scopes, separate neighbouring facilities.
+    const scoped121Amenity=entry.scoped121Amenity===true && [
+      ["fi-vesimaailma-louhi","Vesimaailma Louhi","https://vesimaailmalouhi.fi/","Ideaparkinkatu 4, 37570 Lempäälä","indoor",false,"https://vesimaailmalouhi.fi/tilat/","8a00169c9ee8894d41c1969b0f0899d88f8c653a8229048aa30a84c143d341c7","2027-06-30",["gym"],[["Pääallas","lap",1],["Monitoimiallas","leisure",1],["Opetusallas","teaching",1],["Lastenallas","leisure",1],["Vesijuoksuallas",null,1],["Kylmäallas","leisure",1],["Poreallas","leisure",1],["Hieronta-allas","leisure",1]]],
+      ["fi-tornion-uimahalli-kylpyla","Tornion uimahalli-kylpylä","https://www.tornio.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/","Viidankatu 22 a, 95420 Tornio","indoor",false,"https://www.tornio.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/","48eefcd3b5b807f059e46a603659df0bed3bbcf7e3003e1abb44d405b8a7a3d3","2027-06-30",["gym"],[["Pääallas","lap",1],["Allas 2",null,1],["Allas 3",null,1],["Allas 4",null,1],["Allas 5",null,1]]],
+    ].some(([id,venueName,website,address,environment,reservationOnly,url,digest,reviewBy,keys,shape])=>
+      section.id===id&&section.name===venueName&&section.website===website&&(section.address??null)===address&&section.environment===environment&&
+      Boolean(section.reservationOnly)===reservationOnly&&entry.sectionId===id&&entry.url===url&&entry.digest===digest&&
+      negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
+      shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
+    if(entry.scoped121Amenity&&!scoped121Amenity)continue;
     const seasonalBabySwim = !entry.scoped105Amenity && !espooCouncil && key === "babysim";
     const laguuniWinterOffer = entry.url === "https://shop.laguuniin.fi/fi_FI" && key === "sauna" &&
       section.id === "fi-laguuni-mustikkamaa-talviuintipaikka";
@@ -1126,7 +1140,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===(exactCoolInventory[2]??"2027-06-30") && section.environment==="indoor" &&
       (!coolInventoryAdditions[section.id] || section.poolCount===undefined) && section.pools?.length===exactCoolInventory[1].length &&
       exactCoolInventory[1].every(expected=>section.pools.some(p=>sameCoolInventoryPool(p,expected)));
-    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || distinctGymVisitorScope || ohrasaariSeparateGym || vaasaSeparateClubSauna || sotkuWinterAmenities || scoped105Amenity || scoped106Amenity || scoped107Amenity || scoped108Amenity || scoped109Amenity || scoped110Amenity || scoped111Amenity || scoped112Amenity || scoped113Amenity || scoped114Amenity || scoped115Amenity || scoped116Amenity || scoped117Amenity || scoped118Amenity || scoped119Amenity || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || kuhmoPadasjokiWhirlpool || piispalaWhirlpool || matchesReviewedSeparateIndoorWhirlpool(section,entry,key,negativeEnd) || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
+    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || distinctGymVisitorScope || ohrasaariSeparateGym || vaasaSeparateClubSauna || sotkuWinterAmenities || scoped105Amenity || scoped106Amenity || scoped107Amenity || scoped108Amenity || scoped109Amenity || scoped110Amenity || scoped111Amenity || scoped112Amenity || scoped113Amenity || scoped114Amenity || scoped115Amenity || scoped116Amenity || scoped117Amenity || scoped118Amenity || scoped119Amenity || scoped121Amenity || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || kuhmoPadasjokiWhirlpool || piispalaWhirlpool || matchesReviewedSeparateIndoorWhirlpool(section,entry,key,negativeEnd) || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
     const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;
@@ -1301,7 +1315,7 @@ export function applyFinnishVisitorFacts(catalogue, checkedAt) {
           facility.sections.length===1&&section.id===facility.id&&section.name===facility.name&&
           section.website==="https://regattaspahotel.fi/spa-kylpyla/"&&section.address==="Merikatu 2, 10900 Hanko"&&
           section.environment==="indoor"&&!section.reservationOnly&&section.poolCount==null&&
-          isDeepStrictEqual(section.pools.map(p=>p.name),["Pääallas"])&&
+          (isDeepStrictEqual(section.pools.map(p=>p.name),["Pääallas"])||matchesRegattaPhysical121(section))&&
           entry.url==="https://regattaspahotel.fi/spa-kylpyla/kylpylaosasto/"&&
           entry.digest==="1f11f117c340f08b485e0b42d156c9fe23c1459a439b7165db111514303a7dce"&&
           isDeepStrictEqual(regattaCafe,{available:true,note:"Terassin juomatarjoilu.",
@@ -1311,6 +1325,24 @@ export function applyFinnishVisitorFacts(catalogue, checkedAt) {
         if(Array.isArray(section.visit?.notes)&&!section.visit.notes.includes(note))section.visit.notes.push(note);
         if(Array.isArray(section.visit?.links)&&!section.visit.links.some(l=>l.url===entry.url))
           section.visit.links.push({url:entry.url,title:"Regatta Span terassi ja tilat"});
+        changed=true;
+      }
+      // Exact legacy word matches were restaurant or food-sales statements,
+      // not evidence of a dedicated cafe. Do not suppress independently
+      // sourced or subsequently verified cafe information.
+      const foodSaleCafeScopes={
+        "fi-mallassauna-oulu":["Mallassauna","Hailuodon Panimo","564","Pikisaarentie 15, 90100 Oulu","https://mallassauna.fi/","afde8928e2f30f320ccb53de1de193a247f58e0df4446ec1c9006acec7d7ee59","2026-12-12T04:39:00.000Z","Mallassaunan olutravintolassa on ruoka- ja juomatarjoilu sekä panimon puoti; pihasaunat ovat erilliset. Erillistä kahvilapalvelua ei ole nykyisissä omistajan palvelukuvauksissa vahvistettu."],
+        "fi-myllysaaren-sauna-lappeenranta":["Myllysaaren sauna","LiveLife","405","Myllysaarenpolku 45, 53100 Lappeenranta","https://livelife.fi/sauna-avanto/","6607d909895d538192a90279fdfd8f154516fdecb16f68a3081b8a80f1735b4e","2026-12-12T04:57:40.000Z","Saunan terassilla voi grillata; myynnissä on makkaraa ja alkoholittomia virvoitusjuomia, ja omat eväät ovat sallittuja. Rantakahvila kuuluu Myllysaaren erilliseen puistopalveluun; saunan omaa kahvilapalvelua ei ole vahvistettu."],
+      };
+      const foodSaleScope=foodSaleCafeScopes[section.id],foodSaleCafe=section.amenities.cafe;
+      if(entry.withdrawLegacyFoodSaleCafe===true&&foodSaleScope&&facility.id===section.id&&
+        facility.name===foodSaleScope[0]&&section.name===facility.name&&facility.operator===foodSaleScope[1]&&
+        facility.municipalityCode===foodSaleScope[2]&&section.address===foodSaleScope[3]&&section.website===foodSaleScope[4]&&
+        section.environment==="mixed"&&!section.reservationOnly&&Array.isArray(section.pools)&&section.pools.length===0&&
+        entry.url===section.website&&entry.digest===foodSaleScope[5]&&foodSaleCafe?.available===true&&
+        foodSaleCafe.source?.url===entry.url&&foodSaleCafe.source.checkedAt===foodSaleScope[6]&&
+        !foodSaleCafe.note&&!foodSaleCafe.guidance&&!foodSaleCafe.validTo) {
+        section.amenities.cafe={available:null,note:foodSaleScope[7]};
         changed=true;
       }
       if (recordFinnishVisitorFacts(section, entry, checkedAt)) changed = true;

@@ -1,3 +1,5 @@
+import {isDalenTariff121} from "./norwegian-dalen-tariff121.mjs";
+import {matchesStavangerTariff121} from "./norwegian-stavanger-tariffs121.mjs";
 import {morudTariffUrl,readMorudTariff} from "./danish-morud-tariff120.mjs";
 import {danishScopedPhysical111Readers} from "./danish-scoped-physical111.mjs";
 import {danishScopedPhysical112Readers} from "./danish-scoped-physical112.mjs";
@@ -9,6 +11,8 @@ import {danishScopedPhysical117Readers} from "./danish-scoped-physical117.mjs";
 import {danishScopedPhysical118Readers} from "./danish-scoped-physical118.mjs";
 import {danishScopedPhysical119Readers} from "./danish-scoped-physical119.mjs";
 import {danishScopedPhysical120Readers} from "./danish-scoped-physical120.mjs";
+import {readValhalBridge121} from "./danish-valhal-bridge121.mjs";
+import {danishScopedPhysical121Readers} from "./danish-scoped-physical121.mjs";
 import {danishScopedPhysical110Readers} from "./danish-scoped-physical110.mjs";
 import {sofiebadetScopeUrl,readSofiebadetScope} from "./danish-sofiebadet-scope.mjs";
 import {naestvedPublicGymUrl,readNaestvedPublicGym} from "./danish-naestved-public-gym.mjs";
@@ -186,6 +190,8 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.danishScopedPhysical118ValidTo!==undefined&&danishScopedPhysical118Readers.has(rule.sectionId))page.readDocument=danishScopedPhysical118Readers.get(rule.sectionId);
     if(rule.danishScopedPhysical119ValidTo!==undefined&&danishScopedPhysical119Readers.has(rule.sectionId))page.readDocument=danishScopedPhysical119Readers.get(rule.sectionId);
     if(rule.danishScopedPhysical120ValidTo!==undefined&&danishScopedPhysical120Readers.has(rule.sectionId))page.readDocument=danishScopedPhysical120Readers.get(rule.sectionId);
+    if(rule.valhalBridge121===true)page.readDocument=readValhalBridge121;
+    if(rule.danishScopedPhysical121ValidTo!==undefined&&danishScopedPhysical121Readers.has(rule.sectionId))page.readDocument=danishScopedPhysical121Readers.get(rule.sectionId);
     if(rule.danishScopedPhysical110ValidTo!==undefined&&danishScopedPhysical110Readers.has(rule.url))page.readDocument=danishScopedPhysical110Readers.get(rule.url);
     if(rule.oebroKurbadMap===true&&rule.url===oebroKurbadMap)page.readDocument=readOebroKurbadMap;
     if(rule.url===hvidovreTariffUrl&&rule.pdfPage===9)page.readDocument=readHvidovreTariff;
@@ -316,7 +322,7 @@ export function applyNordicReviewedArticle(page, section, data, checkedAt) {
     ? createHash("sha256").update(data).digest("hex")
     : agerskov ? agerskovSupplierFingerprint(data,page.url).digest : reviewedArticleFingerprint(data, page.url).digest;
   if (page.sectionId !== section.id || page.rules.some(rule => rule.sectionId !== section.id ||
-      rule.url !== page.url || !matchesReviewedArticleDigest(rule, registry ? registeredPoolDigest(data,rule.registryId) : rule.gardabaerTariff2027 ? gardabaer2027TariffDigest(data,page.url) : rule.vokVisibleTariff === true ? vokVisiblePriceFingerprint(data,page.url).digest : rule.earthVisibleTariff === true ? earthLagoonVisiblePriceFingerprint(data,page.url).digest : digest, checkedAt) ||
+      rule.url !== page.url ||
       rule.from && !(Date.parse(checkedAt) >= Date.parse(rule.from)) ||
       rule.until && !(Date.parse(checkedAt) < Date.parse(rule.until)) ||
       !matchesReviewWebsite(section, rule.website ?? rule.url) || !matchesHustadvikaArticleSection(rule.url,section) ||
@@ -324,8 +330,18 @@ export function applyNordicReviewedArticle(page, section, data, checkedAt) {
       rule.hellulaugAccess && !matchesHellulaugAccessSection(section) || !(Date.parse(rule.checkedAt) <= Date.parse(checkedAt)))) {
     throw new Error("Operator article changed. Review the current wording before refreshing these facts.");
   }
+  const verified=page.rules.filter(rule=>matchesReviewedArticleDigest(rule, registry ? registeredPoolDigest(data,rule.registryId) : rule.gardabaerTariff2027 ? gardabaer2027TariffDigest(data,page.url) : rule.vokVisibleTariff === true ? vokVisiblePriceFingerprint(data,page.url).digest : rule.earthVisibleTariff === true ? earthLagoonVisiblePriceFingerprint(data,page.url).digest : digest, checkedAt));
+  let applicable=page.rules;
+  if(verified.length!==page.rules.length){
+    const tariff=page.rules.find(rule=>matchesStavangerTariff121(rule,data,checkedAt)||
+      isDalenTariff121(rule)&&verified.includes(rule));
+    if(!tariff)throw new Error("Operator article changed. Review the current wording before refreshing these facts.");
+    // Only the named reviewed tariffs may survive changing weekly
+    // calendar content; unrelated stale rules keep their original receipts.
+    applicable=page.rules.filter(rule=>rule===tariff||verified.includes(rule));
+  }
   const source = { url: page.url, checkedAt };
-  for (const rule of page.rules) {
+  for (const rule of applicable) {
     if (rule.pools) recordNordicPoolReview(section, rule, source, true);
     else if (rule.offer) recordNordicTicket(section, rule, source, true);
     else recordNordicVisitorFacts(section, rule, source, true);

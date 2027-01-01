@@ -1,7 +1,8 @@
+import { hitraNamedGeometry121, romskogNamedPartial121 } from "./norwegian-hitra-romskog-physical121.mjs";
 import {kvinnheradPhysicalReviews} from "./norwegian-kvinnherad-pool-inventory.mjs";
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
-  ...kvinnheradPhysicalReviews,
+  ...kvinnheradPhysicalReviews, hitraNamedGeometry121, romskogNamedPartial121,
   // The regional federation's invitation for 25–26 April 2026 generally
   // describes the same 25m main basin and approximate water temperature,
   // not a real-time measure or the warmer small basins. Current municipal

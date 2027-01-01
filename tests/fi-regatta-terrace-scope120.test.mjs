@@ -5,7 +5,9 @@ import {finnishVisitorReviews} from "../scripts/fi-reviewed-visitor-facts.mjs";
 import {applyFinnishVisitorFacts} from "../scripts/fi-visitor-facts.mjs";
 import {collectionHealth} from "../scripts/collection-health.mjs";
 import {isCatalogue} from "../src/catalogue-schema.mjs";
-const now="2027-01-01T21:30:00Z";
+// Observe this exact 120 correction before independently reviewed
+// pool inventories from 121 can take effect.
+const now="2027-01-01T20:20:00Z";
 const seed=()=>structuredClone(catalogue.facilities.find(f=>f.id==="fi-regatta-spa"));
 const r=finnishVisitorReviews.find(r=>r.section==="fi-regatta-spa").entries.find(e=>e.withdrawRegattaTerraceCafe);
 test("Regatta pool terrace drinks do not establish dedicated cafe; preserve restricted gym and separate dining",async()=>{
