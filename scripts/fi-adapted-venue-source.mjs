@@ -16,6 +16,19 @@ const registryRows=["Esteetön pysäköintimahdollisuus","Esteetön sisäänpä�
 // University of Jyväskylä, CC BY 4.0. In each case preserve the exact scope
 // and corroborate today's venue identity/continued facilities independently.
 export const adaptedAccessSpecs={
+  "fi-tykkimaen-sauna-kouvola":{
+    name:"Tykkimäen Sauna",owner:"Reporanka Oy",code:"286",address:"Kuumakuja 10, 45200 Kouvola",
+    website:"https://tykkimaensauna.fi/",point:null,environment:"mixed",kind:"municipal-tourism-interview-html",
+    url:"https://www.visitkouvola.fi/kohde/tykkimaen-sauna/",
+    primaryTitle:"Tykkimäen Sauna - VisitKouvola",primaryHeading:"Tykkimäen Sauna",
+    primaryEvidence:["Kuumakuja 10, 45200 Kouvola","Kokonaan tai osittain esteetön tila","ison sauna lisäksi myös tunnelmallisen Saunalautan kiuas."],
+    supplement:"https://saunologia.fi/saunapaikka-arvio-tykkimaen-sauna/",
+    secondaryTitle:"Saunakohdearvio Tykkimäen Sauna – Kouvostoliiton banja on kuuma ja komia – Saunologia.fi",
+    secondaryPublished:"2017-09-07T05:00:12+00:00",
+    evidence:["Saunaan pääsee pyörätuolilla avustajan kanssa, paikalla myös esteetön WC.","Kiitos Viljami Taimistolle, Emilialle ja toveri Sandströmille haastatteluista"],
+    operatorEvidence:["Kuumakuja 10, 45200 Kouvola","Tykkimäen Sauna on avoinna vuoden jokaisena päivänä."],
+    note:"Kouvolan matkailun nykyisessä kohdetiedossa Tykkimäen Sauna on merkitty kokonaan tai osittain esteettömäksi. Vuoden 2017 paikan päällä tehdyssä sauna-arviossa ja toimijahaastattelussa vahvistettiin pääsaunaan pääsy pyörätuolilla avustajan kanssa ja esteetön WC. Varmista nykyiset järjestelyt toimijalta; itsenäistä kulkua, lauteille tai veteen siirtymistä tai saunalauttojen esteettömyyttä ei ole vahvistettu.",
+  },
   "fi-keravan-uimahalli":{
     name:"Keravan uimahalli",owner:"Keravan kaupunki",code:"245",address:"Tuusulantie 45, 04200 Kerava",
     website:"https://www.kerava.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
@@ -193,6 +206,16 @@ export function adaptedAccessPairFingerprint(id,url,data){
       !$("main a[href]").toArray().some(el=>el.attribs.href==="https://www.jarvela.fi/"&&visible($,$(el))))
       throw Error("Järvelä's municipal accessibility statement or exact venue changed");
     first=primary.digest;
+  }else if(r.kind==="municipal-tourism-interview-html"){
+    const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary);
+    if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||
+       !r.primaryEvidence.every(v=>primary.text.includes(v))||typeof data.operator!=="string"||data.operator.length>3_000_000||
+       !$("a[href]").toArray().some(el=>el.attribs.href==="https://www.tykkimaensauna.fi/"&&visible($,$(el))))
+       throw Error("Tykkimäki current municipal partial accessibility or venue changed");
+    const operator=nordicPageFingerprint(data.operator,r.website);
+    if(operator.canonical!==r.website||operator.title!=="Tykkimäen Sauna | Tervetuloa viihtymään"||
+       !r.operatorEvidence.every(v=>operator.text.includes(v)))throw Error("Tykkimäki current operator changed");
+    first=hash([primary.digest,operator.digest]);
   }else if(r.kind==="municipal-award-html"){
     const primary=nordicPageFingerprint(data.primary,r.url);
     if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||
@@ -244,6 +267,12 @@ export function adaptedAccessPairFingerprint(id,url,data){
      r.kind==="signed-letter-html"&&(secondary.title!=="Yhteystiedot - Ylöjärven Avantouimarit ry"||secondary.canonical!==r.supplement||!secondary.headings.includes("Yhteystiedot"))||
      r.kind==="municipal-award-html"&&(secondary.title!=="Kaarina-päivää juhlistettiin perinteisin menoin | Kaarina"||secondary.canonical!==r.supplement||!secondary.headings.includes("Kaarina-päivää juhlistettiin perinteisin menoin"))||
      !r.evidence.every(v=>secondary.text.includes(v)))throw Error("Adapted venue current official evidence changed");
+  if(r.kind==="municipal-tourism-interview-html"){
+    const $=load(data.secondary),dated=$('head meta[property="article:published_time"]');
+    if(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle||
+       dated.length!==1||dated.attr("content")!==r.secondaryPublished)
+       throw Error("Tykkimäki dated historical interview changed");
+  }
   if(r.kind==="operator-list-html"){
     const $=load(data.secondary);
     if(secondary.canonical!==r.supplement||secondary.title!=="Saunaravintola KAIHU | Mikkelipuisto"||
@@ -276,13 +305,14 @@ export async function readAdaptedAccessPair(id,url,fetchImpl){
     return readSourceResponse(response,"html");
   };
   return {primary:await read(r.url,r.kind==="municipal-pdf"?"application/pdf":r.kind.startsWith("lipas")?"application/json":"text/html"),
-    secondary:await read(r.supplement,"text/html"),...(["municipal-pdf","municipal-award-html"].includes(r.kind)?{operator:await read(r.website,"text/html")}:{} )};
+    secondary:await read(r.supplement,"text/html"),...(["municipal-pdf","municipal-award-html","municipal-tourism-interview-html"].includes(r.kind)?{operator:await read(r.website,"text/html")}:{} )};
 }
 
 
 // The two observations per review were completed at these times; never
 // advance the initial proof timestamp on an offline catalogue build.
 const reviewed={
+  "fi-tykkimaen-sauna-kouvola":["2027-01-01T09:30:14.471Z","0b7031d1ec0881d6e6a00a2d0fded2c8b187da0a05b0150d15abad9e625cadac"],
   "fi-saunaravintola-kaarna-kaarina":["2027-01-01T09:02:44.892Z","730d31a5001025fe16dd39de5c3be5c6bd4ec9e8e52261101342d8a22d290c40"],
   "fi-veittijarven-sauna-ylojarvi":["2027-01-01T09:00:32.411Z","7c2fca890a1fb0d41d76149e114f573cd04bc80f9a0621444e5bbd211ffff9c8"],
   "fi-saunaravintola-kaihu-mikkeli":["2027-01-01T08:58:03.126Z","0f549e511f7d5b9b3e3b72559281bfbc8e4be0fee7e4b96f3450c2fadbffa7be"],

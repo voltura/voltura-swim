@@ -48,3 +48,19 @@ test("adding, removing and reordering Nordic article tariff sources cannot move 
   }
   assert.throws(() => stableNordicArticleTicketSlots("se", []), /Unknown/);
 });
+
+test("new Bølgen multi-read public tariff occupies slot 2 without moving any other deployed or default routes", () => {
+  const market="no", urls=urlsByMarket.get(market), bolgen="https://bolgenbad.no/medlemsabonnement/";
+  const baseline=new Map(nordicArticleTicketBaseline[market].flatMap((group,slot)=>group.split(" ").filter(Boolean).map(key=>[key,slot])));
+  const slots=stableNordicArticleTicketSlots(market,urls);
+  assert.ok(urls.has(bolgen));assert.equal(slots.get(bolgen),2);
+  const old=stableNordicArticleTicketSlots(market,[...urls].filter(url=>url!==bolgen));
+  assert.equal(createHash("sha256").update(bolgen).digest().readUInt32BE(12)%24,5);
+  for(const [url,slot] of old){
+    const hash=createHash("sha256").update(url).digest(),key=hash.subarray(0,12).toString("base64url");
+    assert.equal(slot,baseline.get(key)??hash.readUInt32BE(12)%24);
+    assert.equal(slots.get(url),slot);
+  }
+  assert.equal([...slots.values()].filter(slot=>slot===5).length,[...old.values()].filter(slot=>slot===5).length);
+  assert.equal([...slots.values()].filter(slot=>slot===2).length,[...old.values()].filter(slot=>slot===2).length+1);
+});

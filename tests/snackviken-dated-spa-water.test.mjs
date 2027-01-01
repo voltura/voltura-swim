@@ -59,3 +59,19 @@ test("requires renewed review at fixed anniversary, and successful changed evide
   assert.equal(expired.sections[0].pools[1].temperatureApproximate,undefined);
   assert.deepEqual(expired.sections[0].pools[0],prior.pools[0]);
 });
+
+test("diagnoses exact reviewed source mismatch safely, without conflating transport failure",async()=>{
+  const initial=await collectSnackvikenWater(f(),undefined,stamp,retrieve,attempt);
+  const old=initial.sections[0],later="2027-01-10T08:12:00Z",diagnostics=[];
+  const log=async(u,fn)=>{try{return await fn()}catch(error){diagnostics.push([u,error.message]);return undefined;}};
+  const changed=await collectSnackvikenWater(initial,old,later,async u=>u===secondary?p2.replaceAll("året runt","på sommaren"):u===primary?p1:op,log);
+  assert.equal(changed.sections[0].pools[1].temperatureSource,undefined);
+  assert.deepEqual(diagnostics,[[primary,"Snäckviken February 2026 year-round post: Missing exact published company statement"]]);
+  diagnostics.length=0;
+  const failed=await collectSnackvikenWater(f(),old,later,async()=>{throw Error("HTTP 503")},log);
+  assert.equal(failed.sections[0].pools[1].temperatureSource.checkedAt,stamp);
+  assert.deepEqual(diagnostics,[[primary,"HTTP 503"]]);
+  diagnostics.length=0;
+  await collectSnackvikenWater(f(),undefined,later,async u=>u===primary?p1:u===secondary?p2:op.replace("två är utomhus","en är utomhus"),log);
+  assert.deepEqual(diagnostics,[[primary,"Current operator no longer confirms same pool inventory and public day access"]]);
+});

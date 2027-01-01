@@ -1,3 +1,4 @@
+import { collectPublicVisitorGuidance } from "./swedish-public-visitor-guidance.mjs";
 import { collectTinnerbacksbadetVisitorRules } from "./tinnerbacksbadet-visitor-rules.mjs";
 import { collectPingvinenAccess } from "./swedish-pingvinen-access.mjs";
 import { collectTinnerbacksbadetMeet } from "./tinnerbacksbadet-meet.mjs";
@@ -1995,7 +1996,11 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           await collectMedleyOpenSwim(venue, updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         }
         await collectStockholmMedleyPoolFacts(venue, updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
-        if (venue.id === "skarblackabadet") await collectSkarblacka(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp);
+        if (venue.id === "skarblackabadet") {
+          await collectSkarblacka(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp);
+          const reviewed=await collectPublicVisitorGuidance(updated, prior?.sections[0], stamp, fetchOfficial, trySource);
+          updated.sections=reviewed.sections;
+        }
         if (Object.hasOwn(reviewed50mLanes, venue.id)) {
           const pools = updated.sections[0].pools.filter(pool => pool.kind === "lap" && pool.length === 50);
           if (pools.length === 1 && !pools[0].lanes) Object.assign(pools[0], reviewed50mLanes[venue.id]);

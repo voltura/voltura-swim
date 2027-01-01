@@ -1,3 +1,6 @@
+import {bolgenPeriodCardsUrl} from "./norwegian-bolgen-period-cards.mjs";
+import {ostfoldbadet2027TariffUrl} from "./norwegian-ostfoldbadet-2027-tariff.mjs";
+import {nordnes2027TariffUrl} from "./norwegian-nordnes-2027-tariff.mjs";
 import {tysvertunetTicketUrl} from "./norwegian-tysvertunet-access.mjs";
 import {sorengaAdmissionUrl,sorengaWebsite,sorengaAdmissionProofs} from "./norwegian-sorenga-admission.mjs";
 import {venneslaTariffUrl,venneslaTariffProofs} from "./norwegian-vennesla-tariff.mjs";
@@ -11,6 +14,54 @@ import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  // Current operator-linked public period cards, not the old 2026 drop-in
+  // poster. Youth age wording differs between operator info and web shop.
+  {sectionId:"no-bolgen-badebyen-drobak",website:"https://bolgenbad.no/",
+    destination:["Bølgen bad & aktivitetssenter","Bølgen bad & aktivitetssenter","3214","Bølgen bad & aktivitetssenter","Belsjøveien 2, 1440 Drøbak","indoor",false],
+    url:bolgenPeriodCardsUrl,checkedAt:"2027-01-01T09:27:00.000Z",
+    bolgenPeriodCards:true,digest:"560afc356194a7034ee1c945529f47a31168a89158621a4c7c310de4eb3eb183",
+    proofs:["Kjøp årskort HER","Kjøp 30-dagers kort HER","Kjøp 7-dagers kort HER","Årskort bad VOKSEN","30-dagerskort bad HONNØR","7-dagerskort bad U/S/V/H"],
+    previous:{url:"https://bolgenbad.no/priser/",checkedAt:"2026-12-30T11:16:28.142Z",title:"Priser og billetter",scope:"Drop-in bad 2026 · hverdag / helg og helligdag",prices:["Voksen 200 / 225 kr · ungdom, student og honnør 165 / 185 kr","Barn 150 / 170 kr · under 2 år 40 kr · familie (2 voksne og 2 barn) 650 / 720 kr"],terms:[]},
+    previousAlternatives:[{url:"https://bolgenbad.no/priser/",checkedAt:"2026-12-12T10:20:51.865Z",title:"Priser og billetter",scope:"Drop-in bad 2026 · hverdag / helg og helligdag",prices:["Voksen 200 / 225 kr · ungdom, student og honnør 165 / 185 kr","Barn 150 / 170 kr · under 2 år 40 kr · familie (2 voksne og 2 barn) 650 / 720 kr"],terms:[]}],
+    offer:{title:"Publiserte periodekort",scope:"Bad alene · voksen/honnør · 7 dager, 30 dager eller ett år",
+      prices:["7-dagerskort bad – voksen/honnør 390 kr","30-dagerskort bad – voksen 770 kr, honnør 740 kr","Årskort bad – voksen 4 880 kr, honnør 4 110 kr"],
+      terms:["Personlige, ikke-refunderbare periodekort med gyldighet fra kjøpsdato. Disse produktene gjelder badet alene, ikke kombitilgang eller gruppetimer.",
+        "Voksen 20–66 år. Honnør fra 67 år eller med dokumentert norsk uføretrygd, blindhet eller døvblindhet. Avklar øvrige aldersvilkår og eventuelle tillegg før kjøp.",
+        "Operatørens prisliste for ordinær drop-in er fortsatt merket 2026. Nåværende ordinær enkeltbillett og ungdoms-/barnepriser er ikke bekreftet."]}},
+
+  // Actual January price-link edition now explicitly says Priser 2027.
+  // Validate both exact tables; do not infer an infant fare or membership term.
+  {sectionId:"no-ostfoldbadet",website:"https://ostfoldbadet.no/",
+    destination:["Østfoldbadet","Østfoldbadet","3118","Østfoldbadet","P.M. Røwdes gate 8, 1811 Askim","indoor",false],
+    url:ostfoldbadet2027TariffUrl,checkedAt:"2027-01-01T09:25:00.000Z",until:"2027-12-31T23:00:00Z",
+    ostfoldbadet2027Tariff:true,digest:"727af11a5009ef2368b29aa0cdd615ee53703da045b3a46a87a01b9f7538ecae",
+    proofs:["Priser 2027","Hverdag Helg/ferie 10 klipp 25 klipp 52 klipp","Voksen 221 256","Barn (2-12 år) 170 195","Årskort er personlig"],
+    previous:{url:ostfoldbadet2027TariffUrl,checkedAt:"2026-12-30T13:46:10.387Z",title:"Priser og billetter",scope:"2026 · hverdag / helg og ferie",prices:["Voksen 221 / 256 kr · ungdom og honnør 188 / 211 kr","Barn 2–12 år 170 / 195 kr · familie med to voksne og to barn 754 / 856 kr"],terms:[]},
+    previousAlternatives:[{url:ostfoldbadet2027TariffUrl,checkedAt:"2026-12-12T11:36:34.421Z",title:"Priser og billetter",scope:"2026 · hverdag / helg og ferie",prices:["Voksen 221 / 256 kr · ungdom og honnør 188 / 211 kr","Barn 2–12 år 170 / 195 kr · familie med to voksne og to barn 754 / 856 kr"],terms:[]}],
+    offer:{title:"Priser og billetter 2027",scope:"2027 · hverdag / helg og ferie; klippekort og årskort",
+      prices:["Voksen 221 / 256 kr · ungdom og honnør 188 / 211 kr","Barn 2–12 år 170 / 195 kr · familie med to voksne og to barn 754 / 856 kr",
+        "10 / 25 / 52 klipp: voksen 1 989 / 4 696 / 8 044 kr; ungdom/honnør 1 692 / 3 995 / 6 843 kr; barn 2–12 år 1 530 / 3 613 / 6 188 kr",
+        "BAD årskort (publisert månedspris / årspris): voksen 683 / 7 365 kr; ungdom/honnør 601 / 6 474 kr; familie 1 660 / 15 879 kr; barn 2–12 år 526 / 5 670 kr"],
+      terms:["Ordinære klippekort har to års gyldighet fra kjøpsdato. Årskort er personlige; kontantkjøpt årskort gjelder ett år fra kjøpsdato.",
+        "Aldersgrenser for ungdom/honnør og priser for barn under 2 år er ikke oppgitt i denne tabellen. Avklar øvrige kjøpsvilkår og eventuelle særpriser med badet."]}},
+
+  // Council's adopted final 2027 seasonal tariff; direct operator ticket
+  // page still labels 2026. Preserve separate summer/winter scope.
+  {sectionId:"no-nordnes-sjobad",website:"https://nordnessjobad.no/",
+    destination:["Nordnes sjøbad","Nordnes sjøbad","4601","Nordnes sjøbad","Nordnesparken 30, 5005 Bergen","outdoor",false],
+    url:nordnes2027TariffUrl,checkedAt:"2027-01-01T09:25:00.000Z",until:"2027-12-31T23:00:00Z",
+    nordnes2027Tariff:true,digest:"85edc8649aa15e032671abe375c055e28bc843c1e33a926f9d47e0a0ed6749b8",
+    proofs:["Oppdatert tallgrunnlag etter Bystyrets vedtak","Nordnes sjøbad (vintersesong)","Nordnes sjøbad (sommersesong)","Sats 2027","Enkeltbillett voksne","Barn 0-3 år gratis"],
+    previous:{url:"https://nordnessjobad.no/billetter/",checkedAt:"2026-12-24T20:45:17.909Z",title:"Priser og billetter",scope:"Ordinær vinterbading 2026",prices:["Voksen, honnør, ungdom og barn fra 4 år 95 kr · barn 0–3 år gratis"],terms:["Årskort hos AdO arena gir bare gratis adgang om sommeren. Julebadet har egne billetter."]},
+    previousAlternatives:[{url:"https://nordnessjobad.no/billetter/",checkedAt:"2026-12-12T09:54:04.622Z",title:"Priser og billetter",scope:"Ordinær vinterbading 2026",prices:["Voksen, honnør, ungdom og barn fra 4 år 95 kr · barn 0–3 år gratis"],terms:["Årskort hos AdO arena gir bare gratis adgang om sommeren. Julebadet har egne billetter."]}],
+    offer:{title:"Vedtatte billettpriser 2027",scope:"Nordnes sjøbad · vintersesong og sommersesong, egne takster",
+      prices:["Vinter – enkeltbillett 105 kr, barn 0–3 år gratis","Vinter – sesongkort januar–april 1 200 kr, oktober–desember 1 000 kr",
+        "Sommer – voksen 140 kr, ungdom 13–19 år/honnør 70 kr, barn 4–12 år 50 kr, familie (2 voksne + 2 barn) 320 kr",
+        "Sommer – 12 klipp: voksen 1 400 kr, ungdom/honnør 700 kr, barn 500 kr",
+        "Sommer – sesongkort: voksen 1 750 kr, ungdom/honnør 880 kr, barn 600 kr"],
+      terms:["Bergen bystyre vedtok satsene 16. desember 2026, oppdatert vedtatt plan. Badets egen prisside er fortsatt merket 2026; avklar gjeldende billettvilkår og eventuelle særpriser med badet.",
+        "Vinter- og sommersatsene gjelder forskjellige sesonger. Eksakte sesongdatoer og eventuell sommerpris for småbarn eller andre tjenester er ikke bekreftet. Ingen garanti for åpent eller ledig plass i dag."]}},
+
   // Current published period-pass table only. Ordinary single admission
   // requires choosing a specific booking time and is not published here.
   {sectionId:"no-tysvaertunet-badeanlegg",website:"https://www.tysvertunet.kulturhus.no/bad",

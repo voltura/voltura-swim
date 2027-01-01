@@ -155,6 +155,22 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     section.sources.poolMeasurements = source;
     changed = true;
   }
+  // The independent supplier provides warm-pool geometry. Keep the
+  // original operator cold-water proof live without restamping the layout.
+  if (section.id === "fi-kuopion-saana" && rechecked &&
+      entry.url === "https://www.kuopionsaana.fi/sauna-kylpyla/" &&
+      entry.digest === "a0eaa8275a2b29d8aeeb5f8e752a03697ae8035315616bc043da62224c8922e7" &&
+      section.sources.poolMeasurements?.url === "https://hmpools.fi/referenssi/kuopion-saana/" &&
+      section.poolCount === undefined && section.pools.length === 2) {
+    const [cold, warm] = section.pools;
+    if (isDeepStrictEqual(warm, { name: "Lämminvesiallas", kind: "leisure", length: 4, width: 2.5 }) &&
+        renewing(cold.temperatureSource) &&
+        isDeepStrictEqual(cold, { name: "Kylmävesiallas", kind: "leisure", temperature: [4, 8],
+          temperatureSource: cold.temperatureSource })) {
+      cold.temperatureSource = source;
+      changed = true;
+    }
+  }
   if (entry.pools && recordNordicPoolReview(section, entry, source, rechecked)) changed = true;
   if (entry.flamingoSportLane && recordFlamingoSportLane(section, entry, source, rechecked)) changed = true;
   if (entry.leviFitnessLane && recordLeviFitnessLane(section, entry, source, rechecked)) changed = true;

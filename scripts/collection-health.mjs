@@ -1,3 +1,4 @@
+import { publicVisitorGuidanceRoute } from "./swedish-public-visitor-guidance.mjs";
 import { kalkGroupRoute } from "./swedish-kalk-group-training.mjs";
 import { existingWaterProvenanceRoute } from "./swedish-existing-water-provenance.mjs";
 import { daftoMainGeometryRoute } from "./swedish-dafto-main-geometry.mjs";
@@ -56,6 +57,8 @@ export async function collectionRoutes(catalogue, now, refresh) {
       for (const page of swedishAmenityPages(f, s, today)) {
         plan(s.id, "filters", "swedishAmenities", page.url, page.keys);
       }
+      const visitorGuidance=publicVisitorGuidanceRoute(f,s);
+      if(visitorGuidance)plan(s.id,"visitor","publicVisitorGuidance",visitorGuidance);
       const askimNotice=askimCompetitionNoticeRoute(f,s,today);
       if(askimNotice)plan(s.id,"status","askimCompetitionNotice",askimNotice,undefined,"2027-01-15");
       const tanumPool=tanumstrandGeometryRoute(f,s);

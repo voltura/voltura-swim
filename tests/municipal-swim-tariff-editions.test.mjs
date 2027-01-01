@@ -2,14 +2,21 @@ import { refreshAdmission } from "../scripts/admission.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import admission from "../data/admission-sources.json" with {type:"json"};
+import { hudikRelaxEventUrl } from "../scripts/hudik-relax-events-admission.mjs";
 const ids=["delsbo-simhall","hudik-bad-relax","iggesunds-badhus","skultunabadet","delsbo-utebad"];
 const table=(caption,price)=>"<table><caption>"+caption+"</caption><tr><th>För vem</th><th>Pris</th></tr><tr><td>Vuxna 20-64 år</td><td>"+price+" kronor</td></tr></table>";
 const outdoor='<main><div class="sv-text-portlet-content"><h2>Öppettider 2026</h2><h3 id="h-Entreavgifter">Entréavgifter</h3><ul><li>0 - 4 år: gratis</li><li>5 år och uppåt: 20 kronor (10-kort kostar 180 kr)</li></ul></div></main>';
 const currentOutdoor='<html><head><title>Skultunabadet - Västerås</title><link rel="canonical" href="'+new URL(admission.skultunabadet[0].url).pathname+'"></head><body><h1>Skultunabadet</h1><p>Skultunabadet är ett sommaröppet utomhusbad i Skultuna. Vi har nu stängt för säsongen. Välkommen tillbaka sommaren 2027!</p><main><div class="sv-text-portlet-content"><h3>Öppettider 2026</h3><h3 id="h-Entreavgifter">Entréavgifter</h3><ul><li>0 - 4 år: gratis</li><li>5 år och uppåt: 20 kronor (10-kort kostar 180 kr)</li><li>Vi tar Swish och kort men inte kontanter</li></ul><p>Åldersgräns för badet är 12 år utan sällskap av vuxen.</p></div></main><h3>Säsongskort - gäller hela sommaren</h3><ul><li>Säsongskort 5 år och uppåt: 400 kronor</li></ul><p>Badet drivs av Skultuna kommundelsförvaltning.</p></body></html>';
 const html=(next)=>"<main>"+table("Badentré",next?75:70)+table("Badentré med relax",next?120:115)+table("Sommarkort utebadet",next?675:630)+"</main>";
+const relaxEvents='<head><link rel="canonical" href="'+hudikRelaxEventUrl+'"></head><main><h1>Relaxkvällar på våra badhus</h1>'+
+ '<div class="sv-text-portlet-content"><p>Under relaxkvällarna är badet endast öppet för dig som har bokat plats.</p>'+
+ '<h2 id="h-HudikBadRelax">Hudik Bad &amp; Relax</h2><p>Datum: 29 oktober och 26 november 2026 samt 28 januari och 25 februari 2027<br>Tid: klockan 16.00–20.00<br>Bastusittningar med aufguss: klockan 17.00, 18.00 och 19.00<br>Pris: 250 kronor<br>Åldersgräns: från 16 år</p>'+
+ '<h2 id="h-Delsbosimhall">Delsbo simhall</h2><p>Datum: 19 november 2026 och 18 mars 2027<br>Tid: klockan 17.00–20.00, insläpp klockan 16.30–17.00<br>Bastusittningar med aufguss: klockan 17.30 och 18.30<br>Pris: 140 kronor<br>Åldersgräns: från 16 år</p>'+
+ '<h2 id="h-Bokadinplats">Boka din plats</h2><p>Bokningen öppnar fyra veckor före respektive relaxkväll. Din bokning är bindande och betalas direkt via Swish.</p>'+
+ '<p>Du kan avboka och få pengarna tillbaka fram till sju dagar före relaxkvällen. Anmälan stänger 48 timmar före relaxkvällen.</p></div></main>';
 const refresh=async d=>{
     const venues=ids.map(id=>({id,name:id,sections:[{id}]}));
-    await refreshAdmission(venues,admission,new Map(),async url=>url.includes("skultunabadet")?(d>="2027-01-01"?currentOutdoor:outdoor):html(url.includes("-2027.html")),async(_u,f)=>await f(),d+"T09:00:00Z",d);
+    await refreshAdmission(venues,admission,new Map(),async url=>url===hudikRelaxEventUrl?relaxEvents:url.includes("skultunabadet")?(d>="2027-01-01"?currentOutdoor:outdoor):html(url.includes("-2027.html")),async(_u,f)=>await f(),d+"T09:00:00Z",d);
     return venues.map(f=>f.sections[0].admission);
 };
 test("Municipal tariffs switch by edition and keep swim, relax and season cards separate",async()=>{
@@ -20,6 +27,13 @@ test("Municipal tariffs switch by edition and keep swim, relax and season cards 
     }
     assert.deepEqual(current[1].find(row=>row.scope==="Badentré med relax").prices,["Vuxna 20-64 år – 115 kronor"]);
     assert.deepEqual(next[1].find(row=>row.scope==="Badentré med relax").prices,["Vuxna 20-64 år – 120 kronor"]);
+    assert.ok(current.every(rows=>!rows.some(row=>row.url===hudikRelaxEventUrl)));
+    assert.deepEqual(next[0].filter(row=>row.url===hudikRelaxEventUrl).map(row=>row.prices),[
+      ["Förbokad relaxkväll 18 mars 2027 (från 16 år) – 140 kronor"]]);
+    assert.deepEqual(next[1].filter(row=>row.url===hudikRelaxEventUrl).map(row=>row.prices),[
+      ["Förbokad relaxkväll 28 januari 2027 (från 16 år) – 250 kronor"],
+      ["Förbokad relaxkväll 25 februari 2027 (från 16 år) – 250 kronor"]]);
+    assert.ok(next.slice(2).every(rows=>!rows.some(row=>row.url===hudikRelaxEventUrl)));
     assert.deepEqual(current[4].find(row=>row.scope==="Sommarkort utebadet").prices,["Vuxna 20-64 år – 630 kronor"]);
     assert.deepEqual(next[4].find(row=>row.scope==="Sommarkort utebadet").prices,["Vuxna 20-64 år – 675 kronor"]);
     assert.equal(current[3].length,1);

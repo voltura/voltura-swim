@@ -18,6 +18,11 @@ import { parseSteamPoolClubAdmission } from "./steam-pool-club-admission.mjs";
 import { parseHjortvikenSessionAdmission } from "./hjortviken-session-admission.mjs";
 import { parseCloudSpaAdmission } from "./cloud-spa-admission.mjs";
 import { collectKristinedalValueCards } from "./kristinedal-value-card-admission.mjs";
+import { isHoganasFamilyLoanRule, parseHoganasFamilyLoan } from "./hoganas-family-loan-admission.mjs";
+import { isHudikRelaxRule, parseHudikRelaxEvent } from "./hudik-relax-events-admission.mjs";
+import { isLaholmAnniversaryRule, parseLaholmAnniversary } from "./laholm-anniversary-admission.mjs";
+import { parseGislavedYouthSummer } from "./gislaved-youth-summer-admission.mjs";
+import { collectSodertornPublicCards } from "./sodertorn-public-card-admission.mjs";
 import { collectBokameraPrivateHire } from "./bokamera-private-hire-admission.mjs";
 import { parseTosselilla2027Admission } from "./tosselilla-2027-admission.mjs";
 import { parseSturebadetMembership } from "./sturebadet-membership-admission.mjs";
@@ -439,6 +444,16 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if (active) values = parseBarnensGard2027Admission(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "elementsUmeaSpa") {
     values = parseElementsUmeaAdmission(await fetchOfficial(rule.url), rule);
+  } else if (rule.format === "hoganasFamilyLoan2027") {
+    if (active) values = parseHoganasFamilyLoan(await fetchOfficial(rule.url), rule, today);
+  } else if (rule.format === "hudikRelaxEvent2027") {
+    if (active) values = parseHudikRelaxEvent(await fetchOfficial(rule.url), rule, today);
+  } else if (rule.format === "laholmAnniversary2027") {
+    if (active) values = parseLaholmAnniversary(await fetchOfficial(rule.url), rule, today);
+  } else if (rule.format === "gislavedYouthSummer") {
+    if (active) values = parseGislavedYouthSummer(await fetchOfficial(rule.url), rule, today);
+  } else if (active && rule.format === "sodertornPublicCards") {
+    values = await collectSodertornPublicCards(rule, fetchOfficial);
   } else if (active && rule.format === "bokameraPrivateHire") {
     values = await collectBokameraPrivateHire(rule, fetchOfficial);
   } else if (active && rule.format === "kristinedalValueCards") {
@@ -507,6 +522,11 @@ const publicDayEditionPairs = new Map([
   ["strandangsbadet",{url:"https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Idrottsanlaggningar-och-bad/Avgifter/",oldTitle:"Dagkort 2026 – Strandängsbadet",currentTitle:"Publicerad kommunal dagkortstaxa"}],
 ]);
 function inactivePublicDayEdition(facility,section,rule,today) {
+  if(isHoganasFamilyLoanRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
+  if(isHudikRelaxRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
+  if(isLaholmAnniversaryRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
+  if(rule.format==="gislavedYouthSummer"&&facility.id===rule.gislavedVenue&&section.id===rule.gislavedVenue&&
+      ["gislebadet","horsjobadet"].includes(facility.id))return today<rule.validFrom||today>rule.validTo;
   // The new sea-bath price is a distinct 2027 public product, not an
   // empty historical or future placeholder alongside independent sauna fees.
   if(facility.id==="badholmarna-bovallstrand"&&section.id===facility.id&&
@@ -552,6 +572,11 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         if (rule.format === "simrishamn2027" && (facility.id !== rule.simrishamnVenue || section.id !== rule.simrishamnVenue)) throw Error("Incorrect Simrishamn 2027 admission attachment");
         if (rule.format === "barnensGard2027" && (facility.id !== "barnens-gard-vattenland" || section.id !== "barnens-gard-vattenland")) throw Error("Incorrect Barnens Gård admission attachment");
         if (rule.format === "elementsUmeaSpa" && (facility.id !== "elements-spa-umea" || section.id !== "elements-spa-umea")) throw Error("Incorrect Elements Spa admission attachment");
+        if (rule.format === "hoganasFamilyLoan2027" && !isHoganasFamilyLoanRule(facility.id,section.id,rule)) throw Error("Incorrect Höganäs family loan attachment");
+        if (rule.format === "hudikRelaxEvent2027" && !isHudikRelaxRule(facility.id,section.id,rule)) throw Error("Incorrect Hudik relax event attachment");
+        if (rule.format === "laholmAnniversary2027" && !isLaholmAnniversaryRule(facility.id,section.id,rule)) throw Error("Incorrect Laholm anniversary attachment");
+        if (rule.format === "gislavedYouthSummer" && (facility.id !== rule.gislavedVenue || section.id !== rule.gislavedVenue)) throw Error("Incorrect Gislaved youth summer attachment");
+        if (rule.format === "sodertornPublicCards" && (facility.id !== rule.sodertornVenue || section.id !== rule.sodertornVenue)) throw Error("Incorrect Södertörn card attachment");
         if (rule.format === "bokameraPrivateHire" && (facility.id !== rule.privateHireVenue || section.id !== rule.privateHireVenue)) throw Error("Incorrect BokaMera private hire attachment");
         if (rule.format === "kristinedalValueCards" && (facility.id !== "kristinedals-simhall" || section.id !== "kristinedals-simhall")) throw Error("Incorrect Kristinedal card attachment");
         if (rule.format === "cloudSpaCurrentDay" && (facility.id !== "hotell-ostersund-cloud-spa" || section.id !== "hotell-ostersund-cloud-spa")) throw Error("Incorrect Cloud Spa admission attachment");
@@ -610,6 +635,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         return verifiedAdmission(rule, read, stamp, today);
       });
       if (current !== undefined) return current;
+      if(rule.format==="laholmAnniversary2027"||rule.format==="hudikRelaxEvent2027"||rule.format==="hoganasFamilyLoan2027")return undefined;
       const matching = previousSections.get(section.id)?.admission?.filter(source => source.url === rule.url) ?? [];
       const previous = matching.find(source => source.title === rule.title)
         ?? (matching.length === 1 && sources.filter(other => other.url === rule.url).length === 1 ? matching[0] : undefined);

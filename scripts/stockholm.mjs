@@ -1751,6 +1751,15 @@ function wholeIndoorClosure(text) {
   return message.match(/^(?:hela )?(?:simhallen|anläggningen|badet) (?:är |har |håller )?stäng[td]\b([^.!?]*)/iu)?.[1];
 }
 
+const farstaMusicInterruption="15 oktober pågrund av tekniskt problem så har vi ingen lugn musik mellan 20-21 tills vidare.";
+function farstaUndatedMusic(id,notice){
+  if(id!=="farsta-simhall"||notice.url!==indoorStatus||notice.text!==farstaMusicInterruption||!notice.ongoing)return notice;
+  // The published current message has no year. January refresh must
+  // not move an already ongoing interruption to the following October.
+  const {from:_,to:__,...undated}=notice;
+  return undated;
+}
+
 export function applyIndoorStatus(section, entries, checkedAt, prior) {
   section.statusRequired = true;
   let notices;
@@ -1763,6 +1772,7 @@ export function applyIndoorStatus(section, entries, checkedAt, prior) {
     if (prior.closure?.url === indoorStatus) section.closure ??= prior.closure;
   }
   if (!notices) return;
+  notices=notices.map(notice=>farstaUndatedMusic(section.id,notice));
   section.notices.push(...notices);
   const closures = notices.flatMap(notice => {
     const qualifier = wholeIndoorClosure(notice.text);
@@ -1798,7 +1808,7 @@ export function indoorNotices(status, item, year) {
     if (dated && /^20\d{2}-\d{2}-\d{2} Elfel i basturna som gör att temperaturen har sjunkit\. Felanmälan skickad\.$/iu.test(text)) {
       return { ...notice, from: dated, ongoing: true };
     }
-    if (/\btills ?vidare\b/iu.test(text)) return { ...notice, ...(dated ? { from: dated } : {}), ongoing: true };
+    if (/\btills ?vidare\b/iu.test(text)) return farstaUndatedMusic(item.id, { ...notice, ...(dated ? { from: dated } : {}), ongoing: true });
     if (!dated && /\b(?:pågår|är stäng[td]|är avstäng[td]|är ur funktion)\b/iu.test(text)) return { ...notice, ongoing: true };
     return notice;
   });

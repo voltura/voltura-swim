@@ -1617,6 +1617,15 @@ const reviewedVisitorFacts = [
         digest: "ebd03fa556e317528266aebf33734d8bd9e548808359cf8e22e7768b3a791a21",
         classGuidance: "Isossa altaassa voit harjoitella omatoimisesti näytöltä seurattavien vesijumppaohjelmien avulla.",
         amenities: { classes: true } },
+      // The city locates this separate public gym in the red building beside
+      // the tennis courts; it is not the pool's admission or a confirmed
+      // gym inside the swimming hall. City's separate gym products:
+      // https://kuhmo.cpu.fi/tuote-osasto/liikuntapalvelut/kuntosalit/
+      { url: "https://www.kuhmo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/urheilukeskus/",
+        checkedAt: "2027-01-01T09:12:18.578Z",
+        digest: "28ddcc55e3c7597d581afa110bb437b11b4118a39fe448d245f07d4739cdf3e5",
+        sectionId: "fi-kuhmon-uimahalli",
+        scopedNote: "Urheilukeskuksen erillinen kuntosali sijaitsee Martinpolku 4:ssä, punaisessa rakennuksessa tenniskenttien vieressä. Kuntosali on maksuton; tarkista kulku ja tarvittava avain erikseen kaupungin ohjeesta. Uimahallin osoite on Kuntokatu 1." },
     ] },
   { section: "fi-kumpeli-spa", name: "Kumpeli Spa",
     code: "111", environment: "indoor", address: "Muonamiehenkatu 3, 18100 Heinola",
@@ -1652,6 +1661,36 @@ const reviewedVisitorFacts = [
         digest: "e0be7a985eafcf2066a1f8788d9b1222e23a4021d7eecd9c0af59f715145fbef",
         note: "Alle 10-vuotias tarvitsee halliin mukaansa yli 15-vuotiaan vastuuhenkilön." },
     ] },
+  { section: "fi-kakola-spa", name: "Kakola Spa",
+    code: "853", environment: "indoor", address: "Graniittilinnankatu 2 F, 20100 Turku",
+    website: "https://kakolaspa.fi/info/",
+    entries: [
+      // 30 Dec operator's service notice concerns the named traditional
+      // sauna alone, not the entire spa or its other sauna facilities.
+      { url: "https://kakolaspa.fi/perinteinen-sauna-poissa-kaytosta-7-1/",
+        checkedAt: "2027-01-01T09:36:55.149Z",
+        digest: "e23e55412226144bddf37325da925d12f8565809e0ecdae5f1c2d35f084ecaaa",
+        plannedNotice: { from: "2027-01-07", to: "2027-01-07",
+          text: "Kakolan perinteinen sauna on huollon vuoksi poissa käytöstä koko torstain 7.1.2027. Operaattorin mukaan se on jälleen normaalisti käytettävissä perjantaina 8.1. Tämä tiedote koskee vain kyseistä saunaa." } },
+    ] },
+  { section: "fi-aisti-sauna-spa", name: "AISTI Sauna & Spa",
+    code: "016", environment: "mixed", address: "Lehmonkärjentie 180, 17320 Asikkala",
+    reservationOnly: true,
+    website: "https://lehmonkarkiresort.fi/aisti-sauna-spa/",
+    entries: [
+      // Current owner explicitly identifies its one heated infinity pool
+      // separately from the outdoor hot tubs (not a complete pool count).
+      // The completed manufacturer project independently measures it. The
+      // supplier gives basin height, not current water depth; leave depth unset.
+      // Operator checked 2027-01-01T09:26:39.767Z, ff833786e9f07ae0d9151a3833420c66e211db9f152dcd15ea678fb7941cc0b0.
+      { url: "https://hmpools.fi/referenssi/lehmonkarki-resort/",
+        checkedAt: "2027-01-01T09:26:39.767Z",
+        digest: "6a6ec21b0d5a6be55dcd2ad6d9f511116697e3c5efe693d8879cc81fc0dcce4d",
+        sectionId: "fi-aisti-sauna-spa", geometry: true,
+        geometryPrior: [{ name: "Lämmitetty ulkoallas", kind: "leisure" }],
+        geometryPriorSource: { url: "https://lehmonkarkiresort.fi/aisti-sauna-spa/", checkedAt: "2026-12-12T09:35:00.000Z" },
+        pools: [{ name: "Lämmitetty ulkoallas", kind: "leisure", measuredLength: 8, width: 4 }] },
+    ] },
   { section: "fi-kuopion-saana", name: "Kuopion Saana",
     code: "297", environment: "mixed", address: "Siikaranta 12, 70620 Kuopio",
     website: "https://www.kuopionsaana.fi/sauna-kylpyla/",
@@ -1664,6 +1703,20 @@ const reviewedVisitorFacts = [
         pools: [
           { name: "Kylmävesiallas", kind: "leisure", add: true, temperature: [4, 8] },
         ] },
+      // Completed manufacturer project plus the current owner names this
+      // warm pool distinctly from its cold and infinity basins. The latter
+      // has conflicting published lengths, so leave it unmeasured. This is
+      // a partial inventory, never a count of all pools.
+      { url: "https://hmpools.fi/referenssi/kuopion-saana/",
+        checkedAt: "2027-01-01T09:24:37.509Z",
+        digest: "ecea3ae79c3ecccdaf0853848b58b63f401af07488a57cfebef8cc27ad2a5331",
+        geometry: true, inventory: [], sectionId: "fi-kuopion-saana",
+        preservedTemperature: {
+          basin: { name: "Kylmävesiallas", kind: "leisure", temperature: [4, 8] },
+          source: { url: "https://www.kuopionsaana.fi/sauna-kylpyla/", checkedAt: "2026-12-30T04:25:57.021Z" },
+          checkedAt: "2026-12-30T04:25:57.021Z",
+        },
+        pools: [{ name: "Lämminvesiallas", kind: "leisure", add: true, measuredLength: 4, width: 2.5 }] },
     ] },
   { section: "fi-kulttuurisauna-helsinki", name: "Kulttuurisauna",
     code: "091", environment: "indoor", address: "Hakaniemenranta 17, 00530 Helsinki",
@@ -3598,6 +3651,15 @@ const reviewedVisitorFacts = [
     code: "290", environment: "mixed", address: "Väinämöinen 9, 88900 Kuhmo",
     website: "https://hotellikalevala.fi/en/saunas/",
     entries: [
+      // Current exact hotel operator explicitly confirms wheelchair access
+      // to the sauna section. Its own sauna tariff separately confirms day
+      // visitors may purchase evening admission. No transfer or wet-room
+      // adaptation is inferred from access to the department.
+      { url: "https://hotellikalevala.fi/en/info/",
+        checkedAt: "2027-01-01T09:23:27.819Z",digestCheckedAt:"2027-01-01T09:23:27.100Z",
+        digest: "1b40cb9d2e24e25f39d5db41edd33f41d2bd4148826b4a7f255eb58c60946918",
+        amenities: { accessible: true },
+        amenityNotes: { accessible: "Hotelli Kalevalan omien esteettömyystietojen mukaan saunaosastolle pääsee pyörätuolilla. Yksittäisten saunojen, suihkujen ja porealtaiden esteettömyyttä tai siirtymisen apuvälineitä ei ole vahvistettu; kysy tarvittavista järjestelyistä hotellilta." } },
       { url: "https://hotellikalevala.fi/wellness/",
         checkedAt: "2027-01-01T04:33:17.949Z",
         digest: "1a1543003553ea250bcf884c9657aae25361f091d61421a29b488aef4fc6e79d",

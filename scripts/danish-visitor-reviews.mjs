@@ -1,6 +1,57 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    // Official dated notice of the completed 2026 sauna addition, connected
+    // directly to the swimming hall, and public bookable gus confirmed by
+    // https://www.eastkilbride.dk/saunagus/ 2027-01-01T09:29:13.185Z
+    // digest a4b0d470cae140c19b0af204b9f7a9e9c882dab414efb6a0e0414f63961bd930.
+    // The wheelchair space is in the sauna, not proof of pool/changing access.
+    sectionId:"dk-east-kilbride-badet",website:"https://www.eastkilbride.dk/",
+    destination:["East Kilbride Badet","","151","East Kilbride Badet","Ballerup Idrætsby 32, 2750 Ballerup","indoor",false],
+    url:"https://www.eastkilbride.dk/nyheder/seneste-nyt/saunagus-i-east-kilbride/",checkedAt:"2027-01-01T09:28:51.911Z",
+    digest:"0c795d2b9e2b65317bbb919882c164da7b7fb11dc16da07de0f11b7d96844577",
+    amenities:{
+      accessible:"I saunaen er der plads til 30 gæster, inklusive en kørestolsplads",
+      relaxArea:"pauserne giver mulighed for at køle af i det udendørs koldtvandsbassin eller slappe af på terrassen.",
+    },
+    amenityGuidance:{
+      accessible:"East Kilbride Badets nye fællessauna, som er forbundet direkte med svømmehallen, har en kørestolsplads. Dette er en konkret tilpasning i saunaen, ikke en bekræftelse af tilgængelige omklædningsrum, niveaufri rute eller hjælp i bassinerne. Spørg operatøren om adgang med dine særlige behov inden booking.",
+      relaxArea:"Ved den nye sauna i East Kilbride Badet findes et indendørs opholdsrum og en terrasse til pauser og afslapning under saunagus. Saunagus kan købes særskilt online fra 16 år; i den offentlige svømmetid kræves også entré til badet. Tjek den aktuelle adgang til saunaområdet; almindelig svømmeentré giver ikke i sig selv dokumenteret adgang til alle gusarrangementer.",
+    },
+  },
+  {
+    // Both current operator descriptions explicitly designate tables/chairs
+    // for relaxing during a visit, but differ on their precise placement.
+    // https://eic.dk/svoemmehal-generelt/ 2027-01-01T09:21:04.198Z
+    // digest 65838471ff8b15b5c9f8e354a712a8ab08099df355e380714bef0fd29145d384
+    // Do not infer a spa, separate lounge or resolve unrelated temp conflict.
+    sectionId:"dk-erritsoe-idraetscenter",website:"https://eic.dk/svoemmehal-generelt/",
+    destination:["Erritsø Idrætscenter","","607","Erritsø Idrætscenter","Krogsagervej 40, 7000 Fredericia","indoor",false],
+    url:"https://eic.dk/svoemmehal-2/",checkedAt:"2027-01-01T09:20:26.734Z",
+    digest:"576fc8e56fcaf2c52bd0f02e0e2c1734d3d06ebc843fd47143b1896454c8bd34",
+    amenities:{relaxArea:"Let at overskue bassinet, og gode muligheder for at slappe af, ved borde og stole i svømmehallens ankomstområde."},
+    amenityGuidance:{relaxArea:"Erritsø Idrætscenter beskriver borde og stole ved selve svømmehallen, hvor gæster kan slappe af. To operatørsider beskriver placeringen forskelligt; spørg personalet om den aktuelle indretning. Det er almindelige siddepladser til pause, ikke dokumentation for spa eller separat wellnesslounge."},
+  },
+  {
+    // Current direct voucher reseller explicitly describes a separate warm
+    // outdoor jacuzzi in the named shared Kurbad, not the rooftop pool or
+    // a hotel-room bath. Operator independently states the same facilities
+    // are available to overnight and day-spa guests:
+    // https://hotelfjordgaarden.dk/da/spa/spa-og-kurbad 2027-01-01T09:11:35.325Z
+    // digest 9109676968249671eb48018d8608425dce28c397c9184e860ada886004cae323
+    // https://hotelfjordgaarden.dk/da/spa/dagspa 2027-01-01T09:11:35.561Z
+    // digest fc4f8954d6718c948fcc7e284ba9bc68b52174afedb7ad3d0fd7ad1377342997
+    // The operator's facilities page confirms the Kurbadshave and outdoor
+    // spa facilities (digest 5498eb37f937fc6d5f52116353ebca2655d984133c4ab7c1f38a73bf22e75814).
+    // No claim of today's operation, particular access window or temperature.
+    sectionId:"dk-fjordgaarden",website:"https://hotelfjordgaarden.dk/da/spa/dagspa",
+    destination:["Fjordgaarden Kurbad","Fjordgaarden","760","Fjordgaarden Kurbad",null,"mixed",false],
+    url:"https://www.odendo.dk/kurbad-burgerro-paa-fjordgaarden-kaaret-til-danmarks-bedste-kurbad",checkedAt:"2027-01-01T09:11:34.922Z",
+    digest:"3c2de6fc04b35dfff0a09738b8e7a44d5856e5b035ff971a56d12737d7e57b44",
+    amenities:{hotTub:"I finder også udendørs faciliteter med varm jacuzzi og koldtvandskar – alt sammen indrammet af vestjysk himmel og ro."},
+    amenityGuidance:{hotTub:"En aktuel voucherudbyder for Kurbad Fjordgaarden beskriver en varm udendørs jacuzzi i kurbadet, særskilt fra tagpoolen. Fjordgaarden oplyser, at dagspa og spaophold giver adgang til samme kurbadsfaciliteter. Spørg operatøren om jacuzziens aktuelle drift og adgang på dit valgte tidspunkt; vandtemperaturen er ikke angivet."},
+  },
+  {
     // Official operator describes its dedicated baby/family lounge and the
     // 2025 users' council minutes records floor maintenance there. Activities
     // page confirms a quiet sitting place with babies and own food:
@@ -2516,6 +2567,26 @@ export const danishVisitorReviews = [
     checkedAt: "2026-12-30T04:24:11.953Z",
     amenities: {
       relaxArea: "Find ro i vores wellnessafdeling, hvor krop og sind får tid til at restituere. Afdelingen er for gæster over 16 år, men på vores familiedage er alle aldre velkomne.",
+    },
+  },
+  {
+    // Official 2027 posters directly reviewed in memory, no raw image files.
+    // Page SHA 33f63751046d5c105a96de449dd686989d1dbf36afdc0c202304209d970f3c3a
+    // Normal PNG SHA ed52dd5f6dcd17253a2202c018144009182419d51f6e6fbfc7984d400c1c29ba
+    // Summer PNG SHA 8963a13b4ed480d3c92f293d6f7412d3c0fe79e289062b19800f1358f629d86c
+    // The operator's HTML season boundaries contradict those printed on
+    // the posters. Preserve the two programmes without selecting dates.
+    sectionId:"dk-saeby-svoemmebad",website:"https://saebysvoemmebad.dk/",
+    destination:["Sæby Svømmebad","","813","Sæby Svømmebad","Rådhuspladsen 3, 9300 Sæby","indoor",false],
+    url:"https://saebysvoemmebad.dk/aabningstider/",checkedAt:"2027-01-01T09:24:33.580Z",until:"2027-12-31T23:00:00Z",
+    digest:"75a9b74d816f0b6596b05c7c5a28403353e85439a1d52524e7455511da1d0081",saebyProgrammePosters:true,
+    visitProof:"Åbningstider 2027; Sommer og skoleferier 2027",
+    visitLinkTitle:"Sæby – 2027-åbningstider og sæsonforbehold",
+    supplementalVisit:{
+      prior:{url:"https://saebysvoemmebad.dk/wellness-og-saunagus/",checkedAt:"2026-12-30T04:24:11.953Z"},
+      priorNotes:["Wellnessafdelingen er for gæster over 16 år. På familiedage er alle aldre velkomne."],
+      proof:"Normalplakat: uge 33–25; sommerplakat: uge 26–32 og skoleferier; sidetekst: uge 34–22 / 23–33.",
+      note:"Sæby Svømmebads 2027-plakater: Normalt 25 m bassin mandag 06–12.30, tirsdag/torsdag 06–20.30, onsdag 06–17.15, fredag 06–12.30, lørdag 08–14.30, søndag/helligdage 10–14.30; wellness/træning mandag og onsdag til 20.30. Sommer/skoleferier: 25 m bassin og wellness/træning mandag/tirsdag/torsdag/fredag 06–18, onsdag 06–20, lørdag 08–14.30, søndag/helligdage 10–14.30. Familiedage første fredag i måneden 14–18 og skoleferiefredage 11–18. Bassinerne forlades 30 minutter før luk; billetautomaten er åben også når billetsalget er lukket. Plakater og sidetekst angiver forskellige sæsonuger (33–25/26–32 mod 34–22/23–33); dette er de offentliggjorte programmer, ikke en bekræftelse af programmet på en konkret dato. Tjek kalenderen for helligdage, arrangementer og banereservationer.",
     },
   },
   {

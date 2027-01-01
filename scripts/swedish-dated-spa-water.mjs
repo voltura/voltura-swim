@@ -55,8 +55,16 @@ function verifiedPost(html,rule){
       return link.protocol==="https:"&&link.hostname==="se.linkedin.com"&&link.pathname===rule.company;
   }))throw Error("Missing visible named company statement");
 }
+const postGuardErrors=new Set(["Invalid reviewed public company post","Wrong company post canonical identity","Missing exact published company statement","Missing visible named company statement"]);
+function snackvikenPostProof(html,rule,label){
+  try{verifiedPost(html,rule);}catch(error){
+    const detail=postGuardErrors.has(error?.message)?error.message:"Unexpected reviewed public post shape";
+    throw Error("Snäckviken "+label+": "+detail);
+  }
+}
 export function verifiedSnackvikenWater(post,manager,operator){
-  verifiedPost(post,primary);verifiedPost(manager,corroboration);
+  snackvikenPostProof(post,primary,"September 2025 post");
+  snackvikenPostProof(manager,corroboration,"February 2026 year-round post");
   const a=nordicPageFingerprint(operator,current);
   if(a.canonical!==current||a.title!=="Spa utanför Stockholm | Elite Hotels"||
     a.headings.length!==1||a.headings[0]!=="Spa utanför Stockholm"||
@@ -93,11 +101,21 @@ export async function collectSnackvikenWater(f,previous,stamp,fetchOfficial,tryS
   if(!snackvikenWaterRoute(f,s,stamp.slice(0,10)))return retire();
   const old=[target,prior].find(usable);
   const recent=old&&Date.parse(stamp)-Date.parse(old.temperatureSource.checkedAt)<7*86400000;
+  let verifiedMismatch=false;
   const live=recent?undefined:await trySource(primary.url,async()=>{
     const post=await fetchOfficial(primary.url),manager=await fetchOfficial(corroboration.url),operator=await fetchOfficial(current);
-    try{return verifiedSnackvikenWater(post,manager,operator);}catch{return null;}
+    try{return verifiedSnackvikenWater(post,manager,operator);}catch(error){
+      verifiedMismatch=true;
+      // Preserve source failure diagnostics without logging raw markup or
+      // unreviewed parser exception details. A successfully read but changed
+      // source still retires our previous claim, unlike transport failure.
+      const known=error?.message==="Current operator no longer confirms same pool inventory and public day access"||
+        ["September 2025 post","February 2026 year-round post"].some(label=>
+          [...postGuardErrors,"Unexpected reviewed public post shape"].some(detail=>error?.message==="Snäckviken "+label+": "+detail));
+      throw Error(known?error.message:"Snäckviken current reviewed operator proof shape changed");
+    }
   });
-  if(live===null)return retire();
+  if(verifiedMismatch||live===null)return retire();
   const evidence=live?{url:primary.url,checkedAt:stamp}:old?.temperatureSource;
   if(!evidence)return f;
   for(const reference of referenceLinks)if(!links.some(l=>l.url===reference.url))links.push(reference);

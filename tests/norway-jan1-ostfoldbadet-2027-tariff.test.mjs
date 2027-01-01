@@ -1,0 +1,40 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {readFileSync} from "node:fs";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {ostfoldbadet2027TariffUrl,ostfoldbadet2027Rows,ostfoldbadet2027TariffProjection,readOstfoldbadet2027Tariff} from "../scripts/norwegian-ostfoldbadet-2027-tariff.mjs";
+import {nordicTicketReviews,recordNordicTicket} from "../scripts/nordic-reviewed-tickets.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {isNordicReviewDestination} from "../scripts/nordic-review-destination.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const id="no-ostfoldbadet",rule=nordicTicketReviews.get(id).find(r=>r.url===ostfoldbadet2027TariffUrl),at="2027-01-01T09:35:00Z";
+const seed=()=>structuredClone(catalogue.facilities.find(f=>f.id===id));
+const row=(values,tag)=>"<tr>"+values.map(v=>"<"+tag+">"+v+"</"+tag+">").join("")+"</tr>";
+const tables=ostfoldbadet2027Rows.map(rows=>"<table><thead>"+row(rows[0],"th")+"</thead><tbody>"+rows.slice(1).map(r=>row(r,"td")).join("")+"</tbody></table>").join("");
+const html=`<html><head><title>Våre priser | Rimelig inngang til badeland | Østfoldbadet</title><link rel="canonical" href="${ostfoldbadet2027TariffUrl}"></head><body><main>${tables}<p>Ordinære klippekort har 2 års varighet fra kjøpsdato</p><p>Årskort er personlig og kan ikke lånes ut til andre</p><p>KONTANT – gjelder i et år fra kjøpsdatoen</p></main><footer><a href="https://ostfoldbadet.no/info/priser">Priser 2027 </a></footer></body></html>`;
+test("Østfoldbadet 2027 requires current footer year and both exact visible public tariff tables",()=>{
+  const data=ostfoldbadet2027TariffProjection(html);assert.equal(createHash("sha256").update(data).digest("hex"),rule.digest);
+  assert.throws(()=>ostfoldbadet2027TariffProjection(html.replace("Priser 2027","Priser 2026")));
+  assert.throws(()=>ostfoldbadet2027TariffProjection(html.replace("<footer>","<footer hidden>")));
+  assert.throws(()=>ostfoldbadet2027TariffProjection(html.replace("<td>221","<td hidden>221")));
+  assert.throws(()=>ostfoldbadet2027TariffProjection(html.replace("<td>256","<td>255")));
+  const f=seed(),s=f.sections[0],before=structuredClone(s),page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));assert.equal(page.readDocument,readOstfoldbadet2027Tariff);
+  applyNordicReviewedArticle(page,s,data,at);
+  assert.match(s.admission[0].prices[0],/221 \/ 256 kr/u);
+  assert.match(s.admission[0].terms[1],/under 2 år er ikke oppgitt/u);
+  before.admission=structuredClone(s.admission);assert.deepEqual(s,before);
+  assert.ok(!nordicReviewedArticles("no",f,"2027-12-31T23:00:00Z",true).some(p=>p.rules.includes(rule)));
+  s.address="Ukjent adresse";assert.ok(!isNordicReviewDestination("no",f,s,{facility:seed(),section:seed().sections[0]},rule,at));
+});
+if(process.env.VOLTURA_NORWAY_SNAPSHOT)test("Actual Østfoldbadet 2026 receipt changes only to matching published 2027 rates",()=>{
+  const c=JSON.parse(readFileSync(process.env.VOLTURA_NORWAY_SNAPSHOT,"utf8")),f=c.facilities.find(f=>f.id===id),s=f.sections[0],before=structuredClone(s);
+  assert.ok(s.admission.some(a=>a.scope==="2026 · hverdag / helg og ferie"));
+  assert.ok(isNordicReviewDestination("no",f,s,{facility:seed(),section:seed().sections[0]},rule,at));
+  assert.ok(recordNordicTicket(s,rule,{url:rule.url,checkedAt:rule.checkedAt}));
+  before.admission=structuredClone(s.admission);assert.deepEqual(s,before);
+  validateMarketCatalogue("no",c,true);
+});
+if(process.env.VOLTURA_LIVE_NORWAY)test("Live Østfoldbadet site explicitly states 2027 rates",async()=>{
+  assert.equal(createHash("sha256").update(await readOstfoldbadet2027Tariff(rule.url)).digest("hex"),rule.digest);
+});

@@ -2399,6 +2399,15 @@
       "caption": "Badentré",
       "validFrom": "2027-01-01",
       "validTo": "2027-12-31"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Nyhetsarkiv---Bada/Nyheter---Bada/2026-10-01-Relaxkvallar-pa-vara-badhus.html",
+      "title": "Relaxkväll 18 mars 2027 – förbokning",
+      "caption": "Delsbo simhall – särskild relaxkväll",
+      "format": "hudikRelaxEvent2027",
+      "hudikRelaxVenue": "delsbo-simhall",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-03-18"
     }
   ],
   "delsbo-utebad": [
@@ -3259,6 +3268,14 @@
       "prices": true,
       "caption": "Avgifter bad",
       "priceColumn": "1 bad"
+    },
+    {
+      "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall",
+      "title": "Jubileumsfirande 16 januari 2027 – fri entré",
+      "caption": "Folkhälsocentrums 50-årsjubileum",
+      "format": "laholmAnniversary2027",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-16"
     }
   ],
   "follinge-badhus": [
@@ -3628,6 +3645,16 @@
       "rows": "tr",
       "prices": true,
       "priceRows": "^(?:Barn|Ungdom|Vuxen|Pen(?:s)?ionärer)\\s+\\("
+    },
+    {
+      "url": "https://www.gislaved.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus/oppettider-och-priser-gislebadet-och-horsjobadet#svid12_6c7bb61c1851412f92b30a7a",
+      "title": "Sommarlovsbad för ungdomar 2027",
+      "format": "gislavedYouthSummer",
+      "caption": "Villkorad fri badentré under sommarlovet",
+      "gislavedVenue": "gislebadet",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-08-17",
+      "requiredPriceRows": 1
     }
   ],
   "glommerstrask-utebad": [
@@ -4986,6 +5013,14 @@
       "rows": "p",
       "lineBreakRows": true,
       "priceRows": "^(?:Vuxen|Barn|Pensionär|Studerande|Familjebad|Funktionsnedsättning|Entré utan bad)\\b"
+    },
+    {
+      "url": "https://www.hoganas.se/besok--upplev/bibliotek/lana-badkort.html",
+      "title": "Låna familjens badkort via biblioteket 2027",
+      "caption": "Villkorad fri entré med lånat badkort",
+      "format": "hoganasFamilyLoan2027",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "hogbo-brukshotell-spa": [
@@ -5116,6 +5151,16 @@
       "rows": "tr",
       "prices": true,
       "priceRows": "^(?:Barn|Ungdom|Vuxen|Pen(?:s)?ionärer)\\s+\\("
+    },
+    {
+      "url": "https://www.gislaved.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus/oppettider-och-priser-gislebadet-och-horsjobadet#svid12_6c7bb61c1851412f92b30a7a",
+      "title": "Sommarlovsbad för ungdomar 2027",
+      "format": "gislavedYouthSummer",
+      "caption": "Villkorad fri badentré under sommarlovet",
+      "gislavedVenue": "horsjobadet",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-08-17",
+      "requiredPriceRows": 1
     }
   ],
   "hortlax-simhall": [
@@ -5310,6 +5355,24 @@
       "caption": "Badentré med relax",
       "validFrom": "2027-01-01",
       "validTo": "2027-12-31"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Nyhetsarkiv---Bada/Nyheter---Bada/2026-10-01-Relaxkvallar-pa-vara-badhus.html",
+      "title": "Relaxkväll 28 januari 2027 – förbokning",
+      "caption": "Hudik Bad & Relax – särskild relaxkväll",
+      "format": "hudikRelaxEvent2027",
+      "hudikRelaxVenue": "hudik-bad-relax",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-28"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Nyhetsarkiv---Bada/Nyheter---Bada/2026-10-01-Relaxkvallar-pa-vara-badhus.html",
+      "title": "Relaxkväll 25 februari 2027 – förbokning",
+      "caption": "Hudik Bad & Relax – särskild relaxkväll",
+      "format": "hudikRelaxEvent2027",
+      "hudikRelaxVenue": "hudik-bad-relax",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-02-25"
     }
   ],
   "husbybadet": [
@@ -9831,6 +9894,14 @@
   ],
   "skogas-simhall": [
     {
+      "url": "https://sodertornssimsallskap.ellionshub.se/category/2-17",
+      "title": "Klippkort och årskort – webbshop",
+      "caption": "Klippkort och årskort, inte dagsentré",
+      "requiredPriceRows": 4,
+      "format": "sodertornPublicCards",
+      "sodertornVenue": "skogas-simhall"
+    },
+    {
       "url": "https://www.sodertornsim.se/sida/?ID=504516",
       "title": "Priser och badentré",
       "prices": true,
@@ -12277,6 +12348,14 @@
     }
   ],
   "varby-simhall": [
+    {
+      "url": "https://sodertornssimsallskap-varby.ellionshub.se/category/15-23",
+      "title": "Klippkort och årskort – webbshop",
+      "caption": "Klippkort och årskort, inte dagsentré",
+      "requiredPriceRows": 4,
+      "format": "sodertornPublicCards",
+      "sodertornVenue": "varby-simhall"
+    },
     {
       "url": "https://www.sodertornsim.se/sida/?ID=95121",
       "title": "Priser och badentré",

@@ -1,3 +1,4 @@
+import { vitorenFreeTickets } from "./fi-vitoren-free-ticket.mjs";
 import { espooLakeWaterTickets } from "./fi-espoo-lake-water-tickets.mjs";
 import { admissionVisible } from "../src/model.ts";
 import { validFinnishOfferShape as validOfferShape } from "./fi-admission-shape.mjs";
@@ -78,7 +79,7 @@ const tampere2027Ids=new Set(tampere2027IndoorTickets.map(item=>item.section));
 // The previous tariffs were current until the new edition was actually
 // reviewed; preserve all historical object identities and slots.
 const tamperePredecessors=new Set(finnishTicketTables.filter(item=>tampere2027Ids.has(item.section)));
-const reviews = [...espooLakeWaterTickets, ...finnishTicketReviews, ...finnishTicketTables, ...ronolaYogaTickets, ...pirttikylaFreeTickets, narvijokiVoluntaryTicket, niskalampiJan2EventTicket, ...scandicPublicVouchers, ...liveChecks];
+const reviews = [...vitorenFreeTickets, ...espooLakeWaterTickets, ...finnishTicketReviews, ...finnishTicketTables, ...ronolaYogaTickets, ...pirttikylaFreeTickets, narvijokiVoluntaryTicket, niskalampiJan2EventTicket, ...scandicPublicVouchers, ...liveChecks];
 export function finnishTicketRuleOfferSchemaFailures() {
   const failures = [];
   for (const item of reviews) {

@@ -1,0 +1,48 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {readFileSync} from "node:fs";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {nordnes2027TariffUrl,nordnesAdoptionUrl,nordnes2027TariffProjection,nordnesFinalEditionProjection,nordnes2027TariffTables,readNordnes2027Tariff} from "../scripts/norwegian-nordnes-2027-tariff.mjs";
+import {nordicTicketReviews,recordNordicTicket} from "../scripts/nordic-reviewed-tickets.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {isNordicReviewDestination} from "../scripts/nordic-review-destination.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const id="no-nordnes-sjobad",rule=nordicTicketReviews.get(id).find(r=>r.url===nordnes2027TariffUrl),at="2027-01-01T09:35:00Z";
+const seed=()=>structuredClone(catalogue.facilities.find(f=>f.id===id)),plan=nordnes2027TariffUrl.split("#")[0];
+const municipal=`<main><h1>Bybudsjett 2027 og økonomisk handlingsplan på plass</h1><p>Bystyret har 16. desember vedtatt budsjett for Bergen kommune i 2027.</p><p>Kortversjonen er nå oppdatert med byrådets innstilling, tilleggsinnstilling, budsjettavtalen og bystyrets vedtak.</p><a href="${plan}#/">Kortversjonen av Handlings- og økonomiplan 2027-2030</a></main>`;
+const title={documentTitle1:"Kortversjon av Handlings- og økonomiplan 2027-2030",documentTitle2:"Budsjett 2027",documentTitle3:"Oppdatert tallgrunnlag etter Bystyrets vedtak"};
+const chapter=nordnes2027TariffTables.map(t=>`<section id="${t.section}" tooltiptext="${t.label}"><div role="heading">${t.label}</div><div type="table" dataid="/summary/feesmanagemant/${t.table}"></div></section>`).join("");
+const columns=["Gebyr","Enhet","Sats 2026","Sats 2027","Endring i kr","Endring i %","Merknad"];
+const tables=nordnes2027TariffTables.map(t=>({caption:"Gebyrliste",tableName:t.table,type:"table",column:columns.map((title,i)=>({title,field:"column"+i})),data:t.rows.map(row=>Object.fromEntries(row.map((v,i)=>["column"+i,`<span class="content2 left">${v}</span>`])))}));
+test("Only final adopted Bergen plan and both exact Nordnes seasonal tables verify",()=>{
+  const data=nordnes2027TariffProjection(municipal,title,chapter,tables);assert.equal(createHash("sha256").update(data).digest("hex"),rule.digest);
+  assert.deepEqual(nordnesFinalEditionProjection(title,chapter,tables),data);
+  assert.throws(()=>nordnes2027TariffProjection("<main></main>",title,chapter,tables));
+  assert.throws(()=>nordnesFinalEditionProjection({...title,documentTitle3:"Kommunedirektørens forslag"},chapter,tables));
+  assert.throws(()=>nordnes2027TariffProjection(municipal,{...title,documentTitle3:"Kommunedirektørens forslag"},chapter,tables));
+  assert.throws(()=>nordnes2027TariffProjection(municipal.replace("Bystyret har","Bystyret skal"),title,chapter,tables));
+  assert.throws(()=>nordnes2027TariffProjection(municipal,title,chapter.replace("t-89","t-82"),tables));
+  assert.throws(()=>nordnes2027TariffProjection(municipal,title,chapter,tables.slice().reverse()));
+  const changed=structuredClone(tables);changed[0].data[0].column3='<span class="content2 left">95</span>';
+  assert.throws(()=>nordnes2027TariffProjection(municipal,title,chapter,changed));
+  const f=seed(),s=f.sections[0],before=structuredClone(s),page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));assert.equal(page.readDocument,readNordnes2027Tariff);
+  applyNordicReviewedArticle(page,s,data,at);
+  assert.match(s.admission[0].prices[0],/Vinter.*105 kr.*0–3 år gratis/u);
+  assert.match(s.admission[0].prices[2],/Sommer.*140 kr/u);
+  before.admission=structuredClone(s.admission);assert.deepEqual(s,before);
+  assert.ok(!nordicReviewedArticles("no",f,"2027-12-31T23:00:00Z",true).some(p=>p.rules.includes(rule)));
+  s.address="Ukjent adresse";assert.ok(!isNordicReviewDestination("no",f,s,{facility:seed(),section:seed().sections[0]},rule,at));
+});
+if(process.env.VOLTURA_NORWAY_SNAPSHOT)test("Actual Nordnes historical ordinary 2026 tariff becomes exact adopted 2027 seasonal offers only",()=>{
+  const c=JSON.parse(readFileSync(process.env.VOLTURA_NORWAY_SNAPSHOT,"utf8")),f=c.facilities.find(f=>f.id===id),s=f.sections[0],before=structuredClone(s);
+  assert.ok(s.admission.some(a=>a.scope==="Ordinær vinterbading 2026"));
+  assert.ok(isNordicReviewDestination("no",f,s,{facility:seed(),section:seed().sections[0]},rule,at));
+  assert.ok(recordNordicTicket(s,rule,{url:rule.url,checkedAt:rule.checkedAt}));
+  before.admission=structuredClone(s.admission);assert.deepEqual(s,before);
+  validateMarketCatalogue("no",c,true);
+});
+if(process.env.VOLTURA_LIVE_NORWAY)test("Live independently linked explicitly adopted final plan exact Nordnes tariff",async()=>{
+  assert.equal(new URL(nordnesAdoptionUrl).hostname,"www.bergen.kommune.no");
+  assert.equal(createHash("sha256").update(await readNordnes2027Tariff(rule.url)).digest("hex"),rule.digest);
+});

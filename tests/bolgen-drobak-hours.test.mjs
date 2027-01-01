@@ -19,7 +19,7 @@ test("Bølgen requires the reviewed section, municipality and exact website", ()
   assert.equal(route({ ...facility, sections: [section, section] }), undefined);
 });
 
-test("Bølgen keeps four distinct filter pages after the hours expire at Oslo midnight", async () => {
+test("Bølgen keeps five distinct reviewed article pages, including membership pricing, after the hours expire at Oslo midnight", async () => {
   const snapshot = { ...catalogue, facilities: [facility], cardThumbnails: undefined };
   for (const [time, active] of [["2027-01-31T22:59:59Z", true], ["2027-01-31T23:00:00Z", false]]) {
     const jobs = [];
@@ -27,7 +27,8 @@ test("Bølgen keeps four distinct filter pages after the hours expire at Oslo mi
     const urls = name => jobs.filter(job => job.id === pool.id && job.field === name).map(job => job.url).sort();
     assert.deepEqual(urls("filters"), [
       "https://bolgenbad.no/", "https://bolgenbad.no/bolgen-bad/",
-      "https://bolgenbad.no/kurs-i-vann-for-barn-2027-var/", "https://bolgenbad.no/regler_retningslinjer/",
+      "https://bolgenbad.no/kurs-i-vann-for-barn-2027-var/", "https://bolgenbad.no/medlemsabonnement/",
+      "https://bolgenbad.no/regler_retningslinjer/",
     ]);
     assert.deepEqual(urls("hours"), active ? [source.url] : []);
     assert.deepEqual(urls("hoursSupplement"), active ? [pool.extraUrl] : []);

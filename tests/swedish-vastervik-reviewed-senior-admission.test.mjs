@@ -1,0 +1,20 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { applyVastervikReviewedSeniorAdmission,vastervikReviewedSeniorNote,vastervikReviewedSeniorLink } from "../scripts/vastervik-reviewed-senior-admission.mjs";
+const id="vasterviks-simhall";
+test("reviewed adopted over-80 eligibility preserves ordinary senior tariff and drops note pending review",()=>{
+  const existing={title:"Priser",prices:["Pensionär: 60 kronor"]};
+  const f={id},s={id,admission:[existing],visit:{notes:["Annan information"],links:[]}};
+  for(const date of ["2027-01-01","2027-06-30"])applyVastervikReviewedSeniorAdmission(f,s,date);
+  assert.deepEqual(s.visit.notes,["Annan information",vastervikReviewedSeniorNote]);
+  assert.match(vastervikReviewedSeniorNote,/personer över 80 år.*1 januari 2027.*Uppföljning.*nytt beslut.*Protokoll granskat 1 januari 2027/);
+  assert.deepEqual(s.visit.links,[vastervikReviewedSeniorLink]);
+  assert.equal(new URL(vastervikReviewedSeniorLink.url).search,"");
+  assert.deepEqual(s.admission,[existing]);
+  const wrong={id:"wrong",visit:{notes:[],links:[]}};
+  applyVastervikReviewedSeniorAdmission(f,wrong,"2027-01-01");
+  assert.equal(wrong.visit.notes.length,0);
+  applyVastervikReviewedSeniorAdmission(f,s,"2027-07-01");
+  assert.deepEqual(s.visit,{notes:["Annan information"],links:[]});
+  assert.deepEqual(s.admission,[existing]);
+});
