@@ -84,6 +84,7 @@ export async function awaitHostedMarkets(expected, { staging = false, waitMs = 0
   const deadline = now() + waitMs;
   const pending = new Map(expected);
   let failed = false;
+  let waited = false;
   while (pending.size) {
     for (const [market, seed] of pending) {
       try {
@@ -99,7 +100,18 @@ export async function awaitHostedMarkets(expected, { staging = false, waitMs = 0
         }
       }
     }
-    if (pending.size) await pause(Math.max(0, Math.min(60_000, deadline - now())));
+    if (pending.size) {
+      waited = true;
+      await pause(Math.max(0, Math.min(60_000, deadline - now())));
+    }
+  }
+  // An early verified market can move to another inventory while the other
+  // markets catch up. Require every market to match again after a wait.
+  if (!failed && waited) {
+    for (const [market, seed] of expected) {
+      try { await verifyHostedMarket(market, seed, { staging, request }); }
+      catch (error) { failed = true; onError(market, error); }
+    }
   }
   return !failed;
 }

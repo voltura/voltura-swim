@@ -111,6 +111,17 @@ test("Pages waits for a consistent previous catalogue, never accepts a wrong inv
   assert.match(pending[0][1], /inventory differs/u);
   assert.deepEqual(errors, []);
 
+  // If a later publication supersedes the verified inventory after the wait,
+  // the final gate catches it rather than deploying the obsolete inventory.
+  clock = 0; delays.length = 0; errors.length = 0; verified.length = 0;
+  let completed = false;
+  assert.equal(await awaitHostedMarkets(expected, { ...opts,
+    request: request(() => clock === 0 || completed ? old : catalogue),
+    onVerified: () => { completed = true; },
+  }), false);
+  assert.deepEqual(delays, [60_000]);
+  assert.match(errors[0][1], /inventory differs/u);
+
   // Deadline expiry may never turn the internally consistent wrong inventory into success.
   clock = 0; delays.length = 0; errors.length = 0; verified.length = 0;
   assert.equal(await awaitHostedMarkets(expected, { ...opts, waitMs: 60_000, request: request(() => old) }), false);
