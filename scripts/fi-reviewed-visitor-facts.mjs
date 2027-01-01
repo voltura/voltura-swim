@@ -3,6 +3,31 @@
 import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 
 export const finnishVisitorReviews = [
+  { section: "fi-vasatokan-avantosauna-inari", name: "Vasatokan avantosauna", code: "148",
+    environment: "mixed", address: "Angelintie 696, 99870 Inari",
+    website: "https://vasatokka.fi/ajankohtaista/vasatokan-avanto-ja-sauna/", reservationOnly: true,
+    entries: [
+      // The exact operator's sauna page describes both public winter bathing
+      // and the fireplace lounge between its two shore-sauna departments.
+      // Ramp to entrance and accessible WC do not prove access into steam room/water.
+      { url: "https://vasatokka.fi/majoitus-ja-palvelut/sauna/", checkedAt: "2027-01-01T05:27:32.392Z",
+        digest: "2d91a5d83b957f308977c393ed99faafe049f3feaa22f093a9b72dff77b93c2b",
+        amenities: { relaxArea: true },
+        amenityNotes: { relaxArea: "Rantasaunan kahden saunaosaston välissä on yhteinen takkatupa, jossa voi oleskella." } },
+    ] },
+
+  { section: "fi-monninkylan-maauimala", name: "Monninkylän maauimala", code: "018",
+    environment: "outdoor", address: "Helkamäentie 32, 07230 Monninkylä",
+    website: "https://askola.fi/vapaa-aika-ja-kulttuuri/liikunta/maauimala/",
+    entries: [
+      // The municipality's visitor page identifies the diving tower at this
+      // exact outdoor pool. Summer service; not a winter-use claim.
+      { url: "https://askola.fi/visitaskola/luontoon/uimaan/", checkedAt: "2027-01-01T05:23:06.383Z",
+        digest: "1c4cb7699b596a4533def4b9a9588398dab6843595042df350b927e24046ad83",
+        amenities: { divingTower: true },
+        amenityNotes: { divingTower: "Maauimalassa on hyppytorni kesäkauden uintia varten. Varmista aukiolo ja valvojan ohjeet." } },
+    ] },
+
   { section: "fi-metsakylpyla-lahde-tahko", name: "Metsäkylpylä Lähde", code: "297",
     environment: "outdoor", address: "Tahkomäentie 335, 73310 Nilsiä",
     website: "https://www.panoramahotel.fi/metsakylpyla/", reservationOnly: true,

@@ -3,6 +3,90 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // Same Muritunet property, independent separate public fitness operation;
+  // the named gym and café are not purported add-ons to ordinary pool tickets.
+  {sectionId:"no-muritunet-svommebasseng",website:"https://www.muritunet.no/offentleg-bading",
+    destination:["Muritunet symjebasseng","Muritunet","1578","Muritunet symjebasseng","Muri, 6210 Valldal","indoor",false],
+    url:"https://muritunet.no/fritidstilbodet",checkedAt:"2027-01-01T05:37:32.207Z",
+    digest:"a7422279510dc09db814d483f3e38166f9d3a1b44d838b8f2c36a56c555b413f",
+    amenities:{gym:"Treningssenteret Fjordtrim Fjordtrim har eiga heimeside og opplysningar om aktivitetane finn du her: www.fjordtrim.no"},
+    amenityGuidance:{gym:"Fjordtrim treningssenter ved Muritunet har apparat- og styrketrening. Det er eit eige medlemstilbod med moglegheit for drop-in og separat betaling; avklar adgang med resepsjonen. Vanleg badebillett inkluderer ikkje dokumentert tilgang til treningssenteret."}},
+   {sectionId:"no-muritunet-svommebasseng",website:"https://www.muritunet.no/offentleg-bading",
+    destination:["Muritunet symjebasseng","Muritunet","1578","Muritunet symjebasseng","Muri, 6210 Valldal","indoor",false],
+    url:"https://www.muritunet.no/lupinen-kafe",checkedAt:"2027-01-01T05:38:17.975Z",
+    digest:"e52a5431a63a340e32b7c8ff2615a3a3b1f8cdc8d56a2a5e875c01980d91a1ca",
+    amenities:{cafe:"Lupinen kafe Julestenging 2026: Lupinen kafe held stengt frå tirsdag den 22.desember 2026 til og med onsdag den 6.januar 2027."},
+    amenityGuidance:{cafe:"Lupinen kafé ved Muritunet har eigne opningstider, ikkje nødvendigvis samanfallande med symjebassenget. Operatøren oppgir julestenging til og med 6. januar 2027; sjekk kaféens opningstider før besøket."}},
+  // Operator explicitly lists sun loungers by the outdoor pool, independently
+  // corroborated by Visit Sauda's dedicated outdoor sunbathing area.
+  {sectionId:"no-saudahallen",website:"https://saudahallen.no/",
+    destination:["Saudahallen","Saudahallen","1135","Saudahallen","Skulegata 23, 4200 Sauda","indoor",false],
+    url:"https://saudahallen.no/utebad-innebad/",checkedAt:"2027-01-01T05:34:07.675Z",
+    digest:"3d1771571606c5af093aaf1d15344fc3adef58af77031971f91cf079f78a393d",
+    amenities:{relaxArea:"Ved utebadet har vi kiosk, og vi har benker og solsenger du kan bruke."},
+    amenityGuidance:{relaxArea:"Saudahallen oppgir solsenger ved utebadet. Det fullstendige uteområdet er sesongåpent mellom påske og høstferien; kun helårsbassenget er bekreftet åpent om vinteren. Ingen egen innendørs hvilesone er bekreftet."}},
+  // The actual club now lists Hokksund's new hall as its home, but the
+  // separate Vestfossen adult Masters session remains specifically listed.
+  {sectionId:"no-vestfossen-folkebad",website:"https://ovre-eiker.kommune.no/tjenester/kultur-og-fritid/idrett-og-aktivitet/svommehaller/",
+    destination:["Vestfossen folkebad","Øvre Eiker kommune","3314","Vestfossen folkebad","Skolegata, 3320 Vestfossen","indoor",false],
+    url:"https://www.oesk.no/svommeklubben/treningspartier/treningstider",
+    checkedAt:"2027-01-01T05:23:47.795Z",digest:"53bf329ae3bb3c21e63e634baf9ea3b6b39e8673659e84914519bd2616b85421",
+    amenities:{classes:"MASTER: Mandag: 20:00 - 21:30 Hokksund Tirsdag: 19:30 - 21.30 Vestfossen"},
+    amenityGuidance:{classes:"Øvre Eiker Svømmeklubb oppgir en egen Masters-trening i Vestfossen folkebad på tirsdager. Klubbtilbud med særskilt medlemskap og treningstid; sjekk nivå, plass og påmelding hos klubben. De øvrige kursene og treningsgruppene er ikke bekreftet for Vestfossen."}},
+  // The event organiser also publishes the identical venue, days, and
+  // instructor-led water exercise programme on its own current site.
+  {sectionId:"no-djupet-aukra-kulturhus",website:"https://www.aukra.kommune.no/tenester/kultur-fritid-og-frivilligheit/fritid/svommebasseng/",
+    destination:["Djupet – Aukra kulturhus","Aukra kommune","1547","Djupet – Aukra kulturhus","Aukraringen 3, 6480 Aukra","indoor",false],
+    url:"https://aukrakulturhus.no/bassenget",checkedAt:"2027-01-01T05:26:23.846Z",digest:"c54e9dec620341545e839deba2fca6b2bc7f12d80a306bf61e5feb5c55f504da",
+    amenities:{classes:"Aukra Revmatikerforening - Trening i varmt vann med instruktør Måndagar kl. 18.00–19.30 i bassenget i Aukra kulturhus"},
+    amenityGuidance:{classes:"Aukra Revmatikerforening tilbyr instruktørleid bassengtrening i Aukra kulturhus måndagar og tysdagar, også for ikkje-medlemmer. Særskilt påmelding og avgift, med maks 20 per gruppe. Sjekk aktuelle økter og ledig plass med arrangøren."}},
+  // The current Smia operator identifies Leksvik IL's own information as
+  // the source for this local swim group. The club publishes its standing
+  // school-age and adult training, separate from ordinary folkebad.
+  {sectionId:"no-smia-svommehall",website:"https://www.indrefosen.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/",
+    destination:["Smia svømmehall","Indre Fosen kommune","5054","Smia svømmehall","Hallveien 24, 7120 Leksvik","indoor",false],
+    url:"https://leksvikil.no/svomming/svommetrening",checkedAt:"2027-01-01T05:26:24.933Z",digest:"4eae4a22170992eaf403942e95384a2c780e13e1c1520c407e4e6d58e2b73a1d",
+    amenities:{classes:"TRENINGSTIDER Mandag: Kl. 16.30-17.30: 1.trinn Kl. 17.30-18.30: 2.-3.trinn"},
+    amenityGuidance:{classes:"Leksvik IL har organiserte svømmetreningsgrupper for skolebarn og voksne i Smia. Eget klubbmedlemskap og treningsavgift; aktuelle tider og endringer oppgis av klubben i Spond. Ikke ordinær publikumsbading."}},
+  // Current municipal physiotherapy programmes have their own separate
+  // eligibility/admission; the named school address is the exact public pool.
+  {sectionId:"no-tingvoll-svommehall",website:"https://www.tingvoll.kommune.no/tjenester/natur-kultur-og-fritid/idrettshaller-og-svommehall/tingvoll-svommehall/",
+    destination:["Tingvoll svømmehall","Tingvoll Røde Kors","1560","Tingvoll svømmehall","Skolevegen 28, Tingvoll","indoor",false],
+    url:"https://www.tingvoll.kommune.no/tjenester/helse-og-omsorg/familie-barn-ungdom-og-forebygging/fysio-og-ergoterapi-hjelpemidler/treningsgrupper/",
+    checkedAt:"2027-01-01T05:20:25.738Z",digest:"f3688b84221d61602db7568b40c68be2656e986f0a2f04ec8327d1c7ff7a42d1",
+    amenities:{classes:"Bassenggrupper: Voksengrupper fredager 14:45, barnegruppe fredager 14:00. Sted: Tingvoll barne- og ungdomsskole. Skolevegen 28"},
+    amenityGuidance:{classes:"Tingvoll kommunes fysioterapitjeneste tilbyr egne bassenggrupper for voksne og barn i svømmehallen på Tingvoll barne- og ungdomsskole. Sesongavhengig og særskilt deltakelse; avklar oppstart, egenandel og adgang med fysioterapitjenesten. Dette er ikke ordinær publikumsbading."}},
+  // Exact club venue in the published 2026–27 training schedule. The
+  // January revalidation cutoff is not a claimed end to the actual season.
+  {sectionId:"no-hetlandshallen",website:"https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/hetlandshallen/",
+    destination:["Hetlandshallen","Stavanger kommune","1103","Hetlandshallen","Skolevollen 15, 4017, Stavanger, Norge","indoor",false],
+    url:"https://www.frisinn.no/treningogkonkurranse",checkedAt:"2027-01-01T05:21:45.614Z",digest:"9cd11dd93ee74eaaa45781a15ef56054af7e23db32a6b3739d9b6b4970259943",
+    courseValidTo:"2027-01-31",until:"2027-01-31T23:00:00Z",
+    amenities:{classes:"Treningstider for Frisinn sesongen 2026-2027 Mandag Tirsdag Onsdag Torsdag Fredag Lørdag Søndag Tastahallen Hetland Hundvåg Hetland Hundvåg Hetland Hetland A1"},
+    amenityGuidance:{classes:"Frisinns treningsplan for sesongen 2026–2027 oppgir organiserte svømmetreninger i Hetlandshallen. Det kreves klubbtilknytning og gruppetildeling. Avklar aktuelle tider, nivå og opptak med klubben; ikke ordinær publikumsbading."}},
+  // The actual club identifies the culture-house basin for its recruited
+  // training groups. The separate beginners' swimming school is in Myro.
+  {sectionId:"no-stord-svommehall",website:"https://stord.kulturhus.no/symjehallen",
+    destination:["Stord Svømmehall","Stord Svømmehall","4614","Stord Svømmehall","Hamnegata 1, 5411 Stord","indoor",false],
+    url:"https://stordsvomming.no/om-stord-symjing/",checkedAt:"2027-01-01T05:21:45.514Z",digest:"83cd0499515646a5e37a2e0c92f74672378fdc54bb3ada74138aaac95b675a0b",
+    amenities:{classes:"Me er ein god gjeng med små og store symjarar, inndelt i rekruttparti, aspirantparti og satsing. Me trenar i bassenget i Kulturhuset."},
+    amenityGuidance:{classes:"Stord IL Symjegruppa har organiserte treningsgrupper i Kulturhuset for rekrutter, aspiranter og satsing. Barn bør kunne svømme ca. 25 m før opptak. Klubbens nybegynnersvømmeskole er et annet sted, rehabiliteringsbassenget i Myro; avklar gruppetildeling og tider med klubben."}},
+  // The current public volunteer-centre activity names the same hall for
+  // adult club sessions, with a coach approximately monthly.
+  {sectionId:"no-fyresdal-symjehall",website:"https://www.fyresdal.kommune.no/tenester/kultur-idrett-og-fritid/symjehall",
+    destination:["Fyresdal Symjehall","Fyresdal kommune","4032","Fyresdal Symjehall","Klokkarhamaren 6, 3870 Fyresdal","indoor",false],
+    url:"https://fyresdal.frivilligsentral.no/aktivitet?symje-trening-for-vaksne&Id=14327",
+    checkedAt:"2027-01-01T05:17:17.290Z",digest:"79bcfe18307ec5e8d900b3e4f2bcac7c89fbb50e4af88226e8606bb03667ffbc",
+    amenities:{classes:"Det blir lagt opp til enkle treningsopplegg som du utfører på eige initiativ, med instruksjon av trenar ca. ein gong pr. månad."},
+    amenityGuidance:{classes:"Fyresdal IL tilbyr organisert symjetrening for vaksne i Fyresdal symjehall, med eigentrening etter opplegg og instruksjon av trenar om lag ein gong per månad. Du må vere medlem og kunne symje. Sjekk aktuell sesong og tider hos arrangøren."}},
+  // Hamarøy municipality lists named club training groups, including the
+  // children's swim, under the exact Drag basin rather than Innhavet.
+  {sectionId:"no-drag-svommebasseng",website:"https://www.hamaroy.kommune.no/tjenester/barn-unge-og-familie/svommebasseng",
+    destination:["Drag svømmebasseng","Hábmer kommune","1875","Drag svømmebasseng","Drag","indoor",false],
+    url:"https://www.hamaroy.kommune.no/tjenester/barn-unge-og-familie/svommebasseng",
+    checkedAt:"2027-01-01T05:16:48.259Z",digest:"92675ef14ce597c95d0d420a45044855de2db7254ad56037b75fbf530376c004",
+    amenities:{classes:"kl. 17:00: Barnesvøm, Drag svømmeklubb"},
+    amenityGuidance:{classes:"Hábmer kommune oppgir faste organiserte svømmegrupper og barnesvømming med Drag svømmeklubb i Drag svømmebasseng. Basseng er stengt i skoleferiene; avklar medlemskap, alder, aktuell treningstid og gruppetildeling med klubben. Ikke ordinær publikumsbading."}},
   // The operator's January–April 2027 calendar names guided Hatha Yoga
   // specifically in the spa. May has no yoga listing; never extend the
   // published term to the independently accessed Bøseter pool and gym.

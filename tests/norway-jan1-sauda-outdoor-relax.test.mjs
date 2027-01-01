@@ -1,0 +1,30 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {nordicVisitorReviews,recordNordicVisitorFacts} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {reviewedArticleFingerprint} from "../scripts/nordic-review-article-source.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const id="no-saudahallen",url="https://saudahallen.no/utebad-innebad/",at="2027-01-01T05:47:00Z";
+const rule=nordicVisitorReviews.get(id).find(r=>r.url===url&&r.amenities?.relaxArea),source={url,checkedAt:rule.checkedAt};
+test("Sauda has dedicated outdoor sun loungers, not a generic indoor lounge",()=>{
+  const c=structuredClone(catalogue),s=c.facilities.find(f=>f.id===id).sections[0];
+  s.amenities.relaxArea={available:null};
+  assert.ok(recordNordicVisitorFacts(s,rule,source));assert.equal(s.amenities.relaxArea.available,true);
+  assert.match(rule.amenityGuidance.relaxArea,/sesongåpent mellom påske og høstferien/);
+  assert.match(rule.amenityGuidance.relaxArea,/Ingen egen innendørs/);
+  validateMarketCatalogue("no",c,true);
+  s.amenities.relaxArea={available:false,source:{url:"https://other.invalid",checkedAt:at}};
+  assert.equal(recordNordicVisitorFacts(s,rule,source),false);
+});
+if(process.env.VOLTURA_LIVE_NORWAY)test("Sauda operator and independent official tourism authority corroborate the outdoor lounge",async()=>{
+  const f=structuredClone(catalogue.facilities.find(f=>f.id===id)),s=f.sections[0];
+  const page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));assert.ok(page);
+  const a=await fetch(url,{redirect:"manual",signal:AbortSignal.timeout(10000)});assert.equal(a.status,200);assert.equal(a.url,url);const body=await a.text();
+  assert.match(reviewedArticleFingerprint(body,url).text,/Resten av anlegget er åpnet mellom påsken og høstferien/);
+  s.amenities.relaxArea={available:null};applyNordicReviewedArticle(page,s,body,at);assert.equal(s.amenities.relaxArea.available,true);
+  s.amenities.relaxArea={available:null};assert.throws(()=>applyNordicReviewedArticle(page,s,body.replaceAll("solsenger","stoler"),at));
+  const independent="https://visitsauda.no/en/public-swimming-pool/";
+  const b=await fetch(independent,{redirect:"manual",signal:AbortSignal.timeout(10000)});assert.equal(b.status,200);assert.equal(b.url,independent);
+  assert.match(reviewedArticleFingerprint(await b.text(),independent).text,/a lounging area excellent for sunbathing/);
+});

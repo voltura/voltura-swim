@@ -158,6 +158,17 @@ export const norwegianPoolReviews = [
     digest:"c54e9dec620341545e839deba2fca6b2bc7f12d80a306bf61e5feb5c55f504da",
     geometryPrior:[{name:"25 m basseng",length:25,kind:"lap"}],
     pools:[{name:"25 m basseng",measuredLength:25,width:12,kind:"lap",proof:"Bassenget er 12 × 25 meter."}] },
+  // Both the culture-house and the municipal pool page publish the same
+  // 29.5–34°C envelope across several programmes. Their Sunday schedules
+  // disagree, so preserve the existing explicit visit warning and use the
+  // variable envelope only; do not infer a day-specific measurement.
+  { sectionId:"no-djupet-aukra-kulturhus",
+    website:"https://www.aukra.kommune.no/tenester/kultur-fritid-og-frivilligheit/fritid/svommebasseng/",
+    destination:["Djupet – Aukra kulturhus","Aukra kommune","1547","Djupet – Aukra kulturhus","Aukraringen 3, 6480 Aukra","indoor",false],
+    url:"https://aukrakulturhus.no/bassenget",checkedAt:"2027-01-01T05:26:23.846Z",
+    digest:"c54e9dec620341545e839deba2fca6b2bc7f12d80a306bf61e5feb5c55f504da",
+    pools:[{name:"25 m basseng",length:25,kind:"lap",temperatureRangeApproximate:[29.5,34],
+      proof:"Temperatur i bassenget: Trening i regi av Aukra Revmatikerforening: 34 grader Tysdag-fredag: 29,5-30 grader Laurdag-søndag: 32 grader Babysvømming: 33 grader"}] },
   { sectionId:"no-grottebadet",website:"https://grottebadet.no/",
     destination:["Grottebadet","Grottebadet","5503","Grottebadet","Håkons gate 7, 9405 Harstad","indoor",false],
     url:"https://www.medley.no/dokumenter/innbydelser/2026/April/20260425HarstadSKGrottestevnetI.pdf",

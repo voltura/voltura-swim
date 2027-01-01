@@ -1,6 +1,23 @@
 // Dated, section-specific observations. The recurring check requires the same
 // operator, venue and complete visible article before updating its date.
 export const danishDestinationAmenities = [
+  {
+    sectionId:"dk-humlehoej-svoemmehal",website:"https://sonderborg.dk/kultur/svoemmehal/",
+    destination:["Humlehøj Svømmehal","Sønderborg Kommune","540","Humlehøj Svømmehal","Stråbjergvej 1, 6400 Sønderborg","indoor",false],
+    url:"https://www.visitsonderjylland.dk/turist/planlaeg-din-ferie/humlehoej-hallen-gdk611222",
+    checkedAt:"2027-01-01T05:24:00.333Z",humlehoejTowerPhoto:true,
+    digest:"b007878540c8d621adc679dc1240bad3d3c5ab1383bc8e9135410335a8a66d64",
+    amenities:{divingTower:"Udspring 1,3 og 5 m. – den viste faste platform med stige og betontårn"},
+  },
+  {
+    sectionId:"dk-fredericia-idraetscenter",website:"https://www.fic.dk/da",
+    destination:["Fredericia Idrætscenter","Fredericia Idrætscenter","607","Fredericia Idrætscenter","Vestre Ringvej 100, 7000 Fredericia","indoor",false],
+    url:"https://www.fic.dk/sites/f-i-ctest.subsites.fredericia.dk/files/styles/os2web_image_paragraph/public/2025-09/1_0.png?itok=hMUP8M1_",
+    checkedAt:"2027-01-01T05:26:28.118Z",fredericiaTowerPhoto:true,
+    digest:"a42f38b8f9eee9d88d9a8b6c2b088828a85d9c9efba06ac96f7217acbce14ed7",
+    unknownPrior:{divingTower:{url:"https://www.fic.dk/da/svoem-leg/svoemmehal-sauna",checkedAt:"2026-12-30T08:40:10.287Z"}},
+    amenities:{divingTower:"Operatørens foto af springbassinet viser et fast tårn med 5 meter platform (adskilt fra de lave vipper)."},
+  },
   // The explicitly named public day-spa/saunagus age limits exclude infants.
   // Hotel-only and family session exceptions, where present, stay separate.
   {

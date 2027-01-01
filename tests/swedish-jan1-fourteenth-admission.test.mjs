@@ -1,0 +1,80 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import rules from "../data/admission-sources.json" with {type:"json"};
+import {collectJan1CurrentPublicAdmission} from "../scripts/jan1-current-public-admission.mjs";
+import {collectJan1ApprovedMunicipalAdmission,isJan1ApprovedMunicipalOwner} from "../scripts/jan1-approved-municipal-admission.mjs";
+const today="2027-01-01";
+const table=rows=>"<table>"+rows.map(row=>"<tr>"+row.map(value=>"<td>"+value+"</td>").join("")+"</tr>").join("")+"</table>";
+test("Risöbadet exact seasonal single-visit rows exclude month and season passes",async()=>{
+ const rule=rules.risobadet[0], html='<html><head><link rel="canonical" href="https://www.solleftea.se/Uppleva--gora/fritid/bad"></head><body><main><h1>Bad</h1><div class="lp-expandable-content"><h2 id="h-TempereratbadiSollefteaRisobadet">Tempererat bad i Sollefteå - Risöbadet</h2><p>Vi har stängt för säsongen! Välkommen åter 2027.</p><div class="lp-expandable-content"><h2 id="h-Entreavgifter">Entréavgifter</h2><h2 id="h-Engangsavgifter">Engångsavgifter</h2>'+table([["2-18 år","19-64 år","65+"],["35 kr","70 kr","35 kr"]])+table([["A-grupp","B-grupp","C-grupp","D-grupp"],["1 vuxen +2 barn","2 vuxna +1 barn","2 vuxna + 2 barn","2 vuxna + 4 barn"],["110 kr","140 kr","165 kr","220 kr"]])+"<h2>Månadskort</h2>"+table([["2-18 år","19-64 år","65+"],["155 kr","320 kr","155 kr"]])+"</div></div></main></body></html>";
+ const prices=await collectJan1CurrentPublicAdmission(rule,async()=>html,today);
+ assert.deepEqual(prices.prices,["2–18 år – 35 kr","19–64 år – 70 kr","65+ – 35 kr","1 vuxen + 2 barn – 110 kr","2 vuxna + 1 barn – 140 kr","2 vuxna + 2 barn – 165 kr","2 vuxna + 4 barn – 220 kr"]);
+ assert.match(prices.terms[0],/kontrollera.*sommarsäsongen 2027/);
+ await assert.rejects(collectJan1CurrentPublicAdmission(rule,async()=>html.replaceAll("Risöbadet","Junsele"),today),/scope/);
+ await assert.rejects(collectJan1CurrentPublicAdmission(rule,async()=>html.replace("åter 2027","åter 2026"),today),/scope/);
+ await assert.rejects(collectJan1CurrentPublicAdmission(rule,async()=>html.replace("Månadskort","Annat"),today),/tables/);
+ assert.deepEqual(await collectJan1CurrentPublicAdmission(rule,async()=>{throw Error("must not read")}, "2026-12-31"),{prices:[],terms:[]});
+});
+test("Kalix's open-ended current Strandäng municipal tariff is not a newly adopted 2027 price and excludes passes",async()=>{
+ const r=rules.strandangsbadet[1], h='<html><head><title>Avgifter, anläggningar | Kalix Kommun</title></head><body><h1>Avgifter, anläggningar</h1><p>På den här sidan hittar du aktuella hyror och avgifter från fritids- och kulturnämnden.</p><p>Gäller från och med 2026-01-01. Senast reviderade 2024-09-19 §66.</p><section><div><h3>Strandängsbadet</h3></div><div id="coll-SÄB"><p><strong>Barn/ungdom 7-19 år:</strong><br>Dagkort – 25 kronor.<br>Säsongskort: – 350 kronor.<br><br><strong>Vuxna:<br></strong>Dagkort – 55 kronor.<br>Säsongskort – 550 kronor.<br><br><strong>Pensionärer:<br></strong>Dagkort – 40 kronor.<br>Säsongskort – 450 kronor.</p></div></section></body></html>';
+ const a=await collectJan1CurrentPublicAdmission(r,async()=>h,today);
+ assert.deepEqual(a.prices,["Barn/ungdom 7-19 år – 25 kr","Vuxna – 55 kr","Pensionärer – 40 kr"]);
+ assert.match(a.terms[0],/1 januari 2026 utan angivet slutdatum/);
+ await assert.rejects(collectJan1CurrentPublicAdmission(r,async()=>h.replace("Gäller från och med 2026-01-01.","Gäller under 2026."),today),/scope/);
+ await assert.rejects(collectJan1CurrentPublicAdmission(r,async()=>h.replace("Strandängsbadet","SportCity"),today),/scope/);
+ await assert.rejects(collectJan1CurrentPublicAdmission(r,async()=>h.replace("Dagkort – 55 kronor.","Säsongskort – 55 kronor."),today),/day rate/);
+});
+test("Tidanbadet current catalogue and exact adopted document prove only labelled municipal single-entry values",async()=>{
+ const r=rules.tidanbadet[0], pdf=r.url.split("#")[0], v="https://www.skovde.se/uppleva-gora/fritidsaktiviteter/tidanbadet";
+ const catalogue='<a href="'+pdf+'">Taxor och avgifter för fritidsverksamhet</a>',venue='<h1>Tidanbadet</h1><p>Badet drivs av Skövde Simsällskap. Kontakta föreningen för mer information om öppettider och priser.</p>', digest="b5d4f8cc3309a8f4322399214caa9c94243b2aecb7070688029294831f7bfcde";
+ const reader=(a=catalogue,b=venue,c=digest)=>async u=>u===pdf?c:u===v?b:a;
+ const a=await collectJan1ApprovedMunicipalAdmission(r,reader(),today,x=>x);
+ assert.deepEqual(a.prices,["Ungdom – 15 kr","Vuxen – 25 kr"]);
+ assert.match(a.terms[0],/gäller tills vidare/); assert.match(a.terms[1],/kontrollera föreningens aktuella pris/);
+ assert(isJan1ApprovedMunicipalOwner("tidanbadet","tidanbadet",r));assert(!isJan1ApprovedMunicipalOwner("nybobadet","tidanbadet",r));
+ await assert.rejects(collectJan1ApprovedMunicipalAdmission(r,reader("<p>withdrawn</p>"),today,x=>x),/withdrawn/);
+ await assert.rejects(collectJan1ApprovedMunicipalAdmission(r,reader(catalogue,venue.replace("Tidanbadet","Nybobadet")),today,x=>x),/scope/);
+ await assert.rejects(collectJan1ApprovedMunicipalAdmission(r,reader(catalogue,venue,"wrong"),today,x=>x),/changed/);
+});
+test("Skultuna current published seasonal entrance is separate from historical opening hours and passes",async()=>{
+ const r=rules.skultunabadet[0],h='<html><head><title>Skultunabadet - Västerås</title><link rel="canonical" href="'+new URL(r.url).pathname+'"></head><body><h1>Skultunabadet</h1><p>Skultunabadet är ett sommaröppet utomhusbad i Skultuna. Vi har nu stängt för säsongen. Välkommen tillbaka sommaren 2027!</p><h3>Öppettider 2026</h3><h3 id="h-Entreavgifter">Entréavgifter</h3><ul><li>0 - 4 år: gratis</li><li>5 år och uppåt: 20 kronor (10-kort kostar 180 kr)</li><li>Vi tar Swish och kort men inte kontanter</li></ul><p>Åldersgräns för badet är 12 år utan sällskap av vuxen.</p><h3>Säsongskort - gäller hela sommaren</h3><ul><li>Säsongskort 5 år och uppåt: 400 kronor</li></ul><p>Badet drivs av Skultuna kommundelsförvaltning.</p></body></html>';
+ const a=await collectJan1CurrentPublicAdmission(r,async()=>h,today);
+ assert.deepEqual(a.prices,["0–4 år – gratis","5 år och uppåt – 20 kr"]);
+ assert.match(a.terms[0],/kontrollera.*sommarsäsongen 2027/);
+ await assert.rejects(collectJan1CurrentPublicAdmission(r,async()=>h.replace("Välkommen tillbaka sommaren 2027","Välkommen tillbaka sommaren 2026"),today),/scope/);
+ await assert.rejects(collectJan1CurrentPublicAdmission(r,async()=>h.replace("Entréavgifter","Säsongskort"),today),/scope/);
+});
+test("Väggabadet's current statute proves only allmänhetens bad and does not migrate expired operator or outdoor offer",async()=>{
+ const r=rules.vaggabadet[1], pdf=r.url.split("#")[0], catalogue='<a href="'+pdf+'">Avgifter för Väggabadet</a>', digest="02c1377cdc60dbd4690ee52632ebc69251862dfe5039fa5aa93f50b62433fbf8";
+ const reader=(a=catalogue,b=digest)=>async u=>u===pdf?b:a;
+ const a=await collectJan1ApprovedMunicipalAdmission(r,reader(),today,x=>x);
+ assert.deepEqual(a.prices,["Vuxen (18+) – 80 kr","Pensionär – 55 kr","Skolungdom (12–17 år) – 55 kr","Barn (3–11 år) – 35 kr"]);
+ assert.match(a.terms[0],/1 januari 2025 utan angivet slutdatum/);
+ assert.equal(rules.vaggabadet[0].validTo,"2026-12-31");
+ assert(isJan1ApprovedMunicipalOwner("vaggabadet","vaggabadet",r)); assert(!isJan1ApprovedMunicipalOwner("vaggabadet","vaggabadet-utomhus",r));
+ await assert.rejects(collectJan1ApprovedMunicipalAdmission(r,reader("<p>withdrawn</p>"),today,x=>x),/withdrawn/);
+ await assert.rejects(collectJan1ApprovedMunicipalAdmission(r,reader(catalogue,"wrong"),today,x=>x),/changed/);
+});
+test("Tinnis current official outdoor admission is frozen only through July 2027, not indoor or pass products",async()=>{
+ const id="medley-tinnerbacksbadet-utomhusbad",r=rules[id][0],municipality='<p>Utebadet har vinterstängt och öppnar igen till sommaren 2027. Välkommen då!</p><p>Ett i kommunens regi, Tinnis, drivs av Medley och finns i Linköping.</p>';
+ const list=rows=>'<div class="price-list"><ul>'+rows.map(([label,price])=>'<li class="price-item"><div class="price-label">'+label+'</div><div class="price-value">'+price+'</div></li>').join("")+'</ul></div>';
+ const h='<html><head><title>Priser Tinnerbäcksbadet – Medley</title><link rel="canonical" href="'+r.url+'"></head><body><medley-expandable-teaser><h3>Entré utebadet Tinnis</h3><h4>Entré</h4>'+list([["Barn 0-2 år","Kostnadsfritt"],["Barn 3-11 år","50kr"],["Ungdom 12-17 år","55 kr"],["Vuxen","80 kr"],["Pensionär","65 kr"]])+'<h4>Klippkort</h4>'+list([["Vuxen","800 kr"]])+'</medley-expandable-teaser></body></html>';
+ const digest="8003a28382a2b072b1a6729905c5b69ed59165f001af8ca5e8cade72e9906416",read=(a=h,b=digest)=>async u=>u===r.url?a:u.startsWith("https://www.linkoping.se/")?municipality:b;
+ const a=await collectJan1ApprovedMunicipalAdmission(r,read(),"2027-07-31",x=>x);
+ assert.deepEqual(a.prices,["Barn 0–2 år – gratis","Barn 3–11 år – 50 kr","Ungdom 12–17 år – 55 kr","Vuxen – 80 kr","Pensionär – 65 kr"]);
+ assert.match(a.terms[0],/31 juli 2027/);
+ assert.deepEqual(await collectJan1ApprovedMunicipalAdmission(r,async()=>{throw Error("must not read")}, "2027-08-01",x=>x),{prices:[],terms:[]});
+ assert(isJan1ApprovedMunicipalOwner("medley-tinnerbacksbadet",id,r));assert(!isJan1ApprovedMunicipalOwner("medley-tinnerbacksbadet","medley-tinnerbacksbadet",r));
+ await assert.rejects(collectJan1ApprovedMunicipalAdmission(r,read(h.replace("80 kr","90 kr")),today,x=>x),/changed/);
+ await assert.rejects(collectJan1ApprovedMunicipalAdmission(r,read(h,"wrong"),today,x=>x),/changed/);
+});
+test("Stödehuset outdoor directory links exact common seasonal facility day tariff rather than private hire",async()=>{
+ const {collectCommonSeasonalOutdoorAdmission,isCommonSeasonalOutdoorOwner}=await import("../scripts/common-seasonal-outdoor-admission.mjs");
+ const r=rules["stodehuset-utebad"][0],directory="https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhuspooler";
+ const a='<link rel="canonical" href="'+r.url+'"><main><h1>Stödehuset</h1><p>På Stödehuset finns inomhusbad, uthyrningslokal, gym, golf- och skyttesimulator, kafé samt fritidsgård. Sommartid finns även en utomhusbassäng och en barnplask.</p><h3>Bad</h3><h4 id="h-Enkelbiljett">Enkelbiljett</h4><ul><li>Barn under 4 år: gratis</li><li>Pensionärssim vissa dagar: gratis</li><li>4–19 år: 30 kronor</li><li>Student och pensionär: 35 kronor</li><li>Vuxen: 60 kronor</li><li>En vuxen med egna barn (barn upp till och med 19 år): 85 kronor</li><li>Två vuxna med egna barn (barn upp till och med 19 år): 150 kronor.</li></ul><h4>Badet för dig själv</h4><ul><li>750 kr per timme outdoor</li></ul></main>', b='<link rel="canonical" href="'+directory+'"><h1>Utomhuspooler</h1><h2>Stödehuset</h2><p><a href="'+r.url+'">Stödehuset</a></p>';
+ const reader=(x=a,y=b)=>async u=>u===r.url?x:y;
+ const out=await collectCommonSeasonalOutdoorAdmission(r,reader());assert.equal(out.prices.length,6);assert(out.prices.includes("Vuxen – 60 kr"));assert.match(out.terms[0],/Ingen separat utebadstaxa/);assert(!out.prices.some(p=>p.includes("750")));
+ assert(isCommonSeasonalOutdoorOwner("stodehuset","stodehuset-utebad",r));assert(!isCommonSeasonalOutdoorOwner("stodehuset","stodehuset",r));
+ await assert.rejects(collectCommonSeasonalOutdoorAdmission(r,reader(a,b.replace('<h2>Stödehuset</h2>','<h2>Kubenbadet</h2>'))),/scope/);
+ await assert.rejects(collectCommonSeasonalOutdoorAdmission(r,reader(a.replace("Sommartid finns även en utomhusbassäng och en barnplask.","Gym."))),/scope/);
+});

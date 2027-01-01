@@ -666,33 +666,32 @@ test("The collector plans reviewed pages offline and spreads each URL over a wee
   for (const market of [denmark, norway, iceland]) {
     const byUrl = new Map();
     for (const owner of market.facilities) {
-      const tasks = nordicReviewedArticles(market.market, owner, new Date(start).toISOString(), true);
-      if (!tasks.length) continue;
-      const slots = new Set(tasks.map(p => p.slot));
-      for (const task of tasks) {
-        assert.match(task.url, /^https:\/\//u);
-        assert.equal(byUrl.get(task.url) ?? task.slot, task.slot);
-        byUrl.set(task.url, task.slot);
-        assert.ok(task.rules.every(rule => /^[a-f0-9]{64}$/u.test(rule.digest)));
-      }
-      const observed = [], expected = [];
+      const activeByUrl = new Map(), observed = [], expected = [];
       for (let n = 0; n < 336; n++) {
         const at = new Date(start + n * 1_800_000).toISOString();
-        for (const page of nordicReviewedArticles(market.market, owner, at)) observed.push(page.slot);
-        // A dated booking offer can expire during this particular week.
-        // Independently count only its scheduled runs before the exact
-        // expiry (and after any start), rather than assuming a full week.
-        for (const page of tasks) if (reviewSlot(at) % page.interval === page.slot &&
-          page.rules.some(rule => (!rule.from || Date.parse(at) >= Date.parse(rule.from)) &&
-            (!rule.until || Date.parse(at) < Date.parse(rule.until)))) expected.push(page.slot);
+        for (const page of nordicReviewedArticles(market.market, owner, at)) observed.push([page.sectionId,page.url,page.slot,n]);
+        // A booking can become valid OR expire during the tested week.
+        // Query the independent planning route at each half-hour, then
+        // compute due slots ourselves; don't assume all beginning-of-week
+        // routes remain valid or that future routes are absent.
+        for (const page of nordicReviewedArticles(market.market, owner, at, true)) {
+          assert.match(page.url, /^https:\/\//u);
+          assert.equal(byUrl.get(page.url) ?? page.slot, page.slot);
+          byUrl.set(page.url,page.slot);
+          assert.ok(page.rules.every(rule => /^[a-f0-9]{64}$/u.test(rule.digest)
+            && Date.parse(rule.checkedAt)<=Date.parse(at)
+            && (!rule.from || Date.parse(at)>=Date.parse(rule.from))
+            && (!rule.until || Date.parse(at)<Date.parse(rule.until))));
+          const routeKey=page.sectionId+"\n"+page.url;
+          const previous=activeByUrl.get(routeKey);
+          if(previous)assert.equal(previous.interval,page.interval);
+          activeByUrl.set(routeKey,{interval:page.interval,slot:page.slot,steps:(previous?.steps??0)+1});
+          if(reviewSlot(at)%page.interval===page.slot)expected.push([page.sectionId,page.url,page.slot,n]);
+        }
       }
       assert.deepEqual(observed, expected);
-      assert.deepEqual(new Set(observed), new Set(expected));
-      if (tasks.every(page => page.rules.some(rule => !rule.until ||
-        Date.parse(rule.until) > start + 336 * 1_800_000))) {
-        assert.equal(observed.length, tasks.reduce((n, page) => n + 336 / page.interval, 0));
-        assert.deepEqual(new Set(observed), slots);
-      }
+      for(const [routeKey,route] of activeByUrl)
+        if(route.steps===336)assert.equal(observed.filter(([sectionId,url])=>sectionId+"\n"+url===routeKey).length,336/route.interval);
       assert.deepEqual(nordicReviewedArticles(market.market, owner, before, true), []);
     }
     const bySlot = Map.groupBy(byUrl.keys(), url => byUrl.get(url));

@@ -29,6 +29,15 @@ export const swimOrganiserReviews = [
     proof:"22/01/2027 - 28/05/2027 Humlehøj Undervisningsbassin Fredag 17:00-18:00",
     guidance:"Svømmeklubben Sønderborg tilbyder instruktørledet familiehold for børn fra 1 til 5 år med en forælder i vandet, fredag kl. 17–18, 22. januar–28. maj 2027, 925 kr. Ikke et hold for babyer under 1 år og ikke offentlig åbningstid. Se tilmelding og eventuel venteliste hos klubben.",
   },
+  {
+    market:"fi",facilityId:"fi-arctic-forest-spa-rovaniemi",sectionId:"fi-arctic-forest-spa-rovaniemi",key:"babysim",available:false,
+    destination:["Arctic Forest Spa","Invisible Forest Lodge","698","Arctic Forest Spa","Ketavaarantie 21, 96900 Rovaniemi","mixed",true],
+    website:"https://invisibleforestlodge.com/fi/kylpyla",
+    url:"https://invisibleforestlodge.com/fi/kylpyla",checkedAt:"2027-01-01T05:19:27.382Z",validFrom:"2027-01-01",validTo:"2027-03-15",
+    digest:"99aeb27beba82fe6f6765da90efeb30225c008fdb2da3e7f42cc143f77ae1b2d",
+    proof:"Talvikaudella resort ja kaikki kylpyläelämykset on tarkoitettu vähintään 14-vuotiaille.",
+    guidance:"Talvikaudella 1.11.–15.3. kaikkien kylpyläelämysten vähimmäisikä on 14 vuotta, myös päivävieraille. Muina aikoina kaikenikäiset ovat tervetulleita, mutta tämä ei vahvista ohjattua vauvauintia.",
+  },
   ...adultEducationSwimReviews,
   {"market":"dk","facilityId":"dk-skodsborg","sectionId":"dk-skodsborg","website":"https://skodsborg.dk/spaoplevelser-spa-day/","destination":["Kurhotel Skodsborg Spa","Kurhotel Skodsborg","230","Kurhotel Skodsborg Spa","Skodsborg Strandvej 139, 2942 Skodsborg","mixed",false],"key":"classes","url":"https://skodsborg.dk/spaogfitness/holdtraening/aqua-fitness/","checkedAt":"2027-01-01T01:41:47.836Z","digest":"b6b58e9eed22c5291d396c9bbf7d5ac9a4b09132d067fc68c443d6967aa50767","proof":"Deltagelse på Aqua Fitness-hold kræver medlemskab med adgang til spaen, eller at du er hotelgæst.","guidance":"Kurhotel Skodsborg tilbyder Aqua Fitness med gymnastik-, konditions- og styrkeøvelser i vand. Kun hotelgæster eller medlemmer med spaadgang kan deltage. Se holdplan og tilmelding hos operatøren; almindelig dagsspa dokumenterer ikke adgang."},
 

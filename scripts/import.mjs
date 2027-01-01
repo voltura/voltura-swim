@@ -28,6 +28,7 @@ import babysim from "../data/babysim.json" with { type: "json" };
 import { importRegistered } from "./registered.mjs";
 import { applyReviewedPhotos } from "./reviewed-photos.mjs";
 import { refreshSwedishAmenities } from "./swedish-amenity-article.mjs";
+import { refreshOrnskoldsvikProgrammes } from "./swedish-ornskoldsvik-programmes.mjs";
 import { refreshSwimOrganisers } from "./swim-organisers.mjs";
 import { applyTrampoolinSessions } from "./trampoolin-application.mjs";
 import { collectTrampoolinSessions } from "./trampoolin-sessions.mjs";
@@ -383,6 +384,7 @@ applyClassTimetables(facilities, previous?.facilities ?? [], today, cityClasses,
 applyTrampoolinSessions(facilities, previous?.facilities ?? [], trampoolinSessions, stamp);
 await refreshSwimOrganisers(facilities, previousSections, fetchOfficial, trySource, stamp, today);
 await refreshSwedishAmenities(facilities, previousSections, fetchOfficial, trySource, stamp, today);
+await refreshOrnskoldsvikProgrammes(facilities, previousSections, stamp, today, trySource);
 const directories = [[indoorDirectory, indoor], [outdoorDirectory, outdoor], [indoorStatus, statusIndoor], [outdoorStatus, status]].flatMap(([url, success]) =>
   success ? [{ url, checkedAt: stamp }] : previous?.directories.filter(source => source.url === url) ?? []);
 if (medley.source) directories.push(medley.source);

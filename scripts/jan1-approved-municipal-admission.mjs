@@ -85,7 +85,44 @@ const gavleValboSummer={
   terms:["Sommarbadkort, inte engångsentré. Beslutad prislista anger giltighet 1 juni–31 augusti; kommunen anger att utomhusbadets exakta öppningsdatum publiceras när sommarsäsongen närmar sig. Kontrollera aktuella köp- och giltighetsvillkor.","Ordinarie engångsentré specifikt för utomhusbadet har inte bekräftats."],
   corroboration:"https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/valkommen-till-valbobadets-utomhusbad/",
 };
+const tidanTariff="https://static.skovde.se/siteassets/kommun-och-politik/taxor-avgifter-och-styrande-dokument/taxor-och-avgifter/taxor-och-avgifter-for-fritidsverksamhet.pdf";
+const tidanVenue="https://www.skovde.se/uppleva-gora/fritidsaktiviteter/tidanbadet";
+const vaggaTariff="https://www.karlshamn.se/wp-content/uploads/5.22-Avgifter-for-Vaggabadet-2024-12-09.pdf";
+const tinnisDecision="https://ciceron-diariet.linkoping.se/download/document?filename=UHJvdG9rb2xsIEtGTiAyMDI2LTEyLTE3LCBvbWVkZWxiYXIganVzdGVyaW5nLnNpZ25lcmFkLnB1Yi5wZGY%3D&id=27745";
+const tinnisPrices="https://www.medley.se/tinnerbacksbadet/priser/";
+const tinnisMunicipality="https://www.linkoping.se/uppleva-och-gora/idrott-motion-och-bad/simhallar-och-bad";
 const owned = new Map([
+  // KFN §139 (17 Dec 2026), immediately adjusted and signed. Exact
+  // public decision freezes 2026 charges only until 31 July 2027, before
+  // the new contract starts. The operator's current separate outdoor
+  // entry rows are independently verified, not the indoor or pass rows.
+  ["medley-tinnerbacksbadet-utomhusbad",{
+    facility:"medley-tinnerbacksbadet",url:tinnisPrices,title:"Entré utebadet Tinnis – taxa januari–juli 2027",scope:"Entré utebadet Tinnis",
+    validTo:"2027-07-31",tinnis:true,
+    docs:[[tinnisDecision,"8003a28382a2b072b1a6729905c5b69ed59165f001af8ca5e8cade72e9906416"]],
+    prices:["Barn 0–2 år – gratis","Barn 3–11 år – 50 kr","Ungdom 12–17 år – 55 kr","Vuxen – 80 kr","Pensionär – 65 kr"],
+    terms:["Kommunens beslut 17 december 2026 (§139) behåller avgifterna för 2026 till och med 31 juli 2027. Kontrollera utebadets exakta öppningsdatum och aktuella priser inför besök.", "Ny taxa gäller från augusti 2027; denna taxa anger inte entrépriset efter juli."],
+  }],
+  // Current municipal statute index still lists KF §203 (9 Dec 2024).
+  // Effective Jan 2025 without end; actual prior operator day prices agree.
+  // Allmänhetens bad is the indoor admission, not a separate outdoor rate.
+  ["vaggabadet",{
+    url:vaggaTariff+"#page=2",title:"Kommunens beslutade enkelentré (gällande taxa)",scope:"Väggabadet, allmänhetens bad",
+    catalogue:"https://www.karlshamn.se/kommun-och-politik/kommunfakta/forfattningssamling/avgifter-och-taxor/",catalogueTitle:"Avgifter för Väggabadet",
+    docs:[[vaggaTariff,"02c1377cdc60dbd4690ee52632ebc69251862dfe5039fa5aa93f50b62433fbf8"]],
+    prices:["Vuxen (18+) – 80 kr","Pensionär – 55 kr","Skolungdom (12–17 år) – 55 kr","Barn (3–11 år) – 35 kr"],
+    terms:["Kommunens beslutade taxa gäller från 1 januari 2025 utan angivet slutdatum. Kontrollera aktuellt pris i receptionen.","20 % grupprabatt för sällskap om minst fyra personer."],
+  }],
+  // KFN §48/26 30 Sep 2026, indefinite validity; the reviewed PDF
+  // image table p12 names Tidanbadet. Only clearly labelled rates are used.
+  ["tidanbadet",{
+    url:tidanTariff+"#page=12",title:"Kommunens beslutade enkelentré (gällande taxa)",scope:"Tidanbadet, enkelentré",
+    catalogue:"https://www.skovde.se/kommun-och-politik/taxor-avgifter-och-styrande-dokument/taxor-och-avgifter",
+    catalogueTitle:"Taxor och avgifter för fritidsverksamhet",venueProof:tidanVenue,
+    docs:[[tidanTariff,"b5d4f8cc3309a8f4322399214caa9c94243b2aecb7070688029294831f7bfcde"]],
+    prices:["Ungdom – 15 kr","Vuxen – 25 kr"],
+    terms:["Kommunens beslutade taxa 2026-09-30 (§48/26) gäller tills vidare. Åldersgräns för ungdom anges inte.","Badet drivs av Skövde Simsällskap; kontrollera föreningens aktuella pris och säsongsöppettider före besök."],
+  }],
   // Mora KF §170, 15 Dec 2026, p11 adopted the four single-entry
   // rows effective 1 Jan 2027, expressly replacing the 2016 tariff.
   ["mora-simhall",{
@@ -146,12 +183,12 @@ export function isJan1ApprovedMunicipalOwner(facility, section, rule) {
   const product=owned.get(section);
   return Boolean(product && section===rule.approvedMunicipalVenue && facility===(product.facility??section));
 }
-const period = today => today >= "2027-01-01" && today <= "2027-12-31";
+const period = (today, product) => today >= "2027-01-01" && today <= (product.validTo??"2027-12-31");
 function exact(rule) {
   const product = owned.get(rule.approvedMunicipalVenue);
   if (!product || rule.format !== "jan1ApprovedMunicipal2027" || rule.url !== product.url ||
       rule.title !== (product.title??"Beslutad entrétaxa 2027") || rule.heading !== product.scope ||
-      rule.validFrom !== "2027-01-01" || rule.validTo !== "2027-12-31" ||
+      rule.validFrom !== "2027-01-01" || rule.validTo !== (product.validTo??"2027-12-31") ||
       rule.requiredPriceRows !== product.prices.length) throw Error("Unexpected municipal 2027 admission owner");
   return product;
 }
@@ -159,7 +196,7 @@ const digest = bytes => createHash("sha256").update(bytes).digest("hex");
 export function cachedJan1ApprovedMunicipalAdmission(id, rule, previous, stamp, today) {
   const product = exact(rule);
   const age = Date.parse(stamp) - Date.parse(previous?.checkedAt);
-  if (id !== rule.approvedMunicipalVenue || !period(today) || !(age >= 0 && age < 23*60*60_000) ||
+  if (id !== rule.approvedMunicipalVenue || !period(today, product) || !(age >= 0 && age < 23*60*60_000) ||
       Date.parse(previous?.checkedAt) < Date.parse("2026-12-31T23:00:00Z") ||
       previous?.title !== rule.title || previous.url !== rule.url || previous.scope !== rule.heading ||
       JSON.stringify(previous.prices) !== JSON.stringify(product.prices) ||
@@ -168,14 +205,36 @@ export function cachedJan1ApprovedMunicipalAdmission(id, rule, previous, stamp, 
 }
 export async function collectJan1ApprovedMunicipalAdmission(rule, fetchOfficial, today, fingerprint = digest) {
   const product = exact(rule);
-  if (!period(today)) return { prices: [], terms: [] };
+  if (!period(today, product)) return { prices: [], terms: [] };
   if (product.catalogue) {
     const $ = load(await fetchOfficial(product.catalogue));
     if ($("a[href]").filter((_, node) => {
-      try { return normal($(node).text()) === "Taxor och avgifter 2027" &&
+      try { return normal($(node).text()) === (product.catalogueTitle??"Taxor och avgifter 2027") &&
         new URL($(node).attr("href"), product.catalogue).href === product.docs[0][0]; }
       catch { return false; }
-    }).length !== 1) throw Error("Current Arjeplog tariff link was withdrawn or changed");
+    }).length !== 1) throw Error("Current municipal tariff link was withdrawn or changed");
+  }
+  if (product.tinnis) {
+    const town=load(await fetchOfficial(tinnisMunicipality)), $=load(await fetchOfficial(tinnisPrices));
+    if (normal($("title").text())!=="Priser Tinnerbäcksbadet – Medley" ||
+        $('link[rel="canonical"]').attr("href")!==tinnisPrices ||
+        !town("p").toArray().some(node=>normal(town(node).text())==="Utebadet har vinterstängt och öppnar igen till sommaren 2027. Välkommen då!") ||
+        !town("p").toArray().some(node=>normal(town(node).text()).includes("Ett i kommunens regi, Tinnis, drivs av Medley och finns i Linköping."))) throw Error("Missing current Tinnis outdoor ownership");
+    const h=$("medley-expandable-teaser h3").filter((_,node)=>normal($(node).text())===product.scope);
+    const section=h.closest("medley-expandable-teaser");
+    const single=section.find("h4").filter((_,node)=>normal($(node).text())==="Entré");
+    const prices=single.next(".price-list").find("li.price-item").toArray().map(node=>{
+      const label=$(node).children(".price-label"), price=$(node).children(".price-value");
+      if(label.length!==1||price.length!==1)throw Error("Missing Tinnis public price row");
+      return normal(label.text())+"|"+normal(price.text()).replace(/([0-9])kr$/u,"$1 kr");
+    });
+    if(h.length!==1 || section.length!==1 || single.length!==1 ||
+      normal(single.next(".price-list").next("h4").text())!=="Klippkort" ||
+      prices.join(";")!=="Barn 0-2 år|Kostnadsfritt;Barn 3-11 år|50 kr;Ungdom 12-17 år|55 kr;Vuxen|80 kr;Pensionär|65 kr") throw Error("Tinnis approved outdoor admission rows have changed");
+  }
+  if (product.venueProof) {
+    const $=load(await fetchOfficial(product.venueProof));
+    if (normal($("h1").text())!=="Tidanbadet" || !$( "p").toArray().some(node=>normal($(node).text())==="Badet drivs av Skövde Simsällskap. Kontakta föreningen för mer information om öppettider och priser.")) throw Error("Missing current Tidanbadet operator scope");
   }
   if (product.corroboration) {
     const $=load(await fetchOfficial(product.corroboration));

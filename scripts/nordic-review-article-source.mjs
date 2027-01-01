@@ -186,7 +186,23 @@ function kjolnesTourismFingerprint(html,url){
   return nordicPageFingerprint($.html(),url);
 }
 
+const stordClubArticleUrl="https://stordsvomming.no/om-stord-symjing/";
+function stordClubArticle(html,url){
+  const $=load(html),titles=$("head > title"),canon=$("head link[rel=canonical]"),article=$("main article");
+  const heading=article.find("h1.entry-title"),paragraph=article.find(".entry-content > p")
+    .filter((_,n)=>$(n).text().includes("Me trenar i bassenget i Kulturhuset."));
+  if(titles.length!==2||titles.first().text().trim()!=="Stord Svømming | Om oss"||
+    titles.last().text().trim()!=="Om oss – Stord Svømming"||canon.length!==1||canon.attr("href")!==url||
+    article.length!==1||heading.length!==1||heading.text().trim()!=="Om oss"||paragraph.length!==1||
+    paragraph.closest("[hidden],[inert],[aria-hidden=true i],template,s,del,strike").length||
+    [paragraph,...paragraph.parents().toArray().map(n=>$(n))].some(n=>/display\s*:\s*none|visibility\s*:\s*hidden/iu.test(n.attr("style")??"")))
+    throw Error("Changed Stord club article identity");
+  titles.last().remove();
+  return nordicPageFingerprint($.html(),url);
+}
+
 export function reviewedArticleFingerprint(html, url) {
+  if(url===stordClubArticleUrl)return stordClubArticle(html,url);
   if(url===bagnGymUrl||url===bagnClassesUrl)return sorAurdalVisitorFingerprint(html,url);
   if(url===holmestrandTourismUrl)return holmestrandTourismFingerprint(html,url);
   if (url === aeroeHolidayAdmissionUrl) return aeroeHolidayAdmissionFingerprint(html,url);

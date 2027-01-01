@@ -480,6 +480,22 @@ function transportLastGood(rule, previous, stamp, today) {
     new Date(previous.checkedAt).toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" }) === today;
 }
 
+// Preserve the two explicitly superseded historical day tariffs for
+// historical verification, without collecting an inactive edition or showing
+// its stale title beside a distinct current day tariff on the same URL.
+const publicDayEditionPairs = new Map([
+  ["skultunabadet",{url:"https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",oldTitle:"Priser och badentré 2026",currentTitle:"Publicerade engångsavgifter – Skultunabadet"}],
+  ["strandangsbadet",{url:"https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Idrottsanlaggningar-och-bad/Avgifter/",oldTitle:"Dagkort 2026 – Strandängsbadet",currentTitle:"Publicerad kommunal dagkortstaxa"}],
+]);
+function inactivePublicDayEdition(facility,section,rule,today) {
+  const pair=publicDayEditionPairs.get(section.id);
+  if(!pair||facility.id!==section.id||rule.url!==pair.url)return false;
+  const historical=rule.title===pair.oldTitle&&rule.validTo==="2026-12-31";
+  const current=rule.title===pair.currentTitle&&rule.format==="jan1CurrentPublicAdmission"&&
+    rule.currentPublicVenue===section.id&&rule.validFrom==="2027-01-01"&&rule.validTo==="2027-12-31";
+  return (historical||current)&&Boolean(rule.validFrom&&today<rule.validFrom||rule.validTo&&today>rule.validTo);
+}
+
 export async function refreshAdmission(facilities, rules, previousSections, fetchOfficial, trySource, stamp, today) {
   await Promise.all(facilities.flatMap(facility => facility.sections.map(async section => {
     const sources = rules[section.id];
@@ -488,6 +504,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       return;
     }
     const checked = await Promise.all(sources.map(async rule => {
+      if(inactivePublicDayEdition(facility,section,rule,today))return undefined;
       let firstReadFailed = false, reads = 0;
       const read = rule.transportLastGood ? async (...args) => {
         // Exact primary source only, before receiving any other current evidence.

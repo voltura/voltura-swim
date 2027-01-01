@@ -1,0 +1,43 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/is/catalog.v1.json" with {type:"json"};
+import {icelandOperatorAmenities} from "../scripts/iceland-operator-reviews.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {applyNordicVisitorReview} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+const rule=icelandOperatorAmenities.find(r=>r.sectionId==="is-sundholl-seydisfjardar"&&r.amenities.relaxArea);
+const site=()=>structuredClone(seed.facilities.find(f=>f.id===rule.sectionId));
+const at="2027-01-01T05:47:00Z";
+const article=f=>nordicReviewedArticles("is",f,at,true).find(p=>p.rules.includes(rule));
+test("Seyðisfjörður outdoor relaxation is scoped to the historic pool, not the nearby gym",()=>{
+  assert.equal(rule.destination[4],"Suðurgötu 5, 710 Seyðisfjörður");
+  const f=site(), s=f.sections[0], page=article(f);
+  assert.ok(page);
+  const old=structuredClone(s);
+  assert.throws(()=>applyNordicReviewedArticle(page,s,"<main>unreviewed neighbouring gym</main>",at),/changed|identity|title/i);
+  assert.deepEqual(s,old);
+  f.sections[0].address="Austurvegi 4, 710 Seyðisfjörður"; assert.equal(article(f),undefined);
+  const exact=site(), [section]=exact.sections, prior=structuredClone(section.amenities);
+  applyNordicVisitorReview("is",exact,section,{facility:exact,section},at);
+  const relaxation=section.amenities.relaxArea;
+  assert.equal(relaxation.available,true);
+  assert.deepEqual(relaxation.source,{url:rule.url,checkedAt:rule.checkedAt});
+  assert.match(relaxation.guidance,/ekki sérstök innandyra hvíldardeild/);
+  assert.deepEqual({...section.amenities,relaxArea:prior.relaxArea},{...prior,relaxArea:prior.relaxArea});
+  assert.ok(section.visit.links.some(l=>l.url===rule.url));
+  const other=site(), [independent]=other.sections;
+  independent.amenities.relaxArea={available:false,source:{url:"https://independent.example/",checkedAt:at}};
+  applyNordicVisitorReview("is",other,independent,{facility:other,section:independent},at);
+  assert.equal(independent.amenities.relaxArea.available,false);
+});
+
+test("Hvammsvík outdoor relaxation belongs to the public baths, not the lodging",()=>{
+  const hot=icelandOperatorAmenities.find(r=>r.sectionId==="is-hvammsvik"&&r.amenities.relaxArea);
+  const f=structuredClone(seed.facilities.find(f=>f.id===hot.sectionId)), [section]=f.sections;
+  assert.ok(nordicReviewedArticles("is",f,at,true).some(p=>p.rules.includes(hot)));
+  applyNordicVisitorReview("is",f,section,{facility:f,section},at);
+  const actual=section.amenities.relaxArea;
+  assert.equal(actual.available,true);
+  assert.deepEqual(actual.source,{url:hot.url,checkedAt:hot.checkedAt});
+  assert.match(actual.guidance,/ekki einkaveröndum gistihúsanna/);
+  f.sections[0].name="The Club House";assert.ok(!nordicReviewedArticles("is",f,at,true).some(p=>p.rules.includes(hot)));
+});

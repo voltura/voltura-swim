@@ -10,7 +10,12 @@ const varnamoClub = "https://varnamoss.web.sportadmin.se/sida/?ID=209494";
 const markMunicipality = "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badplatser-och-utomhusbassanger";
 const markTariffIndex = "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/taxor-och-avgifter-for-idrottsanlaggningar";
 const markTariff = "https://www.mark.se/download/18.cf923d919b86322bd5f38aa/1767777278137/Taxor%20och%20avgifter%20inom%20kultur-%20och%20fritidsomr%C3%A5det%202026.pdf#page=13";
+const risobadetUrl = "https://www.solleftea.se/uppleva--gora/fritid/bad#h-Entreavgifter";
+const kalixTariff="https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Idrottsanlaggningar-och-bad/Avgifter/";
 const owned = new Map([
+  ["skultunabadet",{url:"https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",title:"Publicerade engångsavgifter – Skultunabadet",scope:"Entréavgifter",count:2}],
+  ["strandangsbadet",{url:kalixTariff,title:"Publicerad kommunal dagkortstaxa",scope:"Strandängsbadet",count:3}],
+  ["risobadet", {url:risobadetUrl,title:"Publicerade engångsavgifter – Risöbadet",scope:"Engångsavgifter",count:7}],
   ["skurups-friluftsbad", {url:skurupHome+"services/priser", title:"Publicerade dagsentrépriser", scope:"Entrépriser", count:3}],
   ["varnamobadet", {url:varnamoHome+"priser/", title:"Publicerade dagsentrépriser", scope:"Entrépriser", count:3}],
   ["backagardsbadet", {url:"https://www.vastsverige.com/mark/produkter/backagardsbadet/",title:"Publicerad fri entré",scope:"Backagårdsbadet",district:"Kinna",count:1}],
@@ -36,6 +41,60 @@ export async function collectJan1CurrentPublicAdmission(rule, read, today, finge
       rule.requiredPriceRows!==item.count || rule.validFrom!=="2027-01-01" || rule.validTo!=="2027-12-31") throw Error("Unexpected current public admission owner");
   if (today<rule.validFrom || today>rule.validTo) return {prices:[],terms:[]};
   const page=await read(rule.url), $=load(page);
+  if (rule.currentPublicVenue==="skultunabadet") {
+    const heading=unique($,"h3#h-Entreavgifter","Entréavgifter"), list=heading.next("ul");
+    if (normal($("title").text())!=="Skultunabadet - Västerås" ||
+      new URL($('link[rel="canonical"]').attr("href")??"",rule.url).href!==rule.url ||
+      unique($,"h1","Skultunabadet").length!==1 ||
+      unique($,"p","Skultunabadet är ett sommaröppet utomhusbad i Skultuna. Vi har nu stängt för säsongen. Välkommen tillbaka sommaren 2027!").length!==1 ||
+      heading.length!==1 || list.length!==1 ||
+      !unique($,"p","Åldersgräns för badet är 12 år utan sällskap av vuxen.").length ||
+      !$( "p").toArray().some(node=>normal($(node).text()).startsWith("Badet drivs av Skultuna kommundelsförvaltning."))) throw Error("Missing current Skultuna summer-scope admission");
+    const rows=list.children("li").toArray().map(node=>normal($(node).text()));
+    const day=rows[1]?.match(/^5 år och uppåt: ([1-9]\d*) kronor \(10-kort kostar [1-9]\d* kr\)$/u);
+    if (rows.length!==3 || rows[0]!=="0 - 4 år: gratis" || !day || rows[2]!=="Vi tar Swish och kort men inte kontanter") throw Error("Unexpected Skultuna single-visit rows");
+    return {prices:["0–4 år – gratis","5 år och uppåt – "+day[1]+" kr"],terms:[seasonCheck,"Åldersgräns för badet är 12 år utan sällskap av vuxen. Swish eller kort, inte kontanter."]};
+  }
+  if (rule.currentPublicVenue==="strandangsbadet") {
+    const panel=$('[id="coll-SÄB"]'), body=panel.find("p");
+    if (normal($("title").text())!=="Avgifter, anläggningar | Kalix Kommun" ||
+      unique($,"h1","Avgifter, anläggningar").length!==1 ||
+      unique($,"p","På den här sidan hittar du aktuella hyror och avgifter från fritids- och kulturnämnden.").length!==1 ||
+      unique($,"p","Gäller från och med 2026-01-01. Senast reviderade 2024-09-19 §66.").length!==1 ||
+      panel.length!==1 || unique($,"h3","Strandängsbadet").length!==1 ||
+      panel.parent().find("h3").text().trim()!=="Strandängsbadet" || body.length!==1) throw Error("Missing current Strandäng municipal tariff scope");
+    const labels=["Barn/ungdom 7-19 år:","Vuxna:","Pensionärer:"];
+    if (body.find("strong").toArray().map(node=>normal($(node).text())).join("|")!==labels.join("|")) throw Error("Unexpected Strandäng audience labels");
+    const lines=body.clone();lines.find("br").replaceWith("\n");
+    const rows=lines.text().split("\n").map(normal).filter(Boolean);
+    const prices=labels.map((label,i)=>{
+      const group=rows.indexOf(label);
+      const nextLabel=i===labels.length-1?rows.length:rows.indexOf(labels[i+1]);
+      const tariff=rows.slice(group+1,nextLabel).filter(row=>/^Dagkort – [1-9]\d* kronor\.$/u.test(row));
+      if(group<0 || nextLabel<=group || tariff.length!==1) throw Error("Unexpected Strandäng public day rate");
+      return label.slice(0,-1)+" – "+tariff[0].match(/([1-9]\d*) kronor\.$/u)[1]+" kr";
+    });
+    return {prices,terms:["Kommunens publicerade aktuella taxa, gäller från 1 januari 2026 utan angivet slutdatum.",seasonCheck]};
+  }
+  if (rule.currentPublicVenue==="risobadet") {
+    const venue=unique($,"#h-TempereratbadiSollefteaRisobadet","Tempererat bad i Sollefteå - Risöbadet").closest(".lp-expandable-content");
+    const fees=unique($,"#h-Entreavgifter","Entréavgifter").closest(".lp-expandable-content");
+    const singles=unique($,"#h-Engangsavgifter","Engångsavgifter");
+    const scopeBound=venue.length===1 && fees.length===1 && venue.find(fees).length===1 && fees.find(singles).length===1;
+    if (!scopeBound || singles.length!==1 || normal($('link[rel="canonical"]').attr("href")??"")!=="https://www.solleftea.se/Uppleva--gora/fritid/bad" ||
+      unique($,"main h1","Bad").length!==1 || !venue.find("p").toArray().some(node=>normal($(node).text())==="Vi har stängt för säsongen! Välkommen åter 2027.")) {
+      throw Error("Missing current Risöbadet seasonal scope");
+    }
+    const tableRows=table=>table.find("tr").toArray().map(row=>$(row).find("th,td").toArray().map(cell=>normal($(cell).text())));
+    const ordinary=singles.next("table"), family=ordinary.next("table");
+    if (ordinary.length!==1 || family.length!==1 || normal(family.next("h2").text())!=="Månadskort") throw Error("Missing Risöbadet ordinary admission tables");
+    const a=tableRows(ordinary),g=tableRows(family);
+    if (a.length!==2 || a[0].join("|")!=="2-18 år|19-64 år|65+" || a[1].length!==3 ||
+      g.length!==3 || g[0].join("|")!=="A-grupp|B-grupp|C-grupp|D-grupp" ||
+      g[1].join("|")!=="1 vuxen +2 barn|2 vuxna +1 barn|2 vuxna + 2 barn|2 vuxna + 4 barn" || g[2].length!==4) throw Error("Unexpected Risöbadet single-visit admission rows");
+    return {prices:["2–18 år","19–64 år","65+","1 vuxen + 2 barn","2 vuxna + 1 barn","2 vuxna + 2 barn","2 vuxna + 4 barn"].map((label,i)=>label+" – "+amount([...a[1],...g[2]][i])),
+      terms:[seasonCheck,"Anläggningen är kontantfri: kort eller Swish."]};
+  }
   if (rule.currentPublicVenue==="skurups-friluftsbad") {
     const town=load(await read(skurupMunicipality)), home=load(await read(skurupHome));
     if (normal($("title").text())!=="Priser | Vattnets Hus Skurup" ||

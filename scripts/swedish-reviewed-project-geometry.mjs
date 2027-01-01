@@ -98,6 +98,47 @@ const entries = [
     ],
     pools: [["Uppvärmd utomhuspool", "leisure", "outdoor infinity pool", "7,0 x 3,0 m"]],
   }],
+  ["aminne-bassang", {
+    website: "https://www.aminnefritid.se/aktiviteter.html",
+    source: "https://camping.se/sv/campingar/3239/Aminne-Fritid-Havsbad",
+    // Camping.se explicitly states that member operators author and maintain
+    // their own descriptions (https://camping.se/sv/om/om-campingse).
+    memberListing: true, sourceTitle: "Åminne Fritid & Havsbad - SLITE - Gotland | Camping.se",
+    sourceHeading: "Åminne Fritid & Havsbad",
+    sectionAddress: "Gothem Åminnevägen 2",
+    operator: "https://www.aminnefritid.se/aktiviteter.html", operatorCanonical: "",
+    operatorTitle: "Åminne – Aktiviteter", operatorHeading: "",
+    operatorProof: [
+      "Poolen ligger vid restarangen, fri för incheckade gäster på Åminne Fritid & Havsbad",
+    ],
+    proof: [
+      "Här finns restaurang med fullständiga rättigheter, kiosk, swimmingpool 10x5 m, bangolf och cykeluthyrning.",
+      "Kontakt Åminne Fritid & Havsbad Gothem Åminnevägen 2",
+    ],
+    pools: [["Utomhusbassäng", "leisure", "single pool at the campsite restaurant", "10 x 5 m"]],
+  }],
+  ["hotel-tylosand-spa", {
+    website: "https://www.tylosand.se/spa-traning/spa/om-the-spa",
+    source: "https://www.steelpool.se/en/projects/tylosand/",
+    sourceTitle: "Tylösand | Steelpool", sourceHeading: "Tylösand", year: "2024",
+    operator: "https://www.tylosand.se/spa-traning/spa/om-the-spa",
+    operatorTitle: "The Spa på Hotel Tylösand",
+    operatorCanonical: "https://www.tylosand.se:80/spa-traning/spa/om-the-spa",
+    operatorHeading: "THE SPA MAXAR VÄLBEFINNANDET",
+    operatorProof: [
+      "På entréplan hälsas du välkommen in i poolområdet med den stora infinitypoolen, bubbelpooler, gemensam bastu och kallbad.",
+      "Poolbion bjuder på fantastiska bild- och ljudupplevelser en eller flera gånger om dagen och under övrig tid skapar fiberoptisk teknik i det svarta taket stämningsfulla mönster i rummet och på vattenytan i poolen.",
+    ],
+    proof: [
+      "In connection with the renovation of their spa, we had the honor to contribute with a beautifully designed indoor pool.",
+      "we elevated the pool for an infinity feel and provided it with exclusive underwater lighting.",
+      "fiber optic technology was installed in the ceiling to create beautiful patterns in the room and on the water surface.",
+      "Pool Dimensions: 16 x 8 x 1,2-1,4 m",
+      "Year of Construction: 2024 Client: Hotel Tylösand",
+    ],
+    pools: [["Infinitypool med poolbio", "leisure", "indoor infinity pool with fibre optic ceiling", "16 x 8 m"]],
+    depth: [1.2,1.4],
+  }],
   ["bredbyns-simhall", {
     website: "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
     source: "https://extra.skr.se/download/18.45167e4317e2b341b24acd02/1642679562507/7585-197-6.pdf#page=23",
@@ -186,13 +227,26 @@ export function verifiedSupplierDimensions(content, rule) {
     proofText = normal(candidates[0].description);
   } else {
     const article = nordicPageFingerprint(content, rule.source);
-    if (article.canonical!==rule.source || article.title!==rule.title+" - Poolwater" ||
-        article.headings.length!==1 || article.headings[0]!==rule.title) {
-      throw new Error("Wrong supplier article identity");
+    if (rule.memberListing) {
+      if (article.canonical!==rule.source||article.title!==rule.sourceTitle||
+          article.headings.length!==1||article.headings[0]!==rule.sourceHeading)throw new Error("Wrong member-authored campsite identity");
+      proofText=article.text;
+    } else if (rule.sourceHeading) {
+      const $=load(content);
+      $("script,style,noscript,template,[hidden],[inert],[aria-hidden=true i]").remove();
+      $("[style]").filter((_,e)=>/(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(e).attr("style"))).remove();
+      if (article.canonical!==rule.source||article.title!==rule.sourceTitle||
+          $("main h2").filter((_,e)=>normal($(e).text())===rule.sourceHeading).length!==1)throw new Error("Wrong Steelpool completed project identity");
+      proofText=article.text.split("Want to know more?",1)[0];
+    } else {
+      if (article.canonical!==rule.source || article.title!==rule.title+" - Poolwater" ||
+          article.headings.length!==1 || article.headings[0]!==rule.title) {
+        throw new Error("Wrong supplier article identity");
+      }
+      // Related articles on this site are outside the completed installation's
+      // main description. Do not match text only present in a related teaser.
+      proofText=article.text.split("Teknisk information",1)[0].split("Liknande inlägg",1)[0];
     }
-    // Related articles on this site are outside the completed installation's
-    // main description. Do not match text only present in a related teaser.
-    proofText=article.text.split("Teknisk information",1)[0].split("Liknande inlägg",1)[0];
   }
   if (!rule.proof.every(p=>proofText.split(p).length===2)) throw new Error("Missing or repeated exact installation proof");
   return rule.pools.map(([name,kind,,raw])=>{
@@ -200,6 +254,13 @@ export function verifiedSupplierDimensions(content, rule) {
     if (!size) throw new Error("Invalid reviewed supplier measurement");
     return {name,kind,...size};
   });
+}
+
+export function verifyCurrentPoolIdentity(content,rule) {
+  const a=nordicPageFingerprint(content,rule.operator);
+  if (![rule.operator,rule.operatorCanonical].includes(a.canonical)||
+      a.title!==rule.operatorTitle||a.headings.filter(h=>h===rule.operatorHeading).length!==1||
+      !rule.operatorProof.every(p=>a.text.split(p).length===2))throw new Error("Current operator does not corroborate the exact installed pool");
 }
 
 function targetPools(section, rule) {
@@ -213,7 +274,7 @@ export async function collectSwedishProjectGeometry(facility, previous, stamp, f
   const rule = rules.get(facility.id);
   if (!rule || facility.sections.length!==1) return facility;
   const section=facility.sections[0];
-  if(section.id!==facility.id||section.website!==rule.website) return facility;
+  if(section.id!==facility.id||section.website!==rule.website||rule.sectionAddress&&section.address!==rule.sectionAddress) return facility;
   const url=rule.source??reference(rule.project);
   const targets=targetPools(section,rule);
   if(targets.some(p=>!p)) return facility;
@@ -232,16 +293,21 @@ export async function collectSwedishProjectGeometry(facility, previous, stamp, f
     .sort((a,b)=>Date.parse(b.sources.poolMeasurements.checkedAt)-Date.parse(a.sources.poolMeasurements.checkedAt))[0];
   const age=Date.parse(stamp)-Date.parse(owned?.sources?.poolMeasurements?.checkedAt);
   const cached=owned&&age>=0&&age<(rule.cacheDays??7)*24*60*60_000;
-  let sizes=cached?undefined:await trySource(url,async()=>{const content=rule.documentSha?await fetchOfficial(url,"bytes"):await fetchOfficial(url);return rule.source?verifiedSupplierDimensions(content,rule):verifiedProjectDimensions(content,rule);});
+  let sizes=cached?undefined:await trySource(url,async()=>{
+    const content=rule.documentSha?await fetchOfficial(url,"bytes"):await fetchOfficial(url);
+    const measured=rule.source?verifiedSupplierDimensions(content,rule):verifiedProjectDimensions(content,rule);
+    if(rule.operatorProof)verifyCurrentPoolIdentity(await fetchOfficial(rule.operator),rule);
+    return measured;
+  });
   const source=sizes?{url,checkedAt:stamp}:owned?.sources.poolMeasurements;
   if(!source)return facility;
   sizes??=expected;
   const pools=section.pools.map(p=>{
     const i=targets.indexOf(p);
-    return i<0?p:{...p,length:sizes[i].length,width:sizes[i].width};
+    return i<0?p:{...p,length:sizes[i].length,width:sizes[i].width,...(rule.depth&&!p.depth&&{depth:rule.depth})};
   });
   const visit=section.visit??{notes:[],links:[]};
-  const link={title:rule.documentSha?rule.title:"Bassängtillverkarens installation"+(rule.year?" ("+rule.year+")":""),url:rule.display??url};
+  const link={title:rule.memberListing?"Campingföretagets beskrivning hos Svensk Camping":rule.documentSha?rule.title:"Bassängtillverkarens installation"+(rule.year?" ("+rule.year+")":""),url:rule.display??url};
   const operatorLink=rule.operator&&{title:"Aktuellt badutbud på anläggningen",url:rule.operator};
   const links=[...visit.links];
   for(const l of [link,operatorLink].filter(Boolean))if(!links.some(x=>x.url===l.url))links.push(l);

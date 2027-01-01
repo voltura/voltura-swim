@@ -3,6 +3,42 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 // Individual basin details as shown on the operator page at the listed review date.
 export const danishPoolReviews = [
   {
+    sectionId:"dk-svoemmestadion-danmark",website:"https://svdk.dk/",
+    destination:["Svømmestadion Danmark","","561","Svømmestadion Danmark","Gl Vardevej 60, 6700 Esbjerg","indoor",false],
+    url:"https://svdk.dk/romersk-bad/",checkedAt:"2027-01-01T05:30:25.975Z",
+    digest:"6720b4a9410ffc0f6ebc415aed348a3f33e410d73ef962c9a7487d04e4873d26",
+    inventory:["Konkurrencebassin"],
+    pools:[
+      {name:"Varmtvandsbassin (Romersk Bad)",kind:"leisure",add:true,temperature:[34,34],
+       proof:"Der findes næppe noget så afslappende som at flyde rundt i bassin med 34 °C varmt vand."},
+      {name:"Spabad (Romersk Bad)",kind:"leisure",add:true,temperature:[38,38],
+       proof:"I Svømmestadion Danmark er der to spabade – et i badeland med udsigt over bølgebassinet og en i den romerske afdeling. Vandet er 38 grader varmt"},
+      {name:"Spabad (Badeland)",kind:"leisure",add:true,temperature:[38,38],
+       proof:"I Svømmestadion Danmark er der to spabade – et i badeland med udsigt over bølgebassinet og en i den romerske afdeling. Vandet er 38 grader varmt"},
+    ],
+  },
+  {
+    sectionId:"dk-glamsbjerg-svoemmehal",website:"https://www.vestfynssvoemmeklub.dk/priser-info/",
+    destination:["Glamsbjerg Svømmehal","Vestfyns Svømmeklub","420","Glamsbjerg Svømmehal","Langbygårdsvej 10, 5620 Glamsbjerg","indoor",false],
+    url:"https://www.vestfynssvoemmeklub.dk/holdbeskrivelser/",checkedAt:"2027-01-01T05:27:33.262Z",
+    digest:"a6ff6ed225981bb4b6211141e9c3c08f6051148f384612e714ba71cc6466f160",
+    inventory:["25 m bassin"],
+    // The operator describes this approximate temperature specifically for its
+    // baby swimming sessions in the separate health pool. Other providers
+    // publish different ranges for their sessions. Do not assign it to lap
+    // swimming or represent unrestricted public water temperature.
+    pools:[{name:"Helsebad (babysvømning, klubhold)",kind:"teaching",add:true,restricted:true,temperatureRangeApproximate:[34,36],
+      proof:"Baby: (0-1 år) (helsebassin) Man kan starte babysvømning når barnet er ca. 6 uger gl. Det foregår i helsebadet hvor vandtemperaturen er ca. 34-36 grader."}],
+  },
+  {
+    sectionId:"dk-kokkedal-slot-spa",website:"https://kokkedalslotcopenhagen.dk/wellness",
+    destination:["Kokkedal Slot Wellness","Kokkedal Slot Copenhagen","223","Kokkedal Slot Wellness","Kokkedal Allé 6, 2970 Hørsholm","indoor",true],
+    url:"https://kokkedalslotcopenhagen.dk/wellness",checkedAt:"2027-01-01T05:27:32.678Z",
+    digest:"da57542c5f79a80deedb71a5b5ebaa453a53ba821bdf37e66f4b978e4285c538",
+    geometryPrior:[{name:"Wellnessbassin",kind:"leisure"}],
+    pools:[{name:"Wellnessbassin",kind:"leisure",depth:[1.6,1.6],proof:"Poolen er 160 cm dyb overalt."}],
+  },
+  {
     sectionId:"dk-sakskoebing-svoemmehal",website:"https://saxsport.dk/svoemmehallens-aabningstider/",
     destination:["Sakskøbing Svømmehal","Sakskøbing Sportcenter","376","Sakskøbing Svømmehal","P Hansens Vej 15, 4990 Sakskøbing","indoor",false],
     url:"https://saxsport.dk/mikrosvoemning/",checkedAt:"2027-01-01T04:54:51.338Z",

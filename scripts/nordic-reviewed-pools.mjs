@@ -304,7 +304,7 @@ export function recordNordicPoolReview(section, review, source, rechecked = fals
     if (!matches.length && rule.add && extend) {
       // The original lap-pool and lane-count references are independent of
       // this additional basin and its operator-published temperature.
-      const addition = { name: rule.name, kind: rule.kind };
+      const addition = { name: rule.name, kind: rule.kind, ...(rule.restricted !== undefined && {restricted: rule.restricted}) };
       matches.push(addition);
       section.pools.push(matches[0]);
     }

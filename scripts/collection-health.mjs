@@ -1,3 +1,4 @@
+import { ornskoldsvikProgrammeRoute } from "./swedish-ornskoldsvik-programmes.mjs";
 import admissions from "../data/admission-sources.json" with { type: "json" };
 import accessibility from "../data/accessibility-sources.json" with { type: "json" };
 import { swedishAmenityPages } from "./swedish-amenity-article.mjs";
@@ -45,6 +46,8 @@ export async function collectionRoutes(catalogue, now, refresh) {
       for (const page of swedishAmenityPages(f, s, today)) {
         plan(s.id, "filters", "swedishAmenities", page.url, page.keys);
       }
+      const programme = ornskoldsvikProgrammeRoute(f,s);
+      if(programme) plan(s.id,"filters","ornskoldsvikPublicProgramme",programme.url,programme.keys);
       const v = registered.get(s.id);
       if (v) {
         const {hours:url, facts} = registeredSources(v);

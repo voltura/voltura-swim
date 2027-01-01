@@ -6,6 +6,20 @@ import {icelandLateOperatorFacts} from "./iceland-late-operator-facts.mjs";
 // Dated, section-specific observations. The recurring check requires the same
 // operator, venue and complete visible article before updating its date.
 export const icelandOperatorAmenities = [
+  {sectionId:"is-hvammsvik",destination:["Sjóböðin í Hvammsvík","","1606","Sjóböðin í Hvammsvík","Hvammsvík, 276 Mosfellsbæ","outdoor",false],
+    website:"https://hvammsvik.com/",url:"https://www.west.is/is/thjonustur/hvammsvik-sjobod",checkedAt:"2027-01-01T05:30:39.752Z",digest:"9ea31998853222f7c643eb10c83471902a8a5d4148fadc201f47eb7a63b99768",
+    amenities:{relaxArea:"Sjóböðin í Hvammsvík, Hvalfirði samanstanda af átta misstórum og heitum laugum í fjöruborðinu, gufu og útisvæðum til slökunar."},
+    amenityGuidance:{relaxArea:"Vesturland lýsir sérstökum útisvæðum til slökunar í sjálfum sjóböðunum, ekki einkaveröndum gistihúsanna. Athugið dagsetningu og veður við bókun."},
+    visitLinkTitle:"Visit West Iceland – útisvæði til slökunar",visitProof:"gufu og útisvæðum til slökunar."},
+  // Only the historic swimming hall at Suðurgötu 5, not the separate
+  // sports centre at Austurvegi 4. Múlaþing independently confirms the
+  // pool's outdoor garden; Visit Austurland describes its intended use.
+  {sectionId:"is-sundholl-seydisfjardar",destination:["Sundhöll Seyðisfjarðar","","7400","Sundhöll Seyðisfjarðar","Suðurgötu 5, 710 Seyðisfjörður","mixed",false],
+    website:"https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod/crc32",
+    url:"https://www.east.is/en/service/seydisfjordur",checkedAt:"2027-01-01T05:23:51.689Z",digest:"56a1606e211f82f35ccb67aa0b66aa3eefecc231a304fdd6d536af1b5a366b1e",
+    amenities:{relaxArea:"You can walk out to a small garden to enjoy the sun and fresh air."},
+    amenityGuidance:{relaxArea:"Við sundhöllina er lítill útigarður til að njóta sólar og fersks lofts. Sveitarfélagið staðfestir að gengið sé út í garðinn; þetta er ekki sérstök innandyra hvíldardeild og notkun fer eftir veðri."},
+    visitLinkTitle:"Sundhöll Seyðisfjarðar – útigarður til hvíldar",visitProof:"You can walk out to a small garden to enjoy the sun and fresh air."},
   // The operator's newly published 2027 rate card explicitly excludes under-2s.
   // Its channel-specific rates differ from the general day-visit page, so
   // this rule makes no general public tariff or new opening-period claim.

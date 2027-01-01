@@ -1,3 +1,4 @@
+import {humlehoejTowerUrl,readHumlehoejTower,fredericiaTowerPhoto,readFredericiaTower} from "./danish-diving-photo-source.mjs";
 import {danishFoodCafeUrls,readDanishFoodCafe,dragoerCafeUrl,readDragoerCafe} from "./danish-food-cafe-source.mjs";
 import {hvidovreTariffUrl,readHvidovreTariff} from "./danish-hvidovre-tariff-source.mjs";
 import {bskSeasonUrl,readBskSeason} from "./danish-bsk-baby-source.mjs";
@@ -70,6 +71,8 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.compositeFrederiksberg)page.readDocument=readFrederiksbergLayout;
     if(rule.url===saebyTariffUrl&&rule.saebyPosters===true)page.readDocument=readSaebyTariff;
     if(rule.url===bskSeasonUrl&&rule.bskSeasonPoster===true)page.readDocument=readBskSeason;
+    if(rule.humlehoejTowerPhoto===true&&rule.url===humlehoejTowerUrl)page.readDocument=readHumlehoejTower;
+    if(rule.fredericiaTowerPhoto===true&&rule.url===fredericiaTowerPhoto)page.readDocument=readFredericiaTower;
     if(rule.dragoerCafe===true&&rule.url===dragoerCafeUrl)page.readDocument=readDragoerCafe;
     if(rule.foodCafeRegistration===true&&danishFoodCafeUrls.includes(rule.url))page.readDocument=readDanishFoodCafe;
     if(rule.url===vorbasseTariffUrl&&rule.vorbassePoster===true)page.readDocument=readVorbasseTariff;

@@ -133,8 +133,11 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         review.url==="https://hotelfjordgaarden.dk/da/events/soendagsro"&&
         review.digest==="f58cbbc96ca690b77f55d017591df5c3f6e8de6f11367fa89f96df1643edae5d"&&
         courseEnd==="2027-01-17"&&review.until==="2027-01-17T23:00:00Z"&&key==="classes";
+      const frisinnWitness=review.sectionId==="no-hetlandshallen"&&review.url==="https://www.frisinn.no/treningogkonkurranse"&&
+        review.digest==="9cd11dd93ee74eaaa45781a15ef56054af7e23db32a6b3739d9b6b4970259943"&&
+        courseEnd==="2027-01-31"&&review.until==="2027-01-31T23:00:00Z"&&key==="classes";
       if(!available||!proof||!["classes","babysim"].includes(key)||review.sectionId!==section.id||
-          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness)||
+          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness&&!frisinnWitness)||
           !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd)||!Number.isFinite(Date.parse(courseEnd))||
           !Number.isFinite(timestamp)||timestamp<Date.parse(review.checkedAt)||
           new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(timestamp))>courseEnd||

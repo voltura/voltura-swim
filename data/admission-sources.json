@@ -7526,6 +7526,19 @@
       }
     }
   ],
+  "medley-tinnerbacksbadet-utomhusbad": [
+    {
+      "url": "https://www.medley.se/tinnerbacksbadet/priser/",
+      "title": "Entré utebadet Tinnis – taxa januari–juli 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "medley-tinnerbacksbadet-utomhusbad",
+      "heading": "Entré utebadet Tinnis",
+      "requiredPriceRows": 5,
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-07-31"
+    }
+  ],
   "medley-tyreso-aquarena": [
     {
       "url": "https://www.medley.se/tyreso-aquarena/priser/",
@@ -9041,7 +9054,14 @@
   "risobadet": [
     {
       "url": "https://www.solleftea.se/uppleva--gora/fritid/bad#h-Entreavgifter",
-      "title": "Entréavgifter för Risöbadet"
+      "title": "Publicerade engångsavgifter – Risöbadet",
+      "format": "jan1CurrentPublicAdmission",
+      "currentPublicVenue": "risobadet",
+      "heading": "Engångsavgifter",
+      "requiredPriceRows": 7,
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "robertsfors-badhus": [
@@ -9679,6 +9699,17 @@
   "skultunabadet": [
     {
       "url": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",
+      "title": "Publicerade engångsavgifter – Skultunabadet",
+      "format": "jan1CurrentPublicAdmission",
+      "currentPublicVenue": "skultunabadet",
+      "heading": "Entréavgifter",
+      "requiredPriceRows": 2,
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
+    },
+    {
+      "url": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",
       "title": "Priser och badentré 2026",
       "selector": "main .sv-text-portlet-content:has(h3#h-Entreavgifter)",
       "heading": "Entréavgifter",
@@ -10303,6 +10334,15 @@
       "requiredPriceRows": 3
     }
   ],
+  "stodehuset-utebad": [
+    {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
+      "title": "Stödehuset – gemensam engångsentré, utomhus under sommarsäsongen",
+      "format": "commonSeasonalOutdoorDay",
+      "seasonalOutdoorVenue": "stodehuset-utebad",
+      "requiredPriceRows": 6
+    }
+  ],
   "stora-bla-tanumstrand": [
     {
       "url": "https://tanumstrand.se/storabla/#priser",
@@ -10434,6 +10474,17 @@
     {
       "url": "https://www.kalix.se/Uppleva/Strandangsbadet/Strandangsbadet/",
       "title": "Badkort och villkor för tillträde"
+    },
+    {
+      "url": "https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Idrottsanlaggningar-och-bad/Avgifter/",
+      "title": "Publicerad kommunal dagkortstaxa",
+      "format": "jan1CurrentPublicAdmission",
+      "currentPublicVenue": "strandangsbadet",
+      "heading": "Strandängsbadet",
+      "requiredPriceRows": 3,
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     },
     {
       "url": "https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Idrottsanlaggningar-och-bad/Avgifter/",
@@ -10915,6 +10966,19 @@
       "format": "wineryDaycation",
       "heading": "Winery Daycation",
       "requiredPriceRows": 1
+    }
+  ],
+  "tidanbadet": [
+    {
+      "url": "https://static.skovde.se/siteassets/kommun-och-politik/taxor-avgifter-och-styrande-dokument/taxor-och-avgifter/taxor-och-avgifter-for-fritidsverksamhet.pdf#page=12",
+      "title": "Kommunens beslutade enkelentré (gällande taxa)",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "tidanbadet",
+      "heading": "Tidanbadet, enkelentré",
+      "requiredPriceRows": 2,
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "tibro-badhus": [
@@ -11480,6 +11544,17 @@
       "lineBreakRows": true,
       "validTo": "2026-12-31",
       "priceRows": "^(?:Vuxen|Pensionär|Skolungdom|Barn)"
+    },
+    {
+      "url": "https://www.karlshamn.se/wp-content/uploads/5.22-Avgifter-for-Vaggabadet-2024-12-09.pdf#page=2",
+      "title": "Kommunens beslutade enkelentré (gällande taxa)",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "vaggabadet",
+      "heading": "Väggabadet, allmänhetens bad",
+      "requiredPriceRows": 4,
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "vaggeryds-simhall": [

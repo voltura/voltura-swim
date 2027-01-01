@@ -137,8 +137,18 @@ test("Danish destination guides require a reviewed site, explicit tower or platf
     section.address = "Unrelated site 7";
     assert.equal(planned(), false);
     if (review.amenities?.divingTower) {
-      assert.match(review.amenities.divingTower, /spring(?:s?platform|s?tårn)/i);
-      assert.doesNotMatch(review.amenities.divingTower, /vippe/i);
+      if(review.humlehoejTowerPhoto===true||review.fredericiaTowerPhoto===true) {
+        // These exact two venue-specific photo readers independently verify
+        // attribution and a fixed platform, not the ambiguous textual label.
+        assert.ok(["dk-humlehoej-svoemmehal","dk-fredericia-idraetscenter"].includes(section.id));
+        assert.match(review.amenities.divingTower,/fast(?:e)? .*platform|fast(?:e)? .*tårn.*platform/i);
+        section.address=review.destination[4];
+        const route=nordicReviewedArticles("dk",facility,at,true).find(p=>p.rules.includes(review));
+        assert.equal(typeof route?.readDocument,"function");
+      }else{
+        assert.match(review.amenities.divingTower, /spring(?:s?platform|s?tårn)/i);
+        assert.doesNotMatch(review.amenities.divingTower, /vippe/i);
+      }
     }
   }
   for (const [field, expected, pattern] of [

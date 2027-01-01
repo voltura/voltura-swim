@@ -2,7 +2,14 @@ import {load} from "cheerio";
 import {normal} from "./stockholm.mjs";
 const uggleVenue="https://www.ugglebadet.se/bad/";
 const horbyVenue="https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/";
+const stodeVenue="https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset";
+const stodeDirectory="https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhuspooler";
 const specs={
+  "stodehuset-utebad":{
+    facility:"stodehuset",venue:stodeDirectory,url:stodeVenue,name:"Stödehuset",
+    rows:["Barn under 4 år","4–19 år","Student och pensionär","Vuxen","En vuxen med egna barn (barn upp till och med 19 år)","Två vuxna med egna barn (barn upp till och med 19 år)"],
+    terms:["Stödehusets publicerade gemensamma badentré. Kommunens utebadslista länkar till denna anläggningssida, som även beskriver utomhusbadet sommartid. Ingen separat utebadstaxa anges; kontrollera pris och öppettider inför sommarsäsongen."],
+  },
   "ugglebadet-utomhus":{
     facility:"ugglebadet",venue:uggleVenue,url:"https://www.ugglebadet.se/priser/",name:"Ugglebadet",
     proof:["På Ugglebadet har vi öppet i två olika säsonger, ute och inhomhussäsong.","Under sommaren öppnar vi utomhusbadet med fler och större bassänger."],
@@ -25,6 +32,23 @@ export async function collectCommonSeasonalOutdoorAdmission(rule,read){
   const s=specs[rule.seasonalOutdoorVenue];
   if(!s||rule.url!==s.url||rule.format!=="commonSeasonalOutdoorDay"||rule.requiredPriceRows!==s.rows.length)throw Error("Unexpected common outdoor admission rule");
   const [a,b]=await Promise.all([s.url,s.venue].map(async u=>load(await read(u))));
+  if(s.facility==="stodehuset"){
+    const listed=named(b,"h2","Stödehuset"), link=listed.next("p").find("a");
+    const day=named(a,"#h-Enkelbiljett","Enkelbiljett"), rows=day.next("ul").children("li").toArray().map(e=>normal(a(e).text()));
+    if(!canonicalAt(a,s.url)||!canonicalAt(b,s.venue)||named(b,"h1","Utomhuspooler").length!==1||
+      listed.length!==1||link.length!==1||normal(link.text())!=="Stödehuset"||new URL(link.attr("href"),s.venue).href!==s.url||
+      named(a,"h1","Stödehuset").length!==1||
+      named(a,"p","På Stödehuset finns inomhusbad, uthyrningslokal, gym, golf- och skyttesimulator, kafé samt fritidsgård. Sommartid finns även en utomhusbassäng och en barnplask.").length!==1||
+      named(a,"h3","Bad").length<1||day.length!==1||rows.length!==7||rows[1]!=="Pensionärssim vissa dagar: gratis")throw Error("Missing named Stödehuset common bath scope");
+    const prices=s.rows.map(label=>{
+      const match=rows.filter(row=>row.startsWith(label+": "));
+      if(match.length!==1)throw Error("Missing Stödehuset day fare");
+      const price=match[0].slice(label.length+2).replace(/[.]$/,"");
+      if(!/^(?:gratis|\d+ kronor)$/u.test(price))throw Error("Unexpected Stödehuset day fare");
+      return label+" – "+price.replace(" kronor"," kr");
+    });
+    return {prices,terms:[...s.terms]};
+  }
   if(!canonicalAt(a,s.url)||!canonicalAt(b,s.venue)||!s.proof.every(p=>normal(b("body").text()).includes(p))||
     !b("a[href]").toArray().some(e=>{try{return new URL(b(e).attr("href"),s.venue).href===s.url}catch{return false}}))throw Error("Missing named common bath seasonal scope");
   let table;
