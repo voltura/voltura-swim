@@ -1,0 +1,41 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {nordicVisitorReviews,recordNordicVisitorFacts} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {isNordicReviewDestination} from "../scripts/nordic-review-destination.mjs";
+import {reviewedArticleFingerprint} from "../scripts/nordic-review-article-source.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const id="no-tropicana-badeland",url="https://pers.no/praktisk-info/bevegelseshemmede/",rule=nordicVisitorReviews.get(id).find(r=>r.url===url);
+const at="2027-01-01T09:10:00Z",seed=()=>structuredClone(catalogue.facilities.find(f=>f.id===id));
+test("Tropicana records only precise wave-pool access adaptations and rejects wrong destination",()=>{
+  const f=seed(),s=f.sections[0],before=structuredClone(s);
+  assert.ok(isNordicReviewDestination("no",f,s,{facility:seed(),section:seed().sections[0]},rule,at));
+  assert.ok(nordicReviewedArticles("no",f,at,true).some(p=>p.rules.includes(rule)));
+  assert.ok(recordNordicVisitorFacts(s,rule,{url,checkedAt:rule.checkedAt}));
+  assert.equal(s.amenities.accessible.available,true);
+  assert.match(s.amenities.accessible.guidance,/baderullestol til bruk i bølgebassenget/u);
+  assert.match(s.amenities.accessible.guidance,/Bassengheis.*ikke bekreftet/u);
+  before.amenities.accessible=structuredClone(s.amenities.accessible);assert.deepEqual(s,before);
+  s.address="Ukjent adresse";assert.ok(!isNordicReviewDestination("no",f,s,{facility:seed(),section:seed().sections[0]},rule,at));
+});
+if(process.env.VOLTURA_NORWAY_SNAPSHOT)test("Actual Tropicana missing accessibility gains precise adaptations without changing other facts",()=>{
+  const c=JSON.parse(readFileSync(process.env.VOLTURA_NORWAY_SNAPSHOT,"utf8")),f=c.facilities.find(f=>f.id===id),s=f.sections[0],before=structuredClone(s);
+  assert.ok(s.amenities.accessible?.available==null);
+  assert.ok(isNordicReviewDestination("no",f,s,{facility:seed(),section:seed().sections[0]},rule,at));
+  assert.ok(recordNordicVisitorFacts(s,rule,{url,checkedAt:rule.checkedAt}));
+  before.amenities.accessible=structuredClone(s.amenities.accessible);assert.deepEqual(s,before);
+  validateMarketCatalogue("no",c,true);
+});
+if(process.env.VOLTURA_LIVE_NORWAY)test("Live hotel operator and local tourism office confirm only exact accessibility adaptations",async()=>{
+  const r=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(10000)});assert.equal(r.status,200);assert.equal(r.url,url);
+  const html=await r.text(),article=reviewedArticleFingerprint(html,url);
+  assert.equal(article.digest,rule.digest);assert.ok(article.text.includes(rule.amenities.accessible));
+  const local="https://www.golinfo.no/tjenester-og-aktiviteter-med-universell-utforming/";
+  const c=await fetch(local,{redirect:"error",signal:AbortSignal.timeout(10000)});assert.equal(c.status,200);assert.equal(c.url,local);
+  assert.match(reviewedArticleFingerprint(await c.text(),local).text,/Tilgang til Tropicana Badeland med rullestol HC garderobe og toalett i Tropicana Badeland/u);
+  const f=seed(),s=f.sections[0],page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));
+  assert.throws(()=>applyNordicReviewedArticle(page,s,html.replace("Tropicana er tilgjengelig","Tropicana er utilgjengelig"),at));
+  applyNordicReviewedArticle(page,s,html,at);assert.equal(s.amenities.accessible.available,true);
+});

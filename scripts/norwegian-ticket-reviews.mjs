@@ -1,3 +1,4 @@
+import {tysvertunetTicketUrl} from "./norwegian-tysvertunet-access.mjs";
 import {sorengaAdmissionUrl,sorengaWebsite,sorengaAdmissionProofs} from "./norwegian-sorenga-admission.mjs";
 import {venneslaTariffUrl,venneslaTariffProofs} from "./norwegian-vennesla-tariff.mjs";
 import {hotelNorgeWebsite,hotelNorgeAdmissionUrl,hotelNorgeAdmissionProofs} from "./norwegian-hotel-norge-admission.mjs";
@@ -10,6 +11,18 @@ import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  // Current published period-pass table only. Ordinary single admission
+  // requires choosing a specific booking time and is not published here.
+  {sectionId:"no-tysvaertunet-badeanlegg",website:"https://www.tysvertunet.kulturhus.no/bad",
+    destination:["Tysværtunet Badeanlegg","Tysværtunet Badeanlegg","1146","Tysværtunet Badeanlegg","Aksdalsvegen 157, 5570 Aksdal","indoor",true],
+    url:tysvertunetTicketUrl,checkedAt:"2027-01-01T08:47:00.000Z",
+    digest:"400c0de6f9298bfdd71b7fd567e7a18389a50f33cc313164f71fab2ac6dbdb7b",
+    proofs:["Klippekort (13 badinger for prisen av 10) Voksen kr 1200,- Barn/Honnør kr 800,- Klippekort må kjøpes i billettluken i badeanlegget.",
+      "Årskort Voksen kr 3700,- Barn/Honnør kr 2500,- Årskort må kjøpes i billettluken i badeanlegget."],
+    offer:{title:"Publiserte klippe- og årskort",scope:"Kun klippekort og årskort kjøpt i badeanleggets billettluke",
+      prices:["13 klipp – voksen 1 200 kr, barn/honnør 800 kr","Årskort – voksen 3 700 kr, barn/honnør 2 500 kr"],
+      terms:["Badeanlegget publiserer disse periodekortprisene uten eget årstall. Ordinær enkeltbillett og aldersgrenser må avklares ved valgt badetid.","Badet krever nettbestilling før ankomst. Ved kontant betaling av billetter i kassen oppgis serviceavgift 4 kr per billett; ingen slik avgift for periodekort er bekreftet."]}},
+
   // Exact current free public sea bath, with operator identity confirmed.
   // Regional VisitOSLO guide (updated 24 Nov 2026) and Strawberry's
   // named bathing listing independently corroborate free admission.

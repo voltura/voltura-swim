@@ -1,3 +1,5 @@
+import { kalkGroupRoute } from "./swedish-kalk-group-training.mjs";
+import { existingWaterProvenanceRoute } from "./swedish-existing-water-provenance.mjs";
 import { daftoMainGeometryRoute } from "./swedish-dafto-main-geometry.mjs";
 import { partialOutdoorGeometryRoute } from "./swedish-partial-outdoor-geometry.mjs";
 import { mossebergWaterRoute, snackvikenWaterRoute, snackvikenWaterReviewBy } from "./swedish-dated-spa-water.mjs";
@@ -66,6 +68,10 @@ export async function collectionRoutes(catalogue, now, refresh) {
       if(partialOutdoor)plan(s.id,"dimensions","partialOutdoorCompletedGeometry",partialOutdoor);
       const daftoMain=daftoMainGeometryRoute(f,s);
       if(daftoMain)plan(s.id,"dimensions","daftoCompletedMainGeometry",daftoMain);
+      const kalkGroup=kalkGroupRoute(f,s);
+      if(kalkGroup)plan(s.id,"filters","kalkSeparateGroupTraining",kalkGroup,["classes"]);
+      const existingWater=existingWaterProvenanceRoute(f,s);
+      if(existingWater)plan(s.id,"temperature","verifiedExistingPoolWater",existingWater);
       const vitaWater=vitaNetworkWaterRoute(f,s);
       if(vitaWater)plan(s.id,"temperature","vitaNetworkWater",vitaWater);
       const snackvikenWater=snackvikenWaterRoute(f,s,today);

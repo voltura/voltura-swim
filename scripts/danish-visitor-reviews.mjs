@@ -1,6 +1,62 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    // Official operator describes its dedicated baby/family lounge and the
+    // 2025 users' council minutes records floor maintenance there. Activities
+    // page confirms a quiet sitting place with babies and own food:
+    // https://gsh.dk/gaester/aktiviteter 2027-01-01T08:58:16.057Z
+    // digest c9a7d3ec4f5ea63dc451bfdc49663498604df9b0d7ce3dbdda7f50bae8b05539.
+    sectionId:"dk-greve-svoemmehal",website:"https://gsh.dk/",
+    destination:["Greve Svømmehal","","253","Greve Svømmehal","Jørgen Bachs Plads 1, 2670 Greve","indoor",false],
+    url:"https://gsh.dk/om-os/greve-svoemmehal",checkedAt:"2027-01-01T08:58:15.696Z",
+    digest:"56241396e76e508bb846496251991156edb9c022f4ff36cbca8ac0427d0ea50e",
+    amenities:{relaxArea:"baby lounge hvor I kan spise medbragt mad, lege og hygge jer."},
+    amenityGuidance:{relaxArea:"Greve Svømmehal har en babylounge i forhallen til rolige pauser for babyer og deres familier. Her kan man sidde med sit barn, spise medbragt mad og benytte mikroovn. Det er et familieopholdsrum, ikke en dokumenteret almindelig voksenspa, wellnesslounge eller café med salg."},
+  },
+  // Current municipal Sunflower programme explicitly names both swimming
+  // halls as free issue locations. Launch statement confirms staff training:
+  // https://www.taarnby.dk/nyheder/2024/solsikkesnoren/
+  // 2027-01-01T08:54:33.280Z digest 2c09fa50629bd49d0fd96c0d1ea147a2af18724277e008675756ac4103b67383.
+  // This is hidden-disability support, not mobility/physical pool access.
+  ...[
+    ["dk-kastrup-svoemmehal","Kastrup Svømmehal","Røllikevej 4, 2770 Kastrup","kastrup-svommehal"],
+    ["dk-vestamager-svoemmehal","Vestamager Svømmehal","Ugandavej 91, 2770 Kastrup","vestamager-svommehal"],
+  ].map(([sectionId,name,address,slug])=>({
+    sectionId,website:"https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/"+slug+"/",
+    destination:[name,"Tårnby Kommune","185",name,address,"indoor",false],
+    url:"https://www.taarnby.dk/kultur-og-fritid/kultur-og-oplevelser/solsikkeprogrammet/",checkedAt:"2027-01-01T08:54:33.225Z",
+    digest:"ac74b38522ff0950c8daa30ea667a30319b564559e5f1cf3217a136ba8c8ab46",
+    amenities:{accessible:"Solsikkesnoren udleveres gratis på følgende steder: Tårnby Rådhus/Borgerservice Tårnby Hovedbibliotek Vestamager Bibliotek Kastrupgårdsamlingen Kulturhuset Kastrup Bio Kulturzonen Kastrup Skøjtehal Kastrup Svømmehal Amagerhallen Travbanehallen Tårnby Stadion Vestamager Idrætsanlæg Vestamager Svømmehal"},
+    amenityGuidance:{accessible:name+" deltager i Tårnby Kommunes Solsikkeprogram for personer med usynlige handicap. Gratis Solsikkesnor udleveres på stedet uden spørgsmål; kommunens program omfatter træning af medarbejderne i forståelse og hensyn. Snoren kan frivilligt signalere behov for ekstra tid, tålmodighed eller hjælp. Dette er ikke dokumentation for niveaufri adgang, kørestolsfaciliteter eller hjælp i vandet."},
+  })),
+  {
+    // Official island destination listing was updated for the 2025 reopening.
+    // 2026 magazine guide describes that reopening and labels its sun terrace:
+    // https://cdnc.heyzine.com/files/uploaded/5bcf91bc1252ed21469cc7158f0afd005299455b.pdf#page=48
+    // Current operator corroborates existing outdoor spa, not a particular seat:
+    // https://saltkur.dk/ 2027-01-01 digest 62e3afd026ca0ec3fed6f87e3e28c7e01603463e2429d19da1b9a8e07723b5a4
+    sectionId:"dk-laeso",website:"https://saltkur.dk/booking/",
+    destination:["Læsø Kur","Læsø Kur","825","Læsø Kur","Vesterø Havnegade 28, 9940 Læsø","mixed",false],
+    url:"https://www.visitdenmark.dk/danmark/explore/laesoe-kur-gdk598424",checkedAt:"2027-01-01T08:42:10.838Z",
+    digest:"733eb9a3cf78fbc32e85460b6e6d44cf6c3df30439e4aaabd96cd74dd5d37e72",
+    amenities:{relaxArea:"Faciliteter Sauna Pool Afslapningsområde Find vej Vesterø Havnegade 28 9940 Læsø"},
+    amenityGuidance:{relaxArea:"Læsøs officielle turistinformation angiver et afslapningsområde ved Læsø Kur efter genåbningen i 2025; den lokale guide beskriver en solterrasse ved spaen. Operatøren bekræfter udendørs spa. Kurbadet er vinterlukket; se sæsonåbning og spørg om adgang til de enkelte områder. Ingen garanti for bestemt solseng."},
+  },
+  {
+    // Official local destination accessibility guide, independently scoped by
+    // the same editor's venue/address listing and the operator's day entry.
+    // https://www.visitdenmark.dk/danmark/explore/tangsoe-motionscenter-og-sundhedscenter-gdk606587
+    // 2027-01-01 digest 573dec456e72e8fa51963982e1e5b74ce7685f1978aaad2318f83b17b0fc79d5
+    // https://tangsoecentret.dk/svoemmehal/
+    // 2027-01-01 digest 995e9332971da5a2e2cb709794809c077444ca920f572480a6e09df2fd14db66
+    sectionId:"dk-tangsoe-idraetscenter-svoemmehal",website:"https://tangsoecentret.dk/aabningstider/",
+    destination:["Tangsø Idrætscenter Svømmehal","Tangsø Idrætscenter","665","Tangsø Idrætscenter Svømmehal","Solvangen 15, 7660 Bækmarksbro","indoor",false],
+    url:"https://www.visitnordvestkysten.dk/nordvestkysten/inspiration/handicapvenlig/handicapvenlige-udflugtsmaal-i-lemvig-og-omegn",checkedAt:"2027-01-01T08:40:54.411Z",
+    digest:"5dd86979b1ef1764bd8ef16e61dae0ce6e13dfa664fd1552cd13f545ad7f0c01",
+    amenities:{accessible:"Centeret har niveaufri adgang, handicapvenlige toiletter og loftlift i svømmehallen."},
+    amenityGuidance:{accessible:"VisitNordvestkystens guide til Lemvig og omegn oplyser, at Tangsø Centret har niveaufri adgang, handicapvenlige toiletter og loftlift i svømmehallen. Kontakt Tangsø Idrætscenter inden besøget om liftens aktuelle tilgængelighed, betjening og adgang til det ønskede bassin; ingen garanti for adgang til alle bassiner."},
+  },
+  {
     // Exact day-visitor badeland operator's accessibility FAQ, explicitly
     // distinguishes alternative entrance and adapted bathroom from changing
     // rooms which are not optimally arranged for wheelchair users.

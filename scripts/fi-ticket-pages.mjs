@@ -1,3 +1,4 @@
+import { espooLakeWaterTickets } from "./fi-espoo-lake-water-tickets.mjs";
 import { admissionVisible } from "../src/model.ts";
 import { validFinnishOfferShape as validOfferShape } from "./fi-admission-shape.mjs";
 import { isDeepStrictEqual } from "node:util";
@@ -77,7 +78,7 @@ const tampere2027Ids=new Set(tampere2027IndoorTickets.map(item=>item.section));
 // The previous tariffs were current until the new edition was actually
 // reviewed; preserve all historical object identities and slots.
 const tamperePredecessors=new Set(finnishTicketTables.filter(item=>tampere2027Ids.has(item.section)));
-const reviews = [...finnishTicketReviews, ...finnishTicketTables, ...ronolaYogaTickets, ...pirttikylaFreeTickets, narvijokiVoluntaryTicket, niskalampiJan2EventTicket, ...scandicPublicVouchers, ...liveChecks];
+const reviews = [...espooLakeWaterTickets, ...finnishTicketReviews, ...finnishTicketTables, ...ronolaYogaTickets, ...pirttikylaFreeTickets, narvijokiVoluntaryTicket, niskalampiJan2EventTicket, ...scandicPublicVouchers, ...liveChecks];
 export function finnishTicketRuleOfferSchemaFailures() {
   const failures = [];
   for (const item of reviews) {
@@ -106,7 +107,8 @@ const current = (item, checkedAt) => Date.parse(checkedAt) >= Date.parse(item.ch
 function matchesSection(item, section) {
   return section?.id === item.section && section.website === item.website && section.environment === item.environment &&
     section.name === item.name && (section.address ?? null) === item.address &&
-    Boolean(section.reservationOnly) === Boolean(item.reservationOnly);
+    Boolean(section.reservationOnly) === Boolean(item.reservationOnly) &&
+    (!item.matchesExactSection || item.matchesExactSection(section));
 }
 
 export function finnishTicketPages(market, facility, checkedAt, planning = false) {

@@ -1,3 +1,4 @@
+import {espooLakeWaterUrl,oittaaWaterOffer,oittaaMembershipOffer} from "./fi-espoo-lake-water-tickets.mjs";
 import { load } from "cheerio";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 
@@ -36,11 +37,9 @@ export const localTicketOffers=[
   {
     section:"fi-oittaan-talviuintipaikka-espoo",owner:"Oittaan talviuintipaikka",operator:"Espoon kaupunki",code:"049",
     name:"Oittaan talviuintipaikka",website:oittaaSeed,address:"Kunnarlantie 33-39, 02740 Espoo",environment:"outdoor",
-    url:membership,checkedAt,from:"2027-01-01",through:"2027-12-31",read:readOittaa,initialAdmission:[],offers:[],
+    url:membership,checkedAt,from:"2027-01-01",through:"2027-12-31",read:readOittaa,initialAdmission:[],offers:[oittaaMembershipOffer],
+    supplementalAdmission:{url:espooLakeWaterUrl,offers:[oittaaWaterOffer]},
     verify(proof,checked){return proof?.checkedAt===checked&&proof.fees===membershipProof&&proof.city===oittaaProof;},
-    updated:[{title:"Oittaan Uppo-Nallet ry – jäsenmaksut 2027",scope:"Seuran uimakoppien käyttö, ei uinnin eikä ravintolan saunan pääsymaksu",
-      prices:["Henkilöjäsen 43 €","Perhejäsenyys 67 €","Rinnakkaisjäsenyys 32 €","Nuoriso- ja opiskelijajäsenyys 22 €","Uusille jäsenille liittymismaksu 25 €"],
-      terms:["Liity Suomen Ladun kautta ja pyydä seuralta pukukopin ovikoodi. Saunamaksut eivät sisälly jäsenmaksuun.",
-        "Kaupungin meriuimarantojen talviuintiranneke ei ole ilmoitettu tähän pukutilaan."]}],
+    updated:[oittaaMembershipOffer],
   },
 ];

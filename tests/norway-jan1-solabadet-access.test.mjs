@@ -1,0 +1,47 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {readFileSync} from "node:fs";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {solabadetAccessUrl,solabadetRampPhoto,verifySolabadetRampPages,readSolabadetRamp} from "../scripts/norwegian-solabadet-access.mjs";
+import {nordicVisitorReviews,recordNordicVisitorFacts} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {isNordicReviewDestination} from "../scripts/nordic-review-destination.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const id="no-solabadet",rule=nordicVisitorReviews.get(id).find(r=>r.url===solabadetAccessUrl);
+const at="2027-01-01T09:10:00Z",seed=()=>structuredClone(catalogue.facilities.find(f=>f.id===id));
+const photo=`<html><head><title>Solabadet photographs</title><link rel="canonical" href="${solabadetAccessUrl}"></head><body><main><h1>Solabadet · Sola, Rogaland</h1><p>Architecture and interior photography of Solabadet. A new three-pool public swimming facility designed by NUNO Arkitektur, documented for MicroShade A/S</p><p>Project: Solabadet Location: Sola, Rogaland, Norway Type: Public swimming facility (competition, training and therapy pools) Photographed for: MicroShade A/S</p><figure class="gallery-grid-item"><img src="${solabadetRampPhoto}" data-src="${solabadetRampPhoto}" alt="Solabad_Microshade-alexcoppo-hi_res-0013_1600px.webp"></figure></main></body></html>`;
+const municipal='<html><head><title>Solabadet - Sola kommune</title></head><body><main><p>Besøksadresse Kornbergvegen 24, 4055</p><p>Billetter kjøpes i resepsjonen.</p></main></body></html>';
+const opened='<html><head><title>Solabadet offisielt opna - Sola kommune</title></head><body><main><p>Endeleg kunne vi erklære flotte Solabadet for opna.</p></main></body></html>';
+test("Solabadet photo must be present in exact identified completed venue gallery",()=>{
+  verifySolabadetRampPages(photo,municipal,opened);
+  verifySolabadetRampPages(photo.replace("<head>","<head><base href=\"\">"),municipal,opened);
+  assert.throws(()=>verifySolabadetRampPages(photo.replace("<head>","<head><base href=\"https://example.invalid\">"),municipal,opened));
+  assert.throws(()=>verifySolabadetRampPages(photo.replace('<figure','<figure hidden'),municipal,opened));
+  assert.throws(()=>verifySolabadetRampPages(photo.replace('data-src="','data-other="'),municipal,opened));
+  assert.throws(()=>verifySolabadetRampPages(photo,municipal.replace('Kornbergvegen 24','Kornbergvegen 42'),opened));
+  assert.throws(()=>verifySolabadetRampPages(photo,municipal,opened.replace('opna.','planlagt.')));
+  const f=seed(),s=f.sections[0],before=structuredClone(s);
+  assert.ok(isNordicReviewDestination("no",f,s,{facility:seed(),section:seed().sections[0]},rule,at));
+  const page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));assert.equal(page.readDocument,readSolabadetRamp);
+  assert.throws(()=>applyNordicReviewedArticle(page,s,Buffer.from("other photo"),at));
+  assert.ok(recordNordicVisitorFacts(s,rule,{url:rule.url,checkedAt:rule.checkedAt}));
+  assert.equal(s.amenities.accessible.available,true);
+  assert.match(s.amenities.accessible.guidance,/ett av bassengene/u);
+  assert.match(s.amenities.accessible.guidance,/rullestolutstyr.*ikke dokumentert/u);
+  before.amenities.accessible=structuredClone(s.amenities.accessible);assert.deepEqual(s,before);
+  s.address="Ukjent adresse";assert.ok(!isNordicReviewDestination("no",f,s,{facility:seed(),section:seed().sections[0]},rule,at));
+});
+if(process.env.VOLTURA_NORWAY_SNAPSHOT)test("Actual Solabadet gains precise visible ramp, not unrelated facts",()=>{
+  const c=JSON.parse(readFileSync(process.env.VOLTURA_NORWAY_SNAPSHOT,"utf8")),f=c.facilities.find(f=>f.id===id),s=f.sections[0],before=structuredClone(s);
+  assert.ok(s.amenities.accessible?.available==null);
+  assert.ok(isNordicReviewDestination("no",f,s,{facility:seed(),section:seed().sections[0]},rule,at));
+  assert.ok(recordNordicVisitorFacts(s,rule,{url:rule.url,checkedAt:rule.checkedAt}));
+  before.amenities.accessible=structuredClone(s.amenities.accessible);assert.deepEqual(s,before);
+  validateMarketCatalogue("no",c,true);
+});
+if(process.env.VOLTURA_LIVE_NORWAY)test("Live completed Solabadet ramp photo and municipal venue match exactly",async()=>{
+  const bytes=await readSolabadetRamp(rule.url);assert.equal(createHash("sha256").update(bytes).digest("hex"),rule.digest);
+  const f=seed(),s=f.sections[0],page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));
+  applyNordicReviewedArticle(page,s,bytes,at);assert.equal(s.amenities.accessible.available,true);
+});

@@ -543,6 +543,12 @@ for (const catalogue of [denmark, norway, iceland]) {
           if(id==="dk-landal-ronbjerg"&&rule.url==="https://www.landal.dk/tema/badeland/badeland-danmark")
             section.sources.poolMeasurements={url:"https://www.landal.dk/park/ronbjerg/dagsgaester/boernefoedselsdag",checkedAt:"2026-12-11T04:04:00.000Z"};
           else delete section.sources.poolMeasurements;
+        } else if (rule.greatNorthernGeometry) {
+          assert.equal(id,"dk-great-northern");
+          const source={url:"https://greatnorthern.dk/en/spa/aqua-spa/",checkedAt:"2026-12-30T04:21:56.199Z"};
+          section.pools=[["Infinity Pool",32],["Isbad",6],["Varmt bad",40]].map(([name,value])=>({name,kind:"leisure",temperature:[value,value],temperatureSource:source}));
+          section.sources.poolMeasurements=source;
+          delete section.poolCount;
         } else if (rule.jesperhusGeometry) {
           assert.equal(id,"dk-jesperhus");
           const source={url:"https://www.jesperhus.dk/aktiviteter/feriecenter/badeland/",checkedAt:"2026-12-30T06:03:49.266Z"};

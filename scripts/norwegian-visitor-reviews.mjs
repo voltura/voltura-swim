@@ -1,8 +1,49 @@
+import {solabadetAccessUrl,solabadetRampDigest} from "./norwegian-solabadet-access.mjs";
+import {lustrabadetAccessUrl,lustrabadetAccessProof} from "./norwegian-lustrabadet-access.mjs";
+import {tysvertunetAccessUrl,tysvertunetAccessProof} from "./norwegian-tysvertunet-access.mjs";
 import {bagnGymUrl,bagnClassesUrl,bagnGymProof,bagnClassesProof} from "./norwegian-sor-aurdal-visitor-source.mjs";
 import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // The completed venue photograph shows an in-water ramp with paired
+  // rails; city opening notice confirms the same public facility.
+  {sectionId:"no-solabadet",website:"https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/solabadet/",
+    destination:["Solabadet","Sola kommune","1124","Solabadet","Kornbergvegen 24, 4055 Sola","indoor",false],
+    url:solabadetAccessUrl,checkedAt:"2027-01-01T09:02:00.000Z",
+    digest:solabadetRampDigest,solabadetRamp:true,
+    amenities:{accessible:"Ferdigstilt Solabadet: dokumentasjonsfoto viser en nedadgående rampe med håndløpere på begge sider ut i ett basseng."},
+    amenityGuidance:{accessible:"Dokumentasjonsfoto av ferdigstilt Solabadet viser rampe med håndløpere på begge sider ned i ett av bassengene. Ikke bekreftet for alle bassengene; bassengheis, rullestolutstyr og selvstendig forflytning er ikke dokumentert. Avklar aktuell bruk og hjelp med Solabadet før besøk."}},
+
+  // The hotel operator describes actual adaptations specific to Tropicana,
+  // corroborated by Visit Gol's dedicated accessibility directory.
+  {sectionId:"no-tropicana-badeland",website:"https://pers.no/tropicana-badeland/",
+    destination:["Tropicana Badeland","Tropicana Badeland","3324","Tropicana Badeland","Dalevegen 1, 3550 Gol","indoor",false],
+    url:"https://pers.no/praktisk-info/bevegelseshemmede/",checkedAt:"2027-01-01T08:59:00.000Z",
+    digest:"a6b74dc4e3013dfa98c66306fe0e8722b77747861e250c89b7078fa574f7a1e9",
+    amenities:{accessible:"Tropicana er tilgjengelig fra Palmehagen og ut i bølgebassenget. Eget bad med dusj/wc samt baderullestol for bruk i bølgebassenget."},
+    amenityGuidance:{accessible:"Pers Hotell oppgir tilrettelagt adkomst fra Palmehagen mot bølgebassenget, eget bad med dusj/WC og baderullestol til bruk i bølgebassenget. Visit Gol oppgir egen tilrettelagt garderobe og WC. Bassengheis og selvstendig forflytning ned i vannet er ikke bekreftet; avklar behov med badelandet."}},
+
+  // The regional authority describes actual family/wheelchair adaptations
+  // in both multi-use changing rooms. The operator confirms the same two
+  // multi-use shower rooms and current venue phone/address directly.
+  {sectionId:"no-lustrabadet",website:"https://www.lustrabadet.no/",
+    destination:["Lustrabadet","Lustrabadet","4644","Lustrabadet","Rådhusvegen 7B, 6868 Gaupne","indoor",false],
+    url:lustrabadetAccessUrl,checkedAt:"2027-01-01T08:51:00.000Z",
+    lustrabadetAccess:true,digest:"856f3ba85ac6509f5c94885b9abed802528cf3a900f3dfff4aef6720302f0f11",
+    amenities:{accessible:lustrabadetAccessProof},
+    amenityGuidance:{accessible:"To fleirbruksgarderobar er tilpassa rullestolbrukarar og familiar. Reiselivsopplysningane oppgir stellebord med polstring, hev/senk og sidegrind i begge, samt dusjstol og rullestol. Lustrabadet stadfestar at dei to garderobane har dusjar. Heis eller rampe ned i sjølve bassenga er ikkje stadfesta; avklar behov for hjelp med Lustrabadet."}},
+
+  // Destination Haugesund & Haugalandet's exact listed bathing facility
+  // has an adapted changing room. Confirm current operator venue and access
+  // independently; do not infer a hoist, ramp or unrestricted pool access.
+  {sectionId:"no-tysvaertunet-badeanlegg",website:"https://www.tysvertunet.kulturhus.no/bad",
+    destination:["Tysværtunet Badeanlegg","Tysværtunet Badeanlegg","1146","Tysværtunet Badeanlegg","Aksdalsvegen 157, 5570 Aksdal","indoor",true],
+    url:tysvertunetAccessUrl,checkedAt:"2027-01-01T08:47:00.000Z",
+    tysvertunetAccess:true,digest:"cf712f4873d9b457d2df5326488a0da4d825c9802ef827f443eb16460baa5a7c",
+    amenities:{accessible:tysvertunetAccessProof},
+    amenityGuidance:{accessible:"Den regionale reiselivsinformasjonen oppgir egen tilrettelagt garderobe i Tysværtunet Badeanlegg. Kulturhuset oppgir rullestoladgang til lokalene; bassengheis, rampe ned i vannet og andre individuelle behov er ikke bekreftet. Avklar med badeanlegget før besøk."}},
+
 
   // Scope is a physical in-water accessibility ramp (not general building
   // access), installed and reported by the pool supplier for this school.

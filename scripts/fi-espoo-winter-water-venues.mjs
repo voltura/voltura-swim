@@ -53,6 +53,19 @@ function hasVenueLink(html,spec){
   const sort=rows=>rows.map(row=>JSON.stringify(row)).sort();
   return same(sort(observed),sort(expected))&&observed.some(a=>a[0]===url(spec)&&a[1]===spec.name);
 }
+// City-wide free water access is explicit and the exact venue must occur
+// within the current public, user-expandable directory. Changing-room and
+// sauna tariffs are separate and do not establish a water admission fee.
+export function espooWinterWaterAdmissionProof(html,spec,proof=directoryProof){
+  try{
+    const article=saunaDocument(html);
+    return article.digest===proof&&article.title==="Talviuintipaikat | Espoon kaupunki"&&
+      article.text.includes("Espoossa on 11 talviuintipaikkaa. Kaikki talviuintipaikat ovat vapaassa käytössä.")&&
+      article.text.includes("Pukukoppien käytöstä vastaavat joko Espoon kaupunki tai talviuintiseurat ja -yhdistykset.")&&
+      article.text.includes("Muutamissa talviuintipaikoissa on maksulliset yksityisten yritysten ylläpitämät saunat.")&&
+      article.text.includes("Talviuintikausi on käynnissä 1.9.-31.5.")&&hasVenueLink(html,spec);
+  }catch{return false;}
+}
 function changingNote(spec){
  return spec.municipal?"Kaupungin lämmitettyjen pukutilojen ovilukot toimivat päivittäin klo 5–24, vain talviuintirannekkeella. Tämä ei ole veden aukioloaika.":spec.changing;
 }

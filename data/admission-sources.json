@@ -6073,13 +6073,38 @@
       "validTo": "2026-12-31"
     }
   ],
+  "arholma-osterhamn-bastu": [
+    {
+      "url": "https://bullaugustbastu.bokamera.se/book/services",
+      "title": "Privat bastubokning i Österhamn",
+      "format": "bokameraPrivateHire",
+      "privateHireVenue": "arholma-osterhamn-bastu",
+      "caption": "Eget sällskap, priser per bastubokning",
+      "requiredPriceRows": 3
+    }
+  ],
   "kristinebergs-simhall": [
+    {
+      "url": "https://simhallenkriberg.bokamera.se/book/services",
+      "title": "Privat hyra av Kristinebergs simhall",
+      "format": "bokameraPrivateHire",
+      "privateHireVenue": "kristinebergs-simhall",
+      "caption": "Hyra av hela simhallen, inte allmänbad",
+      "requiredPriceRows": 2
+    },
     {
       "url": "https://simhallenkriberg.bokamera.se/",
       "title": "Bokning och badinformation"
     }
   ],
   "kristinedals-simhall": [
+    {
+      "url": "https://kristinedal.goactivebooking.com/value-cards/7",
+      "title": "Simning och träning – klippkort",
+      "format": "kristinedalValueCards",
+      "caption": "Publicerade klippkort för simning och träning, inte dagsentré",
+      "requiredPriceRows": 3
+    },
     {
       "url": "https://kristinedal.nu/var-traning/simhall",
       "title": "Priser för träningskort och entré till simhallen"

@@ -1,3 +1,5 @@
+import { collectKalkGroupTraining } from "./swedish-kalk-group-training.mjs";
+import { collectHafstenWaterProvenance, collectParkbadetCourseWater } from "./swedish-existing-water-provenance.mjs";
 import { load } from "cheerio";
 import { municipalAccordionRows } from "./municipal-accordion.mjs";
 import { bookVisitProductRows } from "./swedish-day-pass-hours.mjs";
@@ -1124,6 +1126,9 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectSwedishProjectGeometry(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectPartialOutdoorGeometry(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectDaftoMainGeometry(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectHafstenWaterProvenance(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectParkbadetCourseWater(facility, previous, stamp, today, fetchOfficial, tryOptional);
+  facility = await collectKalkGroupTraining(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectCampingMemberPool(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectVillaLovikWinterWater(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectSwedishCurrentSeasonWater(facility, previous, stamp, fetchOfficial, tryOptional);

@@ -1,6 +1,10 @@
+import {solabadetAccessUrl,readSolabadetRamp} from "./norwegian-solabadet-access.mjs";
+import {lustrabadetAccessUrl,readLustrabadetAccess} from "./norwegian-lustrabadet-access.mjs";
+import {tysvertunetAccessUrl,readTysvertunetAccess} from "./norwegian-tysvertunet-access.mjs";
 import {sorengaAdmissionUrl,readSorengaAdmission} from "./norwegian-sorenga-admission.mjs";
 import {grottebadetAccessUrl,readGrottebadetAccess} from "./norwegian-grottebadet-access.mjs";
 import {venneslaTariffUrl,readVenneslaTariff} from "./norwegian-vennesla-tariff.mjs";
+import {hellulaugAccessUrl,readHellulaugAccess,matchesHellulaugAccessSection} from "./iceland-hellulaug-access.mjs";
 import {seljavallalaugAccessUrl,readSeljavallalaugAccess,matchesSeljavallalaugAccessSection} from "./iceland-seljavallalaug-access.mjs";
 import {bellahoejOutdoorTariffUrl,readBellahoejOutdoorTariff} from "./danish-bellahoej-outdoor-tariff.mjs";
 import {ado2027TariffUrl,readAdo2027Tariff} from "./norwegian-ado-2027-tariff.mjs";
@@ -88,6 +92,9 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.venneslaTariff===true&&rule.url===venneslaTariffUrl)page.readDocument=readVenneslaTariff;
     if(rule.sorengaAdmission===true&&rule.url===sorengaAdmissionUrl)page.readDocument=readSorengaAdmission;
     if(rule.grottebadetAccess===true&&rule.url===grottebadetAccessUrl)page.readDocument=readGrottebadetAccess;
+    if(rule.tysvertunetAccess===true&&rule.url===tysvertunetAccessUrl)page.readDocument=readTysvertunetAccess;
+    if(rule.lustrabadetAccess===true&&rule.url===lustrabadetAccessUrl)page.readDocument=readLustrabadetAccess;
+    if(rule.solabadetRamp===true&&rule.url===solabadetAccessUrl)page.readDocument=readSolabadetRamp;
     if(rule.humlehoejTowerPhoto===true&&rule.url===humlehoejTowerUrl)page.readDocument=readHumlehoejTower;
     if(rule.fredericiaTowerPhoto===true&&rule.url===fredericiaTowerPhoto)page.readDocument=readFredericiaTower;
     if(rule.roxDaypassCalendar===true&&rule.url===roxDaypassUrl)page.readDocument=readRoxDaypass;
@@ -103,6 +110,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.heidarborgPhysicalGeometry&&rule.url===heidarborgGeometryUrl)page.readDocument=readHeidarborgGeometry;
     if(rule.hrunalaugPhysicalGeometry&&rule.url===hrunalaugGeometryUrl)page.readDocument=readHrunalaugGeometry;
     if(rule.seljavallalaugAccess&&rule.url===seljavallalaugAccessUrl)page.readDocument=readSeljavallalaugAccess;
+    if(rule.hellulaugAccess&&rule.url===hellulaugAccessUrl)page.readDocument=readHellulaugAccess;
     if(rule.klausturWalletTicket&&rule.url===klausturPublicTicket)page.readDocument=readKlausturPublicTicket;
     if(rule.dalvikWalletTicket&&rule.url===dalvikPublicTicket)page.readDocument=readDalvikPublicTicket;
     page.rules.push(rule);
@@ -134,6 +142,7 @@ function matches(rule, facility, section, checkedAt) {
     matchesReviewWebsite(section, rule.website ?? rule.url) && matchesNordicReviewPin(facility, section, rule.destination) &&
     matchesHustadvikaArticleSection(rule.url,section) &&
     (!rule.seljavallalaugAccess || matchesSeljavallalaugAccessSection(section)) &&
+    (!rule.hellulaugAccess || matchesHellulaugAccessSection(section)) &&
     (!rule.from || Date.parse(checkedAt) >= Date.parse(rule.from)) &&
     (!rule.until || Date.parse(checkedAt) < Date.parse(rule.until)) &&
     Date.parse(rule.checkedAt) <= Date.parse(checkedAt);
@@ -223,7 +232,8 @@ export function applyNordicReviewedArticle(page, section, data, checkedAt) {
       rule.from && !(Date.parse(checkedAt) >= Date.parse(rule.from)) ||
       rule.until && !(Date.parse(checkedAt) < Date.parse(rule.until)) ||
       !matchesReviewWebsite(section, rule.website ?? rule.url) || !matchesHustadvikaArticleSection(rule.url,section) ||
-      rule.seljavallalaugAccess && !matchesSeljavallalaugAccessSection(section) || !(Date.parse(rule.checkedAt) <= Date.parse(checkedAt)))) {
+      rule.seljavallalaugAccess && !matchesSeljavallalaugAccessSection(section) ||
+      rule.hellulaugAccess && !matchesHellulaugAccessSection(section) || !(Date.parse(rule.checkedAt) <= Date.parse(checkedAt)))) {
     throw new Error("Operator article changed. Review the current wording before refreshing these facts.");
   }
   const source = { url: page.url, checkedAt };

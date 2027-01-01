@@ -172,6 +172,16 @@ test("changed weeks, venue mix-ups, missing holiday/cashier pages, and altered i
       checkedAt: "2026-12-31T09:55:00.000Z",
     };
   }
+  // The separate January 1 accessibility programme is available at both
+  // pools, with explicit limitations; failed checks of the older municipal
+  // timetable must neither discard it nor imply mobility or water access.
+  for (const [entry, name] of [[kas, "Kastrup Svømmehal"], [vest, "Vestamager Svømmehal"]]) {
+    assert.ok(section(prior, entry).amenities.accessible?.available == null);
+    section(expected, entry).amenities.accessible = {
+      available:true, source:{url:"https://www.taarnby.dk/kultur-og-fritid/kultur-og-oplevelser/solsikkeprogrammet/",checkedAt:"2027-01-01T08:54:33.225Z"},
+      guidance:name+" deltager i Tårnby Kommunes Solsikkeprogram for personer med usynlige handicap. Gratis Solsikkesnor udleveres på stedet uden spørgsmål; kommunens program omfatter træning af medarbejderne i forståelse og hensyn. Snoren kan frivilligt signalere behov for ekstra tid, tålmodighed eller hjælp. Dette er ikke dokumentation for niveaufri adgang, kørestolsfaciliteter eller hjælp i vandet.",
+    };
+  }
   // The separately verified municipal prices may publish even when hours fail.
   for (const entry of [kas, vest]) {
     const rule = danishTicketReviews.find(r => r.sectionId === entry.id);

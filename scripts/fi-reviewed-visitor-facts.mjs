@@ -5,6 +5,22 @@ import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 import { adaptedAccessReviews } from "./fi-adapted-venue-source.mjs";
 
 const reviewedVisitorFacts = [
+  { section:"fi-lauritsalan-uimahalli",name:"Lauritsalan uimahalli",code:"405",
+    environment:"indoor",address:"Luukkaankatu 51, 53300 Lappeenranta",
+    website:"https://www.lappeenranta.fi/fi/palvelupaikat/lauritsalan-uimahalli",
+    entries:[
+      // The exact 2026 visitor note still appears in the live collection
+      // after its December events occurred. The current municipality page
+      // instead announces separate January–April child swimming events.
+      // Scope guidance only; the schedule collector already has exceptions.
+      { url:"https://www.lappeenranta.fi/fi/palvelupaikat/lauritsalan-uimahalli",
+        checkedAt:"2027-01-01T08:39:32.373Z",
+        digest:"7513bef2ddbabbde3473a3ca0057c086fc090da48c6ed3f65df0e974a26d42c9",
+        priorVisitDate:"2026-12-10T23:15:00.000Z",
+        retireNotes:["12.12. lasten vesipeuhu klo 11–13 ennen yleisöuintia. Lastenallas on suljettu 15.12. kynttiläuinnin aikana. Naisten erillinen vuoro 13.12. klo 18–19.30, sisään klo 18–18.30."],
+        plannedNotice:{from:"2027-01-09",to:"2027-04-03",
+          text:"Lasten vesipeuhu lauantaisin 9.1., 6.2., 6.3. ja 3.4.2027 klo 11–13; yleisöuinti alkaa näinä päivinä klo 13.00."}},
+    ]},
   { section:"fi-teuvan-uimahalli",name:"Teuvan uimahalli",code:"846",
     environment:"indoor",address:"Rivakantie 8, 64700 TEUVA",
     website:"https://api.lipas.fi/v1/sports-places/505981",
@@ -860,6 +876,15 @@ const reviewedVisitorFacts = [
       { url: "https://www.holidayclubresorts.com/fi/loma-asunnot/salla/kylpyla/",
         checkedAt: "2026-12-30T04:21:35.642Z",
         newPool: { name: "Kuntoallas", kind: "lap", length: 16 } },
+      // Current official municipal tourism guide distinguishes the exact
+      // spa's main-building grocery kiosk from the resort's restaurants.
+      // It explicitly states there is no Holiday Club restaurant currently;
+      // do not infer a separate café negative or alter the café filter.
+      { url:"https://www.visitsalla.fi/apuja-selviytymiseen-keskella-ei-mitaan/",
+        checkedAt:"2027-01-01T08:43:07.376Z",
+        digest:"7636bd307c6f14996e5d840154dc953fcf0d420b4a0e8fa0e0bde03eb3170860",
+        sectionId:"fi-holiday-club-salla",
+        scopedNote:"Visit Sallan 1.1.2027 tarkistettujen tietojen mukaan Holiday Clubilla ei tällä hetkellä ole omaa ravintolaa. Kylpylän päärakennuksessa on elintarvikekioski, ja ravintolapalvelut ovat muissa Sallatunturin kohteissa. Tarkista ajantasaiset ruokailumahdollisuudet ennen käyntiä." },
     ] },
   { section: "fi-hollolan-uimahalli", name: "Hollolan uimahalli",
     code: "098", environment: "indoor", address: "Terveystie 8, 15870 HOLLOLA",
@@ -2760,6 +2785,17 @@ const reviewedVisitorFacts = [
         digest: "9a1441e15ee8c9e9ea4cde47a19fec4c904c79b0fcf3ddef3a3b368c2738373d",
         classGuidance: "Valitse itsellesi sopiva virtuaalivesijumppa hyppyaltaan matalassa päässä olevalta näytöltä.",
         amenities: { classes: true } },
+      // City's current pool page explicitly still links the 2 December
+      // environmental-health announcement (checked 1 January 2027). The
+      // advice concerns risk groups and washing facilities, not a closure.
+      // No new test result or lifting of the advisory is published yet.
+      // Recheck the existing pool-page fingerprint and this exact notice;
+      // any changed edition requires human review, never a guessed end date.
+      { url:"https://tiedotteet.salo.fi/salon-uimahallin-peseytymistilojen-suihkuvesista-on-loytynyt-legionellabakteereja/",
+        checkedAt:"2027-01-01T08:35:25.265Z",digestCheckedAt:"2027-01-01T08:35:25.108Z",
+        digest:"e546a6a44d34f955b247d10fba3f08b2b41715dde9f3ce5954fad1bb01bd1f04",
+        plannedNotice:{from:"2026-12-02",ongoing:true,
+          text:"Salon ympäristöterveydenhuollon 2.12.2026 tiedote: suihkuvesinäytteissä on todettu legionellabakteereja. Riskiryhmiin kuuluvia kehotetaan välttämään uimahallin pesutilojen käyttöä, kunnes torjuntatoimien onnistuminen on varmistettu näytteenotolla. Uusintanäytteet otetaan vuoden 2027 alussa. Kaupungin uimahallisivu viittasi edelleen tähän tiedotteeseen 1.1.2027. Tarkista viranomaisen ajantasainen ohje ennen käyntiä."} },
     ] },
   { section: "fi-santasportin-kylpyla", name: "Santasportin kylpylä",
     code: "698", environment: "indoor", address: "Hiihtomajantie 2, 96400 Rovaniemi",
@@ -2853,6 +2889,15 @@ const reviewedVisitorFacts = [
         },
         amenities: { babysim: true, classes: true },
         classGuidance: "Vesijumpan voit tehdä itsenäisesti videon mukana. Marixir järjestää lisäksi uimakouluja sekä vauva- ja perheuintia." },
+      // Current Finnish and English operator editions agree on April 3.
+      // An older Norwegian search edition reported April 16; do not extend
+      // a closure from that conflicting cache. Scope a future notice and
+      // advise visitors to verify reopening without altering normal hours.
+      { url:"https://www.scandichotels.com/en/hotels/scandic-aulanko",
+        checkedAt:"2027-01-01T08:57:39.754Z",
+        digest:"3b0c3fb6cd926b6740e2ae6ec8403f3ca3e6c2dd8047629e275e2df2e912a29e",
+        plannedNotice:{from:"2027-03-30",to:"2027-04-03",
+          text:"Scandicin 1.1.2027 tarkistettujen tietojen mukaan kylpyläosasto, kuntosali, keilahalli ja kahvila ovat vuosihuollon vuoksi suljettuina 30.3. klo 11 alkaen; uudelleenavaus on ilmoitettu 3.4.2027 klo 14. Hotelli palvelee normaalisti. Varmista uudelleenavaus ennen käyntiä."} },
     ] },
   { section: "fi-seinajoen-uimahalli", name: "Seinäjoen uimahalli",
     code: "743", environment: "indoor", address: "Kirkkokatu 15, 60100 Seinäjoki",

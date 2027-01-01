@@ -53,6 +53,74 @@ export const adaptedAccessSpecs={
     evidence:["Lapland Hotels Saaga sijaitsee tunturin puurajan läheisyydessä","Kuntosalin käyttö sisältyy kylpylälipun hintaan."],
     note:"Lapland Hotels Saaga span Vammaiskorttiin ilmoittamissa tiedoissa on esteetön sisäänpääsy ja kulku tilasta toiseen, esteetön wc sekä pysäköinti. Ylläksen matkailun nykyisessä kylpyläkuvauksessa linkitetään sama toimijan kylpyläsivu. Tämä ei vahvista allasnostinta tai jokaisen altaan saavutettavuutta – tarkista tarvittavat apuvälineet kylpylältä.",
   },
+  "fi-saunaravintola-kaarna-kaarina":{
+    name:"Saunaravintola Kaarna",owner:"Saunaravintola Kaarna",code:"202",address:"Uimarannantie 58, 20780 Kaarina",
+    website:"https://saunaravintolakaarna.fi/sauna/",point:null,environment:"mixed",kind:"municipal-award-html",
+    url:"https://www.epressi.com/tiedotteet/kulttuuri-ja-taide/kaarina-paivana-juhlitaan-kulttuuria-seka-jaetaan-erilaisia-huomionosoituksia-2.html",
+    primaryTitle:"Kaarina-päivänä juhlitaan kulttuuria sekä jaetaan erilaisia huomionosoituksia - ePressi",
+    primaryHeading:"Kaarina-päivänä juhlitaan kulttuuria sekä jaetaan erilaisia huomionosoituksia",
+    primaryEvidence:["Kaarinan kaupunki 18.11.2026, 08:00","Saunaravintola Kaarnan tilat ja kulkuväylät ovat esteettömät ja hyvin toimivat aina parkkialueelta sisään asti",
+      "Saunaravintolan yhteydessä oleva esteetön sauna ja laituri mahdollistavat myös saunomisen ja merellisten maisemien ihastelun eri tavoin vammaisille."],
+    supplement:"https://kaarina.fi/fi/uutiset/kaarina-paivaa-juhlistettiin-perinteisin-menoin",
+    evidence:["Kaarina-päivän juhlassa keskiviikkona 25.11.2026","Krykä-palkinto on Kaarinan vammaisneuvoston jakama palkinto",
+      "Saunaravintola Kaarna ystävällisestä ja avuliaasta asiakaspalvelusta sekä tilojen ja kulkuväylien esteettömyydestä."],
+    operatorEvidence:["Hovirinnan rannalla Kaarnan yleinen sauna","36 hengen sekasauna"],
+    note:"Kaarinan kaupungin 18.11.2026 tiedotteen ja vammaisneuvoston 25.11.2026 myöntämän Krykä-palkinnon perusteella Kaarnassa on esteettömät kulkuväylät pysäköintialueelta, sauna ja laituri. Esteetöntä lauteille tai veteen siirtymistä ei ole erikseen vahvistettu; kysy tarvittavista apuvälineistä. Tieto koskee Kaarnan saunaravintolaa, ei erillistä uimaseuran talviuintipaikkaa.",
+  },
+  "fi-veittijarven-sauna-ylojarvi":{
+    name:"Veittijärven sauna",owner:"Ylöjärven Avantouimarit ry",code:"980",address:"Viljakkalantie 140, 33480 Ylöjärvi",
+    website:"https://www.ylojarvenavantouimarit.fi/",point:[61.58225,23.59583],kind:"signed-letter-html",
+    url:"https://ylojarvenuutiset.fi/2023/12/30/veittijarven-saunan-avaamisesta-kiitos-talkoolaisille-avantouimarit-velkataakan-alla/",
+    primaryTitle:"Hattu päästä ja kumarrus talkoolaisille Veittijärven saunan valmistumisesta – Lopputulemana Ylöjärven avantouimarit on kuitenkin korviaan myöten veloissa - Lukijalta - Ylöjärven Uutiset",
+    primaryHeading:"Hattu päästä ja kumarrus talkoolaisille Veittijärven saunan valmistumisesta – Lopputulemana Ylöjärven avantouimarit on kuitenkin korviaan myöten veloissa",
+    primaryPublished:"2023-12-30T05:00:12+00:00",
+    primaryEvidence:["Ylöjärven avantouimareiden turhaan siirretty ja uudelleen rakennettu sauna avataan talviuimareille loppiaisena 2024.",
+      "Kulkureitit on rakennettu esteettömiksi, ovet ovat leveitä ja WC on inva-varusteinen.",
+      "Saunaan on hankittu paineilmalla nostettava lauteen osa pyörätuolia käyttäville.",
+      "Esimerkiksi laiturille rakennettavaa henkilönostinta ei tässä vaiheessa ollut mahdollista hankkia.",
+      "Kimmo Itvola Ylöjärven avantouimarit ry, puheenjohtaja"],
+    supplement:"https://www.ylojarvenavantouimarit.fi/yhteystiedot/",
+    evidence:["Ylöjärven Avantouimarit ry","Osoite: Viljakkalantie 140, 33480 Ylöjärvi"],
+    note:"Puheenjohtaja vahvisti 30.12.2023 julkaistussa kirjoituksessaan, että loppiaisena 2024 avatussa saunassa on esteettömät kulkureitit, leveät ovet, inva-WC ja paineilmatoiminen nostettava laudeosa pyörätuolia käyttäville. Tieto koskee silloista rakennusta, ei joulukuussa 2026 avattua kolmatta saunaa. Laiturin henkilönostin jäi 2023 hankkimatta; nykyistä veteen siirtymistä ei ole vahvistettu. Varmista laudeosan toimivuus toimijalta.",
+  },
+  "fi-saunaravintola-kaihu-mikkeli":{
+    name:"Saunaravintola Kaihu",owner:"Osuuskauppa Suur-Savo",code:"491",address:"Pursialankatu 5, 50100 Mikkeli",
+    website:"https://mikkelipuisto.fi/saunaravintola-kaihu/",point:null,environment:"mixed",kind:"operator-list-html",
+    url:"https://www.raflaamo.fi/sv/nyheter/237-esteeton-liikkuminen-ravintoloissamme-mikkelissa",
+    primaryTitle:"Esteetön liikkuminen ravintoloissamme Mikkelissä | Raflaamo.fi",
+    primaryHeading:"Esteetön liikkuminen ravintoloissamme Mikkelissä",
+    primaryEvidence:["Saunaravintola Kaihu Myös Mikkelipuistossa sijaitsevaan Saunaravintola Kaihuun sekä puku- ja pesutiloihin on esteetön kulku.",
+      "Suihkutiloissa on seinästä avautuva suihkutuoli.","Toiseen saunaan mahtuu myös pyörätuolilla lattiatasolle.","Louge barissa on esteetön wc.",
+      "Kesäisin avoinna olevalle Kaihu Rooftop kattoterassille ei ole esteetöntä kulkua, vaan toiseen kerrokseen mennään portaita pitkin."],
+    supplement:"https://mikkelipuisto.fi/saunaravintola-kaihu/",
+    operatorLink:"https://www.raflaamo.fi/fi/ravintola/mikkeli/saunaravintola-kaihu/sivu/varaa-yksityistilaisuus",
+    evidence:["Saunat USVA ja KAISLA", "sales.suur-savo@sok.fi","Avustaja pääsee aina maksutta saunomaan"],
+    note:"Toimijan Raflaamo-esteettömyyskuvauksen mukaan Kaihun sisäänkäynti sekä puku- ja pesutilat ovat esteettömät; suihkussa on avattava istuin. Toiseen saunaan pääsee pyörätuolilla lattiatasolle, lounge-baarissa on esteetön wc. Katolla oleva Rooftop-terassi on portaiden takana eikä ole esteetön. Altaaseen tai avantoon siirtymistä tai esteettömiä lauteita ei ole vahvistettu; kysy henkilökunnalta.",
+  },
+  "fi-uusi-sauna-helsinki":{
+    name:"Uusi Sauna",owner:"",code:"091",address:"Välimerenkatu 10, Helsinki",
+    website:"https://uusisauna.fi/",point:[60.15936,24.91812],kind:"interview-html",
+    url:"https://sauna.fi/pyoratuolilla-saunaan-helpommin-sanottu-kuin-tehty-sauna-lehti/",
+    primaryTitle:"Pyörätuolilla saunaan – helpommin sanottu kuin tehty | Sauna-lehti",
+    primaryHeading:"Pyörätuolilla saunaan — helpommin sanottu kuin tehty",
+    primaryPublished:"2024-08-02T12:29:21+00:00",
+    primaryEvidence:["sisäänkäynnissä ei ole portaita ja sauna- ja ravintolatilat ovat yhdessä tasossa, myös sisäpihan patio.",
+      "kaikkiin kolmeen saunaan kyllä pääsee pyörätuolilla – mutta vain lattiatasoon","esteettömille lauteille, kertoo Kimmo Helistö Uudelta Saunalta."],
+    supplement:"https://uusisauna.fi/",
+    evidence:["Välimerenkatu 10","Miesten ja naisten puulämmitteisten saunojen lauteilla","Sähkölämmitteisessä sekasaunassa"],
+    note:"Uuden Saunan yrittäjä Kimmo Helistö kertoi Suomen Saunaseuran haastattelussa 2.8.2024, että sisäänkäynti on portaaton, sauna- ja ravintolatilat sekä patio samassa tasossa ja kaikki kolme saunahuonetta saavutettavissa pyörätuolilla lattiatasoon asti. Lauteille ei ole esteetöntä siirtymisratkaisua. Nykyinen toimijan sivu vahvistaa saman osoitteen ja saunatilat. Varmista tarvitsemasi järjestelyt toimijalta; tieto ei tarkoita pyörätuolilla esteetöntä lauteilla saunomista.",
+  },
+  "fi-saaristokylpyla-kasnas":{
+    name:"Saaristokylpylä Kasnäs",owner:"",code:"322",address:"Kasnäsvägen 1294, 25930 Kasnäs",
+    website:"https://www.kasnas.com/fi/spa/kylpylae",point:[59.92219161282716,22.40891131899997],kind:"municipal-pdf",
+    url:"https://www.kimitoon.fi/wp-content/uploads/2023/08/Anpassad-motion-2023_5-2.pdf",
+    primaryDigest:"1979245809a0d79852fbe770506560b328c622a159dd5d0d5aaca9ac1fd6f854",
+    supplement:"https://www.kimitoon.fi/fritid-och-kultur/idrott-motion/motion/anpassad-motion/",
+    evidence:["Orkidéernas vattengymnastik, arr. Kimitoöns kommun Fredagar 9.30-10.15 och 10.30-11.15 i Kasnäs badhus.",
+      "Riktat till pensionärer. Passar också dig som behöver hjälpmedel. Ingen förhandsanmälan."],
+    operatorEvidence:["Kasnäsin kylpylä palvelee ympäri vuoden, tervetuloa nauttimaan."],
+    note:"Kemiönsaaren kunnan vuoden 2023 soveltavan liikunnan oppaassa (s. 6) kylpylän sisäänpääsy on esteetön ja altaaseen johtaa kaiteellinen porras. Kunnan syksyn 2026 soveltavan liikunnan ohjelma vahvistaa Kasnäsin vesijumpan soveltuvan myös apuvälineitä tarvitseville. Ei vahvistettua allasnostinta tai pyörätuolista veteen siirtymistä; varmista tarpeesi kylpylältä. Ohjelman vuoden 2027 ajat eivät ole vahvistettuja.",
+  },
   "fi-jarvela-lieto":{
     name:"Järvelä",owner:"Villa Järvelä Oy",code:"423",address:null,point:null,environment:"mixed",available:false,
     website:"https://www.jarvela.fi/j%C3%A4rvel%C3%A4-in-english",kind:"municipal-html",
@@ -125,9 +193,63 @@ export function adaptedAccessPairFingerprint(id,url,data){
       !$("main a[href]").toArray().some(el=>el.attribs.href==="https://www.jarvela.fi/"&&visible($,$(el))))
       throw Error("Järvelä's municipal accessibility statement or exact venue changed");
     first=primary.digest;
+  }else if(r.kind==="municipal-award-html"){
+    const primary=nordicPageFingerprint(data.primary,r.url);
+    if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||
+      !r.primaryEvidence.every(v=>primary.text.includes(v))||typeof data.operator!=="string"||data.operator.length>3_000_000)
+      throw Error("Kaarna municipal accessibility award wording changed");
+    const operator=nordicPageFingerprint(data.operator,r.website);
+    if(operator.canonical!==r.website||operator.title!=="Sauna | Saunaravintola Kaarna"||
+       !r.operatorEvidence.every(p=>operator.text.includes(p)))throw Error("Kaarna exact current sauna changed");
+    first=hash([primary.digest,operator.digest]);
+  }else if(r.kind==="signed-letter-html"){
+    const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary),dated=$('head meta[property="article:published_time"]');
+    const article=$("main article#post-126002.category-lukijalta.status-publish"),content=article.find(".entry-content"),rows=content.children("p");
+    if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||
+      dated.length!==1||dated.attr("content")!==r.primaryPublished||!visible($,article)||!visible($,content)||rows.length!==7||
+      rows.toArray().some(el=>!visible($,$(el))))throw Error("Veittijärvi signed letter identity changed");
+    // Omit newspaper's identified inline advertisements and changing
+    // unrelated recommendations; pin every visible paragraph in the signed letter.
+    const fragments=rows.toArray().map(el=>$.html(el)).join("");
+    const projected=nordicPageFingerprint("<title>"+r.primaryTitle+"</title><main>"+fragments+"</main>",r.url);
+    if(!r.primaryEvidence.every(v=>projected.text.includes(v)))throw Error("Veittijärvi written access limitations changed");
+    first=hash([primary.canonical,primary.title,r.primaryPublished,projected.digest]);
+  }else if(r.kind==="operator-list-html"){
+    const primary=nordicPageFingerprint(data.primary,r.url);
+    const sections=[...primary.text.matchAll(/Saunaravintola Kaihu Myös Mikkelipuistossa.+?(?= Suur-Savon Leipomo Lounaskahvila)/gu)];
+    if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||
+      sections.length!==1||!r.primaryEvidence.every(v=>sections[0][0].includes(v)))
+      throw Error("Kaihu operator accessibility section or limitations changed");
+    first=primary.digest;
+  }else if(r.kind==="interview-html"){
+    const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary),dated=$('head meta[property="article:published_time"]');
+    if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||
+      dated.length!==1||dated.attr("content")!==r.primaryPublished||!r.primaryEvidence.every(v=>primary.text.includes(v)))
+      throw Error("Uusi Sauna proprietor interview or its limitations changed");
+    first=hash([primary.digest,r.primaryPublished]);
+  }else if(r.kind==="municipal-pdf"){
+    // The authority's 2023 physical access guide has reviewed exact bytes.
+    // PDF pages are never retained in the catalogue or a fixture. Current
+    // municipal adapted exercise and operator spa identity are independent.
+    if(data.primary!==r.primaryDigest||typeof data.operator!=="string"||data.operator.length>3_000_000)
+      throw Error("Kasnäs physical access guide or operator missing");
+    const operator=nordicPageFingerprint(data.operator,r.website);
+    if(operator.title!=="Kasnäs"||operator.canonical!==""&&operator.canonical!==r.website||
+       !r.operatorEvidence.every(p=>operator.text.includes(p)))throw Error("Kasnäs current spa operator changed");
+    first=hash([r.primaryDigest,operator.digest]);
   }else first=r.kind==="registry"?registryProof(data.primary,r):lipasProof(data.primary,r);
   const secondary=nordicPageFingerprint(data.secondary,r.supplement);
-  if(!r.evidence.every(v=>secondary.text.includes(v)))throw Error("Adapted venue current official evidence changed");
+  if(r.kind==="municipal-pdf"&&(secondary.canonical!==r.supplement||secondary.title!=="Anpassad motion - Kimitoön"||!secondary.headings.includes("Anpassad motion"))||
+     r.kind==="interview-html"&&(secondary.title!=="Uusi Sauna Helsingin Jätkäsaaressa"||secondary.canonical!==""&&secondary.canonical!==r.supplement)||
+     r.kind==="signed-letter-html"&&(secondary.title!=="Yhteystiedot - Ylöjärven Avantouimarit ry"||secondary.canonical!==r.supplement||!secondary.headings.includes("Yhteystiedot"))||
+     r.kind==="municipal-award-html"&&(secondary.title!=="Kaarina-päivää juhlistettiin perinteisin menoin | Kaarina"||secondary.canonical!==r.supplement||!secondary.headings.includes("Kaarina-päivää juhlistettiin perinteisin menoin"))||
+     !r.evidence.every(v=>secondary.text.includes(v)))throw Error("Adapted venue current official evidence changed");
+  if(r.kind==="operator-list-html"){
+    const $=load(data.secondary);
+    if(secondary.canonical!==r.supplement||secondary.title!=="Saunaravintola KAIHU | Mikkelipuisto"||
+       !$("main a[href]").toArray().some(el=>el.attribs.href===r.operatorLink&&visible($,$(el))))
+      throw Error("Kaihu exact current operator link changed");
+  }
   // For Saaga the independent tourism product must link the exact current
   // operator spa, not merely identify an accessible hotel or gym.
   if(id==="fi-lapland-hotels-saagan-kylpyla"){
@@ -145,15 +267,27 @@ export async function readAdaptedAccessPair(id,url,fetchImpl){
       response.headers.get("content-type")?.split(";")[0].trim().toLowerCase()!==type){
       await response.body?.cancel();throw Error("Unexpected adapted venue source at "+target);
     }
+    if(type==="application/pdf"){
+      const bytes=await readSourceResponse(response,"bytes");
+      if(bytes.length>1_500_000||bytes.length<5||Buffer.from(bytes.subarray(0,5)).toString()!=="%PDF-")
+        throw Error("Unexpected Kasnäs access document");
+      return createHash("sha256").update(bytes).digest("hex");
+    }
     return readSourceResponse(response,"html");
   };
-  return {primary:await read(r.url,r.kind.startsWith("lipas")?"application/json":"text/html"),secondary:await read(r.supplement,"text/html")};
+  return {primary:await read(r.url,r.kind==="municipal-pdf"?"application/pdf":r.kind.startsWith("lipas")?"application/json":"text/html"),
+    secondary:await read(r.supplement,"text/html"),...(["municipal-pdf","municipal-award-html"].includes(r.kind)?{operator:await read(r.website,"text/html")}:{} )};
 }
 
 
 // The two observations per review were completed at these times; never
 // advance the initial proof timestamp on an offline catalogue build.
 const reviewed={
+  "fi-saunaravintola-kaarna-kaarina":["2027-01-01T09:02:44.892Z","730d31a5001025fe16dd39de5c3be5c6bd4ec9e8e52261101342d8a22d290c40"],
+  "fi-veittijarven-sauna-ylojarvi":["2027-01-01T09:00:32.411Z","7c2fca890a1fb0d41d76149e114f573cd04bc80f9a0621444e5bbd211ffff9c8"],
+  "fi-saunaravintola-kaihu-mikkeli":["2027-01-01T08:58:03.126Z","0f549e511f7d5b9b3e3b72559281bfbc8e4be0fee7e4b96f3450c2fadbffa7be"],
+  "fi-uusi-sauna-helsinki":["2027-01-01T08:55:10.003Z","d36350b8d4d51328d3657a064e0a21682579a3cc15f24949c8f428dd0f86b707"],
+  "fi-saaristokylpyla-kasnas":["2027-01-01T08:52:31.253Z","e29c3f261a890ee4dfadb1f1e3da42ca0dab46ba9a404b6604df60f0139fb3f4"],
   "fi-jarvela-lieto":["2027-01-01T08:23:55.987Z","f339dbe4b9003b07a6cccc10b2909ce6c4b2761f2d1c29016be84d2fcce96c88"],
   "fi-keravan-uimahalli":["2027-01-01T08:13:08.075Z","179ab6547b275fd0965e5a45cd3cfa8a969e3d570de18f2f445338ce2bf7f0d1"],
   "fi-someron-uimahalli-loiske":["2027-01-01T08:13:08.784Z","de80c234c8e1e204e8ea24938a125eda3ef7f4647d67e17251c0fdcca476e685"],

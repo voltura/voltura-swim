@@ -17,6 +17,8 @@ import { parseBillingehusDaySpaAdmission } from "./billingehus-day-spa-admission
 import { parseSteamPoolClubAdmission } from "./steam-pool-club-admission.mjs";
 import { parseHjortvikenSessionAdmission } from "./hjortviken-session-admission.mjs";
 import { parseCloudSpaAdmission } from "./cloud-spa-admission.mjs";
+import { collectKristinedalValueCards } from "./kristinedal-value-card-admission.mjs";
+import { collectBokameraPrivateHire } from "./bokamera-private-hire-admission.mjs";
 import { parseTosselilla2027Admission } from "./tosselilla-2027-admission.mjs";
 import { parseSturebadetMembership } from "./sturebadet-membership-admission.mjs";
 import { hogbyDaySpaService } from "./hogby-day-spa-services.mjs";
@@ -437,6 +439,10 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if (active) values = parseBarnensGard2027Admission(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "elementsUmeaSpa") {
     values = parseElementsUmeaAdmission(await fetchOfficial(rule.url), rule);
+  } else if (active && rule.format === "bokameraPrivateHire") {
+    values = await collectBokameraPrivateHire(rule, fetchOfficial);
+  } else if (active && rule.format === "kristinedalValueCards") {
+    values = await collectKristinedalValueCards(rule, fetchOfficial);
   } else if (active && rule.format === "cloudSpaCurrentDay") {
     values = parseCloudSpaAdmission(await fetchOfficial(rule.url), rule);
   } else if (rule.format === "hjortvikenSession2027") {
@@ -546,6 +552,8 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         if (rule.format === "simrishamn2027" && (facility.id !== rule.simrishamnVenue || section.id !== rule.simrishamnVenue)) throw Error("Incorrect Simrishamn 2027 admission attachment");
         if (rule.format === "barnensGard2027" && (facility.id !== "barnens-gard-vattenland" || section.id !== "barnens-gard-vattenland")) throw Error("Incorrect Barnens Gård admission attachment");
         if (rule.format === "elementsUmeaSpa" && (facility.id !== "elements-spa-umea" || section.id !== "elements-spa-umea")) throw Error("Incorrect Elements Spa admission attachment");
+        if (rule.format === "bokameraPrivateHire" && (facility.id !== rule.privateHireVenue || section.id !== rule.privateHireVenue)) throw Error("Incorrect BokaMera private hire attachment");
+        if (rule.format === "kristinedalValueCards" && (facility.id !== "kristinedals-simhall" || section.id !== "kristinedals-simhall")) throw Error("Incorrect Kristinedal card attachment");
         if (rule.format === "cloudSpaCurrentDay" && (facility.id !== "hotell-ostersund-cloud-spa" || section.id !== "hotell-ostersund-cloud-spa")) throw Error("Incorrect Cloud Spa admission attachment");
         if (rule.format === "hjortvikenSession2027" && (facility.id !== "hjortviken-pool-club" || !["hjortviken-pool-club", "hjortviken-pool-club-utomhus"].includes(section.id))) throw Error("Incorrect Hjortviken day-session attachment");
         if (rule.format === "steamPoolClubFrom" && (facility.id !== "steam-hotel-voltage-lounge" || section.id !== "steam-hotel-voltage-lounge")) throw Error("Incorrect Steam Hotel day-spa attachment");

@@ -31,6 +31,10 @@ function snapshot(review) {
     if (entry.priorListing) section.sources.facts = { ...entry.priorListing };
     if (entry.admission) section.admission = entry.priorAdmission ? [structuredClone(entry.priorAdmission)] : [];
     if (entry.priorNote) section.visit.notes = [entry.priorNote];
+    if (entry.retireNotes && entry.priorVisitDate && section.id !== "fi-katinkullan-kylpyla") {
+      section.visit.notes = [...entry.retireNotes, "Riippumaton käyntitieto säilyy."];
+      section.sources.visit = { url: entry.url, checkedAt: entry.priorVisitDate };
+    }
     for (const key of Object.keys(entry.amenities ?? {})) section.amenities[key] = { available: null };
     if (entry.newPool || entry.inventory) {
       section.pools = [];
@@ -95,9 +99,8 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         assert.deepEqual(section.visit.notes, notes.filter(note => !entry.retireNotes.includes(note)));
         assert.equal(section.sources.visit, undefined);
       } else if (entry.retireNotes) {
-        assert.deepEqual(section.visit.notes, [
-          "Kuntouintialtaan ratavuorot voivat poiketa kylpylän yleisistä aukioloajoista.",
-        ]);
+        assert.ok(entry.retireNotes.every(note => notes.includes(note)), section.id);
+        assert.deepEqual(section.visit.notes, notes.filter(note => !entry.retireNotes.includes(note)), section.id);
         assert.deepEqual(section.sources.visit, {url, checkedAt: entry.priorVisitDate});
       }
       if (entry.correctedAddress) {

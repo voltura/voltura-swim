@@ -1,4 +1,5 @@
 import {jesperhusGeometryUrl,jesperhusGeometryFingerprint} from "./danish-jesperhus-geometry.mjs";
+import {taarnbySunflowerUrl,taarnbySunflowerLaunch,taarnbySunflowerFingerprint} from "./danish-taarnby-sunflower-source.mjs";
 import {bagnGymUrl,bagnClassesUrl,sorAurdalVisitorFingerprint} from "./norwegian-sor-aurdal-visitor-source.mjs";
 import {holmestrandTourismUrl,holmestrandTourismFingerprint} from "./norwegian-visitvestfold-pool-source.mjs";
 import { aeroeHolidayAdmissionFingerprint,aeroeHolidayAdmissionUrl } from "./danish-aeroe-holiday-admission.mjs";
@@ -258,6 +259,7 @@ export function reviewedArticleFingerprint(html, url) {
   if(url===dgiVejleSwimTariff)return dgiVejleSwimTariffArticle(html,url);
   if (url === egtvedPrice) return egtvedPriceArticle(html,url);
   if (url === vestamagerArticle) return vestamagerPublicArticle(html,url);
+  if(url===taarnbySunflowerUrl||url===taarnbySunflowerLaunch)return taarnbySunflowerFingerprint(html,url);
   if (url === boerkopPrice) return boerkopPriceArticle(html,url);
   if (url === kopavogurTicketUrl) return kopavogurTicketFingerprint(html);
   if (url === "https://beaire.com/en/aire-ancient-baths-copenhagen") return aireAgeArticle(html, url);

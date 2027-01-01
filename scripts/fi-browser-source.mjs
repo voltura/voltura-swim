@@ -106,6 +106,11 @@ export function fetchFinnishAdmissionRecoveryPage(url, options) {
 }
 
 export async function fetchFinnishPage(url, options) {
+  // Exact English public Aulanko hotel page returns the reviewed edition
+  // using an ordinary English HTML request. One direct fetch; no trial
+  // request, browser fallback, or alternate representation on failure.
+  if (url === "https://www.scandichotels.com/en/hotels/scandic-aulanko")
+    return readNordicHtml(url, options, "Scandic public hotel", "en-GB,en;q=0.9");
   try {
     const timeoutMs = turkuPages.has(url) ? 3000 : undefined;
     return await fetchNordicSource(url, { timeoutMs, ...options });
