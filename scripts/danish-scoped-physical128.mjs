@@ -105,6 +105,56 @@ const rows=[
  "absent": [
   "cafe"
  ]
+},
+{
+ "sectionId": "dk-kastrup-sobad",
+ "website": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/kastrup-sobad/",
+ "destination": [
+  "Kastrup Søbad",
+  "Tårnby Kommune",
+  "185",
+  "Kastrup Søbad",
+  "Amager Strandvej 301, 2770 Kastrup",
+  "outdoor",
+  false
+ ],
+ "poolNames": [
+  "Afgrænset søbad i Øresund"
+ ],
+ "url": "https://arkitekturitrae.dk/projekt/kastrup-sobad/",
+ "validTo": "2027-06-30",
+ "checkedAt": "2027-01-01T23:40:00Z",
+ "pages": [
+  [
+   "https://www.oplevtaarnby.dk/brugbyen/kastrups%C3%B8bad/1350",
+   "9583d096912f75ed870a295a0ca805562d18e8b17f1b228b0e68495ebc5935a4"
+  ],
+  [
+   "https://arkitekturitrae.dk/projekt/kastrup-sobad/",
+   "434e4c099abe89bc3328b19016183375b58cfd1c6a20587a01aec3384d4f95b4"
+  ],
+  [
+   "https://eumiesawards.com/heritageobject/kastrup-sea-bath/",
+   "3af20eccada8d144c6d2cc8e4a63acc55b88b43e28aaf73276c59c2b4c624310"
+  ],
+  [
+   "https://www.taarnbybladet.dk/i-dag-aabner-ny-sauna-paa-kastrup-lystbaadehavn/",
+   "f4b5cf6962583f9692450ef458aa3e57efd1f1299e89a4e62671427a435c3488"
+  ],
+  [
+   "https://klubud.dk/vare/vinterbadning-primitiv-sauna-amager/",
+   "ace9c200d26eb2730053c133111430c41ba9e95fdeb8f74bdb90ae49d3d683a3"
+  ]
+ ],
+ "amenities": {
+  "sauna": "Den aktuelle kommunale beskrivelse identificerer det cirkulære søbad med omklædning og toiletter. To uafhængige kilder til det færdige arkitektprojekt dokumenterer hele anlægget: cirkulært åbent bad, adgangsbro og servicebygning med toiletter og omklædning. Den kommunale pressemeddelelse fra november 2026 beskriver den nyåbnede, særskilte sauna i Kastrup Lystbådehavn. En tidligere arrangeret primitiv saunaaktivitet beskriver en selvbygget midlertidig teltsauna på stranden med mødested nord for søbadet."
+ },
+ "amenityGuidance": {
+  "sauna": "Selve det dokumenterede cirkulære Kastrup Søbad har ikke en fast sauna. Kastrup Lystbådehavns særskilt beliggende sauna har egen adgang; dette er ikke en vurdering af strandens midlertidige, mobile eller foreningsdrevne saunaaktiviteter."
+ },
+ "absent": [
+  "sauna"
+ ]
 }
 ];
 // Exact composite proofs bind the complete ordinary physical scope, and do
