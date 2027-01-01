@@ -235,6 +235,30 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         assert.equal(apply(observed),false);assert.deepEqual(section,original);
         continue;
       }
+      if(review.senjahopenRepairNotice===true){
+        // A dated repair plan appends only visitor guidance, not a current
+        // closure or replacement of the prior independent visit receipt.
+        assert.equal(seed.market,"no");assert.equal(section.id,"no-senjahopen-svommehall");
+        assert.ok(review.visitProof.trim());
+        const early=new Date(Date.parse(review.checkedAt)-1).toISOString();
+        apply(early);
+        const original=structuredClone(section);
+        assert.equal(original.closure,undefined);
+        assert.equal(original.pools.length,1);assert.equal(original.pools[0].length,12.5);
+        assert.ok(original.visit.links.some(l=>l.url===review.website));
+        assert.equal(apply(early),false);assert.deepEqual(section,original);
+        assert.equal(isNordicReviewDestination(seed.market,draft,section,entry,review,early),false);
+        assert.ok(!nordicReviewedArticles(seed.market,draft,early,true).some(p=>p.rules.includes(review)));
+        section.website="https://example.test/other";
+        assert.equal(apply(observed),false);
+        section.website=original.website;
+        assert.equal(apply(observed),true);
+        original.visit.notes.push(review.note);
+        original.visit.links.push({title:review.visitLinkTitle,url:review.url});
+        assert.deepEqual(section,original);
+        assert.equal(apply(observed),false);assert.deepEqual(section,original);
+        continue;
+      }
       if(review.romskogCafeScope121===true){
         // A restaurant-only false positive is an exact owned-value correction,
         // not an ordinary new visitor-note proof. Keep historical and independent
