@@ -56,6 +56,22 @@ export const nordicScopedPhysical118Reviews=[
     "2027-01-01T19:48:47.006Z","a93170d7bde1704c22c75ecb5478cc3aeb3f7315e714dcfa376f13fcaed20a9d",
     "Bastuflotten M/S Sauna Marin är 10 x 4 meter",
     "M/S Sauna Marin är en 10 × 4 m bastuflotte med bastu, lounge, dusch och däck."),
+  // 125 direct operator's current same exact complete vessel page explicitly
+  // says guests bring their own food/drinks. Independent Visit Åland native
+  // 2027-01-01 19:48:47.135Z SHA4308a4148202f1e4665c53f789f5b119b621cf13f217875e9521b6bec3319de2
+  // confirms this private 12-person boat, lounge fridge/wifi/music/roof terrace.
+  // https://visitaland.com/upplev/koppla-av/bada-och-ma-bra/
+  // Separate carrier pages failed native HTTP 403 (Viking) and 404 (Eckerö);
+  // neither is used as evidence. No shore/harbour business inference.
+  {
+    sectionId:"ax-saunax",
+    destination:["Saunax – M/S Sauna Marin","Saunax","478","Saunax – M/S Sauna Marin","Östra hamnen, 22100 Mariehamn","mixed",true],
+    website:"https://www.saunax.ax/",url:"https://www.saunax.ax/information",
+    checkedAt:"2027-01-01T22:25:28.583Z",digest:"a93170d7bde1704c22c75ecb5478cc3aeb3f7315e714dcfa376f13fcaed20a9d",
+    poolNames:[],scopedPhysical118:true,validTo,until,prior:{cafe:undefined},absent:["cafe"],
+    amenities:{cafe:"Ni ska självklart ta med er det ni gillar att äta och dricka"},
+    amenityGuidance:{cafe:"Den privat bokade bastuflotten M/S Sauna Marin har lounge och kylskåp. Operatören uppger att gäster tar med egen mat och dryck; inget särskilt kafé ombord. Detta gäller endast själva flotten, inte serveringar eller tjänster i land."},
+  },
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){

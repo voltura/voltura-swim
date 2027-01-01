@@ -7,13 +7,14 @@ import {recordNordicVisitorFacts,applyNordicVisitorReview} from "../scripts/nord
 import {nordicReviewedArticles} from "../scripts/nordic-reviewed-articles.mjs";
 import {collectionHealth} from "../scripts/collection-health.mjs";
 import {isCatalogue} from "../src/catalogue-schema.mjs";
-const now="2027-01-01T20:30:00Z";
+const historicalNow="2027-01-01T20:30:00Z";
 const market=r=>r.sectionId.split("-")[0];
 const catalogue=r=>market(r)==="is"?isCatalogueSeed:axCatalogueSeed;
 const seed=r=>structuredClone(catalogue(r).facilities.find(f=>f.id===r.sectionId));
 const source=r=>({url:r.url,checkedAt:r.checkedAt});
 for(const r of rules){
   const keys=Object.keys(r.amenities),late=r.until;
+  const now=r.sectionId==="ax-saunax"&&keys.length===1&&keys[0]==="cafe"?"2027-01-02T00:30:00Z":historicalNow;
   test(r.sectionId+" scoped physical "+keys.join(", "),async()=>{
     const f=seed(r),s=f.sections[0],before=structuredClone(s),cat={...catalogue(r),facilities:[f]};
     const pre=await collectionHealth(cat,new Date(now));
