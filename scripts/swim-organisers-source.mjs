@@ -1,5 +1,6 @@
 import { load } from "cheerio";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
+import { videbaekOrganiserArticle, videbaekOrganiserUrl } from "./danish-videbaek-organiser-source.mjs";
 
 const finnishInfantDirectory =
   "https://suh.fi/toiminta/vauva-ja-perheuinti/turvallinen-vauva-ja-perheuintitoiminta/";
@@ -127,7 +128,44 @@ function skjettenCourseArticle(html,url) {
   return article;
 }
 
+const sjorUpcoming = "https://sjor.is/naestu-vidburdir/";
+
+// The club embeds its own recurring event feed. Project a single event and
+// exclude only social counters and unrelated events; keep session dates,
+// venue, all description text and title in the review fingerprint.
+function sjorUpcomingArticle(html,url) {
+  const $=load(html);
+  const event=$('#cff_2179289382994002.cff-event.author-238396473322782.cff-upcoming-event');
+  const detail=event.children('.cff-details'), title=detail.children('.cff-event-title');
+  const date=detail.children('.cff-date'), place=detail.children('.cff-location');
+  const desc=detail.children('.cff-desc'), dates=date.find('.cff-multiple-date');
+  const obscured=node=>node.closest('[hidden],[inert],[aria-hidden=true i],s,del,strike,template').length||
+    node.parents().addBack().toArray().some(el=>/display\s*:\s*none|visibility\s*:\s*hidden/iu.test($(el).attr('style')??''));
+  const norm=text=>text.normalize('NFC').replace(/\s+/gu,' ').trim();
+  if($('head > title').length!==1||$('head > title').text().trim()!=='Næstu viðburðir - SJÓR Sund- og sjóbaðsfélag Reykjavíkur'||
+     $('head link[rel=canonical]').length!==2||$('head link[rel=canonical]').toArray().some(node=>node.attribs.href!==url)||
+     $('h1').length!==1||$('h1').text().trim()!=='Næstu viðburðir'||$('meta[http-equiv=refresh i]').length||
+     event.length!==1||$('[id="cff_2179289382994002"]').length!==1||event.attr('data-cff-timestamp')!=='1792846800'||
+     detail.length!==1||title.length!==1||date.length!==1||place.length!==1||desc.length!==1||
+     [event,detail,title,date,place,desc].some(obscured)||dates.length!==20||
+     norm(title.text())!=='Laugardagssund SJÓR'||norm(place.text())!=='Ylströndin Nauthólsvík'||
+     date.children('.cff-start-date').length!==1||date.children('.cff-end-date').length!==1||
+     norm(date.children('.cff-start-date,.cff-end-date').text())!==norm(dates.first().text())||
+     !norm(dates.first().text()).startsWith('jan 2,')||!norm(dates.last().text()).startsWith('maí 15,'))
+    throw Error('Changed SJÓR recurring public event');
+  const body=detail.contents().toArray().filter(node=>node.type==='text').map(node=>norm(node.data)).filter(Boolean);
+  if(body.length!==7||detail.children().toArray().some(node=>!$(node).is('.cff-event-title,.cff-date,.cff-location,.cff-desc,.cff-linebreak,.cff-expand,.cff-event-meta,p:empty')))
+    throw Error('Changed SJÓR event description layout');
+  const projected=load('<html><head><title></title></head><body><main><h1></h1></main></body></html>');
+  projected('title').text($('head > title').text());
+  projected('h1').text(title.text());
+  for(const text of [place.text(),date.children('.cff-start-date').text(),...dates.toArray().map(node=>$(node).text()),desc.text(),...body]) projected('main').append(projected('<p>').text(norm(text)));
+  return nordicPageFingerprint(projected.html(),url);
+}
+
 export function swimOrganiserArticle(html, url) {
+  if (url === sjorUpcoming) return sjorUpcomingArticle(html,url);
+  if (url === videbaekOrganiserUrl) return videbaekOrganiserArticle(html,url);
   if (url === skjettenCourse) return skjettenCourseArticle(html,url);
   if (url === lykNotice) return lykArticle(html,url);
   if (/^https:\/\/(?:www\.)?tryggivann\.no\/(?:kursinfo\.aspx\?kursid=\d+|ventelisteinfo\.aspx\?ventelisteid=-\d+)$/u.test(url)) {

@@ -1,6 +1,22 @@
 // Dated, section-specific observations. The recurring check requires the same
 // operator, venue and complete visible article before updating its date.
 export const norwegianSupplementAmenities = [
+  // The local association names Langevåg Røde Kors-huset specifically.
+  // Its separate Moa group is not changed by this rule.
+  { sectionId:"no-langevag-rode-kors-basseng",website:"https://www.rodekors.no/lokalforeninger/more-og-romsdal/langevag/",
+    destination:["Langevåg Røde Kors-basseng","Langevåg Røde Kors","1531","Langevåg Røde Kors-basseng","Molværsvegen 74, 6030 Langevåg","indoor",false],
+    url:"https://www.revmatiker.no/ditt-lokallag/more-og-romsdal/alesund-revmatikerforening/",
+    checkedAt:"2027-01-01T00:40:30.767Z",digest:"d9787edac3a65c967d3a47bcbb3cc1da001260170de1ecf250383728ecd0aea2",
+    amenities:{classes:"Ålesund har treningsgruppe i varmtvanns bassenget på Moa og på Røde kors huset i Langevåg Hver Mandag Partalls uker kl 18.00-19.00. Oddetalls uker kl 19.00-20.00. Med instruktør."},
+    amenityGuidance:{classes:"Ålesund og omegn Revmatikerforening beskriver instruktørledet varmtvannstrening ved Røde Kors-huset. Avklar sesongstart og deltakervilkår med foreningen."}},
+  // The municipality's named accessibility programme panel specifically
+  // identifies Volla, distinct from the ordinary public swimming schedule.
+  { sectionId:"no-volla-svommehall",website:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/volla-folkebad/",
+    destination:["Volla svømmehall","Triton Lillestrøm svømme- og triatlonklubb","3205","Volla svømmehall","Nittedalsgata 59, 2000 Lillestrøm","indoor",false],
+    url:"https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/tilrettelagt-fritid/tilrettelagte-aktiviteter/",
+    checkedAt:"2027-01-01T00:48:19.511Z",digest:"660c895862fc9afcda32c603fb796ec234af56e759b69b296c241130b392dbec",
+    amenities:{classes:"Volla (Lillestrøm) mandag kl. 18.15-19.00: må være trygg i vann og kunne svømme litt, 25 m basseng, ca. 28 grader i vannet."},
+    amenityGuidance:{classes:"Norges Livredningsselskap Romerike har organisert livredning for parautøvere ved Volla. Deltakere må være trygge i vannet og kunne svømme litt, eventuelt med egen assistent/forelder. Avklar deltakelse med arrangøren."}},
   // The local association's standing programme identifies the exact
   // public facility; these are separately organized classes, not admission.
   { sectionId:"no-meloy-fritidsbad",website:"https://www.meloy.kommune.no/fritidsbad",

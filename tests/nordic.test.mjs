@@ -1728,6 +1728,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-vartiokylan-talviuintipaikka-helsinki",
     "fi-varvojarven-uimarannan-sauna-ja-kokoustila-salo",
     "fi-vasatokan-avantosauna-inari",
+    "fi-veeranrannan-avantouintisauna",
     "fi-veittijarven-sauna-ylojarvi",
     "fi-vesiliikuntakeskus-sampola",
     "fi-vesipuisto-serena",

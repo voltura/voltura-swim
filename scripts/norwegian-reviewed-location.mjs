@@ -100,3 +100,30 @@ export function applyOltedalContext(facility,section,entry,checkedAt) {
   }
   return changed;
 }
+
+// The municipality's visitor-address register explicitly distinguishes
+// Fyresdal symjehall (Fyresdalsvegen 2235) from municipal HQ
+// (Klokkarhamaren 6). GeoNorge confirms the sole matching street address.
+// https://www.fyresdal.kommune.no/kontakt-oss/besokadresser-bygg-og-tenester
+const fyresdalOld="Klokkarhamaren 6, 3870 Fyresdal",fyresdalOldPoint=[59.1829365,8.0850892];
+const fyresdalNew="Fyresdalsvegen 2235, 3870 Fyresdal",fyresdalNewPoint=[59.18646025590251,8.08797552334578];
+const fyresdalProof={url:"https://ws.geonorge.no/adresser/v1/sok?sok=Fyresdalsvegen%202235&kommunenummer=4032&treffPerSide=10",checkedAt:"2027-01-01T00:44:53.974Z"};
+function fyresdalPlace(facility,section,address,point) {
+  return facility?.id==="no-fyresdal-symjehall"&&facility.name==="Fyresdal Symjehall"&&
+    facility.operator==="Fyresdal kommune"&&facility.municipalityCode==="4032"&&facility.municipality==="Fyresdal"&&
+    facility.sections.length===1&&section?.id===facility.id&&section.name===facility.name&&section.environment==="indoor"&&
+    section.website==="https://www.fyresdal.kommune.no/tenester/kultur-idrett-og-fritid/symjehall"&&section.address===address&&
+    section.location?.length===2&&point.every((x,i)=>section.location[i]===x)&&!section.reservationOnly;
+}
+export function correctedFyresdalDestination(facility,section,priorAddress) {
+  return priorAddress===fyresdalOld&&fyresdalPlace(facility,section,fyresdalNew,fyresdalNewPoint)&&
+    section.sources.location?.url===fyresdalProof.url&&section.sources.location.checkedAt===fyresdalProof.checkedAt;
+}
+export function applyFyresdalLocation(facility,section,entry,checkedAt) {
+  if(!(Date.parse(checkedAt)>=Date.parse(fyresdalProof.checkedAt))||
+    !fyresdalPlace(facility,section,fyresdalOld,fyresdalOldPoint)||section.sources.location||
+    !(fyresdalPlace(entry?.facility,entry?.section,fyresdalOld,fyresdalOldPoint)&&!entry.section.sources.location||
+      correctedFyresdalDestination(entry?.facility,entry?.section,fyresdalOld)))return false;
+  section.location=[...fyresdalNewPoint];section.address=fyresdalNew;section.sources.location={...fyresdalProof};
+  return true;
+}

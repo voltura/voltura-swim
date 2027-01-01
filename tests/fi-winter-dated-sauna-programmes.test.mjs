@@ -125,12 +125,26 @@ test("Nummilampi has no current organised winter swim but private rental remains
   assert.equal(result.hours[0].facilityOnly,true);
   assert.match(result.hours[0].notes[0],/normaalisti vuokrattavissa omaan käyttöön/);
 });
-test("Veeranranta New Year's Eve is a public swim session and not the adjacent senior sauna",()=>{
+test("Veeranranta New Year's Eve remains separate from the nine published spring sessions",()=>{
   const result=read(route("fi-veeranrannan-avantouintisauna"));
   assert.deepEqual(result.hours[0].week,Array(7).fill(null));
   assert.equal(result.hours[0].validTo,"2026-12-31");
-  assert.deepEqual(result.exceptions,[{from:"2026-12-31",to:"2026-12-31",kind:"swim",intervals:[{start:1200,end:1320}]}]);
+  assert.deepEqual(result.exceptions[0],{from:"2026-12-31",to:"2026-12-31",kind:"swim",intervals:[{start:1200,end:1320}]});
+  const spring=result.hours[1];
+  assert.equal(spring.validFrom,"2027-01-14");
+  assert.equal(spring.validTo,"2027-04-30");
+  assert.deepEqual(spring.week,Array(7).fill(null));
+  assert.match(spring.source.url,/luontoretkeilijat\.sporttisaitti\.com/u);
+  assert.match(spring.notes[0],/hintoa ei ole vahvistettu|hintoja ei ole vahvistettu/u);
+  const dated=result.exceptions.slice(1);
+  assert.deepEqual(dated.map(x=>x.from),["2027-01-14","2027-01-28","2027-02-11","2027-02-25","2027-03-11","2027-03-25","2027-04-08","2027-04-22","2027-04-30"]);
+  assert(dated.every(x=>x.label===spring.label && x.kind==="swim" &&
+    x.intervals[0].start===1020 && x.intervals[0].end===1200));
+  assert(result.hours.find(x=>x.kind==="entry").week.every(x=>x===null));
+  assert.throws(()=>route("fi-veeranrannan-avantouintisauna").parse(main,{url:route("fi-veeranrannan-avantouintisauna").url,checkedAt:now},
+    "fi-veeranrannan-avantouintisauna",doc("Different programme")));
 });
+
 test("Tervanokka no longer publishes a sauna clock: exact changing time requires winter swimming pass",()=>{
   const result=read(route("fi-tervanokan-sauna"));
   assert.deepEqual(result.hours[0].week,Array(7).fill(null));

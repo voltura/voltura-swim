@@ -3,6 +3,41 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 // Individual basin details as shown on the operator page at the listed review date.
 export const danishPoolReviews = [
   {
+    sectionId:"dk-copenhot-lille-sibirien",website:"https://copenhot.com/da/lille-sibirien",
+    destination:["CopenHot Lille Sibirien","CopenHot","101","CopenHot Lille Sibirien","Refshalevej 195, 1432 København K","mixed",true],
+    url:"https://copenhot.com/en/little-siberia",checkedAt:"2027-01-01T00:45:44.983Z",
+    digest:"cec83f0361fa083183c22a5b2c62273edb44a317c906868d33372dedc6b6e007",inventory:[],
+    pools:[{name:"Brændeopvarmet spabad (privat booking)",kind:"leisure",add:true,temperature:[40,40],
+      proof:"Relax for 1,5 hour in 40℃ / 104℉ fire-heated hot tub at CopenHot’s Little Siberia."}],
+  },
+  {
+    sectionId:"dk-snejbjerg-svoemmehal",website:"https://www.snejbjergsvoemmehal.dk/",
+    destination:["Snejbjerg Svømmehal","","657","Snejbjerg Svømmehal","Skolesvinget 1, 7400 Herning","indoor",false],
+    url:"https://snejbjergsgi.dk/svoemning/category/vandskole/",checkedAt:"2027-01-01T00:42:42.382Z",
+    digest:"45d139ba5c837dfaf7ee5f347982f83e4830d1e070311cee6b288d275312c669",
+    pools:[{name:"25 m bassin",kind:"lap",length:25,temperature:[28,28],proof:"Vandet i Snejbjerg Svømmehal er 28 grader."}],
+  },
+  {
+    sectionId:"dk-skive-badeland",website:"https://kcskive.dk/badeland/",
+    destination:["KCS Badeland","KulturCenter Skive","779","KCS Badeland","Skyttevej 12, 7800 Skive","indoor",false],
+    url:"https://www.visitmors.dk/mors/planlaeg-din-tur/kulturcenter-skive-badeland-motion-gdk1122464",
+    checkedAt:"2027-01-01T00:38:40.480Z",
+    digest:"c80dd0efb6264cb7c4f7dd65040798af733002c04a23892c8dc4cd039ff1272b",
+    inventory:["50 m bassin"],
+    pools:[{name:"Terapibassin",kind:"leisure",add:true,temperature:[34,34],
+      proof:"et stort terapibassin med 34 grader varmt vand."}],
+  },
+  {
+    sectionId:"dk-tropeland-ved-sandersvig-camping",
+    website:"https://sandersvig.dk/camping-med-badeland/",
+    destination:["Tropeland ved Sandersvig Camping","Sandersvig Camping","510","Tropeland ved Sandersvig Camping","Espagervej 15, 6100 Haderslev","indoor",false],
+    url:"https://www.visitsonderjylland.com/tourist/plan-your-holiday/infopoint-sandersvig-camping-tropeland-gdk1118085",
+    checkedAt:"2027-01-01T00:31:01.345Z",
+    digest:"201065577b752eafa9300f6dd809f37802106a8b8ee3411a54646cc431f50f73",
+    pools:[{name:"Stort bassin",kind:"leisure",temperature:[28,28],
+      proof:"Here you will find a large pool with a temperature of 28 degrees Celsius, slides, sauna and spa."}],
+  },
+  {
     sectionId:"dk-lemvig-idraets-kulturcenter",website:"https://lemvig-idraets-og-kulturcenter.dk/newlook/default.asp?f=skiftprefix",
     url:"https://lemvig-idraets-og-kulturcenter.dk/newlook/proc_info.asp?side=3",checkedAt:"2026-12-31T19:06:45.267Z",
     destination:["Lemvig Idræts & Kulturcenter","","665","Lemvig Idræts & Kulturcenter","Christinelystvej 8, 7620 Lemvig","indoor",false],

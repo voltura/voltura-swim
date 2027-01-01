@@ -82,6 +82,16 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     section.sources.visit = source;
     changed = true;
   }
+  // A published repair plan is useful advance information, but does not
+  // prove that any day is closed. No closure or amenity outage is inferred.
+  // Keep another source's notices and any superseding report intact.
+  if (entry.plannedNotice && Array.isArray(section.notices) &&
+      checkedAt.slice(0, 10) <= entry.plannedNotice.to &&
+      !section.notices.some(n => n.url === entry.url)) {
+    const { from, to, text } = entry.plannedNotice;
+    section.notices.push({ from, to, text, url: entry.url });
+    changed = true;
+  }
   for (const [key, available] of Object.entries(entry.amenities ?? {})) {
     const prior = section.amenities[key];
     const note = entry.amenityNotes?.[key];

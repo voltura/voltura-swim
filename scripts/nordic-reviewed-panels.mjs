@@ -14,6 +14,7 @@ const avedoere = "https://aic.hvidovre.dk/svoemmehallen";
 const kildeskov = "https://kildeskovshallen.gentofte.dk/svoemmehal/entrepriser/";
 
 const names = new Map([
+  ["https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/tilrettelagt-fritid/tilrettelagte-aktiviteter/", ["Livredning for parautøvere"]],
   ["https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx", ["Åpningstider julen 2026", "Åpningstider – ordinære", "Priser", "Aktiviteter", "Om svømmehallen", "Regler i svømmehallen"]],
   ["https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/andebu-svommehall.30739.aspx", ["Åpningstider og priser", "Om svømmebassenget", "Adkomst og parkering", "Kontakt oss"]],
   ["https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/bokemoa-svommebasseng.1066.aspx", ["Åpningstider", "Om svømmebassenget", "Kontakt oss"]],

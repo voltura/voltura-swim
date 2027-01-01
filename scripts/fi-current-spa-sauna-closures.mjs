@@ -1,19 +1,22 @@
 import {isDeepStrictEqual as same} from "node:util";
 import {winterDocument} from "./nordic-winter-document.mjs";
 import {dateIn,hoursEntry} from "./finnish-pool-hours-shared.mjs";
+import {saariselkaGuestEvidence,saariselkaRenovationDigest,saariselkaRenovationUrl} from "./fi-saariselka-hotel-sauna-ticket.mjs";
 const from="2026-12-31";
-const saar="https://www.holidayclubresorts.com/fi/etusivu/uutiset/Saariselankylpylaremontti/";
+const saar=saariselkaRenovationUrl;
+const saarOldNote="Kylpylä ja saunat ovat suljettuina toistaiseksi peruskorjauksen vuoksi. Hotelli tiedottaa avaamisajankohdasta aikataulun tarkentuessa. Aurora Spa -hoito-osasto toimii erikseen omissa hoitotiloissaan; hoidot eivät ole uintia.";
 const rauhaOld="https://visittampere.fi/artikkelit/tampereen-kuumimmat-yleiset-saunat/";
 const rauhaNews="https://rauhaniemi.net/rauhaniemen-kansankylpylan-paivittyva-remonttitiedote/";
 const yyteriOld="https://virkistyshotelli.fi/virkistyshotelli-yyteri-on-suljettu-toistaiseksi/";
 export const spaSaunaClosureSpecs=[
  {id:"fi-holiday-club-saariselan-kylpyla",name:"Holiday Club Saariselän kylpylä",operators:["","Holiday Club"],code:"148",facts:"https://api.lipas.fi/v1/sports-places/505734",address:"Saariseläntie 7, 99830 Saariselkä",point:[68.4201893865038,27.4188864995769],environment:"indoor",
-  website:saar,url:saar,title:"Holiday Club Saariselän peruskorjaus etenee | Holiday Club",digest:"9d5f918c0ca4cb21ecd0962cef88df2deb71b914d5c7b6bab62ddcc34795ea14",through:"2027-01-31",
-  evidence:["Kylpylän uudistustyöt jatkuvat, ja kylpylä on toistaiseksi suljettu.","Tiedotamme kylpylän avautumisajankohdasta, kun aikataulu tarkentuu.","Aurora Spa -hoito-osasto palvelee normaalisti omissa hoitotiloissaan.","Kylpylä ja saunat ovat edelleen suljettuina meneillään olevien uudistustöiden vuoksi."],
+  website:saar,url:saar,title:"Holiday Club Saariselän peruskorjaus etenee | Holiday Club",digest:saariselkaRenovationDigest,through:"2027-01-31",
+  evidence:[...saariselkaGuestEvidence,"Aurora Spa -hoito-osasto palvelee normaalisti omissa hoitotiloissaan."],
   previous:[{text:"Kylpylä ja saunat ovat toistaiseksi suljettuina remontin vuoksi.",url:saar},
    {from:"2026-04-19",text:"Kylpylä ja saunat ovat suljettuina peruskorjauksen vuoksi 19.4.2026 alkaen. Holiday Clubin arvioitu valmistumisaika on kevät 2027; tarkkaa avauspäivää ei ole ilmoitettu. Aurora Spa -hoito-osasto palvelee normaalisti.",url:saar}],
-  priorNotes:["Kylpylä ja saunat ovat toistaiseksi suljettuina remontin vuoksi."],
-  note:"Kylpylä ja saunat ovat suljettuina toistaiseksi peruskorjauksen vuoksi. Hotelli tiedottaa avaamisajankohdasta aikataulun tarkentuessa. Aurora Spa -hoito-osasto toimii erikseen omissa hoitotiloissaan; hoidot eivät ole uintia."},
+  priorNotes:["Kylpylä ja saunat ovat toistaiseksi suljettuina remontin vuoksi.",saarOldNote],
+  priorGeneratedNote:saarOldNote,
+  note:"Kylpylän altaat ovat suljettuina toistaiseksi peruskorjauksen vuoksi; hotelli tiedottaa avaamisajankohdasta aikataulun tarkentuessa. Hotellivieraiden sauna-, pesu- ja pukuhuonetilat avattiin 18.12.2026; hotellivieraille saunat päivittäin klo 16–21, 10 €/henkilö, ei uintia. Ulkopuolisten saunavuoroja ei ole vahvistettu. Aurora Spa -hoito-osasto palvelee erikseen; hoidot eivät ole uintia."},
  {id:"fi-rauhaniemen-kansankylpyla-tampere",name:"Rauhaniemen kansankylpylä",operators:["","TaTU Tampere Ry"],code:"837",facts:rauhaOld,address:"Rauhaniementie 24, Tampere",environment:"indoor",
   website:rauhaOld,url:"https://rauhaniemi.net/",title:"Etusivu - Rauhaniemen kansankylpylä",digest:"db3774c88a3494e9536275adbc82628fcef53b4d26d6776933dfe356313c9752",through:"2027-02-28",saunaOnly:true,
   evidence:["Rauhaniemen Kansankylpylä on sulkeutunut remontin vuoksi!","Maanantai – perjantai: Suljettu Lauantai: Suljettu Sunnuntai: Suljettu"],
@@ -33,10 +36,10 @@ export const spaSaunaClosureSpecs=[
   note:"Virkistyshotelli Yyteri ja Kylpylä Merenneito ovat suljettuina toistaiseksi. Hotellin oma sivu ja Visit Porin palvelukuvaus vahvistavat tauon. Uutta avaamisajankohtaa ei ole vahvistettu."},
 ];
 const checked=(s,now)=>Number.isFinite(Date.parse(s?.checkedAt))&&Date.parse(s.checkedAt)<=+new Date(now);
-const closure=s=>({from,to:s.through,text:s.note,url:s.url});
-function result(s,source){
+const closure=(s,note=s.note)=>({from,to:s.through,text:note,url:s.url});
+function result(s,source,note=s.note){
   const h=hoursEntry(s.saunaOnly?"Yleinen saunavuoro":"Kylpylä","swim",Array.from({length:7},()=>[]),from,s.through,source);
-  h.notes=[s.note];
+  h.notes=[note];
   if(s.saunaOnly)h.facilityOnly=true;
   return {hours:[h],exceptions:[],...(s.extraUrl&&{hoursSupplement:{url:s.extraUrl,checkedAt:source.checkedAt}})};
 }
@@ -52,7 +55,7 @@ export function spaSaunaClosurePool(s,digests={}){
       const h=p.sources?.hours,extra=p.sources?.hoursSupplement,status=p.sources?.status;
       if(p.holidays?.length||p.exceptions?.length||p.sources?.specialHours)return false;
       if(h?.url===s.website&&!p.hours.length&&!extra&&(!h.checkedAt||checked(h,now))&&s.previous.some(c=>same(p.closure,c))&&(!s.oldStatus?!status:status?.url===s.oldStatus&&checked(status,now)))return true;
-      return h?.url===s.url&&checked(h,now)&&same(p.hours,result(s,h).hours)&&same(p.closure,closure(s))&&status?.url===s.url&&checked(status,now)&&same(r.exceptions,[])&&(!s.extraUrl?!extra:extra?.url===s.extraUrl&&checked(extra,now));
+      return h?.url===s.url&&checked(h,now)&&[s.note,s.priorGeneratedNote].filter(Boolean).some(note=>same(p.hours,result(s,h,note).hours)&&same(p.closure,closure(s,note)))&&status?.url===s.url&&checked(status,now)&&same(r.exceptions,[])&&(!s.extraUrl?!extra:extra?.url===s.extraUrl&&checked(extra,now));
     },
     visitor(p,source){const visit={...p.visit,notes:[...new Set([...(p.visit?.notes??[]).filter(n=>!s.priorNotes.includes(n)),s.note])],links:p.visit?.links??[]};
       return {fields:{closure:closure(s),visit},sources:{status:source,visit:source}};},

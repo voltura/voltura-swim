@@ -4,6 +4,7 @@ import { fetchSuomisportSwimEvent, savonlinnaPublicEvent, suomisportSwimArticle 
 import {badenymfeneBolerUrl,badenymfeneBolerArticle,fetchBadenymfeneBoler} from "./norwegian-badenymfene-public-swim.mjs";
 import { fetchSwimProgramme, swimProgrammeArticle } from "./swim-organisers-pdf.mjs";
 import { readToerringConventus, toerringConventusPage } from "./danish-conventus-swim.mjs";
+import { adultEducationCourseArticle, fetchAdultEducationCourse, isAdultEducationCourse } from "./fi-adult-education-swim.mjs";
 import { swimOrganiserReviews } from "./swim-organisers-reviewed.mjs";
 
 export function swimOrganiserCollector(reviews) {
@@ -11,7 +12,8 @@ export function swimOrganiserCollector(reviews) {
   const publicEvents = new Set(reviews.filter(r => r.url===savonlinnaPublicEvent && r.market==="fi").map(r=>r.url));
   const boler=reviews.some(r=>r.market==="no"&&r.url===badenymfeneBolerUrl);
   const toerring=reviews.some(r=>r.market==="dk"&&r.url===toerringConventusPage);
-  const inspect = (body, url) => toerring&&url===toerringConventusPage ? body : documents.has(url) || publicEvents.has(url) || boler&&url===badenymfeneBolerUrl ? body : swimOrganiserArticle(body, url);
+  const adultCourses = new Set(reviews.filter(r => r.market === "fi" && isAdultEducationCourse(r.url)).map(r => r.url));
+  const inspect = (body, url) => toerring&&url===toerringConventusPage ? body : documents.has(url) || adultCourses.has(url) || publicEvents.has(url) || boler&&url===badenymfeneBolerUrl ? body : swimOrganiserArticle(body, url);
   const { pages, refreshSweden, refreshNordic } = reviewedFilterArticles(reviews, inspect, "swimOrganisers");
 
   function refreshNordicSwimOrganisers(options) {
@@ -19,6 +21,9 @@ export function swimOrganiserCollector(reviews) {
     // one request. Keep binary documents out of the catalogue's HTML cache.
     const sharedDownload = async url => {
       if(toerring&&url===toerringConventusPage)return readToerringConventus(options.sharedDownload,options.canStartSource);
+      if (adultCourses.has(url)) return options.ordinaryDownload
+        ? fetchAdultEducationCourse(url, options.fetchImpl)
+        : adultEducationCourseArticle(await options.sharedDownload(url), url);
       if (publicEvents.has(url)) return options.ordinaryDownload
         ? fetchSuomisportSwimEvent(url, options.fetchImpl)
         : suomisportSwimArticle(await options.sharedDownload(url),url);

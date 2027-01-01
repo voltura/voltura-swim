@@ -1,4 +1,15 @@
 {
+  "kalix-sportcity": {
+    "url": "https://www.kalix.se/Uppleva/SportCity/Bad/hjalpmedel/",
+    "selector": "main h1, title",
+    "evidence": ["^Utrustning för tillgänglighet$", "^Utrustning för tillgänglighet \\| Kalix Kommun$"],
+    "image": {
+      "selector": "main img[src='/contentassets/7f0a3d060bc542379b130315f8c0521d/bluone-beskuren.jpg?width=840&mode=crop&format=webp']",
+      "url": "https://www.kalix.se/contentassets/7f0a3d060bc542379b130315f8c0521d/bluone-beskuren.jpg?width=840&mode=crop&format=webp",
+      "sha256": "b69b43f49db54aa38c7fcbe5db96effe690152ee3309e7fd62c92a4a7aeb5e1c"
+    },
+    "summary": "Kalix SportCitys kommunala sida för badets tillgänglighetsutrustning visar en mobil BluOne-bassänglyft. Kontakta badet för aktuell driftstatus, lämplig bassäng och hjälp med användningen."
+  },
   "stodehuset-utebad": {
     "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
     "heading": "Tillgänglighet och trivselregler",
