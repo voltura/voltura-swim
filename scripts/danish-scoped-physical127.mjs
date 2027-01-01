@@ -1,0 +1,109 @@
+import {load} from "cheerio";
+import {fetchSourceResponse,readSourceResponse} from "./source-response.mjs";
+import {createHash} from "node:crypto";
+import {isDeepStrictEqual} from "node:util";
+import {readNordicVisitorDocument} from "./nordic-visitor-document.mjs";
+import {fetchNordicSource} from "./nordic-source-resilience.mjs";
+import {nordicPageFingerprint} from "./nordic-page-fingerprint.mjs";
+
+const hash=x=>createHash("sha256").update(x).digest("hex");
+const checkedAt="2027-01-01T22:51:00Z";
+const rows=[
+ {
+ "sectionId": "dk-gammelbro-camping-badeland",
+ "website": "https://gammelbro.dk/oplevelser/badeland/",
+ "destination": [
+  "Gammelbro Camping Badeland",
+  "Gammelbro Camping",
+  "510",
+  "Gammelbro Camping Badeland",
+  "Gammelbrovej 62, 6100 Haderslev",
+  "indoor",
+  false
+ ],
+ "poolNames": [
+  "25 m bassin"
+ ],
+ "url": "https://www.aqua-teknik.dk/en-uk/references/gammelbro-camping/",
+ "validTo": "2027-05-31",
+ "pages": [
+  [
+   "https://gammelbro.dk/oplevelser/badeland/",
+   "520df123e5acf19b972325367febfdcf590d422259fc5ab6c56c20035094c0d2"
+  ],
+  [
+   "https://www.aqua-teknik.dk/en-uk/references/gammelbro-camping/",
+   "c003812a72a3b2e9261ced870c2cd452cb87bf4441e734da8c7de712cb26cb66"
+  ],
+  [
+   "https://www.visitdenmark.dk/danmark/explore/gammelbro-camping-badeland-gdk1117351",
+   "abc527967d888a1545a38c3bff9cd12a888f27b265f5867cde5857418d80c6b8"
+  ],
+  [
+   "https://files.guidedanmark.org/files/424/38441_Gammelbro_camping_-_Badeland.jpg",
+   "7fb95f56611d7e8e29a3385d0ce6f2a93878509564ffabc4bd38d2ed2a8776b0",
+   null,
+   "image/jpeg",
+   185742,
+   "https://www.visitdenmark.dk/danmark/explore/gammelbro-camping-badeland-gdk1117351"
+  ],
+  [
+   "https://files.guidedanmark.org/files/424/424_307528.jpg",
+   "e485406232880d93f1115258469dcef33e0bc4526d3da74548724564b064c805",
+   null,
+   "image/jpeg",
+   173178,
+   "https://www.visitdenmark.dk/danmark/explore/gammelbro-camping-badeland-gdk1117351"
+  ],
+  [
+   "https://files.guidedanmark.org/files/424/288524_Badeland2.png",
+   "c3953083194aa55001c5d1c7dba83f2da932353a52b5a214e9023ca0c79d095e",
+   null,
+   "image/png",
+   312552,
+   "https://www.visitdenmark.dk/danmark/explore/gammelbro-camping-badeland-gdk1117351"
+  ]
+ ],
+ "amenities": {
+  "divingTower": "Den oprindelige totalleverandør dokumenterer vandbehandlingen og det komplette bassinudstyr til det store 25 × 12,5 m bassin og børnebassinet. Operatørens aktuelle beskrivelse bekræfter 25-meterbassinet og rutsjebanerne. VisitHaderslevs aktuelle billedgalleri viser det samme badeland fra modsatte ender og børnebassinets installationer, uden et særskilt fast udspringstårn. Rutsjebanernes konstruktioner er ikke udspringsplatforme."
+ },
+ "amenityGuidance": {
+  "divingTower": "I det dokumenterede indendørs badeland på Gammelbro Camping er der vandrutsjebaner og bassiner, men ikke et særskilt fast udspringstårn. Dette beskriver ikke øvrige campingfaciliteter eller regler, sikkerhed og adgang til udspring. Tjek den aktuelle sæson og adgang med operatøren."
+ },
+ "absent": [
+  "divingTower"
+ ]
+}
+];
+// Exact composite proofs bind the complete ordinary physical scope, and do
+// not infer absence from an incomplete list. Access evidence is scoped.
+export const scopedPhysical127Tuples=Object.fromEntries(rows.map(r=>[r.sectionId,r.pages.map(p=>p[1])]));
+export const danishScopedPhysical127Reviews=rows.map(r=>({sectionId:r.sectionId,...(r.facilityId&&{facilityId:r.facilityId}),website:r.website,destination:r.destination,poolNames:r.poolNames,url:r.url,absent:r.absent,amenities:r.amenities,amenityGuidance:r.amenityGuidance,checkedAt:r.checkedAt??checkedAt,digest:hash(JSON.stringify(scopedPhysical127Tuples[r.sectionId])),danishScopedPhysical127ValidTo:r.validTo,until:r.validTo+"T22:00:00Z"}));
+export function exactPhysical127PhotoLink(html,owner,url){
+ const $=load(html);let linked=false;
+ $("img,source").each((_,e)=>{for(const attr of ["src","srcset","data-src","data-srcset"]){const v=$(e).attr(attr);if(!v)continue;const candidate=v.split(/\s+/)[0].replace(/\)$/,"");try{if(new URL(candidate,owner).href===url)linked=true;}catch{}}});
+ return linked;
+}
+async function checkedPage(rule,fetchImpl,prior){
+ const [url,digest,anchors,type,size,owner]=rule;
+ if(type?.startsWith("image/")){const html=prior.get(owner);if(typeof html!=="string")throw Error("Missing exact image owner");if(!exactPhysical127PhotoLink(html,owner,url))throw Error("Changed exact linked photo");const response=await fetchSourceResponse(url,{headers:{accept:type},signal:AbortSignal.timeout(16000)},fetchImpl);if(response.status!==200||response.url!==url||response.headers.has("refresh")||(response.headers.get("content-type")??"").split(";")[0]!==type){await response.body?.cancel();throw Error("Wrong exact photo representation");}const bytes=await readSourceResponse(response,"bytes");if(bytes.length!==size||hash(bytes)!==digest)throw Error("Changed exact photo");return bytes;}
+ if(type==="pdf"){const bytes=await readNordicVisitorDocument(url,fetchImpl);if(bytes.length!==size||hash(bytes)!==digest)throw Error("Changed exact physical document "+url);return bytes;}
+ const html=await fetchNordicSource(url,{fetchImpl,retries:0});
+ const p=nordicPageFingerprint(html,url);
+ let actual=p.digest;
+ if(anchors){const [a,z]=anchors,i=p.text.indexOf(a),j=p.text.indexOf(z,i);if(i<0||j<=i||p.text.lastIndexOf(a)!==i)throw Error("Changed exact physical scope "+url);actual=hash(p.text.slice(i,j+z.length));}
+ if(actual!==digest)throw Error("Changed exact physical page "+url);
+ return html;
+}
+export async function readDanishPhysical127(sectionId,url,fetchImpl=fetch){
+ const r=rows.find(d=>d.sectionId===sectionId&&d.url===url);if(!r)throw Error("Wrong physical source");
+ const d=[],prior=new Map();for(const page of r.pages){prior.set(page[0],await checkedPage(page,fetchImpl,prior));d.push(page[1]);}return Buffer.from(JSON.stringify(d));
+}
+export const danishScopedPhysical127Readers=new Map(danishScopedPhysical127Reviews.map(r=>[r.sectionId,(url,fetchImpl)=>readDanishPhysical127(r.sectionId,url,fetchImpl)]));
+export function recordDanishScopedPhysical127(section,review,source){
+ const r=danishScopedPhysical127Reviews.find(x=>x.sectionId===section.id);
+ const exactAddress=section.address===r?.destination[4];
+ if(!r||!isDeepStrictEqual(r,review)||source.url!==r.url||section.name!==r.destination[3]||!exactAddress||!(section.website===r.website)||section.environment!==r.destination[5]||Boolean(section.reservationOnly)!==r.destination[6]||!(Date.parse(source.checkedAt)>=Date.parse(r.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(r.until)))return false;
+ if(section.pools?.some(p=>!r.poolNames.includes(p.name))||section.pools?.length>r.poolNames.length)return false;
+ let changed=false;for(const key of Object.keys(r.amenities)){const current=section.amenities[key];if(current?.source||current?.available!=null)continue;section.amenities[key]={available:!r.absent.includes(key),source:{url:r.url,checkedAt:r.checkedAt},validTo:r.danishScopedPhysical127ValidTo,guidance:r.amenityGuidance[key]};changed=true;}return changed;
+}
