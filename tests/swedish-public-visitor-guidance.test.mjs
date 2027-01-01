@@ -172,3 +172,22 @@ test("Ekobadet payment is scoped to outdoor panel, preserves cash acceptance and
   assert.deepEqual(verified.sections[0].closure,f.sections[0].closure);
   assert.equal(verified.sections[0].sources.visit.url,ot);
 });
+
+test("Hakkas uses only its own adjacent visible descriptive portlet and preserves hours and amenities",async()=>{
+ const id="hakkas-simhall",url="https://gallivare.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus",title="Simhallar och badhus";
+ const proof="Förutom simhallen inom tätorten kan du även välja att bada i Hakkas. Här finns en 16-meters bassäng, mindre vattenrutschkana, solarium, minigym samt bastu.";
+ const h='<div class="sv-text-portlet"><h2 id="h-Hakkassimhall">Hakkas simhall</h2></div>',p='<div class="sv-text-portlet"><p>'+proof+'</p></div>';
+ const html=page(url,title,"<main>"+h+p+"</main>");
+ assert.equal(verifyPublicVisitorGuidance(id,html),true);
+ assert.throws(()=>verifyPublicVisitorGuidance(id,html.replace("h-Hakkassimhall","h-Sjoparksbadet")));
+ assert.throws(()=>verifyPublicVisitorGuidance(id,page(url,title,"<main>"+h+'<div class="sv-text-portlet"><h2>Sjöparksbadet</h2></div>'+p+"</main>")));
+ assert.throws(()=>verifyPublicVisitorGuidance(id,page(url,title,"<main>"+h+p.replace("<p>","<p hidden>")+"</main>")));
+ const f=bath({id,operator:"Gällivare kommun",code:"2523",name:"Hakkas simhall",site:url,address:"980 41 Hakkas"});
+ f.sections[0].hours=[];f.sections[0].amenities={sauna:{available:true}};
+ const verified=await collectPublicVisitorGuidance(f,undefined,"2027-01-01T14:30:00Z",()=>{throw Error("No duplicate source read")},async(_,fn)=>fn(),{url,html});
+ assert.match(verified.sections[0].visit.notes[0],/vattenrutschkana.*solarium/);
+ assert.equal(verified.sections[0].sources.visit.url,url);
+ assert.deepEqual(verified.sections[0].hours,f.sections[0].hours);
+ assert.deepEqual(verified.sections[0].amenities,f.sections[0].amenities);
+ assert.equal(publicVisitorGuidanceRoute(f,{...f.sections[0],address:"Other"}),undefined);
+});

@@ -12,10 +12,13 @@ import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { documentedAmenity } from "../src/model.ts";
 const at="2027-01-01T13:48:00Z",expiry="2027-03-31T22:00:00Z";
 const kr=nordicPoolReviews.get("no-kragero-svommehall").find(r=>r.url.includes("visittelemark"));
-const ba=norwegianVisitorReviews.find(r=>r.sectionId==="no-baerum-idrettspark-svommehall");
+const ba=norwegianVisitorReviews.find(r=>r.sectionId==="no-baerum-idrettspark-svommehall" && r.amenities?.gym!==undefined);
+const bath= norwegianVisitorReviews.find(r=>r.sectionId===ba.sectionId && r.amenities?.hotTub!==undefined);
 const get=(c,id)=>{const f=c.facilities.find(f=>f.id===id);return {facility:f,section:f.sections.find(s=>s.id===id)};};
 const src=r=>({url:r.url,checkedAt:r.checkedAt});
 async function verify(c,hydrate){
+  assert.equal(bath.url,"https://nunoarkitektur.no/prosjekter/bad/rud-sv%C3%B8mmehall");
+  assert.equal(bath.checkedAt,"2027-01-01T14:29:21.678Z");assert.deepEqual(bath.absent,["hotTub"]);
   const k=get(c,kr.sectionId),b=get(c,ba.sectionId);
   if(hydrate)applyNordicVisitorReview("no",k.facility,k.section,k,"2027-01-01T13:05:00Z");
   const oldK=structuredClone(k.section),oldB=structuredClone(b.section),before=await collectionHealth(c,new Date(at));

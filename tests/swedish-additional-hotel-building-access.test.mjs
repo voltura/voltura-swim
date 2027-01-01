@@ -15,23 +15,23 @@ const pbody=r=>r.map(x=>"<p>"+x+"</p>").join("");
 const pages=r=>({
  [r.url]:"<html><body><h1>"+r.hotel+"</h1><p>Ramavtalsleverantören har i sitt anbud, genom att svara JA eller NEJ på ställda tilldelningskriterier avseende Tillgänglighet bekräftat</p>"+rowsFor(r).map(row=>"<div><div>"+row+"</div><div>Ja</div></div>").join("")+"</body></html>",
  [r.regional]:page(r.regional,r.contractHeading+" - Avropa.se",r.contractHeading+(r.conference?" Helpension - "+r.conference.size:" Behovskategori "+r.category),'<p>Avtalsperiod '+(r.conference?r.conference.start+" - "+r.conference.end:"2026-07-01 - 2030-06-30")+'</p><p>'+r.hotel+' Avtal: '+r.contractId+' '+r.contractAddress+'</p><section><p>Tillgänglighet '+r.hotel+'</p> <a href="/HotelConferenceAgreementPage/ShowAccessibility/'+r.printId+'/false/">Visa utskriftsvänlig version</a></section>'),
- [r.site]:page(r.site,r.spaTitle,r.spaHeading,pbody(r.spaEvidence),r.spaAllowAbsentCanonical,r.spaAllowIdenticalDuplicateCanonical),
+ [r.spaUrl??r.site]:page(r.spaUrl??r.site,r.spaTitle,r.spaHeading,pbody(r.spaEvidence),r.spaAllowAbsentCanonical,r.spaAllowIdenticalDuplicateCanonical),
  [r.hotelUrl]:page(r.hotelUrl,r.hotelTitle,r.hotelHeading,pbody(r.hotelEvidence),r.hotelAllowAbsentCanonical,r.hotelAllowIdenticalDuplicateCanonical),
  ...Object.fromEntries((r.extraPages??[]).map(p=>[p.url,page(p.url,p.title,p.heading,pbody(p.evidence),p.allowAbsentCanonical,p.allowIdenticalDuplicateCanonical)]))
 });
 const create=r=>({id:r.id,name:r.name,operator:r.operator,municipalityCode:r.municipalityCode,sections:[{id:r.id,name:r.name,website:r.site,address:r.address,environment:r.environment,amenities:{gym:{available:true}},pools:[{length:16}],hours:[],closure:{from:"2027-02-01",to:"2027-05-15",text:"Stängt för renovering."},visit:{notes:["Annan uppgift"],links:[]}}]});
 const attempt=async(_u,fn)=>{try{return await fn()}catch{return undefined;}};
-test("six exact third-party declarations and current day/building routes, with distinct conference row scope",()=>{
- assert.equal(rules.length,6);
+test("nine exact third-party declarations and current day/building routes, with distinct conference row scope",()=>{
+ assert.equal(rules.length,9);
  for(const r of rules){
   const p=pages(r);
-  for(const [u,verify] of [[r.url,verifyVanaBuildingDeclaration],[r.regional,verifyVanaBuildingContract],[r.site,verifyVanaBuildingSpa],[r.hotelUrl,verifyVanaBuildingHotel]])assert.equal(verify(p[u],r),true,r.id);
+  for(const [u,verify] of [[r.url,verifyVanaBuildingDeclaration],[r.regional,verifyVanaBuildingContract],[r.spaUrl??r.site,verifyVanaBuildingSpa],[r.hotelUrl,verifyVanaBuildingHotel]])assert.equal(verify(p[u],r),true,r.id);
   for(const label of rowsFor(r))assert.equal(verifyVanaBuildingDeclaration(p[r.url].replace("<div>"+label+"</div><div>Ja</div>","<div>"+label+"</div><div>Nej</div>"),r),false);
   assert.equal(verifyVanaBuildingDeclaration(p[r.url].replace("<div>Ja</div>","<div hidden>Ja</div>"),r),false);
   assert.equal(verifyVanaBuildingContract(p[r.regional].replace(String(r.printId),"9999999"),r),false);
   assert.equal(verifyVanaBuildingContract(p[r.regional].replace(r.conference?"2027-12-31":"2030-06-30","2026-12-31"),r),false);
   assert.equal(verifyVanaBuildingHotel(p[r.hotelUrl].replace(r.hotelEvidence[0],"Separat byggnad"),r),false);
-  assert.equal(verifyVanaBuildingSpa(p[r.site].replace(r.spaEvidence[0],"Endast boendegäster"),r),false);
+  assert.equal(verifyVanaBuildingSpa(p[r.spaUrl??r.site].replace(r.spaEvidence[0],"Endast boendegäster"),r),false);
   const other=rules.find(x=>x.id!==r.id);
   assert.equal(verifyVanaBuildingDeclaration(p[r.url],other),false);
   assert.equal(verifyVanaBuildingContract(p[r.regional],other),false);

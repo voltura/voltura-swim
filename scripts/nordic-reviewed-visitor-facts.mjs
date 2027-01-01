@@ -1,3 +1,7 @@
+import {recordNorwegianOrdinaryPoolAbsence} from "./norwegian-ordinary-pool-inventory.mjs";
+import {recordNorwegianOutdoorPoolAbsence} from "./norwegian-outdoor-pool-inventory.mjs";
+import {jellingGalleryReviews} from "./danish-jelling-gallery-source.mjs";
+import {giveGalleryReviews} from "./danish-give-gallery-source.mjs";
 import {recordNorwegianCoolPoolAbsence} from "./norwegian-cool-pool-inventory.mjs";
 import {hellaDrySaunaReviews} from "./iceland-hella-dry-sauna.mjs";
 import {olafsfjordurRampReview} from "./iceland-olafsfjordur-ramp.mjs";
@@ -56,7 +60,9 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   for (const review of nordicVisitorReviews.get(section.id) ?? []) {
     if (!isNordicReviewDestination(market, facility, section, entry, review, checkedAt)) continue;
     if(review.norwegianCoolPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
-    if(review.sectionId==="dk-islands-brygge"&&review.physicalReviewValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until))) continue;
+    if(review.norwegianOutdoorPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
+    if(review.norwegianOrdinaryPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
+    if(["dk-islands-brygge","dk-bogense-soebad","dk-give-friluftsbad","dk-jelling-friluftsbad"].includes(review.sectionId)&&review.physicalReviewValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     const source = { url: review.url, checkedAt: review.checkedAt };
     if (recordNordicVisitorFacts(section, review, source)) changed = true;
   }
@@ -65,6 +71,8 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
 
 export function recordNordicVisitorFacts(section, review, source, rechecked = false) {
   if(review.norwegianCoolPoolValidTo!==undefined)return recordNorwegianCoolPoolAbsence(section,review,source);
+  if(review.norwegianOutdoorPoolValidTo!==undefined)return recordNorwegianOutdoorPoolAbsence(section,review,source);
+  if(review.norwegianOrdinaryPoolValidTo!==undefined)return recordNorwegianOrdinaryPoolAbsence(section,review,source);
   let changed = false;
   const replaceable = old => !old || old.url === source.url && Date.parse(old.checkedAt) <= Date.parse(source.checkedAt);
   const same = old => rechecked && old?.url === source.url && Date.parse(old.checkedAt) >= Date.parse(review.checkedAt);
@@ -247,8 +255,19 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         review.digest==="81fa715b41b99e7e959efc85bb96dd6f2e948674a7103f78cfd1a60737c7c6e4"&&
         proof==="ét til at sidde på i saunaen, og ét til at tørre sig med efterfølgende."&&
         physicalEnd==="2027-03-31"&&review.until==="2027-03-31T22:00:00Z";
-      if(!available||key!=="sauna"||review.sectionId!==section.id||
-        source.url!==review.url||(!smiaPhysical&&!lierPhysical&&!tinglevCourse&&!franaPhysical&&!engholmEvent&&!blovstroedCourse&&!islandsGuest)||
+      const bogenseRest=section.id==="dk-bogense-soebad"&&
+        review.url==="https://www.visitdenmark.dk/danmark/explore/bogense-soebad-gdk942904"&&
+        review.digest==="8085fae022e22f24712f9878b2c009205f29ab49b2823cf06e2c985e6a334639"&&
+        proof==="Ved vandet er der lækkert sand og plads til, at I kan ligge på et tæppe og nyde livet."&&
+        physicalEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      const givePhysical=section.id==="dk-give-friluftsbad"&&review.giveGallery===true&&
+        giveGalleryReviews.some(r=>r.field===key&&r.url===review.url&&r.digest===review.digest&&r.proof===proof)&&
+        physicalEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      const jellingPhysical=section.id==="dk-jelling-friluftsbad"&&review.jellingGallery===true&&
+        jellingGalleryReviews.some(r=>r.field===key&&r.url===review.url&&r.digest===review.digest&&r.proof===proof)&&
+        physicalEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      if(!available||(!givePhysical&&!jellingPhysical&&key!==(bogenseRest?"relaxArea":"sauna"))||review.sectionId!==section.id||
+        source.url!==review.url||(!smiaPhysical&&!lierPhysical&&!tinglevCourse&&!franaPhysical&&!engholmEvent&&!blovstroedCourse&&!islandsGuest&&!bogenseRest&&!givePhysical&&!jellingPhysical)||
         !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(review.until))||
         current?.available!=null)continue;
       if(current?.source&&current.source.url!==source.url)continue;

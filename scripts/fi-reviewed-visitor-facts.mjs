@@ -55,6 +55,40 @@ const lahtiExistingInventory = [
       ...(section==="fi-nastolan-uimahalli"&&{divingTower:"Lahden kaupungin 11.2.2026 hankesuunnitelman nykytilaselvityksen mukaan kiinteä hyppytorni on neljästä uimahallista vain Lahden uimahallissa. Nastolan nykyisen hallin allasluettelo tarkistettiin 1.1.2027; tieto ei koske altaan reunalta hyppäämisen tai lähtötelineiden sääntöjä."})}}]}));
 
 const reviewedVisitorFacts = [
+  {section:"fi-haapajarven-uimahalli",name:"Haapajärven uimahalli",code:"069",environment:"indoor",
+    address:"Ståhlberginkatu 10, 85800 Haapajärvi",website:"https://www.haapajarvi.fi/uimahalli",entries:[
+      // Current exact indoor sports directory explicitly identifies the
+      // pool basement as a bookable 69m² small group exercise room,
+      // not the separate Monitoimitalo gym at Opintie 2.
+      // https://www.haapajarvi.fi/palvelukanava/d4ec0712-cae8-4765-a910-23d008dc2c3c
+      // 2027-01-01T14:33:26.774Z 65e5e6936e556f4e56180bfddc8f381acebcbce129509f92efd59cda00725757
+      // Current full Ronkaala campus inventory expressly names pool and ice hall:
+      // https://haapajarvi.fi/palvelukanava/a1bd3dbf-e362-4140-b0d7-660b7bbb341f
+      // 2027-01-01T14:33:26.522Z d37ae985f7e2ba13f2aa83b0796886a423843665d5baa1e571f9449dada58784
+      // Current owner pool address https://www.haapajarvi.fi/aukioloajat
+      // 2027-01-01T14:33:27.039Z 8d7937dab1c65b2f88e7b6116db7355da60bd583938da1dac7f949a92b1f495a
+      {url:"https://www.haapajarvi.fi/sisaliikuntapaikat",sectionId:"fi-haapajarven-uimahalli",
+        checkedAt:"2027-01-01T14:33:26.174Z",digest:"21864a847acea0042cae6b94ac41ad8c406243de6fa1c76fa73db5ebf5873fa4",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kaupungin sisäliikuntapaikkaluettelon (tarkistettu 1.1.2027) perusteella uimahallin alakerrassa on pienryhmien erikseen varattava noin 69 m² liikuntatila ja kaksi pukuhuonetta, mutta ei omaa yleisön omatoimikuntosalia. Kunnan kuntosali on erillisessä Monitoimitalossa, Opintie 2. Tarkista kulku- ja varausehdot erikseen. Tieto ei ota kantaa liikuntatilan välineisiin tai ohjattuun toimintaan."}},
+    ]},
+  {section:"fi-porvoon-uimahalli",name:"Porvoon uimahalli",code:"638",environment:"indoor",
+    address:"Linnankoskenkatu 2-6, 06100 Porvoo",website:"https://api.lipas.fi/v1/sports-places/505944",entries:[
+      // Current exact owner complete other-room description explicitly
+      // identifies the dry exercise hall as a group-instruction space.
+      // City-wide 2026–27 programme names Kokonhalli/Urheiluhalli gym
+      // activities separately. Those sites remain distinct municipal gyms.
+      // https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntaa-ohjatusti-ja-omatoimisesti/
+      // 2027-01-01T14:26:30.884Z d84484d81c0127f6f2f1bd6637990b47e112d61fc7d73c74967214cc2175a102
+      // https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntatilat-ja-alueet/kokonhalli/
+      // 2027-01-01T14:26:31.235Z 415a1f9ff9678c49f47240783d8f1a1201e0af573aa6d8760763b861b3a95990
+      // https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntatilat-ja-alueet/varattavissa-olevat-sisaliikuntatilat/liikuntasalit/
+      // 2027-01-01T14:26:32.407Z 9a15e5213821d6ec2928f0fbbc6b7ba0055537bce9089ba300b8240b35021f61
+      // Exact current pool 2027-01-01T14:26:31.306Z a043e0a179b2664530d6e8fca0df8ee26785211fedc73f5138e97cde5abbae32
+      // No weight equipment absence and no baby-swim inference.
+      {url:"https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-muut-tilat/",sectionId:"fi-porvoon-uimahalli",
+        checkedAt:"2027-01-01T14:26:30.408Z",digest:"09345068f89c4d8cad7f9f007038c9e6d468404201841235e1c5f47576a67c68",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Porvoon uimahallin muiden tilojen esittelyn ja kaupungin 2026–2027 liikuntaryhmäohjelman (tarkistettu 1.1.2027) perusteella uimahallissa on ohjattujen ryhmäliikuntatuntien jumppasali, mutta ei omaa yleisön omatoimikuntosalia. Kuntosaleja on erillisissä Kokonhallissa ja Urheiluhallissa. Tarkista niiden käyttöehdot erikseen. Tieto ei ota kantaa jumppasalin välineisiin eikä estä osallistumista ryhmäliikuntaan."}},
+    ]},
   {section:"fi-lylyn-pisara",name:"Lylyn Pisara",code:"849",environment:"indoor",address:"Lylyntie 30, 69410 Sykäräinen",website:"https://lylynpisara.fi/uimahalli-toholampi/",entries:[
       // Current owner explicitly describes the separate cold water pool,
       // corroborated by active three-basin site count LIPAS505898.
@@ -89,6 +123,24 @@ const reviewedVisitorFacts = [
   {section:"fi-ilomantsin-uimahalli",name:"Ilomantsin uimahalli",code:"146",environment:"indoor",
     address:"Henrikintie 4, 82900 Ilomantsi",website:"https://api.lipas.fi/v1/sports-places/505817",
     entries:[
+      // Municipality-authored official complete indoor services list all
+      // two linked physical service locations (Liikuntahalli and Pogostan
+      // alakoulu) and explicitly locates gym access in Liikuntahalli.
+      // Separate municipal aquatic-service channels link swimming hall
+      // and Tervaruukki beach. Both current exact PTV premises confirmed.
+      // https://www.suomi.fi/palvelut/vesiliikunta-ilomantsin-kunta/a8f30ee1-b160-423a-be1c-9a9a40ba268c
+      // 2027-01-01T14:20:46.988Z d99c574c0e83b8812a98536f2683e9e5adbbbefe95b1210221dcc21526c71217
+      // https://www.suomi.fi/palvelut/palvelupiste/ilomantsin-liikuntahalli-ilomantsin-kunta/8e7af86d-f724-4eb1-8415-b883e37ca540
+      // Updated 23.10.2026, reviewed 2027-01-01T14:21:35.972Z b63ef4d9ed321770b0716b01f94c2946b8584d45a6e2c32e41b2232f28b92bf1
+      // https://www.suomi.fi/palvelut/palvelupiste/ilomantsin-uimahalli-ilomantsin-kunta/c3936276-0e1b-40b0-9f62-c433f35329ea
+      // Reviewed 2027-01-01T14:21:36.306Z ded34214d4730c03f2018b9ca4b5ca93153d509594bfee9faf2443168553c067.
+      // Current municipal general overview describes two buildings a walk
+      // apart; municipal spring2026 public sports guide p10 agrees.
+      // https://www.ilomantsi.fi/vapaa-aika/liikunta/
+      // https://www.ilomantsi.fi/wp-content/uploads/2026/01/Voimaa-vanhuuteen_lehtinen-KEVAT-2026.pdf
+      { url:"https://www.suomi.fi/palvelut/sisaliikuntapaikat-ilomantsin-kunta/d6fba2df-f138-459d-a8c9-af92c62136f9",sectionId:"fi-ilomantsin-uimahalli",
+        checkedAt:"2027-01-01T14:20:46.692Z",digest:"bf5bb35c6b07e543d2d5617b7573b791efbe55560b63b72afaa231d869756c4d",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kunnan sisäliikuntapalvelun ja erillisen vesiliikuntapalvelun kohdeluettelot tarkistettu 1.1.2027. Ilomantsin uimahallissa (Henrikintie 4) ei ole omaa yleisön kuntosalia. Kunnan kuntosali on erillisessä liikuntahallissa Pogostantie 13; varmista salin omat käyttöehdot. Tieto ei koske yksityisiä saleja tai mahdollisia muita huonetiloja."}},
       // Current municipality-authored PTV updated 31.8.2026 explicitly
       // describes five distinct pools including wading and whirlpool.
       // Active LIPAS505817 event2024-11-11 five typed basins total269m²,
@@ -1277,6 +1329,21 @@ const reviewedVisitorFacts = [
     code: "090", environment: "indoor", address: "Sairaalantie 4, 79700 Heinävesi", reservationOnly: true,
     website: "https://www.heinavesi.fi/vapaa-aika-ja-kulttuuri/liikunta/allas-osaston-varaus/",
     entries: [
+      // Municipality's 2026–27 complete booking scheme distinguishes
+      // the yläkoulu/Monitoimitalo gym (Kenttätie 1) and the separate
+      // bookable service-centre pool (Sairaalantie 4).
+      // https://www.heinavesi.fi/vapaa-aika-ja-kulttuuri/liikunta/
+      // https://www.heinavesi.fi/vapaa-aika-ja-kulttuuri/liikunta/kuntosali-ja-liikuntasali/
+      // https://www.heinavesi.fi/varhaiskasvatus-ja-koulutus/perusopetus/ylakoulu/
+      // Municipality's 2026 guide p20 corroborates both exact services:
+      // https://www.heinavesi.fi/wp-content/uploads/2026/03/Esite-5.pdf#page=20
+      // Current exact separate public booking pool route checked
+      // 2027-01-01T14:33:52.131Z 9cef85e10531ebc86bd58e2ef5306d4a98d458ec4b7928cdd3ada00cbfc8e54d.
+      // Scope the negative to public booking at this pool, not health
+      // service facilities or all physical spaces in the wider building.
+      {url:"https://erp.asio.fi/onlinekalenteri/heinavesi/guest.php?page=",sectionId:"fi-heinaveden-allasosasto",
+        checkedAt:"2027-01-01T14:33:51.944Z",digest:"75df11a2c2eec68eb1ef1ac79222ecd0c670a1f4516361cd03b8e8ce268edc4c",negativeProofThrough:"2027-06-06",
+        amenities:{gym:false},amenityNotes:{gym:"Kunnan tilavarauspalvelun ja kauden 2026–2027 tilaluettelon (tarkistettu 1.1.2027) perusteella palvelukeskuksen varattavassa allasosastossa ei ole yleisön omatoimikuntosalia. Kunnan erillinen varattava yläkoulun kuntosali sijaitsee Kenttätie 1:ssä. Allasvaraus ei anna kuntosalin käyttöoikeutta. Tieto ei ota kantaa palvelukeskuksen terveydenhuollon tiloihin tai altaan vesiliikuntavälineisiin."}},
       // The municipality links directly to the public booking page; its
       // exact facility description confirms independent on-screen exercise.
       { url: "https://erp.asio.fi/onlinekalenteri/heinavesi/guest.php?ctila=9&kt=tila&laji=Palvelukeskuksen+uima-allas",
@@ -1856,6 +1923,19 @@ const reviewedVisitorFacts = [
         digest: "27d71f970ea0ba4cac7ccbc2706603dffadb6f45c0945a46c6f7caa024f48e60",
         classGuidance: "Uimahallissa voi osallistua virtuaalivesijumppaan.",
         amenities: { classes: true } },
+      // Municipality's complete indoor-facilities directory lists all
+      // four area gyms separately. Municipal service-voucher business
+      // register and current operators identify separate physical addresses.
+      // https://isokyro.fi/hyvinvointi-ja-vapaa-aika/ikaihmiset/palveluseteli/palveluseteliyritykset/
+      // 2027-01-01T14:29:26.180Z acc55ebc380aa828071e46b31fb0ab10733e292773ce757a3ea4443acf3166f9
+      // Current exact Pärske owner page 2027-01-01T14:29:26.454Z 27d71f970ea0ba4cac7ccbc2706603dffadb6f45c0945a46c6f7caa024f48e60
+      // https://www.kyronmaanpowerclub.fi/ Marttilantie 12 A5
+      // https://painovoimala.fi/Yhteystiedot/ Kivikatu 10
+      // https://fysiokipina.fi/yhteystiedot/ Pohjankyröntie 146 C
+      // https://fysiox.fi/yhteystiedot/ Asematie 5, Tervajoki
+      {url:"https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/liikuntapalvelut/sisaliikuntapaikat/",sectionId:"fi-isonkyron-uimahalli",
+        checkedAt:"2027-01-01T14:29:26.091Z",digest:"2fc63b6e1a4b0baf791259a46d4ee06e118f235c5ab486511c79702d23453008",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kunnan sisäliikuntapaikkaluettelon (tarkistettu 1.1.2027) mukaan uimahalli Pärskeessä ei ole omaa yleisön omatoimikuntosalia. Alueen kuntosalit ovat erillisiä kohteita, kuten Power Club Marttilantie 12, Painovoimala Kivikatu 10 ja FysioX Tervajoella Asematie 5. Tarkista niiden käyttöehdot erikseen. Tieto ei ota kantaa uimahallin liikuntavälineisiin."}},
     ] },
   { section: "fi-ivalon-uimahalli", name: "Ivalon uimahalli",
     code: "148", environment: "indoor", address: "Leiritie 37, 99800 Ivalo",
@@ -2861,6 +2941,22 @@ const reviewedVisitorFacts = [
     code: "399", environment: "indoor", address: "Reiniuksentie 8, 66400 LAIHIA",
     website: "https://laihia.fi/hyvinvointi-ja-vapaa-aika/liikunta/liikuntatilat-ja-alueet/sisaliikuntapaikat/vesiliikunta-uimahalli/",
     entries: [
+      // Current municipal complete indoor-facility directory and access
+      // card forms name two gyms in separately named sports buildings.
+      // Municipal pool Reiniuksentie8, Monitoimitalo Länsitie62,
+      // Trysköö Areena Länsitie60. No ordinary public gym within pool.
+      // https://laihia.fi/hyvinvointi-ja-vapaa-aika/liikunta/liikuntakortit/
+      // 2027-01-01T14:19:31.214Z bb38a461bc7e7d76bab46f33f55d867509f5731cac4b06b8bedda263ce3dbf5b
+      // https://laihia.fi/kunta-ja-hallinto/asioi-ja-vaikuta/lomakkeet/erityisryhmien-uinti-ja-kuntosalikorttihakemus/
+      // 2027-01-01T14:20:46.065Z 85767a5932c165f36b165e11dde1d83d3fbd3f8f27faf17bb19baa52f6b9e756 (public instructions only)
+      // https://www.suomi.fi/palvelut/palvelupiste/laihian-monitoimitalo-laihian-kunta/22b9c387-eeda-44b5-9f63-039fdb61c53c
+      // 2027-01-01T14:20:45.481Z 77961853696b6d2edd554af86fc0c581327fca37b3758b2f9c555048812f5a6b
+      // https://laihia.fi/hyvinvointi-ja-vapaa-aika/liikunta/liikuntatilat-ja-alueet/sisaliikuntapaikat/uusi-liikuntahalli/
+      // 2027-01-01T14:19:30.729Z 741c9af049b22064e7ffd7ba2186f8f43bc9de08fcd288da6b5b56d0938973eb
+      // Exact pool current 2027-01-01T14:20:45.104Z c9ebfe0325e9f5889dbb5d98fac29b1637b2c70ea5288a588f7433b61af0bd9d
+      { url:"https://laihia.fi/hyvinvointi-ja-vapaa-aika/liikunta/liikuntatilat-ja-alueet/sisaliikuntapaikat/",sectionId:"fi-laihian-uimahalli",
+        checkedAt:"2027-01-01T14:19:30.261Z",digest:"def6b6c23437ac59d5b91ef1d2cacb593a0cf16165f0db2bdacb31caf0bb4de2",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kunnan sisäliikuntapaikkaluettelo ja erillisiä uinti- ja kuntosalikortteja koskevat tiedot tarkistettu 1.1.2027. Laihian uimahallissa (Reiniuksentie 8) ei ole omaa yleisön kuntosalia. Kuntosalit ovat erillisissä liikuntarakennuksissa: Monitoimitalo (Länsitie 62) ja Trysköö Areena (Länsitie 60). Tarkista niiden käyttöehdot erikseen. Tieto ei koske mahdollisia muita huonetiloja."}},
       // Municipal property-company manager and custodian on-site in Sept
       // 2026 document the completed HVAC replacement, and the 2018–19
       // finished renovation that expanded the public saunas/changing rooms.
@@ -2914,6 +3010,24 @@ const reviewedVisitorFacts = [
     code: "400", environment: "indoor", address: "Urheilutie 11, 23800 LAITILA",
     website: "https://api.lipas.fi/v1/sports-places/505878",
     entries: [
+      // Official 17.2.2022 municipal description of ALL city-owned
+      // indoor sport sites locates its weight room in Urheilutalo.
+      // Current exact indoor directory and service-location profiles
+      // still separate the weight room at Urheilutie9 and pool at11.
+      // The separate commercial gym programme identifies its sellers
+      // and the pool as payment point, not the equipment location.
+      // https://laitila.cloudnc.fi/fi-FI/Toimielimet/Kaupunginvaltuusto/Kokous_2132022/Kristillisdemokraattien_ja_Keskustan_val(8830)
+      // Current checked 2027-01-01T14:15:46.895Z f2a1b80655838d7b8855d38fe1880b4ca4a9d3823f9a8addd2e21723fd866627
+      // https://www.laitila.fi/kulttuuri-ja-vapaa-aika/liikunta/sisaliikuntatilat/urheilutalo/
+      // Current checked 2027-01-01T14:15:45.904Z 48afdbd001d9c3049d2309d909c884e57f68f3184a41eae41629dad8089f50b4
+      // https://www.laitila.fi/kulttuuri-ja-vapaa-aika/liikunta/sisaliikuntatilat/uimahalli/
+      // Current checked 2027-01-01T14:15:46.261Z e0eb3b5cd91e79e17c9e30f21c2f9f2e5877684a94a108d1fc3fd7866b086890
+      // https://www.laitila.fi/kulttuuri-ja-vapaa-aika/hyvinvoinnin-edistaminen/kulttuuria-ja-vapaa-aikaa-laitilassa-kortti/
+      // Current checked 2027-01-01T14:15:46.528Z 71b3da971e7c143aea0fdbba0a3f43e14f6b60ec44934999948445c26685e499
+      // No post-renovation opening date or expired subsidy-rate claim.
+      { url:"https://www.laitila.fi/kulttuuri-ja-vapaa-aika/liikunta/sisaliikuntatilat/",sectionId:"fi-laitilan-uimahalli",
+        checkedAt:"2027-01-01T14:15:45.437Z",digest:"794245728716db779740ba9f420acbbe6d17d8e0dfb79f00538cb2aefa67911c",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Laitilan kaupungin sisäliikuntapaikkojen luettelo ja kohdesivut, tarkistettu 1.1.2027, erottavat uimahallin (Urheilutie 11) ja Urheilutalon (Urheilutie 9). Uimahallissa ei ole omaa yleisön kuntosalia. Urheilutalon punttisali on erillinen kohde; varmista remontin jälkeinen avaaminen kaupungilta. Kaupungin erillisessä kuntosaliohjelmassa on myös yksityisiä saleja; tarkista niiden ajantasaiset ehdot. Tieto ei ota kantaa mahdollisiin muihin huonetiloihin."}},
       { url: "https://www.laitila.fi/kulttuuri-ja-vapaa-aika/liikunta/sisaliikuntatilat/uimahalli/",
         checkedAt: "2026-12-30T04:25:07.830Z",
         digest: "0a8230866786ca06ea16b7dd6bd8e21c46ca030b500d576226417000dfa60a72",
@@ -3173,6 +3287,24 @@ const reviewedVisitorFacts = [
     code: "508", environment: "indoor", address: "Miinanpellonpolku 4, 35800 Mänttä",
     website: "https://api.lipas.fi/v1/sports-places/505912",
     entries: [
+      // Current comprehensive municipal gym directory explicitly lists two
+      // city gyms and separately named commercial operators. City facility
+      // pages identify Parkkivuori Hopunmäentie15, Kolho Postitie2A,
+      // pool Miinanpellonkatu4. Separate gym provider/visitor addresses.
+      // Parkkivuori 2027-01-01T14:18:52.381Z 57cb8925e4244378fccba92a938ab87fe9d3e6fe25fb0875220e8e28e1d5e9f7
+      // https://manttavilppula.fi/kulttuuri-ja-vapaa-aika/liikuntapalvelut/liikuntapaikat/parkkivuoren-ulkoilupuisto/
+      // Kolho 2027-01-01T14:19:29.554Z bd46520656a3b88fa3be684fca66ac6ba28e5b5692e45764439cdcaac58519dc
+      // https://manttavilppula.fi/kulttuuri-ja-vapaa-aika/liikuntapalvelut/liikuntapaikat/kolho-liikuntapaikat/
+      // Owner pool 2027-01-01T14:18:53.151Z 15c7d3d3b94d2cf33ea1aad95cb97032eeb8894a794fc7bbc62a7737a5993500
+      // https://manttavilppula.fi/kulttuuri-ja-vapaa-aika/liikuntapalvelut/uimahalli/
+      // https://www.lhk-liike.fi/kuntosali Koneenhoitajankatu6
+      // https://visittaidekaupunki.fi/nae_ja_koe/vapaa-aikakeskus-topina-center/ Paavonkuja1
+      // Checked 2027-01-01T14:20:44.891Z 019468c60067efc3754ed2ab64f6764d5a22ac6dee8b83bd6fb2b0331ed9c5dd
+      // Private physiotherapy practice Tehtaankatu6 independently named.
+      // No claim about its current visitor hours or other independent gyms.
+      { url:"https://manttavilppula.fi/kulttuuri-ja-vapaa-aika/liikuntapalvelut/liikuntapaikat/kuntosalit/",sectionId:"fi-mantan-uimahalli",
+        checkedAt:"2027-01-01T14:18:52.343Z",digest:"9359993e8566177b2cd42e3ed8e237f351c8495cd9d1f2cda1212e4d25cdb88c",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kaupungin kuntosalipalvelun luettelossa 1.1.2027 kaupungin salit ovat Parkkivuoren urheilutalolla (Hopunmäentie 15, Vilppula) ja Kolhossa (Postitie 2A). Mäntän uimahallilla, Miinanpellonkatu 4, ei ole omaa yleisön kuntosalia. Luettelossa mainitut yksityiset kuntosalitoimijat ovat erillisiä kohteita. Tarkista kuntosalin omat käyttöehdot. Tieto ei ota kantaa mahdollisiin muihin huonetiloihin."}},
       // Current exact municipality Finnish/English full facility
       // inventory lists lap, wellness/therapy with massage showers and
       // children's pool (slide and fixed platform separate structures).
@@ -3273,6 +3405,21 @@ const reviewedVisitorFacts = [
     code: "494", environment: "indoor", address: "Veturitie 7, 91500 Muhos",
     website: "https://api.lipas.fi/v1/sports-places/505909",
     entries: [
+      // Town indoor facility directory and annual senior-access products
+      // explicitly distinguish the pool and Tähtiareena gym at Muhostie5.
+      // Current municipal pool address Veturitie9; active LIPAS505909
+      // retains earlier Veturitie7 for the same named municipal hall.
+      // Owner pool reviewed 2027-01-01T14:18:53.809Z 4dc5b68652f977a26dabc74ea47cf439d2a950fe8c53dd5dac8cb4aa84e13108
+      // https://muhos.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/uimahalli/
+      // Exact indoor facilities 2027-01-01T14:18:53.763Z d57b5c11777a24e06459ef0b7018c41c0b2f9c8700df6ebcc364db418614a653
+      // https://muhos.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/sisaliikuntatilat/
+      // Dec2026 holiday service distinction 2027-01-01T14:18:53.848Z b63b4291caa46870b1a84b04be6b9ff8a85ec180f0a717ea158884a6d0b2b00d
+      // https://muhos.fi/ajankohtaista/kunnan-palvelut-vuodenvaihteessa-2/
+      // Separate private operator LaiffiGym at Valtatie21, current
+      // https://laiffigym.fi/ 2027-01-01T14:18:54.636Z 20171a5c2a4e1c141a0c44b7310ee00b7724f544173f7c867747dd02135bcf46
+      { url:"https://muhos.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/",sectionId:"fi-muhoksen-uimahalli",
+        checkedAt:"2027-01-01T14:18:53.475Z",digest:"85f416f566bce92a6dd919fef69e7bb553a77cd44875307ada7c49b02eaf06b1",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kunnan liikuntapaikkaluettelon, sisäliikuntatilojen ja erillisten kuntosalikäyttöoikeuksien perusteella 1.1.2027 Muhoksen uimahallissa ei ole omaa yleisön kuntosalia. Kunnan kuntosali sijaitsee Tähtiareenalla (Muhostie 5); uimahallin osoite kunnan mukaan on Veturitie 9. Tarkista salin omat käyttöehdot. Tieto ei koske muita rakennuksia tai mahdollisia muita huonetiloja."}},
       { url: "https://muhos.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/uimahalli/",
         checkedAt: "2026-12-30T04:25:56.506Z",
         digest: "4dc5b68652f977a26dabc74ea47cf439d2a950fe8c53dd5dac8cb4aa84e13108",
@@ -4034,6 +4181,16 @@ const reviewedVisitorFacts = [
     code: "739", environment: "indoor", address: "Peltoinlahdentie 15, 54800 Savitaipale",
     website: "https://www.savitaipale.fi/media/ajankohtaista/kuntatiedote-2-26.pdf?v=KIHXmRbjYp0WF5v_6t6RjGl5gnvwP60jIqgMZf6R2pg#page=4",
     entries: [
+      // Current full municipality indoor sport inventory places the
+      // municipal gym in Liikuntatalo at Jonni Myyräntie 1, the private
+      // Savikunto at Peltoinlahdentie 11, and the pool at number 15.
+      // Current pool page independently lists separate swim/gym products
+      // and the pool visitor services. No guided activity restriction.
+      // https://savitaipale.fi/uimahalli 2027-01-01T14:29:26.382Z
+      // 9d808226564447fe4be73cb7460a73806e56025c7b80e7cd8969c3385f394a36
+      {url:"https://savitaipale.fi/sisaliikunta",sectionId:"fi-savitaipaleen-uimahalli",
+        checkedAt:"2027-01-01T14:29:26.303Z",digest:"f518573c69fd87846e4e7d8fff3fc34515eb3c775f31ca842209852b5e1d1f9b",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kunnan sisäliikuntapaikkaluettelon ja uimahallin palvelukuvauksen (tarkistettu 1.1.2027) perusteella uimahallissa ei ole omaa yleisön omatoimikuntosalia. Erillinen Liikuntatalon kuntosali on Jonni Myyräntie 1:ssä ja yksityinen Savikunnon kuntosali Peltoinlahdentie 11:ssä. Uimahalli sijaitsee numerossa 15. Tarkista erillisten kuntosalien käyttöehdot. Tämä ei rajoita uimahallin vesiliikuntaa."}},
       { url: "https://savitaipale.fi/uimahalli",
         checkedAt: "2026-12-30T04:25:57.898Z",
         digest: "2eab069ed71bd9041114878f9f805b79db9fa4145e8e4317a479402437159338",
@@ -4526,6 +4683,21 @@ const reviewedVisitorFacts = [
         checkedAt: "2026-12-30T04:25:58.469Z",
         digest: "91f7baa490c57c516647f449b29c2e4e09a3697c36c823c979d176bdc1c7d2ae",
         note: "Kysy löytötavaroita lipunmyynnistä. Halli säilyttää tavaroita kolme kuukautta." },
+      // Current city complete public and private gym directory is
+      // corroborated by the 2021–2025 wellbeing report and 2026–2029 plan,
+      // p6, explicitly two municipal and three private gyms.
+      // https://www.oulainen.fi/sites/oulainen.fi/files/Hyvinvointikertomus%202021-2025%20ja%20hyvinvointisuunnitelma%202026-2029.pdf#page=6
+      // https://www.oulainen.fi/jaahalli-oula-areena Kotimarjalankatu 1
+      // 2027-01-01T14:30:37.723Z 948b703d16851afffde98736d5c9bce75d7ffdec39695d8bb7599db698661512
+      // https://oulainen.fi/ylakoulu Oulaistenkatu 58
+      // 2027-01-01T14:30:37.791Z b8eebbab4e56d29630c942dad0b0eeef19fac2663d51e229af3a736919c8472c
+      // https://vahvaote.fi/yhteystiedot/ Keskuskatu 6
+      // https://www.liikuntakeskusbuusti.fi/oulainen Hakapolku 6
+      // https://www.coronaria.fi/toimipaikat/coronaria-kuntoutus-ja-terapiapalvelut-oulainen/ Reservikomppaniankatu 11 (separate operator, not Lähde)
+      // Current pool exhaustive visitor facilities 2027-01-01T14:30:37.568Z bc9d02bea9b23faa013d5017483ab4ec503177bb4e4a82c97db1dc355f63a6e6
+      {url:"https://oulainen.fi/sisaliikuntapaikat",sectionId:"fi-uimahalli-lahde",
+        checkedAt:"2027-01-01T14:30:37.460Z",digest:"9aa0829487176ecd5c46f81dbc82a71e0ee618ad9d05c6bdafac2d9a4cea18fa",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kaupungin sisäliikuntapaikkaluettelon ja uimahallin palvelukuvauksen (tarkistettu 1.1.2027) perusteella Lähteessä ei ole omaa yleisön omatoimikuntosalia. Kaupungin kuntosalit sijaitsevat erikseen Oula Areenassa (Kotimarjalankatu 1) ja yläkoulussa (Oulaistenkatu 58). Yksityiset Vahva Ote, Buusti ja Taukokangas ovat erillisiä kohteita. Tämä ei rajoita uimahallin vesiliikuntaa."}},
     ] },
   { section: "fi-uimahalli-pikkusaimaa", name: "Uimahalli PikkuSaimaa",
     code: "740", environment: "indoor", address: "Uimahallinkatu 2, 57100 SAVONLINNA",

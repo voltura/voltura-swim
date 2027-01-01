@@ -1,3 +1,5 @@
+import {jellingGalleryReviews,readJellingGallery} from "./danish-jelling-gallery-source.mjs";
+import {giveGalleryReviews,readGiveGallery} from "./danish-give-gallery-source.mjs";
 import {alhedeHolidayPoster,readAlhedeHolidayPoster} from "./danish-alhede-holiday-tariff.mjs";
 import {themRampUrl,readThemRamp} from "./danish-them-ramp-source.mjs";
 import {sauna85RestReviews,readSauna85Rest} from "./danish-sauna85-rest-source.mjs";
@@ -121,6 +123,8 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.solabadetRamp===true&&rule.url===solabadetAccessUrl)page.readDocument=readSolabadetRamp;
     if(rule.sauna85Rest===true&&sauna85RestReviews.some(r=>r.url===rule.url))page.readDocument=readSauna85Rest;
     if(rule.samsoRest===true&&rule.url===samsoRestPhoto)page.readDocument=readSamsoRest;
+    if(rule.giveGallery===true&&giveGalleryReviews.some(r=>r.url===rule.url))page.readDocument=readGiveGallery;
+    if(rule.jellingGallery===true&&jellingGalleryReviews.some(r=>r.url===rule.url))page.readDocument=readJellingGallery;
     if(rule.ringkoebingAccess===true&&rule.url===ringkoebingAccessUrl)page.readDocument=readRingkoebingAccess;
     if(rule.themRamp===true&&rule.url===themRampUrl)page.readDocument=readThemRamp;
     if(rule.slotsoebadetRest===true&&rule.url===slotsoebadetRestUrl)page.readDocument=readSlotsoebadetRest;

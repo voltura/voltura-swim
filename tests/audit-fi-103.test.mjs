@@ -14,6 +14,15 @@ function snapshot(review) {
   const facility = structuredClone(fi.facilities.find(f => f.id === (review.facility ?? review.section)));
   const section = facility.sections.find(s => s.id === review.section);
   // Older published catalogues carry blank notes and a previous official URL.
+  // Piispala's current public LIPAS identity is independently verified.
+  // Keep the original seed alias explicit; the dedicated paired-source
+  // tests reject any other owner and never promise access to the water.
+  if(section.id==="fi-piispalan-uimahalli"){
+    assert.equal(facility.operator,"Nuorisokeskus Piispala");
+    assert.equal(section.website,"https://www.snk.fi/en/nuorisokeskukset/piispala-2/");
+    assert.equal(review.website,"https://api.lipas.fi/v1/sports-places/505942");
+    facility.operator="Kannonkoski";
+  }
   section.website = review.website;
   if (section.id === "fi-lohja-spa") section.name = "Lohja Spa";
   if (section.id === "fi-oulun-saunalautta-hehku") section.name = "Oulun Saunalautta Hehku";

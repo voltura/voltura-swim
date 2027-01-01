@@ -7,9 +7,13 @@ import {finnishVisitorReviews} from "../scripts/fi-reviewed-visitor-facts.mjs";
 import {documentedAmenity} from "../src/model.ts";
 import {collectionHealth} from "../scripts/collection-health.mjs";
 const fi=JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url),"utf8"));
-const id="fi-laihian-uimahalli",review=finnishVisitorReviews.find(r=>r.section===id),entry=review.entries.find(e=>e.negativeProofThrough);
+const id="fi-laihian-uimahalli",review=finnishVisitorReviews.find(r=>r.section===id),entry=review.entries.find(e=>e.negativeProofThrough && e.amenities?.babysim===false);
+const gym=review.entries.find(e=>e.amenities?.gym===false);
 const now="2027-01-01T11:27:00Z";
 test("Laihia unimplemented municipal baby-swimming plan is a finite negative, not a physical restriction",async()=>{
+  assert.deepEqual(gym.amenities,{gym:false});
+  assert.equal(gym.url,"https://laihia.fi/hyvinvointi-ja-vapaa-aika/liikunta/liikuntatilat-ja-alueet/sisaliikuntapaikat/");
+  assert.equal(gym.checkedAt,"2027-01-01T14:19:30.261Z");assert.equal(gym.negativeProofThrough,"2027-06-30");
   const f=structuredClone(fi.facilities.find(f=>f.id===id)),s=f.sections[0],cat={...fi,facilities:[f]};
   s.amenities.babysim={available:null};const admission=structuredClone(s.admission),hours=structuredClone(s.hours),other=structuredClone(s.amenities),pools=structuredClone(s.pools);delete other.babysim;
   applyFinnishVisitorFacts(cat,now);

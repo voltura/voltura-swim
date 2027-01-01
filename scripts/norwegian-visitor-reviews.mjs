@@ -1,3 +1,5 @@
+import {norwegianOrdinaryPoolReviews} from "./norwegian-ordinary-pool-inventory.mjs";
+import {norwegianOutdoorPoolReviews} from "./norwegian-outdoor-pool-inventory.mjs";
 import {norwegianCoolPoolReviews} from "./norwegian-cool-pool-inventory.mjs";
 import {solabadetAccessUrl,solabadetRampDigest} from "./norwegian-solabadet-access.mjs";
 import {lustrabadetAccessUrl,lustrabadetAccessProof} from "./norwegian-lustrabadet-access.mjs";
@@ -7,6 +9,17 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  ...norwegianOrdinaryPoolReviews,
+  ...norwegianOutdoorPoolReviews,
+  // Current operator explicitly names three seasonal outdoor warm tubs
+  // at Bøverstranda; current park overview also independently confirms
+  // the attraction. No particular temperature or opening guaranteed.
+  {sectionId:"no-bo-sommerland",website:"https://www.sommarland.no/",
+    destination:["Bø Sommarland","Bø Sommarland","4020","Bø Sommarland","Bø Sommarland, Steintjønnvegen, Bø, Norge","outdoor",false],
+    url:"https://www.sommarland.no/opplevelser/attraksjoner/boblebad",checkedAt:"2027-01-01T14:23:57.083Z",
+    digest:"ba0b7e2ee9600af640f2d31d50cfad0c2250507ce5224380fac996908a7eaa31",
+    amenities:{hotTub:"På Bøverstranda har vi tre boblebad med plass til 6 personer per stykk. Her kan du slappe av i de varmende boblene."},
+    amenityGuidance:{hotTub:"Bø Sommarland oppgir tre boblebad ved Bøverstranda, seks personer per kar. Anlegget er sesongåpent utendørs; dagens åpning, adgang, temperatur og drift av boblebadene er ikke bekreftet."}},
   // The actual club timetable explicitly defines HH as Haraldshallen and
   // lists coached youth and adult swimming; the municipal current venue
   // confirms club rentals at this exact pool. The age examples are the

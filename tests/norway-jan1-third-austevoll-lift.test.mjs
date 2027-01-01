@@ -9,10 +9,13 @@ import { fetchNordicSource } from "../scripts/nordic-source-resilience.mjs";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 const seed=JSON.parse(readFileSync(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
 const expected=["no-austevollbadet"];
-const rules=expected.map(id=>norwegianVisitorReviews.find(r=>r.sectionId===id&&r.checkedAt>="2027-01-01T00:52:00Z"));
+const rules=expected.map(id=>norwegianVisitorReviews.find(r=>r.sectionId===id&&r.checkedAt>="2027-01-01T00:52:00Z"&&r.amenities?.accessible!==undefined));
 const at="2027-01-01T00:53:00Z";
 const get=(c,r)=>{const facility=c.facilities.find(f=>f.id===(r.facilityId??r.sectionId));return {facility,section:facility.sections.find(s=>s.id===r.sectionId)};};
 test("Installed Austevoll pool lift is scoped to the exact facility",()=>{
+  const bath=norwegianVisitorReviews.find(r=>r.sectionId===expected[0]&&r.amenities?.hotTub!==undefined);
+  assert.equal(bath.url,"https://www.austevoll.kommune.no/artikkel/austevollbadet-enhetsside");
+  assert.equal(bath.checkedAt,"2027-01-01T14:35:01.898Z");assert.deepEqual(bath.absent,["hotTub"]);
   assert.ok(rules.every(Boolean));assert.equal(rules.reduce((n,r)=>n+Object.keys(r.amenities).length,0),1);
   for(const rule of rules){
     const original=get(seed,rule),facility=structuredClone(original.facility),section=facility.sections.find(s=>s.id===rule.sectionId);

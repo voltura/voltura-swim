@@ -1,3 +1,5 @@
+import {jellingGalleryArticle,jellingGalleryReviews} from "./danish-jelling-gallery-source.mjs";
+import {giveGalleryArticle,giveGalleryReviews} from "./danish-give-gallery-source.mjs";
 import {munkeboPreviewUrl,munkeboAccessProof} from "./danish-munkebo-reopening-source.mjs";
 import {themRampUrl,themRampDigest,themRampProof} from "./danish-them-ramp-source.mjs";
 import {sauna85RestReviews} from "./danish-sauna85-rest-source.mjs";
@@ -4117,4 +4119,52 @@ export const danishVisitorReviews = [
     amenities:{accessible:"Fra Parterren er der hhv. trappe og elevator op til forhallen (foyeren),"},
     amenityGuidance:{accessible:"Gudenåcenterets parkeringsvejledning angiver, at P-plads 2 på Kirkevej ligger i niveau med hovedindgangen og forhallen, og at der er elevator mellem forhallen og parterren, hvor svømmehallen ligger. Dette dokumenterer centrets adgangsvej til svømmehallens etage; spørg om adgang gennem selve svømmehallens døre, omklædning og adgang til vandet, som ikke er bekræftet."},
   },
+  {
+    // The municipal bathing profile (revised 2024, still linked from the
+    // municipality page updated 10 February 2026) confirms two purpose-built
+    // fine-sand areas framed by wood deck at the bath itself.
+    // https://www.nordfynskommune.dk/fritid-og-faellesskaber/badestrande/nordfynske-badestrande/bogense-soebad/
+    // digest fb1d4197f7a1160fe1c4ab205a9fda919a7ab4ccd4be5f8abdb029d0086c00e3
+    // https://www.nordfynskommune.dk/media/laai1x04/bogense-soebad-2024.pdf#page=4
+    // PDF SHA256 42074b95420855f805599aedd649fd97be0f58bf5f2f1cf5e7039fdfcd86d396.
+    // The current official destination description corroborates their use
+    // for relaxing, not the projected future expansion or a wellness area.
+    sectionId:"dk-bogense-soebad",website:"https://www.visitfyn.dk/fyn/oplevelser/bogense-soebad-gdk942904",
+    destination:["Bogense Søbad","Nordfyns Kommune","480","Bogense Søbad","Østre Havnevej 30, 5400 Bogense","outdoor",false],
+    url:"https://www.visitdenmark.dk/danmark/explore/bogense-soebad-gdk942904",
+    checkedAt:"2027-01-01T14:26:32.091Z",digest:"8085fae022e22f24712f9878b2c009205f29ab49b2823cf06e2c985e6a334639",
+    physicalReviewValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",
+    amenities:{relaxArea:"Ved vandet er der lækkert sand og plads til, at I kan ligge på et tæppe og nyde livet."},
+    amenityGuidance:{relaxArea:"Nordfyns Kommunes badevandsprofil beskriver to anlagte sandarealer indrammet af trædæk ved søbadet. Den aktuelle officielle destinationsbeskrivelse bekræfter plads til at ligge på eget tæppe ved vandet. Udendørs opholds- og solbadningsareal; liggestole, indendørs wellness og fremtidig udvidelse er ikke bekræftet. Tjek aktuelle forhold før besøg."},
+  },
+  // The exact publicly linked municipal gallery shows a physical barrel
+  // sauna and a furnished poolside terrace. A 16 July 2024 contemporaneous
+  // report attributed to Vejle Kommune describes relaxation areas in both
+  // https://voresbyvejle.dk/a/hop-i-poolen-i-jelling-og-give-friluftsbad/81987deb-fd56-4e87-80d5-f84edfab8af3
+  // Jelling and Give, noting amenities differ; no feature is transferred
+  // from Jelling. Recheck before summer, not a 2027 opening promise.
+  ...giveGalleryReviews.map(r=>({
+    sectionId:"dk-give-friluftsbad",website:giveGalleryArticle,
+    destination:["Give Friluftsbad","Vejle Kommune","630","Give Friluftsbad","Skovbakken 34, 7323 Give","outdoor",false],
+    url:r.url,checkedAt:"2027-01-01T14:30:09.000Z",digest:r.digest,giveGallery:true,
+    physicalReviewValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",
+    amenities:{[r.field]:r.proof},
+    amenityGuidance:{[r.field]:r.field==="sauna"?
+      "Vejle Kommunes offentlige billedgalleri for Give Friluftsbad viser en udendørs tøndesauna ved friluftsbadet. Billedet dokumenterer det fysiske anlæg, ikke at saunaen er i drift, tilgængelig eller inkluderet i entréen. Spørg operatøren om adgang og eventuelle særskilte priser i den kommende badesæson.":
+      "Vejle Kommunes offentlige billedgalleri for Give Friluftsbad viser en indrettet udendørs terrasse ved svømmebassinet med siddepladser, borde og parasoller. Det er et opholdsareal til pauser i badesæsonen, ikke en indendørs wellnesslounge eller garanti for møbler på besøgsdagen. Tjek aktuelle forhold før besøg."},
+  })),
+  // The exact primary Jelling gallery independently shows a barrel
+  // sauna and rigid, supported diving platforms at two levels.
+  // Destination prose calls its 1/3/5 m equipment vipper; photographs
+  // prove fixed tower existence, not height, use or safe operation.
+  ...jellingGalleryReviews.map(r=>({
+    sectionId:"dk-jelling-friluftsbad",website:jellingGalleryArticle,
+    destination:["Jelling Friluftsbad","Vejle Kommune","630","Jelling Friluftsbad","Mølvangvej 53, 7300 Jelling","outdoor",false],
+    url:r.url,checkedAt:"2027-01-01T14:34:49.000Z",digest:r.digest,jellingGallery:true,
+    physicalReviewValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",
+    amenities:{[r.field]:r.proof},
+    amenityGuidance:{[r.field]:r.field==="sauna"?
+      "Vejle Kommunes offentlige billedgalleri for Jelling Friluftsbad viser en udendørs tøndesauna ved friluftsbadet. Billedet dokumenterer det fysiske anlæg, ikke at saunaen er i drift, tilgængelig eller inkluderet i entréen. Spørg operatøren om adgang og eventuelle særskilte priser i den kommende badesæson.":
+      "Vejle Kommunes offentlige billedgalleri for Jelling Friluftsbad viser et fast udspringstårn med faste platforme i to niveauer. Højderne på de faste platforme er ikke dokumenteret særskilt fra de vipper, som andre beskrivelser omtaler. Spørg livredder eller operatør om aktuelt brug, adgang og åbning; ingen drift eller adgang til tårnet er garanteret."},
+  })),
 ];

@@ -239,6 +239,19 @@ function sameAddress(section, review) {
       review.entries.some(e=>e.url==="https://kannus.fi/wp-content/uploads/2025/01/Turvallisuusasiakirja-2025.pdf"&&
         e.digest==="a5ce7895ca268fff048f07dccc22f582592c3c0558486e3248f6fd21e18dbe7b"))return true;
 
+  // These two named municipal pool identities have an existing registry
+  // versus operator-address spelling/number discrepancy. The current
+  // exact pool pages confirm the same facility and unique public gym
+  // directories; only their exact two variants are accepted here.
+  if(review.section==="fi-mantan-uimahalli"&&review.address==="Miinanpellonpolku 4, 35800 Mänttä"&&
+      section.address==="Miinanpellonkatu 4, 35800 Mänttä"&&section.website===review.website&&
+      review.website==="https://api.lipas.fi/v1/sports-places/505912"&&
+      review.entries.some(e=>e.url==="https://manttavilppula.fi/kulttuuri-ja-vapaa-aika/liikuntapalvelut/liikuntapaikat/kuntosalit/"&&e.digest==="9359993e8566177b2cd42e3ed8e237f351c8495cd9d1f2cda1212e4d25cdb88c"))return true;
+  if(review.section==="fi-muhoksen-uimahalli"&&review.address==="Veturitie 7, 91500 Muhos"&&
+      section.address==="Veturitie 9, 91500 Muhos"&&section.website===review.website&&
+      review.website==="https://api.lipas.fi/v1/sports-places/505909"&&
+      review.entries.some(e=>e.url==="https://muhos.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/"&&e.digest==="85f416f566bce92a6dd919fef69e7bb553a77cd44875307ada7c49b02eaf06b1"))return true;
+
   if (review.address === null) {
     // The place migration runs before this review in a full refresh.
     const place = finnishPlaces[section.id];
@@ -445,6 +458,31 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       key==="gym"&&section.environment==="indoor"&&!section.reservationOnly&&negativeEnd==="2027-06-30"&&(
         section.id==="fi-kurikan-uimahalli-molskis"&&section.website==="https://api.lipas.fi/v1/sports-places/505871"&&section.address==="Keskuspuistikko 24, 61300 KURIKKA" ||
         section.id==="fi-jalasjarven-uimahalli"&&section.website==="https://api.lipas.fi/v1/sports-places/505828"&&section.address==="Torikuja 9, 61600 Jalasjärvi");
+    // Current municipal facility directory + exact building addresses,
+    // historical complete municipal ownership description and separate
+    // private gym programme. Only ordinary public gym within the pool.
+    const laitilaSeparateGym = entry.url==="https://www.laitila.fi/kulttuuri-ja-vapaa-aika/liikunta/sisaliikuntatilat/" &&
+      entry.digest==="794245728716db779740ba9f420acbbe6d17d8e0dfb79f00538cb2aefa67911c" &&
+      section.id==="fi-laitilan-uimahalli" && key==="gym" && section.environment==="indoor" && !section.reservationOnly &&
+      section.website==="https://api.lipas.fi/v1/sports-places/505878" && section.address==="Urheilutie 11, 23800 LAITILA" && negativeEnd==="2027-06-30";
+    const separatePublicGym = [
+      ["fi-haapajarven-uimahalli","https://www.haapajarvi.fi/uimahalli",["Ståhlberginkatu 10, 85800 Haapajärvi"],"https://www.haapajarvi.fi/sisaliikuntapaikat","21864a847acea0042cae6b94ac41ad8c406243de6fa1c76fa73db5ebf5873fa4"],
+      ["fi-isonkyron-uimahalli","https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/",["Knaapilantie 8, 61500 ISOKYRÖ"],"https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/liikuntapalvelut/sisaliikuntapaikat/","2fc63b6e1a4b0baf791259a46d4ee06e118f235c5ab486511c79702d23453008"],
+      ["fi-uimahalli-lahde","https://www.oulainen.fi/uimahalli-lahde",["Uimarinkatu 2, 86300 Oulainen"],"https://oulainen.fi/sisaliikuntapaikat","9aa0829487176ecd5c46f81dbc82a71e0ee618ad9d05c6bdafac2d9a4cea18fa"],
+      // Use the existing exact Savitaipale municipal PDF identity pin.
+      ["fi-savitaipaleen-uimahalli",finnishVisitorReviews.find(r=>r.section==="fi-savitaipaleen-uimahalli")?.website,["Peltoinlahdentie 15, 54800 Savitaipale"],"https://savitaipale.fi/sisaliikunta","f518573c69fd87846e4e7d8fff3fc34515eb3c775f31ca842209852b5e1d1f9b"],
+      ["fi-porvoon-uimahalli","https://api.lipas.fi/v1/sports-places/505944",["Linnankoskenkatu 2-6, 06100 Porvoo"],"https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-muut-tilat/","09345068f89c4d8cad7f9f007038c9e6d468404201841235e1c5f47576a67c68"],
+      ["fi-mantan-uimahalli","https://api.lipas.fi/v1/sports-places/505912",["Miinanpellonpolku 4, 35800 Mänttä","Miinanpellonkatu 4, 35800 Mänttä"],"https://manttavilppula.fi/kulttuuri-ja-vapaa-aika/liikuntapalvelut/liikuntapaikat/kuntosalit/","9359993e8566177b2cd42e3ed8e237f351c8495cd9d1f2cda1212e4d25cdb88c"],
+      ["fi-muhoksen-uimahalli","https://api.lipas.fi/v1/sports-places/505909",["Veturitie 7, 91500 Muhos","Veturitie 9, 91500 Muhos"],"https://muhos.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/","85f416f566bce92a6dd919fef69e7bb553a77cd44875307ada7c49b02eaf06b1"],
+      ["fi-laihian-uimahalli","https://laihia.fi/hyvinvointi-ja-vapaa-aika/liikunta/liikuntatilat-ja-alueet/sisaliikuntapaikat/vesiliikunta-uimahalli/",["Reiniuksentie 8, 66400 LAIHIA"],"https://laihia.fi/hyvinvointi-ja-vapaa-aika/liikunta/liikuntatilat-ja-alueet/sisaliikuntapaikat/","def6b6c23437ac59d5b91ef1d2cacb593a0cf16165f0db2bdacb31caf0bb4de2"],
+      ["fi-ilomantsin-uimahalli","https://api.lipas.fi/v1/sports-places/505817",["Henrikintie 4, 82900 Ilomantsi"],"https://www.suomi.fi/palvelut/sisaliikuntapaikat-ilomantsin-kunta/d6fba2df-f138-459d-a8c9-af92c62136f9","bf5bb35c6b07e543d2d5617b7573b791efbe55560b63b72afaa231d869756c4d"],
+    ].some(([id,website,addresses,url,digest])=>section.id===id&&section.website===website&&addresses.includes(section.address)&&entry.url===url&&entry.digest===digest) &&
+      key==="gym"&&section.environment==="indoor"&&!section.reservationOnly&&negativeEnd==="2027-06-30";
+    const heinavesiSeparateGym = key==="gym" && section.id==="fi-heinaveden-allasosasto" &&
+      section.environment==="indoor" && section.reservationOnly===true && section.address==="Sairaalantie 4, 79700 Heinävesi" &&
+      section.website==="https://www.heinavesi.fi/vapaa-aika-ja-kulttuuri/liikunta/allas-osaston-varaus/" &&
+      entry.url==="https://erp.asio.fi/onlinekalenteri/heinavesi/guest.php?page=" &&
+      entry.digest==="75df11a2c2eec68eb1ef1ac79222ecd0c670a1f4516361cd03b8e8ce268edc4c" && negativeEnd==="2027-06-06";
     const eskolaCitySite = entry.url === "https://kannus.fi/wp-content/uploads/2025/01/Turvallisuusasiakirja-2025.pdf" &&
       entry.digest === "a5ce7895ca268fff048f07dccc22f582592c3c0558486e3248f6fd21e18dbe7b" &&
       section.id === "fi-eskolan-maauimala" && key === "sauna" && section.environment === "outdoor" &&
@@ -484,7 +522,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===(exactCoolInventory[2]??"2027-06-30") && section.environment==="indoor" &&
       (!coolInventoryAdditions[section.id] || section.poolCount===undefined) && section.pools?.length===exactCoolInventory[1].length &&
       exactCoolInventory[1].every(expected=>section.pools.some(p=>sameCoolInventoryPool(p,expected)));
-    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
+    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
     const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;

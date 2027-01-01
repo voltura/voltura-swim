@@ -209,6 +209,20 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
             assert.equal(review.url,"https://www.vinterbadbryggen.com/gaester-og-private-arrangement");
             assert.equal(review.physicalReviewValidTo,"2027-03-31");
             assert.equal(review.until,"2027-03-31T22:00:00Z");
+          }else if(["dk-jelling-friluftsbad.sauna","dk-jelling-friluftsbad.divingTower"].includes(name)){
+            assert.equal(review.jellingGallery,true);
+            assert.ok(review.url.startsWith("https://www.vejle.dk/media/"));
+            assert.equal(review.physicalReviewValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
+          }else if(["dk-give-friluftsbad.sauna","dk-give-friluftsbad.relaxArea"].includes(name)){
+            assert.equal(review.giveGallery,true);
+            assert.ok(review.url.startsWith("https://www.vejle.dk/media/"));
+            assert.equal(review.physicalReviewValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
+          }else if(name==="dk-bogense-soebad.relaxArea"){
+            assert.equal(review.url,"https://www.visitdenmark.dk/danmark/explore/bogense-soebad-gdk942904");
+            assert.equal(review.physicalReviewValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
           }else if(name==="dk-blovstroed-svoemmehal.sauna"){
             assert.equal(review.url,"https://lofkurser.dk/kurser/motion-sundhed/bevaegelse-i-vand/gyldenspjaet-vandgymnastik-blovstrod-id-54952/");
             assert.equal(review.physicalReviewValidTo,"2027-05-28");
@@ -225,6 +239,18 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.deepEqual(review.absent,["gym"]);
           assert.equal(review.publicGymValidTo,"2027-03-31");
           assert.equal(review.until,"2027-03-31T22:00:00Z");
+        }
+        if (review.norwegianOrdinaryPoolValidTo !== undefined) {
+          assert.ok(["no-baerum-idrettspark-svommehall.hotTub","no-holmlia-bad.hotTub","no-bomlo-symjehall.hotTub","no-skjak-svommehall.hotTub","no-boler-bad.hotTub","no-hitrahallen-svommebasseng.hotTub","no-austevollbadet.hotTub","no-austratt-svommehall.hotTub"].includes(name));
+          assert.equal(review.norwegianOrdinaryPoolValidTo,"2027-06-30");
+          assert.equal(review.until,"2027-06-30T22:00:00Z");
+          assert.deepEqual(review.absent,["hotTub"]);
+        }
+        if (review.norwegianOutdoorPoolValidTo !== undefined) {
+          assert.ok(["no-nordnes-sjobad.hotTub","no-gamlingen.hotTub"].includes(name));
+          assert.equal(review.norwegianOutdoorPoolValidTo,"2027-06-30");
+          assert.equal(review.until,"2027-06-30T22:00:00Z");
+          assert.deepEqual(review.absent,["hotTub"]);
         }
         if (review.norwegianCoolPoolValidTo !== undefined) {
           assert.ok(["no-tananger-svommehall.hotTub","no-finnoy-svommebasseng.hotTub","no-okern-bad.hotTub","no-bjerkvik-svommehall.hotTub","no-nordby-svommehall.hotTub","no-remmen-svommehall.hotTub","no-skjetten-svommehall.hotTub","no-volla-svommehall.hotTub","no-langhusbadet.hotTub","no-knapstad-svommehall.hotTub","no-riska-svommehall.hotTub","no-asnes-svommehall.hotTub","no-hetlandshallen.hotTub","no-kvernevik-svommehall.hotTub","no-hundvag-svommehall.hotTub","no-dysjaland-svommehall.hotTub","no-bryne-svommehall.hotTub","no-fjellhamar.hotTub","no-sarpsborg-svommehall.hotTub","no-grevlingen-svommehall.hotTub","no-grimstad-svommehall.hotTub","no-horten-svommehall.hotTub","no-kjenn-folkebad.hotTub","no-libadet.hotTub","no-ardalshallen.hotTub","no-bokemoa-svommehall.hotTub","no-vestfossen-folkebad.hotTub"].includes(name));
@@ -267,8 +293,13 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(name==="dk-engholm-svoemmehal.sauna" && {validTo:"2027-01-17"}),
           ...(name==="dk-islands-brygge.sauna" && {validTo:"2027-03-31"}),
           ...(name==="dk-blovstroed-svoemmehal.sauna" && {validTo:"2027-05-28"}),
+          ...(name==="dk-bogense-soebad.relaxArea" && {validTo:"2027-06-30"}),
+          ...(["dk-give-friluftsbad.sauna","dk-give-friluftsbad.relaxArea"].includes(name)&&{validTo:"2027-06-30"}),
+          ...(["dk-jelling-friluftsbad.sauna","dk-jelling-friluftsbad.divingTower"].includes(name)&&{validTo:"2027-06-30"}),
           ...(name==="no-elnesvagen-svommehall.sauna" && {validTo:"2027-03-19"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),
+          ...(review.norwegianOutdoorPoolValidTo && {validTo:"2027-06-30"}),
+          ...(review.norwegianOrdinaryPoolValidTo && {validTo:"2027-06-30"}),
           ...(name==="no-baerum-idrettspark-svommehall.gym" && {validTo:"2027-03-31"}),
           ...(review.amenityGuidance?.[key] && {guidance:review.amenityGuidance[key]}),
         }, name);

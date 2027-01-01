@@ -17,6 +17,20 @@ const registryRows=["Esteetön pysäköintimahdollisuus","Esteetön sisäänpä�
 // University of Jyväskylä, CC BY 4.0. In each case preserve the exact scope
 // and corroborate today's venue identity/continued facilities independently.
 export const adaptedAccessSpecs={
+  "fi-piispalan-uimahalli":{
+    name:"Piispalan uimahalli",owner:"Kannonkoski",code:"216",address:"Kurssitie 40, 43300 Kannonkoski",
+    website:"https://api.lipas.fi/v1/sports-places/505942",point:[63.0137729584069,25.1802567322519],environment:"indoor",kind:"operator-public-building-route-html",
+    url:"https://piispala.fi/piispala-info/",primaryTitle:"Piispala-info - Piispala",primaryHeading:"Piispala-info",
+    primaryEvidence:["Pysäköintipaikat sijaitsevat lähellä toimintarakennuksia sekä majoitusrakennuksia. Sisäänkäynnit on katettu ja valaistu. Sisäänkäyntien kynnysten korkeus vaihtelee tilasta riippuen: osa tiloista on kynnyksettömiä, mutta osassa tiloista kynnyksen korkeus on 2cm. Ovien edessä on tasaista tilaa, ovet aukeavat kunnolla ja kulkuaukon leveydet ovat vähintään 90cm. Ovissa ei ole ovenavauspainikkeita.",
+      "Hissillä tai luiskan kautta on kulku kaikkiin muihin tiloihin, paitsi toimintarakennuksen yläkerran matalaan saliin (toinen isompi sali täysin esteetön) sekä päärakennuksen yläkerran kuntosaliin. Portaissa on käsijohteet ja hyvä valaistus.",
+      "Yleisissä tiloissa valaistus on riittävä. Pintamateriaalit ovat heijastamattomia, lattiamateriaalit eivät ole liukkaita. Av-välineistö on käytettävissä pyörätuolikorkeudelta. Yleisistä tiloista löytyy invaWC:t. Kalusteet ovat keveitä ja siirrettäviä.",
+      "Sydäniskuri sijaitsee PiiSpa rakennuksen aulassa. Vastaanoton ollessa suljettu, pääsy sydäniskurin luokse jäähallin kautta. PiiSpa kartalla rakennus nro 1."],
+    supplement:"https://visitjyvaskyla.fi/esteeton-keski-suomi/tekemista-esteettomasti/",secondaryTitle:"Nähtävää ja koettavaa esteettömästi – Visit Jyväskylä Region",secondaryHeading:"Nähtävää ja koettavaa esteettömästi",
+    evidence:["Kannonkosken Nuorisokeskus Piispalassa pääsee polskimaan esteettömässä uimahallissa sekä tutustumaan Pieneläinkoti Pihkan asukkaisiin."],
+    operatorUrl:"https://piispala.fi/liikuntatilat/",operatorTitle:"Liikuntatilat - Piispala",operatorHeading:"Liikuntatilat",sportsHeading:"PiiSpan liikuntatilat",
+    operatorEvidence:["Uimahalli monipuolisine altaineen palvelee uinnissa, uimahypyissä, sukelluksessa, uinnin harjoittelussa, vesijumpissa, vesiseikkailuissa ja kuntoutuksessa."],
+    note:"Piispalan mukaan yleisiin sisätiloihin on hissi- tai luiskayhteys kahden erikseen nimetyn muun liikuntatilan ulkopuolella. Sisäänkäyntien kulkuaukot ovat vähintään 90 cm; kynnykset ovat 0–2 cm ja ovissa ei ole avauspainikkeita. Visit Jyväskylä Region nimeää nimenomaan Piispalan uimahallin esteettömäksi. Tieto koskee yleisten tilojen kulkureittiä, ei vahvistettua esteetöntä altaaseen menoa, pukuhuonetta tai allasnostinta. Varmista tarvitsemasi järjestelyt toimijalta.",
+  },
   "fi-aurajarvi-sastamala":{
     name:"Aurajärvi",owner:"Äetsän Kunto 81 ry",code:"790",address:"Aurajärventie 757, 32740 Sastamala",
     website:"https://www.aetsankunto81.fi/aurajarven-rantasauna/",point:[61.33105,22.61039],environment:"indoor",kind:"completed-men-sauna-doors-html",
@@ -384,6 +398,12 @@ export function adaptedAccessPairFingerprint(id,url,data){
       !$("main a[href]").toArray().some(el=>el.attribs.href==="https://www.jarvela.fi/"&&visible($,$(el))))
       throw Error("Järvelä's municipal accessibility statement or exact venue changed");
     first=primary.digest;
+  }else if(r.kind==="operator-public-building-route-html"){
+    const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary);
+    if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||
+       !r.primaryEvidence.every(v=>primary.text.includes(v)&&visible($,$("p").filter((_,el)=>norm($(el).text())===v))))
+      throw Error("Piispala exact current public indoor route and limitations changed");
+    first=hash([primary.canonical,primary.title,r.primaryHeading,r.primaryEvidence]);
   }else if(r.kind==="completed-men-sauna-doors-html"){
     const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary);
     if(primary.canonical!==r.url||primary.title!==r.primaryTitle||
@@ -531,6 +551,20 @@ export function adaptedAccessPairFingerprint(id,url,data){
      !r.evidence.every(v=>secondary.text.includes(v)))throw Error("Adapted venue current official evidence changed");
   if(r.kind==="lipas-neva"&&(secondary.canonical!==r.supplement||secondary.title!=="Neva-Lyly - Willi Karvia"||
     !secondary.headings.includes("Neva-Lyly")))throw Error("Neva-Lyly current local tourism identity changed");
+  if(r.kind==="operator-public-building-route-html"){
+    const $=load(data.secondary);
+    if(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle||!secondary.headings.includes(r.secondaryHeading)||
+       !r.evidence.every(v=>visible($,$("p").filter((_,el)=>norm($(el).text())===v)))||
+       typeof data.operator!=="string"||data.operator.length>3_000_000)
+      throw Error("Piispala independent exact accessible swimming hall statement changed");
+    const operator=nordicPageFingerprint(data.operator,r.operatorUrl),op=load(data.operator);
+    if(operator.canonical!==r.operatorUrl||operator.title!==r.operatorTitle||!operator.headings.includes(r.operatorHeading)||
+       !visible(op,op("h3").filter((_,el)=>norm(op(el).text())===r.sportsHeading))||
+       !r.operatorEvidence.every(v=>operator.text.includes(v)&&visible(op,op("p").filter((_,el)=>norm(op(el).text())===v)))||
+       operator.text.indexOf(r.sportsHeading)>operator.text.indexOf(r.operatorEvidence[0]))
+      throw Error("Piispala exact PiiSpa swimming hall continuity changed");
+    return hash([first,secondary.canonical,secondary.title,r.secondaryHeading,r.evidence,operator.canonical,operator.title,r.operatorHeading,r.sportsHeading,r.operatorEvidence]);
+  }
   if(r.kind==="completed-men-sauna-doors-html"){
     const $=load(data.secondary),report=$("main article.projects.status-publish.hanke_hanketilanne-paattynyt div#step10.project-loppuraportti");
     if(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle||!secondary.headings.includes(r.secondaryHeading)||
@@ -659,13 +693,14 @@ export async function readAdaptedAccessPair(id,url,fetchImpl){
     return readSourceResponse(response,"html");
   };
   return {primary:await read(r.url,["municipal-pdf","municipal-manager-pdf"].includes(r.kind)?"application/pdf":r.kind.startsWith("lipas")?"application/json":"text/html"),
-    secondary:await read(r.supplement,"text/html"),...(["hotel-spa-lift-html","dated-spa-lobby-route-html","municipal-spa-access-html","municipal-pdf","municipal-award-html","municipal-tourism-interview-html"].includes(r.kind)?{operator:await read(r.operatorUrl??r.website,"text/html")}:{} )};
+    secondary:await read(r.supplement,"text/html"),...(["operator-public-building-route-html","hotel-spa-lift-html","dated-spa-lobby-route-html","municipal-spa-access-html","municipal-pdf","municipal-award-html","municipal-tourism-interview-html"].includes(r.kind)?{operator:await read(r.operatorUrl??r.website,"text/html")}:{} )};
 }
 
 
 // The two observations per review were completed at these times; never
 // advance the initial proof timestamp on an offline catalogue build.
 const reviewed={
+  "fi-piispalan-uimahalli":["2027-01-01T14:33:42.065Z","d57f077060b43b80f2eb9940365343d665892b10c1c08204c771c6ece96f3a01"],
   "fi-aurajarvi-sastamala":["2027-01-01T14:04:39.880Z","f489ff96476da1831b0595018b8ebcdf11f1703d8f1d51050b8f8175981d8679"],
   "fi-usva-spa-helsinki":["2027-01-01T13:51:36.383Z","f82591a44c33ea5dd44604b9281b9fb181c3a2b01612f14116cda0600f136c8e"],
   "fi-solbackan-uima-allas":["2027-01-01T13:35:16.613Z","9651b7ceb4708d88e136229a367334321a196ff20d4a617015594548194426ef"],

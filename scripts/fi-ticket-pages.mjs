@@ -1,3 +1,4 @@
+import {winterCurrentTickets} from "./fi-zoolandia-santtio-current-tickets.mjs";
 import {stallorenCurrentTicket} from "./fi-stalloren-current-tickets.mjs";
 import {kiperiWinterTicket} from "./fi-kiperi-winter-ticket.mjs";
 import {saloWinterTickets} from "./fi-salo-winter-tickets.mjs";
@@ -84,7 +85,7 @@ const tampere2027Ids=new Set(tampere2027IndoorTickets.map(item=>item.section));
 // The previous tariffs were current until the new edition was actually
 // reviewed; preserve all historical object identities and slots.
 const tamperePredecessors=new Set(finnishTicketTables.filter(item=>tampere2027Ids.has(item.section)));
-const reviews = [stallorenCurrentTicket, kiperiWinterTicket, ...saloWinterTickets, ...vitorenFreeTickets, ...espooLakeWaterTickets, mustikkamaaCurrentTicket, ...finnishTicketReviews, ...finnishTicketTables, stansvikWinterTicket(), ...ronolaYogaTickets, ...pirttikylaFreeTickets, narvijokiVoluntaryTicket, niskalampiJan2EventTicket, ...scandicPublicVouchers, ...liveChecks];
+const reviews = [...winterCurrentTickets, stallorenCurrentTicket, kiperiWinterTicket, ...saloWinterTickets, ...vitorenFreeTickets, ...espooLakeWaterTickets, mustikkamaaCurrentTicket, ...finnishTicketReviews, ...finnishTicketTables, stansvikWinterTicket(), ...ronolaYogaTickets, ...pirttikylaFreeTickets, narvijokiVoluntaryTicket, niskalampiJan2EventTicket, ...scandicPublicVouchers, ...liveChecks];
 export function finnishTicketRuleOfferSchemaFailures() {
   const failures = [];
   for (const item of reviews) {

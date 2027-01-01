@@ -9,6 +9,10 @@ const overtornea="https://overtornea.se/oppettider/";
 const odenDecision="https://www.falkoping.se/download/18.776f65f5193732fee2e1b5c/1734004892029/Protokoll%20kultur-och%20fritidsn%C3%A4mnden%202024-12-10%2C%20signerat.pdf";
 const odenDecisionLink={url:odenDecision+"#page=8",title:"Kultur- och fritidsnämndens beslut om ensambad, § 96 (2024-12-10)"};
 const rules=new Map([
+  ["hakkas-simhall",{name:"Hakkas simhall",operator:"Gällivare kommun",code:"2523",address:"980 41 Hakkas",environment:"indoor",site:"https://gallivare.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus",
+    h1:"Simhallar och badhus",region:"main .sv-text-portlet",heading:"Hakkas simhall",sectionHeading:"h-Hakkassimhall",followingPortlet:true,
+    proofs:["Förutom simhallen inom tätorten kan du även välja att bada i Hakkas. Här finns en 16-meters bassäng, mindre vattenrutschkana, solarium, minigym samt bastu."],
+    note:"Hakkas simhall har en mindre vattenrutschkana och ett solarium. Kontakta simhallen för aktuella villkor för solariet.",link:"Besöksmiljön i Hakkas simhall"}],
   ["akerbobadet-utomhus",{root:"akerbobadet",name:"Åkerbobadets utomhusbad",operator:"Borgholms kommun",code:"0885",address:"Badringen 8",environment:"outdoor",site:borgholm,url:borgholm,
     h1:"Åkerbobadet",region:".page-content",heading:"Utomhusbassäng",
     proofs:["Sommartid har vi en uppvärmd utomhusbassäng som är 25 meter och en plaskpool. Det finns omklädningsrum, duschar och kiosk. Den är öppen till och med vecka 34."],
@@ -98,6 +102,13 @@ export function verifyPublicVisitorGuidance(id,html){
   if(r.panelTitle)scope=scope.filter((_,el)=>$(el).find("a,button").toArray().some(x=>normal($(x).text())===r.panelTitle));
   if(r.heading||r.headingPattern)scope=scope.filter((_,el)=>$(el).find("h2,h3,h4").toArray().some(x=>(r.headingPattern?r.headingPattern.test(normal($(x).text())):normal($(x).text())===r.heading)&&(!r.sectionHeading||$(x).attr("id")===r.sectionHeading)));
   if(scope.length!==1)throw Error("Changed visitor guidance scope");
+  if(r.followingPortlet){
+    // Gällivare publishes the exact facility heading in a separate portlet.
+    // Read only its immediate following paragraph portlet, never the other bath.
+    const next=scope.next(".sv-text-portlet");
+    if(next.length!==1||next.find("h2,h3,h4").length)throw Error("Changed visitor guidance portlet");
+    scope=next;
+  }
   let rows=scope.find("p,td,li").toArray().map(x=>normal($(x).text()));
   if(["Utomhusbassäng","Utomhuspoolen"].includes(r.heading)||r.heading?.startsWith("Här kan du bada")){
     const h=scope.find("h2,h3,h4").filter((_,x)=>normal($(x).text())===r.heading);

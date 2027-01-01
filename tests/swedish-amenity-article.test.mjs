@@ -818,10 +818,10 @@ test("complete named public outdoor inventories never populate nearby hot tubs o
     "vara-utomhusbad","flogstabadet","skantzobadet",
     "arkelstorpsbadet","forsakarsbadet","tollarpsbadet","vabadet","torsebrobadet","gamlegardsbadet",
     "jarvabadet","kampementsbadet","vanadisbadet","eriksdalsbadets-utomhusbassanger","nytorpsbadet",
-    "dalbybadet","genarpsbadet","kallbybadet","sandbybadet","veberodsbadet","segevangsbadet","lindangsbadet","karlsrobadet-utomhusbad","vinslovs-friluftsbad","medley-svedenbadet","medley-tinnerbacksbadet-utomhusbad","kvarnbadet","kvidinge-friluftsbad","ljungbyheds-friluftsbad","valbobadet-utomhus","nackstabadet","framnasbadet","skultunabadet"];
+    "dalbybadet","genarpsbadet","kallbybadet","sandbybadet","veberodsbadet","segevangsbadet","lindangsbadet","karlsrobadet-utomhusbad","vinslovs-friluftsbad","medley-svedenbadet","medley-tinnerbacksbadet-utomhusbad","kvarnbadet","kvidinge-friluftsbad","ljungbyheds-friluftsbad","valbobadet-utomhus","nackstabadet","framnasbadet","skultunabadet","drottninghogsbadet","kvarnparksbadet","balingebadet","lammhultsbadet","sjovikens-badanlaggning-atran","melonenbadet","terra-novabadet","vaggabadet-utomhus","hargebadets-utomhuspool","first-camp-orsa-utomhusbad","rostanga-friluftsbad","mellanselsbadet","hassela-aventyrsland","breviksbadet","sannabadet","vannasbadet","soderkopings-friluftsbad","utebadet-kungalv","himmelstalundsbadet","tjarnhedsbadet","parydsbadet","medley-norskogsbadet","medley-logarangsbadet-utomhusbad","delsbo-utebad","malenbadet","medley-simstadion","ugglebadet-utomhus"];
   const reviews=swedishAmenityReviews.filter(row=>keys.includes(row.sectionId)&&row.key==="hotTub");
   assert.equal(reviews.length,keys.length);
-  const at="2027-01-01T14:17:00Z";
+  const at="2027-01-01T14:47:00Z";
   for(const review of reviews){
     const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
     const pools=[{name:"Ordinary pool",temperature:25,features:["Water play"]}];
@@ -861,5 +861,23 @@ test("Hammerdal standing association class applies only to its named swim hall a
   assert.deepEqual(section.amenities.hotTub,{available:null});
   assert.deepEqual(sibling.amenities.classes,{available:null});
   await refreshSweden([venue],new Map(),assert.fail,read,"2027-04-01T00:00:00Z","2027-04-01");
+  assert.deepEqual(section.amenities.classes,{available:null});
+});
+
+test("Kvidinge standing summer swimming school is venue-specific and does not promise 2027 enrolment",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="kvidinge-friluftsbad"&&row.key==="classes");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null},hotTub:{available:false}},admission:[]};
+  const sibling={...structuredClone(section),id:"other-pool",environment:"indoor",amenities:{classes:{available:null}}};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T14:47:00Z";
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.match(review.guidance,/2027 års kursdatum, avgifter, behörighet, platser och anmälan är inte bekräftade/);
+  assert.deepEqual(sibling.amenities.classes,{available:null});
+  assert.deepEqual(section.amenities.hotTub,{available:false});
+  assert.deepEqual(section.admission,[]);
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
   assert.deepEqual(section.amenities.classes,{available:null});
 });
