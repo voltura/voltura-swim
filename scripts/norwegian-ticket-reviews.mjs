@@ -1,9 +1,22 @@
 import {kippermoenAdmissionUrl} from "./norwegian-kippermoen-admission.mjs";
-import {surnadalTariffUrl,bomloTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
+import {surnadalTariffUrl,bomloTariffUrl,nesTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.mjs";
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  // Nes posted its adopted 2027 budget today. The independent facility
+  // tariff still explicitly says 2026; use only the adopted named ordinary
+  // ticket table, no inferred eligibility or pricing of the other products.
+  {sectionId:"no-nes-svommehall",website:"https://www.nes.kommune.no/tjenester/kultur-og-aktivitet/nes-svommehall/",
+    destination:["Nes svømmehall","Nes kommune","3228","Nes svømmehall","Kjuushagen 9, 2150 Årnes","indoor",false],
+    // Do not renew in the final 24 hours before the 2027 tariff year ends.
+    // The existing public admission window lasts up to 24 h.
+    url:nesTariffUrl,checkedAt:"2027-01-01T02:17:11.172Z",until:"2027-12-30T23:00:00Z",
+    framsiktTariff:true,digest:"59977d890853762e62838a24fb45fc3921398177b600800f261a4815d2a3f5b1",
+    proofs:["Vedtatt økonomiplan for 2027-2030 med budsjett for 2027 - verbalforslag","Enkeltbillett","Sats 2027","Barn 3 - 17 år enkeltbillett","Student / honnør enkeltbillett","Voksen enkeltbillett"],
+    offer:{title:"Vedtatte ordinære billettpriser 2027",scope:"Ordinær enkeltbillett",
+      prices:["Voksen 165 kr","Barn 3–17 år 90 kr","Student/honnør 130 kr"],
+      terms:["Kommunens vedtatte økonomiplan for 2027. Særordninger, gratisbading for lokale barn, familie- og morgenbilletter må avklares på badeanleggets prisside."]}},
   {sectionId:"no-kippermoen-idrettssenter",website:"https://www.fritidivefsn.no/aktivitet/svommehall/",
     destination:["Kippermoen folkebad","Vefsn kommune","1824","Kippermoen folkebad","Kippermovegen 30, 8661 Mosjøen","indoor",false],
     url:kippermoenAdmissionUrl,checkedAt:"2026-12-31T18:10:58Z",until:"2027-01-31T23:00:00Z",

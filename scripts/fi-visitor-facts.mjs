@@ -105,7 +105,14 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       !prior?.validTo && !(key === "accessible" && section.sources.accessibility);
     const sameProof = prior?.available === available && prior.note === note && !prior.validTo &&
       prior.guidance === guidance && renewing(prior.source);
-    if (missing || addGuidance || sameProof) {
+    // An explicitly reviewed obsolete description may be amended without
+    // broad source replacement. Exact old proof + complete field identity
+    // protect newer, independently recorded amenity information.
+    const priorAmenity = entry.priorAmenities?.[key];
+    const amend = priorAmenity && priorAmenity.available === available &&
+      isDeepStrictEqual(prior, priorAmenity) &&
+      Date.parse(priorAmenity.source?.checkedAt) < Date.parse(entry.checkedAt) && Boolean(note);
+    if (missing || addGuidance || sameProof || amend) {
       section.amenities[key] = { ...prior, available, source, ...(note && { note }), ...(guidance && { guidance }) };
       changed = true;
     }

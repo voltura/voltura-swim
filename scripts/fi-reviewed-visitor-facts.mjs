@@ -3,6 +3,43 @@
 import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 
 export const finnishVisitorReviews = [
+  { section: "fi-suolahden-uimahalli", name: "Suolahden uimahalli",
+    code: "992", environment: "indoor", address: "Telakkakatu 15, 44200 SUOLAHTI",
+    website: "https://api.lipas.fi/v1/sports-places/505968",
+    entries: [
+      { url: "https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/uimahalli-suolahti",
+        checkedAt: "2027-01-01T02:14:29.625Z",
+        digest: "6ca14a5bb6f0fed51d25efbefe6de2f5fac11409c25e162173b2978f9c523829",
+        priorAmenities: { classes: { available: true,
+          source: { url: "https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/uimahalli-suolahti", checkedAt: "2026-12-12" },
+          note: "Ohjatut vesijumpat ti/to syksyllä 2026." } },
+        amenityNotes: { classes: "Kevään 2027 vesijumpat alkavat Suolahdessa ti 12.1. Avoimet jumpat ti 13.15–13.45, to 18–18.30 sekä parittomilla viikoilla to 14.30–15 (Valtran Veteraanien ryhmä, avoin muillekin). Tarkista mahdolliset poikkeukset kaupungilta." },
+        classGuidance: "Kevään 2027 vesijumpat alkavat Suolahdessa ti 12.1. Avoimet jumpat ti 13.15–13.45, to 18–18.30 sekä parittomilla viikoilla to 14.30–15 (Valtran Veteraanien ryhmä, avoin muillekin). Tarkista mahdolliset poikkeukset kaupungilta.",
+        amenities: { classes: true } },
+    ] },
+
+  { section: "fi-saimaan-rauhan-kylpyla", name: "Saimaan Rauhan kylpylä",
+    code: "405", environment: "indoor", address: "Rauhanrinne 1, 55320 Rauha",
+    website: "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+    entries: [
+      // The English operator edition independently identifies the three
+      // measured basins. It also names the jacuzzi and diving
+      // pool, but the Finnish edition disagrees on diving depth (2.4/2.5 m).
+      // Do not infer this measurement, an exact count or restricted rooftop
+      // or additional-fee sauna-world pools for this indoor public layout.
+      { url: "https://www.holidayclubresorts.com/en/hotels-resorts/saimaan-rauha/spa-and-treatments/",
+        checkedAt: "2027-01-01T02:01:50.756Z",
+        digest: "43c1edea8d89878067a61e85fda9d89245a093e8772f4dd0a3cf8b840a1096d6",
+        geometry: true, inventory: [], sectionId: "fi-saimaan-rauhan-kylpyla",
+        pools: [
+          { name: "Vauva-allas", kind: "leisure", add: true, depth: [0.26, 0.26] },
+          { name: "Lastenallas", kind: "leisure", add: true, depth: [0.7, 0.7] },
+          { name: "Virtaava allas", kind: "leisure", add: true, depth: [1.3, 1.3] },
+          { name: "Hyppyallas", kind: "diving", add: true },
+          { name: "Poreallas", kind: "leisure", add: true },
+        ] },
+    ] },
+
   { section: "fi-aurajarvi-sastamala", name: "Aurajärvi",
     code: "790", environment: "indoor", address: null,
     website: "https://www.aetsankunto81.fi/aurajarven-rantasauna/",
@@ -2443,10 +2480,29 @@ export const finnishVisitorReviews = [
     code: "844", environment: "outdoor", address: "Lekunniementie 2, 72210 Tervo",
     website: "https://www.suomi.fi/palvelut/palvelupiste/avantouinti-tervon-kunta/ea4d7116-0a21-4f3b-b5e1-531809c40efc",
     entries: [
+      // The current municipal winter service supersedes the old unproven
+      // visitor note, which incorrectly claimed no season or fee was known.
+      // Preserve the independently verified seasonal ticket and sauna fact.
+      { url: "https://www.tervo.fi/vapaa-aika-ja-hyvinvointi/liikunta/uimarannat-ja-avantouinti/",
+        checkedAt: "2027-01-01T02:10:32.010Z",
+        digest: "de1a7ee77b3681bbf54320720e644ecf79008513d670a90efcce116805ac4bcb",
+        priorNote: "Avantouintipaikka Tervonsalmen venesatamassa Lekunniementien päässä (Tervon kunta, Suomi.fi päivitetty 6.6.2025). Satama käytettävissä vapaasti; sataman palveluihin kuuluvat sauna, suihku, wc ja grillikatos (Pohjois-Savon liitto 25.8.2026). Päivittäisiä aikoja, kautta tai maksua ei ole julkaistu.",
+        note: "Avantouintipaikka Tervonsalmen venesatamassa Lekunniementien päässä. Syksystä kevääseen käytössä on maksullinen talviuinti; kausimaksuun sisältyvät uintioikeus ja pukutilojen avain. Tarkkoja kausipäiviä tai päivittäisiä aukioloaikoja ei ole julkaistu." },
       { url: "https://www.pohjois-savo.fi/viestinta/uutiset/2026/08/lekunniemen-vierasvenesatama-uudistuu-tervossa.html",
         checkedAt: "2026-12-30T04:34:05.405Z",
         digest: "022018ab433eaa1e8d33bb4d988bd4b5f3b2cbe5767d086424ccdeb8cbfbe337",
         amenityNotes: { sauna: "Lekunniemen vierasvenesatamassa on sauna. Tarkista talviajan käyttömahdollisuus etukäteen." },
+        amenities: { sauna: true } },
+      // The exact port operator describes summer sauna availability only.
+      // Do not infer winter sauna access from the separate ice-swim ticket.
+      { url: "https://www.tervo.fi/liikenne-ja-yleiset-alueet/satamat-ja-venepaikat/",
+        checkedAt: "2027-01-01T02:10:32.388Z",
+        digest: "45524ae79b1b9cbbf381a20f39cf293282b829425ecd7c569f3592776a4ad89c",
+        priorAmenities: { sauna: { available: true,
+          source: { url: "https://www.pohjois-savo.fi/viestinta/uutiset/2026/08/lekunniemen-vierasvenesatama-uudistuu-tervossa.html", checkedAt: "2026-12-30T04:34:05.405Z" },
+          note: "Lekunniemen vierasvenesatamassa on sauna. Tarkista talviajan käyttömahdollisuus etukäteen.",
+          guidance: "Lekunniemen vierasvenesatamassa on sauna. Tarkista talviajan käyttömahdollisuus etukäteen." } },
+        amenityNotes: { sauna: "Sataman puulämmitteinen sauna on kunnan mukaan käytettävissä kesäkaudella avausmaksulla; asiakas huolehtii lämmityksestä. Avantouintikauden käyttöä ei ole vahvistettu." },
         amenities: { sauna: true } },
     ] },
   { section: "fi-tesoman-uimahalli", name: "Tesoman uimahalli",

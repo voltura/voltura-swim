@@ -9,6 +9,8 @@ const plan="https://pub.framsikt.net/2027/surnadal/bm-2027-okha2730ks";
 export const surnadalTariffUrl=plan+"#/generic/summary/feesmanagemant?scrollTo=t-137";
 const bomloPlan="https://pub.framsikt.net/2027/bomlo/bm-2027-okplan2027-30vedtak";
 export const bomloTariffUrl=bomloPlan+"#/generic/summary/feesmanagemant?scrollTo=t-13";
+const nesPlan="https://pub.framsikt.net/2027/nes/bm-2027-okonomiplan_2027-2030_med_budsjett_2027";
+export const nesTariffUrl=nesPlan+"#/generic/summary/feesmanagemant?scrollTo=t-87";
 const profiles=new Map([[surnadalTariffUrl,{
   plan,municipal:"https://www.surnadal.kommune.no/aktuelt/okonomi-og-handlingsplan-2027-2030.19805.aspx",
   heading:"Økonomi- og handlingsplan 2027 - 2030",
@@ -23,6 +25,17 @@ const profiles=new Map([[surnadalTariffUrl,{
   title:"Økonomiplan 2027-2030",subtitle:"Kommunestyrets vedtak 14.12.2026",
   section:"t-13",label:"Symjehall",table:"feemangementcitylevel-7928-24020",
   columns:["Gebyr","Sats 2026","Sats 2027","Endring i kr","Endring i %","Merknad"],
+}],[nesTariffUrl,{
+  plan:nesPlan,municipal:"https://www.nes.kommune.no/tjenester/okonomi-skatt-og-avgifter/handlingsplan-med-okonomiplan-og-budsjett/",
+  heading:"Økonomiplan og budsjett",adoption:"Vedtatt økonomiplan for 2027-2030 med budsjett for 2027 - verbalforslag",
+  title:"Økonomiplan 2027-2030 med budsjett 2027",subtitle:"",
+  linkText:"Økonomiplan 2027-2030 med budsjett 2027",
+  section:"t-87",label:"Enkeltbillett",table:"feemangementcitylevel-4983-14090",
+  parentSection:"t-83",parentLabel:"Nes svømmehall",
+  // The trend arrow is a decorative tooltip, not a tariff cell. Never
+  // serialize its embedded client-side event attributes or IDs.
+  trendColumn:6,
+  columns:["Gebyr","Enhet","Sats 2026","Sats 2027","Endring i kr","Endring i %","Trendpil","Merknad"],
 }]]);
 export const framsiktTariffUrls=[...profiles.keys()];
 const clean=t=>t.normalize("NFC").replace(/\s+/gu," ").trim();
@@ -41,12 +54,18 @@ export function framsiktTariffEvidence(url,municipalHtml,title,chapterHtml,table
   const $=load(municipalHtml),main=$("main"),h=main.find("h1");
   $("script,style,noscript,template,nav,[hidden],[inert],[aria-hidden=true i],s,strike,del").remove();
   $("[style]").filter((_,n)=>hidden($,n)).remove();
-  const links=main.find("a[href]").filter((_,n)=>$(n).attr("href")===p.plan+"#/");
+  const links=main.find("a[href]").filter((_,n)=>$(n).attr("href")===p.plan+"#/"&&
+    (!p.linkText||clean($(n).text())===p.linkText));
   if(main.length!==1||h.length!==1||hidden($,h[0])||clean(h.text())!==p.heading||
      links.length!==1||hidden($,links[0])||!clean(main.text()).includes(p.adoption)||
      $("meta[http-equiv=refresh i]").length||title?.documentTitle1!==p.title||title?.documentTitle2!==p.subtitle)reject();
   const c=load(chapterHtml),section=c("section").filter((_,n)=>c(n).attr("tooltiptext")===p.label);
   const reference=section.find("div[type=table][dataid]");
+  if(p.parentSection){
+    const parent=section.prevAll("section[tooltiptext]").first();
+    if(parent.length!==1||parent.attr("id")!==p.parentSection||parent.attr("tooltiptext")!==p.parentLabel||hidden(c,parent[0])||
+       parent.find("[role=heading]").filter((_,n)=>clean(c(n).text())===p.parentLabel).length!==1)reject();
+  }
   if(section.length!==1||section.attr("id")!==p.section||hidden(c,section[0])||
      section.find("[role=heading]").filter((_,n)=>clean(c(n).text())===p.label).length!==1||
      reference.length!==1||hidden(c,reference[0])||
@@ -59,6 +78,10 @@ export function framsiktTariffEvidence(url,municipalHtml,title,chapterHtml,table
     const html=row?.["column"+i];
     if(typeof html!=="string"||html.length>2000)reject();
     const cell=load(html,null,false),span=cell("span");
+    if(i===p.trendColumn){
+      if(cell.root().children().length!==1||!cell.root().children().is("span.content2.left")||clean(cell.root().text()))reject();
+      return "";
+    }
     if(span.length!==1||cell.root().children().length!==1||span.children().length||hidden(cell,span[0])||
       Object.keys(span[0].attribs).some(k=>k!=="class")||!/^content2 (?:left|right)$/u.test(span.attr("class")??""))reject();
     return clean(span.text());

@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { createHash } from "node:crypto";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { applySvendborgLocation } from "../scripts/danish-reviewed-locations.mjs";
 import { applyJessheimLocation } from "../scripts/norwegian-reviewed-location.mjs";
 import { amenityPages, applyAmenityPage } from "../scripts/nordic-amenity-pages.mjs";
 import assert from "node:assert/strict";
@@ -128,6 +129,8 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
       const entry = { facility: owner, section: owner.sections.find(s => s.id === review.sectionId) };
       const draft = structuredClone(owner);
       const section = draft.sections.find(s => s.id === review.sectionId);
+      if (section.id === "dk-svendborg-svoemmeland" && review.destination?.[4] === "Ryttervej 70, 5700 Svendborg")
+        assert.ok(applySvendborgLocation(draft,section,entry,observed));
       publicDaySpaAccess(section);
       assert.equal(section.website, review.website ?? review.url);
       assert.equal(new URL(review.url).protocol, "https:");

@@ -25,6 +25,16 @@ const vattenhuset = [
 }]);
 
 const sources = new Map([
+  ["kustparksbadet", {
+    url: "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321",
+    title: "Vår simhall", pageTitle: "Simhallen | Gotlands IdrottsCenter",
+    canonicalOptional: true, region: "body", identitySelector: "h2",
+    rowSelector: ".text_content p",
+    // The operator identifies the adult pool as 18 × 9 m and separately
+    // describes the child pool. Keep both seasonal values, not the child pool.
+    readings: [{ name: "Motionsbassäng", length: 18, winterFirst: true,
+      reading: /^Välkommen till Kustparksbadet[.].*Fakta Bassängmått: 18x9 m Maxdjup: 2 m Temperatur: (\d{2}) \(sommartid (\d{2})\) Barnbassäng: 7x2 m \(15 cm djup\)/u }],
+  }],
   ["sankt-jorgen-park-spa", {
     url: "https://www.sanktjorgenpark.se/en/spa",
     title: "Our Spa", pageTitle: "Spa in Gothenburg – Sankt Jörgen Park", rowSelector: "p",

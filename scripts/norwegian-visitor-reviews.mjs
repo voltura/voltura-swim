@@ -1,5 +1,45 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // Independent completed-project and operator/club sources. Actual
+  // access remains distinct from ordinary bathing tickets.
+  {sectionId:"no-ortun",website:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+    destination:["Ortun svømmehall","Bergen kommune","4601","Ortun svømmehall","Torgny Segerstedts vei 14, 5143 Fyllingsdalen","indoor",false],
+    url:"https://www.ulveseth.no/prosjekter/ortun-badeanlegg/",
+    checkedAt:"2027-01-01T02:10:39.540Z",digest:"5ee0ad9c3d25ce10f7217ad1d067b99acd2a8ccccb28dc500e43191d77cb41ff",
+    amenities:{sauna:"Anlegget har videre to sett med garderober, vaktrom, møterom, badstuer"},
+    amenityGuidance:{sauna:"Entreprenørens ferdig anleggsbeskrivelse dokumenterer badstuer. Avklar om badstuene er i drift og tilgjengelige i din badeøkt med kommunen."}},
+  {sectionId:"no-sarpsborg-svommehall",website:"https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/",
+    destination:["Sarpsborg svømmehall","Sarpsborg svømmehall","3105","Sarpsborg svømmehall","Dronningens gate 53, 1723 Sarpsborg","indoor",false],
+    url:"https://sarpsborg.com/kultur-og-fritid/idrettsanlegg/",checkedAt:"2027-01-01T02:10:41.252Z",
+    digest:"b6ba0c25968117bd5ea440ad99b05b80b931cc820ab99f013be682d2989c64c5",
+    amenities:{gym:"Den består av en svømmehall, en storhall til idrett, et mindre trimrom og kafeteria.",cafe:"Den består av en svømmehall, en storhall til idrett, et mindre trimrom og kafeteria."},
+    amenityGuidance:{gym:"Kommunen oppgir et mindre trimrom i Sarpsborghallen, samme kompleks som svømmehallen. Avklar adgang separat; ordinær badebillett gir ikke bekreftet tilgang.",cafe:"Kommunens anleggsoversikt oppgir kafeteria i Sarpsborghallen. Avklar egne åpningstider; servering inne i selve svømmehallen er ikke bekreftet."}},
+  // Senja Idrettsråd identifies the Folkebadet in the school building:
+  // https://senja-idrettsrad.idrettenonline.no/next/p/77869/haller-og-storre-idrettsanlegg-
+  {sectionId:"no-finnsnes-folkebad",website:"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+    destination:["Folkebadet Finnsnes","Senja kommune","5530","Folkebadet Finnsnes","Øvre Hamna 48, 9300 Finnsnes","indoor",false],
+    url:"https://www.finnsnes-sk.no/",checkedAt:"2027-01-01T02:11:42.958Z",digest:"88c80178a2fb942849c2e8074ce1fa76276f6b5a4c5b342730d9521e2d1c8a3d",
+    amenities:{classes:"Klubbens aktiviteter foregår i svømmebassenget ved Finnsnes ungdomsskole."},
+    amenityGuidance:{classes:"Finnsnes Svømmeklubb tilbyr svømmeskole, voksenopplæring og konkurransepartier i Folkebadet ved ungdomsskolen. Kontakt klubben om nivå og påmelding; ikke ordinær publikumsbading."}},
+  {sectionId:"no-kjenn-folkebad",website:"https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/kjenn-folkebad/",
+    destination:["Kjenn folkebad","Lørenskog kommune","3222","Kjenn folkebad","Hasselveien 4, 1470 Lørenskog","indoor",true],
+    url:"https://lrk.no/vannpolo",checkedAt:"2027-01-01T02:13:08.507Z",digest:"a961324298ae904e7fb665c26685990e4ceca798a68c61ae508a65a1ecf1abf8",
+    amenities:{classes:"Treningstider Mandag Kjenn folkebad 18:00–20:00"},
+    amenityGuidance:{classes:"LRK arrangerer organisert vannpolotrening ved Kjenn folkebad. Kontakt klubben om alder, medlemskap og deltakelse. Dette er ikke folkebadets egne svømmekurs."}},
+  // The current municipal December 2026 Nordby page also states it
+  // is used for organised training outside ordinary public swimming.
+  {sectionId:"no-nordby-svommehall",website:"https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+    destination:["Nordby svømmehall","Ås kommune","3218","Nordby svømmehall","Emily Kirkeruds vei 6, 1407 Vinterbro","indoor",false],
+    url:"https://svomming.no/nyheter/dedikerte-as-svommere-soker-trener/",checkedAt:"2027-01-01T02:10:39.918Z",digest:"c1afd8f7060beecc37b2f277e41b13a065c93452654a0b523560fc4e364c743d",
+    amenities:{classes:"Gode treningsforhold hvor hovedarbeidssted vil være Nordby Svømmehall"},
+    amenityGuidance:{classes:"Norges Svømmeforbund oppgir Nordby som hovedtreningssted for Ås ILs svømmegruppe. Kommunen oppgir organisert trening utenom folkebadet. Avklar nåværende kurs, nivå og påmelding med klubben; varmtvannstreningen foregår i Ås, ikke Nordby."}},
+  // The campus gym is in the complex with a shared entrance to
+  // Voldabadet, not an ordinary bath ticket benefit.
+  {sectionId:"no-voldabadet",website:"https://www.volda.kommune.no/voldabadet/aktuelt/opningstider-2026.202677.aspx",
+    destination:["Voldabadet","Volda kommune","1577","Voldabadet","Joplassvegen 1, 6103 Volda","indoor",false],
+    url:"https://www.godeidrettsanlegg.no/forbildeanlegg/volda-campus-sparebank-1-arena",checkedAt:"2027-01-01T02:14:36.066Z",digest:"75983fcaee691d95076f36f53854e71ba8f54d4f4e5a58677ac80da6bce636c8",
+    amenities:{gym:"garderobar, styrkerom, spinningrom, klatrehall"},
+    amenityGuidance:{gym:"Eige styrkerom og spinningrom i Volda Campus Arena, med felles inngang til Voldabadet. Avklar tilgang med arenaen; det er ikkje bekrefta at vanleg badebillett inkluderer treningsromma."}},
   // The actual equipment installer records the completed delivery at this
   // named modern facility, not merely a tender or an advertised product.
   { sectionId:"no-austevollbadet",website:"https://www.austevollbadet.no/",

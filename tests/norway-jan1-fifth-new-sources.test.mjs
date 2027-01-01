@@ -9,7 +9,7 @@ import { fetchNordicSource } from "../scripts/nordic-source-resilience.mjs";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 const seed=JSON.parse(readFileSync(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
 const expected=["no-vardo-svommehall","no-moheia-bad","no-britannia-spa","no-riviera-pool-wellness","no-voldabadet","no-vennesla-svommehall","no-stovner-bad","no-barentsbadet"];
-const rules=norwegianVisitorReviews.filter(r=>expected.includes(r.sectionId)&&r.checkedAt>="2027-01-01T01:39:00Z");
+const rules=norwegianVisitorReviews.filter(r=>expected.includes(r.sectionId)&&r.checkedAt>="2027-01-01T01:39:00Z"&&r.checkedAt<="2027-01-01T01:47:00Z");
 const at="2027-01-01T01:47:00Z";
 const get=(c,r)=>{const facility=c.facilities.find(f=>f.id===(r.facilityId??r.sectionId));return {facility,section:facility.sections.find(s=>s.id===r.sectionId)};};
 test("Independent project, hotel and accessibility sources respect facility and admission scope",()=>{
