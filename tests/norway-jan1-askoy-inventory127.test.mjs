@@ -1,0 +1,37 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {askoyIds,askoyReviewedSeed,askoyVenue,askoyDue,askoyReviewSources,askoyReviewedSources,applyAskoyPrices} from "../scripts/norwegian-askoy-inventory127.mjs";
+import {marketInventoryDigest,validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+import {addReviewedVenues} from "../scripts/nordic-reviewed-sections.mjs";
+import {refreshNordicCatalogue} from "../scripts/prepare-nordic-catalogue.mjs";
+import {hoursFor} from "../src/availability.ts";
+const at="2027-01-02T02:00:00Z";
+test("Two separate exact Askøy public pools preserve the prior 294 facilities and separate address, anatomy and admission",()=>{
+ validateMarketCatalogue("no",seed,true);
+ const previous=structuredClone(seed);previous.facilities=previous.facilities.filter(f=>!askoyIds.includes(f.id));
+ assert.equal(previous.facilities.length,294);assert.equal(marketInventoryDigest(previous),"07135c16220bb7093ce8d51cadb341b758cab8c497236698c529d38654b8b269");
+ const prior=structuredClone(previous.facilities);assert.equal(addReviewedVenues(previous,seed),true);assert.deepEqual(previous.facilities.slice(0,294),prior);assert.equal(addReviewedVenues(previous,seed),false);
+ const added=previous.facilities.slice(294),[a,t]=added.map(f=>f.sections[0]);assert.deepEqual(added,askoyReviewedSeed());assert.equal(previous.facilities.length,296);
+ assert.equal(added.every(f=>askoyVenue("no",f)),true);assert.notDeepEqual(a.location,t.location);assert.notEqual(a.address,t.address);
+ assert.deepEqual(a.pools.map(p=>p.length),[25,12.5]);assert.ok(a.pools.every(p=>!p.temperature&&!p.width));
+ assert.deepEqual(t.pools.map(p=>p.temperature),[[34,34],[34,34]]);assert.equal(t.pools[0].length,12);assert.equal(t.pools[0].width,7.5);assert.equal(t.pools[1].length,undefined);
+ assert.ok(a.admission[0].prices.includes("Voksen 125 kr"));assert.ok(t.admission[0].prices.includes("Voksen 100 kr"));assert.ok(t.admission[3].prices.includes("Drop-in 120 kr"));assert.match(t.admission[3].scope,/ikke ordinær/u);
+ assert.equal(a.amenities.babysim.validTo,"2027-03-09");assert.equal(a.amenities.classes.available,null);assert.equal(t.amenities.babysim.available,null);assert.equal(t.amenities.classes.available,true);
+ assert.equal(a.amenities.gym.available,null);assert.equal(a.amenities.cafe.available,null);assert.equal(t.amenities.hotTub.available,null);assert.equal(t.amenities.accessible.available,true);assert.match(t.visit.notes.join(" "),/ikke et separat boblebad/);
+ for(const s of [a,t])assert.equal(s.amenities.sauna.available,true);
+ const times=(s,date)=>hoursFor(s,s.hours[0],date,"no")?.map(({start,end})=>[start,end]);
+ assert.deepEqual(times(a,"2027-01-02"),[[540,900]]);assert.deepEqual(times(a,"2027-01-03"),[[600,960]]);
+ assert.deepEqual(times(t,"2027-01-02"),[[540,840]]);assert.deepEqual(times(t,"2027-01-03"),[[540,900]]);
+ assert.equal(times(a,"2027-01-09"),undefined);assert.equal(times(t,"2027-01-09"),undefined);
+ assert.equal(seed.coverage.find(x=>x.municipalityCode==="4627").status,"in review");
+});
+test("Recheck exact current owner and price page only; no future holiday extrapolation, no unproved source change",async()=>{
+ const fs=askoyReviewedSeed(),f=fs[0],before=structuredClone(f),wrong=structuredClone(f);wrong.sections[0].address=fs[1].sections[0].address;
+ assert.equal(askoyVenue("no",wrong),null);assert.ok(askoyDue(at));assert.equal(askoyDue("2026-12-31T23:59:00Z"),false);assert.equal(askoyDue("2027-07-01T00:00:00Z"),false);
+ assert.throws(()=>applyAskoyPrices(f,at,"<main>Other bath</main>","<main>Other tariff</main>"));assert.deepEqual(f,before);
+ const snap={...structuredClone(seed),cardThumbnails:undefined,facilities:fs},plan=[],calls=[],off=async()=>{throw Error("offline");};
+ await refreshNordicCatalogue(snap,{now:new Date("2026-12-31T23:59:00Z"),plan:(...a)=>plan.push(a),download:off,fetchImpl:off});assert.equal(plan.length,0);
+ await refreshNordicCatalogue(snap,{now:new Date(at),plan:(...a)=>plan.push(a),download:off,fetchImpl:off});assert.deepEqual(plan.filter(a=>a[2]==="askoy-exact").map(a=>[a[0],a[1],a[3]]),fs.flatMap(f=>askoyReviewSources(askoyVenue("no",f)).map(u=>[f.id,"admission",u])));
+ const result=await refreshNordicCatalogue(snap,{now:new Date(at),download:async u=>{calls.push(u);throw Error("offline")},fetchImpl:off,report:()=>{}});assert.deepEqual(result.facilities,snap.facilities);assert.deepEqual(calls,fs.map(f=>f.sections[0].website));assert.ok(askoyReviewedSources.baby.digest);
+});

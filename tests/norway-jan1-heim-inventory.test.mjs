@@ -9,7 +9,7 @@ import {collectionHealth} from "../scripts/collection-health.mjs";
 const at="2027-01-02T00:30:00Z";
 test("Heim two distinct current venues append only, no historical tariff or infant course copied",async()=>{
  validateMarketCatalogue("no",seed,true);
- const previous=structuredClone(seed);previous.facilities=previous.facilities.filter(f=>![...heimIds,"no-lavik-symjehall"].includes(f.id));
+ const previous=structuredClone(seed);previous.facilities=previous.facilities.filter(f=>![...heimIds,"no-lavik-symjehall","no-askoy-arena","no-askoy-terapibad"].includes(f.id));
  assert.equal(previous.facilities.length,291);
  assert.equal(marketInventoryDigest(previous),"37e71f24aafd01952414711bc4f75d898556503f9884d439f61de46a9a766f10");
  const before=structuredClone(previous.facilities);

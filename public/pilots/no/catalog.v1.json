@@ -45762,6 +45762,456 @@
           }
         }
       ]
+    },
+    {
+      "id": "no-askoy-arena",
+      "name": "Askøy Arena",
+      "operator": "Askøyhallene KF",
+      "municipality": "Askøy",
+      "municipalityCode": "4627",
+      "directory": "https://askoyhallene.no/kontakt/",
+      "sections": [
+        {
+          "id": "no-askoy-arena",
+          "name": "Askøy Arena",
+          "environment": "indoor",
+          "website": "https://askoyhallene.no/arenaer/askoy-arena/",
+          "address": "Søre Myrane 12, 5300 Kleppestø",
+          "location": [
+            60.415561245378164,
+            5.221345952287781
+          ],
+          "hours": [
+            {
+              "label": "Publikumsbad – juleuken",
+              "kind": "swim",
+              "facilityOnly": true,
+              "week": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [
+                  {
+                    "start": 540,
+                    "end": 900
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ]
+              ],
+              "validFrom": "2027-01-02",
+              "validTo": "2027-01-03",
+              "notes": [
+                "Operatørens publiserte åpningstider for denne juleuken; ingen ordinær ukeplan etter 3. januar er bekreftet."
+              ],
+              "source": {
+                "url": "https://askoyhallene.no/besok/apningstider/",
+                "checkedAt": "2027-01-01T22:55:08.190Z"
+              }
+            }
+          ],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "25 m basseng",
+              "kind": "lap",
+              "length": 25
+            },
+            {
+              "name": "Opplæringsbasseng",
+              "kind": "teaching",
+              "length": 12.5
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://askoy.kommune.no/aktuelt/gratis-svomming-hver-mandag-i-askoy-arena",
+                "checkedAt": "2027-01-01T22:58:17.791Z"
+              },
+              "guidance": "Kommunen beskriver badstue i Askøy Arena, også i det separate gratis mandagstilbudet. Sjekk aktuell tilgang og vilkår."
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://www.tryggivann.no/finnkursklubb.aspx?arr=96&kurstype=10",
+                "checkedAt": "2027-01-01T22:58:33.180Z"
+              },
+              "validTo": "2027-03-09",
+              "guidance": "Øyane SK tilbyr babysvøm 1 fra 12 uker og babysvøm 2 fra 9 måneder ved Askøy Arena i vårperioden 12. januar–9. mars 2027. Avklar påmelding og vilkår med klubben."
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "schedules": [
+            {
+              "title": "Øyane SK – babysvøm ved Askøy Arena",
+              "url": "https://www.tryggivann.no/finnkursklubb.aspx?arr=96&kurstype=10",
+              "validFrom": "2027-01-12",
+              "validTo": "2027-03-09",
+              "checkedAt": "2027-01-01T22:58:33.180Z"
+            }
+          ],
+          "booking": [],
+          "admission": [
+            {
+              "url": "https://askoyhallene.no/besok/billetter-og-priser/",
+              "checkedAt": "2027-01-01T22:55:08.358Z",
+              "title": "Enkeltbilletter – Askøy Arena",
+              "scope": "Ordinært publikumsbad på dette anlegget",
+              "prices": [
+                "Barn 2–15 år / honnør 75 kr",
+                "Voksen 125 kr",
+                "Familie 2+2 350 kr",
+                "Familie 2+3 400 kr",
+                "Barn under 2 år gratis"
+              ],
+              "terms": []
+            },
+            {
+              "url": "https://askoyhallene.no/besok/billetter-og-priser/",
+              "checkedAt": "2027-01-01T22:55:08.358Z",
+              "title": "Klippekort – Askøy Arena",
+              "scope": "10 klipp",
+              "prices": [
+                "Barn / honnør 700 kr",
+                "Voksen 1 200 kr"
+              ],
+              "terms": []
+            },
+            {
+              "url": "https://askoyhallene.no/besok/billetter-og-priser/",
+              "checkedAt": "2027-01-01T22:55:08.358Z",
+              "title": "Halvårs- og årskort – Askøy Arena",
+              "scope": "Oppgitte periodekort for dette anlegget",
+              "prices": [
+                "Halvår barn / honnør 2 000 kr",
+                "Halvår voksen 3 000 kr",
+                "År barn / honnør 3 500 kr",
+                "År voksen 5 000 kr"
+              ],
+              "terms": []
+            }
+          ],
+          "sources": {
+            "facts": {
+              "url": "https://askoyhallene.no/arenaer/askoy-arena/",
+              "checkedAt": "2027-01-01T22:55:04.409Z"
+            },
+            "directory": {
+              "url": "https://askoyhallene.no/kontakt/",
+              "checkedAt": "2027-01-01T22:55:02.261Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=S%C3%B8re%20Myrane%2012&kommunenummer=4627&treffPerSide=10",
+              "checkedAt": "2027-01-01T22:56:02.894Z"
+            },
+            "poolMeasurements": {
+              "url": "https://askoyhallene.no/arenaer/askoy-arena/",
+              "checkedAt": "2027-01-01T22:55:04.409Z"
+            },
+            "hours": {
+              "url": "https://askoyhallene.no/besok/apningstider/",
+              "checkedAt": "2027-01-01T22:55:08.190Z"
+            },
+            "visit": {
+              "url": "https://askoyhallene.no/arenaer/askoy-arena/",
+              "checkedAt": "2027-01-01T22:55:04.409Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "25 m svømmebasseng og 12,5 m opplæringsbasseng med hev-/senkbar bunn. Operatøren beskriver kiosk og trimrom for lag tilknyttet IRA; ordinær publikumsadgang til trimrommet og kioskens åpningstider er ikke stadfestet.",
+              "Kommunen beskriver et separat gratis mandagstilbud med Psykiatrialliansen kl. 14–15 for svømmedyktige; avklar aktuelt program med arrangøren. Dette er ikke ordinær publikumsbadetid."
+            ],
+            "links": [
+              {
+                "title": "Besøk Askøy Arena",
+                "url": "https://askoyhallene.no/arenaer/askoy-arena/"
+              },
+              {
+                "title": "Besøksadresse",
+                "url": "https://askoyhallene.no/kontakt/"
+              },
+              {
+                "title": "Aktuelle åpningstider",
+                "url": "https://askoyhallene.no/besok/apningstider/"
+              },
+              {
+                "title": "Billetter og priser",
+                "url": "https://askoyhallene.no/besok/billetter-og-priser/"
+              },
+              {
+                "title": "Kommunens separate mandagstilbud",
+                "url": "https://askoy.kommune.no/aktuelt/gratis-svomming-hver-mandag-i-askoy-arena"
+              },
+              {
+                "title": "Øyane SK – babysvøm",
+                "url": "https://www.tryggivann.no/finnkursklubb.aspx?arr=96&kurstype=10"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-askoy-terapibad",
+      "name": "Askøy Terapibad",
+      "operator": "Askøyhallene KF",
+      "municipality": "Askøy",
+      "municipalityCode": "4627",
+      "directory": "https://askoyhallene.no/kontakt/",
+      "sections": [
+        {
+          "id": "no-askoy-terapibad",
+          "name": "Askøy Terapibad",
+          "environment": "indoor",
+          "website": "https://askoyhallene.no/arenaer/askoy-terapibad/",
+          "address": "Brandaneset 29, 5306 Erdal",
+          "location": [
+            60.45867255849718,
+            5.2265963916684655
+          ],
+          "hours": [
+            {
+              "label": "Publikumsbad – juleuken",
+              "kind": "swim",
+              "facilityOnly": true,
+              "week": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [
+                  {
+                    "start": 540,
+                    "end": 840
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 900
+                  }
+                ]
+              ],
+              "validFrom": "2027-01-02",
+              "validTo": "2027-01-03",
+              "notes": [
+                "Operatørens publiserte åpningstider for denne juleuken; ingen ordinær ukeplan etter 3. januar er bekreftet."
+              ],
+              "source": {
+                "url": "https://askoyhallene.no/besok/apningstider/",
+                "checkedAt": "2027-01-01T22:55:08.190Z"
+              }
+            }
+          ],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Terapibasseng",
+              "kind": "leisure",
+              "length": 12,
+              "width": 7.5,
+              "temperature": [
+                34,
+                34
+              ],
+              "temperatureSource": {
+                "url": "https://askoyhallene.no/arenaer/askoy-terapibad/",
+                "checkedAt": "2027-01-01T22:55:06.351Z"
+              }
+            },
+            {
+              "name": "Barnebasseng",
+              "kind": "leisure",
+              "temperature": [
+                34,
+                34
+              ],
+              "temperatureSource": {
+                "url": "https://askoyhallene.no/arenaer/askoy-terapibad/",
+                "checkedAt": "2027-01-01T22:55:06.351Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://askoyhallene.no/arenaer/askoy-terapibad/",
+                "checkedAt": "2027-01-01T22:55:06.351Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": true,
+              "source": {
+                "url": "https://askoyhallene.no/arenaer/askoy-terapibad/",
+                "checkedAt": "2027-01-01T22:55:06.351Z"
+              },
+              "guidance": "Operatøren tilbyr egen vanngym mandag 09–10 og torsdag 11–12 og 20–21. Avklar neste økt, ferieavvik og betaling med badet."
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://askoyhallene.no/arenaer/askoy-terapibad/",
+                "checkedAt": "2027-01-01T22:55:06.351Z"
+              },
+              "guidance": "Operatøren beskriver tilrettelagt garderobe, personheis og rullestolrampe ned i bassenget. Avklar praktisk bruk, hjelp og tilgjengelighet med badet; selvstendig overføring er ikke stadfestet."
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "admission": [
+            {
+              "url": "https://askoyhallene.no/besok/billetter-og-priser/",
+              "checkedAt": "2027-01-01T22:55:08.358Z",
+              "title": "Enkeltbilletter – Askøy Terapibad",
+              "scope": "Ordinært publikumsbad på dette anlegget",
+              "prices": [
+                "Barn 2–15 år / honnør 70 kr",
+                "Voksen 100 kr",
+                "Barn under 2 år gratis"
+              ],
+              "terms": []
+            },
+            {
+              "url": "https://askoyhallene.no/besok/billetter-og-priser/",
+              "checkedAt": "2027-01-01T22:55:08.358Z",
+              "title": "Klippekort – Askøy Terapibad",
+              "scope": "10 klipp",
+              "prices": [
+                "Barn / honnør 600 kr",
+                "Voksen 900 kr"
+              ],
+              "terms": []
+            },
+            {
+              "url": "https://askoyhallene.no/besok/billetter-og-priser/",
+              "checkedAt": "2027-01-01T22:55:08.358Z",
+              "title": "Halvårs- og årskort – Askøy Terapibad",
+              "scope": "Oppgitte periodekort for dette anlegget",
+              "prices": [
+                "Halvår barn / honnør 2 000 kr",
+                "Halvår voksen 3 000 kr",
+                "År barn / honnør 3 500 kr",
+                "År voksen 5 000 kr"
+              ],
+              "terms": []
+            },
+            {
+              "url": "https://askoyhallene.no/besok/billetter-og-priser/",
+              "checkedAt": "2027-01-01T22:55:08.358Z",
+              "title": "Vanngym – Askøy Terapibad",
+              "scope": "Egen organisert vanngym, ikke ordinær svømmebillett",
+              "prices": [
+                "Drop-in 120 kr",
+                "10 klipp 1 100 kr"
+              ],
+              "terms": []
+            }
+          ],
+          "sources": {
+            "facts": {
+              "url": "https://askoyhallene.no/arenaer/askoy-terapibad/",
+              "checkedAt": "2027-01-01T22:55:06.351Z"
+            },
+            "directory": {
+              "url": "https://askoyhallene.no/kontakt/",
+              "checkedAt": "2027-01-01T22:55:02.261Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Brandaneset%2029&kommunenummer=4627&treffPerSide=10",
+              "checkedAt": "2027-01-01T22:56:03.003Z"
+            },
+            "poolMeasurements": {
+              "url": "https://askoyhallene.no/arenaer/askoy-terapibad/",
+              "checkedAt": "2027-01-01T22:55:06.351Z"
+            },
+            "hours": {
+              "url": "https://askoyhallene.no/besok/apningstider/",
+              "checkedAt": "2027-01-01T22:55:08.190Z"
+            },
+            "visit": {
+              "url": "https://askoyhallene.no/arenaer/askoy-terapibad/",
+              "checkedAt": "2027-01-01T22:55:06.351Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Hovedbasseng 12 × 7,5 m og eget barnebasseng. Anlegget oppgir nominell vanntemperatur 34 °C. Sittebenker med bobler og massasjedyser er i barnebassenget; dette dokumenterer ikke et separat boblebad.",
+              "Operatøren beskriver tilrettelagt garderobe, personheis og rullestolrampe ned i bassenget. Vanngym har egen betaling og egen oppgitt økttid; sjekk aktuell programplan."
+            ],
+            "links": [
+              {
+                "title": "Besøk Askøy Terapibad",
+                "url": "https://askoyhallene.no/arenaer/askoy-terapibad/"
+              },
+              {
+                "title": "Besøksadresse",
+                "url": "https://askoyhallene.no/kontakt/"
+              },
+              {
+                "title": "Aktuelle åpningstider",
+                "url": "https://askoyhallene.no/besok/apningstider/"
+              },
+              {
+                "title": "Billetter og priser",
+                "url": "https://askoyhallene.no/besok/billetter-og-priser/"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "coverage": [
