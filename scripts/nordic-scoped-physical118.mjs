@@ -570,6 +570,31 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{divingTower:"Majvikin vuonna 2025 uudistetussa kylpyläosastossa on uima-allas, poreallas ja kylmäallas; toteutuneen allasosaston rakennus- ja tilakuvauksissa ei ole erillistä kiinteää hyppytornia. Tieto koskee vain tätä kylpyläosastoa, ei rantasaunoja tai muita hotellin alueita, eikä se ole ohje hyppäämisen turvallisuudesta tai lupaus kylpylän aukiolosta."},
   },
 
+  // 128 Pohjanranta: complete current three named basins (2015 low
+  // standalone spa hall), owner FIN exact physical list and equipment
+  // https://pohjanranta.fi/palvelut/kylpyla/allasosasto/
+  // 2027-01-01 23:44:09.518Z SHA4eb303fb0e603827396f3bb89b81978ac7ff780c1ba54d5a7c1192d56717c554.
+  // Independent public broadcaster on actual completed opening, same
+  // three basins and separate sauna/cold shower https://yle.fi/a/3-8512586
+  // 23:44:10.606Z SHAca1b46e0f960745e3a3b9127f2df8981421186ed7f651b4dd734eccfdecac1a7.
+  // Original design describes low separate extension and same three
+  // https://yle.fi/a/3-7713141 23:44:10.837Z SHA86adad0961e358c2257be03f1244f03e0efeaabf6646e8d75688a573897de5ea.
+  // Current exact DMO https://visitkemi.fi/kohde/kylpylahotelli-pohjanranta/
+  // 23:44:11.095Z SHA2de3c28245f02d04555d4106a291c9316564b0db99050f0cd8c921612e65a802
+  // repeats same three; small gym named by DMO but not owner, held.
+  // Preserve all actual prior dimensions/nominal temps and integrated
+  // massage. No river/swimming safety, availability or adjoining claim.
+  {
+    sectionId:"fi-pohjanrannan-kylpyla",
+    destination:["Pohjanrannan kylpylä","Pohjanranta Oy","241","Pohjanrannan kylpylä","Pohjantie 23, 94400 Keminmaa","indoor",false],
+    website:"https://pohjanranta.fi/palvelut/kylpyla/",url:"https://pohjanranta.fi/en/spa/pools-and-saunas/",
+    checkedAt:"2027-01-01T23:44:10.057Z",digest:"39ca9170c03de1bef9b712b34293f11c90e3600328ce1e32e5406dbaf4f65904",
+    poolNames:["Uima-allas","Lastenallas","Poreallas"],scopedPhysical118:true,validTo,until,
+    prior:{divingTower:undefined},absent:["divingTower"],
+    amenities:{divingTower:"Our spa has three swimming pools and separate dressing rooms/saunas"},
+    amenityGuidance:{divingTower:"Pohjanrannan vuonna 2015 valmistuneessa matalassa kylpylärakennuksessa on kolmen altaan kokonaisuus: monitoimiallas, lastenallas ja poreallas. Toteutuneen allasosaston ja nykyisten allastietojen perusteella tähän rajattuun kylpyläosastoon ei kuulu erillistä kiinteää hyppytornia. Tämä ei koske Kemijokea tai muita lähialueen kohteita eikä ole ohje hyppäämisen turvallisuudesta."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
