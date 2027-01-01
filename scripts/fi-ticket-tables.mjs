@@ -5456,6 +5456,13 @@ export const finnishTicketTables = [
     url: "https://tykkimaensauna.fi/info/hinnasto/",
     checkedAt: "2026-12-31T12:37:12.859Z",
     digest: "f3ab7f4fa0049e77fd03eb4e00039d008b991adaec5860092a68f3d0dea02f97",
+    // Exact current native edition verified at 22:30 UTC, same table and holiday cap.
+    // The operator's separate dated holiday bulletin remained unchanged in scope.
+    currentProof: {
+      checkedAt: "2027-01-01T22:30:44.346Z",
+      digest: "41aeca7cfee220ae2651a9bee18021a4251c038d1e882486202fc664cdcaa47b",
+      evidence: ["Sesonkihinnasto voimassa 21.12.2026-6.1.2027", "MA-TO: Uintilippu aikuiset 15,00", "PE-SU, Aamusauna & Sesongit: Uintilippu aikuiset 17,00", "Vuosimaksu 99,00 (oikeuttaa vuodeksi jäsenhinnat)", "Jäsenille 10 x Uintilippu 95,00 (voimassa 12kk)", "Lapset Vuosimaksu 19,00 Peruskouluikäiset 7,00 Alle peruskouluikäiset 5,00"],
+    },
     evidence: ["Sesonkihinnasto voimassa 21.12.2026-6.1.2027", "MA-TO: Uintilippu aikuiset 15,00", "PE-SU, Aamusauna & Sesongit: Uintilippu aikuiset 17,00", "Vuosimaksu 99,00 (oikeuttaa vuodeksi jäsenhinnat)", "Jäsenille 10 x Uintilippu 95,00 (voimassa 12kk)", "Lapset Vuosimaksu 19,00 Peruskouluikäiset 7,00 Alle peruskouluikäiset 5,00"],
     offers: [{ title: "Kertaliput (uintilippu sisältää saunomisen)", prices: ["Ma–to: aikuiset 15,00 €, ale 13,00 € (eläkeläiset, hoitovapaalaiset, opiskelijat, työttömät, varusmiehet)", "Pe–su, aamusauna ja sesongit: aikuiset 17,00 €, ale 15,00 €", "Lapset alle peruskouluikäiset 6,00 €, peruskouluikäiset (1.–9. lk) 8,00 €", "Perhelippu (1–2 aikuista ja 1–4 peruskouluikäistä lasta) ma–to 34,00 €, pe–su 38,00 €", "Sarjakortit: 3 x 39,50 €, 5 x 64,50 €, 10 x 123,00 € (ale 36,50/57,50/113,00 €)"], terms: ["Ei ajanvarausta yleiseen vuoroon; saunalautat ja tilat myös yksityisvaraukseen.", "Sesonkihinnasto voimassa 21.12.2026–6.1.2027 (operaattorin joulutiedote).", "Jäsenille uintilippu 9,50 € (vuosimaksu 99 € aikuiset)."] }],
     seedOffers: [{ title: "Kertaliput (uintilippu sisältää saunomisen)", prices: ["Ma–to sesonkien ja aamusaunan ulkopuolella: aikuiset 15,00 €, ale 13,00 € (eläkeläiset, hoitovapaalaiset, opiskelijat, työttömät, varusmiehet)", "Pe–su, aamusauna ja sesongit: aikuiset 17,00 €, ale 15,00 €", "Lapset alle peruskouluikäiset 6,00 €, peruskouluikäiset (1.–9. lk) 8,00 €", "Perhelippu (1–2 aikuista ja 1–4 peruskouluikäistä lasta) ma–to 34,00 €, pe–su, aamusaunassa ja sesonkeina 38,00 €", "Sarjakortit: 3 x 39,50 €, 5 x 64,50 €, 10 x 123,00 € (ale 36,50/57,50/113,00 €)"], terms: ["Sesonkihinnasto on voimassa 21.12.2026–6.1.2027.", "Jäsenille uintilippu 9,50 € (aikuisten vuosimaksu 99 €)."] }],
