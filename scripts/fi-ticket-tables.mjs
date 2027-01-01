@@ -6687,3 +6687,21 @@ finnishTicketTables.push({...porvooPrior123,retiredAt:undefined,checkedAt:porvoo
   updated:porvooPrior123.updated.map(row=>({...row,terms:row.terms.map(term=>
     term.replace("asiakaskortti 5 €.","asiakaskortti 5,10 €."))})),
 });
+
+// Current standing municipal public bathing fee, not a 2027 opening
+// announcement. The named municipal beach page independently confirms the
+// same outdoor section; source checked 2027-01-01T21:20:33.097Z (digest
+// db7511c6115410de6ec4ca04a423bee413f90d3852dea32754bddc765adbf3c8).
+finnishTicketTables.push({
+  section:"fi-kaupunkisillan-maauimala",owner:"Kaupunkisillan maauimala",operator:"",code:"106",
+  name:"Kaupunkisillan maauimala",website:"http://www.hyvinkaa.fi/kulttuuri-ja-vapaa-aika/liikunta/virkistys-ja-ulkoilu1/uimarannat/",
+  address:"Ahdenkallionkatu 29-31, 05820 Hyvinkää",environment:"outdoor",reservationOnly:false,
+  url:"https://www.hyvinkaa.fi/hyvinvointi/venues-for-sports/",
+  checkedAt:"2027-01-01T23:10:43.171Z",digest:"d7530efc576811e3fe2a5c57b7e62a2b61998339b24e593169ac107bdbe2cc12",
+  evidence:["Kaupunkisillan maauimala | City area swimming place | Міське місце для купання (Free of charge | Без оплати)","Address | адреса Ahdenkallionkatu 29- 31"],
+  initialAdmission:[{url:"https://api.lipas.fi/v1/sports-places/513128",checkedAt:"2026-12-12T22:50:00.000Z",
+    title:"Kaupunkisillan maauimala",prices:[],terms:["Kaupungin ylläpitämä kesäkauden maauimala; sisäänpääsymaksua ei ole julkaistu kaupungin sivuilla."]}],
+  offers:[],through:"2027-05-31",
+  updated:[{title:"Yleisen maauimalan sisäänpääsymaksu",scope:"Yleisöuinti kesäkaudella uimalan ollessa avoinna.",
+    prices:["Maksuton sisäänpääsy"],terms:["Hyvinkään kaupungin liikuntapaikkaluettelo ilmoittaa juuri Kaupunkisillan maauimalan maksuttomaksi. Tarkista kesän 2027 toiminta-aika ja mahdolliset muutokset kaupungin uimarantojen sivulta; maksuttomuustieto ei vahvista aukioloa."]}],
+});
