@@ -17,6 +17,21 @@ const austevoll="https://www.austevollbadet.no/";
 const austratt="https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall";
 const rows=[
   ...kvinnheradAbsenceRows,
+  // Ordinary public waterpark exact full owner attraction inventory,
+  // native23:17:22.216Z 50d2da2e5189b1b98ac0aadfdba1a7a09cdf7584b287e249ed28e646386a5e00:
+  // 25m/30°C and child34°C with integrated massage shower/fountain.
+  // Regional DMO independently names precisely two ordinary basins.
+  // Municipality's completed Feb2026 separate 34°C therapy rental
+  // (native23:17:23.716Z 1fbb60708177c7e6b3a19c91c9afb9482dc44b43c5264ecbffe7f96e447983ba)
+  // is not included in the ordinary public waterpark.
+  {sectionId:"no-tysvaertunet-badeanlegg",website:"https://www.tysvertunet.kulturhus.no/bad",
+    destination:["Tysværtunet Badeanlegg","Tysværtunet Badeanlegg","1146","Tysværtunet Badeanlegg","Aksdalsvegen 157, 5570 Aksdal","indoor",true],
+    url:"https://www.fjordnorway.com/no/se-og-gjore/tysvaertunet-badeanlegg",
+    checkedAt:"2027-01-01T23:17:22.694Z",digest:"467c6f78acb09a249867e1227a0fe4d6a33f34f4dae7cc8e9bb6d3f7ef1199f1",
+    proof:"Badeanlegget har to basseng, hvor ett er barnebasseng, stupetårn, rutsjebane og sauna.",
+    basinSource:"https://www.tysvertunet.kulturhus.no/om-vare-tilbud",
+    basins:[["Hovedbasseng","lap",25,[30,30]],["Barnebasseng","leisure",undefined,[34,34]]],
+    guidance:"Operatøren og regional reiselivsinformasjon beskriver to ordinære basseng i Tysværtunet Badeanlegg: 25-metersbasseng og eget barnebasseng med massasjedusj/vannfontene. Eget varmt boblekar eller boblebasseng er ikke del av det dokumenterte ordinære badeanlegget. Det separat utleide terapibassenget i kulturhuset er ikke inkludert i denne vurderingen. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
   // The actual hospital explicitly identifies exactly two physical basins;
   // the smaller therapy basin is for patients. The public operator's own
   // current Friskus listing independently specifies the 25m / 27°C
@@ -806,13 +821,15 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
   const sunndal=pin?.sectionId==="no-sunndal-svommehall";
   const stord=pin?.sectionId==="no-stord-svommehall";
   const nesodden=pin?.sectionId==="no-nesodden-folkebad";
-  const currentReceipt=nesodden||fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord||rakkestad||undarheim||stavanger||fjordline;
+  const tysvaer=pin?.sectionId==="no-tysvaertunet-badeanlegg";
+  const currentReceipt=tysvaer||nesodden||fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord||rakkestad||undarheim||stavanger||fjordline;
   const validReceipt=(receipt,url)=>receipt?.url===url&&Number.isFinite(Date.parse(receipt.checkedAt))&&
     Date.parse(receipt.checkedAt)<=Date.parse(evaluatedAt);
   const hokksundLap=section.pools?.[0],hokksundFacts=section.sources?.facts;
   const nessetTemp=section.pools?.[0]?.temperatureSource;
   const naroysundLane=section.pools?.find(p=>p.name==="Hovedbasseng")?.lanesSource;
-  const measurementWitness=naroysund
+  const measurementWitness=tysvaer ? measurements===undefined&&section.pools?.length===2&&section.pools.every(pool=>validReceipt(pool.temperatureSource,pin.basinSource))&&Date.parse(evaluatedAt)<Date.parse(pin.until)
+    : naroysund
     ? measurements===undefined&&naroysundLane?.url===pin.website&&
       naroysundLane.checkedAt==="2026-12-07T22:48:28.115Z"&&
       section.pools.find(p=>p.name==="Hovedbasseng")?.lanes===6
@@ -870,8 +887,8 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
         ...(name==="Konkurransebasseng"?{lanes:8,lanesSource:pool.lanesSource}:{})};
       if(field!=="unknown"||!isDeepStrictEqual(pool,shape)||
         name==="Konkurransebasseng"&&!validReceipt(pool.lanesSource,pin.basinSource))return false;
-    }else if(nesodden){
-      if(!isDeepStrictEqual(pool,{name,kind,length,temperature:temp,temperatureSource:pool.temperatureSource})||!validReceipt(pool.temperatureSource,pin.basinSource))return false;
+    }else if(nesodden||tysvaer){
+      if(!isDeepStrictEqual(pool,{name,kind,...(length!==undefined?{length}:{}),temperature:temp,temperatureSource:pool.temperatureSource})||!validReceipt(pool.temperatureSource,pin.basinSource))return false;
     }else if(stinta||undarheim){
       if(field!=="unknown"||!isDeepStrictEqual(pool,pin.exactSinglePool))return false;
     }else if(exactSingle){
