@@ -162,3 +162,36 @@ test("Lärkan holds exactly five same-day tariff rows only on typed source trans
   const updated=await load(async()=>html);
   assert.deepEqual(updated,{...old,checkedAt:later,prices:["Vuxen: 46 kr",...old.prices.slice(1)]});
 });
+
+
+test("Enåbadet first-source typed same-day outage preserves only the three complete current day-pass categories",async()=>{
+  const sectionId="enabadet-rattvik",source=rules[sectionId][0],date="2027-01-01",at=date+"T21:38:00.872Z",later=date+"T22:08:00.000Z";
+  const prior={title:source.title,url:source.url,checkedAt:at,
+    prices:["Vuxen: 90 kr","Barn: 65 kr (barn = 3-12 år, 0-2 år: gratis)","Senior: 70 kr"],terms:[]};
+  const html=(rows=prior.prices)=>'<main><h3>Dagkort:</h3><p>'+rows.join("<br>")+'</p><h3>10 kort</h3><p>Vuxen: 870 kr<br>Barn: 629 kr<br>Senior: 660 kr</p></main>';
+  async function load(fetcher,previous=[prior],stamp=later,today=date,rule=source,target=sectionId){
+    const s={id:target};
+    await refreshAdmission([{id:sectionId,name:"Enåbadet",sections:[s]}],{[target]:[rule]},new Map([[sectionId,{admission:previous}]]),fetcher,safe,stamp,today);
+    return s.admission?.[0];
+  }
+  assert.deepEqual(source.transportLastGood,{prices:3,terms:0});
+  assert.deepEqual(source.requiredPricePrefixes,["Vuxen:","Barn:","Senior:"]);
+  assert.deepEqual(await load(reject(http(503))),prior);
+  assert.deepEqual(await load(reject(timeout())),prior);
+  for(const e of [http(403),http(404),http(410),Error("parser failure")]){
+    assert.deepEqual(await load(reject(e)),{...prior,prices:[],terms:[]});
+  }
+  for(const bad of [{...prior,prices:prior.prices.slice(0,2)},{...prior,prices:[prior.prices[0],"Vuxen: 95 kr",prior.prices[2]]},{...prior,terms:["unexpected"]},
+    {...prior,checkedAt:"2026-12-31T21:38:00.872Z"},{...prior,scope:"another tariff"},{...prior,title:"another tariff"}]){
+    assert.deepEqual((await load(reject(http(503)),[bad])).prices,[]);
+  }
+  assert.equal(await load(reject(http(503)),[{...prior,url:"https://example.test/"}]),undefined);
+  assert.deepEqual((await load(reject(http(503)),[prior,prior])).prices,[]);
+  assert.equal(await load(reject(http(503)),[prior],later,date,source,"other"),undefined);
+  assert.deepEqual((await load(reject(http(503)),[prior],"2027-01-01T23:00:00Z","2027-01-02")).prices,[]);
+  assert.deepEqual((await load(reject(http(503)),[prior],later,date,{...source,validTo:"2026-12-31"})).prices,[]);
+  assert.deepEqual((await load(async()=>html(prior.prices.slice(0,2)))).prices,[]);
+  assert.deepEqual((await load(async()=>html([prior.prices[0],"Vuxen: 95 kr",prior.prices[2]]))).prices,[]);
+  assert.deepEqual(await load(async()=>html(),[{...prior,prices:[]}]),{...prior,checkedAt:later});
+  assert.deepEqual(await load(async()=>html(["Vuxen: 92 kr",...prior.prices.slice(1)])),{...prior,checkedAt:later,prices:["Vuxen: 92 kr",...prior.prices.slice(1)]});
+});

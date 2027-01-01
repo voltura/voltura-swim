@@ -2816,7 +2816,11 @@
       "selector": "h3:contains('Dagkort:') + p",
       "rows": "p",
       "lineBreakRows": true,
-      "priceRows": "^(?:Vuxen|Barn|Senior):"
+      "priceRows": "^(?:Vuxen|Barn|Senior):",
+      "requiredPriceRows": 3,
+      "requiredTermRows": 0,
+      "requiredPricePrefixes": ["Vuxen:", "Barn:", "Senior:"],
+      "transportLastGood": { "prices": 3, "terms": 0 }
     }
   ],
   "energikallan": [

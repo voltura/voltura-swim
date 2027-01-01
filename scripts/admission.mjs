@@ -344,6 +344,14 @@ function currentCalendarTariff(rule, today) {
     typeof rule[key] === "string" ? [[key, rule[key].replaceAll("{year}", year)]] : [])) };
 }
 
+function completeNamedPriceRows(rule, prices) {
+  const labels = rule.requiredPricePrefixes;
+  return labels === undefined || Array.isArray(labels) && labels.length === prices.length &&
+    new Set(labels).size === labels.length &&
+    labels.every(label => typeof label === "string" && label.endsWith(":") &&
+      prices.filter(price => price.startsWith(label)).length === 1);
+}
+
 async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
   rule = currentCalendarTariff(rule, today);
   let values = { prices: [], terms: [] };
@@ -495,6 +503,9 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
   } else if (!rule.advertisedAt) {
     values = htmlAdmission(await fetchOfficial(rule.url), rule, today);
   }
+  if (active && !completeNamedPriceRows(rule, values.prices)) {
+    throw Error("Missing complete named admission tiers");
+  }
   if (active && rule.requiredPriceRows && values.prices.length !== rule.requiredPriceRows) {
     throw Error("Missing complete verified admission prices");
   }
@@ -529,6 +540,7 @@ function transportLastGood(rule, previous, stamp, today) {
       !previous || previous.title !== rule.title || previous.url !== rule.url ||
       previous.prices.length !== counts.prices || previous.terms.length !== counts.terms ||
       new Set(previous.prices).size !== counts.prices || new Set(previous.terms).size !== counts.terms ||
+      !completeNamedPriceRows(rule, previous.prices) ||
       rule.requiredPriceRows !== undefined && rule.requiredPriceRows !== counts.prices ||
       rule.requiredTermRows !== undefined && rule.requiredTermRows !== counts.terms ||
       rule.format === "pdf" && rule.pdfTable?.count !== counts.prices ||
