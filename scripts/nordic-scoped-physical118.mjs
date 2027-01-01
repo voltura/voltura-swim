@@ -396,6 +396,57 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{gym:"Gamla innilaugin á Skólavegi 41 á Fáskrúðsfirði er með heitum útipotti, ekki sérstakri líkamsræktarstöð í sundlaug­arhúsinu. Líkamsrækt Leiknis er í aðskildu íþróttahúsi við Óseyri 1. Ekki er fullyrt um opnun eða gjald í þeirri stöð."},
   },
 
+
+  // 128 Lappo private Hamnbastu 1–2: exact current owner explicitly
+  // locates the small sauna-and-terrace product in the service building,
+  // apart from the public shore saunas 3–4; whole harbor utilities list and
+  // adjacent restaurant explicitly separate. Independent current DMO
+  // https://book.visitaland.com/lappo-gasthamn
+  // 2027-01-01 23:24:40.195Z SHA917c61c96baa079461f8e5b79ad390a3f7ae3766f222161030fb239d69b6edfd.
+  // Official Brändö municipal 2024 visitor inventory p6
+  // https://www.brando.ax/wp-content/uploads/2024/05/Brando-webb-24-NY_compressed.pdf
+  // 23:24:46.350Z SHAcc11543f475f0d73794ec47971a0c7838780fece0f57732421dbdd76cd6f1c38
+  // confirms exact servicehouse with saunas. Separate owner restaurant
+  // https://www.lappo.ax/restaurang-galeasen/ 23:24:42.171Z
+  // SHAbb7af8b098467f7aff87c4c667e25b06575ca546ab35528341412ca5fc7e3802.
+  // No transfer to separate numbered strandbastu or harbor/sea activities.
+  {
+    facilityId:"ax-lappo-gasthamn",
+    sectionId:"ax-lappo-gasthamn-hamnbastu",
+    destination:["Lappo gästhamn – bastur","Lappo Gästhamn","035","Hamnbastur – privat bokning","Lappo gästhamn, 22840 Lappo","mixed",true],
+    website:"https://www.lappo.ax/gasthamn/",url:"https://www.lappo.ax/gasthamn/",
+    checkedAt:"2027-01-01T23:24:39.632Z",digest:"ead9c66d3957f1260b3ece80a40fe77d1e6011e42f6c4c9852ee8fc560ebdf11",
+    poolNames:[],scopedPhysical118:true,validTo,until,
+    prior:{gym:blank,hotTub:blank,cafe:undefined},absent:["gym","hotTub","cafe"],
+    amenities:{gym:"Hamnbasturna (Bastu 1-2) hittar ni i hamnens servicehus.",hotTub:"Basturna är hemtrevliga med en egen liten terass",cafe:"Vi betjänar i Restaurang Galeasen."},
+    amenityGuidance:{
+      gym:"Den privat bokade hamnbastun (bastu 1–2) i Lappos servicehus är en liten bastu med egen terrass, utan särskilt gym. Uppgiften avser endast denna bastuprodukt, inte strandbasturna eller hamnområdets övriga möjligheter.",
+      hotTub:"Den privat bokade hamnbastun (bastu 1–2) har bastu och egen terrass, men ingen separat uppvärmd badtunna inom denna bastuprodukt. Ingen uppgift om havsbad eller andra delar av hamnen.",
+      cafe:"Galeasen är en separat närliggande restaurang där även hamnkontoret finns. Ingen särskild kaféservering i den privat bokade hamnbastun (bastu 1–2). Detta säger inget om serveringens säsongsöppettider eller strandbasturna.",
+    },
+  },
+  // 128 Gröna Udden: current owner explicitly two dedicated rented log
+  // sauna buildings, changing and shower inside, shared pier and sea dip.
+  // Independent regional current exact isolated pier corroboration
+  // https://visitaland.com/upplev/koppla-av/bada-och-ma-bra/
+  // 2027-01-01 23:25:56.899Z SHA39c78e9f618ad216172a273bce03c2a3eb3dedee0b133ae9a8291193fd5c8eb6.
+  // Owner FAQ distinguishes campground café/minigolf/natural swimming:
+  // https://www.gronaudden.com/info/vanliga-fragor 23:25:56.369Z
+  // SHAa9c00c0b1f5f67bfb7261727a228af704b4259d8fb5af61edcd8e12ba08de3d4.
+  // Tourism booking partner native exact-text matches insufficient; not
+  // relied on. Preserve all independent campground facts.
+  {
+    sectionId:"ax-grona-udden-strandbastu",
+    destination:["Gröna Udden – strandbastur","Gröna Uddens Camping","478","Gröna Udden – strandbastur","Östernäsvägen 1 A, 22100 Mariehamn","mixed",true],
+    website:"https://www.gronaudden.com/aktiviteter/strandbastu",
+    url:"https://visitaland.com/upplev/koppla-av/bada-och-ma-bra/",
+    checkedAt:"2027-01-01T23:25:56.899Z",digest:"39c78e9f618ad216172a273bce03c2a3eb3dedee0b133ae9a8291193fd5c8eb6",
+    poolNames:[],scopedPhysical118:true,validTo,until,
+    prior:{gym:blank,hotTub:blank},absent:["gym","hotTub"],
+    amenities:{gym:"Bastun omges av en stor egen brygga",hotTub:"ostört belägen ute på en pir från stranden"},
+    amenityGuidance:{gym:"Gröna Uddens två privat bokade strandbastubyggnader på den egna bryggan har bastu, ombyte och dusch, inte särskild träningslokal. Detta gäller bara bastubyggnaderna med brygga, inte campingens övriga aktiviteter.",hotTub:"Gröna Uddens strandbastur erbjuder naturliga bad i havet från bryggan, men ingen separat uppvärmd badtunna inom den privat bokade bastuprodukten. Inga uppgifter om badsäkerhet, vattentemperatur eller annan badanläggning."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){

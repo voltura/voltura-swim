@@ -10,11 +10,11 @@ import {isCatalogue} from "../src/catalogue-schema.mjs";
 const historicalNow="2027-01-01T20:30:00Z";
 const market=r=>r.sectionId.split("-")[0];
 const catalogue=r=>market(r)==="is"?isCatalogueSeed:axCatalogueSeed;
-const seed=r=>structuredClone(catalogue(r).facilities.find(f=>f.id===r.sectionId));
+const seed=r=>{const f=structuredClone(catalogue(r).facilities.find(f=>f.id===(r.facilityId??r.sectionId)));if(r.facilityId)f.sections=f.sections.filter(s=>s.id===r.sectionId);return f;};
 const source=r=>({url:r.url,checkedAt:r.checkedAt});
 for(const r of rules){
   const keys=Object.keys(r.amenities),late=r.until;
-  const now=["is-sundlaugin-hlodum","is-sundlaugin-faskrudsfirdi"].includes(r.sectionId)?"2027-01-02T02:30:00Z":["is-sundholl-isafjardar","is-sundlaugin-hofsosi","is-gvendarlaug","is-heydalur","is-hraunsnef-natturubod","is-grettislaug-reykjastrond","is-illugastadir"].includes(r.sectionId)?"2027-01-02T02:00:00Z":["is-sjalfsbjorg-sundlaug","is-landmannalaugar","is-laugarfell","is-pollurinn","is-sundlaugin-i-grimsey"].includes(r.sectionId)?"2027-01-02T01:00:00Z":r.sectionId==="ax-saunax"&&keys.length===1&&keys[0]==="cafe"?"2027-01-02T00:30:00Z":historicalNow;
+  const now=["is-sundlaugin-hlodum","is-sundlaugin-faskrudsfirdi","ax-lappo-gasthamn-hamnbastu","ax-grona-udden-strandbastu"].includes(r.sectionId)?"2027-01-02T02:30:00Z":["is-sundholl-isafjardar","is-sundlaugin-hofsosi","is-gvendarlaug","is-heydalur","is-hraunsnef-natturubod","is-grettislaug-reykjastrond","is-illugastadir"].includes(r.sectionId)?"2027-01-02T02:00:00Z":["is-sjalfsbjorg-sundlaug","is-landmannalaugar","is-laugarfell","is-pollurinn","is-sundlaugin-i-grimsey"].includes(r.sectionId)?"2027-01-02T01:00:00Z":r.sectionId==="ax-saunax"&&keys.length===1&&keys[0]==="cafe"?"2027-01-02T00:30:00Z":historicalNow;
   test(r.sectionId+" scoped physical "+keys.join(", "),async()=>{
     const f=seed(r),s=f.sections[0],before=structuredClone(s),cat={...catalogue(r),facilities:[f]};
     const pre=await collectionHealth(cat,new Date(now));
@@ -74,3 +74,17 @@ for(const r of rules){
     for(const k of keys)assert.equal(section.amenities[k]?.available??null,null);
   });
 }
+
+test("128 Lappo exact private hamnbastu cannot alter adjacent public strandbastu",()=>{
+  const f=structuredClone(axCatalogueSeed.facilities.find(f=>f.id==="ax-lappo-gasthamn"));
+  const r=rules.find(r=>r.sectionId==="ax-lappo-gasthamn-hamnbastu");
+  const shore=f.sections.find(s=>s.id==="ax-lappo-gasthamn-strandbastu");
+  const harbor=f.sections.find(s=>s.id===r.sectionId),before=structuredClone(shore);
+  assert.ok(!recordNordicVisitorFacts(shore,r,source(r)));assert.deepEqual(shore,before);
+  assert.ok(applyNordicVisitorReview("ax",f,harbor,{facility:f,section:harbor},"2027-01-02T02:30:00Z"));
+  assert.deepEqual(shore,before);
+  assert.ok(["gym","hotTub","cafe"].every(k=>harbor.amenities[k].available===false));
+  const articles=nordicReviewedArticles("ax",f,"2027-01-02T02:30:00Z",true);
+  assert.ok(articles.some(p=>p.sectionId===harbor.id&&p.rules.includes(r)));
+  assert.ok(!articles.some(p=>p.sectionId===shore.id&&p.rules.includes(r)));
+});
