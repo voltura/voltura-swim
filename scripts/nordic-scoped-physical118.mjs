@@ -96,6 +96,68 @@ export const nordicScopedPhysical118Reviews=[
     amenities:{gym:"Hjá ÍFR Hátúni 14"},
     amenityGuidance:{gym:"Almenningsaðgangur að innilaug Sjálfsbjargar í Hátúni 12 nær til sundlaugarinnar, ekki sérstaks líkamsræktarsalar í þeirri baðaðstöðu. ÍFR rekur tækja- og íþróttasal í Hátúni 14. Endurhæfing Kjarks og önnur þjónusta á lóðinni eru aðskilin; þetta segir ekki til um aðgengi eða gjaldskrá ÍFR."},
   },
+  // 126 direct independent current guide states no facilities at the natural
+  // bath itself; the named campsite/hut/food services remain separate. The
+  // FÍ owner and national park same exact destination and field study were
+  // reviewed in 125, never re-stamped here. Independent firsthand native
+  // https://planpackexplore.com/landmannalaugar-travel-guide-all-you-need-to-know-best-things-to-do/
+  // 22:35:03.073Z SHA18734b5bb82f85ff46a03d0ead2d24183a5f9f24cc34350cf19386fad7c42197
+  // confirms two open clothes racks rather than changing rooms. Current guide
+  // https://icelandicescapes.com/landmannalaugar-hike-the-valley-of-tears-from-rvk-selfoss/
+  // 22:35:03.408Z SHAd94f3f0189471acf0d4e7cb63bb6d2f9634b593b0f6ee55dc2da3412e70205d3
+  // independently locates the bathroom building away from the actual bath.
+  {
+    sectionId:"is-landmannalaugar",
+    destination:["Náttúrulaugin í Landmannalaugum","","8614","Náttúrulaugin í Landmannalaugum","Landmannalaugar, Friðland að Fjallabaki","outdoor",false],
+    website:"https://www.fi.is/en/mountain-huts/all-mountain-huts/landmannalaugar",
+    url:"https://www.landmannalaugartours.com/de/faq",
+    checkedAt:"2027-01-01T22:35:02.775Z",digest:"e1ba2b45606453554ccafa4303e84ecc271b288ff20f1d160d7c0cb6b789dae3",
+    poolNames:["Náttúrulegur baðlækur"],scopedPhysical118:true,validTo,until,
+    prior:{gym:blank,sauna:blank,cafe:undefined,divingTower:undefined},
+    absent:["gym","sauna","cafe","divingTower"],
+    amenities:{gym:"there are no facilities",sauna:"there are no facilities",cafe:"there are no facilities",divingTower:"there are no facilities"},
+    amenityGuidance:Object.fromEntries(Object.entries({gym:"Enginn sérstakur líkamsræktarsalur",sauna:"Engin sérstök gufubaðsaðstaða",cafe:"Ekkert sérstakt kaffihús",divingTower:"Enginn sérstakur fastur stökkturn eða stökkpallur"}).map(([field,label])=>[field,label+" við afmarkaða náttúrulega baðlækinn í Landmannalaugum. Þarna eru opin fatarými við árbakkann; skáli, tjaldstæði, snyrtingar og matarsala eru aðskilin þjónusta. Þetta segir ekkert um öryggi, aðgengi eða gjaldskrá."])),
+  },
+  // 126 exact east Laugarfell licensed two constructed stone soaking pools
+  // (native UOS and current operator identity/temperatures reviewed 124).
+  // Heritage author firsthand after 2011 rebuilding; native
+  // https://helgihallgrims.is/index.php/efnisyfirlit?catid=2%3Aalmennt&id=62%3Amulaafrett-undir-fellum-og-vesturoeraefi&view=article
+  // 22:35:51.005Z SHA77afc833fb386ad7bf824c0baf2bb39110881f3fdd4edced05ad79ac407c457b
+  // confirms two stone-sided basins and paved route from the changing end of
+  // the hut. Current owner camping page separately describes common showers
+  // and toilets: https://laugarfell.is/camping/ native 22:35:51.798Z
+  // SHA0f7fbfdba2895748b320e066c8ce1ef31f2a5cd6caa9b2731f47ebf75bf23ae3.
+  {
+    sectionId:"is-laugarfell",
+    destination:["Laugarfell","","7505","Laugarfell","Laugarfell, 701 Egilsstöðum (dreifbýli)","outdoor",false],
+    website:"https://laugarfell.is/hot-springs/",
+    url:"https://totaliceland.com/hmmm-is-laugarfell-hot-springs-in-east-iceland-worth-your-while/",
+    checkedAt:"2027-01-01T22:35:51.558Z",digest:"757aa059ef5e7085ce700c11527cfef595a2b8abf879219f672dda9969217086",
+    poolNames:["Large hot spring","Small hot spring"],scopedPhysical118:true,validTo,until,
+    prior:{gym:{available:null,source:{url:"https://laugarfell.is/hot-springs/",checkedAt:"2026-12-10T21:30:00Z"}},sauna:{available:null,source:{url:"https://laugarfell.is/hot-springs/",checkedAt:"2026-12-10T21:30:00Z"}},divingTower:undefined},
+    absent:["gym","sauna","divingTower"],
+    amenities:{gym:"two man-made",sauna:"two man-made",divingTower:"two man-made"},
+    amenityGuidance:Object.fromEntries(Object.entries({gym:"Enginn sérstakur líkamsræktarsalur",sauna:"Engin sérstök gufubaðsaðstaða",divingTower:"Enginn sérstakur fastur stökkturn eða stökkpallur"}).map(([field,label])=>[field,label+" í afmörkuðu baðsvæði Laugarfells í Fljótsdalshreppi. Þar eru tvær hlaðnar heitar setlaugar og búnings- og sturtuaðstaða; gisting, matsala og útivist eru aðskilin. Þetta segir ekkert um öryggi eða opnun."])),
+  },
+  // 126 current post-renovation three concrete soaking pools and changing
+  // cabin confirmed by two independent current native published guides.
+  // https://www.fartravel.is/blog/iceland-natural-hot-springs native
+  // 22:36:19.701Z SHA6be271854b03ff0a113047b0e517d8e84181827090588ced4c9c0bf3da93a113.
+  // Regional DMO identifies the small changing-only cabin; town services
+  // are separately named. Short review horizon for ongoing infrastructure.
+  {
+    sectionId:"is-pollurinn",
+    destination:["Pollurinn við Tálknafjörð","","4604","Pollurinn við Tálknafjörð","Tálknafjarðarvegur, Tálknafjörður","outdoor",false],
+    website:"https://www.westfjords.is/en/place/pollurinn",
+    url:"https://yourfriendinreykjavik.com/best-hot-springs-in-iceland/",
+    checkedAt:"2027-01-01T22:36:19.330Z",digest:"424b6417fbccd129640340e0972facfdcfb401416ef996abb3e472b3fe9d43af",
+    poolNames:[],scopedPhysical118:true,validTo:"2027-03-31",until:"2027-04-01T00:00:00Z",
+    prior:{gym:{available:null,source:{url:"https://www.westfjords.is/en/place/pollurinn",checkedAt:"2026-12-10T21:30:00.000Z"}},sauna:{available:null,source:{url:"https://www.westfjords.is/en/place/pollurinn",checkedAt:"2026-12-10T21:30:00.000Z"}},cafe:undefined},
+    absent:["gym","sauna","cafe"],
+    amenities:{gym:"changing rooms",sauna:"changing rooms",cafe:"changing rooms"},
+    amenityGuidance:Object.fromEntries(Object.entries({gym:"Enginn sérstakur líkamsræktarsalur",sauna:"Engin sérstök gufubaðsaðstaða",cafe:"Ekkert sérstakt kaffihús"}).map(([field,label])=>[field,label+" við afmarkaða baðstaðinn Pollinn við Tálknafjörð. Núverandi lýsingar staðfesta þrjá steinsteypta potta og litla búningsaðstöðu eftir endurbætur; sundlaugin og önnur þjónusta í þorpinu eru aðskilin. Þetta segir ekkert um opnun, öryggi eða framtíðarframkvæmdir."])),
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
