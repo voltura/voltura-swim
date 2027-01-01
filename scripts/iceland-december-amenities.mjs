@@ -299,11 +299,7 @@ export const icelandDecemberPages = [
     proof: { cafe: "two natural hot pots, small café, guesthouse and camping." },
   }],
   // Gvendarlaug hotel restaurant-only receipt is retired in the exact 127 correction.
-  ["is-heydalur", {
-    website: "https://www.heydalur.is/", url: "https://www.heydalur.is/is/restaurant",
-    title: "Heydalur — Veitingar", heading: "Velkomin!",
-    proof: { cafe: "Veitingastaður. Veitingar eru bornar fram samkvæmt matseðli" },
-  }],
+  // Heydalur restaurant-only receipt is retired in the exact 127 correction.
   ["is-hveravellir", {
     website: "https://hveravellir.is/pricelist/", url: "https://hveravellir.is/restaurant-hveravellir/",
     title: "RESTAURANT HVERAVELLIR - Natural Hot Springs & Accomodation on Kjölur route / Road 35 \u200b", heading: "RESTAURANT HVERAVELLIR",

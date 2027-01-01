@@ -35,6 +35,17 @@ export const icelandRestaurantCafeCorrections115=[
     poolNames:["25 m laug","Náttúrulaug og vaðlaug fyrir börn"],
   },
 
+  // 127 exact old Icelandic restaurant-only receipt; current owner English
+  // separately names meals in the converted old barn. Do not equate this
+  // with dedicated cafe service in the greenhouse pool or outdoor baths.
+  {
+    ...rule("is-heydalur",["Heydalur","","4803","Heydalur","Mjóafirði, 401 Ísafirði (dreifbýli)","mixed",false],
+      "https://www.heydalur.is/","https://www.heydalur.is/en/restaurant","2027-01-01T22:54:09.747Z","8400e6a938dcdd1af3e1be8ae5591f75e79099d632ff7a42974db6b23560e815",
+      "2026-12-12T09:48:29.983Z",undefined,"The old barn has been reconstructed as a hall with a restaurant","Veitingastaður Heydals","Á Hóteli Heydal er veitingastaður í gömlu hlöðunni þar sem matseðill er birtur (skoðað 1. janúar 2027). Bar og veitingar eru aðskilin frá sundlaug í gróðurhúsi og heitum pottum. Sérstök kaffiaðstaða á baðsvæðinu er óstaðfest; staðfestið opnun og þjónustu veitingastaðar sérstaklega."),
+    priorUrl:"https://www.heydalur.is/is/restaurant",
+    poolNames:["Sundlaug í gróðurhúsi","Galtarhryggslaug (náttúrulaug)"],
+  },
+
 ];
 const byId=new Map(icelandRestaurantCafeCorrections115.map(r=>[r.sectionId,r]));
 export function recordIcelandRestaurantCafeCorrection115(section,review,source){

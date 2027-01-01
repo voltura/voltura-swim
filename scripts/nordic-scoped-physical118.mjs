@@ -247,6 +247,30 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{gym:"Almenna baðsvæðið Gvendarlaug í Bjarnarfirði er sundlaug með jarðhitapottum og búningsaðstöðu, ekki sérstök líkamsræktarstöð. Fyrrum íþróttasalur gamla skólans er í hótelinu og hefur verið nýttur sem fjölnota viðburðasalur. Þetta á aðeins við baðsvæðið, ekki aðstöðu hótelsins, gönguferðir eða aðra þjónustu."},
   },
 
+  // 127 independent whole physical scope corroborates current owner
+  // greenhouse pool and outdoor separate natural/constructed soaking pots.
+  // https://www.heyiceland.is/accommodation/detail/687/heydalur native
+  // 22:54:09.291Z SHA2efeda417b752f9fd15f7e5cd1f7b499adf12d4581b2e00b7aeaeb97beb4ca03
+  // identifies former barn greenhouse housing small pool and hot tub plus
+  // named outdoor stone tubs; no numeric count changes (sources differ).
+  // Independent firsthand proprietor interview/conversion account
+  // https://grapevine.is/travel/pools-hot-springs/2019/07/12/the-secret-greenhouse-a-hidden-bathing-paradise-at-heydalur/
+  // native 22:54:09.498Z SHA2f7b214e1965f1ec623c63b9c1532468848eb98f10d244969b7d75a469cfd2c1.
+  // Regional DMO names separate restaurant barn and campground, exact
+  // greenhouse and outdoor bathing footprint:
+  // https://www.westfjords.is/en/service/hotel-heydalur native
+  // 22:54:09.970Z SHA9b8948762b101cb2da374bb2f6b0af7e90674148251d1fee7111e204528d296b.
+  {
+    sectionId:"is-heydalur",
+    destination:["Heydalur","","4803","Heydalur","Mjóafirði, 401 Ísafirði (dreifbýli)","mixed",false],
+    website:"https://www.heydalur.is/",url:"https://www.heydalur.is/en/activities",
+    checkedAt:"2027-01-01T22:54:07.690Z",digest:"674f2263e692a169aca268fb9c535e655dfe24aa1f39d200aadcf089f14350f2",
+    poolNames:["Sundlaug í gróðurhúsi","Galtarhryggslaug (náttúrulaug)"],scopedPhysical118:true,validTo,until,
+    prior:{gym:{available:null,source:{url:"https://heydalur.is/is/activities",checkedAt:"2026-12-10T21:30:00.000Z"}},divingTower:undefined},absent:["gym","divingTower"],
+    amenities:{gym:"The swimming pool in the greenhouse",divingTower:"The swimming pool in the greenhouse"},
+    amenityGuidance:{gym:"Afmarkað baðsvæði Heydals er sundlaug í gróðurhúsi og heitar laugar og pottar utandyra, ekki sérstök líkamsræktarstöð. Gisting, veitingar, hestaferðir og önnur útivist eru aðskildar; þetta á aðeins við baðsvæðið.",divingTower:"Í núverandi sundlaugar- og baðaðstöðu Heydals er lítil sundlaug í gróðurhúsi og heitar laugar og pottar utandyra. Enginn sérstakur fastur stökkturn eða stökkpallur er hluti af þessari baðaðstöðu. Þetta segir ekkert um öryggi við sund eða köfun, eða um náttúrulegt vatn utan baðsvæðisins."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
