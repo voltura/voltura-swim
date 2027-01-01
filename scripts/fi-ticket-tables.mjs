@@ -5596,6 +5596,12 @@ export const finnishTicketTables = [
     url: "https://nokiantalviuimarit.net/",
     checkedAt: "2026-12-30T09:23:42.499Z",
     digest: "8ff8dca651bceb6535f4473dd9dc12e48d8c2b4ec65d72fedeb3759dae7028c9",
+    // Current operator exact public single-use tariff; exclude the listed 2026 membership fee.
+    currentProof: {
+      checkedAt: "2027-01-01T22:48:31.234Z",
+      digest: "89428f62a8ca9aaea7e65e867bbb9fcaeaf0a4d0a4efee678b5e411504b83029",
+      evidence: ["Kertamaksu aikuiset 8€ Kertamaksu alle 15-vuotiaat 2€", "Kertamaksulla hinta on 8 euroa / aikuinen."],
+    },
     evidence: ["Kertamaksu aikuiset 8€ Kertamaksu alle 15-vuotiaat 2€"],
     offers: [{ title: "Kertamaksu", prices: ["Aikuiset: 8 €", "Alle 15-vuotiaat: 2 €"], terms: ["Jäsenyys ei ole edellytys kertamaksulla; jäsenjono n. 2 vuotta (liittymismaksu 100 €, jäsenmaksu 2026 200 €).", "Maksu tasaraha käteisellä lippaaseen tai MobilePay."] }],
     updated: [{ title: "Kertamaksu", prices: ["Aikuiset: 8 €", "Alle 15-vuotiaat: 2 €"], terms: ["Kertamaksulla voi käydä ilman jäsenyyttä.", "Maksu tasaraha käteisellä lippaaseen tai MobilePay."] }],
