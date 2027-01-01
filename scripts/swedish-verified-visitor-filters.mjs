@@ -8,6 +8,7 @@ import { collectBjornbadetInventory } from "./swedish-bjornbadet-inventory.mjs";
 import { collectBjornbadetCafe } from "./swedish-bjornbadet-cafe.mjs";
 import { collectRivieraDayAccess } from "./swedish-riviera-day-access.mjs";
 import { collectSeasonPartnerGym } from "./swedish-season-partner-gym.mjs";
+import { collectCloudSpaGym } from "./swedish-cloud-spa-gym.mjs";
 import { collectElisefarmAccess } from "./swedish-elisefarm-common-access.mjs";
 import { collectUppsalaLiftNotice } from "./swedish-uppsala-lift-notice.mjs";
 import { collectParkmollanCourseAccess } from "./swedish-parkmollan-course-access.mjs";
@@ -1214,6 +1215,7 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   }
   facility = await collectRivieraDayAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectSeasonPartnerGym(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectCloudSpaGym(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectElisefarmAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectVoteBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectScandicRivertonBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);

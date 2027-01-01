@@ -17,6 +17,135 @@ const austevoll="https://www.austevollbadet.no/";
 const austratt="https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall";
 const rows=[
   ...kvinnheradAbsenceRows,
+  // Whole current Sunndal municipal hall explicitly contains two pools
+  // (native18:32:53.539Z digest06d09d1b85de38729ad9b9fea4d10bb665f7046909f09790802d3e00d13881b7).
+  // Independent regional destination page confirms the main and warm
+  // basins. Preserve both lanes and all nominal provenance as published.
+  {sectionId:"no-sunndal-svommehall",website:"https://www.sunndal.kommune.no/toppmeny/apningstider/sunndal-svommehall/",
+    destination:["Sunndal svømmehall","Sunndal kommune","1563","Sunndal svømmehall",null,"indoor",false],
+    url:"https://www.fjordnorway.com/no/se-og-gjore/sunndal-svommehall",checkedAt:"2027-01-01T18:32:53.883Z",
+    digest:"8246d5a098c47955588e266fd16e0ffed188aa3c40e09a83de131f45dc59d243",
+    proof:"Svømmehallen har to basseng; et stort hovedbasseng med sklie og et varmtvannsbasseng, badstu og kioskutsalg.",
+    basinSource:"https://www.sunndal.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall-idrett-og-fritid/sunndal-svommehall/",
+    basins:[["Hovedbassenget","lap",25,[28,28]],["Varmtvannsbassenget","leisure",12.5,[34,34]]],
+    guidance:"Sunndal kommune beskriver to ordinære basseng: hovedbasseng med sklie og varmtvannsbasseng. Fjord Norway bekrefter dette samme anlegget. Eget varmt boblekar eller boblebasseng utover disse er ikke del av det dokumenterte anlegget. Det varme bassenget beholdes; dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+  // Exact current Stord public owner + complete whole-hall rental
+  // description native18:32:54.273Z digestc9520cbfeec9272456b16b825a668506787edadd0c8109e8f6f7ffbc722971d3,
+  // rental native18:32:54.640Z digest507a5839c7b6a7d8bbc1229df58479aedf949f39afecd80e5c4e3cb96b0b5380.
+  // Independent regional English description confirms both ordinary
+  // existing pools. Do not transfer a future proposed new hotel bath.
+  {sectionId:"no-stord-svommehall",website:"https://stord.kulturhus.no/symjehallen",
+    destination:["Stord Svømmehall","Stord Svømmehall","4614","Stord Svømmehall","Hamnegata 1, 5411 Stord","indoor",false],
+    url:"https://www.fjordnorway.com/en/see-and-do/swimmingpool---stord-culture-centre",
+    checkedAt:"2027-01-01T18:33:05.191Z",digest:"93151240e2756ea0fb1640ff6e59fc8923b404ce87be32d7261547c78d9a6d75",
+    proof:"There is also a separate children’s pool, 7 × 3.7 metres, with extra warm water (32°C).",
+    basinSource:"https://stord.kulturhus.no/symjehallen",
+    basins:[["25 m basseng",undefined,25,[28,28]],["Barnebasseng","leisure",undefined,[32,32]]],
+    guidance:"Stord kulturhus beskriver eit ordinært 25-meters symjebasseng og eit oppvarma barnebasseng, også stadfesta av heile utleigeoversikta og Fjord Norway. Eige varmt boblekar eller boblebasseng utover desse er ikkje del av det dokumenterte anlegget. Dette gjeld det eksisterande kulturhuset, ikkje eit framtidig bad, og seier ikkje om vanlege massasjedyser finst eller dagens temperatur og drift. Ny kontroll seinast 30. juni 2027."},
+  // Exact current Tynset municipal public season and regional Visit Røros
+  // site both name sole 10×12.5 ordinary hall. Active #40989 existing
+  // teaching, TYNSET KOMMUNE owner/drifter,62.271976,10.774962,
+  // native18:33:46.185Z, coarse12×10; retain owner precision.
+  // DMO native18:32:56.784Z digest17ba68a48f45e24f38d42528e394c3819f300fb9a46e117e73b8b2b90f4bba96.
+  {sectionId:"no-tynset-svommehall",website:"https://www.tynset.kommune.no/tjenester/kultur-fritid-og-turistinformasjon/idrett-og-mosjon/svommehallen/",
+    destination:["Tynset svømmehall","Tynset kommune","3427","Tynset svømmehall","Ramm Østgaards gate 6, 2500 Tynset","indoor",false],
+    url:"https://www.tynset.kommune.no/tjenester/kultur-fritid-og-turistinformasjon/idrett-og-mosjon/svommehallen/",
+    checkedAt:"2027-01-01T18:32:55.420Z",digest:"9eed35164f43f9527ffb2fdfa7db3d831a0d00102c60a9087bd66c79fcb242ec",
+    proof:"Tynset svømmehall: 10x12,5 m",
+    basinSource:"https://www.tynset.kommune.no/tjenester/kultur-fritid-og-turistinformasjon/idrett-og-mosjon/svommehallen/",
+    basins:[["Svømmebasseng",undefined,12.5,undefined,"unknown"]],
+    exactSinglePool:{name:"Svømmebasseng",length:12.5,width:10},
+    guidance:"Tynset kommune og regional reiselivsbeskrivelse oppgir ett ordinært 10 × 12,5 m svømmebasseng på Tynset; Anleggsregisteret bekrefter det eksisterende opplæringsbassenget. Eget varmt boblekar eller boblebasseng er ikke en del av det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+  // Current adopted 2026–29 municipal complete facility inventory p18
+  // exact 25×10.5 competition basin completed, independently recorded
+  // five lanes. Active national sole exact #66579 ordinary competition
+  // SØR-AURDAL KOMMUNE owner/drifter,60.823933,9.550520,
+  // native18:33:49.199Z, coarse10 width; retain 10.5 owner precision.
+  {sectionId:"no-sor-aurdal-folkebad",website:"https://www.sor-aurdal.kommune.no/tjenester/kultur-idrett-og-fritid/sor-aurdal-folkebad-svommehallen/",
+    destination:["Sør-Aurdal folkebad","Bagn Røde Kors","3449","Sør-Aurdal folkebad","Tingvollbakkin 15, Bagn","indoor",false],
+    url:"https://www.sor-aurdal.kommune.no/tjenester/kultur-idrett-og-fritid/sor-aurdal-folkebad-svommehallen/",
+    checkedAt:"2027-01-01T18:34:21.893Z",digest:"51e1a62e4fff4573bd515a1ca7f1b4d9fa0a6d092138fc022a31b4e0341f01b4",
+    proof:"Ordinær badetid er 1 time inkludert badstue. Bassenget har maksimal kapasitet på 40 personer av gangen.",
+    basinSource:"https://www.sor-aurdal.kommune.no/_f/p1/ieaa305bc-18a7-4de9-943e-2e9e15d8c13e/kommunal-plan-for-idrett-fysisk-aktivitet-og-friluftsliv-i-sak-2026-2029-vedtatt-131125-ks-071-25.pdf",
+    basins:[["Svømmebasseng","lap",25,undefined,"unknown"]],
+    exactSinglePool:{name:"Svømmebasseng",length:25,kind:"lap",width:10.5,lanes:5},
+    guidance:"Sør-Aurdal kommune dokumenterer eitt ordinært 25 × 10,5 m treningsbasseng i den ferdigstilte Sør-Aurdalshallen; dagens folkebad beskriv bassenget og badstua, og Anleggsregisteret stadfestar det eksisterande bassenget. Eige varmt boblekar eller boblebasseng er ikkje del av det dokumenterte anlegget. Dette seier ikkje om vanlege massasjedyser finst eller dagens temperatur, tilgang og drift. Ny kontroll seinast 30. juni 2027."},
+
+  // Active public Anleggsregisteret exact Ågotnes school #4865 owner
+  // and drifter ØYGARDEN KOMMUNE, 60.406863,4.995663, existing
+  // competition25/coarse12, native18:17:05.593Z. Current club public
+  // operation native18:18:06.603Z digestc3428ad6529112642c6f67f7a00c9671f903e1db121db1c1458e2ae6780bf352
+  // and current municipality 18:18:14.477Z digest82e940ac42766b92b56116c3d027644c6e2f6bc353dd79f247a7e5f92755a9fe
+  // identify the same ordinary school pool, separate from other baths.
+  // Complete municipal pool inventory is already the independent
+  // measurement source. Preserve actual unknown nominal and width.
+  {sectionId:"no-agotnes",website:"https://www.bvsk.no/publikumssvomming/",
+    destination:["Ågotnes","Ågotnes","4626","Ågotnes","Hamramyra 10, 5363 Ågotnes","indoor",false],
+    url:"https://pooltech.no/agotnes-svommehall/",
+    checkedAt:"2027-01-01T18:18:06.018Z",digest:"850493550bede77bfdaeb2c281d7cdaf8d9c8caa246c3c50d62aaf660e98eac7",
+    proof:"Anlegget har et eldre 25×12,5 meteres flis basseng som ble renovert ved bruk av Renovaction» teknologien fra Myrtha Pool.",
+    basinSource:"https://www.oygarden.kommune.no/_f/p1/i3a7338b4-c9bf-46c5-ba03-14ba490aa6cb/behovsanalyse-idrettsanlegg-i-oygarden.pdf",
+    basins:[["Symjebasseng",undefined,25,undefined,"unknown"]],
+    exactSinglePool:{name:"Symjebasseng",length:25},
+    guidance:"Ågotnes skule har eitt ordinært 25-meters symjebasseng. Kommunens anleggsoversikt, den ferdige rehabiliteringa og det aktive Anleggsregisteret dokumenterer dette; BVSK stadfestar dagens same folkebad. Eige varmt boblekar eller boblebasseng er ikkje del av det dokumenterte anlegget. Dette gjeld ikkje dei andre kommunale bassenga, og seier ikkje noko om vanlege massasjedyser eller dagens temperatur og drift. Ny kontroll seinast 30. juni 2027."},
+  // Exact current Rauma municipal whole hall contains one conventional
+  // pool. Sole active registry #13406 Åndalsnes svømmehall opplæringsbasseng
+  // RAUMA KOMMUNE owner/drifter, 62.563877,7.688411, coarse12×8,
+  // verified native18:17:09.258Z. Owner precision12.5 preserved;
+  // older exact venue seed/actual address genuinely unstated.
+  {sectionId:"no-andalsnes-svommehall",website:"https://www.rauma.kommune.no/tjenester/kultur-fritid-og-friluftsliv/fritid-idrett-og-friluftsliv/idrett/svommehall/",
+    destination:["Åndalsnes svømmehall","Rauma kommune","1539","Åndalsnes svømmehall",null,"indoor",false],
+    url:"https://www.rauma.kommune.no/tjenester/kultur-fritid-og-friluftsliv/fritid-idrett-og-friluftsliv/idrett/svommehall/",
+    checkedAt:"2027-01-01T18:18:06.902Z",digest:"642fd8e277f5e20c7b70a727d926b1ca029cd4bf6b6856e6383ca0433d9270c4",
+    proof:"Anlegget inneholder ett svømmebasseng på 12,5 x 8 meter",
+    basinSource:"https://www.rauma.kommune.no/tjenester/kultur-fritid-og-friluftsliv/fritid-idrett-og-friluftsliv/idrett/svommehall/",
+    basins:[["12,5 m basseng","lap",12.5,undefined,"unknown"]],
+    exactSinglePool:{name:"12,5 m basseng",kind:"lap",length:12.5},
+    guidance:"Rauma kommune beskriver ett ordinært 12,5 × 8 m svømmebasseng i Åndalsnes svømmehall. Anleggsregisteret bekrefter dette eksisterende bassenget. Eget varmt boblekar eller boblebasseng er ikke en del av det dokumenterte anlegget. Dette gjelder selve svømmehallen og sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+  // Hamarøy municipality explicitly has two pools in distinct places:
+  // Drag and Innhavet. The sole exact registered Drag hall #8730 is
+  // existing public competition25, HÁBMERA SUOHKAN - HAMARØY KOMMUNE
+  // owner/drifter, 68.040809,16.081156, native18:21:11.468Z.
+  {sectionId:"no-drag-svommebasseng",website:"https://www.hamaroy.kommune.no/tjenester/barn-unge-og-familie/svommebasseng",
+    destination:["Drag svømmebasseng","Hábmer kommune","1875","Drag svømmebasseng","Drag","indoor",false],
+    url:"https://www.hamaroy.kommune.no/tjenester/barn-unge-og-familie/svommebasseng",
+    checkedAt:"2027-01-01T18:21:40.373Z",digest:"92675ef14ce597c95d0d420a45044855de2db7254ad56037b75fbf530376c004",
+    proof:"Det er to svømmebassenger i Hamarøy: på Innhavet og Drag.",
+    basinSource:"https://www.hamaroy.kommune.no/tjenester/barn-unge-og-familie/svommebasseng",
+    basins:[["Svømmebasseng",undefined,25,undefined,"unknown"]],
+    exactSinglePool:{name:"Svømmebasseng",length:25},
+    guidance:"Hábmer kommune beskriver ett ordinært 25-metersbasseng på Drag og et separat basseng på Innhavet. Anleggsregisteret bekrefter det eksisterende Drag-bassenget. Eget varmt boblekar eller boblebasseng er ikke en del av det dokumenterte Drag-anlegget. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur, adgang og drift. Innhavet vurderes separat. Ny kontroll senest 30. juni 2027."},
+  // Whole municipal Bykle samfunnshus room inventory p6 already used
+  // for exact basin geometry and sauna. Native same PDF reverified
+  // 18:25:34.078Z, 1,873,080 bytes, identical digest. Active exact sole
+  // Bykle symjehall #16328, BYKLE KOMMUNE owner/drifter, 59.356229,
+  // 7.358493, training coarse12×8, native18:21:27.692Z; retain exact
+  // municipal 12.5×8. Current owner published public season programme.
+  {sectionId:"no-bykle-samfunnshus-symjehall",website:"https://bykle.friskus.com/events/54d6bded-d2ac-4f73-b6c5-de7e23529513",
+    destination:["Bykle samfunnshus symjehall","Bykle kommune","4222","Bykle samfunnshus symjehall","Sarvsvegen 18, 4754 Bykle","indoor",false],
+    url:"https://img5.custompublish.com/getfile.php/4752999.2245.kzjnjp7s7z7l7a/Lokaler%2Bi%2BBykle%2Bsamfunnshus%2B-%2Binfo%2Bog%2Bbilder.pdf",
+    checkedAt:"2027-01-01T18:25:34.078Z",digest:"a02eb166b027a12ab94d0b03e9a8cd52c4460d8f76c5c18fd887ab00031f40e4",pdfPage:6,
+    proof:"Basseng på 12,5 x 8 meter",
+    basinSource:"https://img5.custompublish.com/getfile.php/4752999.2245.kzjnjp7s7z7l7a/Lokaler%2Bi%2BBykle%2Bsamfunnshus%2B-%2Binfo%2Bog%2Bbilder.pdf",
+    basins:[["Symjebasseng",undefined,12.5,undefined,"unknown"]],
+    exactSinglePool:{name:"Symjebasseng",length:12.5,width:8},
+    guidance:"Bykle kommune si romoversikt dokumenterer eitt ordinært 12,5 × 8 m symjebasseng og ei badstoge i samfunnshuset. Anleggsregisteret stadfestar dette eksisterande bassenget. Eige varmt boblekar eller boblebasseng er ikkje del av det dokumenterte anlegget. Dette seier ikkje om badstoga eller dagens symjing er tilgjengeleg, eller om vanlege massasjedyser finst. Ny kontroll seinast 30. juni 2027."},
+  // Complete renewed ordinary old-school 25m hall. December2026 current
+  // municipal booking distinguishes the separate Skarnes health-centre
+  // therapy basin (native18:27:20.115Z digestda9f5c63763dacf8aac19a24bcebab8d92b6ab279c917e4b6acce59168cfe631).
+  // Exact existing registry #33811 SØR-ODAL KOMMUNE owner/drifter,
+  // 60.257776,11.673004, conventional25/coarse12, native18:26:55.930Z.
+  // Preserve current exact 12.5 width and depth from municipal booking.
+  {sectionId:"no-sor-odal-svommehall",website:"https://www.sor-odal.kommune.no/kultur-idrett-fritid/idrett-og-aktivitetstilbud/svommehallen/",
+    destination:["Sør-Odal svømmehall","Sør-Odal kommune","3415","Sør-Odal svømmehall","Skolevegen 8, 2100 Skarnes","indoor",false],
+    url:"https://www.sor-odal.kommune.no/kultur-idrett-fritid/idrett-og-aktivitetstilbud/svommehallen/",
+    checkedAt:"2027-01-01T18:27:19.737Z",digest:"ba6a60e710d24f942d7e70c717deafb899c9e43ea3d26d8769a73b359aa5875f",
+    proof:"Sør-Odal svømmehall ligger ved gamle Sør-Odal ungdomsskole og består av et basseng på 25 meter.",
+    basinSource:"https://booking.sor-odal.kommune.no/objektinformation.aspx?objekt=20",
+    basins:[["Svømmebasseng",undefined,25,undefined,"unknown"]],
+    exactSinglePool:{name:"Svømmebasseng",length:25,width:12.5,depth:[0.9,2.35]},
+    guidance:"Sør-Odal kommune beskriver ett ordinært 25-metersbasseng ved den gamle ungdomsskolen, gjenåpnet i 2025. Anleggsregisteret bekrefter dette. Eget varmt boblekar eller boblebasseng er ikke en del av det dokumenterte svømmeanlegget. Terapibassenget i Skarnes helsesenter er et separat tilbud. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+
   // Fredrikstad's current exact indoor owner page reconfirmed
   // 18:04:47.363Z digest067a88d9e388627b4e20a01f0a56dc72903e8e269a517a84dec35876146d02d2.
   // Its general and detailed nominal temperatures disagree; keep the
@@ -529,7 +658,10 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
   const frolandia=pin?.sectionId==="no-frolandia-bad";
   const kongsten=pin?.sectionId==="no-kongstenbadet";
   const moheia=pin?.sectionId==="no-moheia-bad";
-  const currentReceipt=fyri||frolandia||kongsten||moheia;
+  const exactSingle=["no-agotnes","no-andalsnes-svommehall","no-drag-svommebasseng","no-bykle-samfunnshus-symjehall","no-sor-odal-svommehall","no-tynset-svommehall","no-sor-aurdal-folkebad"].includes(pin?.sectionId);
+  const sunndal=pin?.sectionId==="no-sunndal-svommehall";
+  const stord=pin?.sectionId==="no-stord-svommehall";
+  const currentReceipt=fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord;
   const validReceipt=(receipt,url)=>receipt?.url===url&&Number.isFinite(Date.parse(receipt.checkedAt))&&
     Date.parse(receipt.checkedAt)<=Date.parse(evaluatedAt);
   const hokksundLap=section.pools?.[0],hokksundFacts=section.sources?.facts;
@@ -553,7 +685,8 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
       Date.parse(measurements.checkedAt)<=Date.parse(currentReceipt?evaluatedAt:elverum?"2027-01-01T16:55:16.848Z":pin.checkedAt)&&
       (!currentReceipt||Date.parse(evaluatedAt)<Date.parse(until));
   if(!pin||!isDeepStrictEqual(pin,review)||section.environment!==(fyri?"mixed":"indoor")||
-    section.website!==pin.website||section.name!==pin.destination[3]||section.address!==pin.destination[4]||
+    section.website!==pin.website||section.name!==pin.destination[3]||
+    (["no-andalsnes-svommehall","no-sunndal-svommehall"].includes(pin.sectionId)?(section.address??null)!==pin.destination[4]:section.address!==pin.destination[4])||
     Boolean(section.reservationOnly)!==pin.destination[6]||section.poolCount!==pin.count||
     !measurementWitness||
     source.url!==pin.url||!(Date.parse(source.checkedAt)>=Date.parse(pin.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(until)))return false;
@@ -578,7 +711,22 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
     // Kolvereid's exact complete two named conventional basins have no
     // stated nominal temperature either. Allow only these exact missing
     // observations, never a generic unknown-temperature exception.
-    if(kongsten||moheia){
+    if(exactSingle){
+      // These five exact currently verified sole conventional pools have
+      // no independent nominal temperature record. Do not invent one,
+      // admit additional basin geometry, or broaden any other rule.
+      if(field!=="unknown")return false;
+      if(pin.sectionId==="no-sor-aurdal-folkebad"){
+        if(!isDeepStrictEqual(pool,{...pin.exactSinglePool,lanesSource:pool.lanesSource})||
+          !validReceipt(pool.lanesSource,"https://www.sor-aurdal.kommune.no/tjenester/kultur-idrett-og-fritid/kulturplan-for-sor-aurdal-kommune/"))return false;
+      }else if(!isDeepStrictEqual(pool,pin.exactSinglePool))return false;
+    }else if(sunndal||stord){
+      const shape={name,...(kind!==undefined?{kind}:{}),...(length!==undefined?{length}:{}),
+        temperature:temp,temperatureSource:pool.temperatureSource,
+        ...(sunndal?{lanes:6,lanesSource:pool.lanesSource}:{})};
+      if(!isDeepStrictEqual(pool,shape)||!validReceipt(pool.temperatureSource,pin.basinSource)||
+        (sunndal&&!validReceipt(pool.lanesSource,pin.basinSource)))return false;
+    }else if(kongsten||moheia){
       // These two named inventories are already measured by independent
       // sources. Require every exact shape and source URI, accepting only
       // receipt renewal from the same source through the evaluation clock.

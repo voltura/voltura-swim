@@ -1,0 +1,27 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import fi from "../public/pilots/fi/catalog.v1.json" with {type:"json"};
+import {finnishVisitorReviews} from "../scripts/fi-reviewed-visitor-facts.mjs";
+import {recordFinnishVisitorFacts,applyFinnishVisitorFacts} from "../scripts/fi-visitor-facts.mjs";
+import {finnishVisitorPages} from "../scripts/fi-visitor-pages.mjs";
+import {collectionHealth} from "../scripts/collection-health.mjs";
+import {isCatalogue} from "../src/catalogue-schema.mjs";
+const id="fi-paanu-relax-spa",parent="fi-harman-kylpyla",url="https://harmankylpyla.fi/lasten-paanu/";
+const now="2027-01-01T18:43:00Z",late="2027-07-01T12:00:00Z";
+const seed=()=>structuredClone(fi.facilities.find(f=>f.id===parent));
+const review=finnishVisitorReviews.find(r=>r.section===id),entry=review.entries.find(e=>e.url===url);
+test("Paanu exact current virtual yoga instructions are separate from live classes and other spa sections",async()=>{
+ const f=seed(),s=f.sections.find(s=>s.id===id),cat={...fi,facilities:[f]},before=structuredClone(f);
+ assert.ok(recordFinnishVisitorFacts(s,entry,now));
+ assert.deepEqual(s.amenities.classes,{available:true,source:{url,checkedAt:entry.checkedAt},validTo:"2027-06-30",guidance:entry.classGuidance});
+ const copy=structuredClone(f);copy.sections.find(s=>s.id===id).amenities.classes=before.sections.find(s=>s.id===id).amenities.classes;
+ assert.deepEqual(copy,before);assert.ok(isCatalogue(cat));
+ assert.ok(!(await collectionHealth(cat,new Date(now))).queue.some(q=>q.section===id&&q.field==="classes"));
+ assert.ok((await collectionHealth(cat,new Date(late))).queue.some(q=>q.section===id&&q.field==="classes"));
+ assert.ok(finnishVisitorPages("fi",f,now,true).some(p=>p.url===url&&p.sectionId===id&&p.keys.includes("classes")));
+ assert.ok(!finnishVisitorPages("fi",f,late,true).some(p=>p.url===url&&p.keys.includes("classes")));
+ const other=seed(),os=other.sections.find(s=>s.id===id);os.address="Other address";
+ applyFinnishVisitorFacts({...fi,facilities:[other]},now);assert.equal(os.amenities.classes.available,null);
+ const known=seed().sections.find(s=>s.id===id);known.amenities.classes={available:false,source:{url:"https://example.com/other",checkedAt:now}};
+ recordFinnishVisitorFacts(known,entry,now);assert.equal(known.amenities.classes.available,false);
+});

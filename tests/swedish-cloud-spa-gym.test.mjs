@@ -1,0 +1,63 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import {collectCloudSpaGym,cloudGymIdentityPages,verifyCloudGymIdentity,verifyCloudGymObservation,cloudGymObservation} from "../scripts/swedish-cloud-spa-gym.mjs";
+import {collectVerifiedSwedishFilters} from "../scripts/swedish-verified-visitor-filters.mjs";
+import {refreshSpaAmenities} from "../scripts/visitor-amenities.mjs";
+import {readFileSync} from "node:fs";
+const id="hotell-ostersund-cloud-spa",name="Cloud Spa – Hotell Östersund",site="https://www.hotellostersund.se/spa",faq=cloudGymIdentityPages[0].url;
+const at="2027-01-01T18:35:00Z",ownedAt=cloudGymObservation.checkedAt,dir=cloudGymIdentityPages[1];
+const shell=p=>'<html><head><title>'+p.title+'</title><meta property="og:site_name" content="Hotell Östersund"><meta property="og:title" content="'+p.title+'"></head><body><div id="root"></div></body></html>';
+const article=p=>'<html><head><title>'+p.title+'</title><link rel="canonical" href="'+p.url+'"></head><body><main><h1>'+p.heading+'</h1>'+p.evidence.map(v=>'<p>'+v+'</p>').join("")+'<p>Faciliteter: Restaurang Spa och relax Parkering</p></main></body></html>';
+const pages=new Map([[faq,shell(cloudGymIdentityPages[0])],[dir.url,article(dir)]]);
+const read=async u=>{if(!pages.has(u))throw Error("transport");return pages.get(u);};
+const safe=async (_u,fn)=>{try{return await fn()}catch{return undefined;}};
+const make=gym=>({id,name,operator:"Hotell Östersund",municipalityCode:"2380",sections:[{id,name,website:site,address:"Kyrkgatan 70",environment:"mixed",amenities:{gym,sauna:{available:true},cafe:{available:true}},pools:[{name:"Pool",kind:"leisure"}],sources:{facts:{url:site,checkedAt:at}},visit:{notes:["Annan uppgift"],links:[{title:"Övrig information",url:site}]}}]});
+test("exact independently current Cloud Spa identity and finite visible no-onsite-gym observation, no fresh restamp",async()=>{
+ assert.equal(verifyCloudGymObservation(),true);
+ for(const p of cloudGymIdentityPages)assert.equal(verifyCloudGymIdentity(pages.get(p.url),p),true);
+ assert.equal(verifyCloudGymIdentity(pages.get(faq).replace("Hotell Östersund","Annan anläggning"),cloudGymIdentityPages[0]),false);
+ assert.equal(verifyCloudGymIdentity(pages.get(faq).replace('id="root"></div>','id="root"><p>Ny information</p></div>'),cloudGymIdentityPages[0]),false);
+ assert.equal(verifyCloudGymIdentity(pages.get(dir.url).replace("Kyrkgatan 70","Kyrkgatan 71"),dir),false);
+ assert.equal(verifyCloudGymIdentity(pages.get(dir.url).replace("Parkering</p>","Parkering Gym</p>"),dir),false);
+ const x=make({available:null});
+ assert.deepEqual(await collectCloudSpaGym(x,undefined,"2027-01-01T18:26:00Z",read,safe),x);
+ const result=await collectVerifiedSwedishFilters(x,undefined,at,read,safe,at.slice(0,10));
+ const s=result.sections[0],g=s.amenities.gym;
+ assert.equal(g.available,false);
+ assert.equal(g.source.checkedAt,ownedAt);
+ assert.equal(g.source.url,faq);
+ assert.equal(g.validTo,"2027-06-30");
+ assert.match(g.guidance,/inte har ett eget gym.*Hotellgäster.*externa.*STC.*enbart dagspagäster/);
+ assert.equal(s.visit.notes.includes("Annan uppgift"),true);
+ assert.deepEqual(s.pools,x.sections[0].pools);
+ assert.deepEqual(s.amenities.sauna,x.sections[0].amenities.sauna);
+ assert.deepEqual(s.amenities.cafe,x.sections[0].amenities.cafe);
+ const venue=JSON.parse(readFileSync(new URL("../data/registered-venues.json",import.meta.url))).find(v=>v.id===id);
+ const after=await refreshSpaAmenities(s,x.sections[0],venue,read,safe,at);
+ assert.deepEqual(after.gym,g);
+ const retained=(await collectCloudSpaGym(result,s,"2027-01-02T18:35:00Z",async()=>{throw Error("transport");},safe)).sections[0];
+ assert.deepEqual(retained.amenities.gym,g);
+ assert.deepEqual(retained.visit,s.visit);
+ const invalid=(await collectCloudSpaGym(result,s,at,async u=>u===faq?"<h1>Another page</h1>":read(u),safe)).sections[0];
+ assert.deepEqual(invalid.amenities.gym,{available:null});
+ assert.deepEqual(invalid.visit,x.sections[0].visit);
+ const expired=(await collectCloudSpaGym(result,s,"2027-07-01T00:00:00Z",read,safe)).sections[0];
+ assert.deepEqual(expired.amenities.gym,{available:null});
+ assert.deepEqual(expired.visit,x.sections[0].visit);
+});
+test("wrong exact section identity, unreadable first review, changed or independently verified gym claims are not transferred or overridden",async()=>{
+ const x=make({available:null});
+ for(const key of ["name","website","address","environment","id"]){const wrong=structuredClone(x);wrong.sections[0][key]="wrong";assert.deepEqual(await collectCloudSpaGym(wrong,undefined,at,read,safe),wrong);}
+ assert.deepEqual(await collectCloudSpaGym(x,undefined,at,async()=>{throw Error("transport");},safe),x);
+ for(const available of [true,false]){
+  const g={available,source:{url:"https://www.hotellostersund.se/other-gym",checkedAt:at}};
+  assert.deepEqual(await collectCloudSpaGym(make(g),undefined,at,read,safe),make(g));
+  assert.deepEqual((await collectCloudSpaGym(x,make(g).sections[0],at,read,safe)).sections[0].amenities.gym,g);
+ }
+ const review=await collectCloudSpaGym(x,undefined,at,read,safe);
+ const updated=structuredClone(review);
+ updated.sections[0].amenities.gym={available:true,source:{url:"https://www.hotellostersund.se/other-gym",checkedAt:at}};
+ const next=(await collectCloudSpaGym(updated,review.sections[0],at,read,safe)).sections[0];
+ assert.equal(next.amenities.gym.available,true);
+ assert.deepEqual(next.visit,x.sections[0].visit);
+});

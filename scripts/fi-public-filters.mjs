@@ -452,7 +452,7 @@ export const publicFilters = [
     headings:["Sinetän Saunahuone","SAUNATILAT","KUVIA SAUNAOSASTOSTA","SAUNAN VARAUSTILANNE"],
     url:"https://saunahuone.fi/aloitussivu/sauna-1",
     amenities:{ sauna:[/YLEISET SAUNA- \/ TALVIUINTIVUOROT/u,/Ma 19:30-21/u],
-      cafe:/Kahvi \/ tee\s+1€/u, relaxArea:/OLESKELUTILA/u } }],
+      relaxArea:/OLESKELUTILA/u } }],
   ["fi-jatkankampan-savusauna", { name:"Jätkänkämpän savusauna", operator:"Kylpylähotelli Rauhalahti", code:"297",
     h1:"Authentic Finnish Evening at a Lumberjack Lodge \"Jätkänkämppä\"",
     website:"https://www.hellokuopio.fi/tapahtuma/perinne-ja-savusaunailta/2026-02-03/",

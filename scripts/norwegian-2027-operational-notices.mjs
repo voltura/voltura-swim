@@ -19,12 +19,22 @@ const frogner={
   visitProof:"Badet holdes stengt for publikum mens arbeidene pågår, fra og med sommeren 2025 til og med 2027.",
   note:"Oslo kommune oppgir at Frognerbadet er stengt for publikum under rehabiliteringen, til og med 2027. Planlagt overlevering våren 2028 skal gjøre gjenåpning til sommersesongen 2028 mulig; dato og faktisk åpning er ikke bekreftet. Sjekk prosjektstatus før besøk."
 };
+const stord={
+  sectionId:"no-stord-svommehall",website:"https://stord.kulturhus.no/symjehallen",
+  destination:["Stord Svømmehall","Stord Svømmehall","4614","Stord Svømmehall","Hamnegata 1, 5411 Stord","indoor",false],
+  url:"https://stord.kulturhus.no/symjehallen",checkedAt:"2027-01-01T18:32:54.273Z",
+  digest:"c9520cbfeec9272456b16b825a668506787edadd0c8109e8f6f7ffbc722971d3",
+  stordTowerNotice:true,until:"2027-06-30T22:00:00Z",
+  visitProof:"Multiconsult har undersøkt stupetårnet og konkludert med at det må vera stengt til skadene er reparert.",
+  note:"Stord kulturhus opplyste ved kontroll 1. januar 2027 at stupetårnet er mellombels stengt til skadane er reparerte. Det er ikkje oppgjeve ein gjenopningsdato. Dette gjeld stupetårnet, ikkje heile symjehallen. Sjekk aktuell status før besøk; ny kontroll seinast 30. juni 2027."
+};
+export const norwegianOperationalNotices113=[stord];
 const oldFrognerClosure={text:"Frognerbadet er stengt mens Oslo kommune rehabiliterer anlegget. Se prosjektets status for planlagt gjenåpning.",url:frogner.url,from:"2026-12-07",ongoing:true};
 const oldFrognerSource={url:frogner.url,checkedAt:"2026-12-07T16:31:03.525Z"};
 export const norwegianOperationalNotices111=[ado,frogner];
 
 export function recordNorwegianOperationalNotice111(section,review,source){
-  const pin=norwegianOperationalNotices111.find(r=>r.sectionId===section.id);
+  const pin=[...norwegianOperationalNotices111,...norwegianOperationalNotices113].find(r=>r.sectionId===section.id);
   if(!pin||!isDeepStrictEqual(pin,review)||source.url!==pin.url||
     !(Date.parse(source.checkedAt)>=Date.parse(pin.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(pin.until))||
     section.name!==pin.destination[3]||section.website!==pin.website||section.address!==pin.destination[4]||
@@ -37,6 +47,18 @@ export function recordNorwegianOperationalNotice111(section,review,source){
       section.pools?.filter(p=>p.name==="Hovedbasseng"&&p.length===50&&p.kind==="lap").length!==1)return false;
     section.visit.notes.push(pin.note);
     if(!section.visit.links.some(l=>l.url===pin.url))section.visit.links.push({title:pin.visitLinkTitle,url:pin.url});
+    return true;
+  }
+  if(pin===stord){
+    // Exact currently reviewed venue, source already linked. Append only
+    // the dated operational warning, preserve all independent notes,
+    // status and physical facts; do not mark the tower as usable or
+    // whole hall closed, and do not infer a repair date.
+    if(!Array.isArray(section.visit?.notes)||section.visit.notes.includes(pin.note)||
+      !section.visit.links?.some(l=>l.url===pin.url)||
+      section.pools?.length!==2||!section.pools.some(p=>p.name==="25 m basseng"&&p.length===25)||
+      !section.pools.some(p=>p.name==="Barnebasseng"&&p.kind==="leisure"))return false;
+    section.visit.notes.push(pin.note);
     return true;
   }
   // Existing closure remains ongoing: no calendar date for actual reopening.

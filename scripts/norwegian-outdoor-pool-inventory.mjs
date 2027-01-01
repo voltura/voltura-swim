@@ -6,6 +6,21 @@ import { isDeepStrictEqual } from "node:util";
 // do not claim that common massage jets are absent or water is always open.
 const validTo="2027-06-30", until="2027-06-30T22:00:00Z";
 const rows=[
+  // Current municipal complete outdoor venue describes ordinary main
+  // and child splash pool, showers, slide, kiosk. Native18:27:20.342Z
+  // https://www.fjord.kommune.no/tenester/kultur-idrett-og-fritid/tafjord-friluftsbad/
+  // digest95b9529c6fde82c8d6beb56dbd469e220d803c3b10fc15a0d25b43c9d1ca8e86.
+  // Regional DMO independently details both actual ordinary pools.
+  // Active national #24220 only registers the 25m outdoor main and
+  // coarse width conflicts; do not treat it as full inventory or infer
+  // geometry. Existing main 27–31 nominal / child unknown preserved.
+  {sectionId:"no-tafjord-friluftsbad",website:"https://www.fjord.kommune.no/tenester/kultur-idrett-og-fritid/tafjord-friluftsbad/",
+   destination:["Tafjord friluftsbad","Fjord kommune","1578","Tafjord friluftsbad","Fv92 1440","outdoor",false],
+   url:"https://www.fjordnorway.com/no/se-og-gjore/tafjord-friluftsbad",
+   checkedAt:"2027-01-01T18:27:20.649Z",digest:"9d4966c0ff054187f4c522b40a0d8fa6bd60955ca71d5f9e5ce74a29b7765d56",
+   proof:"I tillegg finst eige plaskebasseng, 8 x 8 meter, med djupne på mellom 0,3-0,5 meter for mindre ungar",
+   guidance:"Tafjord friluftsbad har eit ordinært oppvarma 25-meters symjebasseng og eige plaskebasseng for mindre ungar. Kommunens komplette anleggsbeskriving og Fjord Norway stadfestar dei same to. Eige varmt boblekar eller boblebasseng er ikkje del av det dokumenterte friluftsbadet. Dette seier ikkje om vanlege massasjedyser finst eller om dagens temperatur, opning eller framtidig sesong. Ny kontroll før sommarsesongen, seinast 31. mai 2027."},
+
   // Current Oslo municipal public sea bathing area 18:13:18.217Z
   // digest850eb097c44855f4c5b34ed3c387a21f7bdefab59d5f03fbd30b1939e27b278f
   // names beach, outdoor showers, toilet, diving tower and the open
@@ -46,7 +61,8 @@ const rows=[
    guidance:"Stavanger kommune beskriver hovedbasseng, barnebasseng og plaskebasseng ved Gamlingen. Det ferdigstilte anleggets fagbeskrivelse bekrefter disse tre ordinære utebassengene. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget. Barne- og plaskebassengene er fortsatt egne oppvarmede bassenger; dette sier ikke om vanlige massasjedyser finnes. Ny kontroll senest 30. juni 2027."}
 ];
 export const norwegianOutdoorPoolReviews=rows.map(({proof,guidance,...row})=>({
-  ...row,until,norwegianOutdoorPoolValidTo:validTo,absent:["hotTub"],
+  ...row,until:row.sectionId==="no-tafjord-friluftsbad"?"2027-05-31T22:00:00Z":until,
+  norwegianOutdoorPoolValidTo:row.sectionId==="no-tafjord-friluftsbad"?"2027-05-31":validTo,absent:["hotTub"],
   amenities:{hotTub:proof},amenityGuidance:{hotTub:guidance}
 }));
 
@@ -55,7 +71,7 @@ export function recordNorwegianOutdoorPoolAbsence(section,review,source,evaluate
   if(!pin||!isDeepStrictEqual(pin,review)||section.environment!=="outdoor"||
     section.website!==pin.website||section.name!==pin.destination[3]||section.address!==pin.destination[4]||
     Boolean(section.reservationOnly)!==pin.destination[6]||section.poolCount!==undefined||
-    source.url!==pin.url||!(Date.parse(source.checkedAt)>=Date.parse(pin.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(until)))return false;
+    source.url!==pin.url||!(Date.parse(source.checkedAt)>=Date.parse(pin.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(pin.until)))return false;
   const pools=section.pools;
   if(!Array.isArray(pools))return false;
   const validPool=(pool,name,kind,length)=>pool.name===name&&pool.kind===kind&&pool.length===length&&
@@ -65,6 +81,13 @@ export function recordNorwegianOutdoorPoolAbsence(section,review,source,evaluate
   if(pin.sectionId==="no-nordnes-sjobad"){
     if(pools.length!==1||!validPool(pools[0],"25 m basseng","lap",25)||pools[0].temperature!==undefined||
       pools[0].temperatureApproximate!==30||!validStamp(pools[0],"https://nordnessjobad.no/om-nordnes-sjobad/"))return false;
+  }else if(pin.sectionId==="no-tafjord-friluftsbad"){
+    const main=pools[0],receipt=main?.temperatureSource;
+    if(pools.length!==2||section.sources?.poolMeasurements!==undefined||
+      !isDeepStrictEqual(main,{name:"25 m basseng",kind:"lap",length:25,temperature:[27,31],temperatureSource:receipt})||
+      !isDeepStrictEqual(pools[1],{name:"Barnebasseng",kind:"leisure",length:8})||
+      receipt?.url!==pin.website||!Number.isFinite(Date.parse(receipt.checkedAt))||
+      Date.parse(receipt.checkedAt)>Date.parse(evaluatedAt)||!(Date.parse(evaluatedAt)<Date.parse(pin.until)))return false;
   }else if(pin.sectionId==="no-sorenga-sjobad"){
     const pool=pools[0],receipt=pool?.lanesSource;
     if(pools.length!==1||!isDeepStrictEqual(pool,{name:"50 m basseng",length:50,kind:"lap",lanes:8,lanesSource:receipt})||
@@ -82,6 +105,6 @@ export function recordNorwegianOutdoorPoolAbsence(section,review,source,evaluate
   const prior=section.amenities.hotTub;
   if(prior?.available!=null||prior?.source||prior?.validTo||prior?.guidance)return false;
   section.amenities.hotTub={available:false,source:{url:pin.url,checkedAt:pin.checkedAt},
-    validTo,guidance:pin.amenityGuidance.hotTub};
+    validTo:pin.norwegianOutdoorPoolValidTo,guidance:pin.amenityGuidance.hotTub};
   return true;
 }

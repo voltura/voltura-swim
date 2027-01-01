@@ -139,6 +139,30 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
       // These two independently verified operational notices preserve the
       // exact previous visitor note or ongoing closure instead of filling
       // an artificially emptied visitor note.
+      if(review.stordTowerNotice===true){
+        assert.equal(seed.market,"no");assert.equal(section.id,"no-stord-svommehall");
+        assert.ok(review.visitProof.trim());
+        const source={url:review.url,checkedAt:review.checkedAt},early=new Date(Date.parse(review.checkedAt)-1).toISOString();
+        assert.deepEqual(section.pools,[]);
+        const incomplete=structuredClone(section);
+        assert.equal(recordNordicVisitorFacts(section,review,source),false);assert.deepEqual(section,incomplete);
+        apply(early);
+        const original=structuredClone(section);
+        assert.deepEqual(original.pools.map(p=>[p.name,p.length,p.temperature]),[["25 m basseng",25,[28,28]],["Barnebasseng",undefined,[32,32]]]);
+        assert.deepEqual(original.visit.notes,["Ein symjedyktig vaksen over 18 år kan ha med seg høgst tre born under 10 år."]);
+        assert.equal(original.sources.visit.url,review.url);
+        assert.equal(apply(early),false);assert.deepEqual(section,original);
+        assert.equal(isNordicReviewDestination(seed.market,draft,section,entry,review,early),false);
+        assert.ok(!nordicReviewedArticles(seed.market,draft,early,true).some(p=>p.rules.includes(review)));
+        section.website="https://example.org/";
+        assert.equal(apply(observed),false);
+        section.website=original.website;
+        assert.equal(apply(observed),true);
+        original.visit.notes.push(review.note);
+        assert.deepEqual(section,original);
+        assert.equal(apply(observed),false);assert.deepEqual(section,original);
+        continue;
+      }
       if(review.adoOperationalNotice===true||review.frognerClosureProject===true){
         assert.equal(seed.market,"no");
         assert.ok(review.visitProof.trim());
@@ -322,10 +346,16 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.until,"2027-06-30T22:00:00Z");
         }
         if(review.danishScopedPhysical112ValidTo!==undefined){
-          assert.ok(["dk-fisketorvet.hotTub","dk-islands-brygge.hotTub","dk-sluseholmen.hotTub","dk-kastrup-sobad.hotTub","dk-odense-havnebad.hotTub","dk-odense-havnebad.gym"].includes(name));
+          assert.ok(["dk-fisketorvet.hotTub","dk-islands-brygge.hotTub","dk-sluseholmen.hotTub","dk-kastrup-sobad.hotTub","dk-fisketorvet.gym","dk-islands-brygge.gym","dk-sluseholmen.gym","dk-kastrup-sobad.gym","dk-odense-havnebad.hotTub","dk-odense-havnebad.gym"].includes(name));
           assert.ok(review.absent.includes(key));
           assert.equal(review.danishScopedPhysical112ValidTo,"2027-06-30");
           assert.equal(review.until,"2027-06-30T22:00:00Z");
+        }
+        if(review.danishScopedPhysical113ValidTo!==undefined){
+          assert.ok(["dk-valhal-havbad.hotTub","dk-valhal-havbad.gym","dk-ugerloese-friluftsbad.hotTub","dk-bogense-soebad.hotTub","dk-jelling-friluftsbad.hotTub","dk-ruds-vedby-friluftsbad.hotTub","dk-ganloese-friluftsbad.hotTub","dk-fladsaa-svoemmehal.hotTub"].includes(name));
+          assert.ok(review.absent.includes(key));
+          assert.equal(review.danishScopedPhysical113ValidTo,["dk-ugerloese-friluftsbad","dk-jelling-friluftsbad","dk-ganloese-friluftsbad"].includes(section.id)?"2027-05-31":"2027-06-30");
+          assert.equal(review.until,review.danishScopedPhysical113ValidTo+"T22:00:00Z");
         }
         if(review.danishScopedPhysical110ValidTo!==undefined){
           assert.ok(["dk-lem-svoemmebad.hotTub","dk-lem-svoemmebad.divingTower","dk-hvidovre-friluftsbad.gym","dk-vandhalla.hotTub","dk-vandhalla.divingTower"].includes(name));
@@ -402,15 +432,15 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.destination.at(-1),true);
         }
         if (review.norwegianOrdinaryPoolValidTo !== undefined) {
-          assert.ok(["no-baerum-idrettspark-svommehall.hotTub","no-holmlia-bad.hotTub","no-bomlo-symjehall.hotTub","no-skjak-svommehall.hotTub","no-boler-bad.hotTub","no-hitrahallen-svommebasseng.hotTub","no-austevollbadet.hotTub","no-austratt-svommehall.hotTub","no-naeroysund-arena-svommehall.hotTub","no-smia-svommehall.hotTub","no-mjosbadet.hotTub","no-vossabadet.hotTub","no-otta-svommehall.hotTub","no-heidal-svommehall.hotTub","no-as-svommehall.hotTub","no-revetal-svommehall.hotTub","no-sivdammen-helsebasseng.hotTub","no-smola-svommehall.hotTub","no-rennesoyhallen.hotTub","no-nesset-folkebad.hotTub","no-kjolnesbadet.hotTub","no-hjeltefjorden-arena-svommehall.hotTub","no-elverum-svommehall.hotTub","no-hokksund-svommehall.hotTub","no-ostersund-svommehall.hotTub","no-senjahopen-svommehall.hotTub","no-husoy-svommebasseng.hotTub","no-vangsvik-svommebasseng.hotTub","no-gibostad-svommebasseng.hotTub","no-ortun.hotTub","no-dalebadet.hotTub","no-elvetangenbadet.hotTub","no-tastahallen.hotTub","no-furuset-bad.hotTub","no-romsas-bad.hotTub","no-hatlestrand-svommehall.hotTub","no-rosendal-svommehall.hotTub","no-oyatun-svommehall.hotTub","no-fyri-pool-club.hotTub","no-frolandia-bad.hotTub","no-kongstenbadet.hotTub","no-moheia-bad.hotTub"].includes(name));
+          assert.ok(["no-baerum-idrettspark-svommehall.hotTub","no-holmlia-bad.hotTub","no-bomlo-symjehall.hotTub","no-skjak-svommehall.hotTub","no-boler-bad.hotTub","no-hitrahallen-svommebasseng.hotTub","no-austevollbadet.hotTub","no-austratt-svommehall.hotTub","no-naeroysund-arena-svommehall.hotTub","no-smia-svommehall.hotTub","no-mjosbadet.hotTub","no-vossabadet.hotTub","no-otta-svommehall.hotTub","no-heidal-svommehall.hotTub","no-as-svommehall.hotTub","no-revetal-svommehall.hotTub","no-sivdammen-helsebasseng.hotTub","no-smola-svommehall.hotTub","no-rennesoyhallen.hotTub","no-nesset-folkebad.hotTub","no-kjolnesbadet.hotTub","no-hjeltefjorden-arena-svommehall.hotTub","no-elverum-svommehall.hotTub","no-hokksund-svommehall.hotTub","no-ostersund-svommehall.hotTub","no-senjahopen-svommehall.hotTub","no-husoy-svommebasseng.hotTub","no-vangsvik-svommebasseng.hotTub","no-gibostad-svommebasseng.hotTub","no-ortun.hotTub","no-dalebadet.hotTub","no-elvetangenbadet.hotTub","no-tastahallen.hotTub","no-furuset-bad.hotTub","no-romsas-bad.hotTub","no-hatlestrand-svommehall.hotTub","no-rosendal-svommehall.hotTub","no-oyatun-svommehall.hotTub","no-fyri-pool-club.hotTub","no-frolandia-bad.hotTub","no-kongstenbadet.hotTub","no-moheia-bad.hotTub","no-agotnes.hotTub","no-andalsnes-svommehall.hotTub","no-drag-svommebasseng.hotTub","no-bykle-samfunnshus-symjehall.hotTub","no-sor-odal-svommehall.hotTub","no-sunndal-svommehall.hotTub","no-stord-svommehall.hotTub","no-tynset-svommehall.hotTub","no-sor-aurdal-folkebad.hotTub"].includes(name));
           assert.equal(review.norwegianOrdinaryPoolValidTo,"2027-06-30");
           assert.equal(review.until,"2027-06-30T22:00:00Z");
           assert.deepEqual(review.absent,["hotTub"]);
         }
         if (review.norwegianOutdoorPoolValidTo !== undefined) {
-          assert.ok(["no-nordnes-sjobad.hotTub","no-gamlingen.hotTub","no-sorenga-sjobad.hotTub"].includes(name));
-          assert.equal(review.norwegianOutdoorPoolValidTo,"2027-06-30");
-          assert.equal(review.until,"2027-06-30T22:00:00Z");
+          assert.ok(["no-nordnes-sjobad.hotTub","no-gamlingen.hotTub","no-sorenga-sjobad.hotTub","no-tafjord-friluftsbad.hotTub"].includes(name));
+          assert.equal(review.norwegianOutdoorPoolValidTo,name==="no-tafjord-friluftsbad.hotTub"?"2027-05-31":"2027-06-30");
+          assert.equal(review.until,name==="no-tafjord-friluftsbad.hotTub"?"2027-05-31T22:00:00Z":"2027-06-30T22:00:00Z");
           assert.deepEqual(review.absent,["hotTub"]);
         }
         if (review.norwegianCoolPoolValidTo !== undefined) {
@@ -463,6 +493,15 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.deepEqual(section.amenities[key],{available:null});
           continue;
         }
+        if(name==="no-drag-svommebasseng.hotTub"){
+          // Historical seed has no independent basin measurement;
+          // the dedicated actual109 scope test carries the verified
+          // 25m prior and proves the finite negative independently.
+          assert.deepEqual(section.pools,[]);
+          assert.equal(section.sources.poolMeasurements,undefined);
+          assert.deepEqual(section.amenities[key],{available:null});
+          continue;
+        }
         if(name==="no-hokksund-svommehall.hotTub"&&section.pools.length===1){
           assert.equal(section.pools[0].name,"Konkurransebasseng");
           assert.equal(section.pools[0].length,25);
@@ -485,10 +524,11 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(name==="no-elnesvagen-svommehall.sauna" && {validTo:"2027-03-19"}),
           ...(review.danishScopedPhysical111ValidTo&&{validTo:"2027-06-30"}),
           ...(review.danishScopedPhysical112ValidTo&&{validTo:"2027-06-30"}),
+          ...(review.danishScopedPhysical113ValidTo&&{validTo:review.danishScopedPhysical113ValidTo}),
           ...(review.danishScopedPhysical110ValidTo&&{validTo:"2027-06-30"}),
           ...(review.sofiebadetScopeValidTo&&{validTo:"2027-06-30"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),
-          ...(review.norwegianOutdoorPoolValidTo && {validTo:"2027-06-30"}),
+          ...(review.norwegianOutdoorPoolValidTo && {validTo:review.norwegianOutdoorPoolValidTo}),
           ...(review.norwegianOrdinaryPoolValidTo && {validTo:"2027-06-30"}),
           ...(review.norwegianStandaloneSaunaValidTo && {validTo:"2027-06-30"}),
           ...(name==="no-baerum-idrettspark-svommehall.gym" && {validTo:"2027-03-31"}),

@@ -19,7 +19,7 @@ test("Physical source readers reject wrong routes and fabricated matching snippe
   assert.ok(calls>=1&&calls<=2);
  }
 });
-test("Six scoped harbor physical absences only resolve exact section slots and expire",async()=>{
+test("Ten scoped harbor physical absences only resolve exact section slots and expire",async()=>{
  for(const r of reviews){
   const retained=seed.facilities.find(f=>f.id===(r.facilityId??r.sectionId)),f=structuredClone(retained),s=f.sections.find(s=>s.id===r.sectionId);
   const entry={facility:retained,section:retained.sections.find(s=>s.id===r.sectionId)},source={url:r.url,checkedAt:r.checkedAt};

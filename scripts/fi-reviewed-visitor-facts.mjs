@@ -1340,6 +1340,11 @@ const reviewedVisitorFacts = [
         digest:"e6b16887ce6d45767f5b2e8c1b597135a5889953239757a8813241b1f3fbe451",
         plannedNotice:{from:"2027-01-01",ongoing:true,
           text:"Kartanon 1.1.2027 tarkistetulla tiedotesivulla Rantakahvila Bellevue ilmoitetaan suljetuksi toistaiseksi. Kahvilan uudelleenavautumisesta ei ole vahvistettua päivää; rantasaunan omat varaus- ja aukioloehdot ovat erilliset."}},
+      // Exact current owner detailed two named shoreline sauna rooms, support lounges/meeting rooms and warm tub; independent completed architect restoration of
+      // physically separate 1960s Rantasauna, current owner property separates hotel and restaurant. https://www.mukkulankartano.fi/fi/etusivu SHA
+      // e6b16887ce6d45767f5b2e8c1b597135a5889953239757a8813241b1f3fbe451; https://latvavaara.fi/kohteet/mukkulan-kartano/ SHA
+      // 33504f059b8c7964aa3b9da6a7ce2dacef50416926f80c2450bf5533aeb29d7d
+      {"url":"https://www.mukkulankartano.fi/fi/rantasauna","sectionId":"fi-mukkulan-kartanon-rantasaunat","checkedAt":"2027-01-01T18:20:00.000Z","digest":"fe74acf16785f67c78087ceaa6b7908ccec1a3737148780c58b1cf5b160e6cf5","scoped113Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Mukkulan Kartanon Anna- ja William-rantasaunan omassa saunapalvelussa ei ole erillistä omatoimiseen harjoitteluun tarkoitettua kuntosalia. Saunatilojen oleskelu- ja kokoustilat sekä palju ovat muita palveluja. Tämä ei koske kartanohotellia tai ympäristön muita liikuntapaikkoja."}},
     ]},
   { section:"fi-avantosauna-lauteet-siilinjarvi",name:"Avantosauna Lauteet",code:"749",
     environment:"mixed",address:"Jokisuuntie 16, 71800 Siilinjärvi",
@@ -4317,6 +4322,15 @@ const reviewedVisitorFacts = [
     website:"https://api.lipas.fi/v1/sports-places/98169",
     entries:[
       narvijokiSchoolHistory,
+      // Current exact association full compound inventory and independently complete same Leader property; new public project is specifically additional showers and
+      // kitchen upgrades, not completed gym. Current city lists separate all municipal indoor and outdoor gyms. https://www.narvijoki.com/vapaa-ajanalue/ SHA
+      // 99542dd511b0de1c2a9f0e8d309050765c7006255e5b0681a2f55457565bc6b9; https://leadersuupohja.fi/kylille/juhlatalot/kurikka/narvijoen-kylatalo/ SHA
+      // 5d18dc4710d867a53f56f3a1a96d0f06d8661921785db16f996878efc334b96e;
+      // https://maaseutuverkosto.fi/projects/aurinkoenergiaa-ja-kestavaa-kehitysta-narvijoen-vapaa-ajan-alueelle/ SHA
+      // 0c9a716cf463f4a5d43d94b361a1c266e66b70dca553905ec56b6c8db7f725f4;
+      // https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/kuntosalit/ SHA
+      // 2aea3968a4e752011f7c0773e470df2a19363a346971fa3e6d634e6afda64735
+      {"url":"https://www.narvijoki.com/","sectionId":"fi-narvijoen-maauimala","checkedAt":"2027-01-01T18:20:00.000Z","digest":"9a58f34a8dc67f1b606b66f95a50a67692eb1f4be0111be28c60e93eb4fc522d","scoped113Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Närvijoen maauimalan nykyisessä vapaa-ajan alueen allas- ja saunapalvelussa ei ole erillistä omatoimikuntosalia. Alueen tanssilava, leikkikenttä ja lentopallokenttä säilyvät erillisinä. Jurvan kaupungin kuntosali on liikuntahallilla Peurantie 5:ssä."}},
     ]},
   // The newer public seed uses these exact current operator URLs. Older
   // physical catalogues retain the precise LIPAS IDs above; neither matches
@@ -4556,6 +4570,13 @@ const reviewedVisitorFacts = [
           prices: ["Kertakäynti 2 h 12,50 €", "Päivä 20 €", "Viikko 80 €", "Kausi 150 €"],
           terms: ["Hinnat ovat henkilökohtaisia. Yhteisessä saunassa käytetään uima-asua."],
         } },
+      // Exact current operator-authored local official tourism public site complete shore sauna physical layout and direct same winter public bookable product with
+      // precise support and distinct restaurant 300m elsewhere; independent regional tourism and municipal separate gym. https://paljakka.fi/yritys/saunapiha/ SHA
+      // 72d391be4520528249c8f43c3170f4211581ecdac9523a6b0418870e6ada3174; https://arcticlakeland.com/tuote/saunapiha/ SHA
+      // 9cc7e0cc178e1af0a9dc7f8648d733d41d0214230148b1b8f448cb38a1aa2fd3; https://paljakka.fi/tuote/saunapihan-yleinen-vuoro-talvi/ SHA
+      // 79d97f2a21522cd4cb19f73611ba4da84e4e27ab9206a9608c92566c16691774; https://puolanka.fi/liikunta-ja-vapaa-aika/liikunta/kuntosali/ SHA
+      // ee4bff39e2fc50b4b60fdacfa1a7165467828f9617887af1d4becad6b37b225c
+      {"url":"https://paljakka.fi/en/company/sauna-garden/","sectionId":"fi-paljakka-saunapiha","checkedAt":"2027-01-01T18:20:00.000Z","digest":"df2dcc8c46990afe0274411bcd9cd50dd22ed80f52b94ace239a183a0572bf5c","scoped113Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Saunapihan kolmessa rantasaunassa ja omassa saunapihapalvelussa ei ole erillistä omatoimikuntosalia. Alueella on erillinen lämmin palju sekä terassi ja tilauksesta kota. Puolangan kunnallinen kuntosali sijaitsee liikuntahallilla Koulukatu 2:ssa. Muut matkailualueen ulkoilupalvelut ovat erillisiä."}},
     ] },
   { section: "fi-pappilanniemen-avantouintipaikka-hattula", name: "Pappilanniemen avantouintipaikka",
     code: "082", environment: "mixed", address: "Pappilanniementie 7, 13880 Hattula",
@@ -5106,6 +5127,13 @@ const reviewedVisitorFacts = [
         pools: [
           { name: "Kylmäallas (lämpötila vaihtelee sään mukaan)", kind: "leisure", depth: [1.5, 1.5], add: true, temperature: [4, 10] },
         ] },
+      // Exact current operator KIOSKI is a self-serve fridge of bottled
+      // water and making tea or coffee, not a dedicated ordinary cafe.
+      // Independent current operator booking confirms the fridge scope:
+      // https://www.sumupbookings.com/sinetaen-saunahuone SHA cf92cc818b8c75bedc1366fd025697ffa1015795a1f72bfd8d9624277d7c8ccf
+      // The exact current home page lists sauna, lounge, salt room and cold pool:
+      // https://saunahuone.fi/ SHA 5eee3a7f033124408ca47168c8f16b998428968853b0724f03bc8956b28f0db7
+      { url:"https://saunahuone.fi/aloitussivu/sauna-1",sectionId:"fi-sinetan-saunahuone-rovaniemi",checkedAt:"2027-01-01T18:24:00.000Z",digest:"d3b01420b4f4032ce0936104b723cdc029cfd21f48ad732f001a07318ec8f580",withdrawSinetaKioskCafe:true },
     ] },
   { section: "fi-siuntion-uimahalli", name: "Siuntion uimahalli",
     code: "755", environment: "indoor", address: "Lepopirtintie 80, 02570 Siuntio kk",
@@ -5961,6 +5989,16 @@ const reviewedVisitorFacts = [
         digest:"88bf02177c09358d984c8f63212a382c77d8784c4436850f0a1a0e199b164887",
         sectionId:"fi-paanu-relax-spa",
         scopedNote:"Paanun omassa joogasaunassa voi tehdä lempeitä saunajoogaliikkeitä omatoimisesti. Ajantasainen näyttöohjeiden saatavuus ja ohjaajan vetämät tunnit eivät ole vahvistettuja. Paanu on erillinen kylpyläosasto ja vaatii oman lipun."},
+      // NEW direct operator instructions describe choosing a yoga video
+      // on the TV screen and following its movements inside the salt-wall
+      // yoga sauna. The earlier exact note retained above correctly does
+      // not guarantee that the screen is working at the time of a visit.
+      // Corroborated with the current dedicated Paanu sauna page and its
+      // explicitly described yoga exercise; no live instructor claim.
+      {url:"https://harmankylpyla.fi/lasten-paanu/",checkedAt:"2027-01-01T18:22:25.045Z",
+        digest:"3473513128dd356848e07489d69edfbf217db6f185488c182173808131cbeee6",
+        sectionId:"fi-paanu-relax-spa",courseValidTo:"2027-06-30",amenities:{classes:true},
+        classGuidance:"Paanun oman joogasaunan omatoimiset video-ohjeet: kylpylän julkaisemassa lasten saunaseikkailuoppaassa neuvotaan valitsemaan haluttu joogavideo televisioruudulta ja tekemään liikkeet sen mukana. Tämä on itseohjautuva video-ohjelma, ei ohjaajan vetämä tunti. Varmista näytön senhetkinen toiminta ja Paanun käyttöehdot toimijalta; ei takuita yksittäisistä ajoista tai vapaista paikoista."},
     ] },
   { section: "fi-jarvela-lieto", name: "Järvelä",
     code: "423", environment: "mixed", address: null,
@@ -6906,6 +6944,38 @@ const reviewedVisitorFacts = [
       // 43aad31eedf24e2668cb5798114ae66e6554b1634e042f944a9ff754070d5c12; https://jumbo.fi/en/stores/stores/elixia/ SHA
       // ba7f6643f144f25ce5280569cffb3919f5998342c84970cae94d3aa754bb0845
       {"url":"https://www.flamingospa.fi/","sectionId":"fi-flamingo-spa","checkedAt":"2027-01-01T18:05:00.000Z","digest":"3c78f555ef46364020a4724ac0fec76c7773edd33e91bef549612baac353849b","scoped112Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Flamingon aikuisten Spa- ja saunamaailmaan ei kuulu erillistä omatoimiseen kuivaharjoitteluun tarkoitettua kuntosalia. Ohjatut ja virtuaaliset vesiliikunta- ja joogatunnit sekä muu hyvinvointiohjelma ovat eri palveluja. Samassa kauppakeskuksessa on erillinen ELIXIA Flamingo -kuntokeskus; kuntokeskus ei ole tämän kylpyläalueen kuntosali eikä tässä väitetä sen sisältyvän kylpylälippuun."}},
+    ]},
+
+  {"section":"fi-valasrannan-talviuintipaikka","name":"Valasrannan talviuintipaikka","code":"636","address":"Valasrannantie 363, 21900 Yläne","website":"https://www.poytya.fi/voi-hyvin/liikunta/talviuintipaikat/","environment":"outdoor",entries:[
+      // Exact current actual full VPK sauna building rental inventory and current public winter season, same regional property/sauna and municipality official winter
+      // identity and separate public sports facilities in adopted 2025–32 map. https://www.valasranta.fi/ SHA
+      // f9d0b802cbfe0e6a5fff89e603ec3797236894f1074ef8b953f105cbd7366d50; https://www.visitpyhajarviseutu.fi/tilaussaunat/ SHA
+      // 6c0f22d957ee66da370a3c911683e5466c318094e7393021a09e82e41bc2a553; https://www.poytya.fi/voi-hyvin/liikunta/talviuintipaikat/ SHA
+      // 263788cad1db3f7a2c45a5416ec2b5f72cac8a5b77cbc2bf7508c64c6fa0b58d; https://www.poytya.fi/client/poytya/userfiles/liikuntapaikkasuunnitelma-2025-2032.pdf SHA
+      // c1b1bf241162a26057afffebcbfb9c9d2f3293aeb59cfaf4c48c3b2b2c1635d0; https://www.poytya.fi/voi-hyvin/liikunta/muut-liikuntapaikat/ SHA
+      // beac9ba34973e055bde30881ee46346252b5fa1137fcf1f0844c5a13d1b5e50b
+      {"url":"https://www.valasranta.fi/tilavuokraus/","sectionId":"fi-valasrannan-talviuintipaikka","checkedAt":"2027-01-01T18:20:00.000Z","digest":"7874ac6c8f6600120e4aba857d3e0205a1abbaed5f30ce6738323581f78726b1","scoped113Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Valasrannan talviuinnin omassa rantasaunassa ei ole erillistä omatoimiseen harjoitteluun tarkoitettua kuntosalia. Rantasaunalla on pukuhuoneet, pesu- ja WC-tilat, laituri ja katettu terassi sekä vieressä erillinen takkatila. Muut tanssi- ja mökkitilat eivät kuulu tähän arvioon.","hotTub":"Valasrannan nykyiseen yleiseen talviuintisaunaan ei kuulu erillistä lämmintä poreallasta. Saunasta pääsee järven luonnonveteen; muut erilliset alueen rakennukset ja yksityisvaraukset eivät kuulu tähän arvioon."}},
+    ]},
+  {"section":"fi-merry-camping-avantosauna-merikarvia","name":"Merry Camping avantosauna","code":"484","address":"Palosaarentie 67, Merikarvia","website":"https://merikarvia.fi/en/vapaa-aika-ja-hyvinvointi/ulkoilu/ulkoliikuntapaikat/","environment":"mixed",entries:[
+      // Exact current organiser ordinary winter public single mixed sauna, current same independently enumerated resort shore buildings, official municipal same site
+      // summer/winter offer and national Camping current independent complete sauna support, separate Rysä municipal gym. https://merrycamping.fi/ SHA
+      // 30cc51d0a1ff6dee2a8bc6e42b3f2778c3d59d7cfa323a24eb0738b5816fa83c; https://merikarvia.fi/matkailijalle/majoitu-nauti/majoitu/merrycamping-leirintaalue/ SHA
+      // 84eeac4e205741d1dea108c18502faf649fc70825f32598f929eb83df03f0471; https://camping.fi/leirintaalueet-ja-lomakylat/merry-camping/ SHA
+      // d158f78a8b88a9bc91fdd200e07e5d10252935cdebcf8181842d59a632eb3c7e; https://merikarvia.fi/vapaa-aika-ja-hyvinvointi/liikuntatilat/sisaliikuntatilat/ SHA
+      // 41c50538dc7739f7413bd483a9cf9e0e17e0d07b1d3bcb009e0ff66b0c040fcb; https://merikarvia.fi/vapaa-aika-ja-hyvinvointi/ulkoilu/ulkoliikuntapaikat/ SHA
+      // c341d36fd313043ec937ba56a6ee642c57e8501b7e501ce16ce058c5ebd35774; https://merikarvia.fi/wp-content/uploads/2026/01/matkailupalvelut1_messu_2026p.pdf SHA
+      // cb6dcad26da3cef952dfd55b6745cb27ec020bd6844a8505326fdc4608c59687
+      {"url":"https://merikarvianlukko.sporttisaitti.com/avantouinti/","sectionId":"fi-merry-camping-avantosauna-merikarvia","checkedAt":"2027-01-01T18:20:00.000Z","digest":"7942c35c6abf160372a7059a6a0c2e41ba023f209dc36f8be69777b3d46dd46b","scoped113Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Merry Campingin Merikarvian Lukon järjestämän yleisen talviuinnin saunapalvelussa ei ole erillistä omatoimikuntosalia: käytössä on yksi sekasauna ja erilliset pukuhuoneet. Rysän kunnallinen kuntosali on Onnentie 1:ssä. Leirintäalueen muut palvelut ja ulkoliikunta eivät kuulu tähän arvioon.","hotTub":"Nykyisellä yleisellä talviuintivuorolla Merry Campingin rantasaunassa ei ole erillistä lämmintä poreallasta. Uinti tapahtuu luonnonvedessä; tieto ei koske erillisiä mökkejä tai muita tilaussaunoja."}},
+    ]},
+  {"section":"fi-toijalan-sataman-sauna-akaa","name":"Toijalan sataman sauna","code":"020","address":"Kangassaarentie 14, 37800 Akaa","website":"https://gopark.fi/talvisauna/","environment":"indoor",entries:[
+      // Exact current owner five differentiated sauna units and whole area inventory with separate outdoor exercise; municipality current named completed saunakylä and
+      // separate dry gyms; independent YLE witnessed 2025 construction and operation continuity established current. No expired autumn clock claims. https://gopark.fi/
+      // SHA 9427ca38a510c54a44acf9cffda3c423017599bbbef2fb800c346e730057f686; https://gopark.fi/yhteystiedot/ SHA
+      // 81a3c55f49e7c11ff46edf8d8a2d58456dd64ff6d79ce984deef2ac287400e5e; https://akaa.fi/tee-ja-viihdy/liikunta/ulkoliikuntapaikat/uimarannat/ SHA
+      // b24b093c20f2483cb9915a96d8c7bff6b4b3453639235b467943c1785e9fd2dd; https://yle.fi/a/74-20159839 SHA
+      // 7646a8fd54d65009a1c3903ddae4d82db8f99ceca020eaf26f3c7e183db69a60; https://akaa.fi/tee-ja-viihdy/liikunta/sisaliikuntapaikat/kuntosalit/ SHA
+      // e8fe9ec31231c3e5e5e5b8204f06fbc04f4d84fa59a0eb9c05ba107df9c5c9d0
+      {"url":"https://gopark.fi/saunat/","sectionId":"fi-toijalan-sataman-sauna-akaa","checkedAt":"2027-01-01T18:20:00.000Z","digest":"3978191c0a513f06bb7ef4b9fab791088131703019f80093eaccd87968e51242","scoped113Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"GoParkin Toijalan Sataman nykyisessä yleisessä saunakylässä ei ole erillistä omatoimikuntosalia. Saunat, allas- ja terassialue sekä ohjatut saunapalvelut ovat erillisiä. Muut ranta-alueen ulkoilu- ja liikuntapalvelut sekä kaupungin kuntosalit eivät kuulu tähän arvioon."}},
     ]},
 
 ];
