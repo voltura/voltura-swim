@@ -68,7 +68,12 @@ test("Djupadalsbadet cafe restoration has its own source and does not overwrite 
   assert.equal(f.sections[0].amenities.cafe.available,true);
   assert.equal(f.sections[0].amenities.cafe.source.url,url);
   assert.equal(f.sections[0].amenities.cafe.source.checkedAt,"2027-01-01T06:30:50.000Z");
-  assert.deepEqual(f.sections[1],outdoor);
+  const outdoorGym=f.sections[1].amenities.gym;
+  assert.equal(outdoorGym.available,false);
+  assert.deepEqual(outdoorGym.source,{url:outdoor.website,checkedAt:"2027-01-01T22:12:35Z"});
+  assert.equal(outdoorGym.validTo,"2027-05-31");
+  assert.match(outdoorGym.guidance,/inomhusanläggningens övre våning/u);
+  assert.deepEqual(f.sections[1],{...outdoor,amenities:{...outdoor.amenities,gym:outdoorGym}});
   const independent={available:false,source:{url:"https://www.djupadalsbadet.se/aktuell-stangning",checkedAt:later}};
   f.sections[0].amenities.cafe=independent;
   await run();assert.deepEqual(f.sections[0].amenities.cafe,independent);
