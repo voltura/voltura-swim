@@ -35,6 +35,15 @@ import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { phoneContacts } from "../src/phone.ts";
 
 // End-of-year review fixture, after the day’s newly observed facts but before local midnight.
+const scopedGym117Urls = {
+  "no-kulturbadet-sandnessjoen.gym": "https://l2.no/prosjekt/sandnessjoen-bad-og-kulturhus",
+  "no-boler-bad.gym": "https://www.ingenia.no/prosjekter/boler-bad",
+  "no-kjenn-folkebad.gym": "https://www.hkark.no/prosjekter/offentlig/kjenn-folkebad",
+  "no-fjellhamar.gym": "https://pob.no/alle-prosjekter/fjellhamar-skole-og-flerbrukshall/",
+  "no-nannestad-svommehall.gym": "https://nordengen.no/referanser/nannestad-svommehall",
+  "no-ulsteinbadet.gym": "https://www.lsa.no/prosjekter/offentlig/ulstein-arena",
+  "no-toyenbadet.gym": "https://www.afgruppen.no/prosjekter/bygg/nye-toyenbadet/"
+};
 const after = "2026-12-31T22:00:00Z";
 const before = "2026-12-01T12:00:00Z";
 // The public catalogue requires a reservation for these day spas. Its
@@ -383,6 +392,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.danishScopedPhysical115ValidTo,section.id==="dk-herfoelge-svoemmehal"?"2027-05-31":"2027-06-30");
           assert.equal(review.until,review.danishScopedPhysical115ValidTo+"T22:00:00Z");
         }
+        if(review.danishScopedPhysical117ValidTo!==undefined){
+          assert.ok(["dk-spektrum-odder-svoemmehal.hotTub","dk-flintholm-svoemmehal.hotTub","dk-frederikssund-svoemmehal.hotTub","dk-ringsted-svoemmeland.hotTub","dk-tilst-skole-svoemmehal.hotTub","dk-dragoer-svoemmehal.hotTub"].includes(name));
+          assert.ok(review.absent.includes(key));
+          assert.equal(review.danishScopedPhysical117ValidTo,"2027-06-30");
+          assert.equal(review.until,"2027-06-30T22:00:00Z");
+        }
         if(review.danishScopedPhysical116ValidTo!==undefined){
           assert.ok(["dk-bellahoej.hotTub","dk-gladsaxe-svoemmehal.hotTub","dk-kildeskovshallen.hotTub","dk-bolbro-svoemmehal.hotTub","dk-hoejme-svoemmehal.hotTub","dk-universitetet-svoemmehal.hotTub","dk-hilleroed-svoemmehal.hotTub"].includes(name));
           assert.ok(review.absent.includes(key));
@@ -450,6 +465,11 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
             assert.equal(review.url,name==="no-jessheimbadet.gym"?"https://vindveggen.no/prosjekter/jessheimbadet":"https://www.lustrabadet.no/fasilitetar");
             assert.equal(review.publicGymValidTo,"2027-06-30");
             assert.equal(review.until,"2027-06-30T22:00:00Z");
+          }else if(Object.hasOwn(scopedGym117Urls,name)){
+            assert.equal(review.url,scopedGym117Urls[name]);
+            assert.equal(review.publicGymValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
+            assert.equal(review.destination.at(-1),name==="no-kjenn-folkebad.gym");
           }else if(name==="no-tropicana-badeland.gym"){
             assert.equal(review.url,"https://pers.no/aktiviteter/");
             assert.equal(review.publicGymValidTo,"2027-06-30");
@@ -573,6 +593,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(review.danishScopedPhysical114ValidTo&&{validTo:review.danishScopedPhysical114ValidTo}),
           ...(review.danishScopedPhysical115ValidTo&&{validTo:review.danishScopedPhysical115ValidTo}),
           ...(review.danishScopedPhysical116ValidTo&&{validTo:review.danishScopedPhysical116ValidTo}),
+          ...(review.danishScopedPhysical117ValidTo&&{validTo:review.danishScopedPhysical117ValidTo}),
           ...(review.danishScopedPhysical110ValidTo&&{validTo:"2027-06-30"}),
           ...(review.sofiebadetScopeValidTo&&{validTo:"2027-06-30"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),
@@ -586,7 +607,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(name==="no-kongsbadet.gym" && {validTo:"2027-06-30"}),
           ...(name==="no-oppdal-kulturhus-badeanlegg.gym" && {validTo:"2027-06-30"}),
           ...(["no-vossabadet.gym","no-fron-badeland.gym","no-kvinabadet.gym"].includes(name) && {validTo:"2027-06-30"}),
-          ...(["no-norefjell-velvaere-spa.gym","no-tropicana-badeland.gym","no-meretes-garden-badehus.gym","no-ortun.gym","no-jessheimbadet.gym","no-lustrabadet.gym"].includes(name) && {validTo:"2027-06-30"}),
+          ...(["no-norefjell-velvaere-spa.gym","no-tropicana-badeland.gym","no-meretes-garden-badehus.gym","no-ortun.gym","no-jessheimbadet.gym","no-lustrabadet.gym","no-kulturbadet-sandnessjoen.gym","no-boler-bad.gym","no-kjenn-folkebad.gym","no-fjellhamar.gym","no-nannestad-svommehall.gym","no-ulsteinbadet.gym","no-toyenbadet.gym"].includes(name) && {validTo:"2027-06-30"}),
           ...(review.amenityGuidance?.[key] && {guidance:review.amenityGuidance[key]}),
         }, name);
         section.amenities[key].available = !section.amenities[key].available;

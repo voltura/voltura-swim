@@ -20,7 +20,6 @@ export const icelandLateOperatorFacts=[
     sectionId:"is-sundlaugin-stokkseyri",destination:["Sundlaugin Stokkseyri","","8200","Sundlaugin Stokkseyri","Stjörnusteinum 1a, 825 Stokkseyri","outdoor",false],
     url:"https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundlaug-stokkseyrar",
     digest:"e1a2d784d14ef298509a3979242b8030c95aa07167347f22fffe833345b444ab",
-    amenities:{cafe:"sundlaugargestir geta átt von á því að fá heitt kaffi eða djús í pottinn"},
     visitLinkTitle:"Drykkir fyrir sundlaugargesti",visitProof:"fá heitt kaffi eða djús í pottinn",
   },{
     sectionId:"is-bakkaflot",destination:["Sundlaugin á Bakkaflöt","Ferðaþjónustan Bakkaflöt","5716","Sundlaugin á Bakkaflöt","Bakkaflöt, 560 Varmahlíð","outdoor",false],

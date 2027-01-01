@@ -13,14 +13,6 @@ export const icelandCurrentVisitorAccess = [
     amenityGuidance: {relaxArea: "Sólbaðssvæði við stóru vaðlaugina samkvæmt upplýsingum Markaðsstofu Norðurlands."},
   },
   {
-    sectionId: "is-sundlaugin-stokkseyri",
-    destination: ["Sundlaugin Stokkseyri","","8200","Sundlaugin Stokkseyri","Stjörnusteinum 1a, 825 Stokkseyri","outdoor",false],
-    url: "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundlaug-stokkseyrar",
-    checkedAt, digest: "e1a2d784d14ef298509a3979242b8030c95aa07167347f22fffe833345b444ab",
-    amenities: {cafe: "fá heitt kaffi eða djús í pottinn"},
-    amenityGuidance: {cafe: refreshment},
-  },
-  {
     sectionId: "is-hrunalaug",
     destination: ["Hrunalaug","Hrunalaug","8710","Hrunalaug","Ás, Hrunamannahreppur, 845 Flúðir","outdoor",false],
     url: "https://hrunalaug.is/",

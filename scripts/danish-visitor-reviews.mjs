@@ -4,6 +4,7 @@ import {danishScopedPhysical113Reviews} from "./danish-scoped-physical113.mjs";
 import {danishScopedPhysical114Reviews} from "./danish-scoped-physical114.mjs";
 import {danishScopedPhysical115Reviews} from "./danish-scoped-physical115.mjs";
 import {danishScopedPhysical116Reviews} from "./danish-scoped-physical116.mjs";
+import {danishScopedPhysical117Reviews} from "./danish-scoped-physical117.mjs";
 import {danishScopedPhysical110Reviews} from "./danish-scoped-physical110.mjs";
 import {sofiebadetScopeReview} from "./danish-sofiebadet-scope.mjs";
 import {naestvedPublicGymUrl,naestvedPublicGymDigest,naestvedPublicGymProof} from "./danish-naestved-public-gym.mjs";
@@ -36,6 +37,7 @@ export const danishVisitorReviews = [
   ...danishScopedPhysical114Reviews,
   ...danishScopedPhysical115Reviews,
   ...danishScopedPhysical116Reviews,
+  ...danishScopedPhysical117Reviews,
   ...danishScopedPhysical110Reviews,
   sofiebadetScopeReview,
   {

@@ -15,7 +15,7 @@ const hotIds=["no-stavanger-svommehall","no-fjord-line-hallen"],gymIds=["no-jess
 const hot=hotIds.map(id=>norwegianOrdinaryPoolReviews.find(r=>r.sectionId===id));
 const gym=gymIds.map(id=>norwegianVisitorReviews.find(r=>r.sectionId===id&&r.publicGymValidTo));
 const forde=norwegianPoolReviews.find(r=>r.fordehusetNamedExpansion116);
-const before="2027-01-01T19:07:50.000Z",at="2027-01-01T20:00:00.000Z";
+const before="2027-01-01T19:07:50.000Z",at="2027-01-01T19:18:00.000Z";
 const target=(c,id)=>c.facilities.find(f=>f.id===id).sections[0],source=r=>({url:r.url,checkedAt:r.checkedAt});
 function expected(r,key){return {available:false,source:source(r),validTo:"2027-06-30",guidance:r.amenityGuidance[key]};}
 async function verify(c){

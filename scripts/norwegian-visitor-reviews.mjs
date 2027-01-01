@@ -1,3 +1,4 @@
+import {norwegianPublicGym117Reviews} from "./norwegian-public-gym-117.mjs";
 import {norwegianOperationalNotices111,norwegianOperationalNotices113} from "./norwegian-2027-operational-notices.mjs";
 import {norwegianStandaloneSaunaReviews} from "./norwegian-standalone-sauna-inventory.mjs";
 import {norwegianOrdinaryPoolReviews} from "./norwegian-ordinary-pool-inventory.mjs";
@@ -11,6 +12,7 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  ...norwegianPublicGym117Reviews,
   // Current operator entire aquatic/service offer (native 19:13:31.407Z
   // 228109f61d32dee750f495f40f27b99cba5a3ad4f43c32d664bfc30a6a3f4343)
   // and completed architect full constructed scope separately enumerate

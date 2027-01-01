@@ -1,3 +1,5 @@
+import geography from "../data/sweden-geography.json" with { type: "json" };
+import { collectOutdoorSiteAccess } from "./swedish-outdoor-site-access.mjs";
 import { collectSharedBuildingCafe } from "./swedish-shared-building-cafes.mjs";
 import { collectPublicVisitorGuidance } from "./swedish-public-visitor-guidance.mjs";
 import { collectTinnerbacksbadetVisitorRules } from "./tinnerbacksbadet-visitor-rules.mjs";
@@ -2057,6 +2059,16 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           officialLinks: access ? [access] : sitemap ? [] : prior?.sections[0].visit?.links ?? [],
           skipAccessible: reviewedAccess || venue.id === "svedenbadet",
         });
+        // Simstadion belongs to the Medley importer, not the registered-venue
+        // collector. Reuse its already read pool article; an unavailable article
+        // must not cause another request. The municipality code is assigned to
+        // the actual catalogue later by import.mjs from this same geography.
+        if (venue.id === "simstadion" && venue.url === medley + "/simstadion/") {
+          const municipalityCode = geography.municipalities.find(([, name]) => name === updated.municipality)?.[0];
+          const scoped = await collectOutdoorSiteAccess({ ...updated, municipalityCode }, prior?.sections[0], stamp,
+            url => url === factsUrl ? facts ?? Promise.reject(new Error("Medley pool article unavailable")) : fetchOfficial(url), trySource);
+          return { ...updated, sections: scoped.sections };
+        }
         return updated;
       });
       return result ?? prior;

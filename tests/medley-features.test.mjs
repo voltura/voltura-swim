@@ -712,3 +712,73 @@ test("Simstadion fixed tower is distinguished from a springboard and remains exa
   assert.equal(parse(page("Hopptorn & trampolin","",v.url,"Annan anläggning"))?.available, undefined);
   assert.equal(parse(page("Hopptorn & trampolin"), {...v, environment:"indoor"})?.available, undefined);
 });
+
+
+test("Simstadion exact Medley importer publishes the outdoor rest deck with shared municipality identity and no second owner read", async () => {
+  const root = "https://www.medley.se/simstadion/", facts = root + "bad/", dmo = "https://visitvarberg.se/uppleva/simstadion";
+  const time = "2027-01-01T20:30:00Z";
+  const text = "Stort soldäck och stora grönområden så här finns det gott om plats att solbada, fika eller läsa.";
+  const page = (url, title, heading, body) => `<head><title>${title}</title><link rel="canonical" href="${url}"></head><main><h1>${heading}</h1><p>${body}</p></main>`;
+  const fixtureIds = Array.from({length: 12}, (_, i) => "fixture-" + i);
+  const other = "https://www.medley.se/solna-simhall/";
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + [...fixtureIds, "solna-simhall"].map(id =>
+    `<a href="/${id}/">${id === "solna-simhall" ? "Solna simhall" : id}</a>`).join("") + '</div><div class="region"><h4>Varberg</h4><a href="/simstadion/">Simstadion</a></div>';
+  const swimWeek = '<table><tbody><tr><td>Simhall</td>' + '<td>10:00–18:00</td>'.repeat(7) + '</tr></tbody></table>';
+  const refresh = async ({valid = true, address = "Strandgatan 23", transport = false, previous, stamp = time} = {}) => {
+    const reads = [];
+    const result = await importMedley(async url => {
+      reads.push(url);
+      if (url.endsWith("/vara-anlaggningar/")) return directory;
+      if (url === root) return site([], root).replace("Gatan 1", address);
+      if (url === root + "oppettider/") return swimWeek;
+      if (url === other + "oppettider/") return week;
+      if (url === other) return site([], other);
+      if (url === facts) {
+        if (transport) throw new Error("Owner article unavailable");
+        return page(facts, "Bad i Simstadion – Medley", "Bad & upplevelser i Varberg", text);
+      }
+      if (url === dmo) return page(dmo, "Simstadion | Visit Varberg", "Simstadion", valid ? text : "Stort grönområde.");
+      throw new Error("Unavailable synthetic fixture");
+    }, async (url, run) => {
+      if (url.includes("/fixture-")) return undefined;
+      try { return await run(); } catch { return undefined; }
+    }, previous, stamp, stamp.slice(0, 10));
+    return { venues: result.venues, reads };
+  };
+  const clean = await refresh({valid: false}), added = await refresh();
+  const before = clean.venues.find(f => f.id === "medley-simstadion"), after = added.venues.find(f => f.id === "medley-simstadion");
+  assert.ok(before && after);
+  const section = after.sections[0];
+  assert.deepEqual({id: section.id, name: section.name, address: section.address, website: section.website, environment: section.environment,
+    municipality: after.municipality, operator: after.operator},
+  {id: "medley-simstadion", name: "Simstadion", address: "Strandgatan 23", website: root, environment: "outdoor", municipality: "Varberg", operator: "Medley"});
+  assert.equal(after.municipalityCode, undefined, "normal catalogue geography assignment remains later");
+  assert.equal(before.sections[0].amenities.relaxArea?.available, undefined);
+  assert.equal(section.amenities.relaxArea.available, true);
+  assert.deepEqual(section.amenities.relaxArea.source, {url: facts, checkedAt: time});
+  assert.equal(section.amenities.relaxArea.validTo, "2027-06-30");
+  assert.match(section.amenities.relaxArea.guidance, /soldäck/u);
+  assert.ok(section.visit.notes.includes(section.amenities.relaxArea.guidance));
+  assert.ok(section.visit.links.some(l => l.url === dmo));
+  assert.equal(added.reads.filter(url => url === facts).length, clean.reads.filter(url => url === facts).length);
+  assert.equal(added.reads.filter(url => url === dmo).length, 1);
+  assert.ok(added.venues.some(f => f.id === "medley-solna-simhall"));
+  assert.deepEqual(added.venues.filter(f => f.id !== after.id), clean.venues.filter(f => f.id !== before.id));
+  const stripped = structuredClone(after);
+  delete stripped.sections[0].amenities.relaxArea;
+  stripped.sections[0].visit = before.sections[0].visit;
+  assert.deepEqual(stripped, before);
+  const wrong = await refresh({address: "Strandgatan 24"});
+  assert.equal(wrong.venues.find(f => f.id === after.id).sections[0].amenities.relaxArea?.available, undefined);
+  assert.equal(wrong.reads.filter(url => url === dmo).length, 0);
+  const later = "2027-01-03T20:30:00Z";
+  const outage = await refresh({transport: true, previous: {facilities: added.venues}, stamp: later});
+  assert.deepEqual(outage.venues.find(f => f.id === after.id).sections[0].amenities.relaxArea, section.amenities.relaxArea);
+  const contradicted = await refresh({valid: false, previous: {facilities: added.venues}, stamp: later});
+  assert.equal(contradicted.venues.find(f => f.id === after.id).sections[0].amenities.relaxArea?.available ?? null, null);
+  const independent = structuredClone(added.venues);
+  independent.find(f => f.id === after.id).sections[0].amenities.relaxArea = {available: false, source: {url: root, checkedAt: time}};
+  const retained = await refresh({previous: {facilities: independent}, stamp: later});
+  assert.deepEqual(retained.venues.find(f => f.id === after.id).sections[0].amenities.relaxArea, {available: false, source: {url: root, checkedAt: time}});
+  assert.equal(retained.reads.filter(url => url === dmo).length, 0);
+});
