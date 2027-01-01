@@ -12,7 +12,9 @@ import {documentedAmenity} from "../src/model.ts";
 const ids=["no-stinta-svommehall","no-undarheim-svommehall"];
 const rules=ids.map(id=>norwegianOrdinaryPoolReviews.find(r=>r.sectionId===id));
 const tariff=norwegianTicketReviews.find(r=>r.sectionId==="no-kragero-resort-spa");
-const before="2027-01-01T18:52:30.000Z",at="2027-01-01T19:30:00.000Z";
+// Historical 115 scope after its latest verified source but before the
+// independent 116 observations. Current actual115/116 replay is separate.
+const before="2027-01-01T18:52:30.000Z",at="2027-01-01T19:07:50.000Z";
 const target=(c,id)=>c.facilities.find(f=>f.id===id).sections[0];
 function source(r){return {url:r.url,checkedAt:r.checkedAt};}
 async function verify(c){

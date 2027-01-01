@@ -1678,6 +1678,18 @@ export const norwegianPoolReviews = [
     checkedAt:"2027-01-01T13:48:38.420Z",digest:"61a30e09f2a0e0f414b541127970ecd08ee7339e97fa2ce8da7053dd25f933ba",pdfPage:1,
     pools:[{name:"Hovedbasseng",kind:"lap",length:25,temperatureApproximate:27,
       proof:"Bassenget har kloret ferskvann og temperatur på ca. 27 grader. 25 meters lengde, 6 baner,"}]},
+  // Current independent whole venue describes existing main + separate
+  // diving and children's basins (native 19:12:53.155Z). The municipal
+  // adopted existing-scope inventory already verified 2026-12-31
+  // explicitly says 25x12.5 + stupebasseng + opplærings/plaskebasseng.
+  // Current operator and municipal work status confirm same existing
+  // venue; planned future project is separate. Only add the two names.
+  {sectionId:"no-fordehuset-svommehall",website:"https://fordehuset.no/symjehallen",
+    destination:["Førdehuset svømmehall","Førdehuset svømmehall","4647","Førdehuset svømmehall","Angedalsvegen 5","indoor",false],
+    url:"https://www.idrettsarena.no/33-fylke/vestland/288-fordehuset.html",checkedAt:"2027-01-01T19:12:54.500Z",
+    digest:"17258c1f669738d9327b442807faca8ed41975cb114348715acf885361f3e61c",fordehusetNamedExpansion116:true,
+    pools:[{name:"Stupebasseng",kind:"diving",add:true,proof:"svømmehall med 25-meters basseng, stupebasseng, barnebasseng og badstue."},
+      {name:"Barnebasseng",kind:"leisure",add:true,proof:"svømmehall med 25-meters basseng, stupebasseng, barnebasseng og badstue."}]},
   // The June2026 invitation is for the currently existing Førdehuset
   // basin, not a future proposed second competition pool.
   {sectionId:"no-fordehuset-svommehall",website:"https://fordehuset.no/symjehallen",

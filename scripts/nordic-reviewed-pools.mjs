@@ -335,7 +335,31 @@ function recordFroyaTherapyExpansion(section,review,source){
   section.pools.push({name:"Terapibasseng",kind:"leisure"});return true;
 }
 
+// Exactly two existing named basins; keep the already independently
+// measured main basin and 2026 federation nominal observation untouched.
+// Do not fill missing quantities, dimensions, temperatures, or transfer
+// the planned future competition pool, and do not re-stamp measurements.
+function recordFordeNamedExpansion116(section,review,source){
+  const url="https://www.idrettsarena.no/33-fylke/vestland/288-fordehuset.html",current=section.sources.poolMeasurements;
+  const proof="svømmehall med 25-meters basseng, stupebasseng, barnebasseng og badstue.";
+  if(section.id!=="no-fordehuset-svommehall"||section.name!=="Førdehuset svømmehall"||
+    section.website!=="https://fordehuset.no/symjehallen"||section.address!=="Angedalsvegen 5"||
+    section.environment!=="indoor"||section.reservationOnly||review.url!==url||source.url!==url||
+    review.digest!=="17258c1f669738d9327b442807faca8ed41975cb114348715acf885361f3e61c"||
+    !isDeepStrictEqual(review.pools,[{name:"Stupebasseng",kind:"diving",add:true,proof},{name:"Barnebasseng",kind:"leisure",add:true,proof}])||
+    section.poolCount!==undefined||current?.url!=="https://www.sunnfjord.kommune.no/_f/p1/i6f9a0d13-bb66-42dc-b99f-76cc912e0fb6/okonomiplan-2021-2024-ajourfort-i-samsvar-med-kommunestyrevedtak.pdf"||
+    !(Date.parse(current.checkedAt)>=Date.parse("2026-12-31T13:15:01.216Z"))||!(Date.parse(current.checkedAt)<=Date.parse(source.checkedAt))||
+    !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||section.pools?.length!==1)return false;
+  const main=section.pools[0],temp=main.temperatureSource;
+  const exact={name:"Svømmebasseng",length:25,kind:"lap",width:12.5};
+  if(!isDeepStrictEqual(main,exact)&&!(temp?.url==="https://www.medley.no/dokumenter/innbydelser/2026/Juni/20260606FOrdeILSymjingMinisprintenI.pdf"&&
+    Date.parse(temp.checkedAt)>=Date.parse("2027-01-01T13:49:16.410Z")&&Date.parse(temp.checkedAt)<=Date.parse(source.checkedAt)&&
+    isDeepStrictEqual(main,{...exact,temperatureApproximate:27,temperatureSource:temp})))return false;
+  section.pools.push({name:"Stupebasseng",kind:"diving"},{name:"Barnebasseng",kind:"leisure"});return true;
+}
+
 export function recordNordicPoolReview(section, review, source, rechecked = false) {
+  if(review.fordehusetNamedExpansion116)return recordFordeNamedExpansion116(section,review,source);
   if(review.kvinnheradNamedTeaching===true)return recordKvinnheradNamedPool(section,review,source);
   if(review.geometryOelgodPermit)return recordOelgodPermit(section,review,source,rechecked);
   const oelgodTemperature=recordOelgodTemperatureReview(section,review,source,rechecked);

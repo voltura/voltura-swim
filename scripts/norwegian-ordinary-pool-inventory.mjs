@@ -17,6 +17,34 @@ const austevoll="https://www.austevollbadet.no/";
 const austratt="https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall";
 const rows=[
   ...kvinnheradAbsenceRows,
+  // Current municipal whole Stavanger pool inventory native
+  // 19:07:54.953Z 3ee3ab281ff5ae2d71ace830e7fd5c07d272a6bc50d72d2d9c57d9004f630938
+  // and 2026 completed whole-building rehab case both enumerate the
+  // same main 25m, child and small plaskebasseng, dry rooms separately.
+  // Leave the already measured child, infants and warm water intact.
+  {sectionId:"no-stavanger-svommehall",website:"https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/stavanger-svommehall2/",
+    destination:["Stavanger svømmehall","Stavanger kommune","1103","Stavanger svømmehall","Lars Hertervigs gate 4, 4005 Stavanger","indoor",false],
+    url:"https://www.godeidrettsanlegg.no/forbildeanlegg/stavanger-svommehall",
+    checkedAt:"2027-01-01T19:07:55.217Z",digest:"6c1db8a55205bb3fb7104159777c92566b000560c0334ae1aef0a59b69df060d",
+    proof:"Barnebasseng med dybde fra 80 cm –1 meter, med temperatur på 32-34 grader. Små plaskebasseng. Badstuer.",
+    basinSource:"https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/stavanger-svommehall2/",
+    basins:[["Hovedbasseng","lap",25,[28,28]],["Barnebasseng","leisure",undefined,[32,34]],["Plaskebasseng","leisure",undefined,undefined,"unknown"]],
+    guidance:"Stavanger kommune og den ferdig rehabiliterte hallen beskriver et ordinært 25-metersbasseng, barnebasseng, små plaskebasseng og badstuer. Eget varmt boblekar eller boblebasseng utover disse er ikke del av det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift av bassengene. Ny kontroll senest 30. juni 2027."},
+  // Current 2026 engineering whole-building case prepared with owner
+  // corroboration. The independent main contractor's 2024 in-use
+  // completed scope native19:08:49.250Z 32fd47ae7206edb4281e8c6ac8f58a51d596b81b7ec96b67da872686e5439301
+  // https://espelandas.no/forste-svommetak-tatt-pa-lagard/ confirms
+  // two conventional pools; current regional public DMO exact same pair
+  // native19:08:49.593Z 53791d9548b5f628f8c368db76c6c5a22b4c5c20ed4c39efa9cf144db0a640f7
+  // and operator municipal current19:08:49.731Z exact named facility.
+  {sectionId:"no-fjord-line-hallen",website:"https://www.eigersund.kommune.no/organisasjon/tekniske-tjenester/svommehaller",
+    destination:["Fjord Line-hallen","Eigersund kommune","1101","Fjord Line-hallen","Sjukehusveien 26, 4373 Egersund","indoor",false],
+    url:"https://www.godeidrettsanlegg.no/forbildeanlegg/fjordline-hallen",
+    checkedAt:"2027-01-01T19:08:49.731Z",digest:"000eb06fcbd45f1686b2a7ad1a86e1a18dc0d55eb5a690e98744d816fa2c1bea",
+    proof:"Konkurransebasseng 25 × 21 meter med 8 baner Opplæringsbasseng 12,5 × 9,5 meter med hev- og senkbar bunn",
+    basinSource:"https://www.godeidrettsanlegg.no/forbildeanlegg/fjordline-hallen",
+    basins:[["Konkurransebasseng","lap",25,undefined,"unknown"],["Opplæringsbasseng","teaching",12.5,undefined,"unknown"]],
+    guidance:"Fjord Line-hallen har et 25-meters konkurransebasseng og et separat opplæringsbasseng med hev- og senkbar bunn. Hovedentreprenørens ferdigstilte anlegg, den fullstendige anleggsbeskrivelsen og dagens reiselivsopplysninger bekrefter dette. Eget varmt boblekar eller boblebasseng er ikke en del av det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
   // Current municipality ordinary public Stinta single 25m and sauna
   // explicitly distinct from Bjorbekktunet warm rehabilitation and local
   // rentals: native current 18:58:59.484Z c0f232452c7755f3c0d2bc4efcf289ce679ccffd1bd6262114fd2cf773d186a0,
@@ -753,13 +781,15 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
   const kongsten=pin?.sectionId==="no-kongstenbadet";
   const moheia=pin?.sectionId==="no-moheia-bad";
   const exactSingle=["no-agotnes","no-andalsnes-svommehall","no-drag-svommebasseng","no-bykle-samfunnshus-symjehall","no-sor-odal-svommehall","no-tynset-svommehall","no-sor-aurdal-folkebad","no-snasa-svommebasseng","no-stemmemyren-svommehall"].includes(pin?.sectionId);
+  const stavanger=pin?.sectionId==="no-stavanger-svommehall";
+  const fjordline=pin?.sectionId==="no-fjord-line-hallen";
   const stinta=pin?.sectionId==="no-stinta-svommehall";
   const undarheim=pin?.sectionId==="no-undarheim-svommehall";
   const rorvik=pin?.sectionId==="no-rorvikhallen";
   const rakkestad=pin?.sectionId==="no-rakkestad-folkebad";
   const sunndal=pin?.sectionId==="no-sunndal-svommehall";
   const stord=pin?.sectionId==="no-stord-svommehall";
-  const currentReceipt=fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord||rakkestad||undarheim;
+  const currentReceipt=fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord||rakkestad||undarheim||stavanger||fjordline;
   const validReceipt=(receipt,url)=>receipt?.url===url&&Number.isFinite(Date.parse(receipt.checkedAt))&&
     Date.parse(receipt.checkedAt)<=Date.parse(evaluatedAt);
   const hokksundLap=section.pools?.[0],hokksundFacts=section.sources?.facts;
@@ -813,7 +843,17 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
     // Kolvereid's exact complete two named conventional basins have no
     // stated nominal temperature either. Allow only these exact missing
     // observations, never a generic unknown-temperature exception.
-    if(stinta||undarheim){
+    if(stavanger){
+      if(name==="Plaskebasseng"){
+        if(field!=="unknown"||!isDeepStrictEqual(pool,{name,kind}))return false;
+      }else if(!isDeepStrictEqual(pool,{name,kind,...(length!==undefined?{length}:{}),temperature:temp,temperatureSource:pool.temperatureSource})||
+        !validReceipt(pool.temperatureSource,pin.basinSource))return false;
+    }else if(fjordline){
+      const shape={name,kind,length,width:name==="Konkurransebasseng"?21:9.5,
+        ...(name==="Konkurransebasseng"?{lanes:8,lanesSource:pool.lanesSource}:{})};
+      if(field!=="unknown"||!isDeepStrictEqual(pool,shape)||
+        name==="Konkurransebasseng"&&!validReceipt(pool.lanesSource,pin.basinSource))return false;
+    }else if(stinta||undarheim){
       if(field!=="unknown"||!isDeepStrictEqual(pool,pin.exactSinglePool))return false;
     }else if(exactSingle){
       // These five exact currently verified sole conventional pools have

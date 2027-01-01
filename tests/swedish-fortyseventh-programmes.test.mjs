@@ -1,0 +1,28 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
+import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
+import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
+test("Båstad private organizer yoga is exact named site, limited evidence and no general access claims",async()=>{
+ const [review]=swedishAmenityReviews.filter(r=>r.sectionId==="bastad-kallbadhuset"&&r.key==="classes");
+ assert.ok(review);
+ assert.match(review.guidance,/slutsålt/);
+ assert.match(review.guidance,/inte ordinarie drop-in/);
+ const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+ const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null},sauna:{available:true}},pools:[{name:"pool"}],admission:[],hours:[]};
+ const sibling={...structuredClone(section),id:"other",amenities:{classes:{available:null}}};
+ const facility={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+ const {pages,refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+ const at="2027-01-01T20:00:00.000Z",read=async(_key,fn)=>{try{return await fn()}catch{return undefined}};
+ assert.equal(pages(facility,section,"2027-01-01").length,1);
+ assert.deepEqual(pages(facility,{...section,address:"changed"},"2027-01-01"),[]);
+ assert.deepEqual(pages(facility,sibling,"2027-01-01"),[]);
+ await refreshSweden([facility],new Map(),assert.fail,read,at,"2027-01-01");
+ assert.deepEqual(section.amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:"2027-06-30",guidance:review.guidance});
+ assert.deepEqual(section.amenities.sauna,{available:true}); assert.deepEqual(section.admission,[]);assert.deepEqual(section.hours,[]);assert.deepEqual(section.pools,[{name:"pool"}]);
+ assert.deepEqual(sibling.amenities.classes,{available:null});
+ await refreshSweden([facility],new Map(),assert.fail,read,"2027-07-01T00:00:00Z","2027-07-01");assert.deepEqual(section.amenities.classes,{available:null});
+ section.amenities.classes={available:false,source:{url:"https://example.test/independent",checkedAt:at}};
+ await refreshSweden([facility],new Map(),assert.fail,read,at,"2027-01-01");
+ assert.deepEqual(section.amenities.classes,{available:false,source:{url:"https://example.test/independent",checkedAt:at}});
+});

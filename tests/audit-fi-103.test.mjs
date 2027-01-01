@@ -422,6 +422,14 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
             validTo:"2027-04-30",note:independent.amenityNotes[key],guidance:independent.amenityNotes[key]});
           historical.amenities[key]=structuredClone(pierBefore.amenities[key]);
         }
+        const cafe=review.entries.find(e=>e.scoped116Amenity&&e.checkedAt==="2027-01-01T19:09:00.000Z");
+        assert.ok(cafe);
+        assert.equal(cafe.url,"https://ekvas.fi/saunat/");
+        assert.equal(cafe.negativeProofThrough,"2027-04-30");
+        assert.deepEqual(cafe.amenities,{cafe:false});
+        assert.deepEqual(section.amenities.cafe,{available:false,source:{url:cafe.url,checkedAt:cafe.checkedAt},
+          validTo:"2027-04-30",note:cafe.amenityNotes.cafe,guidance:cafe.amenityNotes.cafe});
+        historical.amenities.cafe=structuredClone(pierBefore.amenities.cafe);
         assert.deepEqual({...historical,visit:pierBefore.visit}, pierBefore);
       }
       if (entry.retireNotes && !entry.priorVisitDate) {

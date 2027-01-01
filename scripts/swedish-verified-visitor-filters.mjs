@@ -1,6 +1,7 @@
 import { collectOutdoorSiteAccess } from "./swedish-outdoor-site-access.mjs";
 import { collectSibbarpAccess } from "./swedish-sibbarp-access.mjs";
 import { collectColdBathRelax } from "./swedish-coldbath-relax.mjs";
+import { collectLysekilCafeScope } from "./swedish-lysekil-cafe-scope.mjs";
 import { collectSpaRefreshmentScope } from "./swedish-spa-refreshment-scope.mjs";
 import { collectFagerstaOutdoorGym } from "./swedish-fagersta-outdoor-gym.mjs";
 import { collectSundstaActivityAccess } from "./swedish-sundsta-activity-access.mjs";
@@ -32,6 +33,7 @@ import { collectLundsbrunnBuildingAccess } from "./swedish-lundsbrunn-building-a
 import { collectBollnasBuildingAccess } from "./swedish-bollnas-building-access.mjs";
 import { collectOrebroFamilyVisitor } from "./swedish-orebro-family-visitor.mjs";
 import { collectSoderkopingVisitor } from "./swedish-soderkoping-visitor.mjs";
+import { collectExactPublicVisitorFacilityNotes } from "./swedish-public-visitor-facility-notes.mjs";
 import { collectOverkalixMainGeometry } from "./swedish-overkalix-main-geometry.mjs";
 import { collectHestravikenDoorAccess } from "./swedish-hestraviken-door-access.mjs";
 import { collectBosonAccess } from "./swedish-boson-access.mjs";
@@ -1170,6 +1172,7 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectOutdoorSiteAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectSibbarpAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectColdBathRelax(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectLysekilCafeScope(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectAskimCompetitionNotice(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectFagerstaOutdoorGym(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectSpaRefreshmentScope(facility, previous, stamp, fetchOfficial, tryOptional);
@@ -1234,6 +1237,7 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectBosonAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectHestravikenDoorAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectSoderkopingVisitor(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectExactPublicVisitorFacilityNotes(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectOrebroFamilyVisitor(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectBollnasBuildingAccess(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectAkerbladsWater(facility, previous, stamp, today, fetchOfficial, tryOptional);

@@ -130,8 +130,6 @@ export const icelandOperatorAmenities = [
     sectionId:"is-hvanndalir-spa",destination:["Hvanndalir Lodge – heilsulind","Hvanndalir Lodge","6250","Hvanndalir Lodge – heilsulind","Aðalgata 14, 625 Ólafsfjörður","mixed",false],
     website:"https://hvanndalir.is/is/",url:"https://hvanndalir.is/",
     checkedAt:"2026-12-31T23:48:18.530Z",digest:"d579e5a31dc79f068cc468902b83b608cdc136180761ad3d069629a58f88aa19",
-    amenities:{cafe:"At our restaurant, we offer a seasonal menu"},
-    amenityGuidance:{cafe:"Veitingastaður hótelsins býður árstíðabundinn matseðil og tekur við borðapöntunum. Veitingar eru ekki staðfestar innan sjálfrar heilsulindarinnar."},
     visitLinkTitle:"Veitingastaður hótelsins og borðapantanir",visitProof:"Table reservations by phone",
   },
   {
@@ -144,9 +142,6 @@ export const icelandOperatorAmenities = [
     sectionId:"is-thingholt-spa",destination:["Þingholt Spa","Center Hotels","0000","Þingholt Spa","Þingholtsstræti 3–5, 101 Reykjavík","indoor",false],
     website:"https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa",url:"https://www.thingholtbar.com/",
     checkedAt:"2026-12-31T23:48:17.758Z",digest:"92cfc2d7d03e74ef12105fa683e518ef11df411c64f35603ae1b5166d66af2c7",
-    unknownPrior:{cafe:{url:"https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa",checkedAt:"2026-12-08T00:00:00.000Z"}},
-    amenities:{cafe:"Our tasty bites on our bar snack menu are the perfect companion to our drinks"},
-    amenityGuidance:{cafe:"Þingholt Lounge & Bar er innan sama hótels og býður drykki og léttar veitingar; sérstakt kaffihús innan heilsulindarinnar er ekki staðfest."},
     visitLinkTitle:"Þingholt Lounge & Bar",visitProof:"within the luxurious Þingholt by Center Hotels",
   },
   {
@@ -154,13 +149,6 @@ export const icelandOperatorAmenities = [
     website:"https://skalakot.is/spa/",url:"https://skalakot.is/restaurant/",
     checkedAt:"2026-12-31T23:48:28.678Z",digest:"0f4dea1dab8ee68860d27317bc44aff08dd56835878c840896105b7e207bcc88",
     visitLinkTitle:"Veitingastaður Skálakots",visitProof:"Lunch Menu Dinner Menu",
-  },
-  {
-    sectionId:"is-sundlaugin-skagastrond",destination:["Sundlaugin Skagaströnd","","5609","Sundlaugin Skagaströnd","Einbúastíg 2, 545 Skagaströnd","outdoor",false],
-    website:"https://www.skagastrond.is/is/thjonusta/sundlaug",url:"https://www.skagastrond.is/is/thjonusta/sundlaug",
-    checkedAt:"2026-12-31T23:47:15.307Z",digest:"05ff1d16d977b5deee4b66e07c785ac10bf69449eca67dadbb407840c2a1adb7",
-    amenities:{cafe:"Landsfræg er orðin sú hefð að gestum í heita pottinum er færður kaffisopi."},
-    amenityGuidance:{cafe:"Sveitarfélagið lýsir hefð fyrir kaffiveitingum í heita pottinum; sérstakt kaffihús er ekki staðfest."},
   },
   // Direct operator restrictions and the municipal sauna notice. These
   // are scoped facts, not permission to extend hours, replace tariffs or
@@ -556,7 +544,7 @@ export const icelandOperatorAmenities = [
     absent: ["babysim"],
   },
   // Operator travel-professional link to current 2027 guest wellness menu; private yoga, not general classes.
-  {"sectionId":"is-blue-lagoon-retreat-spa","facilityId":"is-blue-lagoon","destination":["Bláa Lónið","","2300","Retreat Spa","Norðurljósavegur 11, 240 Grindavík","mixed",true],"website":"https://www.bluelagoon.com/day-visit/retreat-spa","url":"https://www.datocms-assets.com/213834/1795005962-bkl-a4-spawellnessmenu-vef-0926-v2.pdf","checkedAt":"2027-01-01T01:18:55.586Z","digest":"876288f22f65371a7476b0b7dbcf7b0e6b63909eba223afc9be5405e3006437a","pdfPage":19,"until":"2028-01-01T00:00:00Z","amenities":{"classes":"Private yoga flow Based on three types of yoga, this private guided session brings balance and harmony to both body and mind."},"amenityGuidance":{"classes":"Einkatímar í jóga eru auglýstir í Retreat Spa verðlista fyrir 2027, 60 mínútur fyrir einn eða tvo gesti; fleiri gestir eftir samkomulagi. Bóka þarf sérstaklega. Ekki staðfest almenn hóptímaáætlun eða innifalið í dagsaðgangi."},"visitLinkTitle":"Retreat Spa 2027 – einkatímar í jóga og vellíðan","visitProof":"Private yoga flow"},
+  {"sectionId":"is-blue-lagoon-retreat-spa","facilityId":"is-blue-lagoon","destination":["Bláa Lónið","","2300","Retreat Spa","Norðurljósavegur 11, 240 Grindavík","mixed",true],"website":"https://www.bluelagoon.com/day-visit/retreat-spa","url":"https://www.datocms-assets.com/213834/1795005962-bkl-a4-spawellnessmenu-vef-0926-v2.pdf","checkedAt":"2027-01-01T01:18:55.586Z","digest":"876288f22f65371a7476b0b7dbcf7b0e6b63909eba223afc9be5405e3006437a","pdfPage":19,"until":"2028-01-01T00:00:00Z","visitLinkTitle":"Retreat Spa 2027 – einkatímar í jóga og vellíðan","visitProof":"Private yoga flow"},
   // Current 2027 guest rate card confirms an included beverage; operator also publishes Spa Restaurant menu.
   {"sectionId":"is-blue-lagoon-retreat-spa","facilityId":"is-blue-lagoon","destination":["Bláa Lónið","","2300","Retreat Spa","Norðurljósavegur 11, 240 Grindavík","mixed",true],"website":"https://www.bluelagoon.com/day-visit/retreat-spa","url":"https://www.datocms-assets.com/213834/1798014816-rt-spa-a4-rate-card-2027-261222-2.pdf","checkedAt":"2027-01-01T01:19:49.777Z","digest":"0e08209412e150eed80fd9fcae028b457331d42abdf6e899b99cbbf22cd1f8e4","pdfPage":1,"until":"2028-01-01T00:00:00Z","amenities":{"cafe":"First drink of your choice"},"amenityGuidance":{"cafe":"Einn drykkur innifalinn í venjulegum dagsaðgangi samkvæmt 2027 verðskrá. Rekstraraðili birtir einnig sérstakan matseðil Spa Restaurant fyrir Retreat Spa gesti; matur keyptur sérstaklega."},"visitLinkTitle":"Retreat Spa – veitingar og innifalinn drykkur 2027","visitProof":"First drink of your choice"},
   {
@@ -723,6 +711,21 @@ export const icelandOperatorAmenities = [
 ];
 
 export const icelandOperatorPools = [
+  // The municipal school describes its actual Selárdalur teaching pool,
+  // dimensions 12.5 × 6 m, currently autumn 2026 school section. Municipal
+  // Dec2026 holiday hours confirm the same existing pool; earlier repair
+  // work was for the bathhouse, postponed, not an inferred basin rebuild.
+  // https://www.vopnafjardarhreppur.is/stjornsysla/utgafa-og-auglysingar/frettir-og-tilkynningar/afgreidslutimar-yfir-jolahatidina-4
+  // 2027-01-01T19:09:06.103Z dc80d908d65298395e2c9f256845b9026bb3ee3cc56992b01f64bc71bfdfcae3.
+  // https://vopnafjardarhreppur.is/stjornsysla/utgafa-og-auglysingar/frettir-og-tilkynningar/framkvaemdum-vid-selarlaug-frestad-um-oakvedinn-tima
+  // 2027-01-01T19:09:06.635Z e62109b1d018a77f8a66270c1179ff622328742a22053f3e8094e4ad983a75c5.
+  {
+    sectionId:"is-selarlaug",destination:["Selárlaug","","7502","Selárlaug","Selárdal, 690 Vopnafirði","outdoor",false],
+    website:"https://www.vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/sundlaug",
+    url:"https://www.vopnaskoli.is/is/skolinn/husnaedi-og-kennsluskipulag",
+    checkedAt:"2027-01-01T19:09:05.755Z",digest:"ebc4e497f396e0b6e1f5c9b3382839cede361aaa4b955a7106970e1b229c5332",
+    inventory:[],pools:[{name:"Sundlaug",add:true,measuredLength:12.5,width:6,proof:"Sundlaugin Selárdal er 12,5x6 m."}],
+  },
   // The current directory confirms the shared range of two ordinary hot tubs, matching the municipal description and current venue inventory. The massage tub is separate.
   {"sectionId":"is-lagafellslaug","destination":["Lágafellslaug","","1604","Lágafellslaug","Lækjarhlíð 1a, 270 Mosfellsbæ","mixed",false],"website":"https://mos.is/mannlif/ithrottir-og-utivist/sundlaugar/","url":"https://laug.is/laug/lagafellslaug","checkedAt":"2027-01-01T02:40:46.185Z","digest":"1255fec5b2fd063faf557c0f3d0dc405e24dc90caac4daeb72efb9af4c9e55e7","inventory":["25 m keppnislaug","Innisundlaug","Barnalaug","Vaðlaug"],"pools":[{"name":"Hefðbundinn heitur pottur 1","kind":"leisure","add":true,"temperatureRangeApproximate":[40,42],"proof":"Á svæðinu eru þrír heitir pottar, þar á meðal tveir með hitastigi 40–42°C og nuddpottur sem er aðeins kaldari"},{"name":"Hefðbundinn heitur pottur 2","kind":"leisure","add":true,"temperatureRangeApproximate":[40,42],"proof":"Á svæðinu eru þrír heitir pottar, þar á meðal tveir með hitastigi 40–42°C og nuddpottur sem er aðeins kaldari"}]},
   ...icelandJanuaryTemperatures,

@@ -4,6 +4,7 @@ import {recordDanishScopedPhysical112} from "./danish-scoped-physical112.mjs";
 import {recordDanishScopedPhysical113} from "./danish-scoped-physical113.mjs";
 import {recordDanishScopedPhysical114} from "./danish-scoped-physical114.mjs";
 import {recordDanishScopedPhysical115} from "./danish-scoped-physical115.mjs";
+import {recordDanishScopedPhysical116} from "./danish-scoped-physical116.mjs";
 import {recordDanishScopedPhysical110} from "./danish-scoped-physical110.mjs";
 import {recordSofiebadetScope} from "./danish-sofiebadet-scope.mjs";
 import {naestvedPublicGymUrl,naestvedPublicGymDigest,naestvedPublicGymProof} from "./danish-naestved-public-gym.mjs";
@@ -51,7 +52,9 @@ import {icelandScopedPhysical109Reviews,recordIcelandScopedPhysical109} from "./
 import {kriaGuidedProgrammeReview,recordKriaGuidedProgramme} from "./iceland-kria-guided-programme.mjs";
 import {icelandScopedPhysical110Reviews,recordIcelandScopedPhysical110} from "./iceland-scoped-physical110.mjs";
 import {icelandScopedPhysical113Reviews,recordIcelandScopedPhysical113} from "./iceland-scoped-physical113.mjs";
+import {icelandScopedCorrections116,recordIcelandScopedCorrection116} from "./iceland-scoped-corrections116.mjs";
 import {icelandRestaurantCafeCorrections115,recordIcelandRestaurantCafeCorrection115} from "./iceland-restaurant-cafe-corrections115.mjs";
+import {icelandDivingScope116Reviews,recordIcelandDivingScope116} from "./iceland-diving-scope116.mjs";
 import {icelandScopedPhysical115Reviews,recordIcelandScopedPhysical115} from "./iceland-scoped-physical115.mjs";
 import {icelandScopedPhysical114Reviews,recordIcelandScopedPhysical114} from "./iceland-scoped-physical114.mjs";
 import { applyNordicTicketReview } from "./nordic-reviewed-tickets.mjs";
@@ -63,7 +66,7 @@ import { norwegianVisitorReviews } from "./norwegian-visitor-reviews.mjs";
 import { icelandVisitorReviews } from "./iceland-visitor-reviews.mjs";
 
 export const nordicVisitorReviews = Map.groupBy([...danishVisitorReviews, ...danishDestinationAmenities, ...norwegianVisitorReviews,
-  ...norwegianSupplementAmenities, ...norwegianJan1AlternateVisitorReviews, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...icelandRestaurantCafeCorrections115, kriaLicensedSaunaReview, ...icelandScopedPhysical109Reviews, ...icelandScopedPhysical110Reviews, ...icelandScopedPhysical113Reviews, ...icelandScopedPhysical114Reviews, ...icelandScopedPhysical115Reviews, kriaGuidedProgrammeReview, byltaAccessReview, vogarAccessReview, olafsfjordurRampReview, ...hellaDrySaunaReviews, fontanaAreaNote, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, snackoVisitorReview, ...icelandCapitalVisitorReviews],
+  ...norwegianSupplementAmenities, ...norwegianJan1AlternateVisitorReviews, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...icelandRestaurantCafeCorrections115, ...icelandScopedCorrections116, kriaLicensedSaunaReview, ...icelandScopedPhysical109Reviews, ...icelandScopedPhysical110Reviews, ...icelandScopedPhysical113Reviews, ...icelandScopedPhysical114Reviews, ...icelandScopedPhysical115Reviews, ...icelandDivingScope116Reviews, kriaGuidedProgrammeReview, byltaAccessReview, vogarAccessReview, olafsfjordurRampReview, ...hellaDrySaunaReviews, fontanaAreaNote, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, snackoVisitorReview, ...icelandCapitalVisitorReviews],
   review => review.sectionId);
 
 // These are individual, dated observations. A timetable refresh cannot
@@ -92,6 +95,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.danishScopedPhysical113ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishScopedPhysical114ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishScopedPhysical115ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
+    if(review.danishScopedPhysical116ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishScopedPhysical110ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.sofiebadetScopeValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.naestvedPublicGym===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
@@ -100,7 +104,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.norwegianStandaloneSaunaValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(review.norwegianOrdinaryPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(["dk-islands-brygge","dk-bogense-soebad","dk-give-friluftsbad","dk-jelling-friluftsbad","dk-vestbad-friluftsbad","dk-svoemmecenter-nordvest","dk-nyborg-svoemme-og-badeland","dk-lyseng-svoemmebad","dk-hilleroed-svoemmehal","dk-koege-svoemmeland","dk-braendesgaardshaven",...aalborgPublicSaunaIds,...aarhusBookingSauna.map(r=>r.id)].includes(review.sectionId)&&review.physicalReviewValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until))) continue;
-    if((review.kriaLicensedSauna||review.kriaGuidedProgramme||review.scopedPhysical109||review.scopedPhysical110||review.scopedPhysical113||review.scopedPhysical114||review.scopedPhysical115)&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
+    if((review.kriaLicensedSauna||review.kriaGuidedProgramme||review.scopedPhysical109||review.scopedPhysical110||review.scopedPhysical113||review.scopedPhysical114||review.scopedPhysical115||review.scopedDiving116)&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     const source = { url: review.url, checkedAt: review.checkedAt };
     if (recordNordicVisitorFacts(section, review, source, false, checkedAt)) changed = true;
   }
@@ -113,6 +117,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   if(review.danishScopedPhysical113ValidTo!==undefined)return recordDanishScopedPhysical113(section,review,source);
   if(review.danishScopedPhysical114ValidTo!==undefined)return recordDanishScopedPhysical114(section,review,source);
   if(review.danishScopedPhysical115ValidTo!==undefined)return recordDanishScopedPhysical115(section,review,source);
+  if(review.danishScopedPhysical116ValidTo!==undefined)return recordDanishScopedPhysical116(section,review,source);
   if(review.danishScopedPhysical110ValidTo!==undefined)return recordDanishScopedPhysical110(section,review,source);
   if(review.sofiebadetScopeValidTo!==undefined)return recordSofiebadetScope(section,review,source);
   if(review.norwegianCoolPoolValidTo!==undefined)return recordNorwegianCoolPoolAbsence(section,review,source);
@@ -123,7 +128,9 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   if(review.scopedPhysical109)return recordIcelandScopedPhysical109(section,review,source);
   if(review.scopedPhysical110)return recordIcelandScopedPhysical110(section,review,source);
   if(review.scopedPhysical113)return recordIcelandScopedPhysical113(section,review,source);
+  if(review.scopedCorrection116)return recordIcelandScopedCorrection116(section,review,source);
   if(review.restaurantCafeCorrection115)return recordIcelandRestaurantCafeCorrection115(section,review,source);
+  if(review.scopedDiving116)return recordIcelandDivingScope116(section,review,source);
   if(review.scopedPhysical115)return recordIcelandScopedPhysical115(section,review,source);
   if(review.scopedPhysical114)return recordIcelandScopedPhysical114(section,review,source);
   if(review.norwegianOrdinaryPoolValidTo!==undefined)return recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluatedAt);
@@ -327,7 +334,19 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         review.url==="https://www.ulveseth.no/prosjekter/ortun-badeanlegg/"&&review.digest==="5ee0ad9c3d25ce10f7217ad1d067b99acd2a8ccccb28dc500e43191d77cb41ff"&&
         proof==="Anlegget har videre to sett med garderober, vaktrom, møterom, badstuer, lagerrom, personalsoner og et stort teknisk rom i kjeller."&&
         publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
-      if(available||key!=="gym"||review.sectionId!==section.id||source.url!==review.url||(!naestvedGym&&!ortunGym&&!meretesGym&&!baerumGym&&!bybadetGym&&!naroysundGym&&!kongsbadetGym&&!oppdalGym&&!vossGym&&!fronGym&&!kvinaGym&&!norefjellSpaGym&&!tropicanaGym)||
+      const jessheimGym=section.id==="no-jessheimbadet"&&section.name==="Jessheimbadet"&&
+        section.website==="https://www.jessheimbadet.no/"&&section.address==="Kanalvegen 100, 2069 Jessheim"&&
+        section.environment==="indoor"&&!section.reservationOnly&&review.url==="https://vindveggen.no/prosjekter/jessheimbadet"&&
+        review.digest==="ba907bacfb3107e345b1def3c4e017da58d3c2bd3c3be5ea47fa00eca659bcb4"&&
+        proof==="I tillegg til funksjoner knyttet til svømmehallen har bygget kontorplasser, forsamlingslokale og møterom."&&
+        publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      const lustraGym=section.id==="no-lustrabadet"&&section.name==="Lustrabadet"&&
+        section.website==="https://www.lustrabadet.no/"&&section.address==="Rådhusvegen 7B, 6868 Gaupne"&&
+        section.environment==="indoor"&&!section.reservationOnly&&review.url==="https://www.lustrabadet.no/fasilitetar"&&
+        review.digest==="844aa95bd5d6b70cc9a20e23c6882a78f70ef88cd3870601481654d632d7d84d"&&
+        proof==="Fasilitetar Velværebasseng Etter ei lang økt med aktivitet er det godt å slappe av litt."&&
+        publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      if(available||key!=="gym"||review.sectionId!==section.id||source.url!==review.url||(!jessheimGym&&!lustraGym&&!naestvedGym&&!ortunGym&&!meretesGym&&!baerumGym&&!bybadetGym&&!naroysundGym&&!kongsbadetGym&&!oppdalGym&&!vossGym&&!fronGym&&!kvinaGym&&!norefjellSpaGym&&!tropicanaGym)||
         !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(review.until))||
         current?.validTo&&current.validTo>publicGymEnd)continue;
     }

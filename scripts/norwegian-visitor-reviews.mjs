@@ -11,6 +11,33 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // Current operator entire aquatic/service offer (native 19:13:31.407Z
+  // 228109f61d32dee750f495f40f27b99cba5a3ad4f43c32d664bfc30a6a3f4343)
+  // and completed architect full constructed scope separately enumerate
+  // offices, assembly and meeting rooms; independently current ordinary
+  // gyms SATS Industrivegen21 and Fresh Fitness Trondheimsvegen85 exact
+  // current distinct addresses. No claim equipment cannot be present.
+  {sectionId:"no-jessheimbadet",website:"https://www.jessheimbadet.no/",
+    destination:["Jessheimbadet","Jessheimbadet","3209","Jessheimbadet","Kanalvegen 100, 2069 Jessheim","indoor",false],
+    url:"https://vindveggen.no/prosjekter/jessheimbadet",checkedAt:"2027-01-01T19:13:34.557Z",digest:"ba907bacfb3107e345b1def3c4e017da58d3c2bd3c3be5ea47fa00eca659bcb4",
+    publicGymValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",absent:["gym"],
+    amenities:{gym:"I tillegg til funksjoner knyttet til svømmehallen har bygget kontorplasser, forsamlingslokale og møterom."},
+    amenityGuidance:{gym:"Jessheimbadet har ikke et eget ordinært offentlig tørrtreningssenter for individuelle badegjester. Den ferdigstilte svømmehallen og operatørens tilbud omfatter basseng, vannaktiviteter og kafé; øvrige lokaler er blant annet kontorer og møterom. SATS Industrivegen 21 og Fresh Fitness Trondheimsvegen 85 har egne treningssentre. Dette sier ikke om fysisk utstyr i private rom eller andre idrettsanlegg. Ny kontroll senest 30. juni 2027."}},
+  // Owner exact complete public bath scope and separate public gym's
+  // current own studio/addresses: bath at Rådhusvegen 7B
+  // 19:15:29.529Z 5b18c709f982eecbf4dd86feabe53b199e5477aacc44970e2fa229badfeb2e9b,
+  // Luster Trening at Øyagata 16 native19:15:29.761Z
+  // 3d24a87c3b21e6af33fd025b4c6cfc431812139c894c2f0a6e1c81c99a25a032,
+  // independent municipality describes the Friskhuset's nearest
+  // neighbour as Lustrabadet. Preserve its separate studio and water
+  // exercise, no claim of physical equipment absence.
+  {sectionId:"no-lustrabadet",website:"https://www.lustrabadet.no/",
+    destination:["Lustrabadet","Lustrabadet","4644","Lustrabadet","Rådhusvegen 7B, 6868 Gaupne","indoor",false],
+    url:"https://www.lustrabadet.no/fasilitetar",checkedAt:"2027-01-01T19:15:45.669Z",digest:"844aa95bd5d6b70cc9a20e23c6882a78f70ef88cd3870601481654d632d7d84d",
+    publicGymValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",absent:["gym"],
+    amenities:{gym:"Fasilitetar Velværebasseng Etter ei lang økt med aktivitet er det godt å slappe av litt."},
+    amenityGuidance:{gym:"Lustrabadet sitt ordinære badeanlegg tilbyr basseng, vassaktivitetar, velvære, badstover, kafé og badebutikk, ikkje eige ordinært offentleg tørrtreningssenter. Luster Trening i Øyagata 16 er eit separat treningssenter ved Friskhuset, ikkje ein del av badet på Rådhusvegen 7B. Dette seier ikkje om fysisk utstyr i private rom eller andre treningstilbod. Ny kontroll seinast 30. juni 2027."}},
+
   ...norwegianOperationalNotices111,
   ...norwegianOperationalNotices113,
   // Ortun is a separate completed aquatic building, not the adjacent

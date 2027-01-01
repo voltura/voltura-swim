@@ -7,6 +7,7 @@ import { applyJessheimLocation, applyDalenLocation, applyOltedalContext, applyFy
 import { allowMariebadAmenityReview } from "./mariebad.mjs";
 import { isSupersededNordicTicket } from "./nordic-reviewed-tickets.mjs";
 import { applyNordicVisitorReview } from "./nordic-reviewed-visitor-facts.mjs";
+import {skipSelarlaugSchoolSeedClass} from "./iceland-scoped-corrections116.mjs";
 import { applyFinnishPlace } from "./finnish-places.mjs";
 import { applyNordicContactReview } from "./nordic-reviewed-contacts.mjs";
 import { fenceKildeskovVisitorReview } from "./kildeskovshallen-visitor-facts.mjs";
@@ -629,6 +630,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     if (candidate.market === seed.market &&
         applyNordicVisitorReview(candidate.market, facility, section, reviewedEntry, checkedAt)) changed = true;
     for (const [key, amenity] of Object.entries(reviewed?.amenities ?? {})) {
+      if(skipSelarlaugSchoolSeedClass(candidate.market,facility,section,reviewedEntry,key,amenity,checkedAt))continue;
       if (candidate.market === "ax" && section.id === "ax-mariebad" &&
           !allowMariebadAmenityReview(alandSite, section, key, amenity, checkedAt)) continue;
       if ((candidate.market === "ax" && section.id === "ax-mariebad" && key === "babysim" ||
