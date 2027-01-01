@@ -161482,7 +161482,651 @@
      "admission":[]
     }
    ]
-  }
+  },
+  {
+   "id":"fi-jollasrannan-sauna-ja-avanto-helsinki",
+   "name":"Hotel Jollasrannan sauna ja avanto",
+   "municipality":"Helsinki",
+   "municipalityCode":"091",
+   "operator":"Hotel Jollasranta",
+   "directory":"https://www.myhelsinki.fi/places/hotel-jollasranta/",
+   "sections":[
+    {
+     "id":"fi-jollasrannan-sauna-ja-avanto-helsinki",
+     "name":"Hotel Jollasrannan sauna ja avanto",
+     "website":"https://www.jollasranta.fi/avantojasauna",
+     "environment":"mixed",
+     "reservationOnly":true,
+     "address":"Matosaarenkuja 5, 00850 Helsinki (rantasauna; vastaanotto Jollaksentie 89)",
+     "location":[
+      60.15940698,
+      25.08548327
+     ],
+     "hours":[
+      {
+       "kind":"swim",
+       "label":"Yleinen sauna ja avanto",
+       "week":[
+        [
+         {
+          "start":900,
+          "end":1260,
+          "restricted":true,
+          "note":"Varaus vaaditaan; naisten vuoro",
+          "publicBookable":true
+         }
+        ],
+        [
+         {
+          "start":900,
+          "end":1260,
+          "restricted":true,
+          "note":"Varaus vaaditaan; naisten vuoro",
+          "publicBookable":true
+         }
+        ],
+        [
+         {
+          "start":900,
+          "end":1260,
+          "restricted":true,
+          "note":"Varaus vaaditaan; miesten vuoro",
+          "publicBookable":true
+         }
+        ],
+        [
+         {
+          "start":900,
+          "end":1260,
+          "restricted":true,
+          "note":"Varaus vaaditaan; miesten vuoro",
+          "publicBookable":true
+         }
+        ],
+        [],
+        [],
+        []
+       ],
+       "validFrom":"2027-01-01",
+       "validTo":"2027-01-31",
+       "notes":[
+        "Yleisövuorot 1.1.2027 alkaen ma–to klo 15–21: ma–ti naiset, ke–to miehet.",
+        "Varaa 90 minuutin vuoro ennakkoon ja maksa hotellin vastaanotossa ennen saunomista. Tarkista vapaat ajat ja poikkeukset.",
+        "Yksityiset rantasaunavuorot ja hotellin muut saunat ovat erillisiä; niiden aikataulua ei ole tässä esitetty."
+       ],
+       "source":{
+        "url":"https://www.jollasranta.fi/avantojasauna",
+        "checkedAt":"2027-01-01T20:15:00.000Z"
+       }
+      },
+      {
+       "kind":"entry",
+       "label":"Viimeistä sisäänpääsyä ei ole vahvistettu",
+       "week":[
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "validFrom":"2027-01-01",
+       "validTo":"2027-01-31",
+       "notes":[],
+       "source":{
+        "url":"https://www.jollasranta.fi/avantojasauna",
+        "checkedAt":"2027-01-01T20:15:00.000Z"
+       }
+      }
+     ],
+     "holidays":[],
+     "exceptions":[
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "unconfirmed":true
+      }
+     ],
+     "notices":[],
+     "pools":[],
+     "amenities":{
+      "sauna":{
+       "available":true,
+       "source":{
+        "url":"https://www.jollasranta.fi/avantojasauna",
+        "checkedAt":"2027-01-01T20:15:00.000Z"
+       }
+      },
+      "hotTub":{
+       "available":null
+      },
+      "gym":{
+       "available":null
+      },
+      "classes":{
+       "available":null
+      },
+      "babysim":{
+       "available":null
+      },
+      "divingTower":{
+       "available":null
+      },
+      "cafe":{
+       "available":null
+      },
+      "accessible":{
+       "available":null
+      },
+      "relaxArea":{
+       "available":null
+      }
+     },
+     "schedules":[],
+     "booking":[
+      {
+       "title":"Yleisen sauna- ja avantovuoron varaus",
+       "url":"https://app.moder.fi/hotel-jollasranta/13991"
+      }
+     ],
+     "admission":[
+      {
+       "url":"https://www.jollasranta.fi/avantojasauna",
+       "checkedAt":"2027-01-01T20:15:00.000Z",
+       "title":"Yleinen sauna ja avanto (90 min)",
+       "scope":"Ennakkovarattava yleisövuoro",
+       "prices":[
+        "Kertamaksu 12 € / henkilö",
+        "Kausikortti 99 € / 10 saunavuoroa"
+       ],
+       "terms":[
+        "Vuoro varataan ennakkoon verkossa ja maksetaan vastaanottoon ennen saunavuoroa.",
+        "Ma–ti naisten vuoro, ke–to miesten vuoro. Kesto 90 min.",
+        "Pyyhevuokra 4 € / pyyhe. Yksityisvuoro on erillinen tuote."
+       ]
+      }
+     ],
+     "sources":{
+      "hours":{
+       "url":"https://www.jollasranta.fi/avantojasauna",
+       "checkedAt":"2027-01-01T20:15:00.000Z"
+      },
+      "hoursSupplement":{
+       "url":"https://app.moder.fi/hotel-jollasranta/13991",
+       "checkedAt":"2027-01-01T20:15:00.000Z"
+      },
+      "facts":{
+       "url":"https://www.jollasranta.fi/avantojasauna",
+       "checkedAt":"2027-01-01T20:15:00.000Z"
+      },
+      "visit":{
+       "url":"https://www.jollasranta.fi/avantojasauna",
+       "checkedAt":"2027-01-01T20:15:00.000Z"
+      },
+      "location":{
+       "url":"https://kartta.hel.fi/ws/geoserver/avoindata/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=avoindata%3ARakennukset_piste_rekisteritiedot&srsName=EPSG%3A4326&featureID=Rakennukset_piste_rekisteritiedot.23256&outputFormat=application%2Fjson&maxFeatures=1",
+       "checkedAt":"2027-01-01T20:15:00.000Z"
+      },
+      "address":{
+       "url":"https://kartta.hel.fi/ws/geoserver/avoindata/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=avoindata%3ARakennukset_piste_rekisteritiedot&srsName=EPSG%3A4326&featureID=Rakennukset_piste_rekisteritiedot.23256&outputFormat=application%2Fjson&maxFeatures=1",
+       "checkedAt":"2027-01-01T20:15:00.000Z"
+      },
+      "directory":{
+       "url":"https://www.myhelsinki.fi/places/hotel-jollasranta/",
+       "checkedAt":"2027-01-01T20:15:00.000Z"
+      }
+     },
+     "visit":{
+      "notes":[
+       "Julkiset sauna- ja avantovuorot varataan ennakkoon. Maksu vastaanotossa osoitteessa Jollaksentie 89 ennen vuorolle saapumista.",
+       "Karttamerkki osoittaa rantasaunarakennuksen: Matosaarenkuja 5. Helsingin rakennusrekisterin tunniste 1022524515/48801; hotellin vastaanotto on erillinen.",
+       "Rantasaunan yhteydessä on ulko-WC. Pyyhkeen voi tuoda itse tai vuokrata; tarkista vapaat ajat ja poikkeukset.",
+       "Yleisvuorot on ilmoitettu naisten ja miesten erillisvuoroiksi. Hotellin muut saunat ja yksityiset rantasaunavuorot ovat erillisiä palveluja."
+      ],
+      "links":[
+       {
+        "title":"Yleiset sauna- ja avantovuorot",
+        "url":"https://www.jollasranta.fi/avantojasauna"
+       },
+       {
+        "title":"Varauspalvelu",
+        "url":"https://app.moder.fi/hotel-jollasranta/13991"
+       },
+       {
+        "title":"Vierasvenesataman rannalla sijaitseva sauna",
+        "url":"https://www.jollasranta.fi/vierasvenesatama"
+       },
+       {
+        "title":"Saapuminen hotellin vastaanottoon",
+        "url":"https://www.jollasranta.fi/yhteystiedot"
+       }
+      ]
+     }
+    }
+   ]
+},
+  {
+   "id":"fi-lempoisten-uimala-ja-avanto-lempaala",
+   "name":"Lempoisten uimala ja avanto",
+   "aliases":[
+    "Lastukka",
+    "Lempoisten talviuintipaikka"
+   ],
+   "municipality":"Lempäälä",
+   "municipalityCode":"418",
+   "operator":"Lempäälän kunta",
+   "directory":"https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntapaikat/ulkoliikunta-ja-ulkoilu/uimarannat-saunat-ja-talviuinti/lempoisten-uimala-ja-avanto/",
+   "sections":[
+    {
+     "id":"fi-lempoisten-uimala-ja-avanto-lempaala",
+     "name":"Lempoisten uimala ja avanto",
+     "website":"https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntapaikat/ulkoliikunta-ja-ulkoilu/uimarannat-saunat-ja-talviuinti/lempoisten-uimala-ja-avanto/",
+     "environment":"mixed",
+     "reservationOnly":true,
+     "address":"Nokkatie 5 A, 37500 Lempäälä",
+     "location":[
+      61.32551106916534,
+      23.74299730983546
+     ],
+     "hours":[
+      {
+       "kind":"swim",
+       "label":"Lempo-Volley – yleinen talviuinti ja sauna",
+       "week":[
+        [
+         {
+          "start":960,
+          "end":1260,
+          "restricted":true,
+          "note":"Varaus vaaditaan",
+          "publicBookable":true
+         }
+        ],
+        [],
+        [
+         {
+          "start":960,
+          "end":1260,
+          "restricted":true,
+          "note":"Varaus vaaditaan",
+          "publicBookable":true
+         }
+        ],
+        [],
+        [],
+        [],
+        []
+       ],
+       "validFrom":"2027-01-01",
+       "validTo":"2027-05-16",
+       "notes":[
+        "Yleiset ennakkovarattavat vuorot maanantaisin ja keskiviikkoisin klo 16–21. Jäsenyyttä ei vaadita.",
+        "Tunnin välein alkavien varattavien saunavuorojen viimeinen aloitus klo 20. Tarkista vapaat ajat ja poikkeukset.",
+        "Lempo-Volleyn maanantaivuoro on siirtynyt Rantalan saunalta Lempoisten uimalaan."
+       ],
+       "source":{
+        "url":"https://www.lempovolley.fi/talviuinti/",
+        "checkedAt":"2027-01-01T20:23:00.000Z"
+       }
+      },
+      {
+       "kind":"swim",
+       "label":"LeKi Kuntoilu – kertamaksullinen talviuinti ja sauna",
+       "week":[
+        [],
+        [],
+        [],
+        [
+         {
+          "start":960,
+          "end":1260,
+          "restricted":true,
+          "note":"Varaus vaaditaan",
+          "publicBookable":true
+         }
+        ],
+        [],
+        [],
+        [
+         {
+          "start":960,
+          "end":1260,
+          "restricted":true,
+          "note":"Varaus vaaditaan",
+          "publicBookable":true
+         }
+        ]
+       ],
+       "validFrom":"2027-01-01",
+       "validTo":"2027-05-16",
+       "notes":[
+        "Yleiset kertamaksulliset vuorot torstaisin ja sunnuntaisin, myös parillisten viikkojen perjantaisin klo 16–21, ennakkovaraus vaaditaan.",
+        "Kausimaksu-uimareilla on oma käytäntö; uusia kausimaksu-uimareita ei tällä hetkellä oteta. Tarkista vapaa paikka."
+       ],
+       "source":{
+        "url":"https://www.lekiku.fi/talviuinti/",
+        "checkedAt":"2027-01-01T20:23:00.000Z"
+       }
+      },
+      {
+       "kind":"entry",
+       "label":"Viimeistä sisäänpääsyä ei ole vahvistettu",
+       "week":[
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "validFrom":"2027-01-01",
+       "validTo":"2027-05-16",
+       "notes":[],
+       "source":{
+        "url":"https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntapaikat/ulkoliikunta-ja-ulkoilu/uimarannat-saunat-ja-talviuinti/lempoisten-uimala-ja-avanto/",
+        "checkedAt":"2027-01-01T20:23:00.000Z"
+       }
+      }
+     ],
+     "holidays":[],
+     "exceptions":[
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "unconfirmed":true
+      },
+      {
+       "from":"2027-01-15",
+       "to":"2027-01-15",
+       "kind":"swim",
+       "label":"LeKi Kuntoilu – kertamaksullinen talviuinti ja sauna",
+       "intervals":[
+        {
+         "start":960,
+         "end":1260,
+         "restricted":true,
+         "note":"Varaus vaaditaan",
+         "publicBookable":true
+        }
+       ]
+      },
+      {
+       "from":"2027-01-29",
+       "to":"2027-01-29",
+       "kind":"swim",
+       "label":"LeKi Kuntoilu – kertamaksullinen talviuinti ja sauna",
+       "intervals":[
+        {
+         "start":960,
+         "end":1260,
+         "restricted":true,
+         "note":"Varaus vaaditaan",
+         "publicBookable":true
+        }
+       ]
+      },
+      {
+       "from":"2027-02-12",
+       "to":"2027-02-12",
+       "kind":"swim",
+       "label":"LeKi Kuntoilu – kertamaksullinen talviuinti ja sauna",
+       "intervals":[
+        {
+         "start":960,
+         "end":1260,
+         "restricted":true,
+         "note":"Varaus vaaditaan",
+         "publicBookable":true
+        }
+       ]
+      },
+      {
+       "from":"2027-02-26",
+       "to":"2027-02-26",
+       "kind":"swim",
+       "label":"LeKi Kuntoilu – kertamaksullinen talviuinti ja sauna",
+       "intervals":[
+        {
+         "start":960,
+         "end":1260,
+         "restricted":true,
+         "note":"Varaus vaaditaan",
+         "publicBookable":true
+        }
+       ]
+      },
+      {
+       "from":"2027-03-12",
+       "to":"2027-03-12",
+       "kind":"swim",
+       "label":"LeKi Kuntoilu – kertamaksullinen talviuinti ja sauna",
+       "intervals":[
+        {
+         "start":960,
+         "end":1260,
+         "restricted":true,
+         "note":"Varaus vaaditaan",
+         "publicBookable":true
+        }
+       ]
+      },
+      {
+       "from":"2027-03-26",
+       "to":"2027-03-26",
+       "unconfirmed":true
+      },
+      {
+       "from":"2027-03-28",
+       "to":"2027-03-28",
+       "unconfirmed":true
+      },
+      {
+       "from":"2027-03-29",
+       "to":"2027-03-29",
+       "unconfirmed":true
+      },
+      {
+       "from":"2027-04-09",
+       "to":"2027-04-09",
+       "kind":"swim",
+       "label":"LeKi Kuntoilu – kertamaksullinen talviuinti ja sauna",
+       "intervals":[
+        {
+         "start":960,
+         "end":1260,
+         "restricted":true,
+         "note":"Varaus vaaditaan",
+         "publicBookable":true
+        }
+       ]
+      },
+      {
+       "from":"2027-04-23",
+       "to":"2027-04-23",
+       "kind":"swim",
+       "label":"LeKi Kuntoilu – kertamaksullinen talviuinti ja sauna",
+       "intervals":[
+        {
+         "start":960,
+         "end":1260,
+         "restricted":true,
+         "note":"Varaus vaaditaan",
+         "publicBookable":true
+        }
+       ]
+      },
+      {
+       "from":"2027-05-06",
+       "to":"2027-05-06",
+       "unconfirmed":true
+      },
+      {
+       "from":"2027-05-07",
+       "to":"2027-05-07",
+       "kind":"swim",
+       "label":"LeKi Kuntoilu – kertamaksullinen talviuinti ja sauna",
+       "intervals":[
+        {
+         "start":960,
+         "end":1260,
+         "restricted":true,
+         "note":"Varaus vaaditaan",
+         "publicBookable":true
+        }
+       ]
+      },
+      {
+       "from":"2027-05-16",
+       "to":"2027-05-16",
+       "unconfirmed":true
+      }
+     ],
+     "notices":[],
+     "pools":[],
+     "amenities":{
+      "sauna":{
+       "available":true,
+       "source":{
+        "url":"https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntapaikat/ulkoliikunta-ja-ulkoilu/uimarannat-saunat-ja-talviuinti/lempoisten-uimala-ja-avanto/",
+        "checkedAt":"2027-01-01T20:23:00.000Z"
+       }
+      },
+      "hotTub":{
+       "available":null
+      },
+      "gym":{
+       "available":null
+      },
+      "classes":{
+       "available":null
+      },
+      "babysim":{
+       "available":null
+      },
+      "divingTower":{
+       "available":null
+      },
+      "cafe":{
+       "available":null
+      },
+      "accessible":{
+       "available":null
+      },
+      "relaxArea":{
+       "available":null
+      }
+     },
+     "schedules":[],
+     "booking":[
+      {
+       "title":"Lempo-Volleyn kertamaksullisen vuoron varaus",
+       "url":"https://www.lempovolley.fi/talviuinti/"
+      },
+      {
+       "title":"LeKi Kuntoilun kertamaksullisen vuoron varaus",
+       "url":"https://www.lekiku.fi/talviuinti/"
+      }
+     ],
+     "admission":[
+      {
+       "url":"https://www.lempovolley.fi/talviuinti/",
+       "checkedAt":"2027-01-01T20:23:00.000Z",
+       "title":"Lempo-Volley – yleinen talviuinti",
+       "scope":"Kertamaksullinen ennakkovarattu vuoro 1.1.2027 alkaen",
+       "prices":[
+        "Kertamaksu 8 € / henkilö",
+        "Kymmenen kerran kortti 70 €"
+       ],
+       "terms":[
+        "Yksi alle kouluikäinen lapsi veloituksetta huoltajan mukana; ei muita alennuksia.",
+        "Varaa vuoro ennakkoon. Maksu paikan päällä saunanhoitajalle.",
+        "Kertamaksullinen vuoro on avoin kaikille myös ilman jäsenyyttä."
+       ]
+      },
+      {
+       "url":"https://www.lekiku.fi/talviuinti/",
+       "checkedAt":"2027-01-01T20:23:00.000Z",
+       "title":"LeKi Kuntoilu – kertamaksullinen talviuinti",
+       "scope":"Erilliset ennakkovarattavat kertamaksuvuorot",
+       "prices":[
+        "Kertamaksu 10 € / henkilö"
+       ],
+       "terms":[
+        "Varaa kertamaksuvuoro ennakkoon ja maksa yhdistyksen ohjeen mukaan.",
+        "Kertamaksu-uimareilla oma varausjärjestelmä. Uusia kausimaksu-uimareita ei tällä hetkellä oteta."
+       ]
+      }
+     ],
+     "sources":{
+      "hours":{
+       "url":"https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntapaikat/ulkoliikunta-ja-ulkoilu/uimarannat-saunat-ja-talviuinti/lempoisten-uimala-ja-avanto/",
+       "checkedAt":"2027-01-01T20:23:00.000Z"
+      },
+      "hoursSupplement":{
+       "url":"https://www.lempovolley.fi/talviuinti/",
+       "checkedAt":"2027-01-01T20:23:00.000Z"
+      },
+      "hoursLeKi":{
+       "url":"https://www.lekiku.fi/talviuinti/",
+       "checkedAt":"2027-01-01T20:23:00.000Z"
+      },
+      "facts":{
+       "url":"https://api.lipas.fi/v2/sports-sites/516677",
+       "checkedAt":"2027-01-01T20:23:00.000Z"
+      },
+      "visit":{
+       "url":"https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntapaikat/ulkoliikunta-ja-ulkoilu/uimarannat-saunat-ja-talviuinti/lempoisten-uimala-ja-avanto/",
+       "checkedAt":"2027-01-01T20:23:00.000Z"
+      },
+      "location":{
+       "url":"https://api.lipas.fi/v2/sports-sites/516677",
+       "checkedAt":"2027-01-01T20:23:00.000Z"
+      },
+      "address":{
+       "url":"https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntapaikat/ulkoliikunta-ja-ulkoilu/uimarannat-saunat-ja-talviuinti/lempoisten-uimala-ja-avanto/",
+       "checkedAt":"2027-01-01T20:23:00.000Z"
+      },
+      "directory":{
+       "url":"https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntapaikat/ulkoliikunta-ja-ulkoilu/uimarannat-saunat-ja-talviuinti/lempoisten-uimala-ja-avanto/",
+       "checkedAt":"2027-01-01T20:23:00.000Z"
+      }
+     },
+     "visit":{
+      "notes":[
+       "Lempoisten uimala eli Lastukka, Nokkatie 5 A. Kunnan sama talviuinti- ja saunapaikka; kaksi järjestäjää, eri vuorot, varaus ja hinnat.",
+       "Lempo-Volley: yleiset ennakkovarattavat kertamaksuvuorot ma ja ke klo 16–21, viimeinen varattava sauna-aika alkaa klo 20. Ei jäsenyysvaatimusta.",
+       "LeKi Kuntoilu: torstai, sunnuntai ja parillisten viikkojen perjantai klo 16–21; kertamaksullisen asiakkaan ennakkovaraus. Uusia kausimaksu-uimareita ei tällä hetkellä oteta.",
+       "Talviuinti tapahtuu omalla vastuulla. Rannalla ovat luonnonvesi ja sauna; kesäkauden kioski, yksityiset tilavaraukset, muut liikuntapaikat ja Rantalan sauna ovat erillisiä.",
+       "Karttamerkki on nykyinen Lempoisten talviuintipaikan LIPAS-piste (Jyväskylän yliopisto / LIPAS, CC BY 4.0). Tarkista vapaat ajat ja poikkeukset vuoron järjestäjältä."
+      ],
+      "links":[
+       {
+        "title":"Kunnan virallinen talviuintiohjelma",
+        "url":"https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntapaikat/ulkoliikunta-ja-ulkoilu/uimarannat-saunat-ja-talviuinti/lempoisten-uimala-ja-avanto/"
+       },
+       {
+        "title":"Lempo-Volley – vuorot, hinnat ja ennakkovaraus",
+        "url":"https://www.lempovolley.fi/talviuinti/"
+       },
+       {
+        "title":"LeKi Kuntoilu – vuorot, hinta ja ennakkovaraus",
+        "url":"https://www.lekiku.fi/talviuinti/"
+       },
+       {
+        "title":"LIPAS – talviuintipaikan sijainti",
+        "url":"https://api.lipas.fi/v2/sports-sites/516677"
+       },
+       {
+        "title":"Kunnan Lempoisten uimalan tilat",
+        "url":"https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/tilat-ja-alueet/vuokrattavat-tilat/saunat/lempoisten-uimala/"
+       }
+      ]
+     }
+    }
+   ]
+}
  ],
  "coverage":[
   {
@@ -161758,7 +162402,8 @@
     "https://oltermanni.fi/tilat/",
     "https://palvelukartta.hel.fi/fi/unit/45928",
     "https://www.stgeorgehelsinki.com/care/treatments",
-    "https://api.hel.fi/servicemap/v2/unit/79508/"
+    "https://api.hel.fi/servicemap/v2/unit/79508/",
+    "https://www.jollasranta.fi/avantojasauna"
    ]
   },
   {
@@ -162566,7 +163211,8 @@
    "status":"in review",
    "reviewedAt":"2026-12-07",
    "sources":[
-    "https://api.lipas.fi/v1/sports-places/614616"
+    "https://api.lipas.fi/v1/sports-places/614616",
+    "https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntapaikat/ulkoliikunta-ja-ulkoilu/uimarannat-saunat-ja-talviuinti/lempoisten-uimala-ja-avanto/"
    ]
   },
   {

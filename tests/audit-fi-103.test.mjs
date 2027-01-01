@@ -89,6 +89,9 @@ function snapshot(review) {
   } else if(section.id==="fi-solvallan-rantasaunat"&&review.entries.some(e=>e.scopedNote)){
     assert.deepEqual(section.visit.notes,["Yleisiä vuoroja voi varata verkosta. Naisten ja miesten vuorot ovat eri saunoissa."]);
     assert.equal(section.sources.visit,undefined);
+  } else if (section.id==="fi-regatta-spa" && review.entries.some(e=>e.withdrawRegattaTerraceCafe)) {
+    assert.deepEqual(section.visit.notes,["Kuntosali hotellivieraiden ja osakkaiden käytössä veloituksetta.","Lauantaisin yleisölle klo 10-14; klo 14-20 vain hotellivieraille ja osakkeenomistajille."]);
+    // The correction supplements the independent existing visitor notes.
   } else if (!review.entries.some(e => e.retireNotes && !e.priorVisitDate)) section.visit.notes = [];
   delete section.sources.visit;
   for (const entry of review.entries) {
@@ -555,7 +558,21 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
           assert.deepEqual(pool.lanesSource, { url, checkedAt });
         }
       }
-      if (entry.note) {
+      if (entry.note && section.id==="fi-regatta-spa" && review.entries.some(e=>e.withdrawRegattaTerraceCafe)) {
+        const correction=review.entries.find(e=>e.withdrawRegattaTerraceCafe);
+        const exactNote="Kylpylän näköalaterassilla tarjoillaan juomia. Brasserie Regatta ja hotellin Sun Terrace sijaitsevat erikseen hotellin yhteydessä osoitteessa Torikatu 2; kylpylä on Merikatu 2. Kylpylän oma erillinen kahvilapalvelu ei ole vahvistettu (1.1.2027).";
+        assert.deepEqual(section.visit.notes,[...notes,exactNote]);
+        assert.deepEqual(section.amenities.cafe,{available:null,note:exactNote});
+        assert.equal(section.sources.visit,undefined);
+        assert.ok(section.visit.links.some(l=>l.url===correction.url));
+        // The independent old rental note is still verified before the
+        // new observation when the visitor note is empty; it is not
+        // allowed to erase existing guidance after that observation.
+        const older=snapshot(review);older.section.visit.notes=[];
+        applyDecemberReview(older.catalogue,fi,"2026-12-31T12:00:00Z");
+        assert.deepEqual(older.section.visit.notes,[entry.note]);
+        assert.deepEqual(older.section.sources.visit,{url,checkedAt});
+      } else if (entry.note) {
         const expectedNotes=section.id==="fi-pikisaaren-sauna-masku"?[
           entry.note,
           "Pikisaaren alue siirtyi yksin Maskun kunnan omistukseen 28.9.2026 (kunnan tiedote 29.9.2026). Kunta haluaa säilyttää uimaranta-alueen avoimessa virkistyskäytössä, mutta ei vahvistanut uuden saunan rakentamista tai nykyisiä saunavuoroja.",

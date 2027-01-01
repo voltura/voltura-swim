@@ -1,6 +1,18 @@
+import {morudTariffUrl,morudTariffDigest} from "./danish-morud-tariff120.mjs";
 import {alhedeHolidayPoster,alhedeHolidayDigest,alhedeHolidayFrom,alhedeHolidayUntil} from "./danish-alhede-holiday-tariff.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const danishTicketReviews = [
+  {
+    sectionId:"dk-morud-friluftsbad",website:"https://www.visitfyn.dk/fyn/oplevelser/morud-friluftsbad-gdk623265",
+    destination:["Morud Friluftsbad","Morud Friluftsbad","480","Morud Friluftsbad","Idrætsvej 9, 5462 Morud","outdoor",false],
+    url:morudTariffUrl,checkedAt:"2027-01-01T20:20:30Z",until:"2027-05-31T22:00:00Z",morudPublicTariff:true,digest:morudTariffDigest,
+    proofs:["Børn under 1 år – Gratis","Enkeltbillet tilskuer – 25 kr.","Enkeltbillet børn u/ 14 år – 45 kr.","Enkeltbillet voksne – 45 kr.",
+      "Motionssvømning (uden billet eller sæsonkort) – 25 kr.","Morud Friluftsbad, Idrætsvej 9, 5462 Morud"],
+    offer:{title:"Entré – operatørens prisliste",scope:"Aktuelt vist, udateret friluftsbadstakst",
+      prices:["Voksen 45 kr.; barn under 14 år 45 kr.; barn under 1 år gratis.",
+        "Tilskuer 25 kr. (ikke badebillet).","Motionssvømning uden billet eller sæsonkort 25 kr. (særskilt tilbud)."],
+      terms:["Satserne er vist på operatørens udaterede prisside; 2027-sæsonens datoer og endelige priser er ikke særskilt bekræftet. Den almindelige voksenbilletrække angiver ikke en aldersgrænse. Kontrollér sæson, drift og pris før besøg."]},
+  },
   {
     sectionId:"dk-bellahoej",website:"https://svoemkbh.kk.dk/swimming-facilities/open-air-pools/bellahoej",
     destination:["Bellahøj Friluftsbad","Københavns Kommune","101","Bellahøj Friluftsbad","Bellahøjvej 1–3, 2700 Brønshøj","outdoor",false],

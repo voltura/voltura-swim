@@ -5016,6 +5016,14 @@ const reviewedVisitorFacts = [
     code: "078", environment: "indoor", address: "Merikatu 2, 10900 Hanko",
     website: "https://regattaspahotel.fi/spa-kylpyla/",
     entries: [
+      // Current exact spa owner describes drinks on its terrace, while
+      // the hotel Brasserie and its Sun Terrace are at Torikatu 2 (not
+      // the spa at Merikatu 2). Current independent contact page:
+      // https://regattaspahotel.fi/info/yhteystiedot/
+      // 2027-01-01T20:13:54.427Z digestb52e9cb011c0cf95cf194bbcd85649b789a06a6f27a67e3b5d334f9ed7f00937.
+      { url:"https://regattaspahotel.fi/spa-kylpyla/kylpylaosasto/",sectionId:"fi-regatta-spa",
+        checkedAt:"2027-01-01T20:14:16.521Z",digest:"1f11f117c340f08b485e0b42d156c9fe23c1459a439b7165db111514303a7dce",
+        withdrawRegattaTerraceCafe:true },
       { url: "https://regattaspahotel.fi/spa-kylpyla/regatta-span-aukioloajat/",
         checkedAt: "2026-12-30T04:24:32.278Z",
         digest: "a344164c022afffd3b188dbec203c3ee635b67ead6665effbbc1dc6bafe8e9b2",

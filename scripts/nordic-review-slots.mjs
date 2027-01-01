@@ -41,6 +41,11 @@ const articleTicketBaselines = new Map(Object.entries(nordicArticleTicketBaselin
 // so pin this single new fingerprint to the less-loaded slot 2. Keep the
 // original deployed baseline and every other default hash assignment.
 const norwegianArticleTicketAdditions = new Map([["dZ8pBo0XFcaAvri_", 2]]);
+// Morud's new public rendered tariff defaults to DK slot 9, already at
+// thirteen sources. The rendered page is more costly than a direct read.
+// Pin this single not-yet-deployed route to slot 2 (nine prior sources),
+// without moving any existing source or relaxing the balance limit.
+const danishArticleTicketAdditions = new Map([["O4JzhuvwtNniH842", 2]]);
 
 export function stableNordicArticleTicketSlots(market, urls) {
   const baseline = articleTicketBaselines.get(market);
@@ -51,7 +56,7 @@ export function stableNordicArticleTicketSlots(market, urls) {
     const key = hash.subarray(0, 12).toString("base64url");
     if (fingerprints.has(key) && fingerprints.get(key) !== url) throw Error("Ambiguous Nordic article tariff URL fingerprint");
     fingerprints.set(key, url);
-    slots.set(url, baseline.get(key) ?? (market === "no" ? norwegianArticleTicketAdditions.get(key) : undefined) ?? hash.readUInt32BE(12) % 24);
+    slots.set(url, baseline.get(key) ?? (market === "no" ? norwegianArticleTicketAdditions.get(key) : market === "dk" ? danishArticleTicketAdditions.get(key) : undefined) ?? hash.readUInt32BE(12) % 24);
   }
   return slots;
 }

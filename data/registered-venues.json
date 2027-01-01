@@ -9280,6 +9280,80 @@
     ]
   },
   {
+    "id": "hotell-lappland-sele-spa-club",
+    "name": "Hotell Lappland Sele Spa Club",
+    "operator": "Hotell Lappland",
+    "municipalityCode": "2481",
+    "directory": "https://weare.goldoflapland.com/medlem/hotell-lappland/",
+    "format": "spaDayHours",
+    "url": "https://www.hotelllappland.se/spa",
+    "requiredSourceHeading": "Sele Spa Club1 700 m² sparadis",
+    "address": "Korpberget 1",
+    "district": "Lycksele",
+    "location": [
+      64.5919,
+      18.6881
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "groups": [
+      {
+        "label": "Sele Spa Club",
+        "kind": "swim"
+      }
+    ],
+    "spaDayHours": {
+      "selector": "html:has(head link[rel=canonical][href='https://www.hotelllappland.se/spa']) main div:has(>h2:contains('Öppettider'))",
+      "match": "Observera att avvikande öppettider kan förekomma på helgdagar.",
+      "week": [
+        {
+          "from": 0,
+          "to": 3,
+          "pattern": "Måndag – torsdag\\s*(\\d{2}\\.\\d{2}\\s*–\\s*\\d{2}\\.\\d{2})"
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "pattern": "Fredag – lördag\\s*(\\d{2}\\.\\d{2}\\s*–\\s*\\d{2}\\.\\d{2})"
+        },
+        {
+          "from": 6,
+          "to": 6,
+          "pattern": "Söndag\\s*(Stängt)"
+        }
+      ],
+      "dated": [
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "pattern": "^Nyårsdagen\\s+1/1\\s+(\\d{2}:\\d{2}\\s*–\\s*\\d{2}:\\d{2})$"
+        },
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-02",
+          "pattern": "^Lördag\\s+2/1\\s+(\\d{2}:\\d{2}\\s*–\\s*\\d{2}:\\d{2})$"
+        }
+      ]
+    },
+    "contactSourceOnly": true,
+    "contactUrl": "https://www.hotelllappland.se/kontakt",
+    "contactSelector": "footer li:contains('Sele Spa Club')",
+    "booking": [
+      {
+        "title": "Boka entré till Sele Spa Club",
+        "url": "https://www.hotelllappland.se/spa"
+      }
+    ],
+    "photoSources": [
+      {
+        "url": "https://www.hotelllappland.se/spa",
+        "publisher": "Hotell Lappland",
+        "selector": "html:has(head link[rel=canonical][href='https://www.hotelllappland.se/spa']) main img[alt='Sele Spa Club pool med stjärnhimmel och utsikt över Lycksele']",
+        "match": "^spa-relax-fire\\.jpg$"
+      }
+    ]
+  },
+  {
     "id": "hotell-lappland-pool-relax",
     "visitPages": [{
       "url": "https://www.hotelllappland.se/spa/pool-relax",

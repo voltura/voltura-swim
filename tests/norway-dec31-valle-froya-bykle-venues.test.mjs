@@ -1,3 +1,4 @@
+import { withoutUllensvangAdditions, ullensvangAdditionIds } from "./helpers/norwegian-replay.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
@@ -11,12 +12,13 @@ const get=id=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Three independently located public pools preserve prior inventory without assuming holiday access",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>!ids.includes(f.id)&&!["no-hatlestrand-svommehall","no-rosendal-svommehall","no-undarheim-svommehall","no-velledalen-symjehall","no-hap-i-havet","no-volla-svommehall" ].includes(f.id));
+  old.facilities=withoutUllensvangAdditions(old.facilities);
   assert.equal(marketInventoryDigest(old),"640358102ff20cac3b10c3dc049483923245275f4c3f5b22e9e2d85780e93e0e");
   const original=structuredClone(old.facilities);
   assert.equal(addReviewedVenues(old,seed),true);
   assert.deepEqual(old.facilities.slice(0,original.length),original);
   assert.equal(addReviewedVenues(old,seed),false);
-  assert.equal(old.facilities.length,original.length+3+3+2+1);
+  assert.equal(old.facilities.length,original.length+3+3+2+1+ullensvangAdditionIds.length);
   const [v,f,b]=ids.map(get),sv=v.sections[0],sf=f.sections[0],sb=b.sections[0];
   assert.equal(sv.address,"Harstadvegen 67, 4747 Valle");
   assert.equal(sf.address,"Rådhusgata 15, 7260 Sistranda");

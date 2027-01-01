@@ -38,6 +38,7 @@ import { applyKarmoyBryneFacts, applyKarmoyBryneHours, fetchBryneSchoolDigest, k
 import { applyRandabergTysvaerFacts, applyRandabergTysvaerHours, randabergTysvaerParts, randabergTysvaerSources, randabergTysvaerVenue } from "./norwegian-randaberg-tysvaer.mjs";
 import { applyOvreEikerFacts, applyOvreEikerHours, fetchOvreEikerSchoolDigest, ovreEikerSources, ovreEikerThrough, ovreEikerVenue } from "./norwegian-ovre-eiker.mjs";
 import { collectTelemark, telemarkReader, telemarkSources, telemarkVenue, telemarkThrough, telemarkSchoolUrl, telemarkInEdition } from "./norwegian-telemark-pool-hours.mjs";
+import { applyUllensvang, ullensvangVenue, ullensvangInEdition, ullensvangUrl, ullensvangSchoolUrl } from "./norwegian-ullensvang-public-pools.mjs";
 import { applyNaeroysund, naeroysundSources, naeroysundInEdition, naeroysundVenue, naeroysundClosureUrl, naeroysundClosureRequired } from "./norwegian-naeroysund-pair.mjs";
 import { applyHustadvika, fetchHustadvikaExact, hustadvikaSources, hustadvikaVenue } from "./norwegian-hustadvika-pool-hours.mjs";
 import { applyLyngenEdition, collectLyngenEvidence, identifyLyngenVenue } from "./lyngen-pool-hours.mjs";
@@ -340,6 +341,34 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           candidate.generatedAt = checkedAt;
         }
       }
+    }
+    const ullensvang = ullensvangVenue(snapshot.market,facility,section);
+    if (ullensvang) {
+      // The exact six public panels share one current municipal page; no generic
+      // whole-page amenity parsing or cross-venue transfer is allowed.
+      if (!ullensvangInEdition(checkedAt)) continue;
+      if (plan) {
+        plan(section.id,"venue","ullensvang-public-pools",ullensvangUrl,undefined,ullensvang.school?"2027-06-23":"2027-06-30");
+        plan(section.id,"admission","ullensvang-public-pools",ullensvangUrl,undefined,"2027-06-30");
+        const keys=[...(ullensvang.sauna?["sauna"]:[]),...(ullensvang.classes?["classes"]:[])];
+        if(keys.length)plan(section.id,"filters","ullensvang-public-pools",ullensvangUrl,keys,ullensvang.school?"2027-06-23":"2027-06-30");
+        if (ullensvang.school) plan(section.id,"hoursSupplement","ullensvang-public-pools",ullensvangSchoolUrl,undefined,"2027-06-23");
+        continue;
+      }
+      if (!canStartSource()) { onBudgetReached(facility.id); break; }
+      try {
+        const read = url => sharedDownload(url,download===sourceHtml
+          ? address=>fetchNordicSource(address,{fetchImpl,retries:0}) : requiredPage);
+        const html=await read(ullensvangUrl);
+        const school=ullensvang.school?await read(ullensvangSchoolUrl).catch(()=>undefined):undefined;
+        if (applyUllensvang(ullensvang,section,checkedAt,html,school)) {
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+          candidate.facilities[index]=facility;candidate.generatedAt=checkedAt;
+        }
+      } catch(error) {
+        report(facility.id+" municipal swimming: "+sourceDiagnostic(error.message));
+      }
+      continue;
     }
     const telemark = telemarkVenue(snapshot.market,facility,section);
     if (telemark) {

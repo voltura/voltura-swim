@@ -11,7 +11,14 @@ test("spa classifications cover the reviewed sections in both legacy and checked
   const sections = checkedIn.facilities.flatMap(facility => facility.sections);
   const sources = entries => Object.fromEntries(entries.filter(section => section.spaSource).map(section =>
     [section.id, { url: section.spaSource, ...(section.spaName && { name: section.spaName }) }]));
-  assert.deepEqual(sources(sections), reviewedSpas);
+  // The checked-in older snapshot conserves historical classifications.
+  // Sele is a new distinct registered product, not the existing Pool & Relax.
+  const currentExisting={...reviewedSpas};
+  assert.deepEqual(currentExisting["hotell-lappland-sele-spa-club"],{url:"https://www.hotelllappland.se/spa",name:"Sele Spa Club"});
+  assert.equal(currentExisting["hotell-lappland-pool-relax"],undefined);
+  assert.ok(!sections.some(section=>section.id==="hotell-lappland-sele-spa-club"));
+  delete currentExisting["hotell-lappland-sele-spa-club"];
+  assert.deepEqual(sources(sections),{...currentExisting,"hotell-lappland-pool-relax":{url:"https://www.hotelllappland.se/spa",name:"Sele Spa Club"}});
   const legacy = structuredClone(checkedIn);
   for (const section of legacy.facilities.flatMap(facility => facility.sections)) {
     delete section.spaSource;
@@ -19,7 +26,7 @@ test("spa classifications cover the reviewed sections in both legacy and checked
   }
   assert.equal(isCatalogSnapshot(legacy), true);
   applyReviewedSpas(legacy.facilities);
-  assert.deepEqual(sources(legacy.facilities.flatMap(facility => facility.sections)), reviewedSpas);
+  assert.deepEqual(sources(legacy.facilities.flatMap(facility => facility.sections)),currentExisting);
   const tanumstrand = legacy.facilities.find(facility => facility.id === "stora-bla-tanumstrand");
   assert.deepEqual(tanumstrand.sections.filter(section => section.spaSource).map(section => section.id), ["tanumstrand-spa-horisont"]);
   const stillery = legacy.facilities.find(facility => facility.id === "harnosands-simhall");

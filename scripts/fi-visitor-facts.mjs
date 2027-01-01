@@ -1292,6 +1292,27 @@ export function applyFinnishVisitorFacts(catalogue, checkedAt) {
         section.amenities.cafe={available:null,note:"Itsepalvelukioskissa on jääkaapissa kivennäisvesiä. Saunavuoron yhteydessä voi itse keittää kahvia tai teetä; erillistä kahvilapalvelua ei ole nykyisissä omistajan palvelukuvauksissa vahvistettu."};
         changed=true;
       }
+      // Regatta's source-owned old cafe was only terrace drinks at the
+      // separate spa. Current hotel dining / Sun Terrace is at Torikatu 2;
+      // retain the refreshments guidance and do not deny independent cafes.
+      const regattaCafe=section.amenities.cafe;
+      if(entry.withdrawRegattaTerraceCafe===true&&facility.id==="fi-regatta-spa"&&
+          facility.name==="Regatta Spa"&&facility.operator===""&&facility.municipalityCode==="078"&&
+          facility.sections.length===1&&section.id===facility.id&&section.name===facility.name&&
+          section.website==="https://regattaspahotel.fi/spa-kylpyla/"&&section.address==="Merikatu 2, 10900 Hanko"&&
+          section.environment==="indoor"&&!section.reservationOnly&&section.poolCount==null&&
+          isDeepStrictEqual(section.pools.map(p=>p.name),["Pääallas"])&&
+          entry.url==="https://regattaspahotel.fi/spa-kylpyla/kylpylaosasto/"&&
+          entry.digest==="1f11f117c340f08b485e0b42d156c9fe23c1459a439b7165db111514303a7dce"&&
+          isDeepStrictEqual(regattaCafe,{available:true,note:"Terassin juomatarjoilu.",
+            source:{url:"https://regattaspahotel.fi/spa-kylpyla/",checkedAt:"2026-12-12T07:30:00.000Z"}})) {
+        const note="Kylpylän näköalaterassilla tarjoillaan juomia. Brasserie Regatta ja hotellin Sun Terrace sijaitsevat erikseen hotellin yhteydessä osoitteessa Torikatu 2; kylpylä on Merikatu 2. Kylpylän oma erillinen kahvilapalvelu ei ole vahvistettu (1.1.2027).";
+        section.amenities.cafe={available:null,note};
+        if(Array.isArray(section.visit?.notes)&&!section.visit.notes.includes(note))section.visit.notes.push(note);
+        if(Array.isArray(section.visit?.links)&&!section.visit.links.some(l=>l.url===entry.url))
+          section.visit.links.push({url:entry.url,title:"Regatta Span terassi ja tilat"});
+        changed=true;
+      }
       if (recordFinnishVisitorFacts(section, entry, checkedAt)) changed = true;
     }
   }

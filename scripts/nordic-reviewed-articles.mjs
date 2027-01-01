@@ -1,3 +1,4 @@
+import {morudTariffUrl,readMorudTariff} from "./danish-morud-tariff120.mjs";
 import {danishScopedPhysical111Readers} from "./danish-scoped-physical111.mjs";
 import {danishScopedPhysical112Readers} from "./danish-scoped-physical112.mjs";
 import {danishScopedPhysical113Readers} from "./danish-scoped-physical113.mjs";
@@ -7,6 +8,7 @@ import {danishScopedPhysical116Readers} from "./danish-scoped-physical116.mjs";
 import {danishScopedPhysical117Readers} from "./danish-scoped-physical117.mjs";
 import {danishScopedPhysical118Readers} from "./danish-scoped-physical118.mjs";
 import {danishScopedPhysical119Readers} from "./danish-scoped-physical119.mjs";
+import {danishScopedPhysical120Readers} from "./danish-scoped-physical120.mjs";
 import {danishScopedPhysical110Readers} from "./danish-scoped-physical110.mjs";
 import {sofiebadetScopeUrl,readSofiebadetScope} from "./danish-sofiebadet-scope.mjs";
 import {naestvedPublicGymUrl,readNaestvedPublicGym} from "./danish-naestved-public-gym.mjs";
@@ -163,6 +165,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.humlehoejTowerPhoto===true&&rule.url===humlehoejTowerUrl)page.readDocument=readHumlehoejTower;
     if(rule.fredericiaTowerPhoto===true&&rule.url===fredericiaTowerPhoto)page.readDocument=readFredericiaTower;
     if(rule.roxDaypassCalendar===true&&rule.url===roxDaypassUrl)page.readDocument=readRoxDaypass;
+    if(rule.morudPublicTariff===true&&rule.url===morudTariffUrl)page.readDocument=readMorudTariff;
     if(rule.dragoerCafe===true&&rule.url===dragoerCafeUrl)page.readDocument=readDragoerCafe;
     if(rule.fofRelaxCourse===true&&rule.url===oebroFofPortalUrl)page.readDocument=readOebroFofCourses;
     if(rule.foodCafeRegistration===true&&danishFoodCafeUrls.includes(rule.url))page.readDocument=readDanishFoodCafe;
@@ -182,6 +185,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.danishScopedPhysical117ValidTo!==undefined&&danishScopedPhysical117Readers.has(rule.sectionId))page.readDocument=danishScopedPhysical117Readers.get(rule.sectionId);
     if(rule.danishScopedPhysical118ValidTo!==undefined&&danishScopedPhysical118Readers.has(rule.sectionId))page.readDocument=danishScopedPhysical118Readers.get(rule.sectionId);
     if(rule.danishScopedPhysical119ValidTo!==undefined&&danishScopedPhysical119Readers.has(rule.sectionId))page.readDocument=danishScopedPhysical119Readers.get(rule.sectionId);
+    if(rule.danishScopedPhysical120ValidTo!==undefined&&danishScopedPhysical120Readers.has(rule.sectionId))page.readDocument=danishScopedPhysical120Readers.get(rule.sectionId);
     if(rule.danishScopedPhysical110ValidTo!==undefined&&danishScopedPhysical110Readers.has(rule.url))page.readDocument=danishScopedPhysical110Readers.get(rule.url);
     if(rule.oebroKurbadMap===true&&rule.url===oebroKurbadMap)page.readDocument=readOebroKurbadMap;
     if(rule.url===hvidovreTariffUrl&&rule.pdfPage===9)page.readDocument=readHvidovreTariff;

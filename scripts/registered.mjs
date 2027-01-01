@@ -23390,6 +23390,41 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     }
   }
   if (venue.id === "osterasbadet-utebadet") scopeOsterasFamilyTerrace(section.amenities);
+  if (venue.id === "hotell-lappland-sele-spa-club") {
+    // Sele Spa Club and Pool & Relax are different independently sold
+    // products in the same hotel. Do not extend the latter's facts here.
+    // Keep the aggregate published water inventory, never invent individual
+    // basin names, dimensions, temperatures or an outdoor-pool classification.
+    const seleUrl = "https://www.hotelllappland.se/spa";
+    const main = published("main");
+    const visible = main.clone().find("script,style,template,noscript,[hidden],[aria-hidden=true i],[inert]").remove().end();
+    const exact = normal(visible.text());
+    const proof = [
+      "11 pooler — varm, kall, bubbel & relax", "5 bastur — torr- och ångbastu",
+      "Ute-soldäck vid älven", "Tropical room med tropiskt regn", "Upplevelsedusch & tvagningsrum",
+      "Badrock, tofflor & handdukar ingår", "te och kall dryck",
+      "Sele Spa Club är barnfritt — åldersgräns 13 år.",
+      "Sele Spa Club är ett kontantfritt spa.", "Förbokning av spaentré rekommenderas",
+      "Hotell Lappland erbjuder inga spabehandlingar.",
+      "men barn får självklart vistas i vår pool- och relaxavdelning",
+      "Spaentré ingår ej i hotellbokning där du endast bokat logi",
+    ];
+    if (source.url !== seleUrl || venue.url !== seleUrl || main.length !== 1 ||
+        published("link[rel=canonical]").attr("href") !== seleUrl ||
+        normal(published("h1").first().text()) !== "Sele Spa Club1 700 m² sparadis" ||
+        proof.some(fragment => !exact.includes(fragment))) {
+      throw Error("Missing exact Sele Spa Club facilities and visitor conditions");
+    }
+    section.visit = {
+      notes: [
+        "Sele Spa Club har enligt hotellet 11 pooler för varma och kalla bad, bubbel och relax samt fem bastur, tropiskt regn, upplevelsedusch, tvagningsrum och ett soldäck vid älven. Enskilda bassängmått och vattentemperaturer anges inte.",
+        "Åldersgräns 13 år. Kontantfritt spa; förbokning av entré rekommenderas. Badrock, tofflor, handdukar, te och kall dryck ingår. Spaentré ingår inte vid bokning av enbart logi.",
+        "Pool & Relax är en separat avdelning för bland annat barnfamiljer, med andra tider och priser. Hotell Lappland erbjuder inga spabehandlingar.",
+      ],
+      links: [{ title: "Separat Pool & Relax", url: "https://www.hotelllappland.se/spa/pool-relax" }],
+    };
+    for (const key of ["sauna", "hotTub", "relaxArea"]) section.amenities[key] = { available: true, source };
+  }
   if (venue.id === "sturebadet") Object.assign(section.amenities, timetable.sturebadetOffers);
   if (venue.id === "rimbo-badhus" && lines(published, published("main li")).some(line =>
     /^Vi har alltid en bana reserverad för motionssim[.]?$/iu.test(line))) {

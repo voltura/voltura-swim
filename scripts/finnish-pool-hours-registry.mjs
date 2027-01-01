@@ -236,6 +236,8 @@ import { huovinrinnePool } from "./fi-huovinrinne-closure.mjs";
 import { renovationClosurePools } from "./fi-renovation-closures.mjs";
 import { tervakoskiReopeningPool } from "./fi-tervakoski-reopening.mjs";
 
+import { lempoistenPublicHours } from "./fi-lempoisten-public-programmes.mjs";
+import { jollasrantaPublicHours } from "./fi-jollasranta-public-hours.mjs";
 import { publicSaunaHours } from "./fi-sauna-hours.mjs";
 import { liikuttajat90Pool,liikuttajatSpecs } from "./fi-liikuttajat-90min-hours.mjs";
 import { aurlahdenBookingClock } from "./fi-aurlahden-booking-clock.mjs";
@@ -269,6 +271,8 @@ import { reviewedYearEndSpaPools } from "./fi-reviewed-yearend-spa-hours.mjs";
 import { supplementedYearEndSpaPools } from "./fi-supplemented-yearend-spa-hours.mjs";
 
 export const finnishPools = [
+  jollasrantaPublicHours(),
+  lempoistenPublicHours(),
   ...[lehtimakiPublicAccess, ahvenistoSeasonClosure, ...outdoorSeasonClosurePools, ...loylykonttiPools, fitpitLanePool(), apparaBookablePool(), ...currentIndoorRenovationPools, ...currentSpaSaunaClosurePools, ...twoRenovationStatusPools, ...seasonalSaunaClosurePools,
     ...reviewedYearEndSpaPools.map(withSaunatPublic), ...supplementedYearEndSpaPools, poukamaReopened]
     .map(entry => ({ ...entry, reviewedFrom: "2026-12-31" })),

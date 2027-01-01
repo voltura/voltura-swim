@@ -5369,6 +5369,24 @@
       "title": "Boka dagspa och se pris"
     }
   ],
+  "hotell-lappland-sele-spa-club": [
+    {
+      "url": "https://www.hotelllappland.se/spa",
+      "title": "Dagspa – Sele Spa Club",
+      "selector": "html:has(head link[rel=canonical][href='https://www.hotelllappland.se/spa']) main div:has(>h2:contains('Entrépriser'))",
+      "match": "Entrépriser",
+      "rows": "li,p",
+      "prices": true,
+      "pairedPriceLabels": [
+        "Måndag – torsdag",
+        "Fredag – lördag"
+      ],
+      "priceRows": "^(?:Måndag – torsdag|Fredag – lördag) – \\d+ kr / person$",
+      "terms": "^(?:Helgpris kan förekomma|Lån av badrock och tofflor ingår alltid)",
+      "requiredPriceRows": 2,
+      "requiredTermRows": 2
+    }
+  ],
   "hotell-lappland-pool-relax": [
     {
       "url": "https://www.hotelllappland.se/spa/pool-relax#priser",

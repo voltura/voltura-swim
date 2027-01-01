@@ -43569,6 +43569,1499 @@
           }
         }
       ]
+    },
+    {
+      "id": "no-hauso-folkebading",
+      "name": "Hauso folkebading",
+      "municipality": "Ullensvang",
+      "municipalityCode": "4618",
+      "operator": "Ullensvang kommune",
+      "directory": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+      "sections": [
+        {
+          "id": "no-hauso-folkebading",
+          "name": "Hauso folkebading",
+          "website": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+          "environment": "indoor",
+          "address": "Årekolvegen 9, 5777 Grimo",
+          "location": [
+            60.37500567499152,
+            6.642012235121628
+          ],
+          "hours": [
+            {
+              "label": "Publikumsbading",
+              "kind": "swim",
+              "facilityOnly": true,
+              "week": [
+                [
+                  {
+                    "start": 990,
+                    "end": 1095,
+                    "note": "Familiebading for føresette m/born tom 4. klasse"
+                  },
+                  {
+                    "start": 1110,
+                    "end": 1185,
+                    "note": "Helsebading/pensjonistar",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1080,
+                    "note": "Jenter og gutar (5. - 10. klasse)",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1095,
+                    "end": 1215,
+                    "note": "Damer og menn",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [],
+                [],
+                []
+              ],
+              "validFrom": "2027-01-05",
+              "validTo": "2027-06-23",
+              "notes": [
+                "Følgjer skuleruta 2026–2027; sjå særskilde aktivitetar og målgrupper.",
+                "Bassenget held 32 °C måndagar etter kommunen; temperatur andre dagar er ikkje oppgitt."
+              ],
+              "source": {
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+                "checkedAt": "2027-01-01T20:19:57.762Z"
+              }
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-04",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-03-01",
+              "to": "2027-03-05",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-03-22",
+              "to": "2027-03-29",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-05-06",
+              "to": "2027-05-07",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-05-17",
+              "to": "2027-05-17",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "directory": {
+              "url": "https://data.brreg.no/enhetsregisteret/api/underenheter/975281787",
+              "checkedAt": "2027-01-01T20:22:20.135Z"
+            },
+            "location": {
+              "url": "https://api.kartverket.no/adresser/v1/sok?adressetekst=%C3%85rekolvegen+9&kommunenummer=4618&treffPerSide=5",
+              "checkedAt": "2027-01-01T20:22:26.873Z"
+            },
+            "hours": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "hoursSupplement": {
+              "url": "https://ullensvang.kommune.no/tenester/oppvekst-og-utdanning/skule/vare-skular/hauso-skule/skuleruta/",
+              "checkedAt": "2027-01-01T20:21:10.081Z"
+            },
+            "admission": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "visit": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Folkebadinga følgjer skuleruta. Fyrste skuledag etter jul er 5. januar 2027; sjå publisert vekeplan og eventuelle avvik.",
+              "Bassenget held 32 °C måndagar etter kommunen; temperatur andre dagar er ikkje oppgitt."
+            ],
+            "links": [
+              {
+                "title": "Offisielt registrert anlegg",
+                "url": "https://data.brreg.no/enhetsregisteret/api/underenheter/975281787"
+              },
+              {
+                "title": "Offisiell adresse eller kommunalt kart",
+                "url": "https://api.kartverket.no/adresser/v1/sok?adressetekst=%C3%85rekolvegen+9&kommunenummer=4618&treffPerSide=5"
+              },
+              {
+                "title": "Kommunens folkebading",
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/"
+              },
+              {
+                "title": "Kommunens skulerute 2026–2027",
+                "url": "https://ullensvang.kommune.no/tenester/oppvekst-og-utdanning/skule/vare-skular/hauso-skule/skuleruta/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "title": "Kommunal folkebading",
+              "scope": "Ordinær kommunal folkebading; særskilde aktivitetar ikkje stadfesta",
+              "prices": [
+                "Barn frå 1. klasse til fylte 16 år 45 kr",
+                "Vaksen 90 kr",
+                "Honnør 65 kr",
+                "Familie (2 vaksne og 2 barn) 200 kr",
+                "Barn under skulealder gratis",
+                "Familiar i introduksjonsprogram gratis"
+              ],
+              "terms": [
+                "Barn nr. 3 i familien får halv pris. Årskort gjeld i eitt år og gir adgang til alle dei kommunale bassenga."
+              ],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            {
+              "title": "Årskort",
+              "scope": "Kommunal folkebading i Ullensvang",
+              "prices": [
+                "Barn 270 kr",
+                "Vaksen 540 kr",
+                "Honnør 390 kr",
+                "Familie (2 vaksne og 2 barn) 1 350 kr"
+              ],
+              "terms": [
+                "Gjeld i eitt år frå kjøpsdato på alle kommunale basseng."
+              ],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            {
+              "title": "Klippekort (10 klipp)",
+              "scope": "Kommunal folkebading i Ullensvang",
+              "prices": [
+                "Barn 180 kr",
+                "Vaksen 360 kr",
+                "Honnør 260 kr",
+                "Familie (2 vaksne og 2 barn) 800 kr"
+              ],
+              "terms": [],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-jondal-symjehall",
+      "name": "Jondal symjehall",
+      "municipality": "Ullensvang",
+      "municipalityCode": "4618",
+      "operator": "Ullensvang kommune",
+      "directory": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+      "sections": [
+        {
+          "id": "no-jondal-symjehall",
+          "name": "Jondal symjehall",
+          "website": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+          "environment": "indoor",
+          "address": "Vik 7, 5627 Jondal",
+          "location": [
+            60.27855654983145,
+            6.253036315542718
+          ],
+          "hours": [
+            {
+              "label": "Publikumsbading",
+              "kind": "swim",
+              "facilityOnly": true,
+              "week": [
+                [],
+                [
+                  {
+                    "start": 960,
+                    "end": 1005,
+                    "note": "Seniorbading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1020,
+                    "end": 1065,
+                    "note": "Familiebading og born f.o.m. 5. klasse"
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1125,
+                    "note": "Familiebading/alle aldrar"
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 960,
+                    "end": 1005,
+                    "note": "Familiebading og born f.o.m. 5. klasse"
+                  },
+                  {
+                    "start": 1020,
+                    "end": 1065,
+                    "note": "Familiebading og born f.o.m. 5. klasse"
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1125,
+                    "note": "Seniorbading og vaksne (16 år +)",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [],
+                []
+              ],
+              "validFrom": "2027-01-01",
+              "validTo": "2027-06-30",
+              "notes": [
+                "Ordinær publisert vekeplan; avklar eventuelle avvik og særskilde aktivitetar.",
+                "Jondal IL har eiga kvinnebading tysdag 20–21 og familiebading laurdag kl. 13.00–13.45 og 14.00–14.45. Laurdag har særskild betaling til idrettslaget; kommunale billettar er ikkje stadfesta for klubbøktene. Avvik i feriar er ikkje særskilt oppgitt."
+              ],
+              "source": {
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+                "checkedAt": "2027-01-01T20:19:57.762Z"
+              }
+            }
+          ],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "directory": {
+              "url": "https://data.brreg.no/enhetsregisteret/api/underenheter/975281698",
+              "checkedAt": "2027-01-01T20:22:20.248Z"
+            },
+            "location": {
+              "url": "https://api.kartverket.no/adresser/v1/sok?adressetekst=Vik+7&kommunenummer=4618&treffPerSide=5",
+              "checkedAt": "2027-01-01T20:22:26.916Z"
+            },
+            "hours": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "admission": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "visit": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Publisert ordinær vekeplan. Sjekk eventuelle endringar hos kommunen.",
+              "Jondal IL har eiga kvinnebading tysdag 20–21 og familiebading laurdag kl. 13.00–13.45 og 14.00–14.45. Laurdag har særskild betaling til idrettslaget; kommunale billettar er ikkje stadfesta for klubbøktene. Avvik i feriar er ikkje særskilt oppgitt."
+            ],
+            "links": [
+              {
+                "title": "Offisielt registrert anlegg",
+                "url": "https://data.brreg.no/enhetsregisteret/api/underenheter/975281698"
+              },
+              {
+                "title": "Offisiell adresse eller kommunalt kart",
+                "url": "https://api.kartverket.no/adresser/v1/sok?adressetekst=Vik+7&kommunenummer=4618&treffPerSide=5"
+              },
+              {
+                "title": "Kommunens folkebading",
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "title": "Kommunal folkebading",
+              "scope": "Kommunal tysdags- og torsdagsbading; ikkje Jondal IL sine separate økter",
+              "prices": [
+                "Barn frå 1. klasse til fylte 16 år 45 kr",
+                "Vaksen 90 kr",
+                "Honnør 65 kr",
+                "Familie (2 vaksne og 2 barn) 200 kr",
+                "Barn under skulealder gratis",
+                "Familiar i introduksjonsprogram gratis"
+              ],
+              "terms": [
+                "Barn nr. 3 i familien får halv pris. Årskort gjeld i eitt år og gir adgang til alle dei kommunale bassenga."
+              ],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            {
+              "title": "Årskort",
+              "scope": "Kommunal folkebading; ikkje stadfesta for Jondal IL sine eigne økter",
+              "prices": [
+                "Barn 270 kr",
+                "Vaksen 540 kr",
+                "Honnør 390 kr",
+                "Familie (2 vaksne og 2 barn) 1 350 kr"
+              ],
+              "terms": [
+                "Gjeld i eitt år frå kjøpsdato på alle kommunale basseng."
+              ],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            {
+              "title": "Klippekort (10 klipp)",
+              "scope": "Kommunal folkebading; ikkje stadfesta for Jondal IL sine eigne økter",
+              "prices": [
+                "Barn 180 kr",
+                "Vaksen 360 kr",
+                "Honnør 260 kr",
+                "Familie (2 vaksne og 2 barn) 800 kr"
+              ],
+              "terms": [],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-kinsarvik-folkebading",
+      "name": "Kinsarvik folkebading",
+      "municipality": "Ullensvang",
+      "municipalityCode": "4618",
+      "operator": "Ullensvang kommune",
+      "directory": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+      "sections": [
+        {
+          "id": "no-kinsarvik-folkebading",
+          "name": "Kinsarvik folkebading",
+          "website": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+          "environment": "indoor",
+          "address": "Sandvikevegen 16, 5780 Kinsarvik",
+          "location": [
+            60.37370900788144,
+            6.719639803430739
+          ],
+          "hours": [
+            {
+              "label": "Publikumsbading",
+              "kind": "swim",
+              "facilityOnly": true,
+              "week": [
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1080,
+                    "note": "Familiebading"
+                  },
+                  {
+                    "start": 1095,
+                    "end": 1140,
+                    "note": "Skuleungdom frå 5. klasse",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1155,
+                    "end": 1200,
+                    "note": "Mosjonistar",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1080,
+                    "note": "Familiebading"
+                  },
+                  {
+                    "start": 1095,
+                    "end": 1140,
+                    "note": "Mosjonistar",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [],
+                []
+              ],
+              "validFrom": "2027-01-05",
+              "validTo": "2027-06-23",
+              "notes": [
+                "Følgjer skuleruta 2026–2027; sjå særskilde aktivitetar og målgrupper.",
+                "Badestove for damer i partalsveker og menn i oddetalsveker; avklar tidspunkt og adgang. Torsdag 19.00–19.45 er merka trening, ikkje stadfesta ordinær drop-in."
+              ],
+              "source": {
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+                "checkedAt": "2027-01-01T20:19:57.762Z"
+              }
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-04",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-03-01",
+              "to": "2027-03-05",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-03-22",
+              "to": "2027-03-29",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-05-06",
+              "to": "2027-05-07",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-05-17",
+              "to": "2027-05-17",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+                "checkedAt": "2027-01-01T20:19:57.762Z"
+              },
+              "validTo": "2027-06-23",
+              "guidance": "Badestove for damer i partalsveker og menn i oddetalsveker; avklar tidspunkt og adgang. Torsdag 19.00–19.45 er merka trening, ikkje stadfesta ordinær drop-in."
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "directory": {
+              "url": "https://data.brreg.no/enhetsregisteret/api/underenheter/975289273",
+              "checkedAt": "2027-01-01T20:22:20.286Z"
+            },
+            "location": {
+              "url": "https://api.kartverket.no/adresser/v1/sok?adressetekst=Sandvikevegen+16&kommunenummer=4618&treffPerSide=5",
+              "checkedAt": "2027-01-01T20:22:26.958Z"
+            },
+            "hours": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "hoursSupplement": {
+              "url": "https://ullensvang.kommune.no/tenester/oppvekst-og-utdanning/skule/vare-skular/hauso-skule/skuleruta/",
+              "checkedAt": "2027-01-01T20:21:10.081Z"
+            },
+            "admission": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "visit": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Folkebadinga følgjer skuleruta. Fyrste skuledag etter jul er 5. januar 2027; sjå publisert vekeplan og eventuelle avvik.",
+              "Badestove for damer i partalsveker og menn i oddetalsveker; avklar tidspunkt og adgang. Torsdag 19.00–19.45 er merka trening, ikkje stadfesta ordinær drop-in."
+            ],
+            "links": [
+              {
+                "title": "Offisielt registrert anlegg",
+                "url": "https://data.brreg.no/enhetsregisteret/api/underenheter/975289273"
+              },
+              {
+                "title": "Offisiell adresse eller kommunalt kart",
+                "url": "https://api.kartverket.no/adresser/v1/sok?adressetekst=Sandvikevegen+16&kommunenummer=4618&treffPerSide=5"
+              },
+              {
+                "title": "Kommunens folkebading",
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/"
+              },
+              {
+                "title": "Kommunens skulerute 2026–2027",
+                "url": "https://ullensvang.kommune.no/tenester/oppvekst-og-utdanning/skule/vare-skular/hauso-skule/skuleruta/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "title": "Kommunal folkebading",
+              "scope": "Ordinær kommunal folkebading; særskilde aktivitetar ikkje stadfesta",
+              "prices": [
+                "Barn frå 1. klasse til fylte 16 år 45 kr",
+                "Vaksen 90 kr",
+                "Honnør 65 kr",
+                "Familie (2 vaksne og 2 barn) 200 kr",
+                "Barn under skulealder gratis",
+                "Familiar i introduksjonsprogram gratis"
+              ],
+              "terms": [
+                "Barn nr. 3 i familien får halv pris. Årskort gjeld i eitt år og gir adgang til alle dei kommunale bassenga."
+              ],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            {
+              "title": "Årskort",
+              "scope": "Kommunal folkebading i Ullensvang",
+              "prices": [
+                "Barn 270 kr",
+                "Vaksen 540 kr",
+                "Honnør 390 kr",
+                "Familie (2 vaksne og 2 barn) 1 350 kr"
+              ],
+              "terms": [
+                "Gjeld i eitt år frå kjøpsdato på alle kommunale basseng."
+              ],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            {
+              "title": "Klippekort (10 klipp)",
+              "scope": "Kommunal folkebading i Ullensvang",
+              "prices": [
+                "Barn 180 kr",
+                "Vaksen 360 kr",
+                "Honnør 260 kr",
+                "Familie (2 vaksne og 2 barn) 800 kr"
+              ],
+              "terms": [],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-odda-folkebad",
+      "name": "Odda folkebad",
+      "municipality": "Ullensvang",
+      "municipalityCode": "4618",
+      "operator": "Ullensvang kommune",
+      "directory": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+      "sections": [
+        {
+          "id": "no-odda-folkebad",
+          "name": "Odda folkebad",
+          "website": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+          "environment": "indoor",
+          "address": "Bygdarbøen 2, 5750 Odda",
+          "location": [
+            60.0657348958907,
+            6.546176957209537
+          ],
+          "hours": [
+            {
+              "label": "Publikumsbading",
+              "kind": "swim",
+              "facilityOnly": true,
+              "week": [
+                [
+                  {
+                    "start": 855,
+                    "end": 1050,
+                    "note": "Vaksne",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 780,
+                    "end": 960,
+                    "note": "Vaksne",
+                    "restricted": true
+                  },
+                  {
+                    "start": 960,
+                    "end": 1155,
+                    "note": "Familie/barn"
+                  }
+                ],
+                [
+                  {
+                    "start": 855,
+                    "end": 990,
+                    "note": "Roleg svømming for vaksne",
+                    "restricted": true
+                  },
+                  {
+                    "start": 990,
+                    "end": 1170,
+                    "note": "Vaksne",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 480,
+                    "note": "Vaksne",
+                    "restricted": true
+                  },
+                  {
+                    "start": 780,
+                    "end": 840,
+                    "note": "Pensjonistsymjing",
+                    "restricted": true
+                  },
+                  {
+                    "start": 900,
+                    "end": 960,
+                    "note": "Vaksne",
+                    "restricted": true
+                  },
+                  {
+                    "start": 960,
+                    "end": 1155,
+                    "note": "Familie/barn"
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1020,
+                    "note": "Familie/barn"
+                  },
+                  {
+                    "start": 1020,
+                    "end": 1170,
+                    "note": "Vaksne",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 450,
+                    "end": 630,
+                    "note": "Vaksne",
+                    "restricted": true
+                  },
+                  {
+                    "start": 660,
+                    "end": 840,
+                    "note": "Familie/barn"
+                  }
+                ],
+                []
+              ],
+              "validFrom": "2027-01-01",
+              "validTo": "2027-06-30",
+              "notes": [
+                "Ordinær publisert vekeplan; avklar eventuelle avvik og særskilde aktivitetar.",
+                "Måndag 17.45–19.00 er Helsesportgruppa, måndag 17.30–19.30 er badestova open for alle. Torsdag 14–15 er vassgym. Stadfest adgang og vilkår for særskilde aktivitetar."
+              ],
+              "source": {
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+                "checkedAt": "2027-01-01T20:19:57.762Z"
+              }
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": [
+                {
+                  "start": 450,
+                  "end": 630,
+                  "note": "Vaksne",
+                  "restricted": true
+                },
+                {
+                  "start": 660,
+                  "end": 840,
+                  "note": "Familie/barn"
+                }
+              ]
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+                "checkedAt": "2027-01-01T20:19:57.762Z"
+              },
+              "validTo": "2027-06-30",
+              "guidance": "Måndag 17.45–19.00 er Helsesportgruppa, måndag 17.30–19.30 er badestova open for alle. Torsdag 14–15 er vassgym. Stadfest adgang og vilkår for særskilde aktivitetar."
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": true,
+              "source": {
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+                "checkedAt": "2027-01-01T20:19:57.762Z"
+              },
+              "validTo": "2027-06-30",
+              "guidance": "Vassgym torsdag kl. 14–15 etter kommunen. Avklar adgang og betaling for gruppetreninga."
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "directory": {
+              "url": "https://data.brreg.no/enhetsregisteret/api/underenheter/978606539",
+              "checkedAt": "2027-01-01T20:22:20.323Z"
+            },
+            "location": {
+              "url": "https://api.kartverket.no/adresser/v1/sok?adressetekst=Bygdarb%C3%B8en+2&kommunenummer=4618&treffPerSide=5",
+              "checkedAt": "2027-01-01T20:22:27.006Z"
+            },
+            "hours": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "admission": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "visit": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Publisert ordinær vekeplan. Sjekk eventuelle endringar hos kommunen.",
+              "Måndag 17.45–19.00 er Helsesportgruppa, måndag 17.30–19.30 er badestova open for alle. Torsdag 14–15 er vassgym. Stadfest adgang og vilkår for særskilde aktivitetar."
+            ],
+            "links": [
+              {
+                "title": "Offisielt registrert anlegg",
+                "url": "https://data.brreg.no/enhetsregisteret/api/underenheter/978606539"
+              },
+              {
+                "title": "Offisiell adresse eller kommunalt kart",
+                "url": "https://api.kartverket.no/adresser/v1/sok?adressetekst=Bygdarb%C3%B8en+2&kommunenummer=4618&treffPerSide=5"
+              },
+              {
+                "title": "Kommunens folkebading",
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "title": "Kommunal folkebading",
+              "scope": "Ordinær kommunal folkebading; særskilde aktivitetar ikkje stadfesta",
+              "prices": [
+                "Barn frå 1. klasse til fylte 16 år 45 kr",
+                "Vaksen 90 kr",
+                "Honnør 65 kr",
+                "Familie (2 vaksne og 2 barn) 200 kr",
+                "Barn under skulealder gratis",
+                "Familiar i introduksjonsprogram gratis"
+              ],
+              "terms": [
+                "Barn nr. 3 i familien får halv pris. Årskort gjeld i eitt år og gir adgang til alle dei kommunale bassenga."
+              ],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            {
+              "title": "Årskort",
+              "scope": "Kommunal folkebading i Ullensvang",
+              "prices": [
+                "Barn 270 kr",
+                "Vaksen 540 kr",
+                "Honnør 390 kr",
+                "Familie (2 vaksne og 2 barn) 1 350 kr"
+              ],
+              "terms": [
+                "Gjeld i eitt år frå kjøpsdato på alle kommunale basseng."
+              ],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            {
+              "title": "Klippekort (10 klipp)",
+              "scope": "Kommunal folkebading i Ullensvang",
+              "prices": [
+                "Barn 180 kr",
+                "Vaksen 360 kr",
+                "Honnør 260 kr",
+                "Familie (2 vaksne og 2 barn) 800 kr"
+              ],
+              "terms": [],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-roldal-folkebading",
+      "name": "Røldal folkebading",
+      "municipality": "Ullensvang",
+      "municipalityCode": "4618",
+      "operator": "Ullensvang kommune",
+      "directory": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+      "sections": [
+        {
+          "id": "no-roldal-folkebading",
+          "name": "Røldal folkebading",
+          "website": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+          "environment": "indoor",
+          "address": "Seimsvegen 1, 5760 Røldal",
+          "location": [
+            59.83200497920221,
+            6.813713722470362
+          ],
+          "hours": [
+            {
+              "label": "Publikumsbading",
+              "kind": "swim",
+              "facilityOnly": true,
+              "week": [
+                [],
+                [
+                  {
+                    "start": 1080,
+                    "end": 1140,
+                    "note": "8. - 10. klasse",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1200,
+                    "note": "3. - 7. klasse (1. + 2. klasse)",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1080,
+                    "end": 1170,
+                    "note": "Symjing (over 16 år)",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1080,
+                    "note": "Barnehage (1. + 2. klasse)",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [],
+                []
+              ],
+              "validFrom": "2027-01-05",
+              "validTo": "2027-06-23",
+              "notes": [
+                "Følgjer skuleruta 2026–2027; sjå særskilde aktivitetar og målgrupper.",
+                "Vassgymnastikk tysdag kl. 09–10. Born til og med 4. klasse må vera saman med ein vaksen. Born i 1. og 2. klasse kan velga tysdag eller torsdag etter tryggleik i bassenget."
+              ],
+              "source": {
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+                "checkedAt": "2027-01-01T20:19:57.762Z"
+              }
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-04",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-03-01",
+              "to": "2027-03-05",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-03-22",
+              "to": "2027-03-29",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-05-06",
+              "to": "2027-05-07",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-05-17",
+              "to": "2027-05-17",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": true,
+              "source": {
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+                "checkedAt": "2027-01-01T20:19:57.762Z"
+              },
+              "validTo": "2027-06-23",
+              "guidance": "Vassgymnastikk tysdag kl. 09–10 etter kommunen. Avklar adgang og betaling for gruppetreninga."
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "directory": {
+              "url": "https://data.brreg.no/enhetsregisteret/api/underenheter/975281736",
+              "checkedAt": "2027-01-01T20:22:20.364Z"
+            },
+            "location": {
+              "url": "https://api.kartverket.no/adresser/v1/sok?adressetekst=Seimsvegen+1&kommunenummer=4618&treffPerSide=5",
+              "checkedAt": "2027-01-01T20:22:27.048Z"
+            },
+            "hours": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "hoursSupplement": {
+              "url": "https://ullensvang.kommune.no/tenester/oppvekst-og-utdanning/skule/vare-skular/hauso-skule/skuleruta/",
+              "checkedAt": "2027-01-01T20:21:10.081Z"
+            },
+            "admission": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "visit": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Folkebadinga følgjer skuleruta. Fyrste skuledag etter jul er 5. januar 2027; sjå publisert vekeplan og eventuelle avvik.",
+              "Vassgymnastikk tysdag kl. 09–10. Born til og med 4. klasse må vera saman med ein vaksen. Born i 1. og 2. klasse kan velga tysdag eller torsdag etter tryggleik i bassenget."
+            ],
+            "links": [
+              {
+                "title": "Offisielt registrert anlegg",
+                "url": "https://data.brreg.no/enhetsregisteret/api/underenheter/975281736"
+              },
+              {
+                "title": "Offisiell adresse eller kommunalt kart",
+                "url": "https://api.kartverket.no/adresser/v1/sok?adressetekst=Seimsvegen+1&kommunenummer=4618&treffPerSide=5"
+              },
+              {
+                "title": "Kommunens folkebading",
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/"
+              },
+              {
+                "title": "Kommunens skulerute 2026–2027",
+                "url": "https://ullensvang.kommune.no/tenester/oppvekst-og-utdanning/skule/vare-skular/hauso-skule/skuleruta/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "title": "Kommunal folkebading",
+              "scope": "Ordinær kommunal folkebading; særskilde aktivitetar ikkje stadfesta",
+              "prices": [
+                "Barn frå 1. klasse til fylte 16 år 45 kr",
+                "Vaksen 90 kr",
+                "Honnør 65 kr",
+                "Familie (2 vaksne og 2 barn) 200 kr",
+                "Barn under skulealder gratis",
+                "Familiar i introduksjonsprogram gratis"
+              ],
+              "terms": [
+                "Barn nr. 3 i familien får halv pris. Årskort gjeld i eitt år og gir adgang til alle dei kommunale bassenga."
+              ],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            {
+              "title": "Årskort",
+              "scope": "Kommunal folkebading i Ullensvang",
+              "prices": [
+                "Barn 270 kr",
+                "Vaksen 540 kr",
+                "Honnør 390 kr",
+                "Familie (2 vaksne og 2 barn) 1 350 kr"
+              ],
+              "terms": [
+                "Gjeld i eitt år frå kjøpsdato på alle kommunale basseng."
+              ],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            {
+              "title": "Klippekort (10 klipp)",
+              "scope": "Kommunal folkebading i Ullensvang",
+              "prices": [
+                "Barn 180 kr",
+                "Vaksen 360 kr",
+                "Honnør 260 kr",
+                "Familie (2 vaksne og 2 barn) 800 kr"
+              ],
+              "terms": [],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-skare-folkebading",
+      "name": "Skare folkebading",
+      "municipality": "Ullensvang",
+      "municipalityCode": "4618",
+      "operator": "Ullensvang kommune",
+      "directory": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+      "sections": [
+        {
+          "id": "no-skare-folkebading",
+          "name": "Skare folkebading",
+          "website": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+          "environment": "indoor",
+          "address": "Tjøreskarv, 5763 Skare",
+          "location": [
+            59.931171,
+            6.596606
+          ],
+          "hours": [
+            {
+              "label": "Publikumsbading",
+              "kind": "swim",
+              "facilityOnly": true,
+              "week": [
+                [],
+                [
+                  {
+                    "start": 990,
+                    "end": 1110,
+                    "note": "Familie"
+                  },
+                  {
+                    "start": 1110,
+                    "end": 1170,
+                    "note": "Barn og ungdom frå 5. klasse",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1170,
+                    "end": 1230,
+                    "note": "Vaksen",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "validFrom": "2027-01-05",
+              "validTo": "2027-06-23",
+              "notes": [
+                "Følgjer skuleruta 2026–2027; sjå særskilde aktivitetar og målgrupper.",
+                "Badestove for herrer i oddetalsveker og damer i partalsveker; avklar tidspunkt og adgang."
+              ],
+              "source": {
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+                "checkedAt": "2027-01-01T20:19:57.762Z"
+              }
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-04",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-03-01",
+              "to": "2027-03-05",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-03-22",
+              "to": "2027-03-29",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-05-06",
+              "to": "2027-05-07",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            },
+            {
+              "from": "2027-05-17",
+              "to": "2027-05-17",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "intervals": []
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+                "checkedAt": "2027-01-01T20:19:57.762Z"
+              },
+              "validTo": "2027-06-23",
+              "guidance": "Badestove for herrer i oddetalsveker og damer i partalsveker; avklar tidspunkt og adgang."
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "directory": {
+              "url": "https://data.brreg.no/enhetsregisteret/api/underenheter/875281712",
+              "checkedAt": "2027-01-01T20:22:20.401Z"
+            },
+            "location": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:18:00Z"
+            },
+            "hours": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "hoursSupplement": {
+              "url": "https://ullensvang.kommune.no/tenester/oppvekst-og-utdanning/skule/vare-skular/hauso-skule/skuleruta/",
+              "checkedAt": "2027-01-01T20:21:10.081Z"
+            },
+            "admission": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            "visit": {
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Folkebadinga følgjer skuleruta. Fyrste skuledag etter jul er 5. januar 2027; sjå publisert vekeplan og eventuelle avvik.",
+              "Badestove for herrer i oddetalsveker og damer i partalsveker; avklar tidspunkt og adgang."
+            ],
+            "links": [
+              {
+                "title": "Offisielt registrert anlegg",
+                "url": "https://data.brreg.no/enhetsregisteret/api/underenheter/875281712"
+              },
+              {
+                "title": "Offisiell adresse eller kommunalt kart",
+                "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/"
+              },
+              {
+                "title": "Kommunens skulerute 2026–2027",
+                "url": "https://ullensvang.kommune.no/tenester/oppvekst-og-utdanning/skule/vare-skular/hauso-skule/skuleruta/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "title": "Kommunal folkebading",
+              "scope": "Ordinær kommunal folkebading; særskilde aktivitetar ikkje stadfesta",
+              "prices": [
+                "Barn frå 1. klasse til fylte 16 år 45 kr",
+                "Vaksen 90 kr",
+                "Honnør 65 kr",
+                "Familie (2 vaksne og 2 barn) 200 kr",
+                "Barn under skulealder gratis",
+                "Familiar i introduksjonsprogram gratis"
+              ],
+              "terms": [
+                "Barn nr. 3 i familien får halv pris. Årskort gjeld i eitt år og gir adgang til alle dei kommunale bassenga."
+              ],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            {
+              "title": "Årskort",
+              "scope": "Kommunal folkebading i Ullensvang",
+              "prices": [
+                "Barn 270 kr",
+                "Vaksen 540 kr",
+                "Honnør 390 kr",
+                "Familie (2 vaksne og 2 barn) 1 350 kr"
+              ],
+              "terms": [
+                "Gjeld i eitt år frå kjøpsdato på alle kommunale basseng."
+              ],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            },
+            {
+              "title": "Klippekort (10 klipp)",
+              "scope": "Kommunal folkebading i Ullensvang",
+              "prices": [
+                "Barn 180 kr",
+                "Vaksen 360 kr",
+                "Honnør 260 kr",
+                "Familie (2 vaksne og 2 barn) 800 kr"
+              ],
+              "terms": [],
+              "url": "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+              "checkedAt": "2027-01-01T20:19:57.762Z"
+            }
+          ]
+        }
+      ]
     }
   ],
   "coverage": [
@@ -45384,7 +46877,10 @@
     {
       "municipalityCode": "4618",
       "status": "in review",
-      "sources": []
+      "sources": [
+        "https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/"
+      ],
+      "reviewedAt": "2027-01-01"
     },
     {
       "municipalityCode": "4619",

@@ -701,8 +701,11 @@ const tariffs = [
   },
   {
     url: "https://hvammsvik.com/hot-springs/",
-    checkedAt: "2026-12-31T05:06:00.000Z",
-    digest: "121e798fcdb1a30f1bb4416c7a94c243bdd68a84f3813b006fe3593ff2415781",
+    // Native current Natural range/age/inclusions still match; a changed
+    // article requires the next real scheduled download of this exact edition.
+    checkedAt: "2027-01-01T20:11:57.876Z",
+    digest: "ada9630feec52f265b01050fa167e91f5e3c000019425441379157b192121ad2",
+    previousAlternatives: [{"url":"https://hvammsvik.com/hot-springs/","checkedAt":"2026-12-31T18:16:08.102Z","title":"Aðgangur í sjóböðin","scope":"Natural – stakur almennur aðgangur","prices":["Natural 5.900–9.900 ISK"],"terms":["Lágmarksaldur er 10 ár. Aðgangur að náttúrulaugunum og jarðhitasánu fylgir."]}],
     proofs: ["Guests must be 10 or older to use the hot springs.","Natural Price Range:5.900 - 9.900 ISK","Unlimited access to all our natural hot springs and geothermal sauna"],
     previous: {"url":"https://hvammsvik.com/hot-springs/","checkedAt":"2026-12-11T12:10:22.568Z","title":"Aðgangur í sjóböðin","scope":"Natural – stakur almennur aðgangur","prices":["Natural 5.900–9.900 ISK"],"terms":["Verð fer eftir komu. Aðgangur að átta sjóböðum og jarðhitasánu fylgir. Classic og Comfort eru aðrir pakkar."]},
     offer: {"title":"Aðgangur í sjóböðin","scope":"Natural – stakur almennur aðgangur","prices":["Natural 5.900–9.900 ISK"],"terms":["Lágmarksaldur er 10 ár. Aðgangur að náttúrulaugunum og jarðhitasánu fylgir."]},

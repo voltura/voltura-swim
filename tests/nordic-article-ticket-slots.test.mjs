@@ -64,3 +64,19 @@ test("new Bølgen multi-read public tariff occupies slot 2 without moving any ot
   assert.equal([...slots.values()].filter(slot=>slot===5).length,[...old.values()].filter(slot=>slot===5).length);
   assert.equal([...slots.values()].filter(slot=>slot===2).length,[...old.values()].filter(slot=>slot===2).length+1);
 });
+
+test("new Morud rendered public tariff uses DK slot 2 without shifting any previous route", () => {
+  const market="dk", urls=urlsByMarket.get(market), morud="https://www.friluftsbad.dk/priser";
+  const baseline=new Map(nordicArticleTicketBaseline[market].flatMap((group,slot)=>group.split(" ").filter(Boolean).map(key=>[key,slot])));
+  const slots=stableNordicArticleTicketSlots(market,urls);
+  assert.ok(urls.has(morud));assert.equal(slots.get(morud),2);
+  const old=stableNordicArticleTicketSlots(market,[...urls].filter(url=>url!==morud));
+  assert.equal(createHash("sha256").update(morud).digest().readUInt32BE(12)%24,9);
+  for(const [url,slot] of old){
+    const hash=createHash("sha256").update(url).digest(),key=hash.subarray(0,12).toString("base64url");
+    assert.equal(slot,baseline.get(key)??hash.readUInt32BE(12)%24);
+    assert.equal(slots.get(url),slot);
+  }
+  assert.equal([...slots.values()].filter(slot=>slot===9).length,[...old.values()].filter(slot=>slot===9).length);
+  assert.equal([...slots.values()].filter(slot=>slot===2).length,[...old.values()].filter(slot=>slot===2).length+1);
+});

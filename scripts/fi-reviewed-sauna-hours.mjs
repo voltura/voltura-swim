@@ -559,7 +559,9 @@ export const saunaReviews = [
     name: "Kauhtuan sauna",
     environment: "indoor",
     url: "https://hameenkyrontalviuimarit.fi/",
-    proof: "844e29e4c1759175d0384deb5ee110858be7e5301c45f31724652049cfe5f612",
+    // Jan 1 native renewed homepage and current operator booking page agree: same public week,
+    // cash desk cutoffs, Jan 1 closed and Jan 6 open. No other timetable changes.
+    proof: "78703645a0ae282eb6cc8f6381f00f72069ed33dbb883b613533b71964e0965e",
     prior: "61ec87b6e00a3a0d5c2342b53e2f479e45cc044bf8c9922d94568f023236614c",
     currentPrior: ["6f7825f37cc7136a5f1b4a3cd628dd51d176edc75fb3133480953fa526556e0d"],
     through: "2027-01-31",

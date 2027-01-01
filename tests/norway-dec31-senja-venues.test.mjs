@@ -1,3 +1,4 @@
+import { withoutUllensvangAdditions, ullensvangAdditionIds } from "./helpers/norwegian-replay.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
@@ -10,12 +11,13 @@ const site="https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idret
 test("Eight Senja public venues are distinct, registry- and map-pinned, with no fabricated holiday restart or prices",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>!ids.includes(f.id)&&!["no-valle-kultursenter-symjehall","no-froya-svommehall","no-bykle-samfunnshus-symjehall","no-hatlestrand-svommehall","no-rosendal-svommehall","no-undarheim-svommehall","no-velledalen-symjehall","no-hap-i-havet","no-volla-svommehall" ].includes(f.id));
+  old.facilities=withoutUllensvangAdditions(old.facilities);
   assert.equal(marketInventoryDigest(old),"623857f8112c5498391532eae648b91f2e0fcdec90266c968f2721b36a8ff947");
   const original=structuredClone(old.facilities);
   assert.equal(addReviewedVenues(old,seed),true);
   assert.deepEqual(old.facilities.slice(0,original.length),original);
   assert.equal(addReviewedVenues(old,seed),false);
-  assert.equal(old.facilities.length,original.length+ids.length+6+2+1);
+  assert.equal(old.facilities.length,original.length+ids.length+6+2+1+ullensvangAdditionIds.length);
   const found=ids.map(id=>old.facilities.find(f=>f.id===id));
   assert.equal(new Set(found.map(f=>f.sections[0].address)).size,ids.length);
   assert.equal(new Set(found.map(f=>f.sections[0].location.join(","))).size,ids.length);

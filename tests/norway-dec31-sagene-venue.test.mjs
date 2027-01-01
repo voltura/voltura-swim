@@ -1,3 +1,4 @@
+import { withoutUllensvangAdditions, ullensvangAdditionIds } from "./helpers/norwegian-replay.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
@@ -9,12 +10,13 @@ const id="no-sagene-folkebad",at="2026-12-31T13:20:57.908Z";
 test("Sagene is a new public venue with booking-scoped swimming, exact geometry and no invented timetable",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>f.id!==id&&!["no-finnsnes-folkebad","no-senjahopen-svommehall","no-husoy-svommebasseng","no-vangsvik-svommebasseng","no-stonglandseidet-svommebasseng","no-gibostad-svommebasseng","no-medby-svommehall","no-fjordgard-svommebasseng","no-valle-kultursenter-symjehall","no-froya-svommehall","no-bykle-samfunnshus-symjehall","no-hatlestrand-svommehall","no-rosendal-svommehall","no-undarheim-svommehall","no-velledalen-symjehall","no-hap-i-havet","no-volla-svommehall" ].includes(f.id));
+  old.facilities=withoutUllensvangAdditions(old.facilities);
   assert.equal(marketInventoryDigest(old),"8fb8972430e92c0ee88471e09242ad494947acae9b717e6eebad3e61929535e1");
   const original=structuredClone(old.facilities);
   assert.equal(addReviewedVenues(old,seed),true);
   assert.deepEqual(old.facilities.slice(0,original.length),original);
   assert.equal(addReviewedVenues(old,seed),false);
-  assert.equal(old.facilities.length,original.length+1+14+2+1);
+  assert.equal(old.facilities.length,original.length+1+14+2+1+ullensvangAdditionIds.length);
   const f=old.facilities.find(f=>f.id===id),s=f.sections[0];
   assert.deepEqual(s.location,[59.9314009804829,10.759245082930647]);
   assert.deepEqual(s.pools,[{name:"Svømmebasseng",kind:"leisure",length:12.5,width:6}]);

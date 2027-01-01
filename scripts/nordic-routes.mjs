@@ -114,6 +114,7 @@ const copenhagenPools = new Set([
 
 // This function resolves identities only. Both dry planning and real collection
 // use the same validated destination and the same precedence.
+import { lempoistenId,lempoLekiUrl } from "./fi-lempoisten-public-programmes.mjs";
 export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const section = facility.sections[0];
   if (market === "ax" && isReviewedAlandSite(facility.id) && !matchesAlandSite(facility)) return;
@@ -210,6 +211,8 @@ export function planNordicSections(route, facility, plan) {
   for (const key of ["finnish","norwegian","iceland"]) {
     const entry = route[key];
     if (entry?.extraUrl && !entry.extra) plan(section.id, "hoursSupplement", key, entry.extraUrl);
+    if (key==="finnish"&&entry?.id===lempoistenId&&entry.thirdUrl===lempoLekiUrl)
+      plan(section.id,"hoursSupplement",key,lempoLekiUrl);
   }
   if (route.danish?.extraUrl) plan(section.id, "hoursSupplement", "danish", route.danish.extraUrl);
   if (outdoorPool) plan(outdoorPool.id, "status", "gladsaxeOutdoor", gladsaxeOutdoorUrl);
