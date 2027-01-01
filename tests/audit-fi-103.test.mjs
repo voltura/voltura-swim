@@ -37,6 +37,15 @@ function snapshot(review) {
   if (["fi-lauteet-hameenlinna","fi-kiulu-rantasauna-vihti"].includes(section.id))
     section.reservationOnly = Boolean(review.reservationOnly);
 
+  // The current public winter programme is prebooked; the historical
+  // static seed predates the exact runtime reservation-mode adjustment.
+  if(section.id==="fi-jyvaskylan-saunakyla"){
+    assert.equal(section.reservationOnly,undefined);
+    assert.equal(review.reservationOnly,true);
+    assert.equal(section.website,"https://saunakyla.fi/fi/talvisaunat-2026-2027/");
+    assert.equal(section.address,"Saunakylä, Jämsä");
+    section.reservationOnly=true;
+  }
   // Current independently verified Lehtimäki pool is restricted to arranged school/therapy sessions.
   if (section.id === "fi-lehtimaen-opiston-uimahalli") section.reservationOnly = true;
   if (section.id === "fi-oulun-saunalautta-hehku") delete section.reservationOnly;
@@ -142,14 +151,30 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         reviewId+=":reserved";
       }else{
         assert.equal(review.address,"Kasarmintie 31, 90230 Oulu");
-        assert.equal(review.entries.length,1);
-        assert.deepEqual(review.entries[0].amenities,{accessible:true});
+        assert.equal(review.entries.length,2);
+        const access=review.entries.filter(e=>e.amenities?.accessible===true),gym=review.entries.filter(e=>e.amenities?.gym===false);
+        assert.equal(access.length,1);assert.equal(gym.length,1);
+        assert.deepEqual(access[0].amenities,{accessible:true});
+        assert.deepEqual(gym[0].amenities,{gym:false});
+        assert.equal(gym[0].checkedAt,"2027-01-01T16:43:00.000Z");
+        assert.equal(gym[0].negativeProofThrough,"2027-06-30");
+        assert.equal(gym[0].url,"https://www.rantapallo.fi/suomen-matkailu/koe-kesan-parhaat-loylyt-keskella-jokea-oulun-tunnelmallinen-saunalautta-on-todellinen-suomi-kesan-elamys/");
         reviewId+=":public";
       }
     }
     // Kurikka has a legacy LIPAS identity and a current official owner URL
     // for the two exact same outdoor venues. Verify the disjoint versions
     // individually without weakening the duplicate-section rule elsewhere.
+    if(section.id==="fi-sarvijoen-maauimala"){
+      const variants=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.deepEqual(variants.map(r=>r.website),["https://api.lipas.fi/v1/sports-places/98166","https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/sarvijoen-maauimala/"]);
+      assert.deepEqual(variants[0].entries,variants[1].entries);
+      assert.equal(review.entries.length,1);
+      assert.deepEqual(review.entries[0].amenities,{hotTub:false});
+      assert.equal(review.entries[0].checkedAt,"2027-01-01T16:39:00.946Z");
+      assert.equal(review.entries[0].negativeProofThrough,"2027-06-30");
+      reviewId+=":"+review.website;
+    }
     if (section.id === "fi-niemenkylan-maauimala") {
       assert.ok(["https://api.lipas.fi/v1/sports-places/98178", "https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/niemenkylan-maauimala/"].includes(review.website));
       reviewId += ":" + review.website;
@@ -435,8 +460,33 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
     applyDecemberReview(catalogue, fi, reviewId==="fi-saariselan-sauna:pass"?"2027-01-01T12:47:28.951Z":
       reviewId==="fi-aurajarvi-sastamala:historical"?"2027-01-01T14:04:39.879Z":
       reviewId==="fi-loyly-helsinki:historical"?"2027-01-01T15:55:29.288Z":
-      reviewId==="fi-luoto-kuopio:historical"?"2027-01-01T16:12:15.999Z":"2027-01-02T18:00:00Z");
+      reviewId==="fi-luoto-kuopio:historical"?"2027-01-01T16:12:15.999Z":
+      ["fi-kotkan-uimala-katariina","fi-katariinan-maauimala"].includes(reviewId)?"2027-01-01T16:48:07.770Z":"2027-01-02T18:00:00Z");
     assert.deepEqual(catalogue, applied, section.id);
+    if(["fi-kotkan-uimala-katariina","fi-katariinan-maauimala"].includes(reviewId)){
+      // The independent typed LIPAS indoor/outdoor measurement was
+      // verified after the original operator visitor entries. Preserve
+      // historical idempotence above, then assert the precise successor.
+      const expected=structuredClone(applied),dest=expected.facilities[0].sections.find(s=>s.id===section.id);
+      const indoor=reviewId==="fi-kotkan-uimala-katariina";
+      const proof=review.entries.find(e=>e.katariinaPoolScope);
+      assert.equal(proof.checkedAt,indoor?"2027-01-01T16:38:46.084Z":"2027-01-01T16:38:46.018Z");
+      const note=indoor
+        ?"Sisäaltaat ovat 25 metrin uima-allas, 12 metrin terapia-allas ja kaksi lastenallasta. LIPASin sisäaltaiden opetus- ja lastenallas on rekisterissä 10 ja 5 metriä, mutta mittoja ei ole yksiselitteisesti kohdistettu kaupungin käyttämiin kahteen lastenaltaan nimeen. Ulkoalueen 50 metrin allas ja ulkolastenallas eivät kuulu sisäaltaisiin."
+        :"Maauimalan 50 metrin uima-altaan lisäksi ulkoalueella on erillinen 10 metrin lastenallas. Tieto ei vahvista tulevaa kesäaukioloa tai veden lämpötilaa.";
+      if(indoor){
+        assert.deepEqual(dest.pools.map(p=>[p.name,p.length,p.temperature]),[["Pääallas",25,27],["Terapia-allas",undefined,27],["Lasten allas",undefined,29],["Pienten lasten allas",undefined,29]]);
+        dest.pools[1].length=12;
+      }else{
+        assert.deepEqual(dest.pools,[{name:"Pääallas",length:50,kind:"lap"}]);
+        dest.pools.push({name:"Lastenallas",length:10,kind:"leisure"});
+      }
+      dest.sources.poolMeasurements={url:"https://api.lipas.fi/v2/sports-sites/505859",checkedAt:"2027-01-01T16:48:07.771Z"};
+      dest.visit.notes.push(note);
+      if(!dest.visit.links.some(l=>l.url===proof.url))dest.visit.links.push({title:"Kunnan allastiedot",url:proof.url});
+      applyDecemberReview(catalogue,fi,"2027-01-02T18:00:00Z");
+      assert.deepEqual(catalogue,expected,section.id);
+    }
     if(reviewId==="fi-luoto-kuopio:historical"){
       const expected=structuredClone(applied),dest=expected.facilities[0].sections.find(s=>s.id===section.id);
       const later=finnishVisitorReviews.find(r=>r.section===section.id&&r.address==="Makasiininkatu 5, 70100 Kuopio").entries[0];

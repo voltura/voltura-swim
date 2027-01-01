@@ -1,3 +1,5 @@
+import {aalborgPublicSaunaUrl,readAalborgPublicSauna} from "./danish-aalborg-public-sauna.mjs";
+import {braendesgaardRest,readBraendesgaardRest} from "./danish-braendesgaard-rest-source.mjs";
 import {koegeRest,readKoegeRest} from "./danish-koege-rest-source.mjs";
 import {hillerodTower,readHillerodTower} from "./danish-hillerod-tower-source.mjs";
 import {lysengTower,readLysengTower} from "./danish-lyseng-tower-source.mjs";
@@ -138,6 +140,8 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.lysengTower===true&&rule.url===lysengTower.url)page.readDocument=readLysengTower;
     if(rule.hillerodTower===true&&rule.url===hillerodTower.url)page.readDocument=readHillerodTower;
     if(rule.koegeRest===true&&rule.url===koegeRest.url)page.readDocument=readKoegeRest;
+    if(rule.braendesgaardRest===true&&rule.url===braendesgaardRest.url)page.readDocument=readBraendesgaardRest;
+    if(rule.aalborgPublicSauna===true&&rule.url===aalborgPublicSaunaUrl)page.readDocument=readAalborgPublicSauna;
     if(rule.jellingGallery===true&&jellingGalleryReviews.some(r=>r.url===rule.url))page.readDocument=readJellingGallery;
     if(rule.ringkoebingAccess===true&&rule.url===ringkoebingAccessUrl)page.readDocument=readRingkoebingAccess;
     if(rule.themRamp===true&&rule.url===themRampUrl)page.readDocument=readThemRamp;

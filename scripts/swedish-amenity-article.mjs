@@ -6,6 +6,7 @@ import { refreshSwedishFutureClosures, refreshEmmabodaClosureNote } from "./swed
 import { refreshKampementPlan } from "./swedish-kampementsbadet-plan.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import { swedishPdfAmenityPages, refreshSwedishPdfAmenities } from "./swedish-amenity-pdf.mjs";
+import { swedishPhotoAmenityPages, refreshSwedishPhotoAmenities } from "./swedish-amenity-photo.mjs";
 
 export function swedishAmenityArticle(html, url) {
   if (url === "https://staffanstorp.se/kommun-och-politik/kontakt/faq-kommun/faq-kultur-och-fritid/") {
@@ -103,14 +104,15 @@ export function swedishAmenityArticle(html, url) {
 
 const amenities = reviewedFilterArticles(swedishAmenityReviews, swedishAmenityArticle, "swedishAmenities");
 const partialAccess = reviewedFilterArticles(swedishPartialAccessNotes, swedishAmenityArticle, "swedishAmenities");
-export const swedishAmenityPages = (...args) => [...amenities.pages(...args),...partialAccess.pages(...args),...swedishPdfAmenityPages(...args)];
+export const swedishAmenityPages = (...args) => [...amenities.pages(...args),...partialAccess.pages(...args),...swedishPdfAmenityPages(...args),...swedishPhotoAmenityPages(...args)];
 export async function refreshSwedishAmenities(...args) {
   const changed=await amenities.refreshSweden(...args);
   const noted=await partialAccess.refreshSweden(...args);
   const pdf=await refreshSwedishPdfAmenities(...args);
+  const photo=await refreshSwedishPhotoAmenities(...args);
   const closure=await refreshGetingeClosure(...args);
   const plan=refreshKampementPlan(...args);
   const future=await refreshSwedishFutureClosures(...args,swedishAmenityArticle);
   const emmaboda=refreshEmmabodaClosureNote(...args);
-  return changed||noted||pdf||closure||plan||future||emmaboda;
+  return changed||noted||pdf||photo||closure||plan||future||emmaboda;
 }

@@ -1,4 +1,5 @@
 import {alhedeConventusPage,alhedeConventusProof} from "./danish-alhede-conventus.mjs";
+import {vestbadWellnessBaby,vestbadWellnessBabyProof,vestbadWellnessClasses,vestbadWellnessClassesProof} from "./danish-vestbad-wellness-programme.mjs";
 import { adultEducationSwimReviews } from "./fi-adult-education-swim-reviewed.mjs";
 // Verified, section-specific statements from public operators and swimming schools.
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
@@ -3143,4 +3144,23 @@ export const swimOrganiserReviews = [
   // Day-spa age limits do not establish absence of these specific courses.
   {"market":"dk","facilityId":"dk-kurbad-limfjorden","sectionId":"dk-kurbad-limfjorden","destination":["Kurbad Limfjorden","Kurbad Limfjorden","671","Kurbad Limfjorden","Ved Fjorden 6A, 7600 Struer","mixed",false],"website":"https://kurbadlimfjorden.dk/dagspa/dagspa-entre/","checkedAt":"2027-01-01T12:17:30.000Z","validTo":"2027-06-30","key":"classes","url":"https://kurbadlimfjorden.dk/struer-fysioterapi/varmtvandstraening/","digest":"f7684823b58524342276613cd7f5e99428b230522a42df0a2797210d6350af6e","proof":"Træningen foregår i Kurbad Limfjordens varmtvandsbassin og udbydes og varetages af Struer Fysioterapi.","guidance":"Kurbad Limfjorden annoncerer særskilt fysioterapeutisk holdtræning i varmt vand med Struer Fysioterapi (ca. 40 minutter; mandag eftermiddag, tirsdag formiddag og onsdag formiddag/eftermiddag). Kontakt klinikken om tilmelding, pris, behov og ledige tider. Ikke almindelig dagspa eller offentlig drop-in."},
   {"market":"dk","facilityId":"dk-kurbad-limfjorden","sectionId":"dk-kurbad-limfjorden","destination":["Kurbad Limfjorden","Kurbad Limfjorden","671","Kurbad Limfjorden","Ved Fjorden 6A, 7600 Struer","mixed",false],"website":"https://kurbadlimfjorden.dk/dagspa/dagspa-entre/","checkedAt":"2027-01-01T12:17:30.000Z","validTo":"2027-06-30","key":"babysim","url":"https://kurbadlimfjorden.dk/struer-fysioterapi/babysvomning/","digest":"e10a6e030ba579d163655717472ef8f7df729525aa10639d38e033315148717a","proof":"Undervisningen foregår i Kurbad Limfjordens varme bassin sammen med mor, far eller bedsteforældre og varetages af Struer Fysioterapi.","guidance":"Særskilt booket babysvømning i Kurbad Limfjordens varme bassin med Struer Fysioterapi, 30 minutter fredag formiddag med forælder eller bedsteforælder. Tjek minimumsalder, aktuelle datoer, pris og plads hos klinikken. Det ændrer ikke dagspaets almindelige aldersgrænser eller søndagens særskilte familieåbent.","reviewedPredecessor":{"available":false,"source":{"url":"https://kurbadlimfjorden.dk/abningstider/","checkedAt":"2026-12-30T04:24:12.813Z"}}},
+  // Announced upcoming terms, not current day-spa admission. The main swimming
+  // hall has separately named large warm-water pool courses on the same booking
+  // site. Neither category may transfer its evidence across those sections.
+  {
+    market:"dk",facilityId:"dk-vestbad",sectionId:"dk-vestbad-wellness",key:"babysim",
+    website:"https://vestbad.halbooking.dk/newlook/proc_info.asp?side=25",
+    destination:["Vestbad","Vestbad","153","Vestbad Wellness","Nykær 26, 2605 Brøndby","indoor",true],
+    url:vestbadWellnessBaby,checkedAt:"2027-01-01T16:57:30.000Z",validFrom:"2027-01-13",validTo:"2027-03-19",
+    digest:"44df3c1132170e593b1bc6446f707ff3e307f18bac161136a4367b3d91d16be9",proof:vestbadWellnessBabyProof,
+    guidance:"Vestbad annoncerer særskilt tilmeldte Muslinger (2–5 mdr.) og Krabber (6–12 mdr.) i Wellness' lille varmtvandsbassin, i annoncerede forløb 13. januar–17. marts og 15. januar–19. marts 2027. Se den konkrete holdtilmelding og kontrollér tider, ferie, priser og plads hos Vestbad; ikke almindelig wellnessadgang eller svømmehallens store varmtvandsbassin.",
+  },
+  {
+    market:"dk",facilityId:"dk-vestbad",sectionId:"dk-vestbad-wellness",key:"classes",
+    website:"https://vestbad.halbooking.dk/newlook/proc_info.asp?side=25",
+    destination:["Vestbad","Vestbad","153","Vestbad Wellness","Nykær 26, 2605 Brøndby","indoor",true],
+    url:vestbadWellnessClasses,checkedAt:"2027-01-01T16:57:30.000Z",validFrom:"2027-01-13",validTo:"2027-03-17",
+    digest:"d616307a82913646db3fee1d1a0a5412a00969573aa129431f66cf7d5e3756e5",proof:vestbadWellnessClassesProof,
+    guidance:"Vestbad annoncerer særskilt tilmeldt børnesvømning Blæksprutter (2–3 år) i Wellness' lille varmtvandsbassin i forløbet 13. januar–17. marts 2027. Kontrollér konkret hold, tilmelding, ferie, pris og plads hos Vestbad. Dette er ikke almindelig wellnessadgang eller offentlig svømning.",
+  },
 ];

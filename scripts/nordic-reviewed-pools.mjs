@@ -297,6 +297,43 @@ function recordKellersExpansion(section,review,source,rechecked){
   section.sources.poolMeasurements=source;return true;
 }
 
+// Sole already measured Elverum main basin and distinct child basin
+// mentioned by the same current regional venue source. Add the latter
+// without reassigning the independently reviewed 27°C observation.
+function recordElverumChildExpansion(section,review,source,rechecked){
+  const url="https://en.visitostnorge.no/listing/elverum-sv%C3%B8mmehall/295203306/",current=section.sources.poolMeasurements;
+  if(section.id!=="no-elverum-svommehall"||section.website!=="https://www.elverum.kommune.no/vare-tjenester/kultur-idrett-og-fritid/svommehallen/"||
+    section.address!=="Eivind Torps veg 6, 2408 Elverum"||section.environment!=="indoor"||section.reservationOnly||
+    review.url!==url||source.url!==url||review.digest!=="ca45350545ea731c2d73e966fa82f38324a26177cdeb3c0a75d05943e1d3d155"||
+    !isDeepStrictEqual(review.pools,[{name:"Barnebasseng",kind:"leisure",add:true,proof:"Elverum svømmehall har et svømmebasseng på 12,5 x 25 meter med stupetårn og barnebasseng."}])||
+    section.poolCount!==undefined||current?.url!==url||
+    !(Date.parse(current.checkedAt)>=Date.parse("2026-12-30T07:58:20.624Z"))||!(Date.parse(current.checkedAt)<=Date.parse(source.checkedAt))||
+    !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||![1,2].includes(section.pools?.length))return false;
+  const p=section.pools[0],temp=p.temperatureSource,main={name:"Svømmebasseng",length:25,width:12.5};
+  if(!isDeepStrictEqual(p,main)&&!(temp?.url==="https://www.medley.no/dokumenter/innbydelser/2026/Desember/20261205ElverumSvOmmingJulesvOm2026I.pdf"&&
+      Date.parse(temp.checkedAt)>=Date.parse("2027-01-01T13:36:49.717Z")&&Date.parse(temp.checkedAt)<=Date.parse(source.checkedAt)&&
+      isDeepStrictEqual(p,{...main,temperatureApproximate:27,temperatureSource:temp})))return false;
+  const child={name:"Barnebasseng",kind:"leisure"};
+  if(section.pools.length===2&&(!rechecked||!isDeepStrictEqual(section.pools[1],child)||Date.parse(current.checkedAt)<Date.parse(review.checkedAt)))return false;
+  section.pools=[p,child];section.sources.poolMeasurements=source;return true;
+}
+
+// Frøya's current municipal closure note establishes that the existing
+// therapy basin is physically present, not that it is available. The
+// independently sourced 25m main pool and measurement date stay intact.
+function recordFroyaTherapyExpansion(section,review,source){
+  const url="https://www.froya.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/froyahallene/svommehall/",current=section.sources.poolMeasurements;
+  if(section.id!=="no-froya-svommehall"||section.website!==url||section.address!=="Rådhusgata 15, 7260 Sistranda"||
+    section.environment!=="indoor"||section.reservationOnly||review.url!==url||source.url!==url||
+    review.digest!=="a5d4df8a9fcb606b14a276d042f8958f34f9cd76bb3a675bef334f5abbb70bcb"||
+    !isDeepStrictEqual(review.pools,[{name:"Terapibasseng",kind:"leisure",add:true,proof:"Terapi badet er for tiden stengt på ubestemt tid, men hoved bassenget er åpent."}])||
+    section.poolCount!==undefined||current?.url!=="https://visitfroya.no/opplevelser/sv%C3%B8mmehallen"||
+    !(Date.parse(current.checkedAt)>=Date.parse("2026-12-31T13:32:42.222Z"))||!(Date.parse(current.checkedAt)<=Date.parse(source.checkedAt))||
+    !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||
+    !isDeepStrictEqual(section.pools,[{name:"Hovedbasseng",kind:"lap",length:25}]))return false;
+  section.pools.push({name:"Terapibasseng",kind:"leisure"});return true;
+}
+
 export function recordNordicPoolReview(section, review, source, rechecked = false) {
   if(review.geometryOelgodPermit)return recordOelgodPermit(section,review,source,rechecked);
   const oelgodTemperature=recordOelgodTemperatureReview(section,review,source,rechecked);
@@ -313,6 +350,8 @@ export function recordNordicPoolReview(section, review, source, rechecked = fals
   if(review.hrunalaugPhysicalGeometry)return recordHrunalaugGeometry(section,review,source,rechecked);
   if(review.hellulaugPhysicalGeometry)return recordHellulaugGeometry(section,review,source,rechecked);
   if(review.kellersExpansion)return recordKellersExpansion(section,review,source,rechecked);
+  if(review.elverumChildExpansion)return recordElverumChildExpansion(section,review,source,rechecked);
+  if(review.froyaTherapyExpansion)return recordFroyaTherapyExpansion(section,review,source);
   // The Nannestad source transfer combines a previously known municipal
   // measurement and an independently named course operator's fuller layout.
   // It is a live article review, not a timeless seed overwrite.

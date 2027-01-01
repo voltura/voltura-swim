@@ -1,3 +1,6 @@
+import {aarhusBookingSaunaUrl,aarhusBookingSaunaDigest,aarhusBookingSauna} from "./danish-aarhus-booking-sauna.mjs";
+import {aalborgPublicSaunaUrl,aalborgPublicSaunaDigest,aalborgPublicSaunaProof} from "./danish-aalborg-public-sauna.mjs";
+import {braendesgaardRest} from "./danish-braendesgaard-rest-source.mjs";
 import {koegeRest} from "./danish-koege-rest-source.mjs";
 import {hillerodTower} from "./danish-hillerod-tower-source.mjs";
 import {lysengTower} from "./danish-lyseng-tower-source.mjs";
@@ -4234,4 +4237,50 @@ export const danishVisitorReviews = [
     amenities:{relaxArea:koegeRest.proof},
     amenityGuidance:{relaxArea:"VisitKøges aktuelle galleri viser en række liggestole på det tørre opholdsområde ved badelandets bassiner. Dette dokumenterer et sted at hvile ved bassinet, ikke et separat spaområde eller at bestemte møbler altid er til rådighed. Spørg svømmehallen om aktuelle faciliteter."},
   },
+  // Exact current operator waterpark terrace gallery; reclining rest
+  // deck is physically distinct from the upper kiosk tables.
+  {sectionId:"dk-braendesgaardshaven",website:"https://www.braendesgaardshaven.com/pages/planlaeg-besoget",
+    destination:["Brændesgårdshaven Vandland","Brændesgårdshaven","400","Brændesgårdshaven Vandland","Højevejen 4, 3740 Svaneke","outdoor",false],
+    url:braendesgaardRest.url,checkedAt:"2027-01-01T16:46:05Z",digest:braendesgaardRest.digest,braendesgaardRest:true,
+    physicalReviewValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",
+    amenities:{relaxArea:braendesgaardRest.proof},
+    amenityGuidance:{relaxArea:"Det aktuelle offentlige foto af vandlandets terrasse fra Brændesgårdshaven viser separate træbeklædte liggepladser til hvile og solbadning, adskilt fra kioskens borde og stole. Udendørs sæsonafhængigt opholdsområde ved vandlandet, ikke indendørs wellness eller garanti for bestemte møbler, adgang eller åbning. Se aktuelle forhold hos operatøren."},
+  },
+  // The April 2024 adopted referral explicitly retained saunas in public-open
+  // Aalborg municipal swimming halls (only Gl. Lindholm had no sauna).
+  // Current municipal public hall list identifies both exact named venues.
+  // Nibe physical renewal corroboration: nibeavis.dk/lokalt/nibe/5405-festlig-fredags-indvielse-af-nibe-svommebad (2019 completed).
+  // Vadum physical corroboration: parasportaalborg.dk/covid-19/svoemning-og-aqua-bike-i-vadum/ (historical COVID restrictions, not present schedule).
+  {sectionId:"dk-nibe-svoemmebad",website:"https://www.aalborg.dk/mit-liv/fritid-og-oplevelser/sport-og-idraet/svoemmehaller-med-offentlig-aabningstid/",
+    destination:["Nibe Svømmebad","Aalborg Kommune","851","Nibe Svømmebad","Skovbrynet 33, 9240 Nibe","indoor",false],
+    url:aalborgPublicSaunaUrl,checkedAt:"2027-01-01T17:01:00Z",digest:aalborgPublicSaunaDigest,aalborgPublicSauna:true,
+    physicalReviewValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",
+    amenities:{sauna:aalborgPublicSaunaProof},
+    amenityGuidance:{sauna:"Nibe Svømmebads saunaer blev fornyet ved den afsluttede renovering i 2019. Aalborg Kommunes referat fra 10. april 2024 angiver, at de offentligt åbne kommunale svømmehallers saunaer blev undtaget fra den foreslåede lukning; Nibe står fortsat på kommunens offentlige liste. Det dokumenterer sauna som fysisk facilitet, ikke aktuelle saunatider, opvarmning eller at adgang altid er med i billetten. Spørg operatøren før besøg."},
+  },
+  {sectionId:"dk-vadum-svoemmehal",website:"https://www.vadumsvoemmehal.dk/",
+    destination:["Vadum Svømmehal","","851","Vadum Svømmehal","Søndermarken 20, 9430 Vadum","indoor",false],
+    url:aalborgPublicSaunaUrl,checkedAt:"2027-01-01T17:01:00Z",digest:aalborgPublicSaunaDigest,aalborgPublicSauna:true,
+    physicalReviewValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",
+    amenities:{sauna:aalborgPublicSaunaProof},
+    amenityGuidance:{sauna:"Den lokale svømmeforening Parasport Aalborg har tidligere dokumenteret sauna i Vadum Svømmehal. Aalborg Kommunes referat fra 10. april 2024 angiver, at de offentligt åbne kommunale svømmehallers saunaer blev undtaget fra den foreslåede lukning; Vadum står fortsat på kommunens offentlige liste. Det dokumenterer sauna som fysisk facilitet, ikke aktuelle saunatider, opvarmning eller at adgang altid er med i billetten. Spørg operatøren før besøg."},
+  },
+  // January 2026 handbook for booked municipal association facilities.
+  // Active named venues corroborated independently by current operator
+  // (BMI Egelund), municipal Egelund centre list, Næshøj school and
+  // Harlev IK 2026–27 programme, TST association current venue address.
+  ...aarhusBookingSauna.map(r=>{
+    const names={
+      "dk-egelund-svoemmehal":["Egelund Svømmehal","BMI Egelund","Bredgade 5, 8340 Malling","https://bmi-egelund.dk/svomning/abningstider/"],
+      "dk-naeshoejskolens-svoemmehal":["Næshøjskolens Svømmehal","Harlev Idræts Klub","Gl. Stillingvej 424, 8462 Harlev J","https://harlev-ik.dk/forside/svomning/"],
+      "dk-tilst-skole-svoemmehal":["Tilst Skole Svømmehal","TST Svømning","Tilst Skolevej 13A, 8381 Tilst","https://tstsvomning.klub-modul.dk/cms/TeamEnrollmentAlt.aspx?TeamNameID=1420"],
+    };
+    const [name,operator,address,website]=names[r.id];
+    return {sectionId:r.id,website,destination:[name,operator,"751",name,address,"indoor",false],
+      url:aarhusBookingSaunaUrl,checkedAt:"2027-01-01T17:05:00Z",digest:aarhusBookingSaunaDigest,pdfPage:r.page,aarhusBookingSauna:true,
+      physicalReviewValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",
+      amenities:{sauna:r.proof},
+      amenityGuidance:{sauna:`Aarhus Kommunes bookingvejledning for foreninger fra januar 2026 angiver sauna ved omklædningsrummene i ${name}. Det dokumenterer en fysisk facilitet i det kommunale svømmeanlæg, ikke offentlig saunaadgang, billetinklusion eller at saunaen er opvarmet. Spørg den lokale svømmeklub om adgang og aktuelle forhold.`},
+    };
+  }),
 ];

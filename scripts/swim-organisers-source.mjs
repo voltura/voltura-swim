@@ -1,6 +1,7 @@
 import { load } from "cheerio";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import { videbaekOrganiserArticle, videbaekOrganiserUrl } from "./danish-videbaek-organiser-source.mjs";
+import {vestbadWellnessBaby,vestbadWellnessClasses,vestbadWellnessProgrammeArticle} from "./danish-vestbad-wellness-programme.mjs";
 
 const finnishInfantDirectory =
   "https://suh.fi/toiminta/vauva-ja-perheuinti/turvallinen-vauva-ja-perheuintitoiminta/";
@@ -164,6 +165,7 @@ function sjorUpcomingArticle(html,url) {
 }
 
 export function swimOrganiserArticle(html, url) {
+  if (url === vestbadWellnessBaby || url === vestbadWellnessClasses) return vestbadWellnessProgrammeArticle(html,url);
   if (url === sjorUpcoming) return sjorUpcomingArticle(html,url);
   if (url === videbaekOrganiserUrl) return videbaekOrganiserArticle(html,url);
   if (url === skjettenCourse) return skjettenCourseArticle(html,url);

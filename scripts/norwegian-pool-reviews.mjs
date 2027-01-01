@@ -254,6 +254,16 @@ export const norwegianPoolReviews = [
     url:"https://visitfroya.no/opplevelser/sv%C3%B8mmehallen",checkedAt:"2026-12-31T13:32:42.222Z",
     digest:"9c94886d08d7a8d77c7ac70774909f4d7b6eb94876b7d193415065a3e569af7c",
     inventory:[],pools:[{name:"Hovedbasseng",kind:"lap",add:true,measuredLength:25,proof:"moderne badeanlegg med 25-meters basseng"}] },
+  // The current public operator explicitly names the existing therapy
+  // pool as closed indefinitely. The 2023 municipal protocol and
+  // technical condition assessment already identify the two physical
+  // basins; the DMO's child label is not a third pool.
+  // https://www.froya.kommune.no/_f/p1/i7e07e678-50af-4e57-9388-d7c6538461f2/innkalling-kommunestyret-30-11-2023.pdf#page=19
+  {sectionId:"no-froya-svommehall",website:"https://www.froya.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/froyahallene/svommehall/",
+    destination:["Frøya svømmehall","Frøya kommune","5014","Frøya svømmehall","Rådhusgata 15, 7260 Sistranda","indoor",false],
+    url:"https://www.froya.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/froyahallene/svommehall/",checkedAt:"2027-01-01T17:03:00.695Z",
+    digest:"a5d4df8a9fcb606b14a276d042f8958f34f9cd76bb3a675bef334f5abbb70bcb",froyaTherapyExpansion:true,
+    pools:[{name:"Terapibasseng",kind:"leisure",add:true,proof:"Terapi badet er for tiden stengt på ubestemt tid, men hoved bassenget er åpent."}]},
   { sectionId:"no-finnsnes-folkebad",website:"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
     destination:["Folkebadet Finnsnes","Senja kommune","5530","Folkebadet Finnsnes","Øvre Hamna 48, 9300 Finnsnes","indoor",false],
     url:"https://www.senja.kommune.no/_f/p1/i1b4f4ef9-df42-4120-8843-99ddcc690f20/anlegg-senja-kommune-eksisterende-pr-161122.pdf",
@@ -865,6 +875,15 @@ export const norwegianPoolReviews = [
       { name: "Svømmebasseng", add: true, measuredLength: 25, proof: "Elverum svømmehall har et svømmebasseng på 12,5 x 25 meter med stupetårn og barnebasseng.", width: 12.5 },
     ],
   },
+  // Current regional full facility description, current municipality
+  // same venue and current club independently distinguish the separate
+  // small and large basins. Preserve the independent federation temp.
+  {sectionId:"no-elverum-svommehall",
+    website:"https://www.elverum.kommune.no/vare-tjenester/kultur-idrett-og-fritid/svommehallen/",
+    destination:["Elverum svømmehall","Elverum kommune","3420","Elverum svømmehall","Eivind Torps veg 6, 2408 Elverum","indoor",false],
+    url:"https://en.visitostnorge.no/listing/elverum-sv%C3%B8mmehall/295203306/",checkedAt:"2027-01-01T16:55:16.848Z",
+    digest:"ca45350545ea731c2d73e966fa82f38324a26177cdeb3c0a75d05943e1d3d155",elverumChildExpansion:true,
+    pools:[{name:"Barnebasseng",kind:"leisure",add:true,proof:"Elverum svømmehall har et svømmebasseng på 12,5 x 25 meter med stupetårn og barnebasseng."}]},
   // December 5, 2026 federation invitation describes the ordinary
   // physical competition basin and its published temperature. The result
   // is a nominal 27°C observation, not current measured water or an

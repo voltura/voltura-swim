@@ -1,3 +1,6 @@
+import {aarhusBookingSaunaUrl,aarhusBookingSaunaDigest,aarhusBookingSauna} from "./danish-aarhus-booking-sauna.mjs";
+import {aalborgPublicSaunaUrl,aalborgPublicSaunaDigest,aalborgPublicSaunaProof,aalborgPublicSaunaIds} from "./danish-aalborg-public-sauna.mjs";
+import {braendesgaardRest} from "./danish-braendesgaard-rest-source.mjs";
 import {recordNorwegianStandaloneSaunaAbsence} from "./norwegian-standalone-sauna-inventory.mjs";
 import {koegeRest} from "./danish-koege-rest-source.mjs";
 import {hillerodTower} from "./danish-hillerod-tower-source.mjs";
@@ -34,6 +37,7 @@ import { norwegianJan1AlternateVisitorReviews } from "./norwegian-jan1-alternate
 import { norwegianSupplementAmenities } from "./norwegian-supplement-reviews.mjs";
 import { danishDestinationAmenities } from "./danish-destination-reviews.mjs";
 import { icelandOperatorAmenities } from "./iceland-operator-reviews.mjs";
+import {kriaLicensedSaunaReview,recordKriaLicensedSauna} from "./iceland-kria-licensed-sauna.mjs";
 import { applyNordicTicketReview } from "./nordic-reviewed-tickets.mjs";
 import { applyNordicPoolReview } from "./nordic-reviewed-pools.mjs";
 import { danishBoardReviews } from "./danish-diving-reviews.mjs";
@@ -43,7 +47,7 @@ import { norwegianVisitorReviews } from "./norwegian-visitor-reviews.mjs";
 import { icelandVisitorReviews } from "./iceland-visitor-reviews.mjs";
 
 export const nordicVisitorReviews = Map.groupBy([...danishVisitorReviews, ...danishDestinationAmenities, ...norwegianVisitorReviews,
-  ...norwegianSupplementAmenities, ...norwegianJan1AlternateVisitorReviews, ...icelandVisitorReviews, ...icelandOperatorAmenities, byltaAccessReview, vogarAccessReview, olafsfjordurRampReview, ...hellaDrySaunaReviews, fontanaAreaNote, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, snackoVisitorReview, ...icelandCapitalVisitorReviews],
+  ...norwegianSupplementAmenities, ...norwegianJan1AlternateVisitorReviews, ...icelandVisitorReviews, ...icelandOperatorAmenities, kriaLicensedSaunaReview, byltaAccessReview, vogarAccessReview, olafsfjordurRampReview, ...hellaDrySaunaReviews, fontanaAreaNote, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, snackoVisitorReview, ...icelandCapitalVisitorReviews],
   review => review.sectionId);
 
 // These are individual, dated observations. A timetable refresh cannot
@@ -70,7 +74,8 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.norwegianOutdoorPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(review.norwegianStandaloneSaunaValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(review.norwegianOrdinaryPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
-    if(["dk-islands-brygge","dk-bogense-soebad","dk-give-friluftsbad","dk-jelling-friluftsbad","dk-vestbad-friluftsbad","dk-svoemmecenter-nordvest","dk-nyborg-svoemme-og-badeland","dk-lyseng-svoemmebad","dk-hilleroed-svoemmehal","dk-koege-svoemmeland"].includes(review.sectionId)&&review.physicalReviewValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until))) continue;
+    if(["dk-islands-brygge","dk-bogense-soebad","dk-give-friluftsbad","dk-jelling-friluftsbad","dk-vestbad-friluftsbad","dk-svoemmecenter-nordvest","dk-nyborg-svoemme-og-badeland","dk-lyseng-svoemmebad","dk-hilleroed-svoemmehal","dk-koege-svoemmeland","dk-braendesgaardshaven",...aalborgPublicSaunaIds,...aarhusBookingSauna.map(r=>r.id)].includes(review.sectionId)&&review.physicalReviewValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until))) continue;
+    if(review.kriaLicensedSauna&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     const source = { url: review.url, checkedAt: review.checkedAt };
     if (recordNordicVisitorFacts(section, review, source)) changed = true;
   }
@@ -81,6 +86,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   if(review.norwegianCoolPoolValidTo!==undefined)return recordNorwegianCoolPoolAbsence(section,review,source);
   if(review.norwegianOutdoorPoolValidTo!==undefined)return recordNorwegianOutdoorPoolAbsence(section,review,source);
   if(review.norwegianStandaloneSaunaValidTo!==undefined)return recordNorwegianStandaloneSaunaAbsence(section,review,source);
+  if(review.kriaLicensedSauna)return recordKriaLicensedSauna(section,review,source);
   if(review.norwegianOrdinaryPoolValidTo!==undefined)return recordNorwegianOrdinaryPoolAbsence(section,review,source);
   let changed = false;
   const replaceable = old => !old || old.url === source.url && Date.parse(old.checkedAt) <= Date.parse(source.checkedAt);
@@ -264,7 +270,13 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         review.digest==="ce5b33c105c413bcee91e5a8d53b3d2ae8032900b684d5cfdbc00c580536c6a0"&&
         proof==="Pers Hotell ligger 5 minutters gange fra Tibia Trening som tilbyr en stor apparatsal, dansesal, spinningsal, powercross-sal og frivektsområde."&&
         publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
-      if(available||key!=="gym"||review.sectionId!==section.id||source.url!==review.url||(!baerumGym&&!bybadetGym&&!naroysundGym&&!kongsbadetGym&&!oppdalGym&&!vossGym&&!fronGym&&!kvinaGym&&!norefjellSpaGym&&!tropicanaGym)||
+      const meretesGym=section.id==="no-meretes-garden-badehus"&&section.name==="Meretes Garden · Gullåna badehus"&&
+        section.website==="https://meretesgarden.no/meditasjon-yoga-spa/"&&section.address==="Døvingssida 10, 6210 Valldal"&&
+        section.environment==="indoor"&&section.reservationOnly===true&&review.url==="https://meretesgarden.no/om/"&&
+        review.digest==="428f8c7b801a49b548e61dabdb79ceabcf131a534f11ea2297d6883a912934a3"&&
+        proof==="Badehuset Stod ferdig i 2017 og rommar bad, garderobe, toalett og sauna."&&
+        publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      if(available||key!=="gym"||review.sectionId!==section.id||source.url!==review.url||(!meretesGym&&!baerumGym&&!bybadetGym&&!naroysundGym&&!kongsbadetGym&&!oppdalGym&&!vossGym&&!fronGym&&!kvinaGym&&!norefjellSpaGym&&!tropicanaGym)||
         !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(review.until))||
         current?.validTo&&current.validTo>publicGymEnd)continue;
     }
@@ -351,8 +363,18 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
       const koegePhysical=section.id==="dk-koege-svoemmeland"&&review.koegeRest===true&&
         key===koegeRest.field&&review.url===koegeRest.url&&review.digest===koegeRest.digest&&proof===koegeRest.proof&&
         physicalEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
-      if(!available||(!koegePhysical&&!hillerodPhysical&&!lysengPhysical&&!nyborgPhysical&&!givePhysical&&!jellingPhysical&&!vestbadPhysical&&!nordvestPhysical&&key!==(bogenseRest?"relaxArea":"sauna"))||review.sectionId!==section.id||
-        source.url!==review.url||(!smiaPhysical&&!lierPhysical&&!tinglevCourse&&!franaPhysical&&!engholmEvent&&!blovstroedCourse&&!islandsGuest&&!bogenseRest&&!givePhysical&&!jellingPhysical&&!vestbadPhysical&&!nordvestPhysical&&!nyborgPhysical&&!lysengPhysical&&!hillerodPhysical&&!koegePhysical)||
+      const braendesgaardPhysical=section.id==="dk-braendesgaardshaven"&&review.braendesgaardRest===true&&
+        key===braendesgaardRest.field&&review.url===braendesgaardRest.url&&review.digest===braendesgaardRest.digest&&proof===braendesgaardRest.proof&&
+        physicalEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      const aalborgSaunaPhysical=aalborgPublicSaunaIds.includes(section.id)&&review.aalborgPublicSauna===true&&
+        key==="sauna"&&review.url===aalborgPublicSaunaUrl&&review.digest===aalborgPublicSaunaDigest&&proof===aalborgPublicSaunaProof&&
+        physicalEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      const aarhusSaunaPhysical=review.aarhusBookingSauna===true&&key==="sauna"&&
+        review.url===aarhusBookingSaunaUrl&&review.digest===aarhusBookingSaunaDigest&&
+        aarhusBookingSauna.some(r=>r.id===section.id&&r.page===review.pdfPage&&r.proof===proof)&&
+        physicalEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      if(!available||(!braendesgaardPhysical&&!koegePhysical&&!hillerodPhysical&&!lysengPhysical&&!nyborgPhysical&&!givePhysical&&!jellingPhysical&&!vestbadPhysical&&!nordvestPhysical&&key!==(bogenseRest?"relaxArea":"sauna"))||review.sectionId!==section.id||
+        source.url!==review.url||(!smiaPhysical&&!lierPhysical&&!tinglevCourse&&!franaPhysical&&!engholmEvent&&!blovstroedCourse&&!islandsGuest&&!bogenseRest&&!givePhysical&&!jellingPhysical&&!vestbadPhysical&&!nordvestPhysical&&!nyborgPhysical&&!lysengPhysical&&!hillerodPhysical&&!koegePhysical&&!braendesgaardPhysical&&!aalborgSaunaPhysical&&!aarhusSaunaPhysical)||
         !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(review.until))||
         current?.available!=null)continue;
       // The exact Lyseng prior was deliberately cleared from ambiguous

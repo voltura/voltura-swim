@@ -140,3 +140,25 @@ test("Karlsrobadet same-day last-good requires all ten exact scoped price rows a
   const updated=structuredClone(rows); updated[2][1]="68 kronor";
   assert.deepEqual(await load(async()=>html(updated,terms)),{...prior,checkedAt:later,prices:prior.prices.map(p=>p==="Över 18 år (Simhall) – 67 kronor"?"Över 18 år (Simhall) – 68 kronor":p)});
 });
+
+test("Lärkan holds exactly five same-day tariff rows only on typed source transport failure",async()=>{
+  const sectionId="larkans-familjebad",source=rules[sectionId][0],date="2027-01-01",at=date+"T16:08:00.842Z",later=date+"T16:38:00.845Z";
+  const old={title:source.title,url:source.url,checkedAt:at,scope:"Priser",
+    prices:["Vuxen: 45 kr","Senior 65+: 20 kr*","Barn 0–3 år: Gratis","Barn- och ungdom 4–17 år: 20 kr","Grupprabatt: 2 vuxna och 2 betalande barn: 100 kr"],terms:[]};
+  const socket=sourceDownloadError(new Error("fetch failed",{cause:{code:"UND_ERR_SOCKET"}}),"source request failed");
+  async function load(fetcher,previous=old,stamp=later,today=date){
+    const s={id:sectionId};
+    await refreshAdmission([{id:sectionId,name:"Lärkans familjebad",sections:[s]}],{[sectionId]:[source]},new Map([[sectionId,{admission:[previous]}]]),fetcher,safe,stamp,today);
+    return s.admission?.[0];
+  }
+  assert.deepEqual(source.transportLastGood,{prices:5,terms:0});
+  assert.ok(isTransientSourceError(socket));
+  assert.deepEqual(await load(reject(socket)),old);
+  assert.deepEqual(await load(reject(http(404))),{...old,prices:[],terms:[]});
+  assert.deepEqual(await load(reject(socket),{...old,prices:old.prices.slice(0,4)}),{...old,prices:[],terms:[]});
+  assert.deepEqual(await load(reject(socket),old,"2027-01-01T23:00:00Z","2027-01-02"),{...old,prices:[],terms:[]});
+  assert.deepEqual(await load(async()=>"<main><h2>Priser</h2><p>Avgifterna publiceras senare.</p></main>"),{title:source.title,url:source.url,checkedAt:later,prices:[],terms:[]});
+  const html='<main><h2>Priser</h2><p><strong>Entré</strong><br>Vuxen: 46 kr<br>Senior 65+: 20 kr*<br>Barn 0–3 år: Gratis<br>Barn- och ungdom 4–17 år: 20 kr</p><p>Grupprabatt: 2 vuxna och 2 betalande barn: 100 kr</p></main>';
+  const updated=await load(async()=>html);
+  assert.deepEqual(updated,{...old,checkedAt:later,prices:["Vuxen: 46 kr",...old.prices.slice(1)]});
+});

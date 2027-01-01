@@ -6709,7 +6709,8 @@
       "heading": "Priser",
       "lineBreakRows": true,
       "rows": "p:has(> strong:contains(Entré)), p:contains(Grupprabatt)",
-      "priceRows": "^(?:Vuxen:|Senior 65\\+:|Barn[ -].*?:|Grupprabatt:)"
+      "priceRows": "^(?:Vuxen:|Senior 65\\+:|Barn[ -].*?:|Grupprabatt:)",
+      "transportLastGood": { "prices": 5, "terms": 0 }
     }
   ],
   "larslunda-simhall": [

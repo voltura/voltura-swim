@@ -10,6 +10,18 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // Current owner describes the complete standalone bathhouse; its 2017
+  // building history separately identifies the greenhouse yoga venue.
+  // Independent firsthand visit to the completed new sauna/shower/
+  // changing house and greenhouse (native 16:51:37.445Z
+  // https://bygdekvinnelaget.no/bygdegrunder-i-glamping-og-yoga
+  // c5a5f793095bb9c22060f4d4b9448185662e0818d17225801356a28c89cad7c9).
+  {sectionId:"no-meretes-garden-badehus",website:"https://meretesgarden.no/meditasjon-yoga-spa/",
+    destination:["Meretes Garden · Gullåna badehus","Meretes Garden","1578","Meretes Garden · Gullåna badehus","Døvingssida 10, 6210 Valldal","indoor",true],
+    url:"https://meretesgarden.no/om/",checkedAt:"2027-01-01T16:51:37.972Z",digest:"428f8c7b801a49b548e61dabdb79ceabcf131a534f11ea2297d6883a912934a3",
+    publicGymValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",absent:["gym"],
+    amenities:{gym:"Badehuset Stod ferdig i 2017 og rommar bad, garderobe, toalett og sauna."},
+    amenityGuidance:{gym:"Gullåna badehus har bad, garderobe, sauna, behandlingsrom og avslappingsrom, ikkje eit eige ordinært treningssenter. Yoga i det separate glasdrivhuset er eit anna tilbod. Dette gjeld det bestilte badehuset, ikkje alle aktivitetane på garden. Ny kontroll seinast 30. juni 2027."}},
   // Pers Hotell's complete activity offer places its partner dry gym
   // five minutes away; Tibia independently confirms Furuvegen 5, distinct
   // from the operator's complete Tropicana pool premises at Dalevegen 1.

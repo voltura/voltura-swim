@@ -15,6 +15,50 @@ const hitra="https://www.hitrahallen.com/svommehall/";
 const austevoll="https://www.austevollbadet.no/";
 const austratt="https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall";
 const rows=[
+  // Complete municipal existing basin inventory as of 1 Jan 2026,
+  // p7. Current municipal specific Østersund page and separately
+  // delegated Fet club confirm this same hall with one swimming basin,
+  // and own current exact geometry remains the 16 2/3m pool. Do not
+  // resolve existing inconsistent nominal temperature.
+  {sectionId:"no-ostersund-svommehall",website:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/",
+    destination:["Østersund svømmehall","Fet Svømmeklubb","3205","Østersund svømmehall","Kirkeveien 97, 1900 Fetsund","indoor",false],
+    url:"https://www.lillestrom.kommune.no/contentassets/a0f9de2ea18c4c1bb94a16961763c07f/tiltaksplan---svommeanlegg-i-lillestrom-kommune-2025---2041.pdf",pdfPage:7,
+    checkedAt:"2027-01-01T16:59:36.854Z",digest:"6c1571f8e93ff148320e96e4694fd2f2fa4098d2aaaf479644a17c1f92e4e07b",
+    proof:"Østersund Barneskole Fet 16,7 x 11 1,3 – 2,5 187",
+    basinSource:"https://www.fetsk.no/folkebad/",basins:[["Svømmebasseng","lap",16+2/3,undefined,"unknown"]],
+    guidance:"Lillestrøm kommunes komplette oversikt over eksisterende svømmeanlegg i 2026 og den aktuelle driftsbeskrivelsen fra Fet Svømmeklubb identifiserer ett ordinært svømmebasseng ved Østersund skole. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget. Kommunens og klubbens temperaturer er ulike, og dagens temperatur, drift og vanlige massasjedyser er ikke bekreftet. Ny kontroll senest 30. juni 2027."},
+  // Current complete municipal site inventory (existing exact accordion
+  // handler) and Dec 16 2026 national sports association post-opening
+  // full Loesmoen venue report identify the same two ordinary basins.
+  {sectionId:"no-hokksund-svommehall",website:"https://ovre-eiker.kommune.no/tjenester/kultur-og-fritid/idrett-og-aktivitet/svommehaller/",
+    destination:["Nye Hokksund svømmehall","Øvre Eiker kommune","3314","Nye Hokksund svømmehall","Loesmoen, Hokksund","indoor",false],
+    url:"https://www.idrettsforbundet.no/idrettskrets/viken/nyheter/2026/blir-loesmoen-idrettspark-arets-idrettsanlegg/",checkedAt:"2027-01-01T16:54:46.744Z",digest:"3c7844b1c0e62f2b3a2d6db8abb19bbb23aa70942907b254952d8b93230e860d",
+    proof:"I svømmehallen har hovedbassenget seks baner på 25 meter og brukes til svømmeundervisning, trening og konkurranser. Det varme rehabiliteringsbassenget har hev- og senkbar bunn, slik at dybden kan tilpasses blant annet vanntilvenning og rehabilitering.",
+    basinSource:"https://ovre-eiker.kommune.no/tjenester/kultur-og-fritid/idrett-og-aktivitet/svommehaller/",
+    basins:[["Konkurransebasseng","lap",25,[27,27]],["Opplæringsbasseng","teaching",undefined,[32,32]]],
+    guidance:"Nye Hokksund svømmehall er dokumentert med ett konkurransebasseng og ett separat varmt opplærings-/rehabiliteringsbasseng med hev- og senkbar bunn. Kommunen og idrettsforbundets desember 2026 beskrivelse av det ferdige anlegget bekrefter dette. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes, eller om dagens drift og temperatur. Ny kontroll senest 30. juni 2027."},
+  // Current owner explicitly no warmwater pool; current official regional
+  // thorough hall inventory and exact club identify small/large basins.
+  // Main temperature remains independent recent federation source.
+  {sectionId:"no-elverum-svommehall",website:"https://www.elverum.kommune.no/vare-tjenester/kultur-idrett-og-fritid/svommehallen/",
+    destination:["Elverum svømmehall","Elverum kommune","3420","Elverum svømmehall","Eivind Torps veg 6, 2408 Elverum","indoor",false],
+    url:"https://www.elverum.kommune.no/vare-tjenester/kultur-idrett-og-fritid/svommehallen/",checkedAt:"2027-01-01T16:55:16.441Z",digest:"8d630defcd7c2f57c42356bb9b62464825b81fd294ab9013ee00b6a924d87c92",
+    proof:"Det gjelder også babyer, men vær obs på at vi har ikke varmtvannsbasseng.",
+    basinSource:"https://en.visitostnorge.no/listing/elverum-sv%C3%B8mmehall/295203306/",
+    basins:[["Svømmebasseng",undefined,25,27,"temperatureApproximate"],["Barnebasseng","leisure",undefined,undefined,"unknown"]],
+    guidance:"Elverum kommune opplyser uttrykkelig at svømmehallen ikke har varmtvannsbasseng. Den regionale besøksoversikten og svømmeklubben identifiserer et ordinært hovedbasseng og et separat barnebasseng. Eget varmt boblebasseng eller boblekar er ikke dokumentert i dette anlegget. Barnedelen beholdes, uten antakelser om temperatur, dyser eller dagens drift. Ny kontroll senest 30. juni 2027."},
+  // Completed municipal survey, pp10 and18, and independent general
+  // contractor's whole built inventory distinguish two ordinary basins.
+  // Native current same hall public listing verified 16:44:34Z; the
+  // municipality lists Rong therapy pool separately. Keep both unknown
+  // nominal temperatures and original municipal measurements.
+  {sectionId:"no-hjeltefjorden-arena-svommehall",website:"https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/fritid/offentleg-bading/",
+    destination:["Hjeltefjorden Arena svømmehall","Øygarden kommune","4626","Hjeltefjorden Arena svømmehall","Ternholmvegen 61","indoor",false],
+    url:"https://www.ulveseth.no/prosjekter/hjeltefjorden-arena-symjehall/",checkedAt:"2027-01-01T16:44:34.349Z",digest:"250878fa6993d91f83d89a6c818fc1226b5c486fce848cb91f7cd0f5dc7fbbd5",
+    proof:"Bygget er på ca 2000 kvm og inneholder et barnebasseng og et hovedbasseng som er inntil 3,6 meter dypt med hev/senke bunn på deler av bassenget.",
+    basinSource:"https://www.oygarden.kommune.no/_f/p1/i3a7338b4-c9bf-46c5-ba03-14ba490aa6cb/behovsanalyse-idrettsanlegg-i-oygarden.pdf",
+    basins:[["Hovudbasseng",undefined,25,undefined,"unknown"],["Barnebasseng","leisure",undefined,undefined,"unknown"]],
+    guidance:"Den ferdige Hjeltefjorden Arena symjehall har eit hovudbasseng og eit separat barnebasseng, stadfesta av kommunen og entreprenøren. Eige varmt boblebasseng eller boblekar er ikkje del av dette dokumenterte anlegget. Rong terapibasseng er eit anna tilbod. Dette seier ikkje om vanlege massasjedyser finst eller om temperatur og drift no. Ny kontroll seinast 30. juni 2027."},
   // Molde's August 2026 complete named folkebad inventory, same school
   // and ordinary warm basin. Current active registry ID14194 at
   // 15:36:41Z (MOLDE KOMMUNE owner/drifter), 62.777949,8.073759,
@@ -313,6 +357,9 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source){
   const naroysund=pin?.sectionId==="no-naeroysund-arena-svommehall";
   const measurements=section.sources?.poolMeasurements;
   const nesset=pin?.sectionId==="no-nesset-folkebad";
+  const hokksund=pin?.sectionId==="no-hokksund-svommehall";
+  const elverum=pin?.sectionId==="no-elverum-svommehall";
+  const hokksundLap=section.pools?.[0],hokksundFacts=section.sources?.facts;
   const nessetTemp=section.pools?.[0]?.temperatureSource;
   const naroysundLane=section.pools?.find(p=>p.name==="Hovedbasseng")?.lanesSource;
   const measurementWitness=naroysund
@@ -321,8 +368,12 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source){
       section.pools.find(p=>p.name==="Hovedbasseng")?.lanes===6
     : nesset ? measurements===undefined&&section.pools?.length===1&&
       isDeepStrictEqual(nessetTemp,{url:pin.basinSource,checkedAt:"2026-12-07T23:49:15.803Z"})
+    : hokksund ? measurements===undefined&&hokksundLap?.lanes===6&&
+      isDeepStrictEqual(hokksundLap.lanesSource,{url:pin.basinSource,checkedAt:"2026-12-07T22:48:28.115Z"})&&
+      hokksundFacts?.url===pin.basinSource&&Number.isFinite(Date.parse(hokksundFacts.checkedAt))&&
+      section.pools.every(pool=>isDeepStrictEqual(pool.temperatureSource,hokksundFacts))
     : measurements?.url===pin?.basinSource&&Number.isFinite(Date.parse(measurements?.checkedAt))&&
-      Date.parse(measurements.checkedAt)<=Date.parse(pin.checkedAt);
+      Date.parse(measurements.checkedAt)<=Date.parse(elverum?"2027-01-01T16:55:16.848Z":pin.checkedAt);
   if(!pin||!isDeepStrictEqual(pin,review)||section.environment!=="indoor"||
     section.website!==pin.website||section.name!==pin.destination[3]||section.address!==pin.destination[4]||
     Boolean(section.reservationOnly)!==pin.destination[6]||section.poolCount!==pin.count||
@@ -348,7 +399,15 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source){
       const austrattUnknown=pin.sectionId==="no-austratt-svommehall"&&name==="Hev og senk-basseng";
       const naroysundUnknown=naroysund&&["Hovedbasseng","Varmtvanns- og opplæringsbasseng"].includes(name);
       const vossUnknown=pin.sectionId==="no-vossabadet"&&name==="Opplæringsbasseng";
-      if((!austrattUnknown&&!naroysundUnknown&&!vossUnknown)||pool.temperatureSource!==undefined)return false;
+      const hjeltefjordUnknown=pin.sectionId==="no-hjeltefjorden-arena-svommehall"&&["Hovudbasseng","Barnebasseng"].includes(name);
+      const elverumUnknown=elverum&&name==="Barnebasseng";
+      const ostersundUnknown=pin.sectionId==="no-ostersund-svommehall"&&name==="Svømmebasseng"&&isDeepStrictEqual(pool.depth,[1.3,2.5]);
+      if((!austrattUnknown&&!naroysundUnknown&&!vossUnknown&&!hjeltefjordUnknown&&!elverumUnknown&&!ostersundUnknown)||pool.temperatureSource!==undefined)return false;
+    }else if(elverum&&name==="Svømmebasseng"){
+      if(pool.width!==12.5||!isDeepStrictEqual(pool[field],temp)||
+        pool.temperatureSource?.url!=="https://www.medley.no/dokumenter/innbydelser/2026/Desember/20261205ElverumSvOmmingJulesvOm2026I.pdf"||
+        !(Date.parse(pool.temperatureSource.checkedAt)>=Date.parse("2027-01-01T13:36:49.717Z"))||
+        !(Date.parse(pool.temperatureSource.checkedAt)<=Date.parse(pin.checkedAt)))return false;
     }else if(!isDeepStrictEqual(pool[field],temp)||pool.temperatureSource?.url!==pin.basinSource||
       !Number.isFinite(Date.parse(pool.temperatureSource.checkedAt))||
       Date.parse(pool.temperatureSource.checkedAt)>Date.parse(pin.checkedAt))return false;

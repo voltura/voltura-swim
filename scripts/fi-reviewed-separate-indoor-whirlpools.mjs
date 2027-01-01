@@ -137,6 +137,71 @@ const inventory = [
     poolCount:undefined,shapes:[[["Pääallas",25,"lap"],["Allas 2",12,null],["Allas 3",12,null],["Allas 4",12,null],["Allas 5",10,null]]],
     url:"https://www.seinajoki.fi/kulttuuri-ja-liikunta/liikunta/liikunta-ja-ulkoilupaikat/liikuntahallit-ja-uimahalli/uimahalli-urheilutalo/tilat/uimahallin-tilat/",checkedAt:"2027-01-01T16:17:55.680Z",digest:"035f8baf271c84d172012eda907aad2330c8a57f0c1e3559984426953b630349",
     note:"Seinäjoen kaupungin allasluettelo ja vedenpuhdistuksen kolmen vesikierron kuvaus nimeävät ison altaan, hyppy-, opetus-, monitoimi-, tenava- ja kylmäaltaan sekä liukumäen jarrualtaan. Monitoimialtaassa on kaksi vesihieronta-asemaa ja kaksi niskahierontasuihkua. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // City DMO exact 13 August 2026 https://visitkurikka.fi/esittelyssa-kurikan-uimahallit/ and independent active LIPAS505871 five typed.
+  {section:"fi-kurikan-uimahalli-molskis",website:"https://api.lipas.fi/v1/sports-places/505871",address:"Keskuspuistikko 24, 61300 KURIKKA",
+    poolCount:undefined,shapes:[[["Pääallas",25,"lap"],["Allas 2",17,null],["Allas 3",10,null],["Allas 4",5,null]]],
+    url:"https://visitkurikka.fi/aktiviteetit-ja-elamykset/kurikan-uimahalli-molskis/",checkedAt:"2027-01-01T16:38:44.446Z",digest:"7aaa9649ba511be9e0c0ee028bdeae5bcb5f1606b8f8d743c8211e891e20539c",
+    note:"Kurikan kaupungin allasluettelo nimeää pää-, opetus-, kahluu-, monitoimi- ja kylmäaltaan. Monitoimialtaassa on hierontapisteet, porekaari ja liukumäki. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // Completed rooftop physical layout https://fira.fi/referenssit/kivenlahden-hybridiarena/ and https://l-ark.fi/case/hybridiarena-hype/.
+  {section:"fi-hype-sky-pool",website:"https://hypeareena.fi/fi/hype-sun-deck/hype-sky-pool",address:"Vanha Jorvaksentie 3, 02320 Espoo",environment:"outdoor",
+    poolCount:undefined,shapes:[[["Kattoallas",null,null]],[["Kattoallas (talvikausi)",16,null]]],
+    url:"https://hypeareena.fi/fi/hype-sun-deck/hype-sky-pool",checkedAt:"2027-01-01T16:38:44.355Z",digest:"1b6093390bfbab7c0dfe637c708854db96893cea4b11426efd63aa55b340ca58",
+    note:"Kattoalueen ainoa uima-allas on maisema-allas, jonka yhteydessä on pihasauna ja talvella kylmäuintia. Tieto koskee samaa kattoallasta, ei takaa aukioloa tai veden lämpötilaa. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // Completed renovation https://www.foreverclub.fi/toolo-uudistuu/ and current independent hotel https://finland.ihg.com/crowne-plaza-helsinki-hesperia/wellness/.
+  {section:"fi-forever-toolo-uima-allas",website:"https://www.foreverclub.fi/toimipisteet/helsinki/toolo/",address:"Mannerheimintie 50, 00260 Helsinki",
+    poolCount:undefined,shapes:[[["Pääallas",14,null]]],
+    url:"https://www.foreverclub.fi/toimipisteet/helsinki/toolo/",checkedAt:"2027-01-01T16:38:45.553Z",digest:"849a3dc13a55ce02fe5fc246183b63b8a1c35e2ac4a09aabe9df813c6b13ba97",
+    note:"Forever Töölössä on uima-allas ja uudistettujen pukutilojen erilliset kylmäaltaat. Tieto ei laajenna jäsenyys- tai hotelliasiakasehtoja. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // Active LIPAS505859 explicit four indoor + two outdoor; current regional municipality PTV https://hyvinvointia.kymenhva.fi/palveluhakemisto/uimahallit/.
+  {section:"fi-kotkan-uimala-katariina",website:"https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/kotkan-uimala-katariina/",address:"Puistotie 9-11, 48100 KOTKA",
+    poolCount:undefined,shapes:[[["Pääallas",25,"lap"],["Terapia-allas",null,null],["Lasten allas",null,null],["Pienten lasten allas",null,null]],[["Pääallas",50,"lap"],["Allas 2",25,"lap"],["Allas 3",12,null],["Allas 4",10,null],["Allas 5",10,null]],[["Pääallas",25,"lap"],["Terapia-allas",12,null],["Lasten allas",null,null],["Pienten lasten allas",null,null]]],
+    url:"https://www.suomi.fi/palvelut/palvelupiste/kotkan-uimala-katariina-kotkan-kaupunki/58c6ced4-76aa-4d78-b8a2-9bd44e2807bb",checkedAt:"2027-01-01T16:38:46.084Z",digest:"08e52ee4a6ea5561690c9160d255f3aed9fff25ff228c5915d6b46aaae79818e",
+    note:"Kotkan kaupungin sisäallasluettelossa on kuntouinti-, terapia- ja kaksi lastenallasta. Terapia-altaassa on vesihierontaa. Tieto ei koske maauimalaa. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // Active separate LIPAS98186 two, current Yle https://yle.fi/a/74-20255263.
+  {section:"fi-katariinan-maauimala",website:"https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/kotkan-uimala-katariina/",address:"Puistotie 9-11, 48100 KOTKA",environment:"outdoor",
+    poolCount:undefined,shapes:[[["Pääallas",50,"lap"]],[["Pääallas",50,"lap"],["Lastenallas",10,"leisure"]]],
+    url:"https://hyvinvointia.kymenhva.fi/palveluhakemisto/uimahallit/",checkedAt:"2027-01-01T16:38:46.018Z",digest:"15e3d2ec93c2b9e34d4fce7aa824e6aef07274263ce37934b29fc5bccaca66d0",
+    note:"Katariinan maauimalassa on erilliset 50 metrin uima-allas ja lastenallas. Tieto koskee tavallista kesäajan ulkoallasaluetta, ei vahvistus tulevasta aukiolosta. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // Current municipal Nov24 and independent Ministry-supported post-expansion three outdoor typed https://www.uimahalliportaali.fi/SwimmingHalls/Details/18.
+  {section:"fi-hyvinkaan-sveitsin-ulkouimala",website:"https://www.hyvinkaa.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/sveitsin-uimala/",address:"Teerimäenkatu 6, 05900 Hyvinkää",environment:"outdoor",
+    poolCount:undefined,shapes:[[["Pääallas",50,"lap"],["Lastenallas",null,null],["Hyppyallas (1, 3, 5 ja 10 m)",null,null]],[["Pääallas",50,"lap"]]],
+    url:"https://www.hyvinkaa.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/sveitsin-uimala/altaat-ja-tilat/",checkedAt:"2027-01-01T16:39:01.036Z",digest:"bc7cfa4706661978c9218906585aedfe6e3cdc5d1ea7ad1cdd6ab82aa2f8f8bf",
+    note:"Sveitsin uimalan ulkoaltaat ovat pitkä uima-allas, lastenallas ja hyppyallas, jota käytetään myös talviuintiin. Tieto koskee ulkoallasaluetta; sisäuimalassa on erillinen poreallas. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // Accredited two distinct water-sample sites August18 and current regional DMO https://visitsuupohja.fi/kohteet/sarvijoen-maauimala-jurva/.
+  {section:"fi-sarvijoen-maauimala",website:"https://api.lipas.fi/v1/sports-places/98166",address:"Eemelintie 1, 66340 Sarvijoki",environment:"outdoor",aliases:["https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/sarvijoen-maauimala/"],
+    poolCount:undefined,shapes:[[["Iso allas",12.05,"leisure"],["Pieni allas",8,"leisure"]]],
+    url:"https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/sarvijoen-maauimala/",checkedAt:"2027-01-01T16:39:00.946Z",digest:"2019cd8213c5bd3be2c35922ecd705ba52ab34b4dc6cef84d14d7888e01478be",
+    note:"Kurikan kaupungin mukaan Sarvijoen maauimalassa on iso ja pieni uima-allas. Tieto koskee tavallista kesäajan allasaluetta; ei vahvistus tulevasta aukiolosta. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // Current operator https://www.narvijoki.com/vapaa-ajanalue/ and independent active LIPAS98169 count1, Yle2026 https://yle.fi/a/74-20239128.
+  {section:"fi-narvijoen-maauimala",website:"https://api.lipas.fi/v1/sports-places/98169",address:"Mäntylänkuja 36, 66370 Närvijoki",environment:"outdoor",aliases:["https://www.narvijoki.com/vapaa-ajanalue/"],
+    poolCount:undefined,shapes:[[["Uima-allas",19,"leisure"]]],
+    url:"https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/narvijoen-maauimala/",checkedAt:"2027-01-01T16:39:01.147Z",digest:"41d71ffec05c2c3ea364b6ec0deddd80b40e85568339bc6d17093fb0527f06a9",
+    note:"Närvijoen maauimalassa on yksi 7 x 19 metrin uima-allas. Tieto koskee tavallista kesäajan allasaluetta, ei erikseen varattavia saunoja tai tulevaa aukioloa. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // Current regional regulator https://korsholm.fi/boende-och-samhalle/vastkustens-miljoenhet/badvatten/bassangvatten and active LIPAS513031 count2.
+  {section:"fi-sulvan-maauimala",website:"https://korsholm.fi/valfard/fritidsverksamhet/simstrander-och-friluftsbad/solf-friluftsbad",address:"Idrottsgränden 6, 65450 Solf",environment:"outdoor",
+    poolCount:undefined,shapes:[[["Pääallas",18,null],["Allas 2",null,null]],[["Pääallas",18,null]]],
+    url:"https://kenth.fi/2021/07/09/nyinvigning-av-solf-friluftsbad/",checkedAt:"2027-01-01T16:39:01.309Z",digest:"321de5aacd50b015ebe6eeac1b39c299e248c5a8c850ee8fc6fd599b2aa21e0a",
+    note:"Vuoden 2021 valmistuneen kunnostuksen mukaan Sulvan ulkouimalassa on pää- ja lastenallas sekä liukumäet. Nykyinen viranomaisluettelo ja toiminta vahvistavat saman kohteen, eivät tulevan kesän aukioloa. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // Current city DMO https://askola.fi/visitaskola/luontoon/uimaan/ and independent active LIPAS98173 count2.
+  {section:"fi-monninkylan-maauimala",website:"https://askola.fi/vapaa-aika-ja-kulttuuri/liikunta/maauimala/",address:"Helkamäentie 32, 07230 Monninkylä",environment:"outdoor",
+    poolCount:undefined,shapes:[[["Pääallas",25,"lap"]],[["Pääallas",25,"lap"],["Lastenallas",null,"leisure"]]],
+    url:"https://visitkoillisuusimaa.fi/nostoartikkelit/vesien-aarella-koillis-uudellamaalla/",checkedAt:"2027-01-01T16:39:01.459Z",digest:"407872c225c8074700381504a3ed3d2f95d987b17e0a4c5c59a85d301d0bef0b",
+    note:"Monninkylän maauimalassa on 25 metrin uima-allas, lastenallas ja hyppytorni. Tieto koskee tavallista kesäajan allasaluetta, ei vahvistus tulevasta aukiolosta. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // 2023 municipality brochure and independent current regulator Korsholm, active LIPAS98184 count1.
+  {section:"fi-pirttikylan-maauimala",website:"https://www.narpes.fi/kultur-fritid-och-unga/idrott/portom-utomhusbassang/",address:"Skolvägen 2, 66270 Pörtom",environment:"outdoor",
+    poolCount:undefined,shapes:[[["Pääallas",15,null]]],
+    url:"https://www.narpes.fi/kultur-fritid-och-unga/idrott/portom-utomhusbassang/",checkedAt:"2027-01-01T16:39:01.844Z",digest:"c35c8fd1b0bacc3afd5fcaaa5ce9268b48a8e2466835fd39a93d7cfb5f6f0e2f",
+    note:"Närpiön kaupungin mukaan Pirttikylän ulkouimalassa on yksi uima-allas sekä pukuhuoneet ja suihkut. Tieto koskee tavallista kesäajan allasaluetta; ei vahvistus tulevasta aukiolosta. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // Independent current Jämi https://jami.fi/aktiviteetit/tekemista/kuninkaanlahteen-maauimala/ and active LIPAS98182 comment explicitly two basins despite administrative count1.
+  {section:"fi-kuninkaanlahteen-maauimala",website:"https://www.sfcsatakunta.fi/",address:"Kuninkaanlähteentie 393, 38700 Kankaanpää",environment:"outdoor",
+    poolCount:undefined,shapes:[[["Pääallas",25,"lap"]]],
+    url:"https://www.kankaanpaa.fi/kulttuuri-liikunta-ja-nuoriso/liikunta/uimarannat/",checkedAt:"2027-01-01T16:39:02.139Z",digest:"3c9fe841c95f7582c5444661657c9b76c3649a9d1d8c1d3b02f55f597ba1d838",
+    note:"Kankaanpään kaupungin mukaan Kuninkaanlähteen maauimalassa on 25 metrin uima-allas, matala lastenallas ja vesiliukumäki. Tieto koskee tavallista kesäajan allasaluetta, ei vahvistus tulevasta aukiolosta. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // Active independent LIPAS98189 2026-11-23 count1; approved future same-basin relining plan 1 April–31 May2027 https://maaseutuverkosto.fi/projects/kyron-maauimalan-uima-altaan-pvc-mattopinnoitus-alustahuopineen-ja-pohjatoineen/.
+  {section:"fi-kyron-maauimala",website:"https://kyronseudunkylayhdistys.yhdistysavain.fi/maauimala/",address:"Ollilantie 12, 21800 KYRÖ",environment:"outdoor",through:"2027-03-31",
+    poolCount:undefined,shapes:[[["Pääallas",50,"lap"]]],
+    url:"https://www.poytya.fi/voi-hyvin/liikunta/muut-liikuntapaikat/",checkedAt:"2027-01-01T16:45:54.746Z",digest:"beac9ba34973e055bde30881ee46346252b5fa1137fcf1f0844c5a13d1b5e50b",
+    note:"Pöytyän kunnan nykyisen tilaluettelon mukaan Kyrön maauimalassa on yksi 30 x 50 metrin uima-allas sekä sauna-, pesu- ja pukutilat. Tieto koskee nykyistä rakennettua allasaluetta ennen keväälle 2027 suunniteltua perusparannusta; ei vahvistus tulevasta aukiolosta tai työn valmistumisesta. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
 ];
 
 // Only separately named omitted basins proven by the same completed
@@ -152,7 +217,7 @@ const separateNamedInventorySections = {
 
 const bySection=new Map(inventory.map(r=>[r.section,r]));
 const makeEntry=r=>({url:r.url,sectionId:r.section,checkedAt:r.checkedAt,digest:r.digest,
-  negativeProofThrough:"2027-06-30",amenities:{hotTub:false},amenityNotes:{hotTub:r.note}});
+  negativeProofThrough:r.through??"2027-06-30",amenities:{hotTub:false},amenityNotes:{hotTub:r.note}});
 
 export function withReviewedSeparateIndoorWhirlpool(review) {
   const r=bySection.get(review.section);
@@ -174,6 +239,11 @@ export const reviewedSeparateIndoorWhirlpoolAdditionalReviews=[
     address:alajarvi.address,website:alajarvi.website,entries:[]},
   {section:wintteri.section,name:"Wintterin uimahalli",code:"895",environment:"indoor",
     address:wintteri.address,website:wintteri.website,entries:[]},
+  ...[["fi-sarvijoen-maauimala","Sarvijoen maauimala","301"],["fi-pirttikylan-maauimala","Pirttikylän maauimala","545"],["fi-kuninkaanlahteen-maauimala","Kuninkaanlähteen maauimala","214"]].flatMap(([section,name,code])=>{
+    const r=bySection.get(section);
+    return [r.website,...(r.aliases??[])].map(website=>({section,name,code,
+      environment:r.environment,address:r.address,website,entries:[]}));
+  }),
 ];
 
 // The exact Raahe historic seed owner site and current registry identity
@@ -187,9 +257,9 @@ export function reviewedSeparateIndoorWhirlpoolSiteAlias(review,section) {
 
 export function matchesReviewedSeparateIndoorWhirlpool(section,entry,key,negativeEnd) {
   const r=bySection.get(section.id);
-  if(!r||key!=="hotTub"||negativeEnd!=="2027-06-30"||entry.sectionId!==section.id||
+  if(!r||key!=="hotTub"||negativeEnd!==(r.through??"2027-06-30")||entry.sectionId!==section.id||
     entry.url!==r.url||entry.digest!==r.digest||entry.checkedAt!==r.checkedAt||
-    section.environment!=="indoor"||Boolean(section.reservationOnly)!==Boolean(r.reservationOnly)||
+    section.environment!==(r.environment??"indoor")||Boolean(section.reservationOnly)!==Boolean(r.reservationOnly)||
     (section.website!==r.website&&!r.aliases?.includes(section.website))||
     section.address!==r.address||section.poolCount!==r.poolCount)return false;
   const pools=section.pools?.map(p=>[p.name,p.length??null,p.kind??null]);

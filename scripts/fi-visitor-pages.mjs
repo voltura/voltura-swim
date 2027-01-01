@@ -55,8 +55,8 @@ export function finnishVisitorPages(market, facility, checkedAt, planning = fals
       const keys = Object.keys(entry.amenities ?? {});
       if (entry.note || entry.scopedNote || entry.plannedNotice) keys.push("visitor");
       if (entry.admission) keys.push("admission");
-      if (entry.newPool || entry.geometry) keys.push("dimensions");
-      if (entry.lieksaTemperatureCorrection || entry.pools?.some(p => p.temperature || p.temperatureMinimum !== undefined ||
+      if (entry.newPool || entry.geometry || entry.katariinaPoolScope) keys.push("dimensions");
+      if (entry.lieksaTemperatureCorrection || entry.katariinaPoolScope && entry.sectionId==="fi-kotkan-uimala-katariina" || entry.pools?.some(p => p.temperature || p.temperatureMinimum !== undefined ||
           p.temperatureApproximate !== undefined || p.temperatureRangeApproximate)) keys.push("temperature");
       result.push({ sectionId: section.id, url: entry.url, keys, review, entry,
         ...(entry.pdf && { readDocument: visitorDocument }),
