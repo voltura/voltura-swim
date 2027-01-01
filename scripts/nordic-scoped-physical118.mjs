@@ -520,6 +520,32 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{hotTub:"Ålands Idrottscenters ordinarie simhall i Godby omfattar motionsbassäng, varm terapibassäng och barnbassäng; den aktiva LIPAS-anläggningsposten bekräftar samma tre separata bassänger. Ingen separat uppvärmd bubbelpool eller badtunna inom denna simhall. Uppgiften avser inte eventuell integrerad vattenmassage, temperatur eller bassängernas aktuella drift."},
   },
 
+  // 128 Folkhälsan exact current rented therapy department, complete
+  // room inventory https://www.folkhalsan.fi/boka/konferens-och-moten/konferens-och-moten-i-allaktivitetshuset-i-mariehamn
+  // 2027-01-01 23:36:34.774Z SHA6b40886efb93fe837a331cf4846ed9176fe77a9c9bc98fdb0b4b1d3305d79400
+  // one named 6 x 13.5 m therapy basin, 31–33 C, two saunas (6/7 persons).
+  // Independent public finance committee original tender inventory:
+  // https://www.lagtinget.ax/dokument/finansutskottets-betankande-12002-2003-6473
+  // 23:36:36.638Z SHAa6f5bb9c2973ede125319557909c7cc7510fbccac923148d7596c2674201070a
+  // names one therapy basin; completed building independently described
+  // by 2017 academic field study p13 https://www.diva-portal.org/smash/get/diva2%3A1105315/FULLTEXT01.pdf
+  // 23:36:52.106Z SHA d74716add71752b6702e3ece392f3e15cb6d7f76d7bc876b24314e859dfcc174.
+  // Current owner https://www.folkhalsan.fi/vara-verksamhetsplatser/allaktivitetshuset-i-mariehamn
+  // 23:36:37.456Z SHA4b7fb9ae8aee648e2e05271e31d2ca6d8876620b87d365d999ea22b268e8480d
+  // confirms existing Skeppargatan 11 pool and future NEW separate building.
+  // No inference about integrated hydro equipment or other facilities.
+  {
+    sectionId:"ax-folkhalsans-allaktivitetshus",
+    destination:["Folkhälsans Allaktivitetshus","Folkhälsan på Åland","478","Folkhälsans Allaktivitetshus","Skeppargatan 11, 22100 Mariehamn","indoor",true],
+    website:"https://www.folkhalsan.fi/vara-verksamhetsplatser/allaktivitetshuset-i-mariehamn",
+    url:"https://www.folkhalsan.fi/boka/traningsfaciliteter",
+    checkedAt:"2027-01-01T23:36:36.078Z",digest:"47f2f55cb707d40c6f32d21e1c6857338056bbbd3eacf0af6f04bffbc946da6b",
+    poolNames:["Terapibassäng"],scopedPhysical118:true,validTo,until,
+    prior:{hotTub:blank},absent:["hotTub"],
+    amenities:{hotTub:"terapibassäng med 31–33 °C varmt vatten för simkurser och aktiviteter, samt två bastur"},
+    amenityGuidance:{hotTub:"Folkhälsans bokningsbara terapiavdelning i Allaktivitetshuset på Skeppargatan 11 har en terapibassäng på 6 × 13,5 meter och två bastur, ingen separat uppvärmd bubbelpool eller badtunna inom denna avdelning. Uppgiften avser inte eventuell integrerad vattenmassage, bassängens aktuella drift eller framtida nybyggnad."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
