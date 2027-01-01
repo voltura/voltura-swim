@@ -237,7 +237,7 @@
   },
   "pepparrotsbadet": {
     "url": "https://enkoping.se/underwebbar/pepparrotsbadet/bad-och-event/bassanger/rehabbassangen.html",
-    "evidence": "Babysim \\(0-3 år\\)"
+    "pepparrotsRehab": true
   },
   "pilangsbadet": {
     "url": "https://pilangen.se/bad/simskola-babysim",

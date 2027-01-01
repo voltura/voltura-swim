@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { pepparrotsBabysimEnd } from "./pepparrotsbadet-babysim.mjs";
 
 const stockholm = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", dateStyle: "short" });
 
@@ -78,7 +79,12 @@ export async function refreshBabysim(id, source, prior, fetchOfficial, trySource
   if (source.validTo && source.validTo < today) return null;
   const { url, evidence, medleyBusinessUnitId, monaFacility, validTo: publishedEnd } = source;
   const evidenceUrl = medleyBusinessUnitId === undefined ? url : medleyEventsUrl(medleyBusinessUnitId);
+  const datedRehab = id === "pepparrotsbadet" && source.pepparrotsRehab === true;
   const verified = await trySource("Babysim at " + id + " " + evidenceUrl, async () => {
+    if (datedRehab) {
+      const validTo = pepparrotsBabysimEnd(await fetchOfficial(url),url,today);
+      return validTo ? {url,checkedAt,validTo} : null;
+    }
     if (monaFacility !== undefined) {
       const validTo = await monaBabysim(monaFacility,url,fetchOfficial,today);
       return validTo ? {url,checkedAt,validTo} : null;
@@ -97,6 +103,8 @@ export async function refreshBabysim(id, source, prior, fetchOfficial, trySource
       : null;
   });
   if (verified !== undefined || prior?.url !== url) return verified;
+  if (datedRehab) return courseDay(prior.validTo) === prior.validTo && prior.validTo >= today &&
+    Number.isFinite(Date.parse(prior.checkedAt)) && Date.parse(prior.checkedAt)<=Date.parse(checkedAt) ? prior : null;
   if (medleyBusinessUnitId === undefined && monaFacility === undefined) {
     const validTo = [prior.validTo, publishedEnd].filter(Boolean).sort()[0];
     return !validTo || validTo >= today ? (validTo ? { ...prior, validTo } : prior) : null;
