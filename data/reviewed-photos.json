@@ -1,4 +1,131 @@
 {
+  "kramforsviken-bastu": [
+    {
+      "url": "https://kramforsviken.se/wp-content/uploads/2022/08/bastu3-480x360.jpg",
+      "source": "https://kramforsviken.se/aktiviteter/",
+      "publisher": "Kramforsviken Camping & Båthamn",
+      "caption": "Den vedeldade bastuns interiör vid Kramforsviken.",
+      "cover": true
+    }
+  ],
+  "lannalodge-beach-club": [
+    {
+      "url": "https://lannalodge.se/wp-content/uploads/2023/03/IMGL0612-Redigera-webb.jpg",
+      "source": "https://lannalodge.se/beach-club/",
+      "publisher": "Lannalodge",
+      "caption": "Beach Clubs utomhuspool och solbäddar med utsikt över golfbanan.",
+      "cover": true
+    }
+  ],
+  "lannalodge-spa": [
+    {
+      "url": "https://www-static.lannalodge.se/wp-content/uploads/2023/10/relax-Lannalodge-068-1-scaled.webp",
+      "source": "https://lannalodge.se/spapaket/",
+      "publisher": "Lannalodge",
+      "caption": "Utsikten över golfbanan från Lannalodges spa, enligt operatörens bild.",
+      "cover": true
+    }
+  ],
+  "hede-simhall": [
+    {
+      "url": "https://swim.voltura.se/photos/hede-simhall-min-karta.jpg",
+      "preview": "https://raw.githubusercontent.com/voltura/voltura-swim/main/public/photos/hede-simhall-min-karta.jpg",
+      "source": "https://minkarta.lantmateriet.se/plats/3006/v2.0/?e=423176&n=6921779&z=14&mapprofile=flygbild&name=Simhallen%20i%20Hede&layers=%5B%5B%227%22%5D%5D",
+      "publisher": "Lantmäteriets Min karta, © Lantmäteriet",
+      "caption": "Flygfoto över skolområdet i Hede där simhallen finns (beskuret, bassängen ligger inomhus).",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": true
+    }
+  ],
+  "skogs-simhall": [
+    {
+      "url": "https://swim.voltura.se/photos/skogs-simhall-min-karta.jpg",
+      "preview": "https://raw.githubusercontent.com/voltura/voltura-swim/main/public/photos/skogs-simhall-min-karta.jpg",
+      "source": "https://minkarta.lantmateriet.se/plats/3006/v2.0/?e=653534&n=6979741&z=15&mapprofile=flygbild&name=Skogs%20simhall&layers=%5B%5B%227%22%5D%5D",
+      "publisher": "Lantmäteriets Min karta, © Lantmäteriet",
+      "caption": "Flygfoto över anläggningen vid Storsjövägen i Skog (beskuret, bassängen ligger inomhus).",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": true
+    }
+  ],
+  "bohusgarden-spa": [
+    {
+      "url": "https://bohusgarden.se/sites/cb_bohusgarden/files/styles/w1280/public/09_spa_479.jpg.webp?itok=cJyOR5Gp",
+      "source": "https://bohusgarden.se/sv/spa",
+      "publisher": "Bohusgården Hotell & Konferens",
+      "caption": "Fotbad i Bohusgårdens spaavdelning.",
+      "cover": true
+    }
+  ],
+  "bohusgarden-poolomrade": [
+    {
+      "url": "https://bohusgarden.se/sites/cb_bohusgarden/files/styles/w1280/public/09_spa_3.jpg.webp?itok=4g_1Oe63",
+      "source": "https://bohusgarden.se/sv/spa",
+      "publisher": "Bohusgården Hotell & Konferens",
+      "caption": "Bohusgårdens stora inomhuspool i poolområdet. Fotografiet visar anläggningen, inte dagens öppetstatus.",
+      "cover": true
+    }
+  ],
+  "badcenter-norrkoping": [
+    {
+      "url": "https://revcoyhmfqcqegwqvvar.supabase.co/storage/v1/object/public/studio-images/5d7b21b3-ffc7-42f9-ac6c-4761272efe7a/g2-thumb.webp",
+      "source": "https://studiomaps.app/studio/badcenter",
+      "publisher": "Studiomaps",
+      "caption": "Badcenters inomhusbassäng på Lindövägen i Norrköping, utan badgäster.",
+      "cover": true
+    }
+  ],
+  "folkbastu-castor-pollux": [
+    {
+      "url": "https://impro.usercontent.one/appid/oneComWsb/domain/folkbastu.se/media/folkbastu.se/onewebmedia/IMG_3747.jpg?etag=W%2F%221a7db7-19a7df3c4d8%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=332%2B443&extract=0%2B0%2B332%2B442&quality=85",
+      "source": "https://folkbastu.se/",
+      "publisher": "Folkbastu",
+      "caption": "Bryggan mellan bastuhusen Castor och Pollux.",
+      "cover": true
+    }
+  ],
+  "folkbastu-eldhasten": [
+    {
+      "url": "https://impro.usercontent.one/appid/oneComWsb/domain/folkbastu.se/media/folkbastu.se/onewebmedia/IMG_0670.jpeg?etag=W%2F%221ca740-1a1782a5678%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=332%2B443&extract=0%2B0%2B332%2B442&quality=85",
+      "source": "https://folkbastu.se/",
+      "publisher": "Folkbastu",
+      "caption": "Eldhästens bastuinredning och utsikten genom fönstret.",
+      "cover": true
+    }
+  ],
+  "lilla-sauna-sodermalm": [
+    {
+      "url": "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=750,fit=crop/GORBndznYLYNhYWl/img_1996-2-1-yxhCveM4QHS9KZ9Z.jpeg",
+      "source": "https://lillasauna.se/bastu-stockholm",
+      "publisher": "Lilla Sauna",
+      "caption": "Lilla Saunas belysta bastuhus på Södermalm.",
+      "cover": true
+    }
+  ],
+  "badkompaniet-arsta": [
+    {
+      "url": "https://badkompaniet.kanslietonline.se//explorer/images/a%CC%8Arsta2.png",
+      "source": "https://badkompaniet.kanslietonline.se/anlaggningar/",
+      "publisher": "Badkompaniet",
+      "caption": "Bassängen i Linde, Årsta, på operatörens tidigare anläggningssida.",
+      "cover": true
+    }
+  ],
+  "monas-gashaga-lidingo": [
+    {
+      "url": "https://monasimskola.com/wp-content/uploads/2024/05/gashaga_2.jpg",
+      "source": "https://monasimskola.com/platser/simskola-lidingo/mona-simskola-gashaga-lidingo/",
+      "publisher": "Monas simskola",
+      "caption": "Varmbassängen i Gåshaga, Lidingö.",
+      "cover": true
+    }
+  ],
   "lillpitepoolen": [
     {
       "url": "https://swim.voltura.se/photos/lillpitepoolen-min-karta.jpg",
