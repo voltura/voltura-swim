@@ -464,6 +464,16 @@ for (const catalogue of [denmark, norway, iceland]) {
           section.pools = structuredClone(rule.geometryPrior);
           if (rule.geometryPriorSource) section.sources.poolMeasurements = structuredClone(rule.geometryPriorSource);
           else delete section.sources.poolMeasurements;
+        } else if (rule.unmeasuredPrior) {
+          section.pools = structuredClone(rule.unmeasuredPrior);
+          delete section.sources.poolMeasurements;
+        } else if (rule.kellersExpansion) {
+          assert.equal(id,"dk-kellers-park");
+          const source={url:"https://www.comwell.com/hoteller/comwell-hotel-kellers-park/spa",checkedAt:"2026-12-30T04:23:15.253Z"};
+          section.pools=[{name:"Varmvandspool",kind:"leisure",temperature:[32,32],temperatureSource:source},
+            {name:"Udendørs boblebad",kind:"leisure",temperature:[38,38],temperatureSource:source}];
+          section.sources.poolMeasurements=source;
+          delete section.poolCount;
         } else if (rule.inventory?.length === 0) delete section.sources.poolMeasurements;
         else section.sources.poolMeasurements = { url: rule.url, checkedAt: before };
         const apply = date => applyNordicPoolReview(market, facility, section, entry, date);
@@ -483,6 +493,7 @@ for (const catalogue of [denmark, norway, iceland]) {
           ? new Date(Date.parse(rule.until) - 1).toISOString() : observed;
         assert.equal(apply(at), true, id);
         const result = structuredClone(section);
+        if (rule.kellersExpansion) assert.deepEqual(section.pools.slice(0,2),initial.pools,id+" independent predecessor basins");
         assert.equal(apply(at), false, id);
         assert.deepEqual(section, result, id);
         if (at !== observed) {
@@ -498,9 +509,11 @@ for (const catalogue of [denmark, norway, iceland]) {
           assert.ok(pool, id + " " + observation.name);
           // An unchanged sibling without geometry is deliberately retained,
           // not represented as a new measurement from the reviewed page.
-          const priorBasin = rule.geometryPrior?.find(p => p.name === observation.name);
+          const priorBasin = (rule.geometryPrior??rule.unmeasuredPrior)?.find(p => p.name === observation.name);
           const newGeometry = ["measuredLength","width","depth","depthMaximum","depthApproximate","swimLength"].filter(key => observation[key] !== undefined);
-          if (!rule.geometryPrior || newGeometry.some(key =>
+          if (rule.unmeasuredPrior&&priorBasin&&!observation.proof) {
+            assert.deepEqual(pool,priorBasin,id+" unchanged independently named basin");
+          } else if (!rule.geometryPrior || newGeometry.some(key =>
             !isDeepStrictEqual(priorBasin?.[key === "measuredLength" ? "length" : key], observation[key]))) {
             assert.ok(typeof observation.proof === "string" && observation.proof.length > 4, id + " " + observation.name);
           } else if (newGeometry.length && !observation.proof) {

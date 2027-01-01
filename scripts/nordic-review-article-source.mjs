@@ -1,3 +1,4 @@
+import { aeroeHolidayAdmissionFingerprint,aeroeHolidayAdmissionUrl } from "./danish-aeroe-holiday-admission.mjs";
 import { hellandPriceUrl, hellandPriceFingerprint } from "./norwegian-helland-price.mjs";
 import { requireHustadvikaArticle } from "./norwegian-hustadvika-pool-hours.mjs";
 import { bryggjusaunaBookingUrl, bryggjusaunaTicketFingerprint } from "./bryggjusauna-ticket-fingerprint.mjs";
@@ -184,6 +185,7 @@ function kjolnesTourismFingerprint(html,url){
 }
 
 export function reviewedArticleFingerprint(html, url) {
+  if (url === aeroeHolidayAdmissionUrl) return aeroeHolidayAdmissionFingerprint(html,url);
   if (url === brammingFitnessUrl) return brammingFitnessArticle(html, url);
   if (url === selfossRestArticle) return selfossRestFingerprint(html, url);
   // Kulturbadet publishes its named kiosk article without a title tag.

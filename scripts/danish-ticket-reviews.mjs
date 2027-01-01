@@ -1,6 +1,16 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const danishTicketReviews = [
   {
+    sectionId:"dk-aeroe-svoemmehal",website:"https://www.aeroekommune.dk/mit-liv/kultur-og-fritidsliv/svoemmehal",
+    url:"https://www.visitaeroe.dk/aeroe/explore/ferieaabent-i-aeroe-svoemmehal-gdk1140605",checkedAt:"2027-01-01T01:39:30.417Z",from:"2027-02-15T09:00:00Z",until:"2027-02-21T23:00:00Z",
+    destination:["Ærø Svømmehal","Ærø Kommune","492","Ærø Svømmehal","Markgade 1, 5960 Marstal","indoor",false],
+    digest:"820a7fe6b653a12402ccd1f63c2e3c7bdbf6add7141b96cb1a788cac84f66a24",
+    proofs:["Markgade 1 5960 Marstal","Indgang koster 36 kr. pr. person, og du betaler via Mobile Pay inde i svømmehallen.","15 Februar 2027 Mandag 10:00 AM–02:00 PM","21 Februar 2027 Søndag 10:00 AM–02:00 PM"],
+    offer:{title:"Entré – vinterferien 2027",scope:"Kun VisitÆrøs annoncerede ferieåbent 15.–21. februar 2027",
+      prices:["36 kr. pr. person – ferieåbent"],terms:["Feriearrangementet er annonceret kl. 10–14 den 15.–21. februar. Betaling med MobilePay i svømmehallen.","Børn under 12 år skal være i følge med voksen. Tjek den aktuelle åbning og pris før besøget. Dette er ikke dokumentation for øvrige 2027-datoer."]},
+  },
+
+  {
     sectionId:"dk-lemvig-idraets-kulturcenter",website:"https://lemvig-idraets-og-kulturcenter.dk/newlook/default.asp?f=skiftprefix",
     url:"https://lemvig-idraets-og-kulturcenter.dk/newlook/proc_info.asp?side=5",checkedAt:"2026-12-31T19:06:45.585Z",
     destination:["Lemvig Idræts & Kulturcenter","","665","Lemvig Idræts & Kulturcenter","Christinelystvej 8, 7620 Lemvig","indoor",false],

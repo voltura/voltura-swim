@@ -24,7 +24,7 @@ test("2027 friluftsbade child price is explicit in 2027 column and shared season
  }
 });
 test("Jelling's independently precise small pool stays minimum 28 while two approximate pool ranges arrive",()=>{
- const section=structuredClone(denmark.facilities.find(f=>f.id==="dk-jelling-friluftsbad").sections[0]),r=danishPoolReviews.find(r=>r.sectionId===section.id);
+ const section=structuredClone(denmark.facilities.find(f=>f.id==="dk-jelling-friluftsbad").sections[0]),r=danishPoolReviews.find(r=>r.sectionId===section.id&&r.priorLayout);
  const old={url:r.url,checkedAt:r.priorLayout.checkedAt},source={url:r.url,checkedAt:r.checkedAt};
  section.pools=[{name:"Lille bassin",kind:"leisure",temperatureMinimum:28,temperatureMinimumSource:old}];
  section.sources.poolMeasurements=old;

@@ -24,7 +24,7 @@ export function retireExpiredDanishYearTickets(candidate, checkedAt) {
   const at = Date.parse(checkedAt);
   const end = Date.parse(expiry);
   if (candidate.market !== "dk" || !Number.isFinite(at) || at < end) return false;
-  let changed = false;
+  let changed = retireExpiredAeroeHolidayAdmission(candidate,checkedAt);
   for (const facility of candidate.facilities) for (const section of facility.sections) {
     if (!sections.has(section.id) || section.admission?.length !== 1) continue;
     const [active] = section.admission;
@@ -48,4 +48,19 @@ export function retireExpiredDanishYearTickets(candidate, checkedAt) {
     changed = true;
   }
   return changed;
+}
+
+// A visitor-facing holiday event is a dated offer, not an annual tariff.
+// Retire that sole exact offer after the advertised event ends; leave any
+// independent price or changed destination untouched.
+export function retireExpiredAeroeHolidayAdmission(candidate,checkedAt){
+  const at=Date.parse(checkedAt),id="dk-aeroe-svoemmehal",until="2027-02-21T23:00:00Z";
+  if(candidate.market!=="dk"||!Number.isFinite(at)||at<Date.parse(until))return false;
+  const f=candidate.facilities.find(f=>f.id===id);
+  if(f?.sections.length!==1||f.sections[0].id!==id)return false;
+  const s=f.sections[0],r=nordicTicketReviews.get(id)?.find(r=>r.until===until&&r.url==="https://www.visitaeroe.dk/aeroe/explore/ferieaabent-i-aeroe-svoemmehal-gdk1140605");
+  if(!r||s.admission?.length!==1||!matchesNordicReviewPin(f,s,r.destination)||!matchesReviewWebsite(s,r.website))return false;
+  const active=s.admission[0],observed=Date.parse(active.checkedAt);
+  if(!Number.isFinite(observed)||observed<Date.parse(r.checkedAt)||observed>=Date.parse(until)||!isDeepStrictEqual(active,{...r.offer,url:r.url,checkedAt:active.checkedAt}))return false;
+  s.admission=[];return true;
 }

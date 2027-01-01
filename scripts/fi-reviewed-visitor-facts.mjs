@@ -3,6 +3,68 @@
 import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 
 export const finnishVisitorReviews = [
+  { section: "fi-aurajarvi-sastamala", name: "Aurajärvi",
+    code: "790", environment: "indoor", address: null,
+    website: "https://www.aetsankunto81.fi/aurajarven-rantasauna/",
+    entries: [
+      // City outdoor facilities table identifies the named lakeside sauna
+      // at this street address, reinforced by the city's tourism directory.
+      { url: "https://sastamala.fi/arki-ja-vapaa-aika/liikunta/liikuntapaikat-ja-retkeily/ulkoliikuntapaikat/",
+        checkedAt: "2027-01-01T01:46:09.342Z",
+        missingAddress: true, correctedAddress: "Aurajärventie 757, 32740 Sastamala" },
+      // Operator's completed investment report verifies two widened doors
+      // on the men's side, not access into the building or the water.
+      { url: "https://maaseutuverkosto.fi/projects/aurajarven-rantasaunan-toisen-saunan-ja-koko-rakennuksen-kayttovesijarjestelman-peruskorjaus/",
+        checkedAt: "2027-01-01T01:46:09.441Z",
+        digest: "d3eff2ba36a1db1b6e35ad996253b1d2312b3ea051b3be0c47d6aefdbe67dd26",
+        priorNote: "Yleinen saunavuoro. Tarkista vuorot, hinnat ja mahdollinen varaus ylläpitäjältä.",
+        note: "Yleinen saunavuoro. Tarkista vuorot, hinnat ja mahdollinen varaus ylläpitäjältä. Miesten saunaosaston puku- ja pesutilan sekä pesutilan ja saunan väliset ovet levennettiin vuonna 2025. Koko rakennuksen tai veteenmenon esteettömyyttä ei ole vahvistettu." }
+    ] },
+
+  { section: "fi-halkoniemen-sauna-nokia", name: "Halkoniemen sauna",
+    code: "536", environment: "mixed", address: "Ojanteentie 16, Nokia",
+    website: "https://nokiantalviuimarit.net/",
+    entries: [
+      // The funder's published operator project completion report documents
+      // the ramp installation and completed accessible WC, not an accessible
+      // route into the water. The expanded public sauna opened in March 2025.
+      { url: "https://maaseutuverkosto.fi/projects/halkoniemen-avantouinti-ja-saunan-laajennus/",
+        checkedAt: "2027-01-01T01:44:41.799Z",
+        digest: "d1132dff066a03feba0f1db97a686282faff29bdc08523f5f3e1c09badd5d797",
+        amenities: { accessible: true },
+        amenityNotes: { accessible: "Uuden yleisen löylyhuoneen laajennukseen suunniteltiin esteetön kulku ja leveät oviaukot. Invaluiska asennettiin 28.11.2025 ja WC on esteetön; hanke valmistui tammikuussa 2026. Lauteille siirtymistä tai esteetöntä veteenmenoa ei ole vahvistettu, joten tarkista yksityiskohdat saunalta." } }
+    ] },
+
+  { section: "fi-ykslammin-talviuimapaikka-hausjarvi", name: "Ykslammin talviuimapaikka",
+    code: "086", environment: "mixed", address: "Riihiviidantie 624, 12310 Ryttylä",
+    website: "https://www.suomi.fi/palvelut/palvelupiste/ykslammin-talviuimapaikka-hausjarven-kunta/5da6a9b9-a7a2-4deb-a0aa-0bc9f9508faf",
+    entries: [
+      // The municipality identifies Ryttylän Kiri for the Ykslammi winter
+      // site and Visit Häme confirms the saunas during winter swimming.
+      // The club's own Kisala facility description is the durable proof;
+      // public winter dates and tariffs are independently handled.
+      { url: "https://www.ryttylankiri.fi/kisalan-vuokraus",
+        checkedAt: "2027-01-01T01:39:41.881Z",
+        digest: "1e6d62b506084f25792f4687fc7aa06798ef4715f605d18ffa913da41c6fae2b",
+        amenities: { sauna: true },
+        amenityNotes: { sauna: "Ryttylän Kirin Kisalassa on kaksi erillistä saunaa ja puku- sekä pesutilat. Tarkista järjestettyjen avantouintivuorojen saunan käyttö ja aukiolo Kiriltä." },
+        priorNote: "Kunnan talviuintipaikka on avoinna talvisin torstaisin. Tarkista kellonajat, hinta ja mahdollisuus saunoa kunnalta.",
+        note: "Ryttylän Kiri järjestää Ykslammin talviuintivuorot ja Kisalassa on kaksi saunaa. Tarkista saunojen käyttöehdot ja voimassa olevat vuorot yhdistykseltä." }
+    ] },
+
+  { section: "fi-heinaveden-allasosasto", name: "Heinäveden allasosasto",
+    code: "090", environment: "indoor", address: "Sairaalantie 4, 79700 Heinävesi", reservationOnly: true,
+    website: "https://www.heinavesi.fi/vapaa-aika-ja-kulttuuri/liikunta/allas-osaston-varaus/",
+    entries: [
+      // The municipality links directly to the public booking page; its
+      // exact facility description confirms independent on-screen exercise.
+      { url: "https://erp.asio.fi/onlinekalenteri/heinavesi/guest.php?ctila=9&kt=tila&laji=Palvelukeskuksen+uima-allas",
+        checkedAt: "2027-01-01T01:32:31.322Z",
+        digest: "1b7fe4161b0c27c732c4929f3dbb3f62bac9148e8bceb66126718a578aec7a3e",
+        amenities: { classes: true },
+        classGuidance: "Varatulla allasvuorolla käytettävissä kosketusnäytöllinen virtuaalivesijumppa ja vesiliikuntavälineitä. Ei ohjattua yleisövuoroa. Allas varataan vähintään kahdelle henkilölle; ei uimavalvontaa." }
+    ] },
+
   { section: "fi-kurikan-uimahalli-molskis", name: "Kurikan uimahalli Molskis",
     code: "301", environment: "indoor", address: "Keskuspuistikko 24, 61300 KURIKKA",
     website: "https://api.lipas.fi/v1/sports-places/505871",

@@ -4,12 +4,13 @@ import { load } from "cheerio";
 import catalogue from "../public/pilots/is/catalog.v1.json" with {type:"json"};
 import { icelandOperatorAmenities } from "../scripts/iceland-operator-reviews.mjs";
 import { recordNordicVisitorFacts } from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import { isNordicReviewDestination } from "../scripts/nordic-review-destination.mjs";
 import { nordicReviewedArticles, applyNordicReviewedArticle } from "../scripts/nordic-reviewed-articles.mjs";
 import { reviewedArticleFingerprint } from "../scripts/nordic-review-article-source.mjs";
 import { collectionHealth } from "../scripts/collection-health.mjs";
 
 const rules=icelandOperatorAmenities.filter(r=>r.amenityGuidance&&
- ["is-sundlaugin-gardi","is-sundlaug-sandgerdis"].includes(r.sectionId));
+ ["is-sundlaugin-gardi","is-sundlaug-sandgerdis"].includes(r.sectionId)&&Date.parse(r.checkedAt)<=Date.parse("2026-12-31T17:06:00Z"));
 const now=new Date("2026-12-31T17:06:00Z");
 function fixture(rule){
  const facility=structuredClone(catalogue.facilities.find(f=>f.id===rule.sectionId));
@@ -55,4 +56,19 @@ test("live exact operator pages identify the local offerings; current 2027 tarif
  assert.ok(tariff.text.includes("Gjaldskrá Íþróttamiðstöð 2027"));
  assert.ok(tariff.text.includes("handklæði til notkunar í saunaklefa"));
  assert.ok(load(tariffHtml)("body").text().replace(/\s+/g," ").includes("Garðbraut 94"));
+});
+
+test("later Sandgerði infrared scope does not rewrite the historical withdrawal or Garður",()=>{
+ const r=icelandOperatorAmenities.find(r=>r.sectionId==="is-sundlaug-sandgerdis"&&r.url==="https://www.ig.is/sandgerdi"&&r.amenities?.sauna);
+ assert.ok(r);const {facility,section}=fixture(r),source={url:r.url,checkedAt:r.checkedAt},before=structuredClone(section);
+ const early=new Date(Date.parse(r.checkedAt)-1).toISOString();
+ assert.ok(!nordicReviewedArticles("is",facility,early,true).some(p=>p.rules.includes(r)));
+ const owner=catalogue.facilities.find(f=>f.id===r.sectionId),entry={facility:owner,section:owner.sections[0]};
+ assert.equal(isNordicReviewDestination("is",facility,section,entry,r,early),false);assert.deepEqual(section,before);
+ assert.ok(isNordicReviewDestination("is",facility,section,entry,r,r.checkedAt));
+ assert.ok(nordicReviewedArticles("is",facility,r.checkedAt,true).find(p=>p.url===r.url)?.rules.includes(r));
+ assert.equal(recordNordicVisitorFacts(section,r,source),true);
+ assert.deepEqual(section.amenities.sauna,{available:true,source,guidance:r.amenityGuidance.sauna});
+ assert.deepEqual({...section.amenities,sauna:before.amenities.sauna},before.amenities);
+ assert.deepEqual(section.admission,before.admission);assert.deepEqual(section.hours,before.hours);
 });

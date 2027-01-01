@@ -239,7 +239,32 @@ function normalizeLysulaugarMainPool(section, review, source) {
   return true;
 }
 
+// Comwell announced two additional outdoor basins on 28 December 2026.
+// Their geometry belongs to the new article. Keep the two earlier pools and
+// their separate temperature witnesses intact; refuse any other prior layout.
+function recordKellersExpansion(section,review,source,rechecked){
+  const previousUrl="https://www.comwell.com/hoteller/comwell-hotel-kellers-park/spa",
+    expansionUrl="https://www.comwell.com/nyheder/comwell-kellers-park-aabner-nyt-udendoers-spaomraade-28122026",
+    current=section.sources.poolMeasurements;
+  if(section.id!=="dk-kellers-park"||review.url!==expansionUrl||source.url!==expansionUrl||
+    review.digest!=="7b7801194b3e643ab8c4d98d00296e9e41b8d5c26258efe66ebe09cea1097711"||
+    section.poolCount!==undefined||!(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||
+    !current||!Number.isFinite(Date.parse(current.checkedAt))||Date.parse(current.checkedAt)>Date.parse(source.checkedAt)||
+    ![2,4].includes(section.pools.length))return false;
+  const prior=[["Varmvandspool",32],["Udendørs boblebad",38]];
+  if(!prior.every(([name,temp],i)=>{const p=section.pools[i],s=p?.temperatureSource;return s?.url===previousUrl&&
+    Date.parse(s.checkedAt)>=Date.parse("2026-12-30T04:23:15.253Z")&&Date.parse(s.checkedAt)<=Date.parse(source.checkedAt)&&
+    isDeepStrictEqual(p,{name,kind:"leisure",temperature:[temp,temp],temperatureSource:s});}))return false;
+  if(section.pools.length===2){
+    if(current.url!==previousUrl||Date.parse(current.checkedAt)<Date.parse("2026-12-30T04:23:15.253Z"))return false;
+  }else if(!rechecked||current.url!==expansionUrl||Date.parse(current.checkedAt)<Date.parse(review.checkedAt)||
+    !isDeepStrictEqual(section.pools.slice(2),review.pools.map(rule=>measuredPool(rule,current))))return false;
+  section.pools=[...section.pools.slice(0,2),...review.pools.map(rule=>measuredPool(rule,source))];
+  section.sources.poolMeasurements=source;return true;
+}
+
 export function recordNordicPoolReview(section, review, source, rechecked = false) {
+  if(review.kellersExpansion)return recordKellersExpansion(section,review,source,rechecked);
   // The Nannestad source transfer combines a previously known municipal
   // measurement and an independently named course operator's fuller layout.
   // It is a live article review, not a timeless seed overwrite.
