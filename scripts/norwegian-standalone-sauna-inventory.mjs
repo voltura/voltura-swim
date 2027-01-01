@@ -7,6 +7,21 @@ import {isDeepStrictEqual} from "node:util";
 // access entitlement, shower availability or other hotel fact is inferred.
 const validTo="2027-06-30",until="2027-06-30T22:00:00Z";
 const rows=[
+  // The operator's current binding service definition explicitly
+  // enumerates the offered sauna, dressing space and sea bathing area.
+  // Its current public homepage confirms the actual completed named
+  // Kjølehæt structure on Hagneset, native23:28:36.184Z
+  // 7f84387cdce033a82e9c8e791d5506b63d85e90fc630502000e35e629c78aecf.
+  // Current national sauna association independently lists this operator
+  // native23:28:36.503Z a7b7893bba4351212664870c463001087f98c42bc075b1d66f0afe8c52b9fdf2;
+  // 2023 intermunicipal grant documents the standalone sauna project.
+  {sectionId:"no-kjole-haet",website:"https://hellandbadstue.no/",
+    destination:["Kjøle Hæt","Helland badstuforening","1535","Kjøle Hæt","Hagneset, 6390 Vestnes","indoor",true],
+    url:"https://hellandbadstue.no/terms",checkedAt:"2027-01-01T23:28:35.803Z",digest:"21f4df90124c3a4bcfa8e30b7948accd24ec4fcd3933b114a8d8d9c8067af961",
+    proof:"Helland Badstue tilbyr utleie av badstue, garderobe og tilhørende badeområde ved sjøen.",
+    place:"Kjøle Hæt på Hagneset i Vestnes",scope:"andre tilbud ved sjøen eller i Vestnes",
+    booking:"separat booket badstue med garderobe og badeområde ved sjøen",
+    water:"Avkjøling skjer ved sjøen; eget varmt boblekar er ikke en del av det avtalte badstuetilbudet."},
   // The host's own first-person agricultural-tourism member listing
   // independently identifies the same current 8-person private sauna.
   // Native operator 23:26:08.087Z bc15faadb998a426c594c413e0d22997f1050977fadb1f0c367f794d1f3c345c:
