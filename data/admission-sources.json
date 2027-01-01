@@ -10,6 +10,32 @@
       }
     }
   ],
+  "nattaro-servicehus-bastu": [
+    {
+      "url": "https://nattaro.se/gasthamn/",
+      "title": "Bokningspris – bastun vid servicehuset",
+      "format": "jan1CurrentPublicAdmission",
+      "currentPublicVenue": "nattaro-servicehus-bastu",
+      "heading": "Privat bastubokning – servicehuset",
+      "requiredPriceRows": 1,
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
+    }
+  ],
+  "norra-svartso-bastu": [
+    {
+      "url": "https://evarto.se/activities/svartso-skargaardshotell-vandrarhem-bastu-vid-norra-svartsos-strand",
+      "title": "Gruppbokning av bastu via Evarto",
+      "format": "jan1CurrentPublicAdmission",
+      "currentPublicVenue": "norra-svartso-bastu",
+      "heading": "Privat bastubokning via Evarto",
+      "requiredPriceRows": 4,
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
+    }
+  ],
   "ingmarso-bastubad": [
     {
       "url": "https://www.bokadirekt.se/places/ingmarso-bastubad-38090",

@@ -3,6 +3,24 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 // Individual basin details as shown on the operator page at the listed review date.
 export const danishPoolReviews = [
   {
+    sectionId:"dk-landal-sohojlandet",website:"https://www.landal.dk/park/sohojlandet/dagsgaester",
+    destination:["Landal Søhøjlandet Badeland","Landal","740","Landal Søhøjlandet Badeland","Lille Amerika 10, 8883 Gjern","indoor",false],
+    url:"https://www.landal.dk/park/sohojlandet/pa-og-omkring-ferieparken",
+    checkedAt:"2027-01-01T06:48:48.479Z",digest:"62c61c05fdba9aca66424b12f6ff0a11e120204ac49562033efc7ef7b1151fe8",
+    geometryPrior:[{name:"Svømmebassin",length:25,kind:"leisure"},{name:"Soppebassin",kind:"leisure"}],
+    geometryPriorSource:{url:"https://www.landal.dk/park/sohojlandet/pa-og-omkring-ferieparken",checkedAt:"2026-12-11T04:04:00.000Z"},
+    pools:[{name:"Svømmebassin",kind:"leisure",measuredLength:25,depth:[1.9,1.9],proof:"25 meter svømmebassin. 1,9 meter dybt"},{name:"Soppebassin",kind:"leisure"}],
+  },
+  {
+    sectionId:"dk-landal-ronbjerg",website:"https://www.landal.dk/park/ronbjerg/dagsgaester",
+    destination:["Landal Rønbjerg Badeland","Landal","820","Landal Rønbjerg Badeland","Livøvej 80, 9681 Ranum","indoor",false],
+    url:"https://www.landal.dk/tema/badeland/badeland-danmark",checkedAt:"2027-01-01T06:48:48.610Z",
+    digest:"f34c6b99686a0e023f41a5d6d078535bc8be51eab277c4a524882b23fac3ac72",
+    inventory:[],unmeasuredPrior:[{name:"Varmtvandsbassin",kind:"leisure"},{name:"Børnebassin",kind:"leisure"}],
+    pools:[{name:"Varmtvandsbassin",kind:"leisure",add:true},{name:"Børnebassin",kind:"leisure",add:true},
+      {name:"Konkurrencebassin",kind:"lap",add:true,measuredLength:25,proof:"Landal Rønbjerg Nordjylland Landal Rønbjerg Vores feriecenter i Rønbjerg tilbyder det bedste af alle verdner: afslapning i terapibassinet og actionfyldt svømmetræning. Nyd faciliteterne i vores subtropiske vandland, som inkluderer et bølgebassin, børnebassin, spabade, sauna samt en svømmehal med et 25 meter langt konkurrence bassin og springvipper."}],
+  },
+  {
     sectionId:"dk-svoemmestadion-danmark",website:"https://svdk.dk/",
     destination:["Svømmestadion Danmark","","561","Svømmestadion Danmark","Gl Vardevej 60, 6700 Esbjerg","indoor",false],
     url:"https://svdk.dk/romersk-bad/",checkedAt:"2027-01-01T05:30:25.975Z",

@@ -1,6 +1,33 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
 
+  // The actual 2017 replacement pool supplier names the municipal customer
+  // and existing Eidebakken school, corroborated by the school's current
+  // municipal directory and separate public swimming timetable. One
+  // installed training/therapy basin; no temperature or lane inference.
+  {sectionId:"no-eidebakken-svommehall",website:"https://www.lyngen.kommune.no/tjenester/kultur-og-fritid/svommehaller",
+    destination:["Eidebakken svømmehall","Lyngen kommune","5536","Eidebakken svømmehall",null,"indoor",false],
+    url:"https://public.steelpool.se/projects/1/",checkedAt:"2027-01-01T06:52:36.351Z",
+    digest:"292b7afd8e4eb83011eabbc8a06403471481c0135fc95558dfa046f36626c936",inventory:[],
+    pools:[{name:"Svømmebasseng",kind:"teaching",add:true,measuredLength:12.5,width:8.5,depth:[1.1,2.1],
+      proof:"Eidebakken skole En ny simtränings- och terapibassäng installerades vid Eidebakken skole där befintlig bassäng revs. Inomhusbassängen används både till skolans simträning så väl som rehabilitering för äldre. Projektets totalkostnad: 14,8 MNOK. Mer info Typ av bassäng: Simtränings- och terapibassäng Mått: 12,5 x 8,5 x 1,1–2,1 m Tillbehör: Banmarkeringar, startpallar, undervattensbelysning samt ramp för bättre tillgänglighet med dubbla ledstänger på varje sida. Plats: Eidebakken, Norge Byggår: 2017 Kund: Lyngen kommune"}]},
+
+  // Nordre Follo's 2020 existing-building needs plan (publicly hosted
+  // by Nordre Follo Idrettsråd) describes the named Kråkstad school pool
+  // rather than a proposal for a replacement. The 2021 municipal inventory
+  // and adopted 2020–2030 sports plan each give the same physical size:
+  // https://www.nordrefollo.kommune.no/globalassets/nordre-follo/okonomiske-analyser-og-planer/behovsanalyser-2021/behovsanalyse-idrett--endelig-versjon.pdf
+  // https://www.nordrefollo.kommune.no/globalassets/nordre-follo/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/temaplan-fysisk-aktivitet-idrett-og-friluftsliv-2020---2030-1.pdf
+  // The club's March 2026 12-day technical closure/reopening and current
+  // municipal operating page identify the same school building, not a
+  // new basin. Nominal structural dimensions only, no current temperature.
+  {sectionId:"no-krakstad-svommehall",website:"https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Krakstad-bad/",
+    destination:["Kråkstad svømmehall","Nordre Follo kommune","3207","Kråkstad svømmehall","Skolebakken 1B","indoor",false],
+    url:"https://www.xn--idrettsrd-d3a.no/siteassets/viken/nordre-follo/motedokumenter/behovsplan-versjon-1.0.pdf",
+    checkedAt:"2027-01-01T06:50:50.561Z",digest:"31595d050529d2b7ee80fb8fbdca8cba4a6c4660d421d01a503c9c4244d1498c",pdfPage:46,inventory:[],
+    pools:[{name:"Svømmebasseng",kind:"teaching",add:true,measuredLength:12.5,width:8.5,
+      proof:"Kråkstad bad Byggeår 1974 Rehabilitert bassengrom 2013 Rehabilitert garderober 2016 Svømmeflate 8,5X12,5 Skolebad Ja Folkebad Ja"}]},
+
   // Oslo municipality's directly delivered existing-facility inventory
   // (KVU bad Oslo vest, part 1, p. 8) explicitly records this private
   // pool at 17 × 9 m. The current on-site course provider independently

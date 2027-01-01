@@ -1,3 +1,4 @@
+import { correctedNautholsvikDestination } from "./iceland-nautholsvik-address.mjs";
 import {correctedOdenseUniversityDestination} from "./odense-university-location.mjs";
 import { correctedSvendborgDestination } from "./danish-reviewed-locations.mjs";
 import { correctedJessheimDestination, correctedDalenDestination, correctedFyresdalDestination } from "./norwegian-reviewed-location.mjs";
@@ -10,7 +11,7 @@ export function matchesNordicReviewPin(facility, section, destination) {
     section.environment, Boolean(section.reservationOnly)];
   if (!Array.isArray(destination) || destination.length !== actual.length ||
       !actual.every((value, i) => i === 4 || value === destination[i])) return false;
-  if (actual[4] === destination[4] || correctedJessheimDestination(facility, section, destination[4]) || correctedDalenDestination(facility, section, destination[4]) || correctedFyresdalDestination(facility, section, destination[4]) || correctedSvendborgDestination(facility,section,destination[4]) || correctedOdenseUniversityDestination(facility,section,destination[4])) return true;
+  if (actual[4] === destination[4] || correctedJessheimDestination(facility, section, destination[4]) || correctedDalenDestination(facility, section, destination[4]) || correctedFyresdalDestination(facility, section, destination[4]) || correctedSvendborgDestination(facility,section,destination[4]) || correctedOdenseUniversityDestination(facility,section,destination[4]) || correctedNautholsvikDestination(facility,section,destination[4])) return true;
   // A handful of Danish entrance/postal address pairs already have exact
   // witnesses, including the street numbers, website and coordinates.
   return section.id.startsWith("dk-") && exactReviewedDanish42Destination(facility, section, facility,

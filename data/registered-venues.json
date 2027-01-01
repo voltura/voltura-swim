@@ -75009,8 +75009,7 @@
       "notes": [
         "Dagpasset gäller i två timmar och omfattar spa och gym. Förbokning rekommenderas. Drop-in tas emot i mån av plats enligt de aktuella spavillkoren.",
         "Barn under 16 år får bada före kl. 18.00 i sällskap med en vuxen.",
-        "Badrock, handduk och tofflor ingår för gäster med dagpass.",
-        "Dagpass kostar 395 kr för vuxna från 16 år och 175 kr för barn upp till 15 år."
+        "Kontrollera aktuellt ordinarie dagpasspris för externa gäster i bokningen."
       ],
       "links": [
         {
@@ -75023,6 +75022,39 @@
         }
       ]
     },
+    "visitPages": [
+      {
+        "url": "https://stockholmkistahotel.com/spa-etiquette",
+        "title": "Spavillkor för barn och tillbehör",
+        "selector": "header h1",
+        "requiredText": "^SPA & WELLNESS \\| TERMS & CONDITIONS$",
+        "rules": [
+          {
+            "selector": "main.wyciwyg h3:contains('3. Children & supervision') + p",
+            "pattern": "^Children aged 4–15 are charged the child admission rate; guests aged 16\\+ are charged the adult rate\\..*Children aged 0–3 are admitted free of charge\\.$",
+            "text": "Barn 0–3 år har fri entré, 4–15 år barnpris och 16 år eller äldre vuxenpris enligt spavillkoren."
+          },
+          {
+            "selector": "main.wyciwyg h3:contains('4. Towels, slippers & bathrobes') + p",
+            "pattern": "^A towel and slippers are included for all spa guests\\. Bathrobes are not included and are available for an additional rental fee; please ask spa reception for the current price\\.$",
+            "text": "Handduk och tofflor ingår; enligt spavillkoren hyrs badrock separat mot avgift."
+          }
+        ]
+      },
+      {
+        "url": "https://www.stockholmkista.com/spas/spa-visit",
+        "title": "Dagpassets innehåll",
+        "selector": "h2",
+        "requiredText": "^SPA Visit$",
+        "rules": [
+          {
+            "selector": "div.tab-content:has(> p:contains('We warmly welcome external guests')) li",
+            "pattern": "^Complimentary towels, bathrobes, and slippers$",
+            "text": "Dagpassidan anger även badrock som inkluderad för externa gäster; kontrollera vad som gäller vid bokning."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.stockholmkista.com/spas/spa-visit",

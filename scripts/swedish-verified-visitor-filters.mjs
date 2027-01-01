@@ -3,6 +3,7 @@ import { municipalAccordionRows } from "./municipal-accordion.mjs";
 import { bookVisitProductRows } from "./swedish-day-pass-hours.mjs";
 import { collectVerifiedWater } from "./swedish-verified-water.mjs";
 import { collectSwedishProjectGeometry } from "./swedish-reviewed-project-geometry.mjs";
+import { collectAskimCompetitionNotice } from "./askim-competition-notice.mjs";
 import { collectCampingMemberPool } from "./swedish-camping-member-pool.mjs";
 import { collectVillaLovikWinterWater } from "./villa-lovik-winter-water.mjs";
 import { collectSwedishCurrentSeasonWater } from "./swedish-current-season-water.mjs";
@@ -1111,6 +1112,7 @@ async function optionalEvidence(trySource, url, read) {
 
 export async function collectVerifiedSwedishFilters(facility, previous, stamp, fetchOfficial, trySource, today = stamp.slice(0, 10)) {
   const tryOptional = (url, read) => optionalEvidence(trySource, url, read);
+  facility = await collectAskimCompetitionNotice(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectVerifiedWater(facility, previous, stamp, fetchOfficial, tryOptional, confirmed);
   facility = await collectSwedishProjectGeometry(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectCampingMemberPool(facility, previous, stamp, fetchOfficial, tryOptional);

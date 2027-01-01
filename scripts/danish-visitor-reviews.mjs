@@ -1,6 +1,19 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    // The club's persistent programme explicitly names its local outdoor bath.
+    // The town's current calendar corroborates resumption in May:
+    // https://ugerlose.dk/det-sker.html (checked 2027-01-01).
+    // No 2027 registration dates have been published by the club.
+    sectionId:"dk-ugerloese-friluftsbad",
+    website:"https://holbaek.dk/kultur-og-fritid/anlaeg-og-faciliteter/svoemmehaller/ugerloese-friluftsbad",
+    destination:["Ugerløse Friluftsbad","Holbæk Kommune","316","Ugerløse Friluftsbad","Hovedgaden 50B, 4350 Ugerløse","outdoor",false],
+    url:"https://ugsvoem.dk/om-os",checkedAt:"2027-01-01T07:05:32.796Z",
+    digest:"828637283917e777f6ae0b20866f031a44952fdb175a81ef08ba36b58d3a7c60",
+    amenities:{classes:"Vi svømmer i det dejlige friluftsbad i Ugerløse. Vi har alle typer børnehold: vandtilvænning, begynder, let-øvede, øvede og meget øvede. Til voksne har vi undervisnings hold, motion på ½ bassin og motion i helebassinet."},
+    amenityGuidance:{classes:"Ugerløse Svømmeklub tilbyder sæsonhold for børn og voksne samt vandaerobic og aqua-zumba. Byens aktuelle aktivitetsoversigt oplyser, at holdene starter igen i maj. Friluftsbadet er vinterlukket; 2027-holdplan, tilmelding og priser er endnu ikke offentliggjort af klubben. Klubhold kræver særskilt tilmelding."},
+  },
+  {
     sectionId:"dk-bellahoej",website:"https://svoemkbh.kk.dk/swimming-facilities/open-air-pools/bellahoej",
     destination:["Bellahøj Friluftsbad","Københavns Kommune","101","Bellahøj Friluftsbad","Bellahøjvej 1–3, 2700 Brønshøj","outdoor",false],
     url:"https://dac.dk/magazine/de-bedste-steder-at-bade-i-kobenhavn-havnebade-strande-og-skjulte-spots",

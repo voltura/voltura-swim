@@ -1,3 +1,4 @@
+import { askimCompetitionNoticeRoute } from "./askim-competition-notice.mjs";
 import { tanumstrandGeometryRoute } from "./swedish-venue-geometry-followup.mjs";
 import { campingMemberPoolRoute } from "./swedish-camping-member-pool.mjs";
 import { ornskoldsvikProgrammeRoute } from "./swedish-ornskoldsvik-programmes.mjs";
@@ -48,6 +49,8 @@ export async function collectionRoutes(catalogue, now, refresh) {
       for (const page of swedishAmenityPages(f, s, today)) {
         plan(s.id, "filters", "swedishAmenities", page.url, page.keys);
       }
+      const askimNotice=askimCompetitionNoticeRoute(f,s,today);
+      if(askimNotice)plan(s.id,"status","askimCompetitionNotice",askimNotice,undefined,"2027-01-15");
       const tanumPool=tanumstrandGeometryRoute(f,s);
       if(tanumPool)plan(s.id,"dimensions","tanumstrandPoolGeometry",tanumPool);
       const campingPool=campingMemberPoolRoute(f,s);

@@ -1,3 +1,4 @@
+import { migrateNautholsvikAddress, needsNautholsvikAddressCorrection } from "./iceland-nautholsvik-address.mjs";
 import {migrateHiltonSpaOperator,matchesFormerHilton,hiltonId,hiltonTransitionAt} from "./iceland-hilton-transition.mjs";
 import {parseAdlonGuestHours,ownsAdlonGuestHours,adlonTicket} from "./aland-adlon-guest-hours.mjs";
 import {recordNordicTicket, retireExpiredNorwegianYearTickets, retirePublishedBomloPriceNote, retirePublishedRakkestadPriceNote, retirePublishedSaudaPriceNote, retirePublishedKongsbergPriceNote} from "./nordic-reviewed-tickets.mjs";
@@ -114,6 +115,12 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       reviewedSeed.facilities.some(f=>f.id===hiltonId&&matchesFormerHilton(f,f.sections[0]))) {
     const updated=structuredClone(reviewedSeed);
     if(migrateHiltonSpaOperator(updated,checkedAt))reviewedSeed=updated;
+  }
+  if (migrateNautholsvikAddress(candidate,checkedAt)) candidate.generatedAt=checkedAt;
+  if (needsNautholsvikAddressCorrection(reviewedSeed,checkedAt)) {
+    const corrected=structuredClone(reviewedSeed);
+    migrateNautholsvikAddress(corrected,checkedAt);
+    reviewedSeed=corrected;
   }
   const requiredPage = async url => {
     const html = await download(url);

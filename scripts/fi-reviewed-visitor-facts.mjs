@@ -3,6 +3,52 @@
 import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 
 export const finnishVisitorReviews = [
+  { section:"fi-mukkulan-kartanon-rantasaunat",name:"Mukkulan Kartanon rantasaunat",code:"398",
+    environment:"mixed",address:"Niemenkatu 30, 15240 Lahti",website:"https://www.mukkulankartano.fi/fi/rantasauna",
+    entries:[
+      // The exact same property operator announces a separate café closure.
+      // Keep public sauna hours, private group menu and amenities independent.
+      {url:"https://www.mukkulankartano.fi/fi/etusivu",checkedAt:"2027-01-01T06:54:15.119Z",
+        digest:"e6b16887ce6d45767f5b2e8c1b597135a5889953239757a8813241b1f3fbe451",
+        plannedNotice:{from:"2027-01-01",ongoing:true,
+          text:"Kartanon 1.1.2027 tarkistetulla tiedotesivulla Rantakahvila Bellevue ilmoitetaan suljetuksi toistaiseksi. Kahvilan uudelleenavautumisesta ei ole vahvistettua päivää; rantasaunan omat varaus- ja aukioloehdot ovat erilliset."}},
+    ]},
+  { section:"fi-kuusijarven-talviuimapaikka",name:"Kuusijärven talviuimapaikka",code:"092",
+    environment:"outdoor",address:"Kuusijärventie 3, 01260 Vantaa",
+    website:"https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/kuusijarven-talviuimapaikka",
+    entries:[
+      // The exact city winter-swimming page explicitly links the named
+      // café, and the city's food-services page confirms its public
+      // year-round location in the recreation area's main building.
+      // https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/kuusijarven-talviuimapaikka
+      {url:"https://www.vantaa.fi/fi/ruoka-ja-juoma-kuusijarvella",checkedAt:"2027-01-01T06:52:10.263Z",
+        digest:"9b7164b8b47ca5455d6f706021f9a1f72a73f09fbd33fc88bff093023558c120",
+        amenities:{cafe:true},amenityNotes:{cafe:"Kuusijärven virkistysalueen päärakennuksessa toimii erillinen Café Kuusijärvi -kahvilaravintola; kaupunki linkittää palvelun talviuimapaikan sivulta. Kahvilalla on omat maksunsa ja aukioloaikansa, ei osa avanto- tai pukutilamaksua."}},
+    ]},
+  { section:"fi-haukilahden-talviuintipaikka-espoo",name:"Haukilahden talviuintipaikka (Mellsten)",code:"049",
+    environment:"outdoor",address:"Mellstenintie 6, 02170 Espoo",website:"https://www.espoo.fi/fi/toimipisteet/44522",
+    entries:[
+      // The café operator is on this exact beach and publishes its own
+      // beach/winter-swimming visitor guide and city reference. The
+      // separately paid café is not a municipal changing-room amenity.
+      // https://www.cafemellsten.com/haukilahden-uimaranta
+      // https://www.cafemellsten.com/yhteystiedot
+      {url:"https://www.cafemellsten.com/",checkedAt:"2027-01-01T06:52:11.545Z",
+        digest:"27a8aa2e1f4b28d2c28b128d7015f974c92c13b31a1e0400a825bf97d25ed3e8",
+        amenities:{cafe:true},amenityNotes:{cafe:"Mellstenin uimarannalla toimii ympärivuotisena erillinen Café Mellsten, joka opastaa myös talviuintipaikan vieraita omalla rantasivullaan. Kahvilan omat aukioloajat ja maksut; talviuintiranneke ei sisällä kahvilapalveluita."}},
+    ]},
+  { section:"fi-stansvikin-kartanon-rantasauna-helsinki",name:"Stansvikin kartanon rantasauna",code:"091",
+    environment:"mixed",address:"Stansvikintie 1, 00590 Helsinki",website:"https://stansvikinkartano.fi/rantasauna/talvikausi",
+    entries:[
+      // The sauna's winter programme links discounted restaurant lunch
+      // for winter swimmers, but the separate restaurant operator now
+      // explicitly announces its winter closure, checked 1 January.
+      // Do not infer the sauna or its nearby public restaurant is open.
+      {url:"https://ravintolastansvik.fi/",checkedAt:"2027-01-01T06:52:22.597Z",
+        digest:"78d3320196cfbf059662bf5edf531bc6cd1ef58aa488004c66e538bc204983ab",
+        plannedNotice:{from:"2026-12-19",ongoing:true,
+          text:"Ravintola Pisara Stansvik ilmoittaa olevansa talvikaudeksi suljettu 19.12.2026 alkaen (tiedote tarkistettu 1.1.2027). Talviuimareiden lounasetu on erillinen ravintolapalvelu; tarkista ravintolan avautuminen ennen vierailua. Tiedote ei koske rantasaunan uinti- tai saunavuoroja."}},
+    ]},
   { section: "fi-rautalammin-uimahalli", name: "Rautalammin uimahalli", code: "686",
     environment: "indoor", address: "Koulutie 14, 77700 Rautalampi",
     website: "https://api.lipas.fi/v1/sports-places/508202",

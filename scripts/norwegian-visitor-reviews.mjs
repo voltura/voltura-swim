@@ -4,6 +4,15 @@ import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
 
+  // Scope is a physical in-water accessibility ramp (not general building
+  // access), installed and reported by the pool supplier for this school.
+  {sectionId:"no-eidebakken-svommehall",website:"https://www.lyngen.kommune.no/tjenester/kultur-og-fritid/svommehaller",
+    destination:["Eidebakken svømmehall","Lyngen kommune","5536","Eidebakken svømmehall",null,"indoor",false],
+    url:"https://public.steelpool.se/projects/1/",checkedAt:"2027-01-01T06:52:36.351Z",
+    digest:"292b7afd8e4eb83011eabbc8a06403471481c0135fc95558dfa046f36626c936",
+    amenities:{accessible:"Typ av bassäng: Simtränings- och terapibassäng Mått: 12,5 x 8,5 x 1,1–2,1 m Tillbehör: Banmarkeringar, startpallar, undervattensbelysning samt ramp för bättre tillgänglighet med dubbla ledstänger på varje sida. Plats: Eidebakken, Norge Byggår: 2017 Kund: Lyngen kommune"},
+    amenityGuidance:{accessible:"Bassengleverandøren oppgir at det nye bassenget ved Eidebakken skole i 2017 fikk rampe for enklere adkomst til vannet med doble håndlister på begge sider. Kontakt svømmehallen om behov for assistanse, dagens adgangsforhold og egnethet for egen rullestol."}},
+
   // Lillesand's public municipal rental link directly identifies BookUp
   // row 4312, and the active hall description names the 3 m tower
   // separately from the 1 m springboard. The national procurement record

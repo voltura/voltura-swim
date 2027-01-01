@@ -1,3 +1,4 @@
+import {jesperhusGeometryUrl,jesperhusGeometryFingerprint} from "./danish-jesperhus-geometry.mjs";
 import {bagnGymUrl,bagnClassesUrl,sorAurdalVisitorFingerprint} from "./norwegian-sor-aurdal-visitor-source.mjs";
 import {holmestrandTourismUrl,holmestrandTourismFingerprint} from "./norwegian-visitvestfold-pool-source.mjs";
 import { aeroeHolidayAdmissionFingerprint,aeroeHolidayAdmissionUrl } from "./danish-aeroe-holiday-admission.mjs";
@@ -202,6 +203,7 @@ function stordClubArticle(html,url){
 }
 
 export function reviewedArticleFingerprint(html, url) {
+  if(url===jesperhusGeometryUrl)return jesperhusGeometryFingerprint(html,url);
   if(url===stordClubArticleUrl)return stordClubArticle(html,url);
   if(url===bagnGymUrl||url===bagnClassesUrl)return sorAurdalVisitorFingerprint(html,url);
   if(url===holmestrandTourismUrl)return holmestrandTourismFingerprint(html,url);

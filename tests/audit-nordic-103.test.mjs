@@ -540,7 +540,17 @@ for (const catalogue of [denmark, norway, iceland]) {
           else delete section.sources.poolMeasurements;
         } else if (rule.unmeasuredPrior) {
           section.pools = structuredClone(rule.unmeasuredPrior);
-          delete section.sources.poolMeasurements;
+          if(id==="dk-landal-ronbjerg"&&rule.url==="https://www.landal.dk/tema/badeland/badeland-danmark")
+            section.sources.poolMeasurements={url:"https://www.landal.dk/park/ronbjerg/dagsgaester/boernefoedselsdag",checkedAt:"2026-12-11T04:04:00.000Z"};
+          else delete section.sources.poolMeasurements;
+        } else if (rule.jesperhusGeometry) {
+          assert.equal(id,"dk-jesperhus");
+          const source={url:"https://www.jesperhus.dk/aktiviteter/feriecenter/badeland/",checkedAt:"2026-12-30T06:03:49.266Z"};
+          section.pools=[{name:"Børnebassin",kind:"leisure",temperature:[28,28],temperatureSource:source},
+            {name:"Soppebassin",kind:"leisure",temperature:[32,32],temperatureSource:source},
+            {name:"Spabad",kind:"leisure",temperatureApproximate:37,temperatureSource:source}];
+          section.sources.poolMeasurements=source;
+          delete section.poolCount;
         } else if (rule.kellersExpansion) {
           assert.equal(id,"dk-kellers-park");
           const source={url:"https://www.comwell.com/hoteller/comwell-hotel-kellers-park/spa",checkedAt:"2026-12-30T04:23:15.253Z"};
@@ -568,6 +578,7 @@ for (const catalogue of [denmark, norway, iceland]) {
         assert.equal(apply(at), true, id);
         const result = structuredClone(section);
         if (rule.kellersExpansion) assert.deepEqual(section.pools.slice(0,2),initial.pools,id+" independent predecessor basins");
+        if (rule.jesperhusGeometry) assert.deepEqual(section.pools.slice(0,3),initial.pools,id+" independent predecessor temperatures");
         assert.equal(apply(at), false, id);
         assert.deepEqual(section, result, id);
         if (at !== observed) {

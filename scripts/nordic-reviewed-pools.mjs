@@ -1,3 +1,4 @@
+import {jesperhusGeometryReview,recordJesperhusGeometry,recordJesperhusTemperatureReview} from "./danish-jesperhus-geometry.mjs";
 import {fjorubodinTemperatureReview,recordFjorubodinTemperature} from "./iceland-fjorubodin-temperature.mjs";
 import {heidarborgGeometryReview,recordHeidarborgGeometry} from "./iceland-heidarborg-geometry.mjs";
 import {hrunalaugGeometryReview,recordHrunalaugGeometry} from "./iceland-hrunalaug-geometry.mjs";
@@ -13,7 +14,7 @@ import { danishPoolReviews } from "./danish-pool-reviews.mjs";
 import { norwegianPoolReviews } from "./norwegian-pool-reviews.mjs";
 import { icelandPoolReviews } from "./iceland-pool-reviews.mjs";
 
-export const nordicPoolReviews = Map.groupBy([...danishPoolReviews, ...frederiksbergCompositeReviews, ...danishDestinationPools, ...norwegianPoolReviews, ...icelandPoolReviews, ...icelandOperatorPools, hellulaugGeometryReview, hrunalaugGeometryReview, heidarborgGeometryReview, fjorubodinTemperatureReview, ...icelandDirectoryPoolBatch, ...alandPoolReviews],
+export const nordicPoolReviews = Map.groupBy([...danishPoolReviews, jesperhusGeometryReview, ...frederiksbergCompositeReviews, ...danishDestinationPools, ...norwegianPoolReviews, ...icelandPoolReviews, ...icelandOperatorPools, hellulaugGeometryReview, hrunalaugGeometryReview, heidarborgGeometryReview, fjorubodinTemperatureReview, ...icelandDirectoryPoolBatch, ...alandPoolReviews],
   review => review.sectionId);
 
 function sameBasin(pool, rule) {
@@ -115,7 +116,19 @@ function recordFirstLayout(section, review, source, rechecked) {
       source.url === "https://www.nls-romerike.no/svommehaller/" &&
       review.digest === "7493c969ee3812955c4849417d8770c9c24aa8344f494cd7f062b43653d2400c" &&
       isDeepStrictEqual(layout, [{name:"25 m basseng",length:25,kind:"lap"}]);
-    if (!sameEdition && !priorEdition && !directoryEdition && !nannestadCourseLayout) return false;
+    // The operator's former birthday page listed only unnamed warm and
+    // children's pools. The current park overview identifies the distinct
+    // 25 m competition basin. Upgrade only that exact unmeasured layout.
+    const landalRonbjergLayout = section.id === "dk-landal-ronbjerg" &&
+      current?.url === "https://www.landal.dk/park/ronbjerg/dagsgaester/boernefoedselsdag" &&
+      current.checkedAt === "2026-12-11T04:04:00.000Z" &&
+      source.url === "https://www.landal.dk/tema/badeland/badeland-danmark" &&
+      review.digest === "f34c6b99686a0e023f41a5d6d078535bc8be51eab277c4a524882b23fac3ac72" &&
+      isDeepStrictEqual(layout,[{name:"Varmtvandsbassin",kind:"leisure"},{name:"Børnebassin",kind:"leisure"}]) &&
+      isDeepStrictEqual(review.pools.map(rule=>measuredPool(rule,source)),[
+        ...layout,{name:"Konkurrencebassin",kind:"lap",length:25},
+      ]);
+    if (!sameEdition && !priorEdition && !directoryEdition && !nannestadCourseLayout && !landalRonbjergLayout) return false;
   }
   section.pools = review.pools.map((rule,i) => ({...measuredPool(rule, source), ...independentLanes[i]}));
   if (preserved) section.pools.unshift(preserved);
@@ -268,6 +281,9 @@ function recordKellersExpansion(section,review,source,rechecked){
 }
 
 export function recordNordicPoolReview(section, review, source, rechecked = false) {
+  if(review.jesperhusGeometry)return recordJesperhusGeometry(section,review,source,rechecked);
+  const jesperhusTemperature=recordJesperhusTemperatureReview(section,review,source,rechecked);
+  if(jesperhusTemperature!==undefined)return jesperhusTemperature;
   if(review.fjorubodinTemperature)return recordFjorubodinTemperature(section,review,source,rechecked);
   if(review.heidarborgPhysicalGeometry)return recordHeidarborgGeometry(section,review,source,rechecked);
   if(review.hrunalaugPhysicalGeometry)return recordHrunalaugGeometry(section,review,source,rechecked);

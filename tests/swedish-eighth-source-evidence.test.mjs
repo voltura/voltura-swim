@@ -53,18 +53,19 @@ test("reviewed new visitor amenities have unique destination keys and preserve p
   ])assert.ok(!swedishAmenityReviews.some(r=>r.sectionId===id&&r.key===key&&r.checkedAt>="2027-01-01T02:58:00Z"));
 });
 
-test("Partial spa access warnings preserve independent evidence and never claim an accessible pool",async()=>{
-  assert.deepEqual(swedishPartialAccessNotes.map(r=>r.sectionId).sort(), ["arbra-simhall","farna-herrgard-spa","marstrands-havshotell-kontrasternas-spa"]);
+test("Scoped visit warnings preserve independent evidence and never claim accessible pools or ordinary café",async()=>{
+  assert.deepEqual(swedishPartialAccessNotes.map(r=>r.sectionId).sort(), ["arbra-simhall","blommenhof-skogens-ro","brosarps-gastgifveri-spa","farna-herrgard-spa","jarvsobaden-spa","marstrands-havshotell-kontrasternas-spa"]);
+  assert.ok(!swedishAmenityReviews.some(r=>r.sectionId==="blommenhof-skogens-ro"&&r.key==="cafe"));
   const {refreshSweden,pages}=reviewedFilterArticles(swedishPartialAccessNotes,html=>html,"swedishAmenities");
   for(const row of swedishPartialAccessNotes){
     const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=row.destination;
     const source={url:"https://other.example/visitor",checkedAt:"2026-12-31T12:00:00Z"};
-    const s={id:row.sectionId,name:sName,address,environment,reservationOnly,website:row.website,amenities:{accessible:{available:null}},
+    const s={id:row.sectionId,name:sName,address,environment,reservationOnly,website:row.website,amenities:{accessible:{available:null},cafe:{available:null}},
       sources:{visit:source},visit:{notes:["Independent visit note"],links:[]}};
     const f={id:row.facilityId,name,operator,municipalityCode,sections:[s]};
     const now=new Date(Date.parse(row.checkedAt)+1000).toISOString();
     await refreshSweden([f],new Map(),async()=>assert.fail("no network"),async()=>false,now,now.slice(0,10));
-    assert.deepEqual(s.amenities,{accessible:{available:null}});
+    assert.deepEqual(s.amenities,{accessible:{available:null},cafe:{available:null}});
     assert.deepEqual(s.sources.visit,source);
     assert.deepEqual(s.visit.notes,["Independent visit note",row.guidance]);
     assert.deepEqual(s.visit.links,[{url:row.url,title:row.linkTitle}]);

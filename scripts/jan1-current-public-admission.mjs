@@ -14,7 +14,13 @@ const risobadetUrl = "https://www.solleftea.se/uppleva--gora/fritid/bad#h-Entrea
 const kalixTariff="https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Idrottsanlaggningar-och-bad/Avgifter/";
 const ingmarsoPrice="https://www.bokadirekt.se/places/ingmarso-bastubad-38090";
 const ingmarsoOperator="https://ingmarsogasthamn.se/bastu/";
+const nattaroHarbour="https://nattaro.se/gasthamn/";
+const nattaroSauna="https://nattaro.se/aktiviteter/basta-pa-var-o/";
+const svartsoOperator="https://www.svartsonorra.se/boka-var-bastu/";
+const svartsoBooking="https://evarto.se/activities/svartso-skargaardshotell-vandrarhem-bastu-vid-norra-svartsos-strand";
 const owned = new Map([
+  ["nattaro-servicehus-bastu",{url:nattaroHarbour,title:"Bokningspris – bastun vid servicehuset",scope:"Privat bastubokning – servicehuset",count:1}],
+  ["norra-svartso-bastu",{url:svartsoBooking,title:"Gruppbokning av bastu via Evarto",scope:"Privat bastubokning via Evarto",count:4}],
   ["ingmarso-bastubad",{url:ingmarsoPrice,title:"Bokningspris för privat bastusällskap",scope:"Privat bastubokning",count:4}],
   ["skultunabadet",{url:"https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",title:"Publicerade engångsavgifter – Skultunabadet",scope:"Entréavgifter",count:2}],
   ["strandangsbadet",{url:kalixTariff,title:"Publicerad kommunal dagkortstaxa",scope:"Strandängsbadet",count:3}],
@@ -44,6 +50,49 @@ export async function collectJan1CurrentPublicAdmission(rule, read, today, finge
       rule.requiredPriceRows!==item.count || rule.validFrom!=="2027-01-01" || rule.validTo!=="2027-12-31") throw Error("Unexpected current public admission owner");
   if (today<rule.validFrom || today>rule.validTo) return {prices:[],terms:[]};
   const page=await read(rule.url), $=load(page);
+  if (rule.currentPublicVenue==="nattaro-servicehus-bastu") {
+    const operator=load(await read(nattaroSauna));
+    const rate=$("p").filter((_,e)=>normal($(e).text()).startsWith("Bastu bokas separat á "));
+    const match=normal(rate.text()).match(/^Bastu bokas separat á ([1-9]\d*) kr \/ 1,5 timme\. Bokas via expeditionen\.$/u);
+    if(normal($("title").text())!=="Gästhamn - Nåttarö - Det enkla livet"||
+      $("link[rel=canonical]").attr("href")!==nattaroHarbour||
+      normal(operator("title").text())!=="Basta på Nåttarö - Nåttarö - Det enkla livet"||
+      operator("link[rel=canonical]").attr("href")!==nattaroSauna||
+      unique($,"p","Anmäl ankomsten till vårt hamnkontor, beläget precis vid hamnen. I anslutning till hamnen ligger servicebyggnaden (till vänster om Krogen och Sixtens bodega). Här finner ni toaletter, duschar och bastu.").length!==1||
+      unique(operator,"p","Vår ena bastu ligger i servicehuset med närhet till gästhamnen och Sixtens Bodega och möjlighet för bad i havet. Här ryms 10-15 personer.").length!==1||
+      unique(operator,"p","Bastun vid servicehuset bokas via expeditionen:").length!==1||
+      unique(operator,"p","Bastun i stugbyn kan bokas direkt via hemsidan.").length!==1||
+      rate.length!==1||rate.closest("[hidden],[aria-hidden=true]").length||!match)throw Error("Missing current Nåttarö servicehus booking scope");
+    const terms=["Pris för separat privat bastubokning vid servicehuset (inte stugbyn eller badentré); bastun rymmer 10–15 personer. Bokas via expeditionen.",seasonCheck];
+    if(unique($,"h5","Gästhamnen med el och servicehus är stängt för säsongen").length===1)terms.push("Gästhamnen med servicehus är enligt operatören stängd för säsongen.");
+    return {prices:["Bastu 1,5 timme – "+amount(match[1]+" kr")],terms};
+  }
+  if (rule.currentPublicVenue==="norra-svartso-bastu") {
+    const operator=load(await read(svartsoOperator));
+    const owner=operator("h3").filter((_,e)=>normal(operator(e).text()).includes("Du behöver inte vara gäst hos oss för att boka bastun."));
+    const rate=$("p").filter((_,e)=>normal($(e).text()).startsWith("Bastun bokas per timme. Grupppriserna är "));
+    const match=normal(rate.text()).match(/^Bastun bokas per timme\. Grupppriserna är ([1-9][\d ]*) kr för 1–4 personer, ([1-9][\d ]*) kr för 5–6 personer, ([1-9][\d ]*) kr för 7–8 personer och ([1-9][\d ]*) kr för 9–10 personer\. För en längre vistelse bokas fler timmar\.$/u);
+    if(normal($("title").text())!=="Bastu vid Norra Svartsös strand"||
+      $("link[rel=canonical]").attr("href")!==svartsoBooking||unique($,"h1","Bastu vid Norra Svartsös strand").length!==1||
+      normal(operator("title").text())!=="BOKA VÅR BASTU – SVARTSÖ"||operator("link[rel=canonical]").attr("href")!==svartsoOperator||
+      unique(operator,"h1","Boka bastu").length!==1||owner.length!==1||
+      !normal(owner.text()).includes("Bastun är eluppvärmd och rymmer max 10 personer.")||
+      !normal(owner.text()).includes("Bastun ligger vid Norra Svartsö ångbåtsbrygga.")||
+      unique(operator,"p","Vi samarbetar med Evarto för smidig bokning av fest och konferens. Läs mer hos Evarto").length!==1||
+      !linked(operator,"a[href]","https://evarto.se/",svartsoOperator)||
+      unique($,"p","Vid Norra Svartsös strand kan ni varva bastuvärme med ett uppfriskande dopp i skärgården. Den eluppvärmda bastun ligger cirka 100 meter från Svartsö Skärgårdshotell & Vandrarhem och bara 10 meter från stranden, med utsikt över fjärden och solnedgången.").length!==1||
+      unique($,"p","Bastun rymmer upp till 10 personer. I förrummet finns en sitthörna, omklädningsdel, dusch och wc. Närheten till vattnet gör det enkelt att kombinera bastubadet med ett dopp året runt. Aktiviteten kan bokas även av er som inte övernattar på anläggningen.").length!==1||
+      unique($,"p","Mötesplats: Bastun vid Norra Svartsö ångbåtsbrygga, cirka 100 meter från anläggningen och 10 meter från stranden.").length!==1||
+      rate.length!==1||rate.closest("[hidden],[aria-hidden=true]").length||!match)throw Error("Missing current Norra Svartsö group booking scope");
+    const labels=["1–4","5–6","7–8","9–10"];
+    const prices=labels.map((x,i)=>{
+      const value=match[i+1];
+      if(!/^(?:[1-9]\d{0,2}(?: \d{3})*|[1-9]\d*)$/u.test(value))throw Error("Unexpected Svartsö group fare");
+      amount(value.replaceAll(" ","")+" kr");
+      return x+" personer, 1 timme – "+value+" kr";
+    });
+    return {prices,terms:["Publicerade grupppriser per timme via operatörens samarbetspartner Evarto, inte per person eller allmän drop-in-entré. Kan bokas utan övernattning; kontrollera aktuell tillgänglighet och pris hos bokningspartnern."]};
+  }
   if (rule.currentPublicVenue==="ingmarso-bastubad") {
     const operator=load(await read(ingmarsoOperator));
     if(normal($("title").text())!=="Ingmarsö Bastubad, Ingmarsö - Bokadirekt"||

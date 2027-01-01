@@ -23704,6 +23704,20 @@ function scopeOsterasFamilyTerrace(amenities) {
   }
 }
 
+// These two legacy Voco statements were superseded by the operator's current
+// day-pass page and spa terms. Their retirement must survive source failures.
+export function retireVocoLegacyAdmissionNotes(facility) {
+  const section=facility?.sections?.[0];
+  if(facility?.id!=="voco-stockholm-kista-spa"||section?.id!==facility.id||!section.visit?.notes)return facility;
+  const retired=new Set([
+    "Badrock, handduk och tofflor ingår för gäster med dagpass.",
+    "Dagpass kostar 395 kr för vuxna från 16 år och 175 kr för barn upp till 15 år.",
+  ]);
+  const notes=section.visit.notes.filter(note=>!retired.has(note));
+  if(notes.length===section.visit.notes.length)return facility;
+  return {...facility,sections:[{...section,visit:{...section.visit,notes}},...facility.sections.slice(1)]};
+}
+
 export async function importRegistered(fetchOfficial, trySource, previous, stamp, today, seed,
   { readHogbyCalendar, readHjortvikenDate, bookVisitPace, readCopperhillInventory, readWellboxSessions, readFrosoSessions,
     readStenungsbadenSessions } = {}) {
@@ -23723,6 +23737,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       currentBookingNote && !oldNotes.includes(currentBookingNote) ? [currentBookingNote] : []);
     old.set(parkmollanId, { ...parkmollan, sections: [{ ...parkmollanSection, visit: { ...parkmollanSection.visit, notes } }] });
   }
+  const vocoId="voco-stockholm-kista-spa";
+  if(old.has(vocoId))old.set(vocoId,retireVocoLegacyAdmissionNotes(old.get(vocoId)));
   const results = [];
   const collectKristianstadClasses = kristianstadPrivateSwimCollector(fetchOfficial, trySource, stamp);
   let next = 0;
@@ -24530,6 +24546,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           await refreshRegisteredVisitPages(facility.sections[0], previousSection, venue.visitPages, fetchOfficial, trySource, today);
         }
         await collectHydrotrimDropInPrice(facility.sections[0], previousSection, fetchOfficial, trySource);
+      }
+      if (venue.id === vocoId && facility?.sections[0] && !verified && venue.visitPages) {
+        await refreshRegisteredVisitPages(facility.sections[0], previousSection, venue.visitPages, fetchOfficial, trySource, today);
       }
       if (venue.id === "hagastrand-spa" && facility?.sections[0]) {
         await collectHagastrandBookings(facility.sections[0], previousSection, fetchOfficial, trySource, stamp);

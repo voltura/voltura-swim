@@ -1,0 +1,30 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {nordicPoolReviews,recordNordicPoolReview} from "../scripts/nordic-reviewed-pools.mjs";
+import {nordicVisitorReviews,recordNordicVisitorFacts} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import {reviewedArticleFingerprint} from "../scripts/nordic-review-article-source.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const id="no-eidebakken-svommehall",at="2027-01-01T07:15:00Z";
+const geometry=nordicPoolReviews.get(id).find(r=>r.url.includes("steelpool")),access=nordicVisitorReviews.get(id).find(r=>r.url.includes("steelpool")),source={url:geometry.url,checkedAt:geometry.checkedAt};
+test("Steelpool delivered the exact Eidebakken teaching basin and water-entry ramp; no other project or general access inference",async()=>{
+ const c=structuredClone(catalogue),f=c.facilities.find(f=>f.id===id),s=f.sections[0],before=structuredClone(s);
+ const route=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(geometry));assert.ok(route?.rules.includes(access));
+ assert.equal(recordNordicPoolReview(s,geometry,source),true);
+ assert.equal(recordNordicVisitorFacts(s,access,source),true);
+ assert.deepEqual(s.pools,[{name:"Svømmebasseng",kind:"teaching",length:12.5,width:8.5,depth:[1.1,2.1]}]);
+ assert.deepEqual(s.sources.poolMeasurements,source);assert.equal(s.amenities.accessible.available,true);
+ assert.match(s.amenities.accessible.guidance,/rampe.*doble håndlister/);
+ for(const key of ["hours","exceptions","notices","admission","poolCount"])assert.deepEqual(s[key],before[key]);
+ validateMarketCatalogue("no",c,true);
+ assert.throws(()=>applyNordicReviewedArticle(route,structuredClone(before),"<h2>Other venue</h2><p>"+geometry.pools[0].proof+"</p>",at));
+ before.sources.poolMeasurements={url:"https://independent.invalid",checkedAt:at};before.pools=[{name:"Svømmebasseng",kind:"teaching",length:16}];
+ before.amenities.accessible={available:false,source:{url:"https://independent.invalid",checkedAt:at}};
+ assert.equal(recordNordicPoolReview(before,geometry,source),false);assert.equal(before.pools[0].length,16);
+ recordNordicVisitorFacts(before,access,source);assert.equal(before.amenities.accessible.available,false);
+ const wrong=structuredClone(f);wrong.sections[0].address="Another school";
+ assert.ok(!nordicReviewedArticles("no",wrong,at,true).some(p=>p.rules.includes(geometry)));
+ if(process.env.VOLTURA_LIVE_NORWAY){const r=await fetch(geometry.url,{redirect:"error",signal:AbortSignal.timeout(15000)});assert.ok(r.ok);
+  const a=reviewedArticleFingerprint(await r.text(),geometry.url);assert.equal(a.digest,geometry.digest);assert.ok(a.text.includes(geometry.pools[0].proof)&&a.text.includes(access.amenities.accessible));}
+});
