@@ -48,9 +48,20 @@ test("reviewed new visitor amenities have unique destination keys and preserve p
   assert.ok(rules.find(r=>r.sectionId==="vimmerby-stadshotell-spa").guidance.includes("150 meter"));
   for(const [id,key] of [
     ["dufweholms-herrgard-rosenbadet","cafe"],
-    ["myrvikens-simhall","cafe"],["svenstaviks-simhall","cafe"],
     ["marstrands-havshotell-kontrasternas-spa","accessible"],["farna-herrgard-spa","accessible"],
   ])assert.ok(!swedishAmenityReviews.some(r=>r.sectionId===id&&r.key===key&&r.checkedAt>="2027-01-01T02:58:00Z"));
+  // The earlier evidence did not establish a café. Later municipal text
+  // explicitly excludes fika sales while retaining coffee, tea and seating.
+  for(const id of ["myrvikens-simhall","svenstaviks-simhall"]){
+    const cafe=swedishAmenityReviews.filter(r=>r.sectionId===id&&r.key==="cafe");
+    assert.equal(cafe.length,1);
+    assert.equal(cafe[0].checkedAt,"2027-01-01T22:40:19Z");
+    assert.equal(cafe[0].url,"https://berg.se/uppleva-och-gora/friluftsliv-och-natur/simhallar");
+    assert.equal(cafe[0].available,false);
+    assert.equal(cafe[0].validTo,"2027-03-31");
+    assert.match(cafe[0].guidance,/kaffe och t[ée]/iu);
+    assert.ok(!cafe.some(r=>r.checkedAt>="2027-01-01T02:58:00Z"&&r.checkedAt<"2027-01-01T22:40:19Z"));
+  }
   // The earlier Nynäs proof did not establish bubbles; the later exact
   // operator page explicitly identifies the integrated warm indoor pool.
   const nynas=swedishAmenityReviews.filter(r=>r.sectionId==="nynas-havsbad-spa"&&r.key==="hotTub");
