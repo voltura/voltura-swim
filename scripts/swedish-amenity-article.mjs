@@ -8,6 +8,7 @@ import { refreshLognasJanuaryClosure } from "./swedish-lognas-january-closure.mj
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import { swedishPdfAmenityPages, refreshSwedishPdfAmenities } from "./swedish-amenity-pdf.mjs";
 import { swedishPhotoAmenityPages, refreshSwedishPhotoAmenities } from "./swedish-amenity-photo.mjs";
+import {swedishJobtechCafePages,refreshSwedishJobtechCafes} from "./swedish-jobtech-cafes.mjs";
 
 export function swedishAmenityArticle(html, url) {
   if (url === "https://staffanstorp.se/kommun-och-politik/kontakt/faq-kommun/faq-kultur-och-fritid/") {
@@ -105,7 +106,7 @@ export function swedishAmenityArticle(html, url) {
 
 const amenities = reviewedFilterArticles(swedishAmenityReviews, swedishAmenityArticle, "swedishAmenities");
 const partialAccess = reviewedFilterArticles(swedishPartialAccessNotes, swedishAmenityArticle, "swedishAmenities");
-export const swedishAmenityPages = (...args) => [...amenities.pages(...args),...partialAccess.pages(...args),...swedishPdfAmenityPages(...args),...swedishPhotoAmenityPages(...args)];
+export const swedishAmenityPages = (...args) => [...amenities.pages(...args),...partialAccess.pages(...args),...swedishPdfAmenityPages(...args),...swedishPhotoAmenityPages(...args),...swedishJobtechCafePages(...args)];
 export async function refreshSwedishAmenities(...args) {
   const changed=await amenities.refreshSweden(...args);
   const noted=await partialAccess.refreshSweden(...args);
@@ -116,5 +117,6 @@ export async function refreshSwedishAmenities(...args) {
   const future=await refreshSwedishFutureClosures(...args,swedishAmenityArticle);
   const emmaboda=refreshEmmabodaClosureNote(...args);
   const lognas=await refreshLognasJanuaryClosure(...args);
-  return changed||noted||pdf||photo||closure||plan||future||emmaboda||lognas;
+  const jobtech=await refreshSwedishJobtechCafes(...args);
+  return changed||noted||pdf||photo||closure||plan||future||emmaboda||lognas||jobtech;
 }

@@ -444,6 +444,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.danishScopedPhysical119ValidTo,"2027-05-31");
           assert.equal(review.until,"2027-05-31T22:00:00Z");
         }
+        if(review.danishScopedPhysical122ValidTo!==undefined){
+          assert.ok(["dk-spjald-fritidscenter.hotTub","dk-spjald-fritidscenter.divingTower","dk-blovstroed-svoemmehal.hotTub","dk-engholm-svoemmehal.hotTub","dk-snedsted-hallen.hotTub","dk-braedstrup-svoemmehal.hotTub","dk-gudskov-svoemmehal-fyzfit.hotTub","dk-gudskov-svoemmehal-fyzfit.relaxArea","dk-arndal-spa.hotTub","dk-arndal-spa.divingTower"].includes(name));
+          assert.equal(review.absent.includes(key),key!=="relaxArea"&&name!=="dk-arndal-spa.hotTub");
+          assert.equal(review.danishScopedPhysical122ValidTo,section.id==="dk-engholm-svoemmehal"?"2027-04-30":"2027-06-30");
+          assert.equal(review.until,review.danishScopedPhysical122ValidTo+"T22:00:00Z");
+        }
         if(review.danishScopedPhysical121ValidTo!==undefined){
           assert.ok(["dk-manon.hotTub","dk-la-banchina.hotTub","dk-skagen-kultur-og-fritidscenter.hotTub","dk-vejlefjord.hotTub","dk-nimat-spa.divingTower"].includes(name));
           assert.equal(review.absent.includes(key),section.id!=="dk-vejlefjord");
@@ -668,6 +674,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(review.danishScopedPhysical119ValidTo&&{validTo:review.danishScopedPhysical119ValidTo}),
           ...(review.danishScopedPhysical120ValidTo&&{validTo:review.danishScopedPhysical120ValidTo}),
           ...(review.danishScopedPhysical121ValidTo&&{validTo:review.danishScopedPhysical121ValidTo}),
+          ...(review.danishScopedPhysical122ValidTo&&{validTo:review.danishScopedPhysical122ValidTo}),
           ...(review.danishScopedPhysical110ValidTo&&{validTo:"2027-06-30"}),
           ...(review.sofiebadetScopeValidTo&&{validTo:"2027-06-30"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),

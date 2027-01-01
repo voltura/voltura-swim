@@ -45,7 +45,9 @@ export const winterOperatorReviews = {
     }],
   },
   "fi-jatkankampan-savusauna": {
-    proof: "e8b7086a0f6f80e1356f677c59d92c8e8caf970af998ad629c842352f4a15d0b",
+    // Current municipal event edition names Jan 19 resumption; exact owner
+    // supplement still confirms the holiday pause and Tue 16–21 thereafter.
+    proof: "f74dd1224eed48b3cdf4f6703c58e327d8ec52f06a45de05fe955cde9602a98e",
     supplementUrl: "https://www.rauhalahti.fi/jatkankamppa/perinne-ja-savusaunaillat/",
     supplementProof:"806f150858ec79c47a96c57729880d6bebf98d7ac7fd88ff22f17ce5c54373bc",
     prior: "5deb893b7ed1b9ba5e1856a2ee2191578166afcc086a275630abc1dbe2ea131e",

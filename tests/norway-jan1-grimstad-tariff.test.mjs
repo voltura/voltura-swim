@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {grimstadTariff2027 as r} from "../scripts/norwegian-grimstad-2027-tariff.mjs";
+import {recordNordicTicket,applyNordicTicketReview,isSupersededNordicTicket} from "../scripts/nordic-reviewed-tickets.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const now="2027-01-01T23:00:00Z";
+const get=()=>structuredClone(seed.facilities.find(f=>f.id===r.sectionId));
+test("Grimstad adopted 2027 fee table replaces exact expired 2026 public receipt; no inferred discount or rental",()=>{
+ const f=get(),s=f.sections[0],entry={facility:structuredClone(f),section:structuredClone(s)};
+ const old=structuredClone(s),page=nordicReviewedArticles("no",f,now,true).find(p=>p.url===r.url);
+ assert.ok(page.rules.includes(r));assert.equal(typeof page.readDocument,"function");
+ assert.equal(applyNordicTicketReview("no",f,s,entry,now),true);
+ assert.deepEqual(s.admission,[{url:r.url,checkedAt:r.checkedAt,...r.offer}]);
+ assert.ok(isSupersededNordicTicket(s,old.admission[0]));
+ assert.ok(s.admission[0].terms.some(t=>t.includes("Videreføring i 2027 er ikke bekreftet")));
+ assert.ok(!s.admission[0].prices.some(p=>p.includes("135 kr")||p.includes("gratis")));
+ const after=structuredClone(s);after.admission=old.admission;assert.deepEqual(after,old);
+ assert.throws(()=>applyNordicReviewedArticle(page,s,new TextEncoder().encode("different PDF"),now));
+ assert.ok(!nordicReviewedArticles("no",f,"2026-12-31T22:30:00Z",true).some(p=>p.rules.includes(r)));
+ assert.ok(!nordicReviewedArticles("no",f,"2027-12-31T00:00:00Z",true).some(p=>p.rules.includes(r)));
+ validateMarketCatalogue("no",{...seed,facilities:[f],cardThumbnails:undefined});
+});
+test("Grimstad only exact prior receipts, never overwrite unrelated or independently changed tariff",()=>{
+ const s=get().sections[0];s.admission[0].prices=["Voksen 72 kr"];
+ const before=structuredClone(s);
+ assert.equal(recordNordicTicket(s,r,{url:r.url,checkedAt:now},true),false);assert.deepEqual(s,before);
+ const f=get();f.sections[0].address="Other street";
+ assert.ok(!nordicReviewedArticles("no",f,now,true).some(p=>p.rules.includes(r)));
+});

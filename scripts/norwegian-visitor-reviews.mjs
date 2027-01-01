@@ -1,7 +1,7 @@
 import {romskogCafeScope121} from "./norwegian-romskog-cafe-scope121.mjs";
 import {norwegianScoped118Reviews} from "./norwegian-scoped-physical118.mjs";
 import {norwegianPublicGym117Reviews} from "./norwegian-public-gym-117.mjs";
-import {norwegianOperationalNotices111,norwegianOperationalNotices113} from "./norwegian-2027-operational-notices.mjs";
+import {norwegianOperationalNotices111,norwegianOperationalNotices113,norwegianOperationalNotices122} from "./norwegian-2027-operational-notices.mjs";
 import {norwegianStandaloneSaunaReviews} from "./norwegian-standalone-sauna-inventory.mjs";
 import {norwegianOrdinaryPoolReviews} from "./norwegian-ordinary-pool-inventory.mjs";
 import {norwegianOutdoorPoolReviews} from "./norwegian-outdoor-pool-inventory.mjs";
@@ -45,6 +45,7 @@ export const norwegianVisitorReviews = [
 
   ...norwegianOperationalNotices111,
   ...norwegianOperationalNotices113,
+  ...norwegianOperationalNotices122,
   // Ortun is a separate completed aquatic building, not the adjacent
   // school's gym facilities. Current SATS Oasen's public gym has separate
   // location Folke Bernadottes Vei 52 (native 17:12:33.521Z

@@ -298,7 +298,8 @@ export const saunaReviews = [
     website:"https://www.suomi.fi/palvelut/palvelupiste/ykslammin-talviuimapaikka-hausjarven-kunta/5da6a9b9-a7a2-4deb-a0aa-0bc9f9508faf",
     before:"https://www.suomi.fi/palvelut/palvelupiste/ykslammin-talviuimapaikka-hausjarven-kunta/5da6a9b9-a7a2-4deb-a0aa-0bc9f9508faf",
     url:"https://www.ryttylankiri.fi/uutiset.html?259322",
-    proof:"70910a66412b43fea2813ad9cc7e1cf3c1e605daa972ae3c8f02efe872dd49e8",
+    // Current decoded exact club article preserves first Jan 7 shift and attendance-dependent later season; no ordinary later slots or holiday/old fee renewal.
+    proof:"f3e31ffff3e0589c5a1bc7ee666b0cf5486a7fb068a70111890e81feb039800c",
     prior:"f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895",
     through:"2027-01-07",
     sessions:[
@@ -1437,7 +1438,8 @@ export const saunaReviews = [
     name: "Mustan Sauna",
     environment: "mixed",
     url: "https://mustansauna.fi/",
-    proof: "934dcb29c998dbde8d80ea81ad61b8d169c6b194c7c0db8ca021677ef9b205f6",
+    // Current owner winter daily hours; independently confirmed by Visit Raahe https://visitraahe.fi/mustan-sauna-ja-avantouinti SHA b23c420276dfead3e8ec0c388e4e13ff1b741ea89a9c733c63aca844678a8386. Holiday and swimming-safety gates unchanged.
+    proof: "bfb048b5a8ffd1ab84bb95ed965dddcad5e021c0e028d901660d21adc5025f7f",
     prior: "d7db7019b17802b3f71a765c693bdff3f2660c96780ed7f6fd50d8ba4fdb3948",
     currentPrior:["d7b5e5df0aab338e84181e748d47d21884809ebc0d47e172f86aed025fed531c"],
     through:"2027-01-31",

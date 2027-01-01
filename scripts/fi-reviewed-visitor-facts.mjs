@@ -1675,6 +1675,16 @@ const reviewedVisitorFacts = [
         digest: "1c4cb7699b596a4533def4b9a9588398dab6843595042df350b927e24046ad83",
         amenities: { divingTower: true },
         amenityNotes: { divingTower: "Maauimalassa on hyppytorni kesäkauden uintia varten. Varmista aukiolo ja valvojan ohjeet." } },
+      // Current exact Askolan city visitor facilities: two outdoor pools, tower, dedicated summer snack kiosk, changing huts, WC and shower.
+      // Native current regional site https://visitkoillisuusimaa.fi/nostoartikkelit/vesien-aarella-koillis-uudellamaalla/
+      // SHA 407872c225c8074700381504a3ed3d2f95d987b17e0a4c5c59a85d301d0bef0b corroborates address and complete public scope.
+      // The municipal recreation manager states the previously requested sauna was a rented event trailer, July 2025 interview:
+      // https://www.itavayla.fi/uutiset/60-vuotta-tayttavassa-maauimalassa-riittaa-kavijoita--monninkylassa-ruuhkahuiput-kestavat-vain-hetken-6.2.79815.fafbe43d5e SHA 35ac84d98764da124ea2eb321a662ec897a41bcd15544bce022568dbe985077f.
+      // Current exact municipal operating offer https://askola.fi/vapaa-aika-ja-kulttuuri/liikunta/maauimala/ SHA
+      // fafbcabdab1ae15f95199491a7457b477f87921c0f4390b75c27585d03fcb3bb separately lists the 21 Aug 2026 candle-swim+sauna event.
+      // No claim about temporary future event sauna, school's adjacent facilities, gym or 2027 opening dates.
+      {"url":"https://askola.fi/visitaskola/luontoon/uimaan/","sectionId":"fi-monninkylan-maauimala","checkedAt":"2027-01-01T21:14:27.036Z","digest":"1c4cb7699b596a4533def4b9a9588398dab6843595042df350b927e24046ad83","amenities":{"sauna":false},"amenityNotes":{"sauna":"Maauimalan tavalliseen kesäuintiin ei kuulu omaa saunaa. Kunnan liikunnanohjaaja kuvasi heinäkuussa 2025 vuokratun peräkärrysaunan juhlatapahtuman erilliseksi lisäksi; elokuussa 2026 järjestettiin erillinen kynttiläuinti ja sauna -tapahtuma. Tarkista mahdolliset uudet tapahtumasaunat kunnalta; kesän 2027 ohjelmaa ei ole vahvistettu."},"scoped122Amenity":true,"negativeProofThrough":"2027-06-30"},
+      {"url":"https://askola.fi/visitaskola/luontoon/uimaan/","sectionId":"fi-monninkylan-maauimala","checkedAt":"2027-01-01T21:14:27.036Z","digest":"1c4cb7699b596a4533def4b9a9588398dab6843595042df350b927e24046ad83","amenities":{"cafe":true},"amenityNotes":{"cafe":"Maauimalan kesäkioskista saa pikkupurtavaa, makeisia, jäätelöä ja virvokkeita. Palvelu on kesäkauden palvelu; tarkista kesän 2027 aukiolo kunnalta."},"scoped122MonninkylaPositive":true,"positiveProofThrough":"2027-06-30"},
     ] },
 
   { section: "fi-metsakylpyla-lahde-tahko", name: "Metsäkylpylä Lähde", code: "297",
@@ -7575,6 +7585,16 @@ const reviewedVisitorFacts = [
     // SHA 189423f81a3e1e72cfb1a8cccca5e9c2b17dacd1c9ef13961c0b615f9257bfba.
     {url:"https://mallassauna.fi/",sectionId:"fi-mallassauna-oulu",checkedAt:"2027-01-01T20:33:00.000Z",digest:"afde8928e2f30f320ccb53de1de193a247f58e0df4446ec1c9006acec7d7ee59",withdrawLegacyFoodSaleCafe:true},
   ]},
+  {"section":"fi-kempeleen-uimahalli-zimmari","name":"Kempeleen uimahalli Zimmari","code":"244","address":"Lehmikentäntie 2, 90450 KEMPELE","website":"https://api.lipas.fi/v1/sports-places/506028","environment":"indoor",entries:[
+      // Current native owner whole Tila / palvelu table identifies actual sauna/water/transfer lift/cafe/virtual water exercise. Current adopted municipal sports pass
+      // explicitly distinct Kempelehallin gym, pass bought at Zimmari only https://kempele.cloudnc.fi/download/noname/%7Bce999ecf-9444-48a1-9f0e-e8730609e058%7D/579265
+      // SHA 85e888dd51691d906bd27f50ec62fbea8b39567d200d92505de812781d395e0e; current municipality also explicitly separate Easymove gym in Zemppi Areena
+      // https://kempele.fi/zemppi-areena/ SHA 3a06442851bb1dd058457e251d4f777b45a506b79f478fac0a51292d3c6704d5. Exact active LIPAS506028 old Lehmikentäntie2 current
+      // pin, current May2027 event organizer same location. Current city lists entrance Pekurintie1; preserve stored address/pin pending authoritative reconciliation.
+      // No future-hall or broader adjacent property claim.
+      {"url":"https://kempele.fi/virkistysuimala-zimmari/uimahallin-ohjeet/","sectionId":"fi-kempeleen-uimahalli-zimmari","checkedAt":"2027-01-01T21:00:13.695Z","digest":"9dcf5fa313d1ac314fdfd4b91529d96db25a04c957f443753faf92d6ffaabf78","scoped122Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Zimmarin omissa yleisöuintitiloissa ei ole erillistä kuntosalia. Kempelehallin kuntosali ja Zemppi Areenan kiinteistön Easymoven kuntosali ovat erillisiä kohteita. Zimmarin vesivoimistelu ja omatoiminen virtuaalivesivoimistelu säilyvät erillisinä palveluina."}},
+    ]},
+
 ];
 
 
