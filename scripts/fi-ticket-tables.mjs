@@ -695,6 +695,15 @@ export const finnishTicketTables = [
     checkedAt: "2026-12-31T11:47:04.389Z",
     digest: "1d97a2c8ad220ebb2933c356cd428028793ed6757d216bca87cf470a30671755",
     evidence: ["Hannukurun saunamaksu Sauna Hinnasto 1.1.2026– Kesto Henkilö 1 vrk 12,00 €", "Saunavuorot pyörivät kolmen tunnin syklissä alkaen yhteisvuorolla klo 12", "Käytä yhteissaunavuorolla pyyhettä tai uima-asua", "Saunaa ei voi varata yksityiskäyttöön"],
+    // Current native permit article and exact state booking parent both verified.
+    // Parent https://www.eraluvat.fi/kohteet/hannukurun-saunamaksu-1219
+    // SHA 800ff9cf7da3ea64fdb2fdb2f41a8c1971a848a77e5e04e101306937b3ae315b confirms 1.1.–31.12.2027, €12/person/day.
+    currentProof: {
+      checkedAt: "2027-01-01T22:41:46.064Z",
+      digest: "c601b09a073ca130904612d32f8b09a0a7640166b83ce8213f47ced4dd2e7513",
+      evidence: ["Hannukurun saunamaksu Sauna Hinnasto 1.1.2026– Kesto Henkilö 1 vrk 12,00 €", "Saunavuorot pyörivät kolmen tunnin syklissä alkaen yhteisvuorolla klo 12", "Käytä yhteissaunavuorolla pyyhettä tai uima-asua", "Saunaa ei voi varata yksityiskäyttöön"],
+    },
+    through: "2027-12-31",
     offers: [{ title: "Hannukurun saunamaksu (hinnasto 1.1.2026 alkaen)", prices: ["Saunamaksu 12,00 € / henkilö / vrk"], terms: ["Avoin sauna, tunnin mittaiset miesten-, naisten- tai yhteissaunavuorot; saunaa ei voi varata yksityiskäyttöön.", "Vaativa erämainen kohde Hetta–Pallas-reitin puolivälissä; ei saavutettavissa kelirikon aikaan."] }],
     updated: [{ title: "Hannukurun saunamaksu (hinnasto 1.1.2026 alkaen)", prices: ["Saunamaksu 12,00 € / henkilö / vrk"], terms: ["Avoin sauna, tunnin mittaiset miesten-, naisten- tai yhteissaunavuorot; saunaa ei voi varata yksityiskäyttöön.", "Kolmen tunnin kierto alkaa klo 12 yhteisvuorolla, sitten naisten ja miesten vuorot; yhteisvuorolla käytettävä pyyhettä tai uima-asua.", "Vaativa erämainen kohde Hetta–Pallas-reitin puolivälissä; ei saavutettavissa kelirikon aikaan."] }],
   },

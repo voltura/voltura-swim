@@ -9,6 +9,8 @@ const helsinkiFamily = helsinki + "/uimahallien-perhelippu-lomakausille";
 const padasjoki = "https://www.padasjoki.fi/hyvinvointi-ja-kulttuuri/vapaa-aika-ja-liikunta/uimahalli-jokihelmi";
 const forssa = "https://www.forssa.fi/en/asuminen-ja-ymparisto/tekniset-palvelut/kadut-ja-puistot/puistot-ja-yleiset-alueet/lamminrannan-sauna/";
 const valvatti = "https://www.eraluvat.fi/kohteet/valvatin-saunamaksu-1284/tuotteet/sauna-61";
+const hannukuru = "https://www.eraluvat.fi/kohteet/hannukurun-saunamaksu-1219/tuotteet/sauna-61";
+const hannukuruHistoricDigest = "1d97a2c8ad220ebb2933c356cd428028793ed6757d216bca87cf470a30671755";
 const kuusamo = "https://www.kuusamo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntakeskus/liikuntakeskuksen-hinnasto/";
 const jukupark = "https://jukupark.fi/turku/liput-ja-hinnat/";
 const valkeakoski = "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/";
@@ -95,14 +97,19 @@ export function finnishTicketArticle(html, url) {
     }
     return nordicPageFingerprint($.html(), url);
   }
-  if (url === valvatti) {
+  if (url === valvatti || url === hannukuru) {
     // The operator renders a different date picker each day. Only dates,
     // weekdays and week labels may vary after the permit quantity prompt.
-    const { canonical, title, headings, text } = nordicPageFingerprint(html, url);
+    const page = nordicPageFingerprint(html, url);
+    // Keep the exact independently observed historical full digest usable
+    // before Hannukuru's newer currentProof, without admitting any other
+    // historical raw article or widening the calendar/venue guard.
+    if (url === hannukuru && page.digest === hannukuruHistoricDigest) return page;
+    const { canonical, title, headings, text } = page;
     const [article, dates, extra] = text.split(" Valitse lupien määrä Henkilö ");
     if (extra !== undefined || !dates || !/^(?:tammi|helmi|maalis|huhti|touko|kesä|heinä|elo|syys|loka|marras|joulu)kuu 20\d\d Viikko /u.test(dates) ||
         dates.replace(/^\p{L}+kuu 20\d\d /u, "").replace(/Viikko \d{1,2}(?: \(20\d\d\))?|(?:ma|ti|ke|to|pe|la|su) \d{1,2}\.\d{1,2}\./gu, "").trim()) {
-      throw Error("Valvatti permit calendar changed");
+      throw Error(url === valvatti ? "Valvatti permit calendar changed" : "Hannukuru permit calendar changed");
     }
     const digest = createHash("sha256").update(JSON.stringify([url, canonical, title, headings, article])).digest("hex");
     return { canonical, title, headings, text: article, digest };

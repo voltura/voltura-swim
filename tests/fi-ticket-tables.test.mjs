@@ -188,6 +188,21 @@ test("calendar movement never validates a changed Valvatti price or an added con
   assert.throws(() => get(later + " Vain ryhmille"));
 });
 
+test("Hannukuru exact permit calendar movement preserves tariff and current annual scope", () => {
+  const item = table("fi-hannukuru-sauna-enontekio");
+  const get = body => finnishTicketArticle("<title>Hannukuru</title><main>" + body + "</main>", item.url);
+  const a = "Sauna 12,00 € Vaativa erämainen kohde Valitse lupien määrä Henkilö tammikuu 2027 Viikko 53 pe 1.1. la 2.1.";
+  const b = a.replace("pe 1.1. ", "");
+  assert.equal(get(a).digest, get(b).digest);
+  assert.notEqual(get(b.replace("12,00", "13,00")).digest, get(a).digest);
+  assert.notEqual(get(b.replace("erämainen", "esteetön")).digest, get(a).digest);
+  assert.throws(() => get(b + " Lisämaksu 3 €"));
+  assert.throws(() => get(b + " Vain ryhmille"));
+  assert.equal(item.through,"2027-12-31");
+  assert.equal(item.currentProof.digest,"c601b09a073ca130904612d32f8b09a0a7640166b83ce8213f47ced4dd2e7513");
+  assert.deepEqual(item.currentProof.evidence,item.evidence);
+});
+
 test("only reviewed price URLs use the observed certificate and HTTP fallbacks", async () => {
   const vesihiisi = table("fi-uimahalli-vesihiisi").url;
   const turku = table("fi-kupittaan-uimala").url;
