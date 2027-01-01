@@ -1,0 +1,49 @@
+import {load} from "cheerio";
+import {normal} from "./stockholm.mjs";
+const uggleVenue="https://www.ugglebadet.se/bad/";
+const horbyVenue="https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/";
+const specs={
+  "ugglebadet-utomhus":{
+    facility:"ugglebadet",venue:uggleVenue,url:"https://www.ugglebadet.se/priser/",name:"Ugglebadet",
+    proof:["På Ugglebadet har vi öppet i två olika säsonger, ute och inhomhussäsong.","Under sommaren öppnar vi utomhusbadet med fler och större bassänger."],
+    rows:["Pris per gång, barn (2-17 år)","Pris per gång, vuxen (18 år och äldre)","Pris per gång, vuxen (icke badande)","Pris per gång, pensionär (övriga tider)","Familjebiljett (max 2 vuxna och 4 barn Boende på samma adress)"],
+    terms:["Ugglebadets publicerade ordinarie badentré. Anläggningen har separata inomhus- och utomhussäsonger, men ingen separat engångstaxa för sommaren anges i den länkade prislistan. Kontrollera pris och öppettider inför sommarsäsongen."],
+  },
+  "lagedammsbadet-utomhus":{
+    facility:"lagedammsbadet",venue:horbyVenue,url:horbyVenue+"biljetterochpriser/",name:"Lågedammsbadet",
+    proof:["Lågedammsbadet i Hörby sportcenter erbjuder upplevelser för hela familjen. Vi har bassänger inomhus och sommartid även utomhus.","Under utomhussäsongen erbjuder vi motionssimning utomhus","Du kan välja på att köpa biljett till en aktivitet eller att köpa klippkort, säsongskort eller årskort."],
+    rows:["Barn/ungdom (3–17 år)*","Vuxen (från 18 år)","Vuxen, som inte badar","Pensionär/Student","Familjebiljett (2 vuxna, 2 barn)"],
+    terms:["Lågedammsbadets publicerade ordinarie engångsentré i den gemensamma kassan, med bassänger både inomhus och utomhus sommartid. Ingen separat utebadstaxa anges i den länkade prislistan; kontrollera aktuella priser och öppettider under sommarsäsongen.","Barn under 12 år måste ha med sig en simkunnig badande vuxen (18 år eller äldre)."],
+  }
+};
+const named=($,sel,name)=>$(sel).filter((_,e)=>normal($(e).text())===name);
+const canonicalAt=($,url)=>$("link[rel=canonical]").length===1&&new URL($("link[rel=canonical]").attr("href"),url).href===url;
+export function isCommonSeasonalOutdoorOwner(facility,section,rule){
+  return section===rule.seasonalOutdoorVenue&&facility===specs[section]?.facility;
+}
+export async function collectCommonSeasonalOutdoorAdmission(rule,read){
+  const s=specs[rule.seasonalOutdoorVenue];
+  if(!s||rule.url!==s.url||rule.format!=="commonSeasonalOutdoorDay"||rule.requiredPriceRows!==s.rows.length)throw Error("Unexpected common outdoor admission rule");
+  const [a,b]=await Promise.all([s.url,s.venue].map(async u=>load(await read(u))));
+  if(!canonicalAt(a,s.url)||!canonicalAt(b,s.venue)||!s.proof.every(p=>normal(b("body").text()).includes(p))||
+    !b("a[href]").toArray().some(e=>{try{return new URL(b(e).attr("href"),s.venue).href===s.url}catch{return false}}))throw Error("Missing named common bath seasonal scope");
+  let table;
+  if(s.facility==="ugglebadet"){
+    if(named(b,"h1","Bad").length!==1||named(b,"h3","Utomhusbad").length!==1||named(a,"h1","Våra priser").length!==1)throw Error("Wrong Ugglebadet price or venue page");
+    table=a("table").filter((_,e)=>normal(a(e).find("tr").first().text())==="Bassäng- och bastubad");
+    if(table.length!==1||!normal(table.text()).includes("Sommarsäsongskort"))throw Error("Missing common Ugglebadet bath table");
+  }else{
+    if(named(b,"h1",s.name).length!==1||named(a,"h1","Biljetter och Priser").length!==1||
+      named(a,"h2","Besök Lågedammsbadet och betala entrébiljetterna i vår kassa.").length!==1)throw Error("Wrong Lågedammsbadet price or venue page");
+    const header=named(a,"h2.c-table__title","Enkelbiljetter");
+    table=header.closest(".c-table").find("table");
+    if(header.length!==1||table.length!==1||!normal(a("body").text()).includes("Barn under 12 år måste ha med sig en simkunnig badande vuxen"))throw Error("Missing common Lågedammsbadet day tariff");
+  }
+  const rows=table.find("tr").toArray().map(r=>a(r).children("th,td").toArray().map(e=>normal(a(e).text())));
+  const prices=s.rows.map((label)=>{
+    const row=rows.filter(r=>r[0]===label);
+    if(row.length!==1||row[0].length!==2||!/^\d+ kr$/u.test(row[0][1]))throw Error("Missing exact common day fare");
+    return label+" – "+row[0][1];
+  });
+  return {prices,terms:[...s.terms]};
+}

@@ -137,12 +137,19 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       for (const rule of entry.pools ?? []) {
         const pool = section.pools.find(p => p.name === rule.name);
         assert.ok(pool, section.id + " " + rule.name);
-        if (rule.temperature !== undefined) {
-          assert.deepEqual(pool.temperature, rule.temperature, section.id);
+        // The catalogue can distinguish exact, approximate, ranged and
+        // minimum-only temperatures. Their provenance must match their own
+        // field rather than treating every non-exact measurement as absent.
+        const temperatures = ["temperature", "temperatureApproximate", "temperatureRangeApproximate"];
+        for (const key of temperatures)
+          assert.deepEqual(pool[key], rule[key], section.id + " " + key);
+        if (temperatures.some(key => rule[key] !== undefined)) {
           assert.deepEqual(pool.temperatureSource, { url, checkedAt }, section.id);
         } else {
           assert.equal(pool.temperatureSource, undefined, section.id);
         }
+        assert.deepEqual(pool.temperatureMinimum, rule.temperatureMinimum, section.id);
+        assert.deepEqual(pool.temperatureMinimumSource, rule.temperatureMinimum === undefined ? undefined : { url, checkedAt }, section.id);
         if (rule.lanes) {
           assert.equal(pool.lanes, rule.lanes);
           assert.deepEqual(pool.lanesSource, { url, checkedAt });

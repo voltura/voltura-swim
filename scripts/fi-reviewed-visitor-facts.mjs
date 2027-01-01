@@ -3,6 +3,19 @@
 import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 
 export const finnishVisitorReviews = [
+  { section: "fi-metsakylpyla-lahde-tahko", name: "Metsäkylpylä Lähde", code: "297",
+    environment: "outdoor", address: "Tahkomäentie 335, 73310 Nilsiä",
+    website: "https://www.panoramahotel.fi/metsakylpyla/", reservationOnly: true,
+    entries: [
+      // The exact Forest Spa English page explicitly says none of its five
+      // pools stream or bubble. Its ~4°C figure describes the spring source,
+      // not a guaranteed measured pool-water temperature; leave that unknown.
+      { url: "https://www.panoramahotel.fi/en/spa/", checkedAt: "2027-01-01T04:56:02.395Z",
+        digest: "a47914381568d3fc0819e8f36f09ce27d75831efc44608169d2aef05f70ca6c0",
+        amenities: { hotTub: false },
+        amenityNotes: { hotTub: "Metsäkylpylän viisi allasta ovat rauhallisia ulkoaltaita, joissa vesi ei poreile." } },
+    ] },
+
   { section: "fi-lehtimaen-opiston-uimahalli", name: "Lehtimäen Opiston uimahalli", code: "005",
     environment: "indoor", address: "Opistotie 1, 63500 Lehtimäki",
     website: "https://www.lehtimaenopisto.fi/palvelut/", reservationOnly: true,
@@ -3195,6 +3208,18 @@ export const finnishVisitorReviews = [
           { name: "Kuumavesiallas", kind: "leisure", add: true, temperature: [38, 38] },
           { name: "Kylmävesirooppi", kind: "leisure", add: true, temperature: [6, 8] },
         ] },
+    ] },
+  { section: "fi-jarvela-lieto", name: "Järvelä",
+    code: "423", environment: "mixed", address: null,
+    website: "https://www.jarvela.fi/j%C3%A4rvel%C3%A4-in-english",
+    entries: [
+      // The operator identifies the water temperature separately from the
+      // subzero room air. No exact degrees, warm-bath temperature or length.
+      { url: "https://www.jarvela.fi/pakkasparatiisi",
+        checkedAt: "2027-01-01T04:49:17.893Z",
+        digest: "1375757e4c09fea49f2841d8f9e27b89a1852d6f88780d0eb681df5891f82a59",
+        sectionId: "fi-jarvela-lieto", inventory: [],
+        pools: [{ name: "Pakkasparatiisin avantoallas", kind: "leisure", add: true, temperatureApproximate: 0 }] },
     ] },
   { section: "fi-hotel-kalevala", name: "Hotel Kalevala",
     code: "290", environment: "mixed", address: "Väinämöinen 9, 88900 Kuhmo",

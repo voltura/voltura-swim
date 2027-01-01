@@ -21,6 +21,7 @@ const reviewed = new Set([
   "revontuliopisto.opistopalvelut.fi-18718",
   "ilmajoki.opistopalvelut.fi-6232",
   "taivalkoski.opistopalvelut.fi-4264",
+  "kolari.opistopalvelut.fi-3458",
   ...municipalLocations.keys(),
 ]);
 export const isAdultEducationCourse = url =>

@@ -125,8 +125,16 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
       const timestamp=Date.parse(source.checkedAt);
       const bskWitness=review.sectionId==="dk-sportspark-blaavandshuk"&&review.url===bskSeasonUrl&&
         review.digest===bskSeasonDigest&&review.bskSeasonPoster===true&&courseEnd==="2027-03-31"&&key==="babysim";
+      const norefjellWitness=review.sectionId==="no-norefjell-velvaere-spa"&&
+        review.url==="https://www.norefjellskiogspa.no/eventkalender/"&&
+        review.digest==="a95cf163e8eb8cbf632a292830115faec15cbb235b4cdefb39b51c56736102da"&&
+        courseEnd==="2027-04-30"&&review.until==="2027-04-30T22:00:00Z"&&key==="classes";
+      const fjordgaardenWitness=review.sectionId==="dk-fjordgaarden"&&
+        review.url==="https://hotelfjordgaarden.dk/da/events/soendagsro"&&
+        review.digest==="f58cbbc96ca690b77f55d017591df5c3f6e8de6f11367fa89f96df1643edae5d"&&
+        courseEnd==="2027-01-17"&&review.until==="2027-01-17T23:00:00Z"&&key==="classes";
       if(!available||!proof||!["classes","babysim"].includes(key)||review.sectionId!==section.id||
-          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness)||
+          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness)||
           !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd)||!Number.isFinite(Date.parse(courseEnd))||
           !Number.isFinite(timestamp)||timestamp<Date.parse(review.checkedAt)||
           new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(timestamp))>courseEnd||
@@ -139,6 +147,18 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
           source.checkedAt===review.checkedAt){
         section.amenities[key]={...current,validTo:courseEnd};changed=true;continue;
       }
+    }
+    // A dated rate-card age restriction is not a permanent negative.
+    // Scope the validity extension solely to the pinned Highland Baths PDF.
+    const agePolicyEnd=review.agePolicyValidTo;
+    if(agePolicyEnd!==undefined){
+      if(available||key!=="babysim"||section.id!=="is-highland-baths"||review.sectionId!==section.id||
+        source.url!==review.url||review.url!=="https://www.datocms-assets.com/213834/1797518204-ratecard-hb-baths_2027-1226.pdf"||
+        review.pdfPage!==1||review.digest!=="6392ecb1bb0c8e0d8532d80bfe4c12dba9079b340a9d3ed44b4f12b1177c1d05"||
+        proof!=="Children must be at least 2 years old"||agePolicyEnd!=="2027-12-31"||
+        review.until!=="2028-01-01T00:00:00Z"||!(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||
+        !(Date.parse(source.checkedAt)<Date.parse(review.until))||
+        current?.validTo&&current.validTo>agePolicyEnd)continue;
     }
     // A previous page can explicitly leave this filter unanswered. A
     // different article may complete only that pinned, still-unknown slot.
@@ -154,7 +174,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
     if (!proof || (!replaceable(current?.source) && !sameUnknown) || current?.available != null &&
         !(same(current.source) && current.available === available || sameEarlier)) continue;
     const guidance = review.amenityGuidance?.[key];
-    section.amenities[key] = { ...current, available, source, ...(courseEnd&&{validTo:courseEnd}),
+    section.amenities[key] = { ...current, available, source, ...((courseEnd||agePolicyEnd)&&{validTo:courseEnd||agePolicyEnd}),
       ...(guidance && (!current?.guidance || current.guidance === guidance) && { guidance }) };
     changed = true;
   }

@@ -1,3 +1,5 @@
+import {fjorubodinTemperatureReview,recordFjorubodinTemperature} from "./iceland-fjorubodin-temperature.mjs";
+import {heidarborgGeometryReview,recordHeidarborgGeometry} from "./iceland-heidarborg-geometry.mjs";
 import {hrunalaugGeometryReview,recordHrunalaugGeometry} from "./iceland-hrunalaug-geometry.mjs";
 import {hellulaugGeometryReview,recordHellulaugGeometry} from "./iceland-hellulaug-geometry.mjs";
 import { icelandDirectoryPoolBatch } from "./iceland-directory-visitor-batch.mjs";
@@ -11,7 +13,7 @@ import { danishPoolReviews } from "./danish-pool-reviews.mjs";
 import { norwegianPoolReviews } from "./norwegian-pool-reviews.mjs";
 import { icelandPoolReviews } from "./iceland-pool-reviews.mjs";
 
-export const nordicPoolReviews = Map.groupBy([...danishPoolReviews, ...frederiksbergCompositeReviews, ...danishDestinationPools, ...norwegianPoolReviews, ...icelandPoolReviews, ...icelandOperatorPools, hellulaugGeometryReview, hrunalaugGeometryReview, ...icelandDirectoryPoolBatch, ...alandPoolReviews],
+export const nordicPoolReviews = Map.groupBy([...danishPoolReviews, ...frederiksbergCompositeReviews, ...danishDestinationPools, ...norwegianPoolReviews, ...icelandPoolReviews, ...icelandOperatorPools, hellulaugGeometryReview, hrunalaugGeometryReview, heidarborgGeometryReview, fjorubodinTemperatureReview, ...icelandDirectoryPoolBatch, ...alandPoolReviews],
   review => review.sectionId);
 
 function sameBasin(pool, rule) {
@@ -266,6 +268,8 @@ function recordKellersExpansion(section,review,source,rechecked){
 }
 
 export function recordNordicPoolReview(section, review, source, rechecked = false) {
+  if(review.fjorubodinTemperature)return recordFjorubodinTemperature(section,review,source,rechecked);
+  if(review.heidarborgPhysicalGeometry)return recordHeidarborgGeometry(section,review,source,rechecked);
   if(review.hrunalaugPhysicalGeometry)return recordHrunalaugGeometry(section,review,source,rechecked);
   if(review.hellulaugPhysicalGeometry)return recordHellulaugGeometry(section,review,source,rechecked);
   if(review.kellersExpansion)return recordKellersExpansion(section,review,source,rechecked);

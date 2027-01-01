@@ -1856,14 +1856,16 @@
   "borgholms-kallbadhus": [
     {
       "url": "https://www.borgholm.se/kallbadhuset/",
-      "title": "Priser och badentré",
-      "selector": ".page-content",
-      "heading": "Priser 2026",
+      "title": "Kallbadhusets dagskort 2027",
+      "selector": ".page-content:has(h1:contains('Kallbadhuset'))",
+      "heading": "Priser 2027",
       "match": "Kallbadhuset",
       "prices": true,
       "priceRows": "^Dagskort –",
       "terms": "^(?:Hyra av bastu per timme|Årskort|Familjekort)",
-      "validTo": "2026-12-31"
+      "requiredPriceRows": 1,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "boxholms-simhall": [
@@ -6199,6 +6201,16 @@
       "retainLastGoodOnFailure": true
     }
   ],
+  "kusthotellet-styrso-havskuren": [
+    {
+      "url": "https://kusthotelletstyrso.se/restaurangen/",
+      "title": "SPA & BRUNCH – helgpaket från 16 januari 2027",
+      "format": "kusthotelletSpaBrunch",
+      "requiredPriceRows": 1,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
+    }
+  ],
   "kustparksbadet": [
     {
       "url": "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321",
@@ -6334,6 +6346,15 @@
       "selector": "#mod-table-15055-1",
       "heading": "Enkelbiljetter",
       "priceRows": "^(?:Vuxen \\(|Barn|Pensionär|Student|Familj)"
+    }
+  ],
+  "lagedammsbadet-utomhus": [
+    {
+      "url": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/biljetterochpriser/",
+      "title": "Lågedammsbadet – gemensam engångsentré, utomhus under sommarsäsongen",
+      "format": "commonSeasonalOutdoorDay",
+      "seasonalOutdoorVenue": "lagedammsbadet-utomhus",
+      "requiredPriceRows": 5
     }
   ],
   "landskrona-tillfalliga-simhall": [
@@ -7667,7 +7688,18 @@
       "prices": true,
       "caption": "Priser för bad",
       "priceColumn": "Enkel",
-      "rows": "tr"
+      "rows": "tr",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://morakommun.se/download/18.1c1dd8c01a271dfbe986345c/1797780004176/2026-12-15.pdf#page=11",
+      "title": "Beslutad entrétaxa 2027",
+      "heading": "Mora Simhall, engångsentré",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "mora-simhall",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
     }
   ],
   "morbybadet": [
@@ -11291,6 +11323,15 @@
       "terms": "^Pris per gång, vuxen \\(icke badande\\) – \\d+ kr$"
     }
   ],
+  "ugglebadet-utomhus": [
+    {
+      "url": "https://www.ugglebadet.se/priser/",
+      "title": "Ugglebadet – gemensam engångsentré, utomhus under sommarsäsongen",
+      "format": "commonSeasonalOutdoorDay",
+      "seasonalOutdoorVenue": "ugglebadet-utomhus",
+      "requiredPriceRows": 5
+    }
+  ],
   "ulricehamns-simhall": [
     {
       "url": "https://www.ulricehamn.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sim--och-sporthallen/oppettider-och-priser",
@@ -12457,8 +12498,12 @@
   ],
   "vilanbadet-utomhusbad": [
     {
-      "url": "https://www.skara.se/vilansfritidsomrade/badhus/priser.1401.html",
-      "title": "Priser och badentré"
+      "url": "https://www.skara.se/vilansfritidsomrade/vilanbadet/priser.1401.html",
+      "title": "Vilanbadets gemensamma engångsentré – utomhusbad under sommarsäsongen",
+      "format": "vilanOutdoorDay",
+      "requiredPriceRows": 5,
+      "calendarYear": true,
+      "retainLastGoodOnFailure": true
     }
   ],
   "vilhelmina-simhall": [

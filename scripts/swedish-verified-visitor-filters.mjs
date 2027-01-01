@@ -5,6 +5,7 @@ import { collectVerifiedWater } from "./swedish-verified-water.mjs";
 import { collectSwedishProjectGeometry } from "./swedish-reviewed-project-geometry.mjs";
 import { collectVillaLovikWinterWater } from "./villa-lovik-winter-water.mjs";
 import { collectSwedishCurrentSeasonWater } from "./swedish-current-season-water.mjs";
+import { collectReviewedVenueGeometry } from "./swedish-venue-geometry-followup.mjs";
 import { normal } from "./stockholm.mjs";
 import { facilityPageText } from "./visitor-amenities.mjs";
 import { hotelSpaBrowserSource } from "./hotel-spa-browser-source.mjs";
@@ -1113,6 +1114,7 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectSwedishProjectGeometry(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectVillaLovikWinterWater(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectSwedishCurrentSeasonWater(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectReviewedVenueGeometry(facility, previous, stamp, fetchOfficial, tryOptional);
   const rules = reviewed.get(facility.id);
   if (!rules) return facility;
   const base = facility.sections.find(section => section.id === facility.id);

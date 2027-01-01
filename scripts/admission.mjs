@@ -1,3 +1,6 @@
+import { collectKusthotelletSpaBrunch } from "./kusthotellet-spa-brunch-admission.mjs";
+import { collectCommonSeasonalOutdoorAdmission, isCommonSeasonalOutdoorOwner } from "./common-seasonal-outdoor-admission.mjs";
+import { collectVilanOutdoorDay } from "./vilan-outdoor-admission.mjs";
 import { collectSimrishamn2027Admission } from "./simrishamn-adopted-2027-admission.mjs";
 import { collectAllehallenOutdoorDay } from "./allehallen-outdoor-admission.mjs";
 import { load } from "cheerio";
@@ -407,6 +410,12 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     values = parseExperiumAnnualAdmission(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "wineryDaycation") {
     values = await collectWineryDaycationAdmission(rule, fetchOfficial);
+  } else if (active && rule.format === "kusthotelletSpaBrunch") {
+    values = await collectKusthotelletSpaBrunch(rule, fetchOfficial, today);
+  } else if (active && rule.format === "commonSeasonalOutdoorDay") {
+    values = await collectCommonSeasonalOutdoorAdmission(rule, fetchOfficial);
+  } else if (active && rule.format === "vilanOutdoorDay") {
+    values = await collectVilanOutdoorDay(rule, fetchOfficial, today);
   } else if (active && rule.format === "allehallenOutdoorDay") {
     values = await collectAllehallenOutdoorDay(rule, fetchOfficial);
   } else if (active && rule.format === "simrishamn2027") {
@@ -493,6 +502,9 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         const resortAdmissionOwner = resortAdmissionOwners.get(rule.format);
         if (resortAdmissionOwner && (facility.id !== resortAdmissionOwner || section.id !== resortAdmissionOwner)) throw Error("Incorrect resort admission product attachment");
         if (rule.format === "skistarPublicDay" && (facility.id !== rule.skistarVenue || section.id !== rule.skistarVenue)) throw Error("Incorrect SkiStar day admission product attachment");
+        if (rule.format === "kusthotelletSpaBrunch" && (facility.id!=="kusthotellet-styrso-havskuren"||section.id!=="kusthotellet-styrso-havskuren")) throw Error("Incorrect Kusthotellet public spa package attachment");
+        if (rule.format === "commonSeasonalOutdoorDay" && !isCommonSeasonalOutdoorOwner(facility.id,section.id,rule)) throw Error("Incorrect seasonal common outdoor admission attachment");
+        if (rule.format === "vilanOutdoorDay" && (facility.id!=="vilanbadet"||section.id!=="vilanbadet-utomhusbad")) throw Error("Incorrect Vilanbadet common admission attachment");
         if (rule.format === "allehallenOutdoorDay" && (facility.id!=="allehallen"||section.id!=="allehallen-utomhuspool")) throw Error("Incorrect Alléhallen common admission attachment");
         if (rule.format === "simrishamn2027" && (facility.id !== rule.simrishamnVenue || section.id !== rule.simrishamnVenue)) throw Error("Incorrect Simrishamn 2027 admission attachment");
         if (rule.format === "barnensGard2027" && (facility.id !== "barnens-gard-vattenland" || section.id !== "barnens-gard-vattenland")) throw Error("Incorrect Barnens Gård admission attachment");

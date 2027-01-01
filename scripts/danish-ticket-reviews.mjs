@@ -5606,6 +5606,8 @@ for (const [sectionId,checkedAt] of [
   prior.until=checkedAt;
 }
 const januaryPostRollover = [
+  ["dk-fladsaa-svoemmehal", "b6375bcc2e87244baf814df3f0ba9977648ffb02c10b9007baed2c5e4db39da2", "2027-01-01T05:03:16.506Z"],
+  ["dk-farum-svoemmehal", "6b36f1881efbd1ca932f9bf24fd243e3df7d481cf6d8e79b3a94630a0602636e", "2027-01-01T05:02:20.609Z"],
   ["dk-greve-svoemmehal", "00792b2ba19662069d70a168e6f6ef3683e535ea51928f156ec34a54427e6b2c", "2027-01-01T04:07:37.987Z"],
   ["dk-saeby-svoemmebad", "1cbeca2d2def52ee1734b254ceaf4c361018cfb690610ea85ed4f60e2927b1c9", "2027-01-01T04:08:32.262Z"],
   ["dk-boerkop-svoemmehal", "171a6ada4739d909179cccdcf450d43b6cb022a8c39108ec68812961b30c651e", "2027-01-01T04:20:11.705Z"],

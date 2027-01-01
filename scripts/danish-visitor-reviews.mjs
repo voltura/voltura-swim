@@ -1,5 +1,14 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
+  {
+    sectionId:"dk-helle-hallen",website:"https://hellehallen.dk/",
+    destination:["Helle Hallen","","573","Helle Hallen","Vrenderupvej 40C, 6818 Årre","indoor",false],
+    url:"https://hellehallen.dk/helle-svoemmeklub/holdoversigt/",checkedAt:"2027-01-01T04:59:07.067Z",
+    digest:"04f614a135290a9095159d6a4941543b982e8005468fe9ecd3cb1ff7af0b854f",
+    amenities:{accessible:"Kørestole, lift mv. stilles til rådighed."},
+    amenityGuidance:{accessible:"Helle Svømmeklubs handicaphold stiller kørestole og lift til rådighed og har hjælpere i vandet og omklædningsrummet. Spørg hallen om brug af lift og hjælpemidler ved almindelig offentlig svømning."},
+    visitProof:"Kørestole, lift mv. stilles til rådighed.",visitLinkTitle:"Helle Svømmeklub – hjælpemidler på handicapholdet",
+  },
   {"sectionId":"dk-bolbro-svoemmehal","website":"https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-bolbro","destination":["Bolbro Svømmehal","Odense Idrætspark","461","Bolbro Svømmehal","Middelfartsvej 180, 5200 Odense V","indoor",false],"url":"https://bolbrogif.dk/cafe-cup/","checkedAt":"2027-01-01T01:45:12.748Z","digest":"9dd408934afd6674691fc9a48dc40d9a93d81a3840978a8567ccf4b927c20e88","amenities":{"cafe":"Cafe Cup er navnet på Bolbro GIF’s cafeteria."},"amenityGuidance":{"cafe":"Bolbro GIF driver Café Cup i Bolbrohallen, Friggasvej 14, i samme idræts- og skoleanlæg som svømmehallen (Middelfartvej 180). Caféen er åben ved idrætsaktiviteter og arrangementer; den er ikke i selve svømmehallen og kan have andre åbningstider."},"visitProof":"Udover at have åbent, når der dyrkes idræt i hallen tilbyder Cafe Cup også mad ud af huset","visitLinkTitle":"Bolbro GIF – Café Cup i Bolbrohallen ved svømmehallen"},
 
   {"sectionId":"dk-marienlyst","website":"https://www.marienlyst.dk/pool-club/dagsspa/","destination":["Marienlyst Pool Club & Spa","Marienlyst Strandhotel","217","Marienlyst Pool Club & Spa","Ndr. Strandvej 2, 3000 Helsingør","mixed",false],"url":"https://www.marienlyst.dk/medlem/","checkedAt":"2027-01-01T01:41:47.918Z","digest":"13bb87be294753fd44fb75d6b2ee16b1ac70365185907eb51b4757e56e884f08","amenities":{"gym":"Frie vægte, Maskiner og kondition. Træn i dit eget tempo, før eller efter en tur i poolen."},"amenityGuidance":{"gym":"Marienlyst har fitnesscenter ved Pool Club. Hotellets medlemsklub fra 1. januar 2027 tilbyder fitness på hverdage i de angivne tidsrum; medlemskab kræver ansøgning. Bekræft adgang for din konkrete dagspaspakke hos hotellet."},"visitProof":"Medlemskabet træder i kraft 1. januar 2027.","visitLinkTitle":"Marienlyst – fitness og Pool Club medlemskab"},
@@ -1263,9 +1272,9 @@ export const danishVisitorReviews = [
     visitProof: "Svømmehallens omklædning med 65 aflåselige skabe",
     note: "Der er 65 aflåselige skabe i omklædningen.",
     destination: ["Fladså Svømmehal","Fladsåhallen","370","Fladså Svømmehal","Mogenstrup Parkvej 10, 4700 Næstved","indoor",false],
-    digest: "9bd7f8c2ba8db9a001e2e40cb8d2037e09f8f10b1eb13eaf7930c4f6fa145f45",
+    digest: "b6375bcc2e87244baf814df3f0ba9977648ffb02c10b9007baed2c5e4db39da2",
     url: "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0",
-    checkedAt: "2026-12-30T04:21:55.627Z",
+    checkedAt: "2027-01-01T05:03:16.506Z",
   },
   {
     sectionId: "dk-fladsaa-svoemmehal",
@@ -3084,4 +3093,39 @@ export const danishVisitorReviews = [
   {"sectionId":"dk-bavnehoej","website":"https://svoemkbh.kk.dk/swimming-facilities/open-air-pools/bavnehoej","destination":["Bavnehøj Friluftsbad","Københavns Kommune","101","Bavnehøj Friluftsbad","Enghavevej 90, 2450 København SV","outdoor",false],"url":"https://svoemkbh.kk.dk/swimming-facilities/open-air-pools/bavnehoej","checkedAt":"2027-01-01T04:25:05.809Z","digest":"4358ea3b1e777906188d7864f035c998b0dba43760ece0219386eb95b09d45b0","amenities":{"relaxArea":"Solterrasse Græsareal"},"amenityGuidance":{"relaxArea":"Kommunen angiver særskilt solterrasse på friluftsbadet; det er et udendørs solområde, ikke en indendørs wellnesslounge. Friluftsbadet er sæsonlukket frem til sommeren 2027."}},
   {"sectionId":"dk-sportspark-blaavandshuk","website":"https://sportspark.dk/svoemmehal-badeland/","destination":["Sportspark Blåvandshuk","","573","Sportspark Blåvandshuk","Strandvejen 2, 6840 Oksbøl","indoor",false],"url":"https://www.bskswim.dk/","checkedAt":"2027-01-01T04:29:14.134Z","digest":"89e1da74461ef42dc88a0cd63d08164a380a09b87a0b93bbd26340b1fa409352","bskSeasonPoster":true,"courseValidTo":"2027-03-31","until":"2027-03-31T22:00:00Z","amenities":{"babysim":"SÆSON Forår 2027 BLÅVANDSHUK SVØMMEKLUB; Babysvømning Torsdag 9:00-10:00 Lørdag 10.00-12.00 Kun i lige uger Lavt bassin"},"amenityGuidance":{"babysim":"Blåvandshuk Svømmeklub (BSK) annoncerer babysvømning i det lave bassin i forårssæsonen 2027: torsdag 9–10 og lørdag i lige uger 10–12. Klubhold med særskilt tilmelding; uge 7 har klubben særligt ferieprogram. Kontrollér plads og aktuelle tider hos klubben. Ikke offentlig drop-in eller adgang til det renoverede badeland."},"visitLinkTitle":"Blåvandshuk Svømmeklub – forårsprogram og babytider","visitProof":"YDERLIGERE INFO OG TILMELDING: WWW.BSKSWIM.DK"},
   // End Denmark Jan 1 eleventh cohort.
+  // Denmark Jan 1 twelfth cohort: venue-specific cafe witnesses.
+  {"sectionId":"dk-dragoer-svoemmehal","website":"https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal","destination":["Dragør Svømmehal","","155","Dragør Svømmehal","Halvejen 3, 2791 Dragør","indoor",false],"url":"https://www.dragoer.dk/nyheder/2025/ny-forpagter-klar-til-hollaenderhallens-koekken-og-cafe","checkedAt":"2027-01-01T05:11:20.593Z","dragoerCafe":true,"digest":"444f4752409f1205d8d7b4a53d915702aebc53c3ee206a72decba8470d1dba23","amenities":{"cafe":"der fremover står for mad og drikke i både Hollænderhallen og Dragør Svømmehal."},"amenityGuidance":{"cafe":"Caféen i Hollænderhallen drives af Pizzeria Estadio og er ifølge Dragør Kommune også beregnet til svømmehallens gæster. Spis efter svømmeturen; mad og drikke betales særskilt. Se restaurantens aktuelle åbningstid."}},
+  {"sectionId":"dk-frederiksberg-svoemmehal-kurbad","facilityId":"dk-frederiksberg-svoemmehal","website":"https://frederiksbergbadene.frederiksberg.dk/wellness-og-saunagus-2","destination":["Frederiksberg Svømmehal","Frederiksberg Badene","147","Frederiksberg Kurbad","Helgesvej 29, 2000 Frederiksberg","indoor",false],"url":"https://frederiksbergbadene.frederiksberg.dk/frederiksberg-svoemmehal/cafe-vilhelm","checkedAt":"2027-01-01T04:50:08.834Z","digest":"33709e42a237f8d168bd31e6c6f49d11c69689cebc5185721a24796b01a1d10d","amenities":{"cafe":"Café Vilhelm tilbyder en afslappet atmosfære med en fremragende udsigt over svømmehallens 25 meter-bassin. Adgangen til caféen er separat fra selve svømmehallen."},"amenityGuidance":{"cafe":"Café Vilhelm ligger på 1. sal i Frederiksberg Svømmehal, samme bygning som kurbadet, med særskilt adgang. Den er ikke inde i kurbadet; mad og drikke købes separat. Se caféens egne åbningstider."}},
+  {"sectionId":"dk-vestbad","website":"https://vestbad.dk/newlook/","destination":["Vestbad","Vestbad","153","Vestbad","Nykær 26, 2605 Brøndby","indoor",false],"url":"https://www.findsmiley.dk/app/575609","checkedAt":"2027-01-01T04:52:58.722Z","digest":"48e48d24cf1b3f826b16212dc15a42e02db0a6f8f38dd470de00f5abede9c624","foodCafeRegistration":true,"amenities":{"cafe":"Fødevarestyrelsens aktuelle register: Cafe Vestbad, Nykær 26, 2605 Brøndby; Restauranter, kantiner, takeaway, værtshuse m.fl.; seneste registrerede kontrol 26-08-2024."},"amenityGuidance":{"cafe":"Fødevarestyrelsen har Cafe Vestbad registreret på svømmehallens adresse. Registreringen dokumenterer en særskilt café, men ikke dagens åbningstider; spørg Vestbad før besøget."}},
+  {"sectionId":"dk-oestervraa-svoemmehal","website":"https://www.oikc.dk/","destination":["Østervrå Svømmehal","","813","Østervrå Svømmehal","Bredgade 6, 9750 Østervrå","indoor",false],"url":"https://www.findsmiley.dk/app/645374","checkedAt":"2027-01-01T04:52:59.247Z","digest":"4961a8cf9d88ac10fbeaf3d3671b90b58d01c312770acc3b7af87ad40910f9a6","foodCafeRegistration":true,"amenities":{"cafe":"Fødevarestyrelsen og Frederikshavn Kommunes aktuelle bevillingsliste: Østervrå hallens Cafeteria / Østervrå Idrætsforening Cafeteria, Bredgade 6, 9750 Østervrå."},"amenityGuidance":{"cafe":"Det navngivne cafeteria i idræts- og kulturcenteret er registreret hos Fødevarestyrelsen og kommunen. Åbningstider og tilbud til almindelige badegæster fremgår ikke; spørg centeret."}},
+  {"sectionId":"dk-taastrup-svoemmehal","website":"https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider","destination":["Taastrup Svømmehal","Høje-Taastrup Kommune","169","Taastrup Svømmehal","Parkvej 78, 2630 Taastrup","indoor",false],"url":"https://www.findsmiley.dk/app/714803","checkedAt":"2027-01-01T04:52:59.862Z","digest":"aeb09d1095d4f1a9d20b5914844ace1166d8a8660fafcb6e150d5649d33fb2f6","foodCafeRegistration":true,"amenities":{"cafe":"Fødevarestyrelsen: Taastrup Svømmehal, Parkvej 78; restaurationsbranche, seneste kontrol 09-01-2026. Swim Team Taastrup henviser til svømmehallens Cafe og dens personale."},"amenityGuidance":{"cafe":"Swim Team Taastrup henviser til svømmehallens bemandede café; fødevarevirksomheden er registreret hos Fødevarestyrelsen på Parkvej 78. Køb og åbningstider afhænger af caféen."}},
+  {
+    sectionId:"dk-slangerup-svoemmehal",website:"https://idraet.frederikssund.dk/Svoemmehaller/Aabningstider",
+    destination:["Slangerup Svømmehal","Frederikssund Idrætsanlæg","250","Slangerup Svømmehal","Idrætsvej 5, 3550 Slangerup","indoor",false],
+    url:"https://a6slangerupsvommeklub.dk/babysvoemmer",checkedAt:"2027-01-01T05:06:47.134Z",
+    digest:"c4012aac61d8f0de6b4cce0b550650fe0823eefaa420f2120dc29ca72f8e56eb",
+    amenities:{babysim:"Flex-hold (Slangerup Svømmehal): Alle vores babyhold i Slangerup er flex-hold."},
+    amenityGuidance:{babysim:"A6 Slangerup Svømmeklub har særskilt tilmeldte baby-flexhold i Slangerup Svømmehal, normalt fra ca. 5–6 uger til 2,5 år. Kontingent dækker ét barn og én forælder én gang ugentligt. Særlige tætsluttende badebukser kræves. Tjek klubben for aktuelle pladser og holdtider. Kæret i Frederikssund er et andet bassin."},
+    visitProof:"Flex-hold (Slangerup Svømmehal): Alle vores babyhold i Slangerup er flex-hold.",visitLinkTitle:"A6 Slangerup – babysvømning i Slangerup Svømmehal",
+  },
+  {
+    sectionId:"dk-brolokke",website:"https://brolokke.dk/ophold/dagsspa/",
+    destination:["Broløkke Spa & Wellness","Broløkke Herregård","482","Broløkke Spa & Wellness","Hedevejen 33, 5932 Humble","indoor",false],
+    url:"https://brolokke.dk/tilbud/onsdagsyoga-og-spa/",checkedAt:"2027-01-01T05:09:14.096Z",
+    digest:"d2f52e82ca7e9cbd839becf9b121ba23b66c14afdd870da080f9e3be006776a2",
+    amenities:{classes:"Hver onsdag fra kl. 17.00–18.00 Efter yoga har du adgang til spaen frem til kl. 19.00."},
+    amenityGuidance:{classes:"Broløkke tilbyder en særskilt yoga- og spapakke om onsdagen med yoga kl. 17–18 og spa indtil kl. 19. Prisen er 250 kr. pr. gang; book via hotellets tilbudsside. Dette er yoga på land, ikke vandgymnastik eller inkluderet i almindelig spaentré."},
+    visitProof:"Hver onsdag fra kl. 17.00–18.00 Efter yoga har du adgang til spaen frem til kl. 19.00.",visitLinkTitle:"Broløkke – onsdagsyoga med spa",
+  },
+  {
+    sectionId:"dk-fjordgaarden",website:"https://hotelfjordgaarden.dk/da/spa/dagspa",
+    destination:["Fjordgaarden Kurbad","Fjordgaarden","760","Fjordgaarden Kurbad",null,"mixed",false],
+    url:"https://hotelfjordgaarden.dk/da/events/soendagsro",checkedAt:"2027-01-01T05:09:14.066Z",
+    digest:"f58cbbc96ca690b77f55d017591df5c3f6e8de6f11367fa89f96df1643edae5d",
+    courseValidTo:"2027-01-17",until:"2027-01-17T23:00:00Z",
+    amenities:{classes:"Dagen starter med en harmonisk yogasession med instruktør Freja Corell"},
+    amenityGuidance:{classes:"Fjordgaardens næste SøndagsRO-arrangement annonceres til søndag 17. januar 2027: to timers yoga fra kl. 10, frokost, saunagus og kurbad indtil kl. 17. Særskilt booking; yoga på land, ikke almindelig vandgymnastik eller en daglig klasse."},
+    visitProof:"NÆSTE SØNDAGSRO: Søndag d. 17. januar 2027",visitLinkTitle:"Fjordgaarden – SøndagsRO 17. januar med yoga og kurbad",
+  },
+  // End Denmark Jan 1 twelfth cohort.
 ];

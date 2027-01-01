@@ -6,6 +6,15 @@ import {icelandLateOperatorFacts} from "./iceland-late-operator-facts.mjs";
 // Dated, section-specific observations. The recurring check requires the same
 // operator, venue and complete visible article before updating its date.
 export const icelandOperatorAmenities = [
+  // The operator's newly published 2027 rate card explicitly excludes under-2s.
+  // Its channel-specific rates differ from the general day-visit page, so
+  // this rule makes no general public tariff or new opening-period claim.
+  {sectionId:"is-highland-baths",destination:["Highland Baths í Kerlingarfjöllum","Highland Base","8710","Highland Baths í Kerlingarfjöllum","Ásgarður, Kerlingarfjöll","outdoor",false],
+    website:"https://highlandbase.is/highland-baths",url:"https://www.datocms-assets.com/213834/1797518204-ratecard-hb-baths_2027-1226.pdf",
+    checkedAt:"2027-01-01T04:57:40.420Z",digest:"6392ecb1bb0c8e0d8532d80bfe4c12dba9079b340a9d3ed44b4f12b1177c1d05",pdfPage:1,until:"2028-01-01T00:00:00Z",agePolicyValidTo:"2027-12-31",
+    amenities:{babysim:"Children must be at least 2 years old"},absent:["babysim"],
+    amenityGuidance:{babysim:"Í verðskrá Highland Baths 2027 er lágmarksaldur 2 ár. Ungbarnasund er því ekki í boði; þetta staðfestir hvorki vetraraðgang né almennt gjald."},
+    visitLinkTitle:"Highland Baths – aldursmörk í verðskrá 2027",visitProof:"Children must be at least 2 years old"},
   {sectionId:"is-hilton-reykjavik-spa",destination:hiltonCurrentPin,url:hiltonCurrentUrl,checkedAt:hiltonTransitionAt,digest:hiltonCurrentDigest,
     amenities:hiltonCurrentAmenityProofs,absent:["babysim"]},
   // Ninth cohort: distinct outdoor sauna, not the existing indoor steam room.

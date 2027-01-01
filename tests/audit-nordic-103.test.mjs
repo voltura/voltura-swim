@@ -489,6 +489,32 @@ for (const catalogue of [denmark, norway, iceland]) {
           assert.deepEqual(section,retained,id);
           continue;
         }
+        if(rule.heidarborgPhysicalGeometry||rule.fjorubodinTemperature){
+          // Independent exact physical observations can only fill the
+          // previously attributed basin inventory, not arbitrary synthetic geometry.
+          const source={url:rule.url,checkedAt:rule.checkedAt};
+          const previous=rule.heidarborgPhysicalGeometry
+            ? {url:"https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-heidarborg",checkedAt:"2026-12-10T21:30:00.000Z"}
+            : {url:"https://www.fjorubodin.is/hauganes-beach",checkedAt:"2026-12-10T21:30:00.000Z"};
+          section.sources.poolMeasurements=structuredClone(previous);
+          section.pools=rule.heidarborgPhysicalGeometry?[{name:"Innisundlaug",kind:"lap"}]:[];
+          delete section.poolCount;
+          const initial=structuredClone(section);
+          assert.equal(recordNordicPoolReview(section,rule,{...source,checkedAt:new Date(Date.parse(rule.checkedAt)-1).toISOString()}),false,id);
+          assert.deepEqual(section,initial,id);
+          assert.equal(recordNordicPoolReview(section,rule,source),true,id);
+          if(rule.heidarborgPhysicalGeometry){
+            assert.deepEqual(section.pools,[{...initial.pools[0],length:12.5}],id);
+            assert.deepEqual(section.sources.poolMeasurements,source,id);
+          }else{
+            assert.deepEqual(section.pools,[{name:rule.pools[0].name,kind:"leisure",temperature:[38,40],temperatureSource:source}],id);
+            assert.deepEqual(section.sources.poolMeasurements,previous,id);
+          }
+          const retained=structuredClone(section);
+          assert.equal(recordNordicPoolReview(section,rule,source),false,id);
+          assert.deepEqual(section,retained,id);
+          continue;
+        }
         section.pools = (rule.inventory ?? []).map(name => ({ name }));
         const existing = rule.pools.filter(p => !p.add);
         for (const observation of existing) {

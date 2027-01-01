@@ -2,6 +2,13 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 
 // Individual basin details as shown on the operator page at the listed review date.
 export const danishPoolReviews = [
+  {
+    sectionId:"dk-sakskoebing-svoemmehal",website:"https://saxsport.dk/svoemmehallens-aabningstider/",
+    destination:["Sakskøbing Svømmehal","Sakskøbing Sportcenter","376","Sakskøbing Svømmehal","P Hansens Vej 15, 4990 Sakskøbing","indoor",false],
+    url:"https://saxsport.dk/mikrosvoemning/",checkedAt:"2027-01-01T04:54:51.338Z",
+    digest:"2e8991443d9d56a12a2721b3e51e94df8e3cd8f136d990a8f7033bc1b7b16bf4",
+    pools:[{name:"Vinkelbassin",length:25,temperature:[28,28],proof:"Svømning og leg for de 2-5 årige med forældre 28 grader dejligt vand"}],
+  },
   {"sectionId":"dk-skodsborg","website":"https://skodsborg.dk/spaoplevelser-spa-day/","destination":["Kurhotel Skodsborg Spa","Kurhotel Skodsborg","230","Kurhotel Skodsborg Spa","Skodsborg Strandvej 139, 2942 Skodsborg","mixed",false],"url":"https://skodsborg.dk/spa/","checkedAt":"2027-01-01T01:41:47.869Z","digest":"4f89c634f359268a7bb30da1a22a7fd0dc2883a7ba474a8d5582d00b180654a8","inventory":[],"pools":[{"name":"Svømmebassin","kind":"leisure","add":true,"measuredLength":21,"proof":"21 meter svømmebassin"}]},
   {"sectionId":"dk-herlufmagle-friluftsbad","website":"https://www.herlufmaglehallen.dk/svoemmebad/","destination":["Herlufmagle Friluftsbad","Herlufmagle-Hallen","370","Herlufmagle Friluftsbad",null,"outdoor",false],"url":"https://naestvedung.nu/index.php?open=5289","checkedAt":"2027-01-01T01:42:13.820Z","digest":"28b16be0cd8eca215681fea1b3619ff5d1b69723749eceba6d8edf28d2fdcc30","geometryPrior":[{"name":"Konkurrencebassin","kind":"lap"},{"name":"Springbassin","kind":"diving"},{"name":"Børnebassin","kind":"teaching"},{"name":"Soppebassin","kind":"leisure"}],"pools":[{"name":"Konkurrencebassin","kind":"lap","measuredLength":25,"proof":"stor 25 meter bassin med svømmebaner"},{"name":"Springbassin","kind":"diving"},{"name":"Børnebassin","kind":"teaching","depthMaximum":0.8,"proof":"børnebassin med vanddybde 0,80 m"},{"name":"Soppebassin","kind":"leisure"}]},
   {"sectionId":"dk-friluftsbadet-badesoeen","website":"https://xn--badesen-u1a.albertslund.dk/","destination":["Friluftsbadet Badesøen","Albertslund Kommune","165","Friluftsbadet Badesøen","Skallerne 14, 2620 Albertslund","outdoor",false],"url":"https://xn--badesen-u1a.albertslund.dk/faq","checkedAt":"2027-01-01T01:42:13.782Z","digest":"ff4e19905bd6f54fbb7b9223510058984cc46363afefc6f6dbfcf244351d6adc","inventory":[],"unmeasuredPrior":[{"name":"Svømmebassin"},{"name":"Børnebassin"},{"name":"Rutsjebanebassin"}],"pools":[{"name":"Svømmebassin","add":true,"swimLength":50,"depth":[0.4,3.8],"temperatureMinimum":24,"proof":"Svømmebassin √ 1 med diameter 60 m Vanddybder i bassin √ 40, 80 og 380 cm 50 m baner √ Op til 6 stk.","temperatureProof":"Vandtemperatur √ Min. 24 grader, ofte højere i varme perioder"},{"name":"Børnebassin","add":true},{"name":"Rutsjebanebassin","add":true}]},
@@ -499,10 +506,10 @@ export const danishPoolReviews = [
   {
     sectionId: "dk-fladsaa-svoemmehal",
     url: "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0",
-    checkedAt: "2026-12-30T04:21:55.627Z",
+    checkedAt: "2027-01-01T05:03:16.506Z",
     inventory: ["25 m bassin"],
     destination: ["Fladså Svømmehal","Fladsåhallen","370","Fladså Svømmehal","Mogenstrup Parkvej 10, 4700 Næstved","indoor",false],
-    digest: "9bd7f8c2ba8db9a001e2e40cb8d2037e09f8f10b1eb13eaf7930c4f6fa145f45",
+    digest: "b6375bcc2e87244baf814df3f0ba9977648ffb02c10b9007baed2c5e4db39da2",
     pools: [
       { name: "25 m bassin", kind: "lap", length: 25, temperature: [27.5,27.5], proof: "Svømmehallens store bassin med en længde på 25 m og 27,5 grader varmt vand" },
       { name: "Lille bassin", kind: "leisure", add: true, temperatureApproximate: 33, proof: "Svømmehallens lille bassin 0,7 m dybt og ca. 33 grader varmt vand." },

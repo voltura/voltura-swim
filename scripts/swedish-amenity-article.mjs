@@ -32,6 +32,21 @@ export function swedishAmenityArticle(html, url) {
     titles.last().remove();
     return nordicPageFingerprint($.html(), url);
   }
+  if (url === "https://yogaskolan.org/karlstad/varterminens-kursstarter-2027/") {
+    const $ = load(html);
+    // This exact page emits two matching canonicals and may place its
+    // metadata in the body when the HTML parser repairs the document.
+    const links = $('link[rel~="canonical" i]');
+    const titles = $("title");
+    if (links.length !== 2 || links.toArray().some(node => $(node).attr("href") !== url) ||
+        titles.length !== 1 || titles.text() !== "Vårterminens kursstarter! | Yogaskolan i Karlstad" ||
+        $("h1").length !== 1 || $("h1").text().trim() !== "Vårterminens kursstarter!") {
+      throw new Error("Unverified Yogaskolan duplicate-canonical spring programme");
+    }
+    links.last().remove();
+    $("head").append(titles, links.first());
+    return nordicPageFingerprint($.html(), url);
+  }
   if (url !== "https://hotelfratelli.se/faq/") return nordicPageFingerprint(html, url);
   // This operator prints its own title twice. A different or competing
   // document identity is still an error, even when the age rules survive.

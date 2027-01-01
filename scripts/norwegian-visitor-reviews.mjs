@@ -1,7 +1,40 @@
+import {bagnGymUrl,bagnClassesUrl,bagnGymProof,bagnClassesProof} from "./norwegian-sor-aurdal-visitor-source.mjs";
 import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // The operator's January–April 2027 calendar names guided Hatha Yoga
+  // specifically in the spa. May has no yoga listing; never extend the
+  // published term to the independently accessed Bøseter pool and gym.
+  {sectionId:"no-norefjell-velvaere-spa",website:"https://www.norefjellskiogspa.no/apningstider/",
+    destination:["Norefjell Velvære Spa","Norefjell Ski & Spa","3318","Norefjell Velvære Spa","Bøseterveien 155, 3536 Noresund","indoor",true],
+    url:"https://www.norefjellskiogspa.no/eventkalender/",checkedAt:"2027-01-01T05:09:04.278Z",
+    digest:"a95cf163e8eb8cbf632a292830115faec15cbb235b4cdefb39b51c56736102da",
+    courseValidTo:"2027-04-30",until:"2027-04-30T22:00:00Z",
+    amenities:{classes:"2027 JANUAR Lørdager Hatha Yoga i spa hver lørdag morgen kl 7 – Book her"},
+    amenityGuidance:{classes:"Operatørens kalender for januar–april 2027 oppgir guidet Hatha Yoga på lørdager i Velvære Spa. Egen bestilling; avklar ledig plass og adgangsvilkår. Tilbudet gjelder ikke Bøseter Bad & Trening."}},
+  // Bagn IL runs a membership gym with regular reservable training
+  // times in Sør-Aurdalshallen; not just a private room rental.
+  {sectionId:"no-sor-aurdal-folkebad",website:"https://www.sor-aurdal.kommune.no/tjenester/kultur-idrett-og-fritid/sor-aurdal-folkebad-svommehallen/",
+    destination:["Sør-Aurdal folkebad","Bagn Røde Kors","3449","Sør-Aurdal folkebad","Tingvollbakkin 15, Bagn","indoor",false],
+    url:bagnGymUrl,checkedAt:"2027-01-01T05:07:22.705Z",digest:"2fb09d06bb1ef2a0178c4b3009f658b8b74fc7f9578f9e01a4064d006dae351a",
+    amenities:{gym:bagnGymProof},
+    amenityGuidance:{gym:"Bagn IL driver eget treningsrom med frivekter, apparater og tredemøller i Sør-Aurdalshallen, inngang D ved Fossvangbakkin 15. Eget årsmedlemskap og forhåndsreservasjon kreves; ingen drop-in eller adgang på vanlig badebillett."}},
+  // The municipal health service's named public accordion contains its
+  // standing water-exercise group in the exact same swimming hall.
+  {sectionId:"no-sor-aurdal-folkebad",website:"https://www.sor-aurdal.kommune.no/tjenester/kultur-idrett-og-fritid/sor-aurdal-folkebad-svommehallen/",
+    destination:["Sør-Aurdal folkebad","Bagn Røde Kors","3449","Sør-Aurdal folkebad","Tingvollbakkin 15, Bagn","indoor",false],
+    url:bagnClassesUrl,checkedAt:"2027-01-01T05:07:23.074Z",digest:"33a986aaa302bfb78910f432cb412e535a20ba0778364a4c283810f2e21c702e",
+    amenities:{classes:bagnClassesProof},
+    amenityGuidance:{classes:"Frisklivssentralen i Sør-Aurdal tilbyr organisert bassengtrening for personer som er trygge og selvstendige i vann i svømmehallen i Sør-Aurdalshallen, inngang Dalagata. Avklar aktuell treningstid, deltakelse og påmelding med Frisklivssentralen; dette er ikke del av vanlig badebillett."}},
+  // The exact hotel bath/gym unit offers recurring group sessions, with
+  // explicit hotel-guest and club-member booking and capacity terms.
+  {sectionId:"no-vestkantbadet",website:"https://www.sommerrohouse.com/vestkantbadet/bath-wellness/",
+    destination:["Vestkantbadet","Sommerro","0301","Vestkantbadet","Sommerrogata 1, 0255 Oslo","indoor",false],
+    url:"https://www.sommerrohouse.com/vestkantbadet/gruppetimer/",checkedAt:"2027-01-01T05:05:35.562Z",
+    digest:"213f9e71bdcab11aeb0e34d4c7d39b67faf6db9ece1c6f1044759a2d494db73f",
+    amenities:{classes:"Hotellgjester og medlemmer av Vestkantbadet er hjertelig velkomne til å teste våre gruppetimer."},
+    amenityGuidance:{classes:"Vestkantbadet Gym tilbyr egne gruppetimer for hotellgjester og medlemmer av Vestkantbadet. Påmelding hos operatøren eller drop-in hvis plass; dette er ikke et garantert tilbud med ordinær badebillett."}},
   // The gym operator names the exact culture house and its equipped
   // strength room; the bath operates in the same Tysværtunet complex.
   {sectionId:"no-tysvaertunet-badeanlegg",website:"https://www.tysvertunet.kulturhus.no/bad",

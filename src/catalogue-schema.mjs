@@ -129,7 +129,8 @@ export function isCatalogue(data, minimumFacilities = 1) {
         && optional(pool.depthMaximum, value => length(value) && pool.depth === undefined && pool.depthApproximate === undefined)
         && optional(pool.depthApproximate, value => length(value) && pool.depth === undefined)
         && optional(pool.quantity, value => count(value) && value > 0) && optional(pool.lanes, count)
-        && optional(pool.temperatureApproximate, waterTemperature)
+        // An explicitly near-freezing cold plunge may be approximately 0°C.
+        && optional(pool.temperatureApproximate, measuredTemperature)
         && optional(pool.temperatureRangeApproximate, range => Array.isArray(range) && range.length === 2
           && waterTemperature(range[0]) && waterTemperature(range[1]) && range[0] < range[1]
           && pool.temperature === undefined && pool.temperatureApproximate === undefined && pool.temperatureMinimum === undefined)

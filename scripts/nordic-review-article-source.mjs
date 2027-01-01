@@ -1,3 +1,4 @@
+import {bagnGymUrl,bagnClassesUrl,sorAurdalVisitorFingerprint} from "./norwegian-sor-aurdal-visitor-source.mjs";
 import {holmestrandTourismUrl,holmestrandTourismFingerprint} from "./norwegian-visitvestfold-pool-source.mjs";
 import { aeroeHolidayAdmissionFingerprint,aeroeHolidayAdmissionUrl } from "./danish-aeroe-holiday-admission.mjs";
 import { hellandPriceUrl, hellandPriceFingerprint } from "./norwegian-helland-price.mjs";
@@ -186,6 +187,7 @@ function kjolnesTourismFingerprint(html,url){
 }
 
 export function reviewedArticleFingerprint(html, url) {
+  if(url===bagnGymUrl||url===bagnClassesUrl)return sorAurdalVisitorFingerprint(html,url);
   if(url===holmestrandTourismUrl)return holmestrandTourismFingerprint(html,url);
   if (url === aeroeHolidayAdmissionUrl) return aeroeHolidayAdmissionFingerprint(html,url);
   if (url === brammingFitnessUrl) return brammingFitnessArticle(html, url);

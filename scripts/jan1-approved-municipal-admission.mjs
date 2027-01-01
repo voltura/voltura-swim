@@ -86,6 +86,14 @@ const gavleValboSummer={
   corroboration:"https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/valkommen-till-valbobadets-utomhusbad/",
 };
 const owned = new Map([
+  // Mora KF §170, 15 Dec 2026, p11 adopted the four single-entry
+  // rows effective 1 Jan 2027, expressly replacing the 2016 tariff.
+  ["mora-simhall",{
+    url:"https://morakommun.se/download/18.1c1dd8c01a271dfbe986345c/1797780004176/2026-12-15.pdf#page=11",scope:"Mora Simhall, engångsentré",
+    docs:[["https://morakommun.se/download/18.1c1dd8c01a271dfbe986345c/1797780004176/2026-12-15.pdf","3acbe5d96a4a077d5f7cc60c51fc49ca3866dd8c1227f1909d540dc09804bf23"]],
+    prices:["Barn 0–5 år – gratis","Barn/ungdom 6–19 år – 40 kr","Pensionär – 40 kr","Vuxen från 20 år – 60 kr"],
+    terms:["Beslutad entrétaxa från 1 januari 2027; tidigare taxa från 2016 upphör att gälla. Grupper om minst 10 personer får 5 kr rabatt/person."],
+  }],
   ["valbobadet-utomhus",gavleValboSummer],
   ["flobybadet",falkopingOutdoorCommon],["stenstorpsbadet",falkopingOutdoorCommon],
   ["odenbadet-utebad",{

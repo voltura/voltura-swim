@@ -27,6 +27,9 @@ export const adultEducationSwimReviews = [
     market:"fi",facilityId:"fi-ilmajoen-uimahalli",sectionId:"fi-ilmajoen-uimahalli",key:"babysim",
     destination:["Ilmajoen uimahalli","Ilmajoki","145","Ilmajoen uimahalli","Urheilutie 2, 60800 ILMAJOKI","indoor",false],
     website:"https://api.lipas.fi/v1/sports-places/506025",
+    // Municipality's exact Pore page in the reviewed seed; the collection
+    // currently identifies the same facility through its LIPAS listing.
+    alternateWebsite:"https://ilmajoki.fi/harrasta-ja-viihdy/liikunta/virkistysuimala-pore/",
     url:adultEducationCourseUrl("ilmajoki.opistopalvelut.fi-6232"),
     checkedAt:"2027-01-01T00:48:59.990Z",validTo:"2027-04-22",
     digest:"cf66ebc9c4fe51de528766f1e7052c89599e7fac812646beebc06d69c347682e",
@@ -38,11 +41,24 @@ export const adultEducationSwimReviews = [
     market:"fi",facilityId:"fi-taivalkosken-uimahalli",sectionId:"fi-taivalkosken-uimahalli",key:"classes",
     destination:["Taivalkosken uimahalli","Taivalkoski","832","Taivalkosken uimahalli","Taivalvaarantie 2, 93400 Taivalkoski","indoor",false],
     website:"https://tieraresort.fi/uimahalli/",
+    // Tiera Resort's venue and municipality's published adult education
+    // programme share the exact address; the seed names the new operator.
+    alternateWebsite:"https://tieraresort.fi/uimahalli/",alternateOperator:"Tiera Resort",
     url:adultEducationCourseUrl("taivalkoski.opistopalvelut.fi-4264"),
     checkedAt:"2027-01-01T00:51:07.776Z",validTo:"2027-04-20",
     digest:"48a41bd13b923630bc323897f54119b1eba9fcf6b0e456187c87835794e4ee72",
     proof:"Vesijumppa I (1 op) Uimahalli Taivalvaarantie 2 Taivalkoski 93400 2026-09-08 2027-04-20 2026-2027 2026-08-01 2027-07-31 Syyslukukausi 2026-09-08 2026-11-17 Kevätlukukausi 2027-01-19 2027-04-20 2 17:00 17:45",
     guidance:"Taivalkosken kansalaisopiston ohjattu aikuisten vesijumppa I uimahallilla, myös aloittelijoille. Kevätkausi 19.1.–20.4.2027 tiistaisin klo 17–17.45. Tarkista tarkat päivät, vapaat paikat ja maksu opistolta. Ei yleisöuintiaika.",
+  },
+  {
+    market:"fi",facilityId:"fi-lapland-hotels-saagan-kylpyla",sectionId:"fi-lapland-hotels-saagan-kylpyla",key:"classes",
+    destination:["Lapland Hotels Saagan kylpylä","","273","Lapland Hotels Saagan kylpylä","Iso-Ylläksentie 42, 95980 Ylläsjärvi","indoor",false],
+    website:"https://www.laplandhotels.com/fi/hotellit-ja-kohteet/yllas/lapland-hotels-saaga/kylpyla",
+    url:adultEducationCourseUrl("kolari.opistopalvelut.fi-3458"),
+    checkedAt:"2027-01-01T04:45:10.410Z",validTo:"2027-04-20",
+    digest:"4204648da7c14658d10d7a0a0ff5d42f58d8ca542468c5ed5427f46cd4d516a2",
+    proof:"Allasjumppa, Saaga Ylläsjärvi, Saaga IsoYlläksentie 42 Ylläsjärvi 95980 2027-01-12 2027-04-20 2026-2027 2026-08-01 2027-07-31 Kevätlukukausi 2027-01-12 2027-04-20 2 18:30 19:30",
+    guidance:"Kolarin kansalaisopiston ohjattu allasjumppa Saagassa 12.1.–20.4.2027 tiistaisin klo 18.30–19.30, ei viikoilla 8–10. Kurssimaksun lisäksi allasmaksu. Tarkista ilmoittautuminen, tarkat päivät ja vapaat paikat opistolta. Ei kylpylän yleisöuintiaika.",
   },
   {
     market:"fi",facilityId:"fi-tesoman-uimahalli",sectionId:"fi-tesoman-uimahalli",key:"babysim",
