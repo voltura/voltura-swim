@@ -546,6 +546,30 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{hotTub:"Folkhälsans bokningsbara terapiavdelning i Allaktivitetshuset på Skeppargatan 11 har en terapibassäng på 6 × 13,5 meter och två bastur, ingen separat uppvärmd bubbelpool eller badtunna inom denna avdelning. Uppgiften avser inte eventuell integrerad vattenmassage, bassängens aktuella drift eller framtida nybyggnad."},
   },
 
+  // 128 Majvik completed 2025 separate spa department, current owner
+  // https://majvik.fi/kylpyla/ 2027-01-01 23:40:05.685Z
+  // SHA8208db78ae6b0198ae07ecc5c99d45bfb36deb649685d24573f973cad000cdc0.
+  // Independent installed works supplier / actual completed full pool hall
+  // https://www.laattapiste.fi/referenssit/Majvik-kokous--ja-kongressihotelli/
+  // 23:40:07.274Z SHA0cf677daa9dc9817adcd7979a55914911bb89d04457c7c528b9a573909650302
+  // all custom submerged structures and stairs, architect whole hall.
+  // Independent contemporary actual reopening reporter
+  // https://www.kirkkonummensanomat.fi/majvikin-kylpyla-ja-sporttibaari-skruuvi-avattu-6.175.80225.75f740ab44
+  // 23:40:07.900Z SHA63d3b5eb91af12ad57dfbf6e5c5df4c2cf3bd063e6cd34e835c0c35e873c67b4
+  // names exact three pools, distinct shoreline sauna and sportsbar.
+  // No inference about depths/jumping safety, current maintenance or
+  // other hotel/shoreline premises. Exact fixed platform only.
+  {
+    sectionId:"fi-majvik-pools-sauna",
+    destination:["Majvik Pools & Sauna","Majvik","257","Majvik Pools & Sauna","Majvikintie 1, 02440 Luoma","indoor",false],
+    website:"https://majvik.fi/en/spa/",url:"https://www.visitespoo.fi/tuotteet/majvikin-kylpyla",
+    checkedAt:"2027-01-01T23:40:08.292Z",digest:"ec47a082e7bb5da3e00a36196410e80d3640129a67d5387007a10dd094242f2a",
+    poolNames:["Uima-allas","Poreallas","Kylmäallas"],scopedPhysical118:true,validTo,until,
+    prior:{divingTower:undefined},absent:["divingTower"],
+    amenities:{divingTower:"suuren uima-altaan, kuplivan porealtaan ja virkistävän kylmäaltaan"},
+    amenityGuidance:{divingTower:"Majvikin vuonna 2025 uudistetussa kylpyläosastossa on uima-allas, poreallas ja kylmäallas; toteutuneen allasosaston rakennus- ja tilakuvauksissa ei ole erillistä kiinteää hyppytornia. Tieto koskee vain tätä kylpyläosastoa, ei rantasaunoja tai muita hotellin alueita, eikä se ole ohje hyppäämisen turvallisuudesta tai lupaus kylpylän aukiolosta."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import isCatalogueSeed from "../public/pilots/is/catalog.v1.json" with {type:"json"};
+import fiCatalogueSeed from "../public/pilots/fi/catalog.v1.json" with {type:"json"};
 import axCatalogueSeed from "../public/pilots/ax/catalog.v1.json" with {type:"json"};
 import {nordicScopedPhysical118Reviews as rules} from "../scripts/nordic-scoped-physical118.mjs";
 import {recordNordicVisitorFacts,applyNordicVisitorReview} from "../scripts/nordic-reviewed-visitor-facts.mjs";
@@ -9,12 +10,16 @@ import {collectionHealth} from "../scripts/collection-health.mjs";
 import {isCatalogue} from "../src/catalogue-schema.mjs";
 const historicalNow="2027-01-01T20:30:00Z";
 const market=r=>r.sectionId.split("-")[0];
-const catalogue=r=>market(r)==="is"?isCatalogueSeed:axCatalogueSeed;
-const seed=r=>{const f=structuredClone(catalogue(r).facilities.find(f=>f.id===(r.facilityId??r.sectionId)));if(r.facilityId)f.sections=f.sections.filter(s=>s.id===r.sectionId);return f;};
+const catalogue=r=>market(r)==="is"?isCatalogueSeed:market(r)==="fi"?fiCatalogueSeed:axCatalogueSeed;
+const seed=r=>{const f=structuredClone(catalogue(r).facilities.find(f=>f.id===(r.facilityId??r.sectionId)));if(r.facilityId)f.sections=f.sections.filter(s=>s.id===r.sectionId);
+  // Actual normal 124 merge removes source-less null placeholders. Exact
+  // Majvik actual124 shape has no divingTower key; retain strict real prior.
+  if(r.sectionId==="fi-majvik-pools-sauna"){assert.deepEqual(f.sections[0].amenities.divingTower,{available:null});delete f.sections[0].amenities.divingTower;}
+  return f;};
 const source=r=>({url:r.url,checkedAt:r.checkedAt});
 for(const r of rules){
   const keys=Object.keys(r.amenities),late=r.until;
-  const now=["is-sundlaugin-hlodum","is-sundlaugin-faskrudsfirdi","ax-lappo-gasthamn-hamnbastu","ax-grona-udden-strandbastu","ax-hotell-adlon","ax-hotell-savoy","ax-alands-idrottscenter","ax-folkhalsans-allaktivitetshus"].includes(r.sectionId)?"2027-01-02T02:30:00Z":["is-sundholl-isafjardar","is-sundlaugin-hofsosi","is-gvendarlaug","is-heydalur","is-hraunsnef-natturubod","is-grettislaug-reykjastrond","is-illugastadir"].includes(r.sectionId)?"2027-01-02T02:00:00Z":["is-sjalfsbjorg-sundlaug","is-landmannalaugar","is-laugarfell","is-pollurinn","is-sundlaugin-i-grimsey"].includes(r.sectionId)?"2027-01-02T01:00:00Z":r.sectionId==="ax-saunax"&&keys.length===1&&keys[0]==="cafe"?"2027-01-02T00:30:00Z":historicalNow;
+  const now=["is-sundlaugin-hlodum","is-sundlaugin-faskrudsfirdi","ax-lappo-gasthamn-hamnbastu","ax-grona-udden-strandbastu","ax-hotell-adlon","ax-hotell-savoy","ax-alands-idrottscenter","ax-folkhalsans-allaktivitetshus","fi-majvik-pools-sauna"].includes(r.sectionId)?"2027-01-02T02:30:00Z":["is-sundholl-isafjardar","is-sundlaugin-hofsosi","is-gvendarlaug","is-heydalur","is-hraunsnef-natturubod","is-grettislaug-reykjastrond","is-illugastadir"].includes(r.sectionId)?"2027-01-02T02:00:00Z":["is-sjalfsbjorg-sundlaug","is-landmannalaugar","is-laugarfell","is-pollurinn","is-sundlaugin-i-grimsey"].includes(r.sectionId)?"2027-01-02T01:00:00Z":r.sectionId==="ax-saunax"&&keys.length===1&&keys[0]==="cafe"?"2027-01-02T00:30:00Z":historicalNow;
   test(r.sectionId+" scoped physical "+keys.join(", "),async()=>{
     const f=seed(r),s=f.sections[0],before=structuredClone(s),cat={...catalogue(r),facilities:[f]};
     const pre=await collectionHealth(cat,new Date(now));
