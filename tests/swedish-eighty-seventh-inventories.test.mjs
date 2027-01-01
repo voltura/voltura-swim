@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { reviewedFilterArticles } from "../scripts/reviewed-filter-articles.mjs";
 import { swedishAmenityArticle } from "../scripts/swedish-amenity-article.mjs";
 import { swedishAmenityReviews } from "../scripts/swedish-amenity-reviews.mjs";
-const expected = [["grinda-kallvikens-bastu","relaxArea",true,"2027-05-31"],["hotell-lappland-sele-spa-club","babysim",false,"2027-03-31"]];
+const expected = [["hotell-lappland-sele-spa-club","gym",false,"2027-06-30"],["grinda-kallvikens-bastu","relaxArea",true,"2027-05-31"],["hotell-lappland-sele-spa-club","babysim",false,"2027-03-31"]];
 const read = async (_key, fn) => { try { return await fn(); } catch { return undefined; } };
 for (const [id,key,value,validTo] of expected) test(id+" exact reviewed current physical own facility scope preserves independent records and expires",async()=>{
  const review=swedishAmenityReviews.find(r=>r.sectionId===id&&r.key===key);
