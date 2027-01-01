@@ -1,0 +1,32 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import { norwegianVisitorReviews } from "../scripts/norwegian-visitor-reviews.mjs";
+import { applyNordicVisitorReview } from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import { nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
+import { collectionHealth } from "../scripts/collection-health.mjs";
+import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
+const at="2027-01-01T14:18:00Z",id="no-furuset-bad";
+const r=norwegianVisitorReviews.find(r=>r.sectionId===id&&r.amenities?.accessible);
+async function verify(c){
+ const f=c.facilities.find(f=>f.id===id),s=f.sections.find(s=>s.id===id),o={facility:f,section:s};
+ applyNordicVisitorReview("no",f,s,o,"2027-01-01T14:02:00Z");
+ const old=structuredClone(s),before=await collectionHealth(c,new Date(at));
+ assert.equal(s.amenities.accessible?.available??null,null);
+ assert.ok(nordicReviewedArticles("no",f,at,true).some(p=>p.rules.includes(r)));
+ assert.ok(applyNordicVisitorReview("no",f,s,o,at));
+ old.amenities.accessible={available:true,source:{url:r.url,checkedAt:r.checkedAt},guidance:r.amenityGuidance.accessible};
+ assert.deepEqual(s,old);
+ const after=await collectionHealth(c,new Date(at)),key=q=>q.section+"|"+q.field;
+ const beforeKeys=new Set(before.queue.map(key)),afterKeys=new Set(after.queue.map(key));
+ assert.deepEqual([...beforeKeys].filter(k=>!afterKeys.has(k)),[id+"|accessible"]);
+ assert.deepEqual([...afterKeys].filter(k=>!beforeKeys.has(k)),[]);
+ const p=before.registry.find(row=>row.section===id),q=after.registry.find(row=>row.section===id);
+ assert.equal(p.status,q.status);assert.deepEqual(p.sources.filter(s=>s.field==="venue"),q.sources.filter(s=>s.field==="venue"));
+ assert.match(s.amenities.accessible.guidance,/hverdager og lørdager/);
+ assert.match(s.amenities.accessible.guidance,/ingen garanti for tilgang ned i vannet/);
+ validateMarketCatalogue("no",c,true);
+}
+test("Furuset exact lower-level lift route only, with independent original fields preserved",()=>verify(structuredClone(catalogue)));
+if(process.env.VOLTURA_NORWAY_SNAPSHOT)test("Actual Furuset new building adaptation",()=>verify(JSON.parse(readFileSync(process.env.VOLTURA_NORWAY_SNAPSHOT,"utf8"))));

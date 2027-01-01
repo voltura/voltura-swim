@@ -58,12 +58,21 @@ const coolInventorySources = new Set(Object.values(relatedCoolInventories).map((
 // thermal/physical relationship is not fully verified. Its complete
 // basin inventory is independently useful and cannot set hotTub.
 const basinOnlyInventories = {
+  "fi-pieksamaen-uimahalli": ["https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/tilat/allasosasto/", [["Pääallas",25,27],["Allas 2",14,31],["Allas 3",8,31],["Allas 4",5,31],["Kylmävesiallas",1.35,8]]],
+  "fi-kylpyla-scandic-laajavuori": ["https://www.scandichotels.com/fi/hotellit/scandic-laajavuori/kylpyla", [["Panorama-allas",undefined,32],["Lasten allas",undefined,32],["Lämmin vesilaguuni",undefined,37],["Kylmäallas",undefined,7],["Kuntouintiallas",undefined,29],["Poreallas",undefined,34]], "2027-06-30", {measurements:{url:"https://www.scandichotels.com/en/hotels/scandic-laajavuori/spa",checkedAt:"2027-01-01T02:23:30.239Z"}}],
+  "fi-ilomantsin-uimahalli": ["https://www.suomi.fi/palvelut/palvelupiste/ilomantsin-uimahalli-ilomantsin-kunta/c3936276-0e1b-40b0-9f62-c433f35329ea", [["Pääallas",25,27],["Allas 2",6,27],["Allas 3",5,32],["Kahluuallas",undefined,32],["Poreallas",2,32]], "2027-06-30", {measurements:{url:"https://www.suomi.fi/palvelut/palvelupiste/ilomantsin-uimahalli-ilomantsin-kunta/c3936276-0e1b-40b0-9f62-c433f35329ea",checkedAt:"2026-12-12T09:30:00.000Z"}}],
   "fi-haukiputaan-uimahalli-vesi-jatuli": ["https://www.ouka.fi/uimahallit/uimahalli-vesi-jatuli", [["Pääallas",25,27],["Allas 2",17,30],["Allas 3",12,28],["Allas 4",6,33],["Kylmävesiallas",undefined,[6,14]]]],
   "fi-toolon-uimahalli": ["https://www.urheiluhallit.fi/hallit/toolo/", [["Pääallas",25,28],["Allas 2",8,30.5],["Allas 3",8,30.5],["Allas 4",6,30.5],["Kahluuallas",3,30],["Kylmävesiallas",2,[6,8]]], "2027-06-30", {count:6,measurements:{url:"https://www.urheiluhallit.fi/hallit/toolo/",checkedAt:"2026-12-10T23:10:00.000Z"}}],
   "fi-urheiluhallit-kallio": ["https://www.urheiluhallit.fi/hallit/kallio/", [["Pääallas",25,27],["Allas 2",12,30],["Vesihieronta-allas",undefined,30],["Kylmävesiallas",undefined,[6,8]]], "2027-06-30", {count:4,measurements:{url:"https://www.urheiluhallit.fi/hallit/kallio/",checkedAt:"2026-12-10T23:10:00.000Z"}}],
   "fi-haapaveden-uimahalli": ["https://www.suomi.fi/palvelut/palvelupiste/haapaveden-uimahalli-haapaveden-kaupunki/595050ae-0a06-474f-ad40-1207ec61b897", [["Pääallas",25,27],["Allas 2",8,27],["Allas 3",7,28],["Kylmäallas",1.8,10]]],
 };
 const coolInventoryAdditions = {
+  "fi-pieksamaen-uimahalli": [{name:"Kylmävesiallas",kind:"leisure",length:1.35,width:1.35,depth:[1.3,1.3],temperature:[8,8],temperatureSource:{url:"https://api.lipas.fi/v2/sports-sites/505989",checkedAt:"2027-01-01T13:51:43.129Z"},note:"Tarkista kylmävesialtaan käyttö uimahallista."}],
+  "fi-kylpyla-scandic-laajavuori": [{name:"Poreallas",kind:"leisure",temperature:[34,34]}],
+  "fi-ilomantsin-uimahalli": [
+    {name:"Kahluuallas",kind:"leisure",depth:[0.2,0.3],temperature:[32,32],temperatureSource:{url:"https://api.lipas.fi/v2/sports-sites/505817",checkedAt:"2027-01-01T13:36:31.835Z"}},
+    {name:"Poreallas",kind:"leisure",length:2,width:2,depth:[0.7,0.7],temperature:[32,32],temperatureSource:{url:"https://api.lipas.fi/v2/sports-sites/505817",checkedAt:"2027-01-01T13:36:31.835Z"}},
+  ],
   "fi-haukiputaan-uimahalli-vesi-jatuli": [{name:"Kylmävesiallas",kind:"leisure",depth:[1.1,1.1],temperature:[6,14]}],
   "fi-toolon-uimahalli": [
     {name:"Kahluuallas",kind:"leisure",length:3,width:2,depth:[0.2,0.2],temperature:[30,30]},
@@ -110,6 +119,33 @@ function appendCoolInventoryBasins(section,entry,source,checkedAt) {
   section.pools.push(...additions.map(a=>({...structuredClone(a),temperatureSource:a.temperatureSource??{url:source.url,checkedAt:entry.checkedAt}})));
   return true;
 }
+
+// Complete current independent owner inventory, corroborated by the
+// exact active LIPAS site. Restore only omitted physical basins against
+// the exact existing configuration; do not duplicate seeded records,
+// claim temperatures, alter admission or imply a new amenity.
+const namedPhysicalInventoryRules = {
+  "fi-norrvallan-uimahalli": {
+    url:"https://www.suomi.fi/service/servicestalle/norrvalla-simhall-vora-kommun/eb2a63ee-e42b-4a45-b7fc-78652fd5e162",
+    digest:"742f20de5babf460aafe23b37b1abea64a4c788b7ed6a99afccf808e0d5db6bd",
+    website:"https://www.folkhalsan.fi/fi/toimipaikkamme/norrvalla",address:"Vöyrintie 305-307, 66600 Vöyri",
+    measurements:{url:"https://www.vora.fi/fi/palvelut/liikunta-ja-urheilu/norrvallan-uimahalli/",checkedAt:"2026-12-12T08:41:00.000Z"},
+    existing:[{name:"Pääallas",length:16.6,lanes:4,lanesSource:{url:"https://www.vora.fi/fi/palvelut/liikunta-ja-urheilu/norrvallan-uimahalli/",checkedAt:"2026-12-12T08:41:00.000Z"}}],
+    extra:[{name:"Pienempi allas",kind:"leisure"},{name:"Kylmäallas",kind:"leisure"}],
+  },
+  "fi-lylyn-pisara": {
+    url:"https://lylynpisara.fi/uimahalli-toholampi/",digest:"d0910be259e570318ea32d939e832d06db24f564a6ff0f1daecff81a529c43cd",
+    website:"https://lylynpisara.fi/uimahalli-toholampi/",address:"Lylyntie 30, 69410 Sykäräinen",
+    existing:[{name:"Pääallas",length:18},{name:"Lastenallas",length:4.5,kind:"leisure"}],
+    extra:[{name:"Kylmävesiallas",kind:"leisure"}],
+  },
+  "fi-saaristokylpyla-kasnas": {
+    url:"https://www.kasnas.com/en/spa/spa",digest:"0b042f9d65a913f8d32a97b3aa0c377108d7c5038a2083d946ef48863b995194",
+    website:"https://www.kasnas.com/fi/spa/kylpylae",address:"Kasnäsvägen 1294, 25930 Kasnäs",
+    existing:[{name:"Pääallas",length:25,kind:"lap"},{name:"Allas 2",length:10.8}],
+    extra:[{name:"Vauva-allas (sisällä)",kind:"leisure"},{name:"Terapia-allas (sisällä)",kind:"leisure"},{name:"Poreallas (sisällä)",kind:"leisure"},{name:"Kylmävesiallas (sisällä)",kind:"leisure"},{name:"Lastenallas (ulkona)",kind:"leisure",length:8.3},{name:"Poreallas 1 (ulkona)",kind:"leisure"},{name:"Poreallas 2 (ulkona)",kind:"leisure"}],
+  },
+};
 
 // Individually verified outdoor physical inventories. The registered
 // swimming basin count must match the complete owner inventory to
@@ -233,6 +269,29 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     Date.parse(prior.checkedAt) >= Date.parse(entry.checkedAt) && Date.parse(prior.checkedAt) < Date.parse(checkedAt);
   let changed = false;
 
+  const physicalInventory=namedPhysicalInventoryRules[section.id];
+  if(entry.namedPhysicalInventory&&physicalInventory&&entry.sectionId===section.id&&
+      section.website===physicalInventory.website&&section.address===physicalInventory.address&&
+      section.environment==="indoor"&&!section.reservationOnly&&section.poolCount===undefined&&
+      entry.url===physicalInventory.url&&entry.digest===physicalInventory.digest&&
+      isDeepStrictEqual(section.sources.poolMeasurements,physicalInventory.measurements)&&
+      isDeepStrictEqual(section.pools,physicalInventory.existing)&&dateIn({checkedAt})<="2027-06-30"){
+    section.pools.push(...structuredClone(physicalInventory.extra));changed=true;
+  }
+
+  // Current hotel-owned spa and members-club pages explicitly list a
+  // separate cold plunge alongside the existing 10m vitality pool.
+  // Preserve the exact prior measured main geometry and do not infer a
+  // cold-water temperature, other dimensions or whirlpool availability.
+  if(entry.kampColdBasin&&entry.sectionId==="fi-kamp-spa"&&section.id===entry.sectionId&&
+      section.website==="https://kampspa.com/opening-hours"&&section.address==="Pohjoisesplanadi 29, 00100 Helsinki"&&
+      section.environment==="indoor"&&section.reservationOnly===true&&section.poolCount===undefined&&section.pools?.length===1&&
+      entry.url==="https://kampspa.com/about"&&entry.digest==="c3e7047b72a8eb52c006217d1839119f7cb71fbb116a9f4c42d54758a4e512cd"&&
+      isDeepStrictEqual(section.sources.poolMeasurements,{url:"https://kampspa.com/faq",checkedAt:"2027-01-01T02:25:58.615Z"})&&
+      isDeepStrictEqual(section.pools[0],{name:"Virkistysallas",kind:"leisure",length:10,depthMaximum:1.2})){
+    section.pools.push({name:"Kylmäallas",kind:"leisure"});changed=true;
+  }
+
   // Existing named Allas seawater basin, exact prior operator geometry
   // source and completed three-basin installation. Restoring its
   // dimensions must not restore a legacy 0–22 nominal temperature range
@@ -336,10 +395,16 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       section.id==="fi-siilashallin-uimahalli" && key==="sauna" && section.environment==="indoor" &&
       section.address==="Siilastie 20, 99600 SODANKYLÄ" &&
       section.website==="https://www.sodankyla.fi/vapaa-aika-ja-hyvinvointi/liikunta/sisaliikuntapaikat/";
+
+    const vahajarviSeasonalTower = entry.url==="https://maaseutu.fi/tarina/sukellus-syviin-vesiin-toi-vahajarven-rantasaunan-hyppytornin-takaisin/"&&
+      entry.digest==="aa72930eced68c2a68645bf74232119fa755fc6d795af98cd5fbd8870a2a273d"&&
+      section.id==="fi-vahajarven-rantasauna-eura"&&key==="divingTower"&&section.environment==="mixed"&&
+      section.address==="Äimäröntie 66, Honkilahti"&&section.website==="https://www.eura.fi/kulttuuri-ja-vapaa-aika/luonto-ja-ulkoilu/rantasaunat-ja-uimarannat/";
     if (entry.positiveProofThrough !== undefined && (entry.courseValidTo !== undefined ||
         entry.negativeProofThrough !== undefined ||
         !(kemiExistingBubble && entry.positiveProofThrough === "2027-04-30" ||
-          siilasPhysicalSauna && entry.positiveProofThrough === "2027-03-31"))) continue;
+          siilasPhysicalSauna && entry.positiveProofThrough === "2027-03-31" ||
+          vahajarviSeasonalTower && entry.positiveProofThrough === "2027-06-30"))) continue;
     const courseEnd = entry.courseValidTo ?? entry.positiveProofThrough;
     // A negative proof horizon is a review-by date, not an asserted change
     // date. Retain the source timestamp for a dated baby-swim pause and the
@@ -372,6 +437,14 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       section.id === "fi-oriveden-uimahalli" && key === "gym" &&
       section.website === "https://orivesi.fi/asukkaalle/liikunta/uimahalli/" && section.address === "Koulutie 3, 35300 Orivesi" &&
       section.environment === "indoor" && negativeEnd === "2027-06-30";
+    // The former gym operator explicitly relinquished the swimming hall
+    // gym, and the city's current complete public/private gym listing and
+    // separate municipal gym directory agree. No room-removal inference.
+    const kurikkaPublicGym = entry.url==="https://visitkurikka.fi/omatoimisen-liikunnan-mahdollisuuksia-matkailijalle-2/" &&
+      entry.digest==="3ef2693047db5884789512631728b9b3c3e0f3413c91568c9ae322567b183f99" &&
+      key==="gym"&&section.environment==="indoor"&&!section.reservationOnly&&negativeEnd==="2027-06-30"&&(
+        section.id==="fi-kurikan-uimahalli-molskis"&&section.website==="https://api.lipas.fi/v1/sports-places/505871"&&section.address==="Keskuspuistikko 24, 61300 KURIKKA" ||
+        section.id==="fi-jalasjarven-uimahalli"&&section.website==="https://api.lipas.fi/v1/sports-places/505828"&&section.address==="Torikuja 9, 61600 Jalasjärvi");
     const eskolaCitySite = entry.url === "https://kannus.fi/wp-content/uploads/2025/01/Turvallisuusasiakirja-2025.pdf" &&
       entry.digest === "a5ce7895ca268fff048f07dccc22f582592c3c0558486e3248f6fd21e18dbe7b" &&
       section.id === "fi-eskolan-maauimala" && key === "sauna" && section.environment === "outdoor" &&
@@ -411,11 +484,11 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===(exactCoolInventory[2]??"2027-06-30") && section.environment==="indoor" &&
       (!coolInventoryAdditions[section.id] || section.poolCount===undefined) && section.pools?.length===exactCoolInventory[1].length &&
       exactCoolInventory[1].every(expected=>section.pools.some(p=>sameCoolInventoryPool(p,expected)));
-    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
+    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
     const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;
-    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || (kemiExistingBubble || siilasPhysicalSauna) && entry.positiveProofThrough !== undefined) ||
+    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || (kemiExistingBubble || siilasPhysicalSauna || vahajarviSeasonalTower) && entry.positiveProofThrough !== undefined) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd) ||
         !Number.isFinite(Date.parse(courseEnd)) || dateIn({checkedAt}) > courseEnd ||
         prior?.validTo && prior.validTo !== courseEnd)) continue;

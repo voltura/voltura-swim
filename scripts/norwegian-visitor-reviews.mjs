@@ -3316,4 +3316,15 @@ export const norwegianVisitorReviews = [
     checkedAt:"2027-01-01T01:46:47.848Z",digest:"519d412e1e978df0f4627a19e9f01a5f906689e9b5d879865dd8c493c6f1f5e2",
     amenities:{accessible:"Barentsbadet – Barentsbadet.no"},
     amenityGuidance:{accessible:"Visit Kirkenes Region inkluderer Barentsbadet i sin oversikt over tilbud for rullestolbrukere og personer som har vansker med trapper. Detaljer om garderober og tilgang ned i vannet må avklares med badet."} },
+  // Current local editorial visitor guide specifies the exact shared
+  // bath/fitness entrance and lift to the swimming hall's lower level.
+  // The municipal public page additionally corroborates this route; its
+  // native transport was unavailable, so the independently retrieved
+  // exact publisher is the recurring source. No wet-area/lift guarantee.
+  {sectionId:"no-furuset-bad",website:"https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/furuset-bad/",
+    destination:["Furuset bad","Oslo kommune","0301","Furuset bad","Trygve Lies plass 1","indoor",false],
+    url:"https://osloposten.net/bydeler/furuset/",checkedAt:"2027-01-01T14:02:17.042Z",digest:"68bf06e9dc89840442389d5342983ccf1c59c88536f99b4c5f3dcac5183a3785",
+    amenities:{accessible:"Badet deler inngang og resepsjon med Mova treningssenter. Du kommer ned via vindeltrappen ved Coop Extra eller med heisen ved inngang C til plan 2U."},
+    amenityGuidance:{accessible:"Adkomst på hverdager og lørdager: heis fra inngang C på Furuset senter ned til plan 2U, med felles resepsjon og inngang med Mova. Avklar heisdrift, adkomst ved andre tider og eventuelle tilpasninger i garderobe/basseng med badet; ingen garanti for tilgang ned i vannet."}},
+
 ];

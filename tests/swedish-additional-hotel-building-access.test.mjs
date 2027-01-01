@@ -1,0 +1,63 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import {verifyVanaBuildingContract,verifyVanaBuildingDeclaration,verifyVanaBuildingHotel,verifyVanaBuildingSpa} from "../scripts/swedish-vana-building-access.mjs";
+import {collectAdditionalHotelBuildingAccess,additionalHotelBuildingRules as rules} from "../scripts/swedish-additional-hotel-building-access.mjs";
+const now="2027-01-01T14:00:00Z",later="2027-01-09T14:00:00Z";
+const page=(u,title,h,body,absent,duplicate)=>'<html><head><title>'+title+'</title>'+(!absent?'<link rel="canonical" href="'+u+'">':"")+(duplicate?'<link rel="canonical" href="'+u+'">':"")+'</head><body><main>'+(Array.isArray(h)?h:[h]).map(x=>'<h1>'+x+'</h1>').join('')+body+'</main></body></html>';
+const rows=[
+ "att det finns gångväg från parkering fram till huvudentré som är framkomlig för person som använder rullstol eller rullator?",
+ "att dörröppningen till hissen är minst 90 cm bred och hissknappar och knappanel sitter högst 120 cm från hissgolvet. Storleken på hissen är minst 1,1 x 1,4 m och utrymmet framför hissen är minst 1,5 x 1,5 m?",
+ "att entrédörren är försedd med automatisk dörröppnare?",
+ "att person som använder rullstol kan själv ta sig från entrédörren till allmänna utrymmen (inklusive entré/receptionsområde, lokal där frukost serveras, korridorer, kapprum, toaletter etc.)?"
+];
+const rowsFor=r=>r.conference?[r.conference.passage,"automatisk dörröppnare (huvudentré)?",r.conference.parking,"fri passage till matsal/restaurang för person som använder rullstol?","personhiss för person som använder rullstol?"]:rows;
+const pbody=r=>r.map(x=>"<p>"+x+"</p>").join("");
+const pages=r=>({
+ [r.url]:"<html><body><h1>"+r.hotel+"</h1><p>Ramavtalsleverantören har i sitt anbud, genom att svara JA eller NEJ på ställda tilldelningskriterier avseende Tillgänglighet bekräftat</p>"+rowsFor(r).map(row=>"<div><div>"+row+"</div><div>Ja</div></div>").join("")+"</body></html>",
+ [r.regional]:page(r.regional,r.contractHeading+" - Avropa.se",r.contractHeading+(r.conference?" Helpension - "+r.conference.size:" Behovskategori "+r.category),'<p>Avtalsperiod '+(r.conference?r.conference.start+" - "+r.conference.end:"2026-07-01 - 2030-06-30")+'</p><p>'+r.hotel+' Avtal: '+r.contractId+' '+r.contractAddress+'</p><section><p>Tillgänglighet '+r.hotel+'</p> <a href="/HotelConferenceAgreementPage/ShowAccessibility/'+r.printId+'/false/">Visa utskriftsvänlig version</a></section>'),
+ [r.site]:page(r.site,r.spaTitle,r.spaHeading,pbody(r.spaEvidence),r.spaAllowAbsentCanonical,r.spaAllowIdenticalDuplicateCanonical),
+ [r.hotelUrl]:page(r.hotelUrl,r.hotelTitle,r.hotelHeading,pbody(r.hotelEvidence),r.hotelAllowAbsentCanonical,r.hotelAllowIdenticalDuplicateCanonical),
+ ...Object.fromEntries((r.extraPages??[]).map(p=>[p.url,page(p.url,p.title,p.heading,pbody(p.evidence),p.allowAbsentCanonical,p.allowIdenticalDuplicateCanonical)]))
+});
+const create=r=>({id:r.id,name:r.name,operator:r.operator,municipalityCode:r.municipalityCode,sections:[{id:r.id,name:r.name,website:r.site,address:r.address,environment:r.environment,amenities:{gym:{available:true}},pools:[{length:16}],hours:[],closure:{from:"2027-02-01",to:"2027-05-15",text:"Stängt för renovering."},visit:{notes:["Annan uppgift"],links:[]}}]});
+const attempt=async(_u,fn)=>{try{return await fn()}catch{return undefined;}};
+test("six exact third-party declarations and current day/building routes, with distinct conference row scope",()=>{
+ assert.equal(rules.length,6);
+ for(const r of rules){
+  const p=pages(r);
+  for(const [u,verify] of [[r.url,verifyVanaBuildingDeclaration],[r.regional,verifyVanaBuildingContract],[r.site,verifyVanaBuildingSpa],[r.hotelUrl,verifyVanaBuildingHotel]])assert.equal(verify(p[u],r),true,r.id);
+  for(const label of rowsFor(r))assert.equal(verifyVanaBuildingDeclaration(p[r.url].replace("<div>"+label+"</div><div>Ja</div>","<div>"+label+"</div><div>Nej</div>"),r),false);
+  assert.equal(verifyVanaBuildingDeclaration(p[r.url].replace("<div>Ja</div>","<div hidden>Ja</div>"),r),false);
+  assert.equal(verifyVanaBuildingContract(p[r.regional].replace(String(r.printId),"9999999"),r),false);
+  assert.equal(verifyVanaBuildingContract(p[r.regional].replace(r.conference?"2027-12-31":"2030-06-30","2026-12-31"),r),false);
+  assert.equal(verifyVanaBuildingHotel(p[r.hotelUrl].replace(r.hotelEvidence[0],"Separat byggnad"),r),false);
+  assert.equal(verifyVanaBuildingSpa(p[r.site].replace(r.spaEvidence[0],"Endast boendegäster"),r),false);
+  const other=rules.find(x=>x.id!==r.id);
+  assert.equal(verifyVanaBuildingDeclaration(p[r.url],other),false);
+  assert.equal(verifyVanaBuildingContract(p[r.regional],other),false);
+ }
+});
+test("duplicate canonical exception accepts only exact identical pair on opted-in Selma routes",()=>{
+ const r=rules.find(r=>r.id==="selma-spa-sunne"),p=pages(r)[r.site],tag='<link rel="canonical" href="'+r.site+'">';
+ assert.equal(verifyVanaBuildingSpa(p,r),true);
+ assert.throws(()=>verifyVanaBuildingSpa(p.replace(tag,tag.replace(r.site,"https://example.org/")),r),/ambiguous/);
+ assert.throws(()=>verifyVanaBuildingSpa(p.replace(tag,tag+tag),r),/ambiguous/);
+ const n=rules.find(r=>r.id==="copperhill-level-spa"),q=pages(n)[n.site],t='<link rel="canonical" href="'+n.site+'">';
+ assert.throws(()=>verifyVanaBuildingSpa(q.replace(t,t+t),n),/ambiguous/);
+});
+test("building accessibility preserves existing data and explicit limitations; expires per exact contract",async()=>{
+ for(const r of rules){
+  const f=create(r),p=pages(r),read=async u=>p[u],out=await collectAdditionalHotelBuildingAccess(f,undefined,now,read,attempt),s=out.sections[0];
+  assert.equal(s.amenities.accessible.available,true,r.id);assert.equal(s.amenities.accessible.source.url,r.url);
+  assert.match(s.amenities.accessible.guidance,/byggnad.*entré[n]?; tillgänglig väg till spaet,.*inte verifierade/);
+  if(r.conference){assert.match(s.amenities.accessible.guidance,/statliga konferensavtal/);assert.doesNotMatch(s.amenities.accessible.guidance,/90 cm/);}
+  else assert.match(s.amenities.accessible.guidance,/90 cm/);
+  assert.equal(s.address,r.address);assert.deepEqual(s.amenities.gym,f.sections[0].amenities.gym);assert.deepEqual(s.pools,f.sections[0].pools);assert.deepEqual(s.hours,[]);assert.deepEqual(s.closure,f.sections[0].closure);assert.equal(s.visit.links.length,2+(r.extraLinks?.length??0));
+  const changed=await collectAdditionalHotelBuildingAccess(out,out.sections[0],later,async u=>u===r.hotelUrl?p[u].replace(r.hotelEvidence[0],"Separat byggnad"):p[u],attempt);assert.equal(changed.sections[0].amenities.accessible.available,null);assert.deepEqual(changed.sections[0].visit.notes,f.sections[0].visit.notes);
+  const expired=await collectAdditionalHotelBuildingAccess(out,out.sections[0],r.conference?"2028-01-01T00:00:00Z":"2030-07-01T00:00:00Z",read,attempt);assert.equal(expired.sections[0].amenities.accessible.available,null);
+  assert.equal((await collectAdditionalHotelBuildingAccess({...f,municipalityCode:"0000"},undefined,now,read,attempt)).sections[0].amenities.accessible,undefined);
+  const retry=await collectAdditionalHotelBuildingAccess(f,s,later,async()=>{throw Error("transport")},attempt);assert.deepEqual(retry.sections[0].amenities.accessible,s.amenities.accessible);
+  const prior=create(r);prior.sections[0].amenities.accessible={available:false,source:{url:"https://example.org/",checkedAt:now}};
+  assert.deepEqual((await collectAdditionalHotelBuildingAccess(f,prior.sections[0],later,read,attempt)).sections[0].amenities.accessible,prior.sections[0].amenities.accessible);
+ }
+});

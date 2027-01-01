@@ -1,3 +1,4 @@
+import {alhedeHolidayPoster,alhedeHolidayUntil} from "./danish-alhede-holiday-tariff.mjs";
 import { isDeepStrictEqual } from "node:util";
 import { nordicTicketReviews } from "./nordic-reviewed-tickets.mjs";
 import { matchesNordicReviewPin, matchesReviewWebsite } from "./nordic-review-destination.mjs";
@@ -25,6 +26,7 @@ export function retireExpiredDanishYearTickets(candidate, checkedAt) {
   const end = Date.parse(expiry);
   if (candidate.market !== "dk" || !Number.isFinite(at) || at < end) return false;
   let changed = retireExpiredAeroeHolidayAdmission(candidate,checkedAt);
+  if(retireExpiredAlhedeHolidayAdmission(candidate,checkedAt))changed=true;
   for (const facility of candidate.facilities) for (const section of facility.sections) {
     if (!sections.has(section.id) || section.admission?.length !== 1) continue;
     const [active] = section.admission;
@@ -62,5 +64,18 @@ export function retireExpiredAeroeHolidayAdmission(candidate,checkedAt){
   if(!r||s.admission?.length!==1||!matchesNordicReviewPin(f,s,r.destination)||!matchesReviewWebsite(s,r.website))return false;
   const active=s.admission[0],observed=Date.parse(active.checkedAt);
   if(!Number.isFinite(observed)||observed<Date.parse(r.checkedAt)||observed>=Date.parse(until)||!isDeepStrictEqual(active,{...r.offer,url:r.url,checkedAt:active.checkedAt}))return false;
+  s.admission=[];return true;
+}
+
+// Keep the short holiday tariff from masquerading as an annual price.
+export function retireExpiredAlhedeHolidayAdmission(candidate,checkedAt){
+  const at=Date.parse(checkedAt),id="dk-alhede-hallernes-svoemmehal",until=alhedeHolidayUntil;
+  if(candidate.market!=="dk"||!Number.isFinite(at)||at<Date.parse(until))return false;
+  const f=candidate.facilities.find(f=>f.id===id);
+  if(f?.sections.length!==1||f.sections[0].id!==id)return false;
+  const s=f.sections[0],r=nordicTicketReviews.get(id)?.find(r=>r.until===until&&r.url===alhedeHolidayPoster);
+  if(!r||s.admission?.length!==1||!matchesNordicReviewPin(f,s,r.destination)||!matchesReviewWebsite(s,r.website))return false;
+  const active=s.admission[0],observed=Date.parse(active.checkedAt);
+  if(!Number.isFinite(observed)||observed<Date.parse(r.from)||observed>=Date.parse(until)||!isDeepStrictEqual(active,{...r.offer,url:r.url,checkedAt:active.checkedAt}))return false;
   s.admission=[];return true;
 }

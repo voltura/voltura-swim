@@ -1,0 +1,38 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import { nordicPoolReviews,recordNordicPoolReview } from "../scripts/nordic-reviewed-pools.mjs";
+import { applyNordicVisitorReview } from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import { nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
+import { collectionHealth } from "../scripts/collection-health.mjs";
+import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
+const at="2027-01-01T14:18:00Z",priorAt="2027-01-01T13:55:00Z",id="no-hjeltefjorden-arena-svommehall";
+const r=nordicPoolReviews.get(id).find(r=>r.priorLayout),source={url:r.url,checkedAt:r.checkedAt};
+async function verify(c){
+ const f=c.facilities.find(f=>f.id===id),s=f.sections.find(s=>s.id===id),o={facility:f,section:s};
+ applyNordicVisitorReview("no",f,s,o,priorAt);
+ const prior=structuredClone(s),old=await collectionHealth(c,new Date(at));
+ assert.deepEqual(s.pools,[{name:"Hovudbasseng",length:25}]);
+ assert.equal(s.sources.poolMeasurements.url,r.url);
+ assert.ok(nordicReviewedArticles("no",f,at,true).some(p=>p.rules.includes(r)&&p.readDocument));
+ assert.ok(applyNordicVisitorReview("no",f,s,o,at));
+ prior.pools.push({name:"Barnebasseng",kind:"leisure"});prior.sources.poolMeasurements=source;
+ assert.deepEqual(s,prior);
+ const current=await collectionHealth(c,new Date(at));
+ assert.deepEqual(current.queue.map(q=>q.section+"|"+q.field),old.queue.map(q=>q.section+"|"+q.field));
+ const oldRow=old.registry.find(row=>row.section===id),newRow=current.registry.find(row=>row.section===id);
+ assert.equal(newRow.status,oldRow.status);
+ assert.deepEqual(newRow.sources.filter(r=>r.field==="venue"),oldRow.sources.filter(r=>r.field==="venue"));
+ let rejected=structuredClone(prior);rejected.pools=[{name:"Different pool",length:25}];
+ assert.equal(recordNordicPoolReview(rejected,r,source,false),false);
+ rejected.pools=[{name:"Hovudbasseng",length:25,temperature:28,temperatureSource:{url:"https://other.invalid/",checkedAt:priorAt}}];
+ assert.equal(recordNordicPoolReview(rejected,r,source,false),false);
+ const refreshed=structuredClone(s),newSource={url:r.url,checkedAt:"2027-01-02T00:00:00Z"};
+ assert.ok(recordNordicPoolReview(refreshed,r,newSource,true));
+ assert.deepEqual(refreshed.pools,s.pools);
+ assert.deepEqual(refreshed.sources.poolMeasurements,newSource);
+ validateMarketCatalogue("no",c,true);
+}
+test("Hjeltefjorden exact same municipal document extends its named child pool without erasing any previous data",()=>verify(structuredClone(catalogue)));
+if(process.env.VOLTURA_NORWAY_SNAPSHOT)test("Actual Hjeltefjorden two-basin inventory enrichment carries zero queue credit",()=>verify(JSON.parse(readFileSync(process.env.VOLTURA_NORWAY_SNAPSHOT,"utf8"))));

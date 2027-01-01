@@ -52,6 +52,16 @@ function snapshot(review) {
       assert.deepEqual(section.pools.map(p=>p.name), ["Monitoimiallas","Kylmäallas","Lasten kahluuallas"]);
       continue;
     }
+    if(entry.namedPhysicalInventory && section.id==="fi-lylyn-pisara") {
+      // The immutable seed already has the cold basin; normal runtime
+      // omitted only this exact suffix, so exercise the restorative path.
+      assert.deepEqual(section.pools,[{name:"Pääallas",length:18},{name:"Lastenallas",length:4.5,kind:"leisure"},{name:"Kylmävesiallas",kind:"leisure"}]);
+      section.pools=section.pools.slice(0,2);
+    } else if(entry.namedPhysicalInventory && section.id==="fi-norrvallan-uimahalli") {
+      assert.deepEqual(section.pools.slice(1),[{name:"Pienempi allas",kind:"leisure"},{name:"Kylmäallas",kind:"leisure"}]);
+      assert.deepEqual(section.pools[0],{name:"Pääallas",length:16.6,lanes:4,lanesSource:{url:"https://www.vora.fi/fi/palvelut/liikunta-ja-urheilu/norrvallan-uimahalli/",checkedAt:"2026-12-12T08:41:00.000Z"}});
+      section.pools=section.pools.slice(0,1);
+    }
     if (entry.newPool || entry.inventory) {
       section.pools = [];
       delete section.poolCount;
@@ -142,6 +152,18 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         assert.deepEqual(entry.admission.prices,["8 saunakertaa 160 €"]);
         assert.equal(entry.pools,undefined);
         reviewId+=":pass";
+      }
+    }
+    if(section.id==="fi-aurajarvi-sastamala"){
+      if(review.address===null){
+        assert.equal(review.entries.length,2);
+        assert.equal(review.entries[0].correctedAddress,"Aurajärventie 757, 32740 Sastamala");
+        reviewId+=":historical";
+      }else{
+        assert.equal(review.address,"Aurajärventie 757, 32740 Sastamala");
+        assert.equal(review.entries.length,1);
+        assert.deepEqual(review.entries[0].amenities,{accessible:true});
+        reviewId+=":adapted";
       }
     }
     assert.ok(!ids.has(reviewId), reviewId);
@@ -260,6 +282,11 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       const replacement = review.entries.find(e => e.priorListing?.url === link.url);
       assert.ok(section.visit.links.some(l => l.url === (replacement?.url ?? link.url)));
     }
+    if(["fi-lylyn-pisara","fi-norrvallan-uimahalli"].includes(section.id)&&review.entries.some(e=>e.namedPhysicalInventory)) {
+      const expected=fi.facilities.find(f=>f.id===section.id).sections[0];
+      assert.deepEqual(section.pools,expected.pools,section.id);
+      assert.deepEqual(section.sources.poolMeasurements,expected.sources.poolMeasurements,section.id);
+    }
     assert.deepEqual(facility.sections.filter(s => s !== section), others);
     if(section.id==="fi-ahveniston-maauimala")assert.deepEqual(section.sources.facts,fi.facilities.find(f=>f.id===section.id).sections[0].sources.facts);
     validateMarketCatalogue("fi", catalogue);
@@ -272,14 +299,26 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.equal(section.admission.filter(a=>a.title==="Saunapassi").length,1);
       assert.deepEqual(section.admission.find(a=>a.title==="Saunapassi").prices,["8 saunakertaa 160 €"]);
     }
-    applyDecemberReview(catalogue, fi, reviewId==="fi-saariselan-sauna:pass"?"2027-01-01T12:47:28.951Z":"2027-01-02T18:00:00Z");
+    applyDecemberReview(catalogue, fi, reviewId==="fi-saariselan-sauna:pass"?"2027-01-01T12:47:28.951Z":
+      reviewId==="fi-aurajarvi-sastamala:historical"?"2027-01-01T14:04:39.879Z":"2027-01-02T18:00:00Z");
     assert.deepEqual(catalogue, applied, section.id);
+    if(reviewId==="fi-aurajarvi-sastamala:historical"){
+      // The separate current male-door corroboration appears only after
+      // its own review. The previous address and visitor note stay exact.
+      const expected=structuredClone(applied),dest=expected.facilities[0].sections.find(s=>s.id===section.id);
+      const note="Miesten saunaosaston puku- ja pesutilan sekä pesutilan ja saunan väliset ovet levennettiin keväällä 2025 ja turvallisuutta lisättiin kaiteilla. Äetsän Kunto 81 ry vahvistaa nykyisellä sivullaan miesten saunaosaston toteutuneen remontin. Varmista juuri sinulle sopiva kulkureitti ja tilojen nykyinen saatavuus ylläpitäjältä; naisten tilojen, koko rakennuksen tai veteenmenon esteettömyyttä ei ole tällä tiedolla vahvistettu.";
+      dest.amenities.accessible={available:true,source:{url:"https://aetsankunto81.fi/aurajarven-rantasauna/",checkedAt:"2027-01-01T14:04:39.880Z"},note,guidance:note};
+      applyDecemberReview(catalogue,fi,"2027-01-02T18:00:00Z");
+      assert.deepEqual(catalogue,expected,section.id);
+    }
   }
   assert.ok(ids.size);
   assert.ok(ids.has("fi-koivurannan-saunalautta-oulu:reserved"));
   assert.ok(ids.has("fi-koivurannan-saunalautta-oulu:public"));
   assert.ok(ids.has("fi-saariselan-sauna:pass"));
   assert.ok(ids.has("fi-saariselan-sauna:inventory"));
+  assert.ok(ids.has("fi-aurajarvi-sastamala:historical"));
+  assert.ok(ids.has("fi-aurajarvi-sastamala:adapted"));
 });
 
 test("Finnish visit reviews do not overwrite other guidance, mismatched venues or future data", () => {

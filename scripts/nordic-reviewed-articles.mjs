@@ -1,3 +1,4 @@
+import {alhedeHolidayPoster,readAlhedeHolidayPoster} from "./danish-alhede-holiday-tariff.mjs";
 import {themRampUrl,readThemRamp} from "./danish-them-ramp-source.mjs";
 import {sauna85RestReviews,readSauna85Rest} from "./danish-sauna85-rest-source.mjs";
 import {oebroKurbadMap,readOebroKurbadMap} from "./danish-oebro-kurbad-map.mjs";
@@ -133,6 +134,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.url===vorbasseTariffUrl&&rule.vorbassePoster===true)page.readDocument=readVorbasseTariff;
     if(rule.url===sauna85TariffUrl&&rule.cssTariff===true)page.readDocument=readSauna85Tariff;
     if(rule.url===hobroPricePoster&&rule.imagePoster===true)page.readDocument=readHobroTariffPoster;
+    if(rule.url===alhedeHolidayPoster&&rule.imagePoster===true)page.readDocument=readAlhedeHolidayPoster;
     if(rule.imagePoster===true&&herningPricePosters.includes(rule.url))page.readDocument=readHerningTariffPoster;
     if (rule.pdfPage) page.readDocument = rule.url === mariebadPdf ? readMariebadPoolGuide : rule.url === vejleTariffUrl ? readVejleTariffDocument : rule.url === roedbyTariffUrl ? readRoedbyTariffDocument : rule.url === aalborgTariffUrl ? readAalborgTariffDocument : readNordicVisitorDocument;
     if(rule.oebroKurbadMap===true&&rule.url===oebroKurbadMap)page.readDocument=readOebroKurbadMap;

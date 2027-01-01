@@ -112,3 +112,31 @@ test("Rådahallen may hold only when the exact first operator source fails, not 
   assert.deepEqual(laterFailure, [{ ...old, prices: [], terms: [] }]);
   assert.notDeepEqual(await load(reject(http(503)), "2026-12-31T23:00:00Z", "2027-01-01"), [old]);
 });
+
+test("Karlsrobadet same-day last-good requires all ten exact scoped price rows and both terms", async()=>{
+  const sectionId="karlsrobadet",source=rules[sectionId][0],date="2027-01-01",at=date+"T13:08:00.828Z",later=date+"T13:40:00.000Z";
+  const terms=["*Familj gäller två vuxna och två barn eller en vuxen och tre barn. Vill ni lägga till fler barn på familjebiljetten är det halva priset per barn.","Avgifterna och korten för äventyrsbadet gäller som inträde till både bassängerna och äventyrsbadet."];
+  const rows=[["0-2","Gratis","Gratis"],["3–18 år","36 kronor","57 kronor"],["Över 18 år","67 kronor","92 kronor"],["Pensionär","52 kronor","69 kronor"],["Familj*","170 kronor","241 kronor"]];
+  const prior={title:source.title,url:source.url,scope:"Badentré",checkedAt:at,prices:rows.flatMap(([label,sim,adventure])=>[label+" (Simhall) – "+sim,label+" (Äventyrsbadet) – "+adventure]),terms};
+  function html(rows,terms){
+    return '<main><h2>Badentré</h2><table><tr><th></th><th>Simhall</th><th>Äventyrsbadet</th></tr>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join("")+'</tr>').join("")+'</table>'+terms.map(t=>'<p>'+t+'</p>').join("")+'<h2>Andra avgifter</h2></main>';
+  }
+  async function load(fetcher,old=prior,stamp=later,today=date,rule=source){
+    const s={id:sectionId};
+    await refreshAdmission([{id:sectionId,name:"Karlsrobadet",sections:[s]}],{[sectionId]:[rule]},new Map([[sectionId,{admission:[old]}]]),fetcher,safe,stamp,today);
+    return s.admission?.[0];
+  }
+  assert.equal(source.requiredPriceRows,10);
+  assert.equal(source.requiredTermRows,2);
+  assert.deepEqual(await load(reject(http(503))),prior);
+  assert.deepEqual(await load(reject(timeout())),prior);
+  assert.deepEqual(await load(reject(http(404))),{...prior,prices:[],terms:[]});
+  assert.deepEqual(await load(reject(Error("parser failure"))),{...prior,prices:[],terms:[]});
+  assert.deepEqual((await load(reject(http(503)),{...prior,terms:terms.slice(0,1)})).prices,[]);
+  assert.deepEqual((await load(reject(http(503)),{...prior,prices:prior.prices.slice(0,9)})).prices,[]);
+  assert.deepEqual((await load(reject(http(503)),prior,"2027-01-01T23:00:00Z","2027-01-02")).prices,[]);
+  assert.deepEqual((await load(async()=>html(rows.slice(0,4),terms))).prices,[]);
+  assert.deepEqual((await load(async()=>html(rows,terms.slice(0,1)))).prices,[]);
+  const updated=structuredClone(rows); updated[2][1]="68 kronor";
+  assert.deepEqual(await load(async()=>html(updated,terms)),{...prior,checkedAt:later,prices:prior.prices.map(p=>p==="Över 18 år (Simhall) – 67 kronor"?"Över 18 år (Simhall) – 68 kronor":p)});
+});

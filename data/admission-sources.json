@@ -2380,10 +2380,30 @@
   ],
   "dalbybadet": [
     {
+      "url": "https://moten.lund.se/welcome-sv/namnder-styrelser/kommunfullmaktige/kommunfullmaktige-25-26-november-2026/agenda/bilaga-5-taxor-och-avgifter-2027-lunds-kommuns-verksamheter-inom-idrott-ungdom-kultur-bibliotek-samt-samlingslokalerpdf-83963?downloadMode=open#page=20",
+      "title": "Beslutad engångsentré 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "dalbybadet",
+      "heading": "Lunds friluftsbad – engångsentré",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
+    },
+    {
+      "url": "https://moten.lund.se/welcome-sv/namnder-styrelser/kommunfullmaktige/kommunfullmaktige-25-26-november-2026/agenda/bilaga-5-taxor-och-avgifter-2027-lunds-kommuns-verksamheter-inom-idrott-ungdom-kultur-bibliotek-samt-samlingslokalerpdf-83963?downloadMode=open#page=20",
+      "title": "Beslutade säsongskort 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "dalbybadet",
+      "heading": "Lunds friluftsbad – säsongskort",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 7
+    },
+    {
       "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad#h-Entrefriluftsbaden",
-      "title": "Entré och säsongskort för friluftsbad",
+      "title": "Kommunens besöksinformation för friluftsbaden",
       "heading": "Entré friluftsbaden",
-      "prices": true
+      "terms": "^Observera att entréavgiften endast gäller enkel entré\\."
     }
   ],
   "delphinenbadet": [
@@ -3520,10 +3540,30 @@
   ],
   "genarpsbadet": [
     {
+      "url": "https://moten.lund.se/welcome-sv/namnder-styrelser/kommunfullmaktige/kommunfullmaktige-25-26-november-2026/agenda/bilaga-5-taxor-och-avgifter-2027-lunds-kommuns-verksamheter-inom-idrott-ungdom-kultur-bibliotek-samt-samlingslokalerpdf-83963?downloadMode=open#page=20",
+      "title": "Beslutad engångsentré 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "genarpsbadet",
+      "heading": "Lunds friluftsbad – engångsentré",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
+    },
+    {
+      "url": "https://moten.lund.se/welcome-sv/namnder-styrelser/kommunfullmaktige/kommunfullmaktige-25-26-november-2026/agenda/bilaga-5-taxor-och-avgifter-2027-lunds-kommuns-verksamheter-inom-idrott-ungdom-kultur-bibliotek-samt-samlingslokalerpdf-83963?downloadMode=open#page=20",
+      "title": "Beslutade säsongskort 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "genarpsbadet",
+      "heading": "Lunds friluftsbad – säsongskort",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 7
+    },
+    {
       "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad#h-Entrefriluftsbaden",
-      "title": "Entré och säsongskort för friluftsbad",
+      "title": "Kommunens besöksinformation för friluftsbaden",
       "heading": "Entré friluftsbaden",
-      "prices": true
+      "terms": "^Observera att entréavgiften endast gäller enkel entré\\."
     }
   ],
   "farna-herrgard-spa": [
@@ -5090,23 +5130,41 @@
   ],
   "hogevall": [
     {
-      "url": "https://lund.se/hogevall/oppettider-priser-och-kontakt/priser-pa-hogevall",
-      "title": "Priser för äventyrsbad och motionssim",
-      "prices": true,
-      "heading": "Priser för äventyrsbadet",
-      "priceColumn": "Ordinarie pris",
-      "priceRows": "^(?:\\d|Vuxen|Ungdom|Barn)"
+      "url": "https://moten.lund.se/welcome-sv/namnder-styrelser/kommunfullmaktige/kommunfullmaktige-25-26-november-2026/agenda/bilaga-5-taxor-och-avgifter-2027-lunds-kommuns-verksamheter-inom-idrott-ungdom-kultur-bibliotek-samt-samlingslokalerpdf-83963?downloadMode=open#page=21",
+      "title": "Beslutad motionsentré 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "hogevall",
+      "heading": "Högevall – motionssimning",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 7
     },
     {
-      "url": "https://lund.se/hogevall/oppettider-priser-och-kontakt/priser-pa-hogevall#h-Priserformotionssimning",
-      "title": "Priser för motionssimning",
-      "prices": true,
-      "heading": "Priser för motionssimning",
-      "priceColumn": "Vuxen, 18 år och äldre",
-      "labelColumn": "Korttyp",
-      "priceRows": "^Enkelbiljett, (?:vardag|helg)\\b",
-      "requiredPriceRows": 2,
-      "retainLastGoodOnFailure": true
+      "url": "https://moten.lund.se/welcome-sv/namnder-styrelser/kommunfullmaktige/kommunfullmaktige-25-26-november-2026/agenda/bilaga-5-taxor-och-avgifter-2027-lunds-kommuns-verksamheter-inom-idrott-ungdom-kultur-bibliotek-samt-samlingslokalerpdf-83963?downloadMode=open#page=22",
+      "title": "Beslutad äventyrsentré 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "hogevall",
+      "heading": "Högevall – äventyrsbadets ordinarie entré",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
+    },
+    {
+      "url": "https://moten.lund.se/welcome-sv/namnder-styrelser/kommunfullmaktige/kommunfullmaktige-25-26-november-2026/agenda/bilaga-5-taxor-och-avgifter-2027-lunds-kommuns-verksamheter-inom-idrott-ungdom-kultur-bibliotek-samt-samlingslokalerpdf-83963?downloadMode=open#page=22",
+      "title": "Beslutad Röd avgång 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "hogevall",
+      "heading": "Högevall – äventyrsbadets Röd avgång",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
+    },
+    {
+      "url": "https://lund.se/hogevall/oppettider-priser-och-kontakt/priser-pa-hogevall",
+      "title": "Operatörens besöksinformation och bokningsavgift",
+      "heading": "Priser för äventyrsbadet",
+      "termsStart": "Det tillkommer en serviceavgift",
+      "terms": "^(?:Det tillkommer en serviceavgift för varje bokning|Barn under 3 år behöver ingen egen biljett)"
     }
   ],
   "hoglundabadet": [
@@ -5720,10 +5778,30 @@
   ],
   "kallbybadet": [
     {
+      "url": "https://moten.lund.se/welcome-sv/namnder-styrelser/kommunfullmaktige/kommunfullmaktige-25-26-november-2026/agenda/bilaga-5-taxor-och-avgifter-2027-lunds-kommuns-verksamheter-inom-idrott-ungdom-kultur-bibliotek-samt-samlingslokalerpdf-83963?downloadMode=open#page=20",
+      "title": "Beslutad engångsentré 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "kallbybadet",
+      "heading": "Lunds friluftsbad – engångsentré",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
+    },
+    {
+      "url": "https://moten.lund.se/welcome-sv/namnder-styrelser/kommunfullmaktige/kommunfullmaktige-25-26-november-2026/agenda/bilaga-5-taxor-och-avgifter-2027-lunds-kommuns-verksamheter-inom-idrott-ungdom-kultur-bibliotek-samt-samlingslokalerpdf-83963?downloadMode=open#page=20",
+      "title": "Beslutade säsongskort 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "kallbybadet",
+      "heading": "Lunds friluftsbad – säsongskort",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 7
+    },
+    {
       "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad#h-Entrefriluftsbaden",
-      "title": "Entré och säsongskort för friluftsbad",
+      "title": "Kommunens besöksinformation för friluftsbaden",
       "heading": "Entré friluftsbaden",
-      "prices": true
+      "terms": "^Observera att entréavgiften endast gäller enkel entré\\."
     }
   ],
   "kallinge-simhall": [
@@ -5831,7 +5909,10 @@
         "Äventyrsbadet"
       ],
       "priceRows": "^(?:0-2|3–18 år|Över 18 år|Pensionär|Familj\\*) ",
-      "terms": "^(?:\\*Familj gäller|Avgifterna och korten för äventyrsbadet)"
+      "terms": "^(?:\\*Familj gäller|Avgifterna och korten för äventyrsbadet)",
+      "requiredPriceRows": 10,
+      "requiredTermRows": 2,
+      "transportLastGood": { "prices": 10, "terms": 2 }
     }
   ],
   "karra-simhall": [
@@ -9639,10 +9720,30 @@
   ],
   "sandbybadet": [
     {
+      "url": "https://moten.lund.se/welcome-sv/namnder-styrelser/kommunfullmaktige/kommunfullmaktige-25-26-november-2026/agenda/bilaga-5-taxor-och-avgifter-2027-lunds-kommuns-verksamheter-inom-idrott-ungdom-kultur-bibliotek-samt-samlingslokalerpdf-83963?downloadMode=open#page=20",
+      "title": "Beslutad engångsentré 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "sandbybadet",
+      "heading": "Lunds friluftsbad – engångsentré",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
+    },
+    {
+      "url": "https://moten.lund.se/welcome-sv/namnder-styrelser/kommunfullmaktige/kommunfullmaktige-25-26-november-2026/agenda/bilaga-5-taxor-och-avgifter-2027-lunds-kommuns-verksamheter-inom-idrott-ungdom-kultur-bibliotek-samt-samlingslokalerpdf-83963?downloadMode=open#page=20",
+      "title": "Beslutade säsongskort 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "sandbybadet",
+      "heading": "Lunds friluftsbad – säsongskort",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 7
+    },
+    {
       "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad#h-Entrefriluftsbaden",
-      "title": "Entré och säsongskort för friluftsbad",
+      "title": "Kommunens besöksinformation för friluftsbaden",
       "heading": "Entré friluftsbaden",
-      "prices": true
+      "terms": "^Observera att entréavgiften endast gäller enkel entré\\."
     }
   ],
   "sandhamn-seglarhotell-spa": [
@@ -12813,10 +12914,30 @@
   ],
   "veberodsbadet": [
     {
+      "url": "https://moten.lund.se/welcome-sv/namnder-styrelser/kommunfullmaktige/kommunfullmaktige-25-26-november-2026/agenda/bilaga-5-taxor-och-avgifter-2027-lunds-kommuns-verksamheter-inom-idrott-ungdom-kultur-bibliotek-samt-samlingslokalerpdf-83963?downloadMode=open#page=20",
+      "title": "Beslutad engångsentré 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "veberodsbadet",
+      "heading": "Lunds friluftsbad – engångsentré",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
+    },
+    {
+      "url": "https://moten.lund.se/welcome-sv/namnder-styrelser/kommunfullmaktige/kommunfullmaktige-25-26-november-2026/agenda/bilaga-5-taxor-och-avgifter-2027-lunds-kommuns-verksamheter-inom-idrott-ungdom-kultur-bibliotek-samt-samlingslokalerpdf-83963?downloadMode=open#page=20",
+      "title": "Beslutade säsongskort 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "veberodsbadet",
+      "heading": "Lunds friluftsbad – säsongskort",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 7
+    },
+    {
       "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad#h-Entrefriluftsbaden",
-      "title": "Entré och säsongskort för friluftsbad",
+      "title": "Kommunens besöksinformation för friluftsbaden",
       "heading": "Entré friluftsbaden",
-      "prices": true
+      "terms": "^Observera att entréavgiften endast gäller enkel entré\\."
     }
   ],
   "veddige-simhall": [

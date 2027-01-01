@@ -19,6 +19,17 @@ const venues=new Map([
   ["no-bryne-svommehall",["b","1121","Time kommune","Sveinsvollsvegen 5, 4340 Bryne, Norge",[58.7341169,5.6431786],"Bryne svømmehall"]],
 ]);
 const poolsK=[{name:"25 m basseng",length:25},{name:"12,5 m basseng",length:12.5}];
+// New separately sourced nominal main-pool water temperature must not
+// disable the existing exact municipal hours route. Only this precise
+// additive shape, source and valid timestamp are admitted.
+function exactKarmoyPools(pools){
+  if(isDeepStrictEqual(pools,poolsK))return true;
+  if(pools.length!==poolsK.length)return false;
+  const proof=pools[0]?.temperatureSource,stamp=Date.parse(proof?.checkedAt);
+  return proof?.url==="https://www.medley.no/dokumenter/innbydelser/2027/Januar/20270109KarmOySKSkudenes_AakraSparebankOpenI.pdf" &&
+    Number.isFinite(stamp)&&stamp>=Date.parse("2027-01-01T13:41:48.348Z") &&
+    isDeepStrictEqual(pools,[{...poolsK[0],temperatureApproximate:28,temperatureSource:{url:proof.url,checkedAt:proof.checkedAt}},poolsK[1]]);
+}
 export function karmoyBryneVenue(market,facility,section) {
   const match=venues.get(facility.id);
   if (!match || market!=="no" || section.id!==facility.id || facility.sections.length!==1 ||
@@ -32,7 +43,7 @@ export function karmoyBryneVenue(market,facility,section) {
   if(match[0]==="k") {
     if(section.sources.hoursSupplement!==undefined) return undefined;
     if(section.poolCount!==undefined || (section.pools.length &&
-      (!isDeepStrictEqual(section.pools,poolsK)||section.sources.facts?.url!==src.k))) return undefined;
+      (!exactKarmoyPools(section.pools)||section.sources.facts?.url!==src.k))) return undefined;
   } else {
     const pool=section.pools[0];
     if(section.pools.length!==1 || pool.name!=="Hovedbasseng" || pool.kind!=="lap" || pool.length!==25 ||

@@ -1,3 +1,4 @@
+import {alhedeHolidayPoster,alhedeHolidayDigest,alhedeHolidayFrom,alhedeHolidayUntil} from "./danish-alhede-holiday-tariff.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const danishTicketReviews = [
   {
@@ -3593,6 +3594,7 @@ export const danishTicketReviews = [
     website: "https://tonderhallerne.dk/",
     url: "https://tonderhallerne.dk/svoemmehal-og-spabad/praktisk-information/",
     checkedAt: "2026-12-31T13:51:13.526Z",
+    until: "2027-01-01T13:44:15.000Z",
     proofs: ["Entre billet: Voksen: 60kr Studerende/Pensionist: 45kr Barn 3-15 år: 30kr Baby/Tumling 0-2 år gratis* ifølge en voksen.", "børn under 3 år skal bære blebadebukser – også selvom barnet ikke længere bruger ble.", "Klippekort 10 turs (uden adgang til hold): Voksen: 520 kr Studerende/Pensionist: 390kr Barn 3-15 år: 270kr", "10 klip til Sauna Gus: 449kr", "Sæsonkort 3 mdr: Voksen: 1160kr Studerende/Pensionist: 720kr Barn 3-15 år: 640kr", "Sauna Gus: Entre billet til gus u. Svømmehal: 50kr", "Som handicappet betaler man normal takst, mens ledsageren har gratis adgang under opholdet."],
     destination: ["Tønder Svømmehal","","550","Tønder Svømmehal","Sønderlandevej 4, 6270 Tønder","indoor",false],
     digest: "c775d94d7160f5a1a1062fbae125d1652ef773b6671ca9778653fc231e0eb504",
@@ -5780,4 +5782,95 @@ for (const [sectionId,digest,checkedAt] of januaryPostRollover) {
   // recheck. Keep its original annual expiry only in the new rule.
   prior.until=checkedAt;
   danishTicketReviews.push({...rule,checkedAt});
+}
+
+// Current adopted 2027 tariff table is linked by Tønder Kommune from
+// https://www.toender.dk/din-kommune/oekonomi/takster-og-priser/.
+// The municipal 15 Dec 2026 public facility accordion names the three
+// indoor pools Arrild, Skærbæk and Tønder, and the municipal revised budget
+// p28 explicitly names that same group (including Tønder):
+// https://www.toender.dk/media/cgscdzzv/260226_budgetinformation-2026-revideret-26022026.pdf#page=28.
+// Exact current Tønder operator practical page independently confirms the
+// adult and 3–15 child single prices, digest c775d94d7160f5a1a1062fbae125d1652ef773b6671ca9778653fc231e0eb504.
+// The 0–2 rate differs (old operator free with adult vs municipal 10 DKK).
+// Do not publish either as the Tønder current price or extend other products.
+danishTicketReviews.push({
+  sectionId:"dk-toender-svoemmehal",website:"https://tonderhallerne.dk/",
+  destination:["Tønder Svømmehal","","550","Tønder Svømmehal","Sønderlandevej 4, 6270 Tønder","indoor",false],
+  url:"https://www.toender.dk/media/meslncpr/takstblad-2027-hjemmeside.pdf",pdfPage:9,
+  checkedAt:"2027-01-01T13:44:15.000Z",until:"2027-12-31T23:00:00Z",digest:"be864ef3c5d764ebc905333303efecbf3896b81cde31300f566a729bd6869388",
+  proofs:["Kr. inkl. evt. moms 2026 2027","Kommunale svømmehaller (fælles takster) Enkeltbillet Børn (0-2 år) 10,00 10,00 Børn (3-15 år) 30,00 30,00 Voksen (16-64 år) 60,00 60,00"],
+  // Both archived rows are duplicate descriptions of the same single
+  // ticket, not separate products. Any differently owned offer is kept.
+  exactPreviousSet:true,
+  previous:{url:"https://tonderhallerne.dk/svoemmehal-og-spabad/praktisk-information/",checkedAt:"2026-12-31T13:45:43.116Z",title:"Entré",scope:"Enkeltbillet",prices:["Voksen 60 kr.","Studerende og pensionister 45 kr.","Barn 3–15 år 30 kr.","Børn 0–2 år i følge med en voksen gratis"],terms:["Alle børn under 3 år skal have blebadebukser på."]},
+  previousAlternatives:[{url:"https://tonderhallerne.dk/svoemmehal-og-spabad/praktisk-information/",checkedAt:"2026-12-11T12:00:00.000Z",title:"Entré",scope:"Voksen 60 kr, prices valid from 15/10/2025; student/pensioner 45 kr; child 3-15: 30 kr; baby 0-2 free with adult",prices:["Voksen: 60 kr"],terms:[]}],
+  offer:{title:"Entré",scope:"Kommunens 2027-takst, bekræftet af Tønder Svømmehals prisside",prices:["Voksen 16–64 år 60 kr.","Barn 3–15 år 30 kr."],terms:["Kommunens 2027-takst og hallens ældre prisside er ikke enige om prisen for børn 0–2 år. Tjek den aktuelle pris for denne aldersgruppe og øvrige billettyper hos operatøren.","Alle børn under 3 år skal have blebadebukser på."]},
+});
+
+// The two separately pinned municipal price articles changed on Jan 1.
+// Each public venue model was checked independently; the Kastrup article
+// still names its warm-pool ticket, while Vestamager does not name one.
+for (const [sectionId,digest,priorReceiptAt,warm] of [
+  ["dk-kastrup-svoemmehal","1ba5d065b920e55b3fffb1ed36515c7e4108ae869ad37e06e4205800bc7d713b","2026-12-31T13:45:43.116Z",true],
+  ["dk-vestamager-svoemmehal","ed6f6aaf48be04262c3898481bf7a86a13c7adf03a9da50cc5f4890e951435ab","2026-12-31T20:46:34.193Z",false],
+]) {
+  const old=danishTicketReviews.find(r=>r.sectionId===sectionId&&r.checkedAt.startsWith("2026-12-31T11:59:15"));
+  if(!old)throw Error("Missing exact preceding Tårnby tariff");
+  const checkedAt="2027-01-01T13:46:05.000Z";
+  old.until=checkedAt;
+  const receiptAt=stamp=>({url:old.url,checkedAt:stamp,...structuredClone(old.offer)});
+  danishTicketReviews.push({sectionId,website:old.website,url:old.url,destination:old.destination,
+    checkedAt,digest,previous:receiptAt(priorReceiptAt),previousAlternatives:[receiptAt(old.checkedAt)],
+    proofs:["Svømmehallen er gratis for børn under 2 år. Børn 2-17 år.","Du betaler samme pris som børn, når du modtager offentlig pension.",
+      "En enkeltbillet giver adgang til en af Tårnbys Kommunes svømmehaller og kan kun bruges én gang.",
+      warm?"Børn Enkeltbillet: 32 kroner. Varmtvandsbassin: 32 kroner. 10-turskort: 230 kroner.":"Børn Enkeltbillet: 32 kroner. 10-turskort: 230 kroner.",
+      warm?"Voksne Enkeltbillet: 55 kroner. Varmtvandsbassin: 55 kroner. 10-turskort: 450 kroner.":"Voksne Enkeltbillet: 55 kroner. 10-turskort: 450 kroner.",
+      "Årskort: 890 kroner. (Har du ikke bopæl i Tårnby Kommune er prisen 1.350 kroner).","Årskort: 2.075 kroner. (Har du ikke bopæl i Tårnby Kommune er prisen 3.000 kroner)."],
+    offer:{title:"Entré",scope:"Kommunens offentliggjorte billetpriser",
+      prices:["Voksen 55 kr.","Barn 2–17 år eller offentlig pensionist 32 kr.","Barn under 2 år gratis",...(warm?["Varmtvandsbassin: voksen 55 kr., barn 32 kr."]:[]),
+        "10-turskort: voksen 450 kr., barn 230 kr.","Årskort, voksen: Tårnby-borger 2.075 kr., udenbys 3.000 kr.","Årskort, barn: Tårnby-borger 890 kr., udenbys 1.350 kr."],
+      terms:["Online-enkeltbillet gyldig i 90 dage fra køb; ved udskrift i billetautomaten skal den bruges straks.",
+        "Årskort er personligt og gælder én adgang dagligt; klippekort er gyldigt ét år og kan deles.",
+        warm?"Køb billet senest én time før lukketid. Den navngivne varmtvandsbillet er ikke oplyst som et tillæg.":"Køb billet senest én time før lukketid.",
+        "Betalingskort og MobilePay; begrænset kontantbetaling. Priserne er ikke mærket med et særskilt år."]},
+  });
+}
+
+// The current owner holiday poster is for the dated 2026/27 programme.
+// A future Jan 2–3 price cannot be activated by the Jan 1 observation;
+// require a direct exact recheck inside the event window. No annual price.
+danishTicketReviews.push({
+  sectionId:"dk-alhede-hallernes-svoemmehal",website:"https://alhede-hallerne.dk/svoemmehal/",
+  destination:["Alhede-Hallernes Svømmehal","","791","Alhede-Hallernes Svømmehal","Trehusevej 7, 7470 Karup J","indoor",false],
+  url:alhedeHolidayPoster,imagePoster:true,checkedAt:"2027-01-01T13:48:00.000Z",from:alhedeHolidayFrom,until:alhedeHolidayUntil,digest:alhedeHolidayDigest,
+  proofs:["LØRDAG D. 2/1 KL. 09.00 - 13.00","SØNDAG D. 3/1 KL. 09.00 - 13.00","VOKSEN KR. 45,00","BARN KR. 40,00"],
+  offer:{title:"Entré",scope:"Juleferiens svømning 2.–3. januar 2027",prices:["Voksen 45 kr.","Barn 40 kr."],terms:["Taksterne er fra hallens juleplakat for 2.–3. januar 2027. Plakaten angiver ikke aldersgrænsen for børnebillet; bekræft den og aktuel adgang hos operatøren. Almindelige takster efter juleferien er ikke bekræftet."]},
+});
+
+// January 1 direct native rechecks of two previously reviewed venue tariffs.
+// Arden retains its stated effective-since date (not a new 2027 edition),
+// while Sportspark has the identical article and temporary reduced tariff.
+// Supersede only the exact old owned receipts; no new access or reopening.
+{
+  const old=danishTicketReviews.find(r=>r.sectionId==="dk-arden-svoemmehal"&&r.digest==="308acc20466874b21b1dc61b177b904dfe3b886d0f5d2047dc23e02d46c7e63d");
+  if(!old)throw Error("Missing exact previous Arden tariff");
+  const checkedAt="2027-01-01T13:57:50.000Z";old.until=checkedAt;
+  danishTicketReviews.push({...old,until:undefined,checkedAt,digest:"a68a28a287d6d1b69ecfaf5da6541fdc8933a7aa15adf7b5a4e0a2e07854c657",
+    previous:{url:old.url,checkedAt:"2026-12-31T13:15:06.521Z",...structuredClone(old.offer)},
+    previousAlternatives:[{url:old.url,checkedAt:old.checkedAt,...structuredClone(old.offer)}],
+    proofs:["Priser på svømmebilletter pr. 1. august 2025: Voksen (15+): 45 kr. Barn (2-14 år): 35 kr.* Baby (0-1 år): 15 kr.*","10-turskort (Voksen): 405 kr. 10-turskort (Barn): 315 kr. Årsmedlemsskab: 2.200 kr. Sauna: 25 kr. (hvis du kun ønsker at benytte saunaen og ikke svømme)","*Hvis du har et almindeligt medlemsskab i Arden Fitness er det gratis for dig at svømme indenfor svømmehallens offentlige åbningstider."],
+    offer:{title:"Entré",scope:"Operatørens gældende prisliste fra 1. august 2025",
+      prices:["Fra 15 år 45 kr.","Barn 2–14 år 35 kr.","Baby 0–1 år 15 kr.","10 ture voksen 405 kr., barn 315 kr.","Årsmedlemskab 2.200 kr.","Kun sauna uden svømning 25 kr."],
+      terms:["Almindeligt medlemskab af Arden Fitness giver gratis adgang i den offentlige åbningstid.","Prissiden har datoen 1. august 2025, ikke en ny 2027-takst; bekræft aktuelle vilkår hos operatøren.","Børn under 12 år skal ledsages af en voksen eller person over 15 år."]},
+  });
+}
+{
+  const old=danishTicketReviews.find(r=>r.sectionId==="dk-sportspark-blaavandshuk"&&r.digest==="26d0bd149ea59c70b02ff3115e4a37855c57b4965b095abec62440e43902271e");
+  if(!old)throw Error("Missing exact previous Sportspark tariff");
+  const checkedAt="2027-01-01T13:57:50.000Z",until=old.until;old.until=checkedAt;
+  danishTicketReviews.push({...old,checkedAt,until,exactPreviousSet:true,
+    previous:{...structuredClone(old.previous),checkedAt:"2026-12-31T14:15:19.566Z"},
+    previousAlternatives:structuredClone(old.previousAlternatives),
+  });
 }

@@ -17,12 +17,20 @@ const data={primary:r.primaryDigest,secondary};
 test("Laajavuori completed 2025 access improvements scope only to changing-room passage",()=>{
  const {c,s}=seed();assert.equal(s.amenities.accessible?.available??null,null);
  applyFinnishVisitorFacts(c,"2027-01-01T13:22:00Z");const before=structuredClone(s);
- assert.equal(s.amenities.accessible?.available??null,null);applyFinnishVisitorFacts(c,at);
+ assert.equal(s.amenities.accessible?.available??null,null);applyFinnishVisitorFacts(c,"2027-01-01T13:40:33.676Z");
  assert.deepEqual(s.amenities.accessible,{available:true,note:r.note,guidance:r.note,source:{url:r.url,checkedAt:entry.checkedAt}});
  assert.match(s.amenities.accessible.note,/pukuhuoneita parannettiin/u);
  assert.match(s.amenities.accessible.note,/ei esteetöntä pääsyä altaisiin/u);
  assert.deepEqual(s.amenities,{...before.amenities,accessible:s.amenities.accessible});
  for(const k of ["pools","admission","hours","closure"]) assert.deepEqual(s[k],before[k]);assert.ok(isCatalogue(c));
+ // Independent current operator inventory was verified after the access
+ // review; all five earlier measured basins and all other facts stay exact.
+ const afterAccess=structuredClone(s);
+ assert.equal(afterAccess.pools.length,5);
+ applyFinnishVisitorFacts(c,at);
+ afterAccess.pools.push({name:"Poreallas",kind:"leisure",temperature:[34,34],
+   temperatureSource:{url:"https://www.scandichotels.com/fi/hotellit/scandic-laajavuori/kylpyla",checkedAt:"2027-01-01T13:40:33.677Z"}});
+ assert.deepEqual(s,afterAccess);assert.ok(isCatalogue(c));
 });
 test("whole dated signed minutes text digest and current named operator spa required",()=>{
  const {f,s}=seed(),p=page(f),before=structuredClone(s);assert.ok(p);

@@ -4103,4 +4103,18 @@ export const danishVisitorReviews = [
     amenities:{sauna:"ét til at sidde på i saunaen, og ét til at tørre sig med efterfølgende."},
     amenityGuidance:{sauna:"Vinterbad Bryggen har to saunaer i vogne ved havnebadet, normalt kun for medlemmer. På udvalgte gæstebadedage i vintersæsonen er gæster fra 18 år velkomne gratis uden tilmelding eller medlemskab. Foreningen angiver første søndag i november, december, februar, marts og april; bekræft aktuel dato, adgang og aflysninger i foreningens aktivitetskalender. Sauna indgår ikke i havnebadets almindelige frie adgang, og foreningen sælger ikke dagsbilletter."},
   },
+
+  {
+    // Current owner explicitly describes a level entrance and the elevator
+    // between foyer and basement housing the operating pool. The separate
+    // swimming article identifies the same public Tørring facility:
+    // https://gudenaacenteret.dk/svoemmehal/ SHA
+    // 9ac397b958a59437a43521e2af615a8a627d0acb7c65fb41151ea5beb6e7a950.
+    sectionId:"dk-svoemmehallen-i-gudenaacenteret",website:"https://gudenaacenteret.dk/svoemmehal/",
+    destination:["Svømmehallen i Gudenåcenteret","","766","Svømmehallen i Gudenåcenteret","Kirkevej 10, 7160 Tørring","indoor",false],
+    url:"https://gudenaacenteret.dk/oversigt-parkering/",checkedAt:"2027-01-01T13:55:00.000Z",
+    digest:"c728b8557884dc5a8876f12ddbe49814a310410be7b073a876df0b0b1b4e7619",
+    amenities:{accessible:"Fra Parterren er der hhv. trappe og elevator op til forhallen (foyeren),"},
+    amenityGuidance:{accessible:"Gudenåcenterets parkeringsvejledning angiver, at P-plads 2 på Kirkevej ligger i niveau med hovedindgangen og forhallen, og at der er elevator mellem forhallen og parterren, hvor svømmehallen ligger. Dette dokumenterer centrets adgangsvej til svømmehallens etage; spørg om adgang gennem selve svømmehallens døre, omklædning og adgang til vandet, som ikke er bekræftet."},
+  },
 ];

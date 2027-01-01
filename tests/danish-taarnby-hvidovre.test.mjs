@@ -34,3 +34,22 @@ test("Hvidovre seasonal closure ends May 31 and never implies a summer timetable
  const independent={...s,closure:{...hvidovreSeasonClosure,to:"2027-06-02"}};
  assert.equal(r.matches({...f,sections:[independent]},independent),false);
 });
+
+test("Jan 1 Tårnby tariff changes replace only exact archived purchases per venue",()=>{
+ for(const [id,warm] of [["dk-kastrup-svoemmehal",true],["dk-vestamager-svoemmehal",false]]){
+  const [old,now]=nordicTicketReviews.get(id),source={url:now.url,checkedAt:now.checkedAt};
+  assert.equal(old.until,now.checkedAt);
+  assert.equal(recordNordicTicket({id},old,{url:old.url,checkedAt:old.until},true),false);
+  const s={id,admission:[structuredClone(now.previous)]};
+  assert.equal(recordNordicTicket(s,now,source),true);
+  assert.deepEqual(s.admission,[{...source,...now.offer}]);
+  assert.ok(now.offer.prices.includes("Voksen 55 kr."));
+  assert.ok(now.offer.prices.includes("Barn 2–17 år eller offentlig pensionist 32 kr."));
+  assert.equal(now.offer.prices.some(t=>t.startsWith("Varmtvandsbassin:")),warm);
+  assert.ok(now.offer.prices.includes("Årskort, voksen: Tårnby-borger 2.075 kr., udenbys 3.000 kr."));
+  assert.ok(now.offer.prices.includes("Årskort, barn: Tårnby-borger 890 kr., udenbys 1.350 kr."));
+  assert.equal(recordNordicTicket({id},now,{url:taarnbyPriceUrls[warm?1:0],checkedAt:source.checkedAt},true),false);
+  const independent={...structuredClone(now.previous),prices:["Other price"]};s.admission=[independent];
+  assert.equal(recordNordicTicket(s,now,source),false);assert.deepEqual(s.admission,[independent]);
+ }
+});

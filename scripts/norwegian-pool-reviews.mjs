@@ -913,6 +913,20 @@ export const norwegianPoolReviews = [
       { name: "Hovudbasseng", add: true, measuredLength: 25, proof: "Hjeltefjorden arena og svømmehall Rong v/Øygarden u.skule 25 m basseng stupetårn" },
     ],
   },
+  // The same reviewed municipal completed inventory also identifies a
+  // distinct child basin (page 10), corroborated by the completed general
+  // contractor reference https://www.ulveseth.no/prosjekter/hjeltefjorden-arena-symjehall/
+  // (checked 2027-01-01T13:55:25.031Z, 250878fa6993d91f83d89a6c818fc1226b5c486fce848cb91f7cd0f5dc7fbbd5).
+  // Keep the existing municipal geometry owner, exact main length and all
+  // independent temperatures: no child dimension or water temp inferred.
+  {sectionId:"no-hjeltefjorden-arena-svommehall",
+    website:"https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/fritid/offentleg-bading/",
+    destination:["Hjeltefjorden Arena svømmehall","Øygarden kommune","4626","Hjeltefjorden Arena svømmehall","Ternholmvegen 61","indoor",false],
+    url:"https://www.oygarden.kommune.no/_f/p1/i3a7338b4-c9bf-46c5-ba03-14ba490aa6cb/behovsanalyse-idrettsanlegg-i-oygarden.pdf",
+    checkedAt:"2027-01-01T13:55:26.141Z",digest:"ca9aa6215fdc93310cc9ef7913f24ed59ea65c6861ac26c6315beafec6263da9",pdfPage:10,
+    inventory:[],priorLayout:{checkedAt:"2026-12-30T07:58:08.705Z",pools:[{name:"Hovudbasseng",measuredLength:25}]},
+    pools:[{name:"Hovudbasseng",add:true,measuredLength:25,proof:"Hjeltefjorden arena og svømmehall 25 m basseng, stupetårn, barnebasseng"},
+      {name:"Barnebasseng",kind:"leisure",add:true,proof:"Hjeltefjorden arena og svømmehall 25 m basseng, stupetårn, barnebasseng"}]},
   {
     sectionId: "no-holmlia-bad",
     url: "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/holmlia-bad/",
@@ -1599,5 +1613,58 @@ export const norwegianPoolReviews = [
     digest:"4e282d3e851773c08e56ca7b1029bd49d11093638fb83fc6d7c43527418cc52e",
     pools:[{name:"Velværebasseng",kind:"leisure",temperatureApproximate:34,
       proof:"34° i velværeavdelingen, 18 år og oppover"}]},
+
+  // Recent federation invitations describe general nominal water
+  // characteristics, not real-time measurements or special event heating.
+  // Karmøy's 2027 venue is corroborated by the 2025 same description and
+  // current owner exact two-basin inventory (idrettshaller-og-idrettsanlegg,
+  // checked 2027-01-01T13:50:07.526Z, d564ab4ef20300a370c0beecbcc27ee09cf3f56ce071e55e6bbb106a50b22dff).
+  {sectionId:"no-karmoyhallen",website:"https://www.karmoy.kommune.no/innbygger/kultur-og-fritid/karmoyhallen/",
+    destination:["Karmøyhallen","Karmøy kommune","1149","Karmøyhallen","Eidsbakkane 13, 4250 Kopervik","indoor",false],
+    url:"https://www.medley.no/dokumenter/innbydelser/2027/Januar/20270109KarmOySKSkudenes_AakraSparebankOpenI.pdf",
+    checkedAt:"2027-01-01T13:41:48.348Z",digest:"92ef2aa9cd45efb75bf5e0c216858a7ca414735585d28e7f7cf4f7d1cfbe852d",pdfPage:1,
+    pools:[{name:"25 m basseng",length:25,temperatureApproximate:28,
+      proof:"25m basseng, kloret ferskvann, 6 baner, temperatur ca. 28 grader."}]},
+  // Exact Volda main basin: current municipal owner independently lists
+  // 15 x 25m six lanes; other named basins and their temperatures unchanged.
+  {sectionId:"no-voldabadet",website:"https://www.volda.kommune.no/voldabadet/aktuelt/opningstider-2026.202677.aspx",
+    destination:["Voldabadet","Volda kommune","1577","Voldabadet","Joplassvegen 1, 6103 Volda","indoor",false],
+    url:"https://www.medley.no/dokumenter/innbydelser/2026/Desember/20261205VoldaSKJulelaugetI.pdf",
+    checkedAt:"2027-01-01T13:42:26.979Z",digest:"1dd14dcdf4b181b9234e65fb913c29930eeb877fd4e0e56245e7ce118d7e9f3c",pdfPage:2,
+    pools:[{name:"Hovudbasseng",kind:"lap",length:25,temperatureApproximate:27,
+      proof:"25 m ferskvatn, 6 baner á 2,5 m breidde med bølgjebrytande baneskiljarar ø15, vasstemperatur ca. 27 °C."}]},
+  // Åstveit exact Jan9, Jan16 2027 and Feb14 2026 invitations all describe
+  // the same six-lane general nominal 27°C. Current Bergen owner documents
+  // its 25m basin independently. Do not assign new width/lanes from this.
+  {sectionId:"no-astveit-svommehall",website:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+    destination:["Åstveit svømmehall","Bergen kommune","4601","Åstveit svømmehall","Tertnesveien 31, 5113 Bergen","indoor",false],
+    url:"https://www.medley.no/dokumenter/innbydelser/2027/Januar/20270109AstveitSKFredagsmedleypAenlOrdag_5friI.pdf",
+    checkedAt:"2027-01-01T13:43:34.969Z",digest:"76db8c5cfcad94b784cd7cba18364b8c26092845b4b16d0303709f18f8baf55d",pdfPage:1,
+    pools:[{name:"Hovedbasseng",kind:"lap",length:25,temperatureApproximate:27,
+      proof:"Bassenget har 6 baner og holder ca. 27 grader."}]},
+  {sectionId:"no-slatthaughallen",website:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+    destination:["Slåtthaughallen","Bergen kommune","4601","Slåtthaughallen","Slåtthaugvegen 142, 5222 Nesttun","indoor",false],
+    url:"https://www.medley.no/dokumenter/innbydelser/2026/Desember/20261205DelfanaDelfanaMini-cupI.pdf",
+    checkedAt:"2027-01-01T13:47:18.659Z",digest:"4fe3719df3ad21ced6e5e2c15e1baa710ddf8e9181ad20cc0a9f0e62bb6ed311",pdfPage:2,
+    pools:[{name:"Hovedbasseng",kind:"lap",length:25,temperatureApproximate:27,
+      proof:"Stevnet avholdes i Slåtthaughallen. Det er 25 meters basseng med seks baner og bølgebrytende baneskillere. Vanntemperatur ca. 27 °C."}]},
+  // Moheia's post-renovation 2025, Feb and Nov 2026 invitations give the
+  // same general characteristics; keep the separately reviewed November
+  // lane provenance and all independent warm-basin data unchanged.
+  {sectionId:"no-moheia-bad",website:"https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+    destination:["Moheia bad","Rana kommune","1833","Moheia bad","Øvre Idrettsvei 4, Mo i Rana","indoor",false],
+    url:"https://www.medley.no/dokumenter/innbydelser/2026/Februar/20260221RanaSKSbhOpenI.pdf",
+    checkedAt:"2027-01-01T13:48:38.420Z",digest:"61a30e09f2a0e0f414b541127970ecd08ee7339e97fa2ce8da7053dd25f933ba",pdfPage:1,
+    pools:[{name:"Hovedbasseng",kind:"lap",length:25,temperatureApproximate:27,
+      proof:"Bassenget har kloret ferskvann og temperatur på ca. 27 grader. 25 meters lengde, 6 baner,"}]},
+  // The June2026 invitation is for the currently existing Førdehuset
+  // basin, not a future proposed second competition pool.
+  {sectionId:"no-fordehuset-svommehall",website:"https://fordehuset.no/symjehallen",
+    destination:["Førdehuset svømmehall","Førdehuset svømmehall","4647","Førdehuset svømmehall","Angedalsvegen 5","indoor",false],
+    url:"https://www.medley.no/dokumenter/innbydelser/2026/Juni/20260606FOrdeILSymjingMinisprintenI.pdf",
+    checkedAt:"2027-01-01T13:49:16.410Z",digest:"b431ae2f7781e2441a99b9e5244b693d1d452cb249b91080dfe8f983e3e30240",pdfPage:2,
+    pools:[{name:"Svømmebasseng",kind:"lap",length:25,temperatureApproximate:27,
+      proof:"Bassenget: 25m ferskvatn, 27 grader C, 6 baner med bølgjedempande banetau."}]},
+
 
 ];

@@ -17,6 +17,31 @@ const registryRows=["Esteetön pysäköintimahdollisuus","Esteetön sisäänpä�
 // University of Jyväskylä, CC BY 4.0. In each case preserve the exact scope
 // and corroborate today's venue identity/continued facilities independently.
 export const adaptedAccessSpecs={
+  "fi-aurajarvi-sastamala":{
+    name:"Aurajärvi",owner:"Äetsän Kunto 81 ry",code:"790",address:"Aurajärventie 757, 32740 Sastamala",
+    website:"https://www.aetsankunto81.fi/aurajarven-rantasauna/",point:[61.33105,22.61039],environment:"indoor",kind:"completed-men-sauna-doors-html",
+    url:"https://aetsankunto81.fi/aurajarven-rantasauna/",
+    primaryTitle:"Aurajärven rantasauna – Äetsän Kunto 81 ry",primaryHeading:"Aurajärven rantasauna",
+    primaryEvidence:["Kevään 2025 aikana Aurajärven rantasaunan käyttövesijärjestelmä on uusittu sekä ns miesten puolen sauna peruskorjattu. Hanke on saanut EU:n maaseuturahoitusta Leader-ryhmältä Joutsenten Reitti."],
+    supplement:"https://maaseutuverkosto.fi/projects/aurajarven-rantasaunan-toisen-saunan-ja-koko-rakennuksen-kayttovesijarjestelman-peruskorjaus/",
+    secondaryTitle:"Aurajärven rantasaunan toisen saunan ja koko rakennuksen käyttövesijärjestelmän peruskorjaus - Maaseutuverkosto",
+    secondaryHeading:"Aurajärven rantasaunan toisen saunan ja koko rakennuksen käyttövesijärjestelmän peruskorjaus",
+    evidence:["Hanke toteutettiin ajalla 21.2. - 25.5.2025. Hankkeen aikana uusittiin Aurajärven rantasaunan käyttövesijärjestelmä ja vesiö. Lisäksi ns miesten saunan ja pesuhuoneen lattiat laatoitettiin uudelleen. Saunaan lisättiin eristettä seiniin ja kattoon energiatehokkuuden parantamiseksi sekä panelointiin seinät ja katto uudelleen. Lauteet uusittiin hyödyntäen vanhoja lauderunkoja. Kiukaan taustan palomuuri laatoitettiin ja hankittiin uusi kiuas. Uusittiin sekä saunan ja pesuhuoneen että pesuhuoneen ja pukuhuoneen väliset ovet esteettömiksi. Lisäksi uusittiin saunan valaistus ja lisättiin kaiteita turvallisuuden parantamiseksi.",
+      "Hankkeen tuloksena Aurajärven rantasaunan käyttövesijärjestelmä uusittiin ja ns miesten sauna remontoitiin nykyaikaiseksi ja turvalliseksi samalla saunan energiatehokkuutta parantaen. Esteettömyyttä parannettiin vaihtamalla saunan ja pesuhuoneen sekä pesuhuoneen ja pukuhuoneen väliset ovet leveämmiksi."],
+    note:"Miesten saunaosaston puku- ja pesutilan sekä pesutilan ja saunan väliset ovet levennettiin keväällä 2025 ja turvallisuutta lisättiin kaiteilla. Äetsän Kunto 81 ry vahvistaa nykyisellä sivullaan miesten saunaosaston toteutuneen remontin. Varmista juuri sinulle sopiva kulkureitti ja tilojen nykyinen saatavuus ylläpitäjältä; naisten tilojen, koko rakennuksen tai veteenmenon esteettömyyttä ei ole tällä tiedolla vahvistettu.",
+  },
+  "fi-usva-spa-helsinki":{
+    name:"USVA Spa by Terhen",owner:"Terhen",code:"091",address:"Mannerheimintie 5, 00100 Helsinki",
+    website:"https://usvaspa.fi/",point:null,environment:"indoor",kind:"hotel-spa-lift-html",
+    url:"https://www.nh-collection.com/en/hotel/nh-collection-helsinki-grand-hansa/services",
+    primaryTitle:"Services NH Collection Helsinki Grand Hansa - Helsinki",primaryHeading:"Services & Installations: NH Collection Helsinki Grand Hansa",
+    primaryEvidence:["USVA is located on basement level 1, hotel guests can access the spa area directly via the lifts. USVA Wellness Club members can enter through the Kaivopiha entrance.","Wheelchair accessible elevators"],
+    supplement:"https://www.nhcollectionhelsinki.com/palvelut/",secondaryTitle:"Palvelut | NH Collection Helsinki Grand Hansa",secondaryHeading:"Palvelut",
+    evidence:["USVA sijaitsee kellarikerroksessa 1. Hotellivieraat pääsevät spahan suoraan hisseillä. USVA Wellness Clubin jäsenet pääsevät span tiloihin Kaivopihan sisäänkäynnin kautta."],
+    operatorUrl:"https://usvaspa.fi/info/",operatorTitle:"Info - USVA Spa",operatorHeading:"Info",
+    operatorEvidence:["USVA by Terhen, located at KaivopihaNH Collection Helsinki Grand HansaMannerheimintie 5, 00100Helsinki, Finland","Day Spa + Gym access: €39"],
+    note:"Hotellin mukaan USVA sijaitsee kellarikerroksessa, ja hotellivieraat pääsevät spahan suoraan hissillä. NH Collection ilmoittaa hotellissa olevan pyörätuolille soveltuvia hissejä. Varmista juuri sinulle sopiva hissireitti hotellilta. Päivävieraan esteetöntä reittiä tai pääsyä sauna-, pesu- tai allastiloihin ei tällä tiedolla vahvisteta.",
+  },
   "fi-solbackan-uima-allas":{
     name:"Solbackan uima-allas",owner:"Fastighets Ab Sibbo Solbacka",code:"753",address:"Massbyntie 101, 01150 Söderkulla",
     website:"https://www.solbacka.fi/",point:[60.2979834691274,25.297428707877998],environment:"indoor",reservationOnly:true,
@@ -284,7 +309,13 @@ export function adaptedAccessSectionMatches(id,section){
 }
 export function adaptedAccessMatches(id,facility,section){
   const r=adaptedAccessSpecs[id];
-  return Boolean(r&&facility?.id===id&&facility.name===r.name&&facility.operator===r.owner&&facility.municipalityCode===r.code&&
+  // The current municipal destination refresh returns an empty operator for
+  // this one exact address/point/unchanged facts source, although both the
+  // reviewed seed and active club identify the proprietor. Reject any other
+  // operator or changed location; do not make a generic missing-owner alias.
+  const ownerMatches=facility?.operator===r?.owner||id==="fi-aurajarvi-sastamala"&&r?.kind==="completed-men-sauna-doors-html"&&
+    facility?.operator===""&&section?.sources?.facts?.url===r.website;
+  return Boolean(r&&facility?.id===id&&facility.name===r.name&&ownerMatches&&facility.municipalityCode===r.code&&
     !facility.upcoming&&adaptedAccessSectionMatches(id,section));
 }
 
@@ -353,6 +384,20 @@ export function adaptedAccessPairFingerprint(id,url,data){
       !$("main a[href]").toArray().some(el=>el.attribs.href==="https://www.jarvela.fi/"&&visible($,$(el))))
       throw Error("Järvelä's municipal accessibility statement or exact venue changed");
     first=primary.digest;
+  }else if(r.kind==="completed-men-sauna-doors-html"){
+    const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary);
+    if(primary.canonical!==r.url||primary.title!==r.primaryTitle||
+       !visible($,$("h2").filter((_,el)=>norm($(el).text())===r.primaryHeading))||
+       !r.primaryEvidence.every(v=>visible($,$("p").filter((_,el)=>norm($(el).text())===v))))
+      throw Error("Aurajärvi current exact club or completed men's sauna corroboration changed");
+    first=hash([primary.canonical,primary.title,r.primaryHeading,r.primaryEvidence]);
+  }else if(r.kind==="hotel-spa-lift-html"){
+    const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary);
+    if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||
+       !visible($,$("p").filter((_,el)=>norm($(el).text())===r.primaryEvidence[0]))||
+       !visible($,$("li").filter((_,el)=>norm($(el).text())===r.primaryEvidence[1])))
+      throw Error("USVA precise hotel guest route or elevator adaptation changed");
+    first=hash([primary.canonical,primary.title,r.primaryHeading,r.primaryEvidence]);
   }else if(r.kind==="municipal-pool-ladder-html"){
     const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary),heading=$("h4").filter((_,el)=>norm($(el).text())===r.poolHeading);
     if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||
@@ -486,6 +531,25 @@ export function adaptedAccessPairFingerprint(id,url,data){
      !r.evidence.every(v=>secondary.text.includes(v)))throw Error("Adapted venue current official evidence changed");
   if(r.kind==="lipas-neva"&&(secondary.canonical!==r.supplement||secondary.title!=="Neva-Lyly - Willi Karvia"||
     !secondary.headings.includes("Neva-Lyly")))throw Error("Neva-Lyly current local tourism identity changed");
+  if(r.kind==="completed-men-sauna-doors-html"){
+    const $=load(data.secondary),report=$("main article.projects.status-publish.hanke_hanketilanne-paattynyt div#step10.project-loppuraportti");
+    if(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle||!secondary.headings.includes(r.secondaryHeading)||
+       report.length!==1||!r.evidence.every(v=>secondary.text.includes(v)&&visible($,report.find("p").filter((_,el)=>norm($(el).text())===v))))
+      throw Error("Aurajärvi completed men's sauna report changed");
+    return hash([first,secondary.canonical,secondary.title,r.secondaryHeading,r.evidence]);
+  }
+  if(r.kind==="hotel-spa-lift-html"){
+    const $=load(data.secondary);
+    if(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle||!secondary.headings.includes(r.secondaryHeading)||
+       !r.evidence.every(v=>visible($,$("p").filter((_,el)=>norm($(el).text())===v)))||
+       typeof data.operator!=="string"||data.operator.length>3_000_000)
+      throw Error("USVA exact Finnish hotel guest route changed");
+    const operator=nordicPageFingerprint(data.operator,r.operatorUrl),op=load(data.operator);
+    if(operator.canonical!==r.operatorUrl||operator.title!==r.operatorTitle||!operator.headings.includes(r.operatorHeading)||
+       !r.operatorEvidence.every(v=>visible(op,op("p").filter((_,el)=>norm(op(el).text())===v))))
+      throw Error("USVA current dedicated same-site day spa changed");
+    return hash([first,secondary.canonical,secondary.title,r.secondaryHeading,r.evidence,operator.canonical,operator.title,r.operatorHeading,r.operatorEvidence]);
+  }
   if(r.kind==="municipal-pool-ladder-html"){
     const $=load(data.secondary);
     if(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle||
@@ -595,13 +659,15 @@ export async function readAdaptedAccessPair(id,url,fetchImpl){
     return readSourceResponse(response,"html");
   };
   return {primary:await read(r.url,["municipal-pdf","municipal-manager-pdf"].includes(r.kind)?"application/pdf":r.kind.startsWith("lipas")?"application/json":"text/html"),
-    secondary:await read(r.supplement,"text/html"),...(["dated-spa-lobby-route-html","municipal-spa-access-html","municipal-pdf","municipal-award-html","municipal-tourism-interview-html"].includes(r.kind)?{operator:await read(r.website,"text/html")}:{} )};
+    secondary:await read(r.supplement,"text/html"),...(["hotel-spa-lift-html","dated-spa-lobby-route-html","municipal-spa-access-html","municipal-pdf","municipal-award-html","municipal-tourism-interview-html"].includes(r.kind)?{operator:await read(r.operatorUrl??r.website,"text/html")}:{} )};
 }
 
 
 // The two observations per review were completed at these times; never
 // advance the initial proof timestamp on an offline catalogue build.
 const reviewed={
+  "fi-aurajarvi-sastamala":["2027-01-01T14:04:39.880Z","f489ff96476da1831b0595018b8ebcdf11f1703d8f1d51050b8f8175981d8679"],
+  "fi-usva-spa-helsinki":["2027-01-01T13:51:36.383Z","f82591a44c33ea5dd44604b9281b9fb181c3a2b01612f14116cda0600f136c8e"],
   "fi-solbackan-uima-allas":["2027-01-01T13:35:16.613Z","9651b7ceb4708d88e136229a367334321a196ff20d4a617015594548194426ef"],
   "fi-scandic-aulangon-kylpyla":["2027-01-01T13:27:40.068Z","d293ea2e048f51c54e501e2f36b84a9c0bcb71046959c6c56204cc2a394490ff"],
   "fi-kylpyla-scandic-laajavuori":["2027-01-01T13:23:05.595Z","3ec7d498ff94e2c1e5160bfb3c334e7566196549566d0c90f8e63402b59c7116"],

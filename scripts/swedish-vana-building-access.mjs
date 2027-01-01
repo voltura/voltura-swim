@@ -25,34 +25,45 @@ export function verifyVanaBuildingDeclaration(html,r){
   const $=load(html);
   $("script,style,noscript,template,[hidden],[inert],[aria-hidden=true i]").remove();
   if($("h1").length!==1||normalize($("h1").text())!==r.hotel||!normalize($("body").text()).includes("Ramavtalsleverantören har i sitt anbud, genom att svara JA eller NEJ på ställda tilldelningskriterier avseende Tillgänglighet bekräftat"))return false;
-  return rows.every(label=>{
+  return (r.conference?[r.conference.passage,
+    "automatisk dörröppnare (huvudentré)?",r.conference.parking,
+    "fri passage till matsal/restaurang för person som använder rullstol?",
+    "personhiss för person som använder rullstol?"]:rows).every(label=>{
     const row=$("div").filter((_,e)=>$(e).children().length===0&&normalize($(e).text())===label);
     return row.length===1&&row.parent().children().length===2&&normalize(row.next().text())==="Ja";
   });
 }
 export function verifyVanaBuildingContract(html,r){
   const a=nordicPageFingerprint(html,r.regional);
-  if(a.canonical&&a.canonical!==r.regional||a.title!==r.contractHeading+" - Avropa.se"||a.headings.length!==1||a.headings[0]!==r.contractHeading+" Behovskategori "+r.category||
-    !a.text.includes("Avtalsperiod 2026-07-01 - 2030-06-30")||!a.text.includes((r.contractHotel??r.hotel)+" Avtal: "+r.contractId+" "+r.contractAddress))return false;
+  const heading=r.contractHeading+(r.conference?" Helpension - "+r.conference.size:" Behovskategori "+r.category);
+  const period=r.conference?("Avtalsperiod "+r.conference.start+" - "+r.conference.end):"Avtalsperiod 2026-07-01 - 2030-06-30";
+  if(a.canonical&&a.canonical!==r.regional||a.title!==r.contractHeading+" - Avropa.se"||a.headings.length!==1||a.headings[0]!==heading||
+    !a.text.includes(period)||!a.text.includes((r.contractHotel??r.hotel)+" Avtal: "+r.contractId+" "+r.contractAddress))return false;
   const $=load(html);
   $("script,style,noscript,template").remove();
   const link=$("a[href='/HotelConferenceAgreementPage/ShowAccessibility/"+r.printId+"/false/']");
   return link.length===1&&link.parents().toArray().some(e=>normalize($(e).text()).startsWith("Tillgänglighet "+r.hotel+" Visa utskriftsvänlig version"));
 }
-function exactPage(html,url,title,heading,evidence,allowAbsentCanonical=false){
+function exactPage(html,url,title,heading,evidence,allowAbsentCanonical=false,allowIdenticalDuplicateCanonical=false){
+  // Selma Spa publishes two identical canonical tags. Opt in only for that
+  // exact source, and never accept conflicting or additional canonicals.
+  if(allowIdenticalDuplicateCanonical){
+    const $=load(html),links=$("head link[rel~=canonical i]");
+    if(links.length===2&&links.toArray().every(e=>$(e).attr("href")===url)){links.last().remove();html=$.html();}
+  }
   const a=nordicPageFingerprint(html,url);
   const sameHeadings=Array.isArray(heading)?a.headings.length===heading.length&&heading.every((x,i)=>a.headings[i]===x):
     typeof heading==="object"?a.headings[0]===heading.primary&&(a.headings.length===1||a.headings.length===2&&a.headings[1].startsWith(heading.optionalPrefix)):
     a.headings.length===1&&a.headings[0]===heading;
   return (a.canonical===url||allowAbsentCanonical&&!a.canonical)&&a.title===title&&sameHeadings&&evidence.every(s=>a.text.includes(s))&&!unavailable.test(a.text);
 }
-export function verifyVanaBuildingSpa(html,r){return exactPage(html,r.spaUrl??r.site,r.spaTitle,r.spaHeading,r.spaEvidence);}
-export function verifyVanaBuildingHotel(html,r){return exactPage(html,r.hotelUrl,r.hotelTitle,r.hotelHeading,r.hotelEvidence);}
+export function verifyVanaBuildingSpa(html,r){return exactPage(html,r.spaUrl??r.site,r.spaTitle,r.spaHeading,r.spaEvidence,r.spaAllowAbsentCanonical===true,r.spaAllowIdenticalDuplicateCanonical===true);}
+export function verifyVanaBuildingHotel(html,r){return exactPage(html,r.hotelUrl,r.hotelTitle,r.hotelHeading,r.hotelEvidence,r.hotelAllowAbsentCanonical===true,r.hotelAllowIdenticalDuplicateCanonical===true);}
 function fits(s,r){return s?.id===r.id&&s.name===r.name&&s.website===r.site&&s.address===r.address&&s.environment===r.environment;}
 function identity(f,s,r){return f?.id===r.id&&f.name===r.name&&f.operator===(r.operator??"Vana Spa by Elite Hotels")&&f.municipalityCode===r.municipalityCode&&f.sections.length===1&&fits(s,r);}
 function owned(s,r,now){const a=fits(s,r)?s.amenities?.accessible:undefined,t=Date.parse(a?.source?.checkedAt);return a?.available===true&&a.source?.url===r.url&&Number.isFinite(t)&&t<=now?a:undefined;}
 function independent(s,r){const a=fits(s,r)?s.amenities?.accessible:undefined;return typeof a?.available==="boolean"&&a.source?.url&&a.source.url!==r.url&&Number.isFinite(Date.parse(a.source.checkedAt))?a:undefined;}
-const guidance=r=>(r.guidanceSubject??r.hotel+", som rymmer "+r.name+",")+" har i sitt gällande statliga hotellavtal bekräftat tillgänglig väg från parkeringen till huvudentrén, automatisk entrédörr, passage med rullstol i allmänna hotellutrymmen och hiss med minst 90 cm dörrbredd. Uppgifterna avser hotellets byggnad och entré; tillgänglig väg till spaet, hissens aktuella drift, omklädningsrum och bassängernas vatteninträde är inte verifierade. Kontakta spaet inför besök.";
+const guidance=r=>r.conference?(r.guidanceSubject??r.hotel)+" har i sitt gällande statliga konferensavtal bekräftat tillgänglig väg från parkeringen till huvudentrén, automatisk entrédörr, fri passage med rullstol till restaurangen och personhiss för rullstol. Uppgifterna avser den gemensamma hotellbyggnaden och entrén; tillgänglig väg till spaet, hissens aktuella drift, omklädningsrum och bassängernas vatteninträde är inte verifierade. Kontakta spaet inför besök.":(r.guidanceSubject??r.hotel+", som rymmer "+r.name+",")+" har i sitt gällande statliga hotellavtal bekräftat tillgänglig väg från parkeringen till huvudentrén, automatisk entrédörr, passage med rullstol i allmänna hotellutrymmen och hiss med minst 90 cm dörrbredd. Uppgifterna avser hotellets byggnad och entré; tillgänglig väg till spaet, hissens aktuella drift, omklädningsrum och bassängernas vatteninträde är inte verifierade. Kontakta spaet inför besök.";
 export async function collectVanaBuildingAccess(f,previous,stamp,fetchOfficial,trySource){
   return collectDeclaredBuildingAccess(f,previous,stamp,fetchOfficial,trySource,byId.get(f?.id));
 }
@@ -61,16 +72,16 @@ export async function collectDeclaredBuildingAccess(f,previous,stamp,fetchOffici
   if(!r||!identity(f,s,r)||!Number.isFinite(now)||independent(s,r))return f;
   if(independent(previous,r))return {...f,sections:[{...s,amenities:{...s.amenities,accessible:independent(previous,r)}}]};
   const prior=[owned(s,r,now),owned(previous,r,now)].filter(Boolean).sort((a,b)=>Date.parse(b.source.checkedAt)-Date.parse(a.source.checkedAt))[0];
-  const active=now>=Date.parse("2026-07-01T00:00:00Z")&&now<Date.parse("2030-07-01T00:00:00Z");
+  const active=r.conference?now>=Date.parse(r.conference.start+"T00:00:00Z")&&now<Date.parse(r.conference.end+"T00:00:00Z")+86400000:now>=Date.parse("2026-07-01T00:00:00Z")&&now<Date.parse("2030-07-01T00:00:00Z");
   const recent=active&&prior&&now-Date.parse(prior.source.checkedAt)<7*86400000;
   let live=active?undefined:false;
   if(active&&!recent){
-    for(const [u,verify] of [[r.regional,verifyVanaBuildingContract],[r.url,verifyVanaBuildingDeclaration],[r.hotelUrl,verifyVanaBuildingHotel],[r.spaUrl??r.site,verifyVanaBuildingSpa],...(r.extraPages??[]).map(p=>[p.url,html=>exactPage(html,p.url,p.title,p.heading,p.evidence,p.allowAbsentCanonical===true)])]){
+    for(const [u,verify] of [[r.regional,verifyVanaBuildingContract],[r.url,verifyVanaBuildingDeclaration],[r.hotelUrl,verifyVanaBuildingHotel],[r.spaUrl??r.site,verifyVanaBuildingSpa],...(r.extraPages??[]).map(p=>[p.url,html=>exactPage(html,p.url,p.title,p.heading,p.evidence,p.allowAbsentCanonical===true,p.allowIdenticalDuplicateCanonical===true)])]){
       live=await trySource(u,async()=>{const html=await fetchOfficial(u);try{return verify(html,r)}catch{return false;}});
       if(live!==true)break;
     }
   }
-  const note=guidance(r),links=[{title:"Avropa – hotellets tillgänglighetsdeklaration",url:r.url},{title:"Avropa – gällande hotellavtal i "+r.city,url:r.regional}];
+  const note=guidance(r),links=[{title:"Avropa – hotellets tillgänglighetsdeklaration",url:r.url},{title:"Avropa – gällande "+(r.conference?"konferensavtal":"hotellavtal")+" i "+r.city,url:r.regional},...(r.extraLinks??[])];
   const value=live===true?{available:true,source:{url:r.url,checkedAt:stamp},guidance:note}:live===undefined&&prior&&now-Date.parse(prior.source.checkedAt)<14*86400000?prior:undefined;
   const visit=s.visit??{notes:[],links:[]},notes=visit.notes.filter(n=>n!==note),vlinks=visit.links.filter(l=>!links.some(x=>x.url===l.url&&x.title===l.title));
   if(value){notes.push(note);for(const l of links)if(!vlinks.some(v=>v.url===l.url))vlinks.push(l);}

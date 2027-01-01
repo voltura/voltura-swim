@@ -184,8 +184,21 @@ test("changed weeks, venue mix-ups, missing holiday/cashier pages, and altered i
   }
   // The separately verified municipal prices may publish even when hours fail.
   for (const entry of [kas, vest]) {
-    const rule = danishTicketReviews.find(r => r.sectionId === entry.id);
-    assert.ok(rule);
+    const rules = danishTicketReviews.filter(r => r.sectionId === entry.id);
+    assert.equal(rules.length,2);
+    const [old,rule]=rules;
+    assert.ok(old.checkedAt.startsWith("2026-12-31T11:59:15"));
+    assert.deepEqual(old.offer.prices.slice(0,3),["Voksen 50 kr.","Barn 2–17 år eller offentlig pensionist 30 kr.","Barn under 2 år gratis"]);
+    assert.equal(old.until,"2027-01-01T13:46:05.000Z");
+    assert.equal(rule.checkedAt,old.until);
+    assert.equal(rule.url,old.url);
+    assert.deepEqual(rule.offer.prices,["Voksen 55 kr.","Barn 2–17 år eller offentlig pensionist 32 kr.","Barn under 2 år gratis",
+      ...(entry===kas?["Varmtvandsbassin: voksen 55 kr., barn 32 kr."]:[]),
+      "10-turskort: voksen 450 kr., barn 230 kr.","Årskort, voksen: Tårnby-borger 2.075 kr., udenbys 3.000 kr.","Årskort, barn: Tårnby-borger 890 kr., udenbys 1.350 kr."]);
+    assert.deepEqual(rule.offer.terms,["Online-enkeltbillet gyldig i 90 dage fra køb; ved udskrift i billetautomaten skal den bruges straks.",
+      "Årskort er personligt og gælder én adgang dagligt; klippekort er gyldigt ét år og kan deles.",
+      entry===kas?"Køb billet senest én time før lukketid. Den navngivne varmtvandsbillet er ikke oplyst som et tillæg.":"Køb billet senest én time før lukketid.",
+      "Betalingskort og MobilePay; begrænset kontantbetaling. Priserne er ikke mærket med et særskilt år."]);
     section(expected, entry).admission = [{ ...rule.offer, url: rule.url, checkedAt: rule.checkedAt }];
   }
   const expired = await collect(prior, { at: new Date("2027-01-18T10:00:00Z") });

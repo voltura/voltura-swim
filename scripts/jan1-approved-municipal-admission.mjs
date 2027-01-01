@@ -113,7 +113,42 @@ const vinslov2027Docs=[
 // document history and explicit 2027 commencement on p2 and the indexed
 // ordinary Simhallen single visits on p4 (not venue hire or family passes).
 const katrineholm2027Tariff="https://www.katrineholm.se/download/18.17038c8a1a235896d297cb5c/1796918221961/Hyror%20och%20avgifter%20i%20kommunens%20lokaler%20och%20fritidsanl%C3%A4ggningar,%20KF%202026-11-16,%20%C2%A7%20132.pdf";
+// Lund KF §251, 25 Nov 2026, protocol p32 explicitly adopts
+// appendix 5; p84 identifies that same document. Appendix pp20–22
+// explicitly applies its individual tariff products from 1 Jan 2027.
+// On 1 Jan the outdoor operator page still labelled its older figures 2026,
+// and Högevall's operator page still displayed different older figures.
+export const lund2027Protocol="https://moten.lund.se/committees/kommunfullmaktige/kommunfullmaktige-25-26-november-2026/protocol/protokoll-kf-2026-11-25-26pdf?downloadMode=open";
+export const lund2027Tariff="https://moten.lund.se/welcome-sv/namnder-styrelser/kommunfullmaktige/kommunfullmaktige-25-26-november-2026/agenda/bilaga-5-taxor-och-avgifter-2027-lunds-kommuns-verksamheter-inom-idrott-ungdom-kultur-bibliotek-samt-samlingslokalerpdf-83963?downloadMode=open";
+const lund2027Docs=[
+  [lund2027Protocol,"18f65233246838146b69a2dee228e20788eb653611d8f4cca4bc2a992a233626"],
+  [lund2027Tariff,"57dea8987d305ac5c690480e0dbaa8b2db1cf69786c6d3e47160c7c2b9aa92c1"],
+];
+const lundOutdoorDiscrepancy="Kommunens besökssida visade vid granskningen 1 januari 2027 fortfarande 2026 års prislista. Kontrollera aktuell avgift och öppettider inför sommarsäsongen.";
+const lundHogevallDiscrepancy="Högevalls webbsida visade andra priser vid granskningen 1 januari 2027. Här återges fullmäktiges beslutade taxa från 1 januari 2027; kontrollera faktisk avgift med badet före köp.";
+const lundOutdoorProducts=[
+  {url:lund2027Tariff+"#page=20",title:"Beslutad engångsentré 2027",scope:"Lunds friluftsbad – engångsentré",docs:lund2027Docs,
+    prices:["Barn under 3 år med simkunnig vuxen (18+) – gratis","Barn 3–11 år – 21 kr","Barn och ungdom 12–17 år – 28 kr","Vuxen från 18 år – 58 kr"],
+    terms:["Beslutad entréavgift per tillfälle under badets öppna säsong.",lundOutdoorDiscrepancy]},
+  {url:lund2027Tariff+"#page=20",title:"Beslutade säsongskort 2027",scope:"Lunds friluftsbad – säsongskort",docs:lund2027Docs,
+    prices:["Barn 3–11 år – 165 kr","Barn/ungdom 12–17 år – 335 kr","Vuxen – 505 kr","2+3-kort, ett friluftsbad – 1 010 kr","2+3-kort, fem friluftsbad – 1 230 kr","1+3-kort, ett friluftsbad – 505 kr","1+3-kort, fem friluftsbad – 615 kr"],
+    terms:["2+3-kort gäller två vuxna och högst tre barn till och med 17 år; 1+3 gäller en vuxen och högst tre barn till och med 17 år. Ytterligare barn/ungdom: 100 kr per person.","Personliga kort för friluftsbad. Avgift för entréband anges separat i taxan. För barn under 3 år är entrén kostnadsfri i sällskap med en simkunnig vuxen (18+).",lundOutdoorDiscrepancy]},
+];
+const lundHogevallProducts=[
+  {url:lund2027Tariff+"#page=21",title:"Beslutad motionsentré 2027",scope:"Högevall – motionssimning",docs:lund2027Docs,
+    prices:["Barn 0–2 år med vuxen – gratis","Vardag: barn/ungdom 3–17 år – 31 kr","Vardag: vuxen 18+ – 56 kr","Vardag: student/pensionär – 50 kr","Helg: barn/ungdom 3–17 år – 39 kr","Helg: vuxen 18+ – 67 kr","Helg: student/pensionär – 62 kr"],
+    terms:["Student visar Mecenatkort eller liknande. Pensionär visar intyg vid lägre ålder än 65 år.",lundHogevallDiscrepancy]},
+  {url:lund2027Tariff+"#page=22",title:"Beslutad äventyrsentré 2027",scope:"Högevall – äventyrsbadets ordinarie entré",docs:lund2027Docs,
+    prices:["Barn 0–2 år med vuxen – gratis","Barn 3–11 år – 58 kr","Ungdom 12–17 år – 93 kr","Vuxen från 18 år – 150 kr"],
+    terms:["Ordinarie engångsentré; eventuell bokningsavgift och villkor anges separat på operatörens besökssida.",lundHogevallDiscrepancy]},
+  {url:lund2027Tariff+"#page=22",title:"Beslutad Röd avgång 2027",scope:"Högevall – äventyrsbadets Röd avgång",docs:lund2027Docs,
+    prices:["Barn 0–2 år med vuxen – gratis","Barn 3–11 år – 52 kr","Ungdom 12–17 år – 76 kr","Vuxen från 18 år – 105 kr"],
+    terms:["Röd avgång gäller endast vid speciella tider, inte under skollov eller röda dagar. Kontrollera tid och eventuell separat bokningsavgift med Högevall.",lundHogevallDiscrepancy]},
+];
+
 const owned = new Map([
+  ["dalbybadet",lundOutdoorProducts],["genarpsbadet",lundOutdoorProducts],["kallbybadet",lundOutdoorProducts],
+  ["sandbybadet",lundOutdoorProducts],["veberodsbadet",lundOutdoorProducts],["hogevall",lundHogevallProducts],
   ["duveholmshallens-simhall",{url:katrineholm2027Tariff+"#page=4",scope:"Duveholmshallen, entré simhallen",
     docs:[
       ["https://www.katrineholm.se/download/18.63d976d91a22c6710a198/1796042666556/Kommunfullm%C3%A4ktiges%20protokoll%202026-11-16.pdf","3e30d6a3a94b4551bb1d04953ea4d6c2a2ff9491b8303c5a6a65cb60c8857400"],
@@ -213,13 +248,19 @@ const owned = new Map([
     [hultsfred2027Tariff, "4e985e409d968865c541d1ee9f3de3a1c109adb0a2a0e533506645b810389968"],
   ], prices: ["Vuxen – 64 kr", "Ungdom – 33 kr", "Familjebad (1 vuxen + 2 barn) – 105 kr", "Familjebad (2 vuxna + 2 barn) – 159 kr"], terms: [] }],
 ]);
+// The Lund resolution has distinct ordinary, discount and card products;
+// disambiguate by reviewed title, scope and source, not a generic venue price.
+function ownedProduct(rule) {
+  const value=owned.get(rule.approvedMunicipalVenue);
+  return Array.isArray(value)?value.find(p=>p.title===rule.title&&p.scope===rule.heading&&p.url===rule.url):value;
+}
 export function isJan1ApprovedMunicipalOwner(facility, section, rule) {
-  const product=owned.get(section);
+  const product=ownedProduct(rule);
   return Boolean(product && section===rule.approvedMunicipalVenue && facility===(product.facility??section));
 }
 const period = (today, product) => today >= "2027-01-01" && today <= (product.validTo??"2027-12-31");
 function exact(rule) {
-  const product = owned.get(rule.approvedMunicipalVenue);
+  const product = ownedProduct(rule);
   if (!product || rule.format !== "jan1ApprovedMunicipal2027" || rule.url !== product.url ||
       rule.title !== (product.title??"Beslutad entrétaxa 2027") || rule.heading !== product.scope ||
       rule.validFrom !== "2027-01-01" || rule.validTo !== (product.validTo??"2027-12-31") ||

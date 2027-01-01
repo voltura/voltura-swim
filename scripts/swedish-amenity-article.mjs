@@ -2,6 +2,7 @@ import { load } from "cheerio";
 import { reviewedFilterArticles } from "./reviewed-filter-articles.mjs";
 import { swedishAmenityReviews, swedishPartialAccessNotes } from "./swedish-amenity-reviews.mjs";
 import { refreshGetingeClosure } from "./swedish-getingebadet-closure.mjs";
+import { refreshKampementPlan } from "./swedish-kampementsbadet-plan.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import { swedishPdfAmenityPages, refreshSwedishPdfAmenities } from "./swedish-amenity-pdf.mjs";
 
@@ -107,5 +108,6 @@ export async function refreshSwedishAmenities(...args) {
   const noted=await partialAccess.refreshSweden(...args);
   const pdf=await refreshSwedishPdfAmenities(...args);
   const closure=await refreshGetingeClosure(...args);
-  return changed||noted||pdf||closure;
+  const plan=refreshKampementPlan(...args);
+  return changed||noted||pdf||closure||plan;
 }

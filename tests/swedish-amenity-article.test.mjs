@@ -815,10 +815,13 @@ test("complete named public outdoor inventories never populate nearby hot tubs o
     "lundbybadet-mjolby-utomhus","byske-utebad","spjutstorpsbadet","smedstorpsbadet","billingebadet","valkebobadet","backagardsbadet","kungabergsbadet",
     "tobisviksbadet","sankt-olofsbadet","bara-badsjo","svedala-friluftsbad",
     "midgardsbadet-outdoor","alundabadet","fjardhundrabadet","flammabadet","kumlabybadet","brunstorpsbadet","landbadet-uddevalla",
-    "vara-utomhusbad","flogstabadet","skantzobadet"];
+    "vara-utomhusbad","flogstabadet","skantzobadet",
+    "arkelstorpsbadet","forsakarsbadet","tollarpsbadet","vabadet","torsebrobadet","gamlegardsbadet",
+    "jarvabadet","kampementsbadet","vanadisbadet","eriksdalsbadets-utomhusbassanger","nytorpsbadet",
+    "dalbybadet","genarpsbadet","kallbybadet","sandbybadet","veberodsbadet","segevangsbadet","lindangsbadet","karlsrobadet-utomhusbad","vinslovs-friluftsbad","medley-svedenbadet","medley-tinnerbacksbadet-utomhusbad","kvarnbadet","kvidinge-friluftsbad","ljungbyheds-friluftsbad","valbobadet-utomhus","nackstabadet","framnasbadet","skultunabadet"];
   const reviews=swedishAmenityReviews.filter(row=>keys.includes(row.sectionId)&&row.key==="hotTub");
   assert.equal(reviews.length,keys.length);
-  const at="2027-01-01T13:47:00Z";
+  const at="2027-01-01T14:17:00Z";
   for(const review of reviews){
     const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
     const pools=[{name:"Ordinary pool",temperature:25,features:["Water play"]}];

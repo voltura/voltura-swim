@@ -55,7 +55,50 @@ const lahtiExistingInventory = [
       ...(section==="fi-nastolan-uimahalli"&&{divingTower:"Lahden kaupungin 11.2.2026 hankesuunnitelman nykytilaselvityksen mukaan kiinteä hyppytorni on neljästä uimahallista vain Lahden uimahallissa. Nastolan nykyisen hallin allasluettelo tarkistettiin 1.1.2027; tieto ei koske altaan reunalta hyppäämisen tai lähtötelineiden sääntöjä."})}}]}));
 
 const reviewedVisitorFacts = [
+  {section:"fi-lylyn-pisara",name:"Lylyn Pisara",code:"849",environment:"indoor",address:"Lylyntie 30, 69410 Sykäräinen",website:"https://lylynpisara.fi/uimahalli-toholampi/",entries:[
+      // Current owner explicitly describes the separate cold water pool,
+      // corroborated by active three-basin site count LIPAS505898.
+      // Restore existing seed record without making temperature claims.
+      {url:"https://lylynpisara.fi/uimahalli-toholampi/",sectionId:"fi-lylyn-pisara",
+        checkedAt:"2027-01-01T13:56:16.185Z",digest:"d0910be259e570318ea32d939e832d06db24f564a6ff0f1daecff81a529c43cd",namedPhysicalInventory:true},
+  ]},
+
   ...lahtiExistingInventory,
+
+  {section:"fi-vahajarven-rantasauna-eura",name:"Vähäjärven rantasauna",code:"050",environment:"mixed",
+    address:"Äimäröntie 66, Honkilahti",website:"https://www.eura.fi/kulttuuri-ja-vapaa-aika/luonto-ja-ulkoilu/rantasaunat-ja-uimarannat/",
+    entries:[
+      // Official Rural Network June2024 exact completed interview from
+      // Honkilahden Vesat: the replaced pontoon-supported tower opened
+      // late summer2023. Completed project final report confirms spring
+      // diving inspection and bolts, no height/depth or 2027 permission.
+      // https://maaseutuverkosto.fi/projects/hyppytorni/
+      // reviewed 2027-01-01T13:43:03.033Z, 3cb57bb81252369e253d5826ed20d4b1155e39f6fafecd83435f3d913bd6daed.
+      // Current exact municipal same beach/sauna, operator, address and
+      // summer use 2026 confirmed 2027-01-01T13:42:12.361Z, fa0100232c2a8d650d527efd22c044ea6c8fe405d9f63eafed71aa47376143cc.
+      // Municipal 2026 report confirms continued site operation/no major
+      // investment/repair and every-spring underwater safety review:
+      // https://eura10.oncloudos.com/cgi/DREQUEST.PHP?id=2026414-8&page=meetingitem
+      // reviewed 2027-01-01T13:43:02.709Z, c53c5103e5a3017da0b5c3d5fbf7ff9620ad8b75ddfce11034e2105081964241.
+      {url:"https://maaseutu.fi/tarina/sukellus-syviin-vesiin-toi-vahajarven-rantasaunan-hyppytornin-takaisin/",sectionId:"fi-vahajarven-rantasauna-eura",
+        checkedAt:"2027-01-01T13:42:12.445Z",digest:"aa72930eced68c2a68645bf74232119fa755fc6d795af98cd5fbd8870a2a273d",
+        positiveProofThrough:"2027-06-30",amenities:{divingTower:true},
+        amenityNotes:{divingTower:"Vähäjärven rantasaunan uimarannalle valmistui uusi ponttoonilla oleva hyppytorni loppukesällä 2023 Honkilahden Vesojen hankkeessa. Euran kunnan 1.1.2027 tarkistettujen tietojen mukaan sama uimaranta on kesäkäytössä. Tornin rappuset poistetaan talveksi ja turvallisuus tarkistetaan keväisin; varmista tornin käyttö ja rannan ohjeet kaudella. Tornin korkeutta tai veden nykyistä syvyyttä ei ole vahvistettu."}},
+    ]},
+
+  {section:"fi-ilomantsin-uimahalli",name:"Ilomantsin uimahalli",code:"146",environment:"indoor",
+    address:"Henrikintie 4, 82900 Ilomantsi",website:"https://api.lipas.fi/v1/sports-places/505817",
+    entries:[
+      // Current municipality-authored PTV updated 31.8.2026 explicitly
+      // describes five distinct pools including wading and whirlpool.
+      // Active LIPAS505817 event2024-11-11 five typed basins total269m²,
+      // same named wading and whirlpool dimensions/nominal temperatures.
+      // The city's current page advertises 31.9°C, registry nominal32;
+      // preserve the other three existing independently sourced values.
+      {url:"https://www.suomi.fi/palvelut/palvelupiste/ilomantsin-uimahalli-ilomantsin-kunta/c3936276-0e1b-40b0-9f62-c433f35329ea",
+        sectionId:"fi-ilomantsin-uimahalli",checkedAt:"2027-01-01T13:36:04.723Z",
+        digest:"ded34214d4730c03f2018b9ca4b5ca93153d509594bfee9faf2443168553c067",basinInventoryOnly:true},
+    ]},
 
   {section:"fi-kumpulan-maauimala",name:"Kumpulan maauimala",code:"091",environment:"outdoor",
     address:"Allastie 1, 00560 Helsinki",website:"https://liikunta.hel.fi/fi/pages/liikuntapaikat/uimahallit",
@@ -1120,6 +1163,17 @@ const reviewedVisitorFacts = [
         geometryPriorSource: { url: "https://kampspa.com/faq", checkedAt: "2026-12-12T09:54:00.000Z" },
         geometryPrior: [{ name: "Virkistysallas", kind: "leisure", length: 10 }],
         pools: [{ name: "Virkistysallas", kind: "leisure", measuredLength: 10, depthMaximum: 1.2 }] },
+      // Current exact hotel spa/members-club pages and completed hotel
+      // renovation report independently name separate vitality and cold
+      // plunge pools. Restore only omitted cold basin, preserving main
+      // FAQ dimensions and without assuming absent whirlpool or a temp.
+      // https://kampspa.com/members-club checked2027-01-01T13:48:47.415Z,
+      // f6edc8fb05bdddea96e471c66fa09bcae99c18ee5e569bf64158274e07cc4d23.
+      // https://hotelkamp.com/article/the-rebirth-of-hotel-kamp checked2027-01-01T13:48:47.487Z,
+      // f667c1c93fc6df8aa31b3557d1560244509e64a6613edadf6cc99cc0c7fb4852.
+      {url:"https://kampspa.com/about",sectionId:"fi-kamp-spa",checkedAt:"2027-01-01T13:48:47.351Z",
+        digest:"c3e7047b72a8eb52c006217d1839119f7cb71fbb116a9f4c42d54758a4e512cd",kampColdBasin:true},
+
     ] },
 
   { section: "fi-suolahden-uimahalli", name: "Suolahden uimahalli",
@@ -1236,6 +1290,22 @@ const reviewedVisitorFacts = [
     code: "301", environment: "indoor", address: "Keskuspuistikko 24, 61300 KURIKKA",
     website: "https://api.lipas.fi/v1/sports-places/505871",
     entries: [
+      // Former city-hall gym entrepreneur explicitly relinquished the
+      // swimming-hall gym and consolidated all activity at the separate
+      // site: https://kroppani.com/yritys/ reviewed 2027-01-01T14:04:20.681Z
+      // f0050f3e8c7577ce0bd1b9a2f2120630bfcea75ed6f4898f674bd7ea4fd14bdc.
+      // Municipal tourism's current exhaustive eight gyms (municipal and
+      // private) do not include the old Molskis location. Independent
+      // current city gym directory enumerates Monnari, Kiuaskallio, Jurva:
+      // https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/kuntosalit/
+      // reviewed 2027-01-01T14:04:21.506Z 2aea3968a4e752011f7c0773e470df2a19363a346971fa3e6d634e6afda64735.
+      // Current exact municipality swimming profile also confirmed,
+      // replaced prior migrated page (do not alter existing site identity).
+      // No claim former room physically demolished / no gym in whole city.
+      {url:"https://visitkurikka.fi/omatoimisen-liikunnan-mahdollisuuksia-matkailijalle-2/",sectionId:"fi-kurikan-uimahalli-molskis",
+        checkedAt:"2027-01-01T14:04:21.226Z",digest:"3ef2693047db5884789512631728b9b3c3e0f3413c91568c9ae322567b183f99",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Molskiksen entinen kuntosaliyrittäjä Kroppani kertoo luopuneensa uimahallin kuntosalista ja keskittäneensä toimintansa muualle. Visit Kurikan nykyinen kaupungin kahdeksan kuntosalin luettelo ja kaupungin kuntosalipalvelut tarkistettu 1.1.2027: Molskiksessa ei ole yleisölle tarjolla kuntosalia. Monnarin kuntosali toimii erikseen osoitteessa Keskuspuistikko 33; tarkista salin omat käyttöehdot. Tieto ei ota kantaa entisen huonetilan fyysiseen olemassaoloon."}},
+
       { url: "https://visitkurikka.fi/esittelyssa-kurikan-uimahallit/",
         checkedAt: "2027-01-01T01:06:36.593Z",
         digest: "474a6001e9d9b99c8c10fedc17a94109b4582e7ed775cde9a373f07cae2d9c5f",
@@ -1805,6 +1875,21 @@ const reviewedVisitorFacts = [
         digest: "b444268c3e714f94015db71147b524f6b47b9080a7cd015ffb9865dfff9f1a19",
         classGuidance: "Uimahallissa voi osallistua virtuaalivesijumppaan.",
         amenities: { classes: true } },
+
+      // Current comprehensive municipal tourism eight-gym listing and
+      // municipal gym directory explicitly identify Kiuaskallio at
+      // Kulmantie9; Polskis sells the gym card but is not the gym's site.
+      // The city's Nov2026 form p1 specifically separates Molskis and
+      // Polskis swimming halls from the three named municipal gyms:
+      // https://kurikka.fi/wp-content/uploads/2026/11/Erityiskuntosalikorttihakemus-muokattu-2026.pdf
+      // Native municipal PTV confirmed exact Torikuja9 pool identity:
+      // https://www.suomi.fi/palvelut/palvelupiste/jalasjarven-uimahalli-polskis-kurikan-kaupunki/f5fadd8a-495a-4fc6-aa17-dffb9706d015
+      // reviewed 2027-01-01T14:06:46.306Z 2e4c6689609b6f31a1c976372ecce104496840aedee0774f67f2fd5af8e701e8.
+      // No claim about a physical former room or local private gym use.
+      {url:"https://visitkurikka.fi/omatoimisen-liikunnan-mahdollisuuksia-matkailijalle-2/",sectionId:"fi-jalasjarven-uimahalli",
+        checkedAt:"2027-01-01T14:04:21.226Z",digest:"3ef2693047db5884789512631728b9b3c3e0f3413c91568c9ae322567b183f99",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kurikan kaupungin nykyiset kuntosalipalvelut ja marraskuussa 2026 julkaistu uinti- ja kuntosalikorttihakemus erottavat Polskiksen uimahallin ja Kiuaskallion kuntosalin. Polskiksessa (Torikuja 9) ei ole yleisölle tarjolla kuntosalia. Kassalta voi hankkia erillisen Kiuaskallion kuntosalin käyttöoikeuden; sali sijaitsee Kulmantie 9:ssä. Tarkista erillisen salin käyttöehdot kaupungilta."}},
+
     ] },
   { section: "fi-jamsan-uimahalli-koskikara", name: "Jämsän uimahalli Koskikara",
     code: "182", environment: "indoor", address: "Koskikarantie 1, 42300 JÄMSÄNKOSKI",
@@ -2652,6 +2737,15 @@ const reviewedVisitorFacts = [
           { name: "Kuntouintiallas", kind: "lap", depth: [1.5,1.5] },
         ] },
 
+      // Current exact Finnish and English operator editions explicitly
+      // include the separately named 34°C whirlpool omitted from the
+      // five recorded depth entries. Active LIPAS508116 event2022-12-02
+      // independently lists six typed basins with identical nominal
+      // temperatures, including whirlpool-bath34. Retain the five prior
+      // depths/temperatures and leave the whirlpool dimensions unknown.
+      {url:"https://www.scandichotels.com/fi/hotellit/scandic-laajavuori/kylpyla",sectionId:"fi-kylpyla-scandic-laajavuori",
+        checkedAt:"2027-01-01T13:40:33.677Z",digest:"a7d6ef3c03c67b9b40b931bd8c8472edbc8a8f383d79325c2720a5f4a19df57c",basinInventoryOnly:true},
+
       { url: "https://www.scandichotels.com/fi/hotellit/scandic-laajavuori/kylpyla",
         checkedAt: "2026-12-30T07:03:42.714Z",
         digest: "a7d6ef3c03c67b9b40b931bd8c8472edbc8a8f383d79325c2720a5f4a19df57c",
@@ -3373,6 +3467,14 @@ const reviewedVisitorFacts = [
     code: "946", environment: "indoor", address: "Vöyrintie 305-307, 66600 Vöyri",
     website: "https://www.folkhalsan.fi/fi/toimipaikkamme/norrvalla",
     entries: [
+      // Municipality-authored PTV explicitly describes adult and child
+      // swimming basins plus separate cold; active LIPAS505918 event
+      // 2026-11-24 complete count3 names those exact physical basins after
+      // January2025 reopening. Restore seed records lost on regeneration,
+      // not the separate Folkhälsan therapy pool or unknown temperatures.
+      {url:"https://www.suomi.fi/service/servicestalle/norrvalla-simhall-vora-kommun/eb2a63ee-e42b-4a45-b7fc-78652fd5e162",
+        sectionId:"fi-norrvallan-uimahalli",checkedAt:"2027-01-01T13:56:14.392Z",digest:"742f20de5babf460aafe23b37b1abea64a4c788b7ed6a99afccf808e0d5db6bd",namedPhysicalInventory:true},
+
       { url: "https://www.vora.fi/fi/palvelut/liikunta-ja-urheilu/norrvallan-uimahalli/",
         checkedAt: "2026-12-30T04:25:19.588Z",
         digest: "08b59176452297a2748ceca4c66b59cb2027e64f490bec80fb2e18f1c781c932",
@@ -3551,6 +3653,17 @@ const reviewedVisitorFacts = [
     code: "593", environment: "indoor", address: "Opintie 3, 76100 PIEKSÄMÄKI",
     website: "https://www.sportpieksamaki.fi/liikuntapaikat/uimahalli/",
     entries: [
+      // Current exact owner allasosasto names separate cold1.3m/~8°C.
+      // City-authored PTV updated21.12.2026 explicitly total five:
+      // https://www.suomi.fi/palvelut/palvelupiste/pieksamaen-uimahalli-pieksamaen-kaupunki/68878f99-20bb-4e9a-8675-4e3e35900f7e
+      // reviewed 2027-01-01T13:51:43.069Z, bf94d1f2a97598c55c90a41b2f573cf82fa98e504877a6d3cd50842e8356fd15.
+      // Active LIPAS505989 event2026-12-21 five exact typed, cold1.35×1.35
+      // depth1.3 nominal8. Owner's massage basin type not expressly a
+      // whirlpool; preserve all independent prior values, no filter or
+      // current cold-basin operating-availability promise.
+      {url:"https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/tilat/allasosasto/",sectionId:"fi-pieksamaen-uimahalli",
+        checkedAt:"2027-01-01T13:51:42.832Z",digest:"7d3175be3fbbec1ef249b5268ba31f52fc176061a3f12619d944dff0c82612a9",basinInventoryOnly:true},
+
       { url: "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/ohjeet/jarjestyssaannot/",
         checkedAt: "2026-12-30T04:23:24.326Z",
         digest: "1fcbf002c6c00096cca4a09500ae8bb25e05b0162b64aafe1c51825a40785895",
@@ -3829,6 +3942,13 @@ const reviewedVisitorFacts = [
     code: "322", environment: "indoor", address: "Kasnäsvägen 1294, 25930 Kasnäs",
     website: "https://www.kasnas.com/fi/spa/kylpylae",
     entries: [
+      // Current exact owner lists five indoor basins and four outdoor,
+      // corroborated by all nine typed active LIPAS508126 (2025-08-21).
+      // The existing 10.8m record is the outdoor large basin, not a
+      // second indoor main; preserve its independent name/length.
+      {url:"https://www.kasnas.com/en/spa/spa",sectionId:"fi-saaristokylpyla-kasnas",
+        checkedAt:"2027-01-01T13:56:14.692Z",digest:"0b042f9d65a913f8d32a97b3aa0c377108d7c5038a2083d946ef48863b995194",namedPhysicalInventory:true},
+
       { url: "https://www.kasnas.com/fi/spa/kylpylae",
         checkedAt: "2026-12-30T04:24:30.644Z",
         digest: "09deb20a647beaf9e998a8c5c77bcb4b7872808983c9ae6d3b03f2c9e3d23e0e",
@@ -5024,6 +5144,13 @@ export const finnishVisitorReviews=[
     if(r.section==="fi-koivurannan-saunalautta-oulu"&&r.name===a.name&&r.code===a.code&&
       r.address===null&&a.address==="Kasarmintie 31, 90230 Oulu"&&r.environment===a.environment&&
       r.website===a.website&&r.reservationOnly===true&&!a.reservationOnly)return r;
+    // Aurajärvi's original public note and municipal address correction
+    // retain the former unaddressed review. The new independently dated
+    // accessibility pair requires the corrected exact address and a
+    // separate canonical club URL, never broadening that former rule.
+    if(r.section==="fi-aurajarvi-sastamala"&&r.name===a.name&&r.code===a.code&&
+      r.address===null&&a.address==="Aurajärventie 757, 32740 Sastamala"&&r.environment===a.environment&&
+      r.website===a.website&&Boolean(r.reservationOnly)===Boolean(a.reservationOnly))return r;
     if(r.name!==a.name||r.code!==a.code||r.address!==a.address||r.environment!==a.environment||r.website!==a.website||Boolean(r.reservationOnly)!==Boolean(a.reservationOnly))
       throw Error("Adapted Finnish review conflicts with existing venue identity: "+r.section);
     adaptedBySection.delete(r.section);

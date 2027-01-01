@@ -65,6 +65,18 @@ const rules=new Map([
     note:"På Odenbadets utebad får simkunniga barn bada utan vuxen från det kalenderår de fyller 12 år. Simkunnighet innebär att kunna simma 200 meter, varav 50 meter på rygg. Barn som inte kan simma behöver bada tillsammans med en badande vuxen över 18 år. Åldersregeln gäller enligt kommunens beslut från 1 januari 2025.",
     link:"Odenbadets utebad – säkerhetsregler",decision:odenDecisionLink}],
 ]);
+// The municipality's adopted 2027 outdoor-only rule supersedes its older
+// seasonal information. Keep the exact five operated sites and do not apply
+// it to the explicitly excluded Högevallsbadet or any other facility.
+const lundOutdoorSite="https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad";
+const lundOutdoorDecision="https://lund.se/nyheter/aktuella-beslut/2026-10-06-kultur--och-fritidsnamnden---aktuella-beslut-i-oktober-2026";
+const lundOutdoorNote="Från 2027 får simkunniga barn bada utan vuxet sällskap på Lunds kommuns friluftsbad från det kalenderår de fyller 12 år, enligt nämndens beslut den 1 oktober 2026. Regeln ersätter den tidigare gränsen från själva 12-årsdagen och gäller inte Högevallsbadet.";
+for(const [id,name,address] of [["dalbybadet","Dalbybadet","Lögarevägen 10–12"],["genarpsbadet","Genarpsbadet","August Wallins väg 18"],["kallbybadet","Källbybadet","Badarevägen"],["sandbybadet","Sandbybadet","Hällestadsvägen 16"],["veberodsbadet","Veberödsbadet","Näckrosvägen"]]){
+  rules.set(id,{name,address,operator:"Lunds kommun",code:"1281",environment:"outdoor",site:lundOutdoorSite,url:lundOutdoorDecision,
+    h1:"Kultur- och fritidsnämnden – aktuella beslut i oktober 2026",region:"main",heading:"Lundaförslag om ändrad åldersgräns på friluftsbaden",
+    proofs:["Kultur- och fritidsnämnden biföll lundaförslaget om ändrad åldersgräns på friluftsbaden. Från 2027 får simkunniga barn nu bada utan vuxet sällskap från det år de fyller 12 år, i stället för från den dag de fyller 12 år. Regeln har testats under sommaren utan rapporterade säkerhetsproblem och ska nu gälla permanent. På Högevallsbadet gäller fortsatt gränsen från den dag de fyller 12 år, eftersom anläggningens olika attraktioner ställer högre krav på säkerhet."],
+    note:lundOutdoorNote,link:"Lunds beslut om ny åldersgräns på friluftsbaden (2026-10-01)",validFrom:"2027-01-01"});
+}
 const normal=s=>String(s??"").replace(/\s+/gu," ").trim();
 const hidden="script,style,noscript,template,[hidden],[inert],[aria-hidden=true i]";
 const sourceUrl=r=>r.url??r.site;
@@ -116,7 +128,7 @@ export async function collectPublicVisitorGuidance(f,previous,stamp,fetchOfficia
   const now=Date.parse(stamp);if(!Number.isFinite(now))return f;
   let changed=false;
   const sections=await Promise.all(f.sections.map(async s=>{
-    const r=rules.get(s.id),url=publicVisitorGuidanceRoute(f,s);if(!r||!url)return s;
+    const r=rules.get(s.id),url=publicVisitorGuidanceRoute(f,s);if(!r||!url||r.validFrom&&stamp.slice(0,10)<r.validFrom)return s;
     const owner=old=>old?.id===s.id&&old.visit?.notes.includes(r.note)&&old.sources?.visit?.url===url&&Number.isFinite(Date.parse(old.sources.visit.checkedAt))&&
       (!r.decision||old.visit.links.some(l=>l.url===r.decision.url&&l.title===r.decision.title));
     const prior=[s,previous].filter(owner).sort((a,b)=>Date.parse(b.sources.visit.checkedAt)-Date.parse(a.sources.visit.checkedAt))[0];

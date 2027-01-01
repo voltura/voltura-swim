@@ -489,6 +489,9 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
   if (active && rule.requiredPriceRows && values.prices.length !== rule.requiredPriceRows) {
     throw Error("Missing complete verified admission prices");
   }
+  if (active && rule.requiredTermRows !== undefined && values.terms.length !== rule.requiredTermRows) {
+    throw Error("Missing complete verified admission conditions");
+  }
   const scope = rule.caption ?? rule.heading;
   return { title: rule.title, url: rule.url, checkedAt: stamp,
     ...(scope && values.prices.length && { scope }), ...values };
@@ -518,6 +521,7 @@ function transportLastGood(rule, previous, stamp, today) {
       previous.prices.length !== counts.prices || previous.terms.length !== counts.terms ||
       new Set(previous.prices).size !== counts.prices || new Set(previous.terms).size !== counts.terms ||
       rule.requiredPriceRows !== undefined && rule.requiredPriceRows !== counts.prices ||
+      rule.requiredTermRows !== undefined && rule.requiredTermRows !== counts.terms ||
       rule.format === "pdf" && rule.pdfTable?.count !== counts.prices ||
       !sameTariffPeriod(rule, previous, today) || !admissionVisible(previous, new Date(stamp))) return false;
   const scoped = currentCalendarTariff(rule, today);

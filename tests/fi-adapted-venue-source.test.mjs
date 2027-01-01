@@ -9,7 +9,7 @@ import {isCatalogue} from "../src/catalogue-schema.mjs";
 const source=JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url),"utf8"));
 const at="2027-01-01T08:28:00.000Z";
 // The separately tested new Kasnäs PDF and Uusi Sauna proprietor interview have different proof shapes.
-const ids=Object.keys(adaptedAccessSpecs).filter(id=>!["municipal-pool-ladder-html","dated-spa-lobby-route-html","municipal-manager-pdf","dated-outdoor-level-html","club-history-html","municipal-spa-access-html","municipal-tourism-provider-html","boat-operator-product-html","club-programme-html","lipas-neva","municipal-pdf","interview-html","operator-list-html","signed-letter-html","municipal-award-html","municipal-tourism-interview-html"].includes(adaptedAccessSpecs[id].kind));
+const ids=Object.keys(adaptedAccessSpecs).filter(id=>!["completed-men-sauna-doors-html","hotel-spa-lift-html","municipal-pool-ladder-html","dated-spa-lobby-route-html","municipal-manager-pdf","dated-outdoor-level-html","club-history-html","municipal-spa-access-html","municipal-tourism-provider-html","boat-operator-product-html","club-programme-html","lipas-neva","municipal-pdf","interview-html","operator-list-html","signed-letter-html","municipal-award-html","municipal-tourism-interview-html"].includes(adaptedAccessSpecs[id].kind));
 function example(id){
   const r=adaptedAccessSpecs[id],facility=structuredClone(source.facilities.find(f=>f.id===id)),section=facility.sections.find(s=>s.id===id);
   Object.assign(facility,{id,name:r.name,operator:r.owner,municipalityCode:r.code});

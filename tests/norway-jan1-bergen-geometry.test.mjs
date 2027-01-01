@@ -13,10 +13,19 @@ const expected = new Map([
   ["no-stemmemyren-svommehall",{depth:[1,2]}],
   ["no-astveit-svommehall",{depth:[1.15,1.55]}],
 ]);
-const rules=norwegianPoolReviews.filter(r=>expected.has(r.sectionId));
+const geometryUrl="https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller";
+const all=norwegianPoolReviews.filter(r=>expected.has(r.sectionId));
+const rules=all.filter(r=>r.url===geometryUrl);
+const later=all.filter(r=>r.url!==geometryUrl);
+
 const at="2027-01-01T11:19:00Z";
 function verify(c){
  assert.equal(rules.length,4);
+ assert.deepEqual(rules.map(r=>r.sectionId).sort(),[...expected.keys()].sort());
+ assert.deepEqual(later.map(r=>[r.sectionId,r.url,r.checkedAt,r.pools[0].temperatureApproximate]),[
+  ["no-astveit-svommehall","https://www.medley.no/dokumenter/innbydelser/2027/Januar/20270109AstveitSKFredagsmedleypAenlOrdag_5friI.pdf","2027-01-01T13:43:34.969Z",27],
+  ["no-slatthaughallen","https://www.medley.no/dokumenter/innbydelser/2026/Desember/20261205DelfanaDelfanaMini-cupI.pdf","2027-01-01T13:47:18.659Z",27],
+ ]);
  for(const r of rules){
   const f=c.facilities.find(f=>f.id===r.sectionId),s=f.sections[0],before=structuredClone(s);
   const a=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(r));assert.ok(a,r.sectionId);
