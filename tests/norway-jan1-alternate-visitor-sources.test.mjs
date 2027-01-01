@@ -14,7 +14,7 @@ test("alternative primary evidence fills only the specific venue and field",()=>
   assert.equal(rules.length,5);
   assert.deepEqual(rules.map(r=>r.sectionId).sort(),["no-enebakk-folkebad","no-klepphallen-symjehall","no-sagene-folkebad","no-sagene-folkebad","no-svommehallen-gol"]);
   assert.deepEqual(allRules.filter(r=>Date.parse(r.checkedAt)>Date.parse(at)).map(r=>[r.sectionId,r.checkedAt]).sort(),[
-    ["no-borkenes-svommehall","2027-01-01T10:58:31.014Z"],["no-ueneshallen","2027-01-01T10:58:30.820Z"],
+    ["no-borkenes-svommehall","2027-01-01T10:58:31.014Z"],["no-hitrahallen-svommebasseng","2027-01-01T21:53:27.439Z"],["no-ueneshallen","2027-01-01T10:58:30.820Z"],
   ]);
   for(const rule of rules){
     const facility=seed.facilities.find(f=>f.id===rule.sectionId),section=facility.sections[0],entry={facility,section};
