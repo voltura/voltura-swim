@@ -91,7 +91,31 @@ const vaggaTariff="https://www.karlshamn.se/wp-content/uploads/5.22-Avgifter-for
 const tinnisDecision="https://ciceron-diariet.linkoping.se/download/document?filename=UHJvdG9rb2xsIEtGTiAyMDI2LTEyLTE3LCBvbWVkZWxiYXIganVzdGVyaW5nLnNpZ25lcmFkLnB1Yi5wZGY%3D&id=27745";
 const tinnisPrices="https://www.medley.se/tinnerbacksbadet/priser/";
 const tinnisMunicipality="https://www.linkoping.se/uppleva-och-gora/idrott-motion-och-bad/simhallar-och-bad";
+// Melleruds KF §100, 18 November 2026, adopted the registered appendix
+// (case KS-2026-00585) effective 1 January. The public filename and document
+// ID deliberately omit the session parameter; the reviewed PDF covers page 3.
+const radahallen2027Tariff="https://diariet.mellerud.se/download/document?filename=Rm9yc2xhZyB0YXhvciBvY2ggYXZnaWZ0ZXIgMjAyNyBza2F0dGVmaW5hbnNpZXJhZGUucHViLnBkZg%3D%3D&id=11802";
+const radahallen2027Docs=[
+  ["https://www.mellerud.se/media/1bmdbjfp/2026-11-18.pdf","ccf2bd0321653f586d813275b2f9e91dfc5e2e3a869042afad78456fa3d3374d"],
+  [radahallen2027Tariff,"6e55579dacdf0eb33176283b7ab69a8d3de122d16521e454374718fa6521018e"],
+];
+// Hässleholm KFN §55, 17 December 2026 (KFF-2026/00138), adopted
+// the registered tariff appendix from 1 January 2027. Vinslöv is the
+// undiscounted ordinary tariff; a previous-season sponsor is not a new
+// price or proof of seasonal operation.
+const vinslov2027Tariff="https://diariet.hassleholm.se/download/document?filename=VGF4b3Igb2NoIGF2Z2lmdGVyIC0gZvZyc2xhZyB0aWxsIGb2cuRuZHJpbmdhci5wZGY%3D&id=35294";
+const vinslovVenue="https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/vinslovs-friluftsbad";
+const vinslov2027Docs=[
+  ["https://diariet.hassleholm.se/download/document?filename=UHJvdG9rb2xsICg0OSkuc2lnbmVyYWQucHViLnBkZg%3D%3D&id=37210","cc34bb3b92fced0993f86e2f53b2c410f0ea86ea70003510d70bf86112886d47"],
+  [vinslov2027Tariff,"75b76904b48462f4d8e0bf2bf818fd6f3cd21a21a4a065133577f9e516305b6f"],
+];
 const owned = new Map([
+  ["vinslovs-friluftsbad",{url:vinslov2027Tariff+"#page=7",scope:"Vinslövs friluftsbad, ordinarie entré",docs:vinslov2027Docs,
+    prices:["Vuxen – 80 kr","Barn/ungdom 7–17 år – 40 kr","Barn 3–6 år – 20 kr","Pensionär/funktionsnedsättning – 60 kr","Barn 0–2 år – gratis","Grupp (max 5 personer, minst 1 och högst 2 vuxna) – 200 kr"],
+    terms:["Kommunens beslutade ordinarie taxa från 1 januari 2027, före eventuell sponsring. Besökssidan från föregående säsong anger halverad entré genom Sparbanksstiftelsen Vinslöv; 2027 års sponsring och faktiskt pris är ännu inte bekräftade. Kontrollera pris och öppettider inför sommarsäsongen. Samtliga besökare betalar entré enligt tillämplig kategori."]}],
+  ["radahallen",{url:radahallen2027Tariff+"#page=3",scope:"Rådahallen, simhallens enkelentré",docs:radahallen2027Docs,
+    prices:["Vuxen – 75 kr","Ungdom 7–18 år, pensionär, student – 65 kr","Barn 3–6 år – 45 kr","Familj (2 vuxna + 3 barn) – 250 kr"],
+    terms:["Kommunfullmäktiges beslut 18 november 2026 § 100, gällande från 1 januari 2027."]}],
   // KFN §139 (17 Dec 2026), immediately adjusted and signed. Exact
   // public decision freezes 2026 charges only until 31 July 2027, before
   // the new contract starts. The operator's current separate outdoor
@@ -213,6 +237,13 @@ export async function collectJan1ApprovedMunicipalAdmission(rule, fetchOfficial,
         new URL($(node).attr("href"), product.catalogue).href === product.docs[0][0]; }
       catch { return false; }
     }).length !== 1) throw Error("Current municipal tariff link was withdrawn or changed");
+  }
+  if (rule.approvedMunicipalVenue==="vinslovs-friluftsbad") {
+    const $=load(await fetchOfficial(vinslovVenue));
+    if (normal($("h1").text())!=="Vinslövs friluftsbad" ||
+      $("h2").filter((_,e)=>normal($(e).text())==="Vinslövs friluftsbad är stängt för säsongen.").length!==1 ||
+      $("p").filter((_,e)=>normal($(e).text())==="* Sparbanksstiftelsen Vinslöv bjuder på halva entréavgiften! Detta gäller bara ordinarie entréavgifter och inga säsongskort.").length!==1)
+      throw Error("Vinslöv seasonal subsidy context has changed; verify actual current public ticket");
   }
   if (product.tinnis) {
     const town=load(await fetchOfficial(tinnisMunicipality)), $=load(await fetchOfficial(tinnisPrices));

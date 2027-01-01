@@ -888,7 +888,21 @@ const tariffs = [
   },
   {
     url: "https://secretlagoon.is/",
+    checkedAt: "2027-01-01T05:55:50.282Z",
+    digest: "2d14ebe5c67e102ce0f583211c3acc9de728474dce379d319e164ab3aab40fe8",
+    proofs: ["Adults 15 years old or older kr. 4750", "Children 14 years old or younger kr. 280 Book *max 3 children per 1 parent Seniors 67+ and people with disabilities kr. 3470 Book *discount valid ONLY with current ID"],
+    from: "2027-01-01T05:55:50.282Z",
+    previous: {"url":"https://secretlagoon.is/","title":"Admission","scope":"Secret Lagoon","prices":["Ages 15 and older 4,500 ISK","Ages 14 and younger 260 ISK","Seniors 67+ and people with disabilities 3,300 ISK with current ID"],"terms":["Maximum three children per parent. Advance booking recommended."],"checkedAt":"2026-12-23T11:16:34.552Z"},
+    offer: {"title":"Admission","scope":"Secret Lagoon","prices":["Ages 15 and older 4,750 ISK","Ages 14 and younger 280 ISK","Seniors 67+ and people with disabilities 3,470 ISK with current ID"],"terms":["Maximum three children per parent. Advance booking recommended."]},
+    venues: [{
+      sectionId: "is-secret-lagoon",
+      destination: ["Secret Lagoon","","8710","Secret Lagoon","Hvammsvegi, 845 Flúðum","outdoor",false],
+    }],
+  },
+  {
+    url: "https://secretlagoon.is/",
     checkedAt: "2026-12-30T09:22:15.382Z",
+    until: "2027-01-01T05:55:50.282Z",
     digest: "e87e9aaeaf7fe4cf2cc0dab09f4b88b866c8458f537c5a9e04cdf74ccc229b13",
     proofs: ["Adults 15 years old or older kr. 4500","Children 14 years old or younger kr. 260 Book *max 3 children per 1 parent Seniors 67+ and people with disabilities kr. 3300 Book *discount valid ONLY with current ID"],
     from: "2026-12-31T00:00:00Z",

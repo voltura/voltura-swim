@@ -95,7 +95,11 @@ test("Scoped cafés and winter saunas fill only the requested unknown amenity",(
 test("Coffee-machine and order-only refreshments, and an older unsupported no-sauna observation, do not become affirmative filters",()=>{
   for(const [id,key] of [["fi-kauniaisten-uimahalli","cafe"],["fi-usva-spa-helsinki","cafe"],["fi-sahanlammen-talviuintipaikka","sauna"],["fi-vesannon-talviuintipaikka","sauna"]]){
     const r=finnishVisitorReviews.find(r=>r.section===id);
-    assert.ok(!r?.entries.some(e=>e.checkedAt>="2027-01-01T02:44:00Z"&&Object.hasOwn(e.amenities??{},key)));
+    // USVA subsequently supplied distinct, exact same-hotel café-partner
+    // evidence; the older order-only refreshment source still cannot set it.
+    assert.ok(!r?.entries.some(e=>e.checkedAt>="2027-01-01T02:44:00Z"&&
+      Object.hasOwn(e.amenities??{},key)&&
+      !(id==="fi-usva-spa-helsinki"&&key==="cafe"&&e.url==="https://usvaspa.fi/memberships/")));
   }
 });
 test("Kimmel event classes expire after the last verified programme, independently of admission",()=>{

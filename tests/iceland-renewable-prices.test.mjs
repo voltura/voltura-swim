@@ -186,7 +186,19 @@ test("Only live weather measurements may change on the Vogar municipal tariff", 
 });
 
 test("Every annual Iceland tariff leaves a full day for the displayed price to expire", () => {
-  const annual = icelandRenewableTickets.filter(r => r.until);
+  // Secret Lagoon is not an annual tariff: the directly observed operator
+  // page changed during the day. Its old rule ends at the exact first
+  // observation of the successor, not a calendar-year price boundary.
+  const replaced = icelandRenewableTickets.filter(r => r.sectionId === "is-secret-lagoon" && r.until);
+  assert.equal(replaced.length, 1);
+  const old = replaced[0];
+  const successor = icelandRenewableTickets.find(r => r.sectionId === old.sectionId && r.from === old.until);
+  assert.ok(successor && successor.url === old.url && successor.checkedAt === successor.from);
+  const venue = site(old.sectionId.slice(3));
+  assert.ok(pageFor(venue, new Date(Date.parse(old.until) - 1).toISOString())?.rules.includes(old));
+  assert.ok(!pageFor(venue, old.until)?.rules.includes(old));
+  assert.ok(pageFor(venue, successor.from)?.rules.includes(successor));
+  const annual = icelandRenewableTickets.filter(r => r.until && r !== old);
   assert.ok(annual.some(r => r.until.startsWith("2026")) && annual.some(r => r.until.startsWith("2027")));
   for (const rule of annual) {
     const facility = site(rule.sectionId.slice(3));

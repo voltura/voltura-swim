@@ -4,7 +4,16 @@ const uggleVenue="https://www.ugglebadet.se/bad/";
 const horbyVenue="https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/";
 const stodeVenue="https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset";
 const stodeDirectory="https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhuspooler";
+const centralPrice="https://www.medley.se/centralbadet/priser/";
+const centralVenue="https://www.medley.se/centralbadet/utomhusbad/";
+const centralTown="https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/badplatser";
 const specs={
+  "medley-centralbadet-utomhusbad":{
+    facility:"medley-centralbadet",venue:centralVenue,url:centralPrice,name:"Centralbadet",
+    proof:["Njut av Centralbadets alla utomhusbassänger och aktiviteter för hela familjen."],
+    rows:["Vuxen","Barn (3-17 år)","Pensionär/student","Familj (1 vuxen + 2 barn)","Familj (2 vuxna + 2 barn)"],
+    terms:["Centralbadets publicerade gemensamma engångsentré; kommunen och utebadets egen besökssida hänvisar till samma prislista. Ingen separat utebadstaxa anges. Kontrollera pris och öppettider inför sommarsäsongen."],
+  },
   "stodehuset-utebad":{
     facility:"stodehuset",venue:stodeDirectory,url:stodeVenue,name:"Stödehuset",
     rows:["Barn under 4 år","4–19 år","Student och pensionär","Vuxen","En vuxen med egna barn (barn upp till och med 19 år)","Två vuxna med egna barn (barn upp till och med 19 år)"],
@@ -51,6 +60,24 @@ export async function collectCommonSeasonalOutdoorAdmission(rule,read){
   }
   if(!canonicalAt(a,s.url)||!canonicalAt(b,s.venue)||!s.proof.every(p=>normal(b("body").text()).includes(p))||
     !b("a[href]").toArray().some(e=>{try{return new URL(b(e).attr("href"),s.venue).href===s.url}catch{return false}}))throw Error("Missing named common bath seasonal scope");
+  if(s.facility==="medley-centralbadet"){
+    const town=load(await read(centralTown)), namedTown=named(town,"h3","Centralbadet, Medley").closest(".hiq-collapse");
+    if(named(b,"h1","Utomhusbad på Centralbadet i Norrköping").length!==1||named(a,"h1","Priser Centralbadet").length!==1||namedTown.length!==1||
+      !normal(namedTown.text()).includes("Inomhus-, utomhus- och äventyrsbad.")||
+      !normal(namedTown.text()).includes("För öppettider och priser, se webbsidan.")||
+      !namedTown.find("a[href]").toArray().some(e=>{try{const u=new URL(town(e).attr("href"));return u.hostname==="www.medley.se"&&u.pathname.replace(/\/$/,"")==="/centralbadet"&&!u.search&&!u.hash}catch{return false}}))throw Error("Missing current Centralbadet common public price scope");
+    const day=named(a,"h4","BadEntré alla tider"), group=day.closest("medley-expandable-teaser");
+    if(day.length!==1||group.length!==1||normal(group.find("h3").text())!=="Engångsentré"||day.next(".price-list").length!==1)throw Error("Missing Centralbadet single-visit admission table");
+    const rows=day.next(".price-list").find("li.price-item").toArray();
+    if(rows.length!==s.rows.length)throw Error("Unexpected Centralbadet day fare count");
+    const prices=rows.map((entry,i)=>{
+      const labelCell=a(entry).children(".price-label"), priceCell=a(entry).children(".price-value");
+      const label=normal(labelCell.text()), amount=normal(priceCell.text());
+      if(labelCell.length!==1||priceCell.length!==1||label!==s.rows[i]||!/^\d+ kr$/u.test(amount))throw Error("Unexpected Centralbadet day fare");
+      return label+" – "+amount;
+    });
+    return {prices,terms:[...s.terms]};
+  }
   let table;
   if(s.facility==="ugglebadet"){
     if(named(b,"h1","Bad").length!==1||named(b,"h3","Utomhusbad").length!==1||named(a,"h1","Våra priser").length!==1)throw Error("Wrong Ugglebadet price or venue page");

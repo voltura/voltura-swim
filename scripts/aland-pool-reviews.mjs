@@ -89,4 +89,17 @@ export const alandPoolVisitorReviews=mariebadWebsites.map(website=>({
   amenityGuidance:{gym:"Havsviddens bokningsprofil hos Eckerö Linjen anger gym bland hotellets faciliteter. Gymmets placering, öppettider och eventuell tillgång för poolhusets dagsbesökare behöver bekräftas med hotellet."},
   visitLinkTitle:"Havsviddens hotellfaciliteter",
   visitProof:"Rum för allergiker Gym Fiske Biljard",
+}).concat({
+  // The resort's current pool page places both outdoor pools by its terrace.
+  // Its current rental list offers sun loungers; the property's booking
+  // listing independently identifies sun loungers by the seasonal pools.
+  sectionId:"ax-karingsund-resort",
+  destination:["Käringsund Resort – utepooler","Käringsund Resort & Conference","043","Käringsund Resort – utepooler","Käringsundsvägen 194, 22270 Eckerö","outdoor",true],
+  website:"https://www.karingsund.ax/aktiviteter/bastu-bad-chillax",
+  url:"https://www.karingsund.ax/aktiviteter/uthyrning-tjanster",
+  checkedAt:"2027-01-01T06:03:34.315Z",digest:"1fcc220543c9e1aea3f854a83828be8bbfe9b1d62eef0ff434a5e751a58a1a2c",
+  amenities:{relaxArea:"Solstol 10 €"},
+  amenityGuidance:{relaxArea:"Solstolar finns vid de säsongsöppna utepoolerna enligt resortens bokningsprofil. Resortens uthyrningslista anger solstol som betalt tillval; fråga om pris och tillgång. Detta innebär inte att poolområdet är öppet vintertid eller att privata stugterrasser ingår."},
+  visitLinkTitle:"Käringsund – uthyrning av solstol",
+  visitProof:"Solstol 10 €",
 });

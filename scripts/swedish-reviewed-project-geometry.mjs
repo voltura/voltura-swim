@@ -7,6 +7,35 @@ import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 // operator's exact pool list; never infer dimensions for a neighboring pool,
 // multiple unnamed pools or an unfinished installation.
 const entries = [
+  ["willow-noory-spa", {
+    website: "https://www.willowhotel.se/spa-pages/dagspa",
+    project: 2426, title: "Herkules Hotel",
+    address: "Herkules Viertel i.d. Hamngaten, 23102, Trelleborg, Schweden", year: "2025",
+    // The project predates the hotel name: the municipality explicitly
+    // identifies the completed Willow complex as the Herkules development.
+    operator: "https://www.willowhotel.se/spa-pages/dagspa",
+    operatorTitle: "Dagspa i Skåne med havsutsikt i Trelleborg | Willow Hotel, WorldHotels Crafted",
+    operatorHeading: "Dagspa i Skåne",
+    operatorProof: [
+      "Tillgång till två varma utomhuspooler (varav en bubbelpool), varm inomhuspool, torrbastu, ångbastu",
+      "Noory Spa & Pool Club ligger på 9:e våningen på Willow Hotel, med utsikt både mot norr och söder. Adressen är Corfitz-Beck-Friisgatan 2 i Trelleborg",
+    ],
+    identity: {
+      operator: "https://trelleborgvaxer.se/projekt/hotel-willow-och-nya-kommunhuset/",
+      operatorTitle: "Hotel Willow och nya kommunhuset - Trelleborg växer",
+      operatorHeading: "Hotel Willow och nya kommunhuset",
+      operatorProof: [
+        "I korsningen Hamngatan och Corfitz Beck-Friisgatan står nu Trelleborgs högsta byggnad färdig.",
+        "Byggnaden ligger i kvarteret Herkules",
+        "Våren 2026 stod kommunhuset färdigt och i juni samma år öppnade hotellet.",
+      ],
+    },
+    pools: [
+      ["Inomhuspool", "leisure", "Hotel Hallenbecken", "5,7 x 2,4 m"],
+      ["Uppvärmd utomhuspool", "leisure", "Dachterrassenbecken", "6,5 x 3 m"],
+      ["Bubbelpool utomhus", "leisure", "Warmsprudelbecken", "3,6 x 2,25 m"],
+    ],
+  }],
   ["froso-park-spa", {
     website: "https://www.frosoparkhotel.se/spa/", project: 2320, title: "Frösö Park Hotel & Spa",
     address: "Cronstads väg 2, 83256, Frösön, Schweden", year: "2015",
@@ -297,6 +326,7 @@ export async function collectSwedishProjectGeometry(facility, previous, stamp, f
     const content=rule.documentSha?await fetchOfficial(url,"bytes"):await fetchOfficial(url);
     const measured=rule.source?verifiedSupplierDimensions(content,rule):verifiedProjectDimensions(content,rule);
     if(rule.operatorProof)verifyCurrentPoolIdentity(await fetchOfficial(rule.operator),rule);
+    if(rule.identity)verifyCurrentPoolIdentity(await fetchOfficial(rule.identity.operator),rule.identity);
     return measured;
   });
   const source=sizes?{url,checkedAt:stamp}:owned?.sources.poolMeasurements;
@@ -309,7 +339,8 @@ export async function collectSwedishProjectGeometry(facility, previous, stamp, f
   const visit=section.visit??{notes:[],links:[]};
   const link={title:rule.memberListing?"Campingföretagets beskrivning hos Svensk Camping":rule.documentSha?rule.title:"Bassängtillverkarens installation"+(rule.year?" ("+rule.year+")":""),url:rule.display??url};
   const operatorLink=rule.operator&&{title:"Aktuellt badutbud på anläggningen",url:rule.operator};
+  const identityLink=rule.identity&&{title:"Kommunens dokumentation av den färdigställda anläggningen",url:rule.identity.operator};
   const links=[...visit.links];
-  for(const l of [link,operatorLink].filter(Boolean))if(!links.some(x=>x.url===l.url))links.push(l);
+  for(const l of [link,operatorLink,identityLink].filter(Boolean))if(!links.some(x=>x.url===l.url))links.push(l);
   return {...facility,sections:[{...section,pools,sources:{...section.sources,poolMeasurements:source},visit:{...visit,links}}]};
 }

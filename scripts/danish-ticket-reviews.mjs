@@ -5696,6 +5696,34 @@ export const danishTicketReviews = [
       terms:["Periodetilbuddet er vist i operatørens onlinebutik; oprettet konto kræves til køb. Månedskort er mærket med automatisk fornyelse. Tjek alle medlems- og adgangsvilkår før køb.",
         "Morgensvømning er hverdage, og det almindelige morgenkort gælder ikke i skoleferier. 2027-prisen for enkeltbillet fremgår ikke af denne onlinebutik."]},
   },
+  // Denmark Jan 1 fourteenth cohort: exact venue's current public shop.
+  {
+    sectionId:"dk-hvide-sande-svoemmehal",website:"https://hvidesandehallen.dk/svommehal/",
+    destination:["Hvide Sande Svømmehal","Hvide Sande Hallen","760","Hvide Sande Svømmehal","Parallelvej 2, 6960 Hvide Sande","indoor",false],
+    url:"https://hvidesande.halbooking.dk/newlook/proc_varer.asp",checkedAt:"2027-01-01T05:42:29.304Z",
+    digest:"10478659ef1b8e9f0eb37fc7bae731636a42bacbe39d20cfb14e1de1c3ad8efd",
+    proofs:["Svømmehal Svømmehal Du skal være logget ind for at kunne købe online.",
+      "Svømmehal barn 12 mdr. 200,00 Køb","Svømmehal voksen 12 mdr. 900,00 Køb"],
+    offer:{title:"Årskort til svømmehal",scope:"Kun to navngivne periodetilbud i den aktuelle onlinebutik – ikke enkeltbillet",
+      prices:["Barn 12 måneder 200 kr.","Voksen 12 måneder 900 kr."],
+      terms:["Onlinekøb kræver oprettet konto. Bekræft alder, eventuelle medlems- eller bopælsvilkår og adgangstider hos Hvide Sande Hallen.",
+        "Priserne gælder de viste 12-måneders kort, ikke almindelig 2027 enkeltbillet."]},
+  },
+  {
+    sectionId:"dk-rox",website:"https://roxresort.com/spa/",
+    destination:["Rox Resort Pool Club & Wellness","Rox Resort","259","Rox Resort Pool Club & Wellness","Nordstranden 10, 4600 Køge","mixed",true],
+    url:"https://booking.roxresort.com/en/extras/d14f754b-4807-4b72-912c-6fb4963a0f99",checkedAt:"2027-01-01T06:06:23.013Z",
+    until:"2027-01-04T23:00:00Z",roxDaypassCalendar:true,
+    digest:"0ff00b94fe945c68284850998d7dc6d7fd83c6f0d7dcb5d3d6b2e02ebb598d19",
+    proofs:["Pool Club & Spa 9:00-13:00","Pool Club & Spa 12:00-15:00","Pool Club & Spa 18:00-22:00",
+      "Loan of bathrobe, slippers and towels","The age limit is 16.","2027-01-05: 395 DKK","2027-01-07: 395 DKK","2027-01-08: 595 DKK","2027-01-12: 395 DKK",
+      "2027-01-05 kl. 9–13: fra 395 DKK","2027-01-05 kl. 18–22: fra 495 DKK","the admission is for adults from the age of 20+"],
+    offer:{title:"Daypass til Pool Club & Spa",scope:"Daterede priseksempler fra operatørens offentlige bookingkalender",
+      prices:["5. januar 2027: kl. 9–13 fra 395 kr.; kl. 18–22 fra 495 kr.","7. og 12. januar 2027: kalenderpris 395 kr.","8. januar 2027: kalenderpris 595 kr."],
+      terms:["Bookingproduktet angiver 16 år; hotellets familieside angiver 20+ for dagspas. Er du under 20, bør alderen bekræftes direkte med hotellet før køb. Lån af badekåbe, tøfler og håndklæder er inkluderet.",
+        "Operatøren annoncerer sessioner kl. 9–13, 12–15 og 18–22. Det konkrete ledige tidsrum og endelige pris bekræftes i booking.",
+        "Kalenderpriser er dynamiske og er ikke en reservation eller prisgaranti. Eksemplerne er kun de angivne datoer."]},
+  },
 ];
 
 // These two published 2027 tariffs were first reviewed in 2026, but the

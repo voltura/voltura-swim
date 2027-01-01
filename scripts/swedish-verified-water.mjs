@@ -25,6 +25,22 @@ const vattenhuset = [
 }]);
 
 const sourceEntries = [
+  ["himnabadet", {
+    website: "https://himnabadet.se/",
+    url: "https://himnabadet.se/om-himnabadet/",
+    title: "Om Himnabadet", pageTitle: "Om Himnabadet – Himnabadet", region: "#page-body main", rowSelector: "p",
+    nominalGuidance: "Badets mål är cirka 24–25 °C i bassängerna under badsäsongen; faktisk temperatur kan variera.",
+    // The operating association identifies all three basins and calls
+    // 24–25°C an ambition, not a measured temperature or guarantee.
+    proof: [/^Himnabadet består av 3 bassänger, en 50-meters bassäng för badande som kan simma 25 meter, en mellanbassäng för icke simkunniga barn och en plaskdamm för de minsta[.]$/u],
+    readings: [
+      { name: "50-metersbassäng", length: 50 }, { name: "Barnbassäng" }, { name: "Plaskpool" },
+    ].map(pool => ({
+      ...pool, approximateRange: true,
+      reading: /^Vår ambition är att hålla ca (\d{2})-(\d{2}) grader i poolerna!$/u,
+    })),
+  }],
+
   ...[
     ["dalbybadet", "Dalbybadet", 50], ["genarpsbadet", "Genarpsbadet", 25],
     ["kallbybadet", "Källbybadet", 50], ["sandbybadet", "Sandbybadet", 25],
@@ -1629,8 +1645,13 @@ export async function collectVerifiedWater(facility, previous, stamp, fetchOffic
     }
     if (updated) pools[pools.indexOf(pool)] = updated;
   }
-  const updated = page.measurements
+  let updated = page.measurements
     ? await measurePool({ ...section, pools }, previous, page, stamp, fetchOfficial, trySource, confirmed)
     : { ...section, pools };
+  if (page.nominalGuidance && pools.some(p => p.temperatureRangeApproximate && p.temperatureSource?.url === page.url)) {
+    const visit = updated.visit ?? { notes: [], links: [] };
+    updated = { ...updated, visit: { ...visit, notes: [...new Set([...visit.notes, page.nominalGuidance])],
+      links: visit.links.some(link => link.url === page.url) ? visit.links : [...visit.links, { title: "Badets mål för vattentemperatur", url: page.url }] } };
+  }
   return { ...facility, sections: facility.sections.map(item => item === section ? updated : item) };
 }

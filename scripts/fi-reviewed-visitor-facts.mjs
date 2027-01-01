@@ -3,6 +3,39 @@
 import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 
 export const finnishVisitorReviews = [
+  { section: "fi-usva-spa-helsinki", name: "USVA Spa by Terhen", code: "091",
+    environment: "indoor", address: "Mannerheimintie 5, 00100 Helsinki",
+    website: "https://usvaspa.fi/",
+    entries: [
+      // USVA membership expressly identifies the same-hotel café partner.
+      // Independently verified hotel-operated café and shared-gift-card
+      // physical crosswalk on 2027-01-01T06:04:27.050Z and .277Z:
+      // https://hansacafehelsinki.com/hansa-cafe-bar/
+      // d559384feb1fb2decd9671cab6ab10e969aad9dd2df7158a90c7e13bbe2b2868
+      // https://hansacafehelsinki.com/lahjakortit/
+      // bb6a2bb330b4da190a7f8f72720df8c4eb739cca3d5a89c53be43ef90b5a18f9
+      // This is a separate café/bar/brasserie, not a snack-only spa cashier
+      // or a promise that refreshments are included in a swimming ticket.
+      { url: "https://usvaspa.fi/memberships/", checkedAt: "2027-01-01T06:04:26.766Z",
+        digest: "c87136054ac23f3e9477924137f9f629bf7bc594135bd7b2e269df26d2c8ca49",
+        amenities: { cafe: true },
+        amenityNotes: { cafe: "Samassa Grand Hansa -hotellissa toimii erillinen Hansa Café Bar & Brasserie, johon USVA tarjoaa jäsenetuja. Kahvila-ravintolalla on omat maksunsa ja palveluehtonsa." } },
+    ] },
+
+  { section: "fi-lieksan-uimahalli", name: "Lieksan uimahalli", code: "422",
+    environment: "indoor", address: "Kainuuntie 7, 81700 Lieksa",
+    website: "https://api.lipas.fi/v1/sports-places/505890",
+    entries: [
+      // The municipality explicitly names a whirlpool in the therapy pool,
+      // and the note preserves the physical scope rather than inventing a
+      // separate hot tub or assigning other pools' temperatures.
+      { url: "https://www.lieksa.fi/vapaa-aika-kulttuuri-ja-matkailu/liikunta-ja-vapaa-aika/liikuntapaikat/sisaliikunta/",
+        checkedAt: "2027-01-01T05:49:24.049Z",
+        digest: "4dd2d02f2b7c6255c8dabd7d89c98bcadfe1c449997eae2d94f00e94d1f8b7a1",
+        lieksaIndoor: true, lieksaTemperatureCorrection: true, amenities: { hotTub: true },
+        amenityNotes: { hotTub: "Kunnan kuvauksen mukaan terapia-altaassa on poreallas ja vesihierontapisteitä." } },
+    ] },
+
   { section: "fi-vasatokan-avantosauna-inari", name: "Vasatokan avantosauna", code: "148",
     environment: "mixed", address: "Angelintie 696, 99870 Inari",
     website: "https://vasatokka.fi/ajankohtaista/vasatokan-avanto-ja-sauna/", reservationOnly: true,
@@ -915,6 +948,21 @@ export const finnishVisitorReviews = [
     code: "285", environment: "outdoor", address: "Puistotie 9-11, 48100 KOTKA",
     website: "https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/kotkan-uimala-katariina/",
     entries: [
+      // The signed 2025 TED procurement explicitly includes both indoor
+      // and outdoor pools' cash/café services at the same property
+      // (indefinite contract from 1.1.2026), and Kotka's adopted award
+      // identifies PP Kahvilat Oy. Verified together on 2027-01-01:
+      // https://ted.europa.eu/fi/notice/640289-2025/pdfs
+      // 2e63afcabd27de75cedb530dda2cb3a8d960f3d144b2de3a562dce8835c23af6
+      // https://tarjouspalvelu.fi/Julkiset/AvaaViesTied/02de154c-c0b5-4d53-bb0e-3b0a5539e011?naytaSelaimessa=False
+      // c3f5bdf91660d3ed30b4c44558b3497d38600519749a535e99d87a4a6c923662
+      // The operator's current directory verifies the named shared café,
+      // not a separate outdoor kiosk or a promise of future summer hours.
+      { url: "https://paalupartners.fi/toimipaikat", checkedAt: "2027-01-01T06:07:13.308Z",
+        digest: "44c6a699fca25671704d47e4c0fd6f0ba9408ba48eff1522bd482b8c915e3da0",
+        paaluCafe: { name: "Uimala Katariinan kahvila", city: "Kotka", address: "Puistotie 9–11" },
+        amenities: { cafe: true },
+        amenityNotes: { cafe: "Uimahallia ja maauimalaa palvelee sama Uimala Katariinan kahvila (Puistotie 9–11). Tarkista kahvilan omat aukioloajat kesäkäynnille." } },
       { url: "https://www.kotka.fi/wp-content/uploads/2026/09/Liikuntapalveluiden-harjoitusvuoromaksut-tilavuokrat-ja-palvelumaksut-1.9.2026.pdf",
         checkedAt: "2026-12-30T04:50:54.529Z",
         digest: "f2c55f54a70843a26e253030f88e73dd2b85d02388a6909be4be256a77aeb464",
@@ -2981,6 +3029,19 @@ export const finnishVisitorReviews = [
     code: "272", environment: "indoor", address: "Kaarlelankatu 55, 67100 KOKKOLA",
     website: "https://www.kokkola.fi/vapaa-aika/liikunta/uintikeskus-vesiveijari/",
     entries: [
+      // The municipality identifies Mehiläinen as a VesiVeijari premises
+      // partner and separately confirms the same Kaarlelankatu gym's current
+      // participation in the local special-exercise programme. Its ordinary
+      // gym access is separate from public swimming.
+      // Independent premises crosswalk (reviewed 2027-01-01T05:45:22.781Z):
+      // https://www.kokkola.fi/en/leisure/sports/swimming-centre-vesiveijari/private-sauna-and-conference-rooms/
+      // Article SHA-256 85b4fd764cb96c3b24addce951b8fdea21d9f4ac6e146882efaeda3b294c121e.
+      // Keep the existing admission conditions and visit note unchanged.
+      { url: "https://www.kokkola.fi/vapaa-aika/liikunta/ohjattu-liikunta/soveltava-liikunta/",
+        checkedAt: "2027-01-01T05:45:26.182Z",
+        digest: "7c611255e57db68da1a88c36f0950d645baf2a8be1800ab9f13a7d74267d8ea0",
+        amenities: { gym: true },
+        amenityNotes: { gym: "Samassa VesiVeijarin kiinteistössä toimii erillisen palveluntarjoajan Mehiläinen Kaarlelankadun kuntosali. Kuntosalilla on omat maksunsa ja kulkuehtonsa." } },
       { url: "https://www.kokkola.fi/vapaa-aika/liikunta/uintikeskus-vesiveijari/hinnasto/",
         checkedAt: "2026-12-30T04:22:57.128Z",
         digest: "045c9edbdd74f754dabe97a24fed73e0e98c80fda51aeb4d5a3389340a35dcd0",

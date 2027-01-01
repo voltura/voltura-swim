@@ -1,5 +1,15 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  // The municipality's public BookUp listing explicitly identifies the
+  // same school/folkebad and one 12.5 x 10 m basin at approximately 28 C.
+  // Universell utforming alone does not establish water-entry access.
+  {sectionId:"no-knapstad-svommehall",website:"https://www.io.kommune.no/tjenester/kultur-idrett-og-fritid/kultur-og-fritidsaktiviteter/svommehaller-og-bad/folkebadet-pa-knapstad/",
+    destination:["Knapstad svømmehall","Indre Østfold kommune","3118","Knapstad svømmehall","Tomterveien 15, 1823 Knapstad","indoor",false],
+    url:"https://www.io.kommune.no/tjenester/kultur-idrett-og-fritid/se-ledige-lokaler/",
+    checkedAt:"2027-01-01T05:55:31.195Z",digest:"9f0d1858e926e2141bc5ef1e2e0432c1ac879b0d5bff1a01ad2b149ea6af9400",
+    knapstadBookup:true,inventory:[],
+    pools:[{name:"Svømmebasseng",kind:"teaching",add:true,measuredLength:12.5,width:10,temperatureApproximate:28,
+      proof:"Svømmehall 10 x 12,5 meter · Vannet i svømmehallen holder ca 28 grader."}]},
   // The regional tourism authority identifies the exact public single
   // basin and its approximate operating range; no geometry is restamped.
   {sectionId:"no-holmestrand-svommehall",website:"https://www.holmestrandif.no/svomming/",

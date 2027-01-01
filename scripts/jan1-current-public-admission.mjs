@@ -12,7 +12,10 @@ const markTariffIndex = "https://www.mark.se/uppleva-och-gora/bad-idrott-och-fri
 const markTariff = "https://www.mark.se/download/18.cf923d919b86322bd5f38aa/1767777278137/Taxor%20och%20avgifter%20inom%20kultur-%20och%20fritidsomr%C3%A5det%202026.pdf#page=13";
 const risobadetUrl = "https://www.solleftea.se/uppleva--gora/fritid/bad#h-Entreavgifter";
 const kalixTariff="https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Idrottsanlaggningar-och-bad/Avgifter/";
+const ingmarsoPrice="https://www.bokadirekt.se/places/ingmarso-bastubad-38090";
+const ingmarsoOperator="https://ingmarsogasthamn.se/bastu/";
 const owned = new Map([
+  ["ingmarso-bastubad",{url:ingmarsoPrice,title:"Bokningspris för privat bastusällskap",scope:"Privat bastubokning",count:4}],
   ["skultunabadet",{url:"https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",title:"Publicerade engångsavgifter – Skultunabadet",scope:"Entréavgifter",count:2}],
   ["strandangsbadet",{url:kalixTariff,title:"Publicerad kommunal dagkortstaxa",scope:"Strandängsbadet",count:3}],
   ["risobadet", {url:risobadetUrl,title:"Publicerade engångsavgifter – Risöbadet",scope:"Engångsavgifter",count:7}],
@@ -41,6 +44,26 @@ export async function collectJan1CurrentPublicAdmission(rule, read, today, finge
       rule.requiredPriceRows!==item.count || rule.validFrom!=="2027-01-01" || rule.validTo!=="2027-12-31") throw Error("Unexpected current public admission owner");
   if (today<rule.validFrom || today>rule.validTo) return {prices:[],terms:[]};
   const page=await read(rule.url), $=load(page);
+  if (rule.currentPublicVenue==="ingmarso-bastubad") {
+    const operator=load(await read(ingmarsoOperator));
+    if(normal($("title").text())!=="Ingmarsö Bastubad, Ingmarsö - Bokadirekt"||
+      $("link[rel=canonical]").attr("href")!==ingmarsoPrice||unique($,"h1","Ingmarsö Bastubad").length!==1||
+      operator("link[rel=canonical]").attr("href")!==ingmarsoOperator||
+      !linked(operator,"a[href]",ingmarsoPrice,ingmarsoOperator)||
+      !normal(operator("body").text()).includes("Bastun är öppen och bokningsbar i stort sett året om!")||
+      !normal(operator("body").text()).includes("en 2 timmars lång bastubad")||
+      !normal($("body").text()).includes("Öppen för alla, båtgäst som öbo, som förbipasserande."))throw Error("Missing current Ingmarsö private sauna booking scope");
+    const rows=[["Bastu 1 tim max 4 pers.",60,"Privat bastu 1 timme, max 4 personer"],["Bastu 1 tim grupp (5 pers och uppåt)",60,"Privat bastu 1 timme, 5 personer eller fler"],["Bastu 2 tim max 4 pers.",120,"Privat bastu 2 timmar, max 4 personer"],["Bastu 2 tim grupp (5 pers och uppåt)",120,"Privat bastu 2 timmar, 5 personer eller fler"]];
+    const prices=rows.map(([label,mins,name])=>{
+      const h=unique($,"h3",label), card=h.closest("div.group.relative"), amounts=card.find("span").filter((_,e)=>/^\d+ kr$/u.test(normal($(e).text())));
+      if(h.length!==1||card.length!==1||card.find("h3").length!==1||amounts.length!==1||
+        !card.find("span").toArray().some(e=>normal($(e).text())===mins+" min")||
+        card.find("span").toArray().some(e=>/^\d+ min$/u.test(normal($(e).text()))&&normal($(e).text())!==mins+" min")||
+        card.closest("[hidden],[aria-hidden=true]").length)throw Error("Missing named sauna product duration or fare");
+      return name+" – "+amount(amounts.text());
+    });
+    return {prices,terms:["Priser för privat bastubokning, inte per person eller allmän drop-in-entré. Bastun är bokningsbar större delen av året; bekräfta uppvärmning vid kort framförhållning och lågsäsong."]};
+  }
   if (rule.currentPublicVenue==="skultunabadet") {
     const heading=unique($,"h3#h-Entreavgifter","Entréavgifter"), list=heading.next("ul");
     if (normal($("title").text())!=="Skultunabadet - Västerås" ||

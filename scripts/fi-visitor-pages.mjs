@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import { readNordicVisitorDocument } from "./nordic-visitor-document.mjs";
 import { stGeorgeEventFingerprint, stGeorgeEventUrl } from "./fi-st-george-events.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
+import { lieksaIndoorFingerprint } from "./fi-lieksa-indoor-article.mjs";
 import { paaluCafeDirectoryFingerprint, tgCafeDirectoryFingerprint } from "./fi-operator-cafe-directory.mjs";
 import { syotePuikkariFingerprint } from "./fi-datahub-tourism-product.mjs";
 import { reviewSlot, weeklyReviewSlots } from "./nordic-review-slots.mjs";
@@ -48,7 +49,7 @@ export function finnishVisitorPages(market, facility, checkedAt, planning = fals
       if (entry.note || entry.plannedNotice) keys.push("visitor");
       if (entry.admission) keys.push("admission");
       if (entry.newPool || entry.geometry) keys.push("dimensions");
-      if (entry.pools?.some(p => p.temperature || p.temperatureMinimum !== undefined ||
+      if (entry.lieksaTemperatureCorrection || entry.pools?.some(p => p.temperature || p.temperatureMinimum !== undefined ||
           p.temperatureApproximate !== undefined || p.temperatureRangeApproximate)) keys.push("temperature");
       result.push({ sectionId: section.id, url: entry.url, keys, review, entry,
         ...(entry.pdf && { readDocument: visitorDocument }) });
@@ -60,7 +61,8 @@ export function finnishVisitorPages(market, facility, checkedAt, planning = fals
 export function applyFinnishVisitorPage(page, section, data, checkedAt) {
   if (page.skyPool) return applySkyPoolPage(section, data, checkedAt);
   const { entry, review } = page;
-  const digest = entry.hayrylaCourse ? hayrylaCourseFingerprint(data, page.url) :
+  const digest = entry.lieksaIndoor ? lieksaIndoorFingerprint(data, page.url).digest :
+    entry.hayrylaCourse ? hayrylaCourseFingerprint(data, page.url) :
     entry.vierumakiAccessibility ? vierumakiAccessibilityFingerprint(data, page.url).digest :
     entry.flamingoSportLane ? flamingoSportLaneFingerprint(data, page.url).digest :
     entry.paaluCafe ? paaluCafeDirectoryFingerprint(data, page.url, entry.paaluCafe) :

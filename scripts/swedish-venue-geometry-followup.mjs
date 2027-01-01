@@ -1,7 +1,7 @@
 import {load} from "cheerio";
 import {nordicPageFingerprint} from "./nordic-page-fingerprint.mjs";
 
-const rules=new Map([
+const entries=[
   ["aquasund-malmo",{
     website:"https://aquasund.se/malmo/",url:"https://aquasund.se/malmo/",
     title:"Malmö - Aquasund",heading:"Babysim & Simskola i centrala Malmö",
@@ -34,14 +34,56 @@ const rules=new Map([
     ],
     publication:"2026-02-18T15:30:00.000Z",length:25,lanes:4,corroboration:"https://www.spiggarna.se/start/?ID=349622",
   }],
-]);
+  ["mala-simhall",{
+    website:"https://www.mala.se/kultur-och-fritid/friluftsliv-idrott-och-motion/simhall/",
+    url:"https://www.svt.se/nyheter/lokalt/vasterbotten/fram-med-dynamiten-och-riv-bygg-nytt",
+    title:"”Fram med dynamiten och bygg nytt” | SVT Nyheter",
+    heading:"”Fram med dynamiten och bygg nytt”",address:"Storgatan 13",name:"Simbassäng",kind:"lap",
+    // Local public-service reporter's on-site interview with the bath's
+    // own manager, then its municipal property manager confirms the
+    // same original basin remained fit for renovation (not replacement).
+    // The current municipal operator confirms the completed reopening.
+    proof:[
+      "spenderat nästan hela sitt liv på Malå simhall.",
+      "den en gång stolta 16-meters bassängen steg för steg har vittrat sönder.",
+    ],
+    publicationMeta:"2015-03-17T06:00:00+01:00",length:16,
+    confirmations:[
+      {
+        url:"https://www.svt.se/nyheter/lokalt/vasterbotten/vandningen-mala-simhall-ska-oppna-igen--le6cpc",
+        title:"Vändningen: Malå simhall ska öppna igen | SVT Nyheter",
+        heading:"Vändningen: Malå simhall ska öppna igen",
+        publicationMeta:"2023-12-07T05:30:06+01:00",
+        proof:[
+          "I sex år har simhallen i Malå varit tömd och utdömd.",
+          "Bassängen är tät, reningsutrustningen fick godkänt på besiktningen och några avloppsrör är bytta nere i källaren.",
+          "Initialt behöver vi byta några kakelplattor, men det är inga större åtgärder",
+        ],
+      },
+      {
+        url:"https://www.mala.se/kultur-och-fritid/friluftsliv-idrott-och-motion/simhall/",
+        title:"Simhall | Malå Kommun",heading:"Simhall",
+        proof:["Malås simhall har renoverats och nyöppnades 2025."],
+      },
+    ],
+  }],
+];
+const rules=new Map(entries);
+if(rules.size!==entries.length)throw new Error("Duplicate reviewed Swedish geometry target");
+function validateArticle(html,r){
+  const a=nordicPageFingerprint(html,r.url);
+  if(r.publication||r.publicationMeta){
+    const $=load(html);
+    if(r.publication&&($("time[datetime]").length!==1||$("time[datetime]").attr("datetime")!==r.publication))throw new Error("Unrecognized dated observation");
+    if(r.publicationMeta&&($("meta[property='article:published_time']").length!==1||$("meta[property='article:published_time']").attr("content")!==r.publicationMeta))throw new Error("Unrecognized dated article");
+  }
+  if(a.canonical!==r.url||a.title!==r.title||a.headings.filter(x=>x===r.heading).length!==1||
+    !r.proof.every(x=>a.text.split(x).length===2))throw new Error("Missing unique exact venue geometry proof");
+}
 export function reviewedVenueGeometry(html,id) {
   const r=rules.get(id);
   if(!r)throw new Error("Unreviewed Swedish geometry");
-  const a=nordicPageFingerprint(html,r.url);
-  if(r.publication){const $=load(html);if($("time[datetime]").length!==1||$("time[datetime]").attr("datetime")!==r.publication)throw new Error("Unrecognized dated observation");}
-  if(a.canonical!==r.url||a.title!==r.title||a.headings.filter(x=>x===r.heading).length!==1||
-    !r.proof.every(x=>a.text.split(x).length===2))throw new Error("Missing unique exact venue geometry proof");
+  validateArticle(html,r);
   return {length:r.length,...(r.depth&&{depth:r.depth}),...(r.lanes&&{lanes:r.lanes})};
 }
 export async function collectReviewedVenueGeometry(facility,previous,stamp,fetchOfficial,trySource){
@@ -60,14 +102,19 @@ export async function collectReviewedVenueGeometry(facility,previous,stamp,fetch
     v.sources?.poolMeasurements?.url===r.url&&Number.isFinite(Date.parse(v.sources.poolMeasurements.checkedAt))&&
     Date.parse(v.sources.poolMeasurements.checkedAt)<=Date.parse(stamp)&&match(v.pools?.[0])&&v.pools[0].length===r.length);
   const candidate=last&&Date.parse(stamp)-Date.parse(last.sources.poolMeasurements.checkedAt)<7*86400000?undefined:
-    await trySource(r.url,async()=>reviewedVenueGeometry(await fetchOfficial(r.url),facility.id));
+    await trySource(r.url,async()=>{
+      const measured=reviewedVenueGeometry(await fetchOfficial(r.url),facility.id);
+      for(const c of r.confirmations??[])validateArticle(await fetchOfficial(c.url),c);
+      return measured;
+    });
   const source=candidate?{url:r.url,checkedAt:stamp}:last?.sources.poolMeasurements;
   if(!source)return facility;
   const measured={...pool,length:r.length,kind:r.kind};
   if(r.depth&&!pool.depth)measured.depth=r.depth;
   if(r.lanes&&!pool.lanes&&!pool.lanesSource){measured.lanes=r.lanes;measured.lanesSource=source;}
   const visit=s.visit??{notes:[],links:[]},links=[...visit.links];
-  for(const l of [{title:"Bassängmått – verifierad uppgift",url:r.url},...(r.corroboration?[{title:"Kompletterande information om anläggningen",url:r.corroboration}]:[])])
+  for(const l of [{title:"Bassängmått – verifierad uppgift",url:r.url},...(r.corroboration?[{title:"Kompletterande information om anläggningen",url:r.corroboration}]:[]),
+    ...(r.confirmations??[]).map(c=>({title:"Kompletterande information om bassängens renovering",url:c.url}))])
     if(!links.some(x=>x.url===l.url))links.push(l);
   return {...facility,sections:[{...s,pools:[measured],sources:{...s.sources,poolMeasurements:source},visit:{...visit,links}}]};
 }

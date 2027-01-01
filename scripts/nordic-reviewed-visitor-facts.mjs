@@ -136,8 +136,12 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
       const frisinnWitness=review.sectionId==="no-hetlandshallen"&&review.url==="https://www.frisinn.no/treningogkonkurranse"&&
         review.digest==="9cd11dd93ee74eaaa45781a15ef56054af7e23db32a6b3739d9b6b4970259943"&&
         courseEnd==="2027-01-31"&&review.until==="2027-01-31T23:00:00Z"&&key==="classes";
+      const borupgaardWitness=review.sectionId==="dk-borupgaard"&&
+        review.url==="https://www.comwell.com/hoteller/comwell-hotel-borupgaard/spa"&&
+        review.digest==="554224512d87733ce6f526773586aa5fe69eb4ad21895170f5286f8f2ad9d81b"&&
+        courseEnd==="2027-01-24"&&review.until==="2027-01-24T23:00:00Z"&&key==="classes";
       if(!available||!proof||!["classes","babysim"].includes(key)||review.sectionId!==section.id||
-          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness&&!frisinnWitness)||
+          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness&&!frisinnWitness&&!borupgaardWitness)||
           !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd)||!Number.isFinite(Date.parse(courseEnd))||
           !Number.isFinite(timestamp)||timestamp<Date.parse(review.checkedAt)||
           new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(timestamp))>courseEnd||

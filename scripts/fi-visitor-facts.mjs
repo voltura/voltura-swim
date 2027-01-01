@@ -4,6 +4,7 @@ import { finnishVisitorReviews } from "./fi-reviewed-visitor-facts.mjs";
 import { recordNordicPoolReview } from "./nordic-reviewed-pools.mjs";
 import { recordFlamingoSportLane } from "./fi-flamingo-sport-lane.mjs";
 import {recordLeviFitnessLane} from "./fi-levi-fitness-lane.mjs";
+import {recordLieksaPoolTemperatures} from "./fi-lieksa-indoor-article.mjs";
 import {dateIn} from "./finnish-pool-hours-shared.mjs";
 
 function sameAddress(section, review) {
@@ -144,6 +145,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
   if (entry.pools && recordNordicPoolReview(section, entry, source, rechecked)) changed = true;
   if (entry.flamingoSportLane && recordFlamingoSportLane(section, entry, source, rechecked)) changed = true;
   if (entry.leviFitnessLane && recordLeviFitnessLane(section, entry, source, rechecked)) changed = true;
+  if (entry.lieksaTemperatureCorrection && recordLieksaPoolTemperatures(section, entry, source, rechecked)) changed = true;
   return changed;
 }
 

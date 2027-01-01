@@ -10,6 +10,19 @@
       }
     }
   ],
+  "ingmarso-bastubad": [
+    {
+      "url": "https://www.bokadirekt.se/places/ingmarso-bastubad-38090",
+      "title": "Bokningspris för privat bastusällskap",
+      "format": "jan1CurrentPublicAdmission",
+      "currentPublicVenue": "ingmarso-bastubad",
+      "heading": "Privat bastubokning",
+      "requiredPriceRows": 4,
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
+    }
+  ],
   "monas-gashaga-lidingo": [
     {
       "title": "Monas Simskola – publicerade kurspriser för babysim steg 1",
@@ -7147,6 +7160,15 @@
       "heading": "Träning inkl. bad"
     }
   ],
+  "medley-centralbadet-utomhusbad": [
+    {
+      "url": "https://www.medley.se/centralbadet/priser/",
+      "title": "Centralbadet – gemensam engångsentré, utomhus under sommarsäsongen",
+      "format": "commonSeasonalOutdoorDay",
+      "seasonalOutdoorVenue": "medley-centralbadet-utomhusbad",
+      "requiredPriceRows": 5
+    }
+  ],
   "medley-fjaras-simhall": [
     {
       "url": "https://www.medley.se/fjaras-simhall/priser/",
@@ -8869,6 +8891,19 @@
       "title": "Priser och badentré"
     }
   ],
+  "vinslovs-friluftsbad": [
+    {
+      "url": "https://diariet.hassleholm.se/download/document?filename=VGF4b3Igb2NoIGF2Z2lmdGVyIC0gZvZyc2xhZyB0aWxsIGb2cuRuZHJpbmdhci5wZGY%3D&id=35294#page=7",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "vinslovs-friluftsbad",
+      "heading": "Vinslövs friluftsbad, ordinarie entré",
+      "requiredPriceRows": 6,
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
+    }
+  ],
   "radahallen": [
     {
       "url": "https://www.radahallen.se/",
@@ -8898,6 +8933,17 @@
         "labels": "^(?:Barn (?:0-2|3-6|7-18) år|Student|Vuxen|Pensionär|Familjebiljett)$"
       },
       "transportLastGood": { "prices": 7, "terms": 0 }
+    },
+    {
+      "url": "https://diariet.mellerud.se/download/document?filename=Rm9yc2xhZyB0YXhvciBvY2ggYXZnaWZ0ZXIgMjAyNyBza2F0dGVmaW5hbnNpZXJhZGUucHViLnBkZg%3D%3D&id=11802#page=3",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "radahallen",
+      "heading": "Rådahallen, simhallens enkelentré",
+      "requiredPriceRows": 4,
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "ramsele-badhus": [

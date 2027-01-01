@@ -1,0 +1,26 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/is/catalog.v1.json" with {type:"json"};
+import {icelandOperatorAmenities} from "../scripts/iceland-operator-reviews.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {applyNordicVisitorReview} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+const rule=icelandOperatorAmenities.find(r=>r.sectionId==="is-laugaras-lagoon"&&r.amenities.hotTub);
+const at="2027-01-01T06:17:00Z";
+const site=()=>structuredClone(seed.facilities.find(f=>f.id===rule.sectionId));
+const article=f=>nordicReviewedArticles("is",f,at,true).find(p=>p.rules.includes(rule));
+test("completed Laugarás forest hot tub applies only to its own public bathing venue",()=>{
+  assert.equal(rule.url,"https://www.mannverk.is/laugaraslagoon");
+  const f=site(), s=f.sections[0], pg=article(f); assert.ok(pg);
+  const old=structuredClone(s);
+  assert.throws(()=>applyNordicReviewedArticle(pg,s,"<main>unreviewed hotel hot tub</main>",at),/changed|identity|title/i);
+  assert.deepEqual(s,old);
+  f.sections[0].address="Another place"; assert.equal(article(f),undefined);
+  const exact=site(), [section]=exact.sections;
+  const pools=structuredClone(section.pools);
+  applyNordicVisitorReview("is",exact,section,{facility:exact,section},at);
+  const a=section.amenities.hotTub;
+  assert.equal(a.available,true);
+  assert.deepEqual(a.source,{url:rule.url,checkedAt:rule.checkedAt});
+  assert.match(a.guidance,/Nákvæmt hitastig þessa potts er ekki staðfest/);
+  assert.deepEqual(section.pools.find(p=>p.name==="Forest pool"),pools.find(p=>p.name==="Forest pool"));
+});

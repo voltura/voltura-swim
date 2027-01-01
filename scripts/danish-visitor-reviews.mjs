@@ -3128,4 +3128,31 @@ export const danishVisitorReviews = [
     visitProof:"NÆSTE SØNDAGSRO: Søndag d. 17. januar 2027",visitLinkTitle:"Fjordgaarden – SøndagsRO 17. januar med yoga og kurbad",
   },
   // End Denmark Jan 1 twelfth cohort.
+  // Denmark Jan 1 fourteenth cohort: named currently offered group sessions.
+  {
+    sectionId:"dk-arndal-spa",website:"https://arndalspa.dk/",
+    destination:["Arndal Spa","Arndal","101","Arndal Spa","Store Kongensgade 21, 1264 København K","indoor",true],
+    url:"https://arndalspa.dk/fitness-arndal/medlemsskab/",checkedAt:"2027-01-01T06:03:05.267Z",
+    digest:"76b365d913d72b47a1fdbbe68128282a0c1f38934c6569b8267a85e459fc8185",
+    visitProof:"Efter veloverstået træning har du mulighed for at benytte vores spaområde",visitLinkTitle:"Arndal medlemskab – fællestræning og spa",
+  },
+  {
+    sectionId:"dk-sauna-house-nordhavn",website:"https://saunahouse.dk/en/locations/nordhavn",
+    destination:["Sauna House Nordhavn","Sauna House","101","Sauna House Nordhavn","Dunkerquegade 31, 2150 København","indoor",false],
+    url:"https://saunahouse.dk/en/saunagus",checkedAt:"2027-01-01T06:04:00.004Z",
+    digest:"6c833975f7c2bf5541e15f2e14e196f081adb43077f7f98e99369e33ef9f1196",
+    amenities:{classes:"Every Wednesday Stretch & Flow A seated, guided experience where heat, movement and breathing help the body release tension."},
+    amenityGuidance:{classes:"Nordhavn tilbyder guidet Stretch & Flow onsdag, yoga i infrarød varme 1–2 gange ugentligt og Run & Recover tirsdag og søndag. Hold skal bookes; også ikke-medlemmer kan reservere. Det er ikke vandgymnastik."},
+    visitProof:"Book saunagus 1–2 times a week Yoga A strong core starts here. The class takes place at 35°C infrared heat.",visitLinkTitle:"Nordhavn – guidede bevægelseshold og yoga",
+  },
+  {
+    sectionId:"dk-borupgaard",website:"https://www.comwell.com/en/hotels/comwell-hotel-borupgaard/spa",
+    destination:["Borupgaard Spa","Comwell","217","Borupgaard Spa","Nørrevej 80, 3070 Snekkersten","mixed",false],
+    url:"https://www.comwell.com/hoteller/comwell-hotel-borupgaard/spa",checkedAt:"2027-01-01T06:07:26.711Z",
+    digest:"554224512d87733ce6f526773586aa5fe69eb4ad21895170f5286f8f2ad9d81b",
+    courseValidTo:"2027-01-24",until:"2027-01-24T23:00:00Z",
+    amenities:{classes:"Den 24. januar kl. 10.00 - 19.00Spa Retreat Nytårs Yoga, Saunagus og Soundbath Retreat"},
+    amenityGuidance:{classes:"Borupgaard annoncerer særskilt Nytårs Yoga, Saunagus og Soundbath Retreat 24. januar kl. 10–19 under dagspa-events. Aktuel booking og pris skal bekræftes; yoga på land, ikke vandgymnastik og ikke en del af almindelig dagbillet."},
+    visitProof:"Book et event, der giver dig adgang til alle de dejlige spafaciliteter – nogle events er unikke oplevelser og afholdes kun på specifikke datoer.",visitLinkTitle:"Comwell Borupgaard – særlige dagspa-events med yoga",
+  },
 ];

@@ -6,6 +6,33 @@ import {icelandLateOperatorFacts} from "./iceland-late-operator-facts.mjs";
 // Dated, section-specific observations. The recurring check requires the same
 // operator, venue and complete visible article before updating its date.
 export const icelandOperatorAmenities = [
+  // The regional venue profile and current municipal pool page both describe
+  // a designated shared children-and-relaxation basin, distinct from lap pool.
+  // This is a wet family relaxation space, not an adult-only spa or dry lounge.
+  {sectionId:"is-sundlaug-dalvikur",destination:["Sundlaug Dalvíkur","","6400","Sundlaug Dalvíkur","Svarfaðarbraut 34, 620 Dalvík","outdoor",false],
+    website:"https://www.dalvikurbyggd.is/thjonusta/fjolskyldan/ithrottir-og-tomstundir/ithrottamannvirki/throttamidstod-sundlaug-dalvikur",
+    url:"https://www.northiceland.is/is/upplifun/badstadir/sundlaugar/sundlaugin-dalvik",checkedAt:"2027-01-01T05:59:18.346Z",digest:"09f4a9bba854ae9060da306b97386de9c235d993dc7e822edf3978fbf30be8be",
+    visitLinkTitle:"Sundlaug Dalvíkur – barna- og hvíldarlaug",visitProof:"barna- og hvíldarlaug"},
+  // Municipal Laugardalur area guide names sunbathing facilities specifically in
+  // the public pool complex, not the nearby gym, park or hostel. Current national
+  // tourism promotion independently depicts the poolside sun loungers.
+  {sectionId:"is-laugardalslaug",destination:["Laugardalslaug","Reykjavíkurborg","0000","Laugardalslaug","Sundlaugavegi 30, 105 Reykjavík","mixed",false],
+    website:"https://reykjavik.is/laugardalslaug",url:"https://www.reykjavik.is/en/laugardalurinn",checkedAt:"2027-01-01T05:54:57.569Z",digest:"3c8576257f50a2afe9a647219503bbe47cf4f998715d46320c5be58521587d58",
+    amenities:{relaxArea:"Laugardalslaug Pool has a 50-meter main outdoor pool, a large children’s pool, a wading pool, an aerated pool, and four hot tubs, a large water slide and more play equipment, as well as sunbathing facilities."},
+    amenityGuidance:{relaxArea:"Reykjavíkurborg nefnir sérstaka sólbaðsaðstöðu á útisvæði Laugardalslaugar. Notkun fer eftir veðri; þetta er ekki sérstök innandyra hvíldardeild eða aðstaða líkamsræktarstöðvarinnar."},
+    visitLinkTitle:"Laugardalslaug – sólbaðsaðstaða",visitProof:"more play equipment, as well as sunbathing facilities."},
+  // The current operator explicitly confirms a shared steam room,
+  // not a current negative dry-sauna claim. Link only; filter stays unknown.
+  {sectionId:"is-dalslaug",destination:["Dalslaug","Reykjavíkurborg","0000","Dalslaug","Úlfarsbraut 128, 113 Reykjavík","mixed",false],
+    website:"https://reykjavik.is/dalslaug",url:"https://www.reykjavik.is/dalslaug/um-dalslaug",checkedAt:"2027-01-01T05:53:05.241Z",digest:"1069dff6587aa98e7cf5a3e78e6950b5354d26abcb4e62c1233f7ea156ffb4ef",
+    visitLinkTitle:"Dalslaug – sameiginlegt eimbað",visitProof:"Eimbað Eimbað Sameiginlegt fyrir karla og konur Hitastig: 40-45°C, 100% raki"},
+  // Construction manager describes the completed and opened forest hot tub;
+  // the current operator independently identifies it as the warm Forest pool.
+  {sectionId:"is-laugaras-lagoon",destination:["Laugarás Lagoon","Laugarás Lagoon","8721","Laugarás Lagoon","Skálholtsvegur 1, Laugarás","outdoor",false],
+    website:"https://www.laugaraslagoon.is/",url:"https://www.mannverk.is/laugaraslagoon",checkedAt:"2027-01-01T05:44:46.850Z",digest:"7d0306da67c52dce45fe5d38db640447dc69ed701a045f9d719d3a61d2892dca",
+    unknownPrior:{hotTub:{url:"https://www.laugaraslagoon.is/faq",checkedAt:"2026-12-10T22:30:00.000Z"}},
+    amenities:{hotTub:"a hot tub set in a forest clearing"},amenityGuidance:{hotTub:"Mannverk, framkvæmdastjóri byggingarinnar, staðfestir heitan pott í skógar­rjóðri. Rekstraraðili lýsir honum sem Forest pool með heitu vatni á útisvæðinu. Nákvæmt hitastig þessa potts er ekki staðfest."},
+    visitLinkTitle:"Laugarás Lagoon – Forest pool",visitProof:"a hot tub set in a forest clearing"},
   {sectionId:"is-hvammsvik",destination:["Sjóböðin í Hvammsvík","","1606","Sjóböðin í Hvammsvík","Hvammsvík, 276 Mosfellsbæ","outdoor",false],
     website:"https://hvammsvik.com/",url:"https://www.west.is/is/thjonustur/hvammsvik-sjobod",checkedAt:"2027-01-01T05:30:39.752Z",digest:"9ea31998853222f7c643eb10c83471902a8a5d4148fadc201f47eb7a63b99768",
     amenities:{relaxArea:"Sjóböðin í Hvammsvík, Hvalfirði samanstanda af átta misstórum og heitum laugum í fjöruborðinu, gufu og útisvæðum til slökunar."},
@@ -831,7 +858,19 @@ export const icelandOperatorPools = [
     sectionId: "is-secret-lagoon",
     destination: ["Secret Lagoon","","8710","Secret Lagoon","Hvammsvegi, 845 Flúðum","outdoor",false],
     url: "https://secretlagoon.is/",
+    checkedAt: "2027-01-01T05:55:50.282Z",
+    digest: "2d14ebe5c67e102ce0f583211c3acc9de728474dce379d319e164ab3aab40fe8",
+    from: "2027-01-01T05:55:50.282Z",
+    pools: [
+      { name: "Main pool (Gamla Laugin, 1891, 38-40 °C)", kind: "leisure", temperature: [38,40], proof: "stays at 38-40 Celsius all year round." },
+    ],
+  },
+  {
+    sectionId: "is-secret-lagoon",
+    destination: ["Secret Lagoon","","8710","Secret Lagoon","Hvammsvegi, 845 Flúðum","outdoor",false],
+    url: "https://secretlagoon.is/",
     checkedAt: "2026-12-30T04:22:10.308Z",
+    until: "2027-01-01T05:55:50.282Z",
     digest: "e87e9aaeaf7fe4cf2cc0dab09f4b88b866c8458f537c5a9e04cdf74ccc229b13",
     pools: [
       { name: "Main pool (Gamla Laugin, 1891, 38-40 °C)", kind: "leisure", temperature: [38,40], proof: "stays at 38-40 Celsius all year round." },

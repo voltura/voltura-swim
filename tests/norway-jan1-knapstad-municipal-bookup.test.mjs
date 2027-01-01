@@ -1,0 +1,41 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {knapstadBookupUrl,knapstadFolkebadUrl,knapstadBookupSearch,projectKnapstadPool,verifyKnapstadMunicipalPages,readKnapstadBookup} from "../scripts/norwegian-knapstad-bookup.mjs";
+import {nordicPoolReviews,recordNordicPoolReview} from "../scripts/nordic-reviewed-pools.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const id="no-knapstad-svommehall",at="2027-01-01T06:17:00Z",rule=nordicPoolReviews.get(id).find(r=>r.knapstadBookup),source={url:rule.url,checkedAt:rule.checkedAt};
+const directory='<html><head><title>Se ledige lokaler - Indre Østfold kommune</title><base href="/"></head><body><main><iframe src="https://prokomresources.prokomcdn.no/plugins/bookup/inter-v2/prod/app/app.html?url=https%3A%2F%2Fwww.bookup.no&amp;cids=4822"></iframe></main></body></html>';
+const venue='<html><head><title>Folkebadet på Knapstad</title><link rel="canonical" href="'+knapstadFolkebadUrl+'"></head><body><main><h1>Folkebadet på Knapstad</h1><p>Badet ligger på Knapstad barne- og ungdomsskole. Besøksadressen til svømmehallen er Tomterveien 15, 1823 Knapstad. Knapstad kommunale bad eies av Indre Østfold kommune.</p><p>Reservasjon og leie gjør du i utleieprogrammet BookUp.</p></main></body></html>';
+const row={Id:1815,ClientId:4822,Title:"Knapstad barne- og ungdomsskole  - svømmehall",IsActive:true,Status:0,PrivateListed:false,DisablePublicDisplay:false,Address:{StreetAddress:"Tomterveien 15/17",PostalCode:"1823",PostalArea:"KNAPSTAD"},Description:"Antall garderober : 2<br>Svømmehall 10 x 12,5 meter<br>Universell utforming<br>Vannet i svømmehallen holder ca 28 grader."};
+const payload=(rows=[row])=>({IsValid:true,Status:"GetListByParams",Count:rows.length,RentObjects:rows});
+const projection={id:1815,clientId:4822,name:"Knapstad barne- og ungdomsskole - svømmehall",address:"Tomterveien 15/17, 1823 KNAPSTAD",length:12.5,width:10,temperatureApproximate:28};
+test("Municipal BookUp listing requires the exact public tenant, venue, visible independent measurements and unique row",()=>{
+ assert.doesNotThrow(()=>verifyKnapstadMunicipalPages(directory,venue));
+ for(const broken of [directory.replace("4822","4823"),directory.replace('href="/"','href="https://other.invalid/"'),directory.replace("<iframe","<iframe hidden"),directory.replace("bookup.no","other.invalid")])assert.throws(()=>verifyKnapstadMunicipalPages(broken,venue));
+ assert.throws(()=>verifyKnapstadMunicipalPages(directory,venue.replaceAll("Knapstad","Other")));
+ assert.deepEqual(projectKnapstadPool(payload()),projection);
+ for(const changed of [{...row,ClientId:1},{...row,Title:"Other pool"},{...row,IsActive:false},{...row,PrivateListed:true},{...row,Address:{...row.Address,StreetAddress:"Other"}},{...row,Description:row.Description.replace("28 grader","29 grader")},{...row,Description:row.Description.replace("Svømmehall 10 x 12,5 meter","<span hidden>Svømmehall 10 x 12,5 meter</span>")},{...row,Description:row.Description+"<br>Svømmehall 10 x 12,5 meter"}])assert.throws(()=>projectKnapstadPool(payload([changed])));
+ assert.throws(()=>projectKnapstadPool(payload([row,row])));
+});
+test("Read only three exact public routes, no auth/session or private content is retained",async()=>{
+ const seen=[];
+ const mock=async(input,opts)=>{
+  const u=String(input);seen.push(u);assert.equal(opts.method??"GET","GET");assert.equal(new Headers(opts.headers).has("cookie"),false);assert.equal(new Headers(opts.headers).has("authorization"),false);
+  const body=u===knapstadBookupSearch?JSON.stringify(payload([{...row,UnrelatedContact:"discard me"}])):u===knapstadBookupUrl?directory:venue;
+  const r=new Response(body,{status:200,headers:{"content-type":u===knapstadBookupSearch?"application/json":"text/html"}});Object.defineProperty(r,"url",{value:u});return r;
+ };
+ const b=await readKnapstadBookup(knapstadBookupUrl,mock);assert.deepEqual(JSON.parse(new TextDecoder().decode(b)),projection);
+ assert.deepEqual(seen,[knapstadBookupUrl,knapstadFolkebadUrl,knapstadBookupSearch]);
+ assert.match(knapstadBookupSearch,/SearchWord=Knapstad/);
+ const c=structuredClone(catalogue),f=c.facilities.find(f=>f.id===id),s=f.sections[0],page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));assert.ok(page);
+ const before=structuredClone(s);
+ applyNordicReviewedArticle(page,s,b,at);
+ assert.deepEqual(s.pools,[{name:"Svømmebasseng",kind:"teaching",length:12.5,width:10,temperatureApproximate:28,temperatureSource:{url:knapstadBookupUrl,checkedAt:at}}]);
+ assert.deepEqual(s.amenities,before.amenities);assert.deepEqual(s.visit,before.visit);validateMarketCatalogue("no",c,true);
+ assert.throws(()=>applyNordicReviewedArticle(page,structuredClone(before),new TextEncoder().encode(JSON.stringify({...projection,width:11})),at));
+ const independent=structuredClone(before);independent.pools=[{name:"Independent basin",kind:"teaching",length:15}];independent.sources.poolMeasurements={url:"https://independent.invalid",checkedAt:at};
+ assert.equal(recordNordicPoolReview(independent,rule,source),false);
+ if(process.env.VOLTURA_LIVE_NORWAY)assert.deepEqual(JSON.parse(new TextDecoder().decode(await readKnapstadBookup(knapstadBookupUrl))),projection);
+});
