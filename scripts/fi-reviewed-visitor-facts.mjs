@@ -6592,6 +6592,9 @@ const reviewedVisitorFacts = [
         pools: [
           { name: "Vesipuiston altaat (säästä riippuen)", kind: "leisure", add: true, temperature: [20, 27] },
         ] },
+      // Current exact owner water park category lists Water Play, Iso allas, separate Vauhti catch and small child basin, Niagara slide and communal steam sauna. Native current FAQ https://www.visulahti.fi/info/usein-kysytyt-kysymykset/ SHA256 f584fe0fd4d7203412fa9b975d7e6f5e4e6235cb74d1cb4bb560c4fff91f3b57 (2027-01-01T23:50:37.299Z) explicitly all water park waters heated weather-dependent approx 20–27 C; camp shore sauna separate.
+      // Independent complete named physical aquatic attractions at https://huvipuisto.net/visulahti.html SHA256 d342df6667aa6de11ac789a4259ee5836ff2e022426a5eca586867930a8145ee checked 2027-01-01T23:51:38.424Z; firsthand archive photos dated 2000/2011 with subsequent updated catalogue, used only to corroborate enduring distinct structures and scope, not current schedule or numeric measurements.
+      {"url":"https://www.visulahti.fi/attraction/uima-altaat/","sectionId":"fi-visulahden-vesipuisto","checkedAt":"2027-01-01T23:51:38.127Z","digest":"dff79f6949fb5cb221fc633c6b48ca773d5a6b15110997faca4765373e2bdd26","scoped123Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"hotTub":false},"amenityNotes":{"hotTub":"Dinosaurian julkiseen vesipuistoon ei kuulu erillistä lämmintä poreallasta. Ylläpitäjä luettelee ison altaan, lastenaltaat ja liukumäkialtaat sekä höyrysaunan; allasvedet ovat ulkolämpötilasta riippuen noin 20–27 °C. Tämä ei sulje pois vesisuihkuja. Leirintäalueen erikseen vuokrattava rantasauna ei kuulu tähän rajaukseen."}},
     ] },
   { section: "fi-vuokatin-uimahalli", name: "Vuokatin uimahalli",
     code: "765", environment: "indoor", address: "Opistontie 1, 88610 Vuokatti",
