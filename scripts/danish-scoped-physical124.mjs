@@ -269,6 +269,162 @@ const rows=[
  "absent": [
   "gym"
  ]
+},
+{
+ "sectionId": "dk-kastrup-sobad",
+ "website": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/kastrup-sobad/",
+ "destination": [
+  "Kastrup Søbad",
+  "Tårnby Kommune",
+  "185",
+  "Kastrup Søbad",
+  "Amager Strandvej 301, 2770 Kastrup",
+  "outdoor",
+  false
+ ],
+ "poolNames": [
+  "Afgrænset søbad i Øresund"
+ ],
+ "url": "https://eumiesawards.com/heritageobject/kastrup-sea-bath/",
+ "validTo": "2027-06-30",
+ "checkedAt": "2027-01-01T21:55:00Z",
+ "pages": [
+  [
+   "https://www.oplevtaarnby.dk/brugbyen/kastrups%C3%B8bad/1350",
+   "9583d096912f75ed870a295a0ca805562d18e8b17f1b228b0e68495ebc5935a4"
+  ],
+  [
+   "https://eumiesawards.com/heritageobject/kastrup-sea-bath/",
+   "3af20eccada8d144c6d2cc8e4a63acc55b88b43e28aaf73276c59c2b4c624310"
+  ],
+  [
+   "https://dac.dk/magazine/steder/kastrup-sobad-badekonkylie-med-5-meter-hojt-udspringstarn-278",
+   "7809fdc662d21b888d87389d49e5753f8f9b4e8b4e7f5eef179673961542ff60"
+  ]
+ ],
+ "amenities": {
+  "cafe": "Dansk Arkitektur Center oplyser udtrykkeligt, at Kastrup Søbad ikke selv har café eller iskiosk. Den udførte arkitektbeskrivelse af søbadet og servicebygningen samt kommunens aktuelle gæsteoversigt bekræfter det samme anlæg."
+ },
+ "amenityGuidance": {
+  "cafe": "Der er ikke en café eller iskiosk på selve Kastrup Søbad ifølge Dansk Arkitektur Center. De nærliggende serveringssteder ved Amager Strandpark ligger separat; ingen garanti for deres aktuelle åbningstid eller eventuelle sæsonboder."
+ },
+ "absent": [
+  "cafe"
+ ]
+},
+{
+ "sectionId": "dk-odense-havnebad",
+ "website": "https://odense-idraetspark.dk/aabningstider-og-info/odense-havnebad",
+ "destination": [
+  "Odense Havnebad",
+  "Odense Idrætspark",
+  "461",
+  "Odense Havnebad",
+  "Gamle Havnekaj 3, 5000 Odense C",
+  "outdoor",
+  false
+ ],
+ "poolNames": [
+  "Motionsbassin"
+ ],
+ "url": "https://www.visitodense.dk/odense-havnebad-gratis-svoemmetur-gdk1080932",
+ "validTo": "2027-06-30",
+ "checkedAt": "2027-01-01T21:55:00Z",
+ "pages": [
+  [
+   "https://odense-idraetspark.dk/aabningstider-og-info/odense-havnebad",
+   "f45c682e70bfe6eef3a61fd07909de507e32331933c60d1da274fdbb2cf323c9",
+   [
+    "Hvor kommer vandet fra?",
+    "Muligheder for opbevaring"
+   ]
+  ],
+  [
+   "https://www.odense.dk/presse/pressemeddelelser/pressemeddelelser-2017/praemiering-af-godt-og-smukt-byggeri-2017",
+   "cd8a1263917e4a5010c5b96de5523690ccbe33514baeb1b85ab883de8f7ee48f"
+  ],
+  [
+   "https://www.visitodense.dk/odense-havnebad-gratis-svoemmetur-gdk1080932",
+   "b3b99c3bca9978d7ba7784f6f920fd63ed244ca3eddb5f37142afc2bec0c4ab8"
+  ],
+  [
+   "https://www.visitodense.com/odense-harbour-marina-gdk1083500",
+   "782c8c026e19af53c9af1707f3dcb98354dd196b2eb98b15ff1564042cee2411"
+  ]
+ ],
+ "amenities": {
+  "cafe": "Den kommunale præmiering af det udførte havnebad angiver alle pavillonerne til omklædning, bad, sauna og kontor; den aktuelle operatør og destinationsbeskrivelse dokumenterer samme anlæg. Den aktuelle havneoversigt placerer spisesteder særskilt på land."
+ },
+ "amenityGuidance": {
+  "cafe": "Det dokumenterede afgrænsede pramformede Odense Havnebad har ikke et særskilt caféserveringssted i badeanlægget. De særskilte restauranter og caféer ved Odense Havn er ikke omfattet; ingen påstand om midlertidigt salg eller nærliggende steder."
+ },
+ "absent": [
+  "cafe"
+ ]
+},
+{
+ "sectionId": "dk-sluseholmen",
+ "website": "https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/sluseholmen",
+ "destination": [
+  "Havnebadet Sluseholmen",
+  "Københavns Kommune",
+  "101",
+  "Havnebadet Sluseholmen",
+  "Ben Websters Vej 69, 2450 København SV",
+  "outdoor",
+  false
+ ],
+ "poolNames": [
+  "Motionsbassin",
+  "Lege- og soppebassin",
+  "Børne- og ungdomsbassin"
+ ],
+ "url": "https://www.badekompagniet.com/om-havnebadet",
+ "validTo": "2027-06-30",
+ "checkedAt": "2027-01-01T21:55:00Z",
+ "pages": [
+  [
+   "https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/sluseholmen",
+   "62ec55f041ce739759299a068984c8cdf2db06f36d6f375dad3abe104477f6f0"
+  ],
+  [
+   "https://www.badekompagniet.com/om-havnebadet",
+   "c8a786507aeff59320b45372dbe346450621dd3568ef6fac2bb96cb190c92576"
+  ],
+  [
+   "https://danielsen.eu/project/koralbadet/",
+   "eb3beaf514acee7eb49823015f6457f17bd5056c27f9c087a8bcf9467727839c"
+  ],
+  [
+   "https://danielsen.eu/content/uploads/2-site-plan-1680x980.jpg",
+   "b4ca6a5f53336bdccc507a418abd5cdab255c83cb7fe727385b147ef73f2cae8",
+   null,
+   "image/jpeg",
+   154062,
+   "https://danielsen.eu/project/koralbadet/"
+  ],
+  [
+   "https://www.visitcopenhagen.com/copenhagen/planning/sluseholmen-harbour-bath-gdk713181",
+   "a5214197c096345e87c0dd471ab79e084806517763d6160c2212d40c026ca547"
+  ],
+  [
+   "https://files.guidedanmark.org/files/382/221309_Sluseholmen_Havnebad_Thomas_Hyrup_Christensen.jpg",
+   "110656e992d0aa89c01a9527e14e321121bfca0958fea384bcda5398c04d4960",
+   null,
+   "image/jpeg",
+   156744,
+   "https://www.visitcopenhagen.com/copenhagen/planning/sluseholmen-harbour-bath-gdk713181"
+  ]
+ ],
+ "amenities": {
+  "cafe": "Den aktuelle badeforenings stedbeskrivelse angiver det dokumenterede servicehus alene til livredningspersonale, toiletter, depot og omklædning. Den aktuelle kommunale side, udførte anlægsplan og destinationsfoto bekræfter hele den samme badeanlægsstruktur."
+ },
+ "amenityGuidance": {
+  "cafe": "Havnebadet Sluseholmens dokumenterede afgrænsede badeanlægsstruktur har ikke en særskilt café. Servicehuset er til livredningspersonale; de separate caféer og andre faciliteter på land eller omkring havnebadet er ikke omfattet. Ingen påstand om midlertidige salgsboder."
+ },
+ "absent": [
+  "cafe"
+ ]
 }
 ];
 // Emdrup independent October 2025 in-person site report, inspected 2027-01-01 p.3,8:

@@ -1,6 +1,19 @@
 // Exact independent current programme and visitor information. No inferred
 // public opening times, water entry equipment, or general admission tariffs.
 export const norwegianJan1AlternateVisitorReviews = [
+  // The neighbouring Frøya association explicitly offers instructor-led
+  // training in the named Fillan therapy bath (not Frøya's own pool).
+  // Hitrahallen's current operator independently identifies that therapy
+  // bath and advertises separate rental. Current dates/fees not inferred
+  // from the standing programme or the expired Hitra association event.
+  { sectionId:"no-hitrahallen-svommebasseng",website:"https://www.hitrahallen.com/svommehall/",
+    destination:["Hitrahallen svømmehall","Hitrahallen","5056","Hitrahallen svømmehall","Fv714 1350, 7240 Hitra","indoor",false],
+    url:"https://www.revmatiker.no/ditt-lokallag/trondelag-sor/froya-revmatikerforening/",
+    checkedAt:"2027-01-01T21:53:27.439Z",digest:"fe2c113030890689da9b67a3f4729a170ddd6e9be8eb472cd7d977bf72c8944d",
+    courseValidTo:"2027-01-31",until:"2027-01-31T23:00:00Z",
+    amenities:{classes:"Hver onsdag har vi bassengtrening i terapibadet på Fillan. Denne treningen foregår med godkjente instruktører."},
+    amenityGuidance:{classes:"Frøya Revmatikerforening oppgir organisert bassengtrening med instruktør i terapibadet på Fillan, også for ikke-medlemmer. Avklar neste onsdagsøkt, påmelding og betaling med foreningen; ikke ordinær publikumsbading. Ny kontroll senest 31. januar 2027."}
+  },
   // Club-maintained local profile explicitly separates beginner/youth
   // courses at Sunde school from other swimming-club activity at Ueneshallen.
   // Its own September 2026 training programme corroborates active groups,

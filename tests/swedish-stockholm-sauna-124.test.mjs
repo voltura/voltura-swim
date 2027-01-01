@@ -28,17 +28,34 @@ for(const [id,v] of variants)test(id+" exact named booking scope and distinct ph
  const hidden=html(v,proofs[id].slice(0,1).concat("<span hidden>"+proofs[id].slice(1).join(" ")+"</span>"));
  assert.throws(()=>parseRegistered(v,hidden,hidden,today,stamp),/changed/);
 });
+test("exact public price ranges and facility hours stay distinct from actual bookable slots",()=>{
+ const castor=variants.get("folkbastu-castor-pollux");
+ const price="154-224 kronor för bokning av en plats på ett gemensamt bastupass och 1540-2240 kronor för bokning av en hel bastu.";
+ const h=html(castor,[...proofs[castor.id],"Öppet 7:00-22:45",price]);const s=parseRegistered(castor,h,h,today,stamp).sections[0];
+ assert.deepEqual(s.admission[0].prices,["Plats på gemensamt bastupass: 154–224 kr","Hel bastu: 1 540–2 240 kr"]);
+ assert.equal(s.admission[0].checkedAt,stamp);assert.deepEqual(s.hours,[]);assert.ok(s.visit.notes.some(x=>x.includes("07.00–22.45")));
+ const changed=html(castor,[...proofs[castor.id],price.replace("154-224","155-225")]);
+ const changedSection=parseRegistered(castor,changed,changed,today,stamp).sections[0];assert.equal(changedSection.admission,undefined);
+ const lilla=variants.get("lilla-sauna-sodermalm"),l=html(lilla,[...proofs[lilla.id],"Öppet varje dag 06:00–01:00 Hela året om"]);
+ const ls=parseRegistered(lilla,l,l,today,stamp).sections[0];assert.ok(ls.visit.notes.some(x=>x.includes("06.00–01.00")));assert.deepEqual(ls.hours,[]);assert.equal(ls.admission,undefined);
+});
 test("new sauna registry produces only three separately identified public bookable venues, no invented pools or sibling data",async()=>{
- const byUrl=new Map([...variants.values()].map(v=>[v.url,html(v)]));
+ const byUrl=new Map([...variants.values()].map(v=>{
+    const current=[...proofs[v.id]];
+    if(v.id==="folkbastu-castor-pollux")current.push("Öppet 7:00-22:45","154-224 kronor för bokning av en plats på ett gemensamt bastupass och 1540-2240 kronor för bokning av en hel bastu.");
+    if(v.id==="lilla-sauna-sodermalm")current.push("Öppet varje dag 06:00–01:00 Hela året om");
+    return [v.url,html(v,current)];
+ }));
  const out=await importRegistered(async url=>{if(byUrl.has(url))return byUrl.get(url);throw Error("offline unrelated");},async(_label,fn)=>{try{return await fn()}catch{return undefined;}},{facilities:[]},stamp,today);
  const own=out.filter(f=>ids.includes(f.id));
  assert.deepEqual(own.map(f=>f.id).sort(),ids.sort());
  for(const f of own){
   assert.equal(f.sections.length,1);const s=f.sections[0];assert.equal(s.amenities.sauna.available,true);assert.deepEqual(s.pools,[]);
   assert.equal(s.sources.facts.url,variants.get(f.id).url);assert.equal(s.sources.facts.checkedAt,stamp);
+  if(f.id==="folkbastu-castor-pollux")assert.deepEqual(s.admission[0].prices,["Plats på gemensamt bastupass: 154–224 kr","Hel bastu: 1 540–2 240 kr"]);
  }
  const catalogue={version:1,market:"se",generatedAt:stamp,directories:[],facilities:own};
  assert.ok(isCatalogue(catalogue));
  const health=await collectionHealth(catalogue,new Date(stamp));assert.ok(health.queue.every(q=>ids.includes(q.section)));
- console.log("New sauna inventory questions only:",health.queue.length);
+ assert.equal(health.queue.length,35);console.log("New sauna inventory questions only:",health.queue.length);
 });

@@ -74,6 +74,10 @@ import {icelandScopedPhysical120Reviews,recordIcelandScopedPhysical120} from "./
 import {icelandScopedPhysical121Reviews,recordIcelandScopedPhysical121} from "./iceland-scoped-physical121.mjs";
 import {icelandScopedPhysical122Reviews,recordIcelandScopedPhysical122} from "./iceland-scoped-physical122.mjs";
 import {icelandScopedPhysical123Reviews,recordIcelandScopedPhysical123} from "./iceland-scoped-physical123.mjs";
+import {kraumaConstructedSoaking124,recordKraumaConstructedSoaking124} from "./iceland-krauma-constructed-soaking124.mjs";
+import {icelandStoneSoaking124Reviews,recordIcelandStoneSoaking124} from "./iceland-stone-soaking124.mjs";
+import {hveravellirConstructedSoaking124,recordHveravellirConstructedSoaking124} from "./iceland-hveravellir-constructed-soaking124.mjs";
+import {laugarfellConstructedSoaking124,recordLaugarfellConstructedSoaking124} from "./iceland-laugarfell-constructed-soaking124.mjs";
 import {icelandScopedPhysical123NeslaugReviews,recordIcelandScopedPhysical123Neslaug} from "./iceland-scoped-physical123-neslaug.mjs";
 import {husavikSaunaCommissioning123,recordHusavikSaunaCommissioning123} from "./iceland-husavik-sauna-commissioning123.mjs";
 import {hladirCafeCorrection119,recordHladirCafeCorrection119} from "./iceland-hladir-cafe119.mjs";
@@ -88,7 +92,7 @@ import { norwegianVisitorReviews } from "./norwegian-visitor-reviews.mjs";
 import { icelandVisitorReviews } from "./iceland-visitor-reviews.mjs";
 
 export const nordicVisitorReviews = Map.groupBy([...danishVisitorReviews, ...danishDestinationAmenities, ...norwegianVisitorReviews,
-  ...norwegianSupplementAmenities, ...norwegianJan1AlternateVisitorReviews, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...icelandRestaurantCafeCorrections115, ...icelandScopedCorrections116, kriaLicensedSaunaReview, ...icelandScopedPhysical109Reviews, ...icelandScopedPhysical110Reviews, ...icelandScopedPhysical113Reviews, ...icelandScopedPhysical114Reviews, ...icelandScopedPhysical115Reviews, ...icelandDivingScope116Reviews, ...icelandScopedPhysical117Reviews, ...nordicScopedPhysical118Reviews, ...icelandScopedPhysical120Reviews, ...icelandScopedPhysical121Reviews, ...icelandScopedPhysical122Reviews, ...icelandScopedPhysical123Reviews, ...icelandScopedPhysical123NeslaugReviews, husavikSaunaCommissioning123, hladirCafeCorrection119, stokkseyriCafeCorrection117, kriaGuidedProgrammeReview, byltaAccessReview, vogarAccessReview, olafsfjordurRampReview, ...hellaDrySaunaReviews, fontanaAreaNote, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, snackoVisitorReview, ...icelandCapitalVisitorReviews],
+  ...norwegianSupplementAmenities, ...norwegianJan1AlternateVisitorReviews, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...icelandRestaurantCafeCorrections115, ...icelandScopedCorrections116, kriaLicensedSaunaReview, ...icelandScopedPhysical109Reviews, ...icelandScopedPhysical110Reviews, ...icelandScopedPhysical113Reviews, ...icelandScopedPhysical114Reviews, ...icelandScopedPhysical115Reviews, ...icelandDivingScope116Reviews, ...icelandScopedPhysical117Reviews, ...nordicScopedPhysical118Reviews, ...icelandScopedPhysical120Reviews, ...icelandScopedPhysical121Reviews, ...icelandScopedPhysical122Reviews, ...icelandScopedPhysical123Reviews, ...icelandScopedPhysical123NeslaugReviews, laugarfellConstructedSoaking124, hveravellirConstructedSoaking124, ...icelandStoneSoaking124Reviews, kraumaConstructedSoaking124, husavikSaunaCommissioning123, hladirCafeCorrection119, stokkseyriCafeCorrection117, kriaGuidedProgrammeReview, byltaAccessReview, vogarAccessReview, olafsfjordurRampReview, ...hellaDrySaunaReviews, fontanaAreaNote, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, snackoVisitorReview, ...icelandCapitalVisitorReviews],
   review => review.sectionId);
 
 // These are individual, dated observations. A timetable refresh cannot
@@ -136,7 +140,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.norwegianScoped118 && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(review.norwegianOrdinaryPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(["dk-islands-brygge","dk-bogense-soebad","dk-give-friluftsbad","dk-jelling-friluftsbad","dk-vestbad-friluftsbad","dk-svoemmecenter-nordvest","dk-nyborg-svoemme-og-badeland","dk-lyseng-svoemmebad","dk-hilleroed-svoemmehal","dk-koege-svoemmeland","dk-braendesgaardshaven",...aalborgPublicSaunaIds,...aarhusBookingSauna.map(r=>r.id)].includes(review.sectionId)&&review.physicalReviewValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until))) continue;
-    if((review.kriaLicensedSauna||review.kriaGuidedProgramme||review.scopedPhysical109||review.scopedPhysical110||review.scopedPhysical113||review.scopedPhysical114||review.scopedPhysical115||review.scopedDiving116||review.scopedPhysical117||review.scopedPhysical118||review.scopedPhysical120||review.scopedPhysical121||review.scopedPhysical122||review.scopedPhysical123||review.scopedPhysical123Neslaug||review.husavikSaunaCommissioning)&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
+    if((review.kriaLicensedSauna||review.kriaGuidedProgramme||review.scopedPhysical109||review.scopedPhysical110||review.scopedPhysical113||review.scopedPhysical114||review.scopedPhysical115||review.scopedDiving116||review.scopedPhysical117||review.scopedPhysical118||review.scopedPhysical120||review.scopedPhysical121||review.scopedPhysical122||review.scopedPhysical123||review.scopedPhysical123Neslaug||review.laugarfellConstructedSoaking124||review.hveravellirConstructedSoaking124||review.stoneSoaking124||review.kraumaConstructedSoaking124||review.husavikSaunaCommissioning)&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     const source = { url: review.url, checkedAt: review.checkedAt };
     if (recordNordicVisitorFacts(section, review, source, false, checkedAt)) changed = true;
   }
@@ -180,6 +184,10 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   if(review.scopedPhysical121)return recordIcelandScopedPhysical121(section,review,source);
   if(review.scopedPhysical122)return recordIcelandScopedPhysical122(section,review,source);
   if(review.scopedPhysical123)return recordIcelandScopedPhysical123(section,review,source);
+  if(review.kraumaConstructedSoaking124)return recordKraumaConstructedSoaking124(section,review,source,evaluatedAt);
+  if(review.stoneSoaking124)return recordIcelandStoneSoaking124(section,review,source,evaluatedAt);
+  if(review.hveravellirConstructedSoaking124)return recordHveravellirConstructedSoaking124(section,review,source,evaluatedAt);
+  if(review.laugarfellConstructedSoaking124)return recordLaugarfellConstructedSoaking124(section,review,source,evaluatedAt);
   if(review.scopedPhysical123Neslaug)return recordIcelandScopedPhysical123Neslaug(section,review,source);
   if(review.husavikSaunaCommissioning)return recordHusavikSaunaCommissioning123(section,review,source);
   if(review.hladirCafeCorrection119)return recordHladirCafeCorrection119(section,review,source);
@@ -278,6 +286,12 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         review.url==="https://www.revmatiker.no/ditt-lokallag/trondelag-nord/naeroy-og-vikna-revmatikerforening/"&&
         review.digest==="8519bbab79aed847ad8a335da4c2d83a16416801ed352c068cc5c64c5dc6d72b"&&
         courseEnd==="2027-01-31"&&review.until==="2027-01-31T23:00:00Z"&&key==="classes";
+      const hitraFroyaWitness=review.sectionId==="no-hitrahallen-svommebasseng"&&section.name==="Hitrahallen svømmehall"&&
+        section.website==="https://www.hitrahallen.com/svommehall/"&&section.address==="Fv714 1350, 7240 Hitra"&&section.environment==="indoor"&&!section.reservationOnly&&
+        review.url==="https://www.revmatiker.no/ditt-lokallag/trondelag-sor/froya-revmatikerforening/"&&
+        review.digest==="fe2c113030890689da9b67a3f4729a170ddd6e9be8eb472cd7d977bf72c8944d"&&
+        proof==="Hver onsdag har vi bassengtrening i terapibadet på Fillan. Denne treningen foregår med godkjente instruktører."&&
+        courseEnd==="2027-01-31"&&review.until==="2027-01-31T23:00:00Z"&&key==="classes"&&Date.parse(evaluatedAt)<Date.parse(review.until);
       const vossBabyWitness=review.sectionId==="no-vossabadet"&&section.name==="Vossabadet"&&
         section.website==="https://vossabadet.no/"&&section.address==="Idrottsvegen 14, 5700 Voss"&&section.environment==="indoor"&&!section.reservationOnly&&
         review.url==="https://vossabadet.no/aktivitetar/babysymjing/"&&
@@ -293,7 +307,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         review.digest==="3ffa984a14370a94e2a8d8d1fc041e9fed5d382b0d0a4668733e0f9efe08dac2"&&
         courseEnd==="2027-02-01"&&review.until==="2027-02-01T23:00:00Z"&&key==="classes";
       if(!available||!proof||!["classes","babysim"].includes(key)||review.sectionId!==section.id||
-          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness&&!frisinnWitness&&!rorvikWitness&&!haraldshallenWitness&&!vossBabyWitness&&!borupgaardWitness&&!oebroFofWitness)||
+          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness&&!frisinnWitness&&!rorvikWitness&&!haraldshallenWitness&&!hitraFroyaWitness&&!vossBabyWitness&&!borupgaardWitness&&!oebroFofWitness)||
           !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd)||!Number.isFinite(Date.parse(courseEnd))||
           !Number.isFinite(timestamp)||timestamp<Date.parse(review.checkedAt)||
           new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(timestamp))>courseEnd||

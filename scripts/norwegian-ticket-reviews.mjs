@@ -550,8 +550,18 @@ export const norwegianTicketReviews = [
     offer:{title:"Kommunestyrets vedtatte priser 2027",scope:"Fra 1. januar 2027, enkeltbilletter mandag–torsdag / fredag–søndag, helligdager, onsdag før skjærtorsdag og skoleferieuker",
       prices:["Voksen 130 / 156 kr","Barn 99 / 125 kr","Student/honnør 114 / 140 kr"],terms:["Barn til og med 15 år. Aldersgrensen for voksenbillett ved helgepris er tvetydig i budsjettet; spør badeanlegget for 15-åringer.","Budsjett vedtatt 10. desember 2026, side 105–106."]} },
 
+  // Current native ordinary non-overnight admission, same scoped price
+  // and conditions. The article edition changed with the new year; no
+  // outdoor opening date or hotel amenity entitlement inferred.
   { sectionId:"no-roros-hotell-badeanlegg",destination:["Røros Hotell badeanlegg","Røros Hotell AS","5025","Røros Hotell badeanlegg","An-Magritt-veien 120, 7374 Røros","indoor",false],
-    url:"https://www.roroshotellene.no/roroshotell/basseng",checkedAt:"2026-12-31T11:31:57.053Z",digest:"185d921896c2be0c39692e83d3fbcc3f4aad44cd0c8fc85ac850cd194716b65a",
+    url:"https://www.roroshotellene.no/roroshotell/basseng",checkedAt:"2027-01-01T22:00:32.230Z",digest:"88e1f78c9b42574f51287b5e545322f23ced3e0531f2d67d55832f666e88c07d",
+    proofs:["Gratis for boende gjester på Røros Hotell Ikke-boende: Barn 160,– Voksne 245,–"],
+    previous:{url:"https://www.roroshotellene.no/roroshotell/basseng",checkedAt:"2026-12-31T21:16:39.955Z",title:"Priser",scope:"Innendørs badeanlegg",prices:["Dagsgjest voksen 245 kr","Dagsgjest barn 160 kr","Gratis for boende gjester på Røros Hotell"],terms:["Alle under 16 år må ha følge av en voksen ved eller i bassenget. Prisens barnealdersgrense er ikke oppgitt separat."]},
+    previousAlternatives:[{url:"https://www.roroshotellene.no/roroshotell/basseng",checkedAt:"2026-12-31T11:31:57.053Z",title:"Priser",scope:"Innendørs badeanlegg",prices:["Dagsgjest voksen 245 kr","Dagsgjest barn 160 kr","Gratis for boende gjester på Røros Hotell"],terms:["Alle under 16 år må ha følge av en voksen ved eller i bassenget. Prisens barnealdersgrense er ikke oppgitt separat."]}],
+    offer:{title:"Priser",scope:"Innendørs badeanlegg",prices:["Dagsgjest voksen 245 kr","Dagsgjest barn 160 kr","Gratis for boende gjester på Røros Hotell"],
+      terms:["Alle under 16 år må ha følge av en voksen ved eller i bassenget. Prisens barnealdersgrense er ikke oppgitt separat."]} },
+  { sectionId:"no-roros-hotell-badeanlegg",destination:["Røros Hotell badeanlegg","Røros Hotell AS","5025","Røros Hotell badeanlegg","An-Magritt-veien 120, 7374 Røros","indoor",false],
+    url:"https://www.roroshotellene.no/roroshotell/basseng",checkedAt:"2026-12-31T11:31:57.053Z",until:"2027-01-01T22:00:32.230Z",digest:"185d921896c2be0c39692e83d3fbcc3f4aad44cd0c8fc85ac850cd194716b65a",
     proofs:["Gratis for boende gjester på Røros Hotell Ikke-boende: Barn 160,– Voksne 245,–"],
     offer:{title:"Priser",scope:"Innendørs badeanlegg",prices:["Dagsgjest voksen 245 kr","Dagsgjest barn 160 kr","Gratis for boende gjester på Røros Hotell"],
       terms:["Alle under 16 år må ha følge av en voksen ved eller i bassenget. Prisens barnealdersgrense er ikke oppgitt separat."]} },
