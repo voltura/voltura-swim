@@ -1,3 +1,4 @@
+import {applyIsafjordurInventory162} from "./iceland-isafjordur-inventory162.mjs";
 import {applyHaarby162} from "./danish-haarby162.mjs";
 import {applyKlaustur162} from "./iceland-klaustur162.mjs";
 import {applyKastrupSauna162} from "./danish-kastrup-sauna162.mjs";
@@ -552,6 +553,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyKastrupSauna162(market,facility,section,entry,checkedAt))changed=true;
   if(applyKlaustur162(market,facility,section,entry,checkedAt))changed=true;
   if(applyHaarby162(market,facility,section,entry,checkedAt))changed=true;
+  if(applyIsafjordurInventory162(market,facility,section,entry,checkedAt))changed=true;
   return changed;
 }
 
