@@ -1,3 +1,4 @@
+import {applyGrettislaug156} from "./iceland-grettislaug156.mjs";
 import {applyBakkaflot156} from "./iceland-bakkaflot156.mjs";
 import {applyHeydalur156} from "./iceland-heydalur156.mjs";
 import {applySkalakot156} from "./iceland-skalakot156.mjs";
@@ -283,6 +284,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applySkalakot156(market,facility,section,entry,checkedAt))changed=true;
   if(applyHeydalur156(market,facility,section,entry,checkedAt))changed=true;
   if(applyBakkaflot156(market,facility,section,entry,checkedAt))changed=true;
+  if(applyGrettislaug156(market,facility,section,entry,checkedAt))changed=true;
   if(applyValhal155(market,facility,section,entry,checkedAt))changed=true;
   if(applyGammelbro155(market,facility,section,entry,checkedAt))changed=true;
   if(applySandersvig155(market,facility,section,entry,checkedAt))changed=true;
