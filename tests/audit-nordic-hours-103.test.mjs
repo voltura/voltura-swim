@@ -2191,3 +2191,15 @@ test("Skærbæk retains exact historical holiday schedule when current dated ord
   assert.throws(()=>revisedDanishTimetable(entry,source,ordinary.replace("10-12 14-16","10-12 14-17"),undefined,"2027-01-02"),/review/u);
   assert.throws(()=>retainSkaerbaekHoliday({...old,exceptions:old.exceptions.slice(1)},current),/review/u);
 });
+
+test("Rødding current partial outage is explicit without erasing ordinary pool facts or times",()=>{
+  const existing={kind:"swim",week:Array.from({length:7},()=>[{start:360,end:480,note:"06-08 morgensvømning; helsebad only 06-08+09-10"},{start:480,end:720}])};
+  const source={checkedAt:"2027-01-02T05:04:04.242Z"};
+  const result=winterWaterTime("dk-roedding-centret",{hours:[structuredClone(existing)],exceptions:[]},source,
+    "der kaldes op af vandet 15 min. før lukketid vores 25 m bassin åbent øvrige bassiner er ikke i drift");
+  assert.deepEqual(result.hours[0].week[0].map(({start,end})=>[start,end]),[[360,480],[480,705]]);
+  assert.ok(result.hours[0].week[0].every(row=>row.note.includes("øvrige bassiner er ikke i drift")));
+  assert.match(result.hours[0].week[0][0].note,/normale helsebadstider \(ikke i drift nu\)/u);
+  const old=winterWaterTime("dk-roedding-centret",{hours:[structuredClone(existing)],exceptions:[]},source,"der kaldes op af vandet 15 min. før lukketid");
+  assert.equal(old.hours[0].week[0][0].note,existing.week[0][0].note);
+});

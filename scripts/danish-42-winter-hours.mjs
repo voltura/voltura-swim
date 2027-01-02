@@ -27,7 +27,7 @@ export const winterEditions = {
   "dk-bjerringbro-svoemmehal": [["0228eeff906182210eec6f3719c8d5529fc0728fcd16d06e8c12354fab79e82c", "a536878739a47375bfa7547d271d95530378e5a52e4e325e095d818e0a857fd4", "a129b0009b2541a6c9b752854773a833eec47fff97d8a24d4b5c327c100f59be"]],
   "dk-lystrup-svoemmehal": ["13507e68e9c414976b284c458d3b0adce13f36ba703e3150796a5149207c05db"],
   "dk-braedstrup-svoemmehal": ["08c803b1c9afd81908e861f2ab601da3be1ae43f1392af6dffa8a073197c2e9c"],
-  "dk-roedding-centret": [["61438269ed45e2328e20d830aef3cbc54d1b3d1ee0a402aa8ce3730eabbc85cc", "04c065f37573c8540a7efd7f9adbb6c7a8954dca58735b7b0a1411a4ac110531"]],
+  "dk-roedding-centret": [["61438269ed45e2328e20d830aef3cbc54d1b3d1ee0a402aa8ce3730eabbc85cc", "04c065f37573c8540a7efd7f9adbb6c7a8954dca58735b7b0a1411a4ac110531","017f45875c240a5e6f78cc24809431962bcee76e701cac3b85681944d9c3d7e6"]],
   "dk-sportscenter-danmark": ["2a1e690e631b43b7e0813ef5e891ba0a16780f566e2e67d0a13ef05a0d9ae2d7"],
   "dk-billund-bad": ["598ed37c8d927a2700a97dc441e55bd13dfb02786d2c428add5a35834dec0fea"],
   "dk-grindsted-svoemmehal": ["8ba0aae1efca61678cfcb82afc687f1597f6381140849280ae9b3f389329ff7c", "bc6626f330e5c8eea500c9f8aaaeaeb065b1cc788e4113963940ca5f841b9902"],
@@ -233,6 +233,12 @@ export function winterWaterTime(id,result,source,text,extra) {
       // daytime programme. Only deduct at an actual closing.
       for (const g of swimming) {
         g.week = g.week.map(day => day.map((i,n) => i.end === day[n+1]?.start ? i : earlyExit(15,[i])[0]));
+      }
+      if (text.includes("øvrige bassiner er ikke i drift")) {
+        requireText(text,"vores 25 m bassin åbent","øvrige bassiner er ikke i drift");
+        const notice="Aktuel driftsbesked fra centret: 25 m bassinet er åbent; øvrige bassiner er ikke i drift. Tjek status før besøg.";
+        for (const g of swimming) g.week=g.week.map(day=>day.map(row=>({...row,
+          note:row.note ? row.note.replace("helsebad only","normale helsebadstider (ikke i drift nu):").replace(/helsebad (06-08\+15-18) only/u,"normale helsebadstider (ikke i drift nu): $1") + ". " + notice : notice})));
       }
       break;
     case "dk-sydthy-svoemmebad":
