@@ -425,7 +425,7 @@ function culturalSauna(review) {
       // The publisher explicitly preserves the unconfirmed entry exception
       // for Epiphany. The same current owner page confirms ordinary sessions,
       // not a special January 6 gate; retain that exact unknown on rechecks.
-      if (exceptions.some(e=>e.from==="2027-01-06"&&e.to==="2027-01-06"&&e.unconfirmed===true&&!e.kind)) {
+      if (dateIn(source)>="2027-01-02"&&exceptions.some(e=>e.from==="2027-01-06"&&e.to==="2027-01-06"&&e.unconfirmed===true&&!e.kind)) {
         exceptions.push({from:"2027-01-06",to:"2027-01-06",kind:"entry",unconfirmed:true});
       }
       return { hours: [...first.hours.map(h => ({...h, validTo: "2027-01-12"})),

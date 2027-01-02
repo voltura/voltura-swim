@@ -48,6 +48,9 @@ test("Kulttuurisauna refreshes the exact published extra entry-unknown rows with
   const live={...result,exceptions:[...result.exceptions,...["2027-01-01","2027-01-06"].map(from=>({from,to:from,kind:"entry",unconfirmed:true}))],sources:{hours:source}};
   assert.ok(review.currentPrior.includes(saunaTimetableKey(live)));
   assert.equal(r.ownsPrevious(live,result,now),true);
+  const current=r.parse(doc,{...source,checkedAt:"2027-01-02T05:30:00Z"},r.id);
+  assert.equal(current.exceptions.filter(e=>e.kind==="entry"&&e.from==="2027-01-06"&&e.unconfirmed).length,1);
+  assert.equal(result.exceptions.filter(e=>e.kind==="entry"&&e.from==="2027-01-06").length,0);
   assert.equal(result.hours[0].validTo,"2027-01-12");
   assert.equal(result.hours[2].validFrom,"2027-01-13");
   assert.equal(result.hours[3].week[2][1].end,1065);
