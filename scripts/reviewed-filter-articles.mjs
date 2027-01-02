@@ -115,7 +115,12 @@ export function reviewedFilterArticles(reviews, article, adapter) {
         if (current?.available != null && !owned(current, r) && !ownsPredecessor) continue;
         const prior = previous?.get(section.id)?.amenities?.[key];
         const available = r.available ?? true;
-        if (typeof prior?.available === "boolean" && prior.available !== available) continue;
+        // Only an expressly identified exact archived predecessor may be
+        // superseded when its formerly reviewed boolean is corrected. A
+        // differently sourced or more recently reviewed contrary value wins.
+        const ownsPriorPredecessor = r.reviewedPredecessor !== undefined &&
+          isDeepStrictEqual(prior, r.reviewedPredecessor);
+        if (typeof prior?.available === "boolean" && prior.available !== available && !ownsPriorPredecessor) continue;
         if (!available && key === "babysim" && facility.babysim && (!facility.babysim.validTo || today <= facility.babysim.validTo)) continue;
         // A reviewed observation has its own check time. A successful hours
         // import, missing page or altered article cannot make it newer.
