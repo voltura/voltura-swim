@@ -1098,6 +1098,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-herralan-kylasauna","Herralan kyläsauna","https://kylmarinki.weebly.com/","Könnintie 27A, 60800 Ilmajoki","outdoor",false,"https://vello.fi/kylasauna","e3988993429a394f01463aaaedb6f95e3c95358227ffe6689a0fb12077daf2f8","2027-04-30",["gym","hotTub","cafe"],[]],
       ["fi-solvallan-rantasaunat","Solvallan rantasaunat","https://saunat.fi/lippu/solvallan-rantasaunat/","Nuuksiontie 82, 02820 Espoo","indoor",true,"https://www.solvalla.fi/fi/rantasauna","50dc28e5ff6a03b36c134928a5ee4692dff569a13a411fc75316986c74640914","2027-06-30",["gym","hotTub"],[]],
       ["fi-dyynin-sauna-hanko","Dyynin sauna","https://www.dyynihanko.fi/sauna","Tulliniemen Rantapolku 11, 10940 Hanko","mixed",true,"https://www.dyynihanko.fi/sauna","fe17f2ac4889c9d6a16cb7d33d59f0b30c15719b5e1c3013bba7ba9a3e6d9b7e","2027-06-30",["gym"],[]],
       ["fi-tommolansalmen-rantasauna-mantyharju","Tommolansalmen puulämmitteinen rantasauna","https://www.tommolansalmi.fi/vanha_sivusto/traditional_sauna_en.html","Kouvolantie 2216, 52700 Mäntyharju","mixed",true,"https://www.tommolansalmi.fi/palvelut/lomakeskuspalvelut/puusauna/","2e1db3ed6eccc57f69037a6c45c92df6a54f7f664df9f8a51657bd57e1309ce5","2027-06-30",["gym","hotTub"],[]],
