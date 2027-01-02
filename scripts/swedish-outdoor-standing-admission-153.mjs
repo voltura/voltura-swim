@@ -353,6 +353,45 @@ Object.assign(outdoorStandingReceipts153, {
     ]
   }
 });
+// Wave156 direct current replacement operator. The old .se /pool route redirects to a 404 on .eu.
+// Exact identity and two summer pools independently corroborated by the new operator's activity page
+// https://kostalodge.eu/aktiviteter normalized SHA256 078d6a9c163ea4b9fe50a29448f6ab24fc11a84e174ef0d6ff858c2c16c23f11
+// and destination record https://destinationkosta.se/sv/KostaLodge b27e0710deb21bb0b3e3380b94dc362d99b21654f71c75a7c7b591a9e726fd89.
+// Do not use the older 2026 Early Bird package or winter jacuzzi tariff as current outdoor pool pricing.
+Object.assign(outdoorStandingRules153, {
+  "kosta-lodge-poolomrade": {
+    "url": "https://kostalodge.eu/home/st-llplats",
+    "title": "Poolentré – tillägg för ställplatsgäster",
+    "format": "outdoorStanding153",
+    "heading": "Högsäsongens separata badtillägg",
+    "prices": true,
+    "requiredPriceRows": 1,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  }
+});
+Object.assign(outdoorStandingReceipts153, {
+  "kosta-lodge-poolomrade": {
+    "title": "Ställplats | Losta Lodge - Lodgify your lifestyle",
+    "digest": "cccc8a507300480d18d2678bd3c51f79187ac2f1400f8fd4268fc4c4f30d4afd",
+    "proofs": [
+      "Jacuzzi och bastu ingår under lågsäsong 1 september – 26 juni.",
+      "Under högsäsong kan Jacuzzi, bastu och pooler köpas till.",
+      "Välj till att bada i två uppvärmda pooler på utedäck under högsäsong.",
+      "Rentalcenter, äventyrsgolf och pooler endast öppet under sommarsäsong.",
+      "ADRESS: Stora vägen 2 36543 Kosta"
+    ],
+    "prices": [
+      "Ställplatsgäster under högsäsong: badtillägg för utomhuspoolerna (belopp ej publicerat)"
+    ],
+    "terms": [
+      "Kosta Lodges ordinarie ställplatsvillkor på operatörens nya webbplats: poolentré köps som tillägg under högsäsong; aktuellt belopp anges inte. Kontrollera 2027 års priser och öppethållande.",
+      "Under lågsäsong 1 september–26 juni anges jacuzzi och bastu som inkluderade för ställplatsgäster. Utomhuspoolerna är endast sommaröppna; villkoret innebär inte fri poolentré vintertid.",
+      "Gäller Kosta Lodge, Stora vägen 2, inte separat Kosta Bad & Camping eller Safariparkens ställplats. Dagsbesökares och hotell-/stuggästers aktuella poolavgifter är inte bekräftade."
+    ]
+  }
+});
 export function isOutdoorStandingRule153(facility,section,rule){
  const expected=outdoorStandingRules153[section];
  return facility===section&&Boolean(expected)&&Object.entries(expected).every(([key,v])=>rule?.[key]===v);

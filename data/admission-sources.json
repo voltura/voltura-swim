@@ -6495,6 +6495,17 @@
     {
       "url": "https://destinationkosta.se/sv/KostaLodge",
       "title": "Priser och badentré"
+    },
+    {
+      "url": "https://kostalodge.eu/home/st-llplats",
+      "title": "Poolentré – tillägg för ställplatsgäster",
+      "format": "outdoorStanding153",
+      "heading": "Högsäsongens separata badtillägg",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "krajabadet": [
