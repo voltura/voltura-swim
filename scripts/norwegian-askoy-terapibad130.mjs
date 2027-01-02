@@ -16,6 +16,7 @@ const source=r=>({url:r.url,checkedAt:r.checkedAt});
 const courseStart="2027-01-05T23:00:00Z",courseEnd="2027-02-24T23:00:00Z",towerReviewEnd="2027-06-30T22:00:00Z";
 const schedule={title:"Bergen Vest Svømmeklubb – babysvømming videregående ved Askøy Terapibad",url:p.course.url,validFrom:"2027-01-06",validTo:"2027-02-24",checkedAt:p.course.checkedAt};
 const courseNote="Bergen Vest Svømmeklubb har annonsert et eget påmeldingskurs i videregående babysvømming ved Askøy Terapibad, 6. januar–24. februar 2027, onsdager kl. 16.00–16.30 (kurs 212614). Kontakt klubben om nivå, pris, kapasitet og påmelding; dette er ikke ordinært publikumsbad.";
+const safetyNote="Sikkerhetsreglene kontrollert 2. januar 2027: Badetid er inntil én time fra man kommer i bassenget. Barn under 3 år må bruke badebleie. For å bade uten foresatt må man være fylt 12 år og svømmedyktig; ellers må en voksen følge barnet. Sjekk operatørens gjeldende regler før besøk.";
 const towerGuidance="Det dokumenterte anlegget har terapibasseng og eget barnebasseng, uten et ordinært fast stupetårn. Operatørens sikkerhetsregler sier uttrykkelig at stuping og salto ikke er tillatt i Askøy Terapibad. Følg badevaktens anvisninger; dette er ikke et generelt hoppforbud.";
 const matchingPool=s=>s.pools?.length===2&&s.pools[0].name==="Terapibasseng"&&s.pools[0].length===12&&s.pools[0].width===7.5&&s.pools[1].name==="Barnebasseng"&&s.pools.every(x=>x.kind==="leisure"&&isDeepStrictEqual(x.temperature,[34,34]));
 const unknown=a=>a?.available==null&&!a?.source;
@@ -27,6 +28,12 @@ export function applyAskoyTerapibad130(market,f,s,entry,checkedAt){
  let changed=false;
  if(at>=Date.parse(p.safety.checkedAt)&&at<Date.parse(towerReviewEnd)&&unknown(s.amenities.divingTower)){
    s.amenities.divingTower={available:false,source:source(p.safety),validTo:"2027-06-30",guidance:towerGuidance};changed=true;
+ }
+ if(at>=Date.parse(p.safety.checkedAt)&&at<Date.parse(towerReviewEnd)){
+   if(Array.isArray(s.visit?.notes)&&!s.visit.notes.includes(safetyNote)){s.visit.notes.push(safetyNote);changed=true;}
+   if(Array.isArray(s.visit?.links)&&!s.visit.links.some(x=>x.url===p.safety.url)){
+     s.visit.links.push({title:"Askøyhallene – sikkerhets- og baderegler",url:p.safety.url});changed=true;
+   }
  }
  if(at>=Date.parse(p.course.checkedAt)&&at<Date.parse(courseEnd)){
    if(Array.isArray(s.schedules)&&!s.schedules.some(x=>x.url===schedule.url)){

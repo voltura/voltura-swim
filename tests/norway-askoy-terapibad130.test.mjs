@@ -16,6 +16,7 @@ test("exact newly added therapy bath: fixed tower unavailable, infant course dat
  assert.equal(s.amenities.divingTower.available,false);
  assert.equal(s.amenities.divingTower.validTo,"2027-06-30");
  assert.equal(s.amenities.babysim.available,null);
+ assert.match(s.visit.notes.join(" "),/én time fra man kommer i bassenget/u);assert.match(s.visit.notes.join(" "),/fylt 12 år og svømmedyktig/u);
  assert.equal(s.schedules[0].validFrom,"2027-01-06");
  assert.equal(s.schedules[0].validTo,"2027-02-24");
  assert.equal(run(f),false);
