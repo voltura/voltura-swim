@@ -28,5 +28,7 @@ test("Exact current group source route rechecks two official pages, refuses mism
  await refreshNordicCatalogue(snap,{now:new Date(at),plan:(...a)=>plan.push(a),download:off,fetchImpl:off});
  assert.deepEqual(plan.filter(a=>a[2]==="lavik-guided").map(a=>[a[0],a[1],a[3]]),[[lavikId,"filters",lavikSources.event.url],[lavikId,"admission",lavikSources.event.url],[lavikId,"visitor",lavikSources.directory.url]]);
  const result=await refreshNordicCatalogue(snap,{now:new Date(at),download:async u=>{calls.push(u);throw Error("offline");},fetchImpl:off,report:()=>{}});
- assert.deepEqual(result.facilities,snap.facilities);assert.deepEqual(calls,[lavikSources.event.url]);
+ const expected=structuredClone(snap.facilities),reviewed={"no-lavik-symjehall":[{"url":"https://swim.voltura.se/photos/no-lavik-symjehall-health-center.jpg","preview":"https://swim.voltura.se/photos/no-lavik-symjehall-health-center-thumb.jpg","source":"https://ytresogn.no/2026/01/quo-vadis-hoyanger/","publisher":"Ytre Sogn","caption":"Lavik helsesenter på Kvamsvegen 7, der symjebassenget ligg. Utvendig foto publisert 26. januar 2026, ikkje basseng eller stadfesta bassenginngang.","cover":true}]};
+ for(const facility of expected)for(const section of facility.sections)if(reviewed[section.id])section.photos=reviewed[section.id];
+ assert.deepEqual(result.facilities,expected);assert.deepEqual(calls,[lavikSources.event.url]);
 });
