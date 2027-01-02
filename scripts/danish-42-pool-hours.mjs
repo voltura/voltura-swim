@@ -41,7 +41,7 @@
 // against both pages, failing closed when the extra page is missing.
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
-import { sportiumHoliday, winterEditions, winterFrom, revisedDanishTimetable, winterWaterTime, retainRegularDanishWeek } from "./danish-42-winter-hours.mjs";
+import { sportiumHoliday, winterEditions, winterFrom, revisedDanishTimetable, winterWaterTime, retainRegularDanishWeek, retainSkaerbaekHoliday } from "./danish-42-winter-hours.mjs";
 import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
 const editionStart = "2026-12-11";
 const editionUntil = "2027-02-28";
@@ -5122,6 +5122,7 @@ export const danish42Pools = entries.map(entry => ({
   ...(["dk-grindsted-svoemmehal","dk-vinderup-svoemmehal"].includes(entry.id) && {
     retainRegular: (section, result) => retainRegularDanishWeek(entry,section,result),
   }),
+  ...(entry.id === "dk-skaerbaekcentret-svoemmehal" && {retainRegular: retainSkaerbaekHoliday}),
   ...(entry.id === "dk-sportium-svoemmehal" && {
     extraUrl: sportiumHoliday, extra: fetchExtraPage({...entry,extraUrl:sportiumHoliday}),
   }),

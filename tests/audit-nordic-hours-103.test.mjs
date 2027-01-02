@@ -883,7 +883,7 @@ test("Runni only offers the published day-pass sessions from its stated reopenin
 });
 
 import { danish42Edition, danish42Pools } from "../scripts/danish-42-pool-hours.mjs";
-import { revisedDanishTimetable, winterEditions, winterWaterTime } from "../scripts/danish-42-winter-hours.mjs";
+import { revisedDanishTimetable, winterEditions, winterWaterTime, retainSkaerbaekHoliday } from "../scripts/danish-42-winter-hours.mjs";
 
 test("renewed Danish editions reject a new closure or a wrong destination before updating times", () => {
   for (const id of Object.keys(winterEditions)) {
@@ -2172,4 +2172,22 @@ test("Nyborg January 2 exact successor retains the dated weekend and historical 
   assert.throws(()=>wrapper.parse(winterFixture,source,spec.id,receipt),/review/u);
   await assert.rejects(wrapper.extra({...ctx,fetchImpl:async()=>new Response(supplement,{headers:{"content-type":"text/html"}})}),/review/u);
   assert.throws(()=>wrapper.parse(current,{...source,checkedAt:"2027-01-04T00:00:00Z"},spec.id,receipt),/review/u);
+});
+
+test("Skærbæk retains exact historical holiday schedule when current dated ordinary table replaces it",()=>{
+  const entry={id:"dk-skaerbaekcentret-svoemmehal",hours:[{}, {label:"Stilleaften - kun for voksne"}]};
+  const ordinary="opkald 15 minutter før lukketid 02.01.2027 - 14.02.2027 9.1.27 er åbningstiderne for svømmehallen 12-17 + 19-21 mandag/montag/monday 14.30-16 19-21 onsdag/mittwoch/wedensday 10-12 14-16 18-21* bemærk stilleaften kl. 18 - 21 - kun for voksne";
+  const festive="jul / nytår: 21.12.2026 - 01.01.2027 30.12.2026 10-17 19-21 31.12.2026 9-13 01.01.2027 13-17 19-21";
+  const source={url:"https://skaerbaekcentret.dk/aktivitetscenter/aktivitetscenter/aabningstider-i-svoemmehallen",checkedAt:"2027-01-02T05:02:22.470Z"};
+  const old=revisedDanishTimetable(entry,{...source,checkedAt:"2027-01-01T22:46:15.042Z"},ordinary+" "+festive,undefined,"2027-01-01");
+  old.exceptions.push({from:"2026-12-21",to:"2027-01-03",label:entry.hours[1].label,kind:"swim",unconfirmed:true});
+  const current=revisedDanishTimetable(entry,source,ordinary,undefined,"2027-01-02");
+  const next=retainSkaerbaekHoliday(old,current);
+  assert.deepEqual(next.exceptions,old.exceptions);
+  assert.deepEqual(next.hours.slice(0,2).map(h=>[h.validTo,h.source.checkedAt]),Array.from({length:2},()=>["2027-01-01","2027-01-01T22:46:15.042Z"]));
+  assert.deepEqual(next.hours.slice(2),current.hours);
+  assert.deepEqual(retainSkaerbaekHoliday(next,current),next);
+  assert.throws(()=>revisedDanishTimetable(entry,source,ordinary,undefined,"2027-01-01"),/review/u);
+  assert.throws(()=>revisedDanishTimetable(entry,source,ordinary.replace("10-12 14-16","10-12 14-17"),undefined,"2027-01-02"),/review/u);
+  assert.throws(()=>retainSkaerbaekHoliday({...old,exceptions:old.exceptions.slice(1)},current),/review/u);
 });

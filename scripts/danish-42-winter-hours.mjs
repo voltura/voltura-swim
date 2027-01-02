@@ -32,7 +32,7 @@ export const winterEditions = {
   "dk-billund-bad": ["598ed37c8d927a2700a97dc441e55bd13dfb02786d2c428add5a35834dec0fea"],
   "dk-grindsted-svoemmehal": ["8ba0aae1efca61678cfcb82afc687f1597f6381140849280ae9b3f389329ff7c", "bc6626f330e5c8eea500c9f8aaaeaeb065b1cc788e4113963940ca5f841b9902"],
   "dk-arrild-svoemmehal": [["e3a1951c2f6aa8e87e890438f0c66567306d668bd84741921c44c0f8a3fb908a", "f731835c62087c4d6a13087e2ac3cd5d445f3ebf543bb2ad20df616e36bf69ab"]],
-  "dk-skaerbaekcentret-svoemmehal": ["2c193325bd81b1d898aea581bce311d7049d0ce56067345af821ef4743178012"],
+  "dk-skaerbaekcentret-svoemmehal": [["2c193325bd81b1d898aea581bce311d7049d0ce56067345af821ef4743178012","537c659eaa7f54e0daf7a3c1c92470aa66ab6930057a1aa403ea430fcdd9aaf0"]],
   // December 31 evening: both direct requests confirmed the same complete
   // holiday and ordinary programme, including the separate Aqua Disko event.
   "dk-hammel-svoemmehal": [["d195cd1d12538b99fb76cbd5a9f76fbcf22f625979daf2c4d9f4287c647d44e1", "2fa109436245ff22d02d93f80ea73dcb72ea65f9f3332ba6404ab30597eae43a", "70e8c5f40b203e03afa14239854f8cb3e99c012565ad9a9fe5763075c170f635"]],
@@ -122,8 +122,10 @@ export function revisedDanishTimetable(entry, source, text, extra, today) {
       ],until);
     }
     case "dk-skaerbaekcentret-svoemmehal": {
-      requireText(text,"opkald 15 minutter før lukketid","jul / nytår: 21.12.2026 - 01.01.2027",
-        "30.12.2026 10-17 19-21 31.12.2026 9-13 01.01.2027 13-17 19-21","02.01.2027 - 14.02.2027",
+      const holidayPublished = text.includes("jul / nytår: 21.12.2026 - 01.01.2027");
+      if (holidayPublished || today < "2027-01-02") requireText(text,"jul / nytår: 21.12.2026 - 01.01.2027",
+        "30.12.2026 10-17 19-21 31.12.2026 9-13 01.01.2027 13-17 19-21");
+      requireText(text,"opkald 15 minutter før lukketid","02.01.2027 - 14.02.2027",
         "9.1.27 er åbningstiderne for svømmehallen 12-17 + 19-21","mandag/montag/monday 14.30-16 19-21",
         "onsdag/mittwoch/wedensday 10-12 14-16 18-21*","bemærk stilleaften kl. 18 - 21 - kun for voksne");
       const until = "2027-02-14";
@@ -132,6 +134,11 @@ export function revisedDanishTimetable(entry, source, text, extra, today) {
         "10-12 14-16 19-21","10-17 19-21","10-17"].map(times);
       const quiet = group(source,[[],[],[{...times("18-21")[0],restricted:true}],[],[],[],[]],until,entry.hours[1].label);
       quiet.validFrom = "2027-01-02";
+      if (!holidayPublished) {
+        const renewed = edition([group(source,weekly,until),quiet],[on("2027-01-09",times("12-17 19-21"),"2027-01-09",publicSwim)],until);
+        for (const row of renewed.hours) row.validFrom="2027-01-02";
+        return renewed;
+      }
       return edition([group(source,weekly,until),quiet],[
         on(winterFrom,times("10-17 19-21"),winterFrom,publicSwim),
         on("2026-12-31",times("9-13"),"2026-12-31",publicSwim),
@@ -272,4 +279,28 @@ export function retainRegularDanishWeek(entry, previous, current) {
       entryGroup.label !== current.hours[1].label)
     throw Error(entry.id + ": competing sales desk timetable");
   return {...current,hours:[...current.hours,carried,{...entryGroup,validFrom:from}]};
+}
+
+export function retainSkaerbaekHoliday(previous,current) {
+  if (current.hours[0]?.validFrom !== "2027-01-02") return current;
+  const before = "2027-01-01";
+  const old = previous.hours.filter(h=>h.validFrom === winterFrom);
+  const knownOld = [
+    on(winterFrom,periods("10-17 19-21",15),winterFrom,publicSwim),
+    on("2026-12-31",periods("9-13",15),"2026-12-31",publicSwim),
+    on("2027-01-01",periods("13-17 19-21",15),"2027-01-01",publicSwim),
+  ];
+  const historical=previous.exceptions.filter(e=>e.to<=before);
+  const quiet=previous.exceptions.filter(e=>e.unconfirmed&&e.label==="Stilleaften - kun for voksne"&&e.from==="2026-12-21"&&e.to==="2027-01-03");
+  const residual=previous.exceptions.filter(e=>e.to>before&&!quiet.includes(e));
+  if (!old.length&&!historical.length&&!quiet.length) return current;
+  const expectedOld = current.hours.filter(h=>h.kind==="entry"||h.label===publicSwim);
+  if (!isDeepStrictEqual(historical,knownOld)||quiet.length!==1||
+    !isDeepStrictEqual(residual,current.exceptions)||old.length!==2||
+    old.some((h,i)=>h.source.url!==current.hours[0].source.url||!["2027-01-01","2027-02-14"].includes(h.validTo)||
+      !isDeepStrictEqual({...h,source:expectedOld[i].source,validFrom:"2027-01-02",validTo:"2027-02-14"},expectedOld[i]))) {
+    throw Error("Separate Skærbæk holiday hours require review");
+  }
+  return {...current,hours:[...old.map(h=>({...h,validTo:before})),...current.hours],
+    exceptions:[...historical,...current.exceptions,...quiet]};
 }
