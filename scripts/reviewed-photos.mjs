@@ -308,7 +308,19 @@ const exactPoolPhotoDestinations = {
     "https://www.melhus.kommune.no/tjenester/kultur-og-fritidsaktiviteter/haller-og-samfunnshus/svommehaller/lundamo-svommehall"
   ]
 };
+// Two separately scoped venue sections whose source photographs were
+// confirmed by native content and visual review on January 2. Åkerbo 980×400
+// b1b45d2f461e9a9b2185e14dc673225b8fd42b45f369645d423aab8a68dbcd37;
+// Kalmar 1024×1024 288c8430770d39e710d6aa2d1909af5321e670cb08061149836d1a5ae0bedaa0.
+const exactScopedSectionPhotoDestinations={
+  "akerbobadet-utomhus":["akerbobadet","Åkerbobadet","Borgholms kommun","0885","Åkerbobadets utomhusbad","Badringen 8","outdoor",false,"https://www.borgholm.se/akerbobadet/"],
+  "vattnets-hus-kalmar-vattenlandet":["vattnets-hus-kalmar","Vattnets Hus Kalmar","Kunskapsporten AB","0880","Vattenlandet","Lotusvägen 11","indoor",false,"https://vattnetshuskalmar.se/simhall/"],
+};
 function matchesExactPoolPhoto(facility,section){
+  const scoped=exactScopedSectionPhotoDestinations[section.id];
+  if(scoped)return facility.sections.some(s=>s.id===facility.id)&&
+    JSON.stringify([facility.id,facility.name,facility.operator,facility.municipalityCode,section.name,section.address,
+      section.environment,Boolean(section.reservationOnly),section.website])===JSON.stringify(scoped);
   const destination=exactPoolPhotoDestinations[section.id];
   if(!destination)return true;
   return facility.id===section.id&&facility.sections.length===1&&JSON.stringify([
