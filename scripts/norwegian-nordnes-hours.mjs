@@ -98,9 +98,41 @@ export function parseNordnesCurrent(html,source,id) {
     throw Error("Nordnes current winter calendar needs review");
   return nordnesCurrentProgramme(source);
 }
+// New ordinary spring edition: the previous Christmas exception row is
+// retired from the live table. The Norwegian homepage explicitly reopens
+// Saturday January 2 and runs through April 10; the destination guide's
+// April 30 is not the operator's boundary. Native normalized table digest
+// reviewed 2027-01-02: 324c2e8fd69f054f15f117977f764404bcb9a483e5750b4bc13f3d52a7d86f84.
+// Exact semantic table/heading and empty exceptions guard; changing ordinary
+// hours, season end or new special rows all need review, not inference.
+const springFrom="2027-01-02",springTo="2027-04-10";
+function nordnesSpringProgramme(source){
+  const current=nordnesCurrentProgramme(source);
+  return {...current,hours:current.hours.map(h=>({...h,validTo:springTo}))};
+}
+export function parseNordnesSpring(html,source,id,seasonHtml){
+  const today=localDay.format(new Date(source.checkedAt));
+  if(id!==nordnesId||source.url!==nordnesUrl||today<springFrom||today>springTo)throw Error("Nordnes spring edition needs review");
+  nordnesCalendarProof(html);
+  const $=load(html),home=load(seasonHtml??"");
+  const visible=($,n)=>!$(n).closest("[hidden],[inert],[aria-hidden=true i],s,strike,del,template").length&&
+    ![n,...$(n).parents().toArray()].some(x=>/(?:display\s*:\s*none|visibility\s*:\s*hidden|line-through)/iu.test($(x).attr("style")??""));
+  const exact=(selector,value)=>$(selector).filter((_,n)=>normalize($(n).text())===value);
+  const standard=exact("table h3","Standard åpningstider"),special=exact("table h3","Spesielle åpningstider");
+  const actual=standard.closest("table").find("tbody tr").toArray().map(row=>$(row).children("td").toArray().map(cell=>normalize($(cell).text())));
+  const banner=home("h1").filter((_,n)=>normalize(home(n).text())==="Vinterbading starter igjen lørdag 2.januar"),end=banner.next("h2");
+  if(standard.length!==1||special.length!==1||!visible($,standard[0])||!visible($,special[0])||
+    standard.closest("table").find("tbody tr,td").toArray().some(n=>!visible($,n))||
+    special.closest("table").find("tbody tr").length||!same(actual,rows)||
+    banner.length!==1||end.length!==1||!visible(home,banner[0])||!visible(home,end[0])||normalize(end.text())!=="og varer frem til 10.april"||
+    $("base,meta[http-equiv=refresh i]").length||home("base,meta[http-equiv=refresh i]").length)throw Error("Nordnes spring table or period changed; needs review");
+  return nordnesSpringProgramme(source);
+}
 export function nordnesCurrentRoute(facility,now) {
-  if(facility.id!==nordnesId||localDay.format(now)<currentFrom||localDay.format(now)>to)return;
-  return {id:nordnesId,url:nordnesPool.url,through:to,parse:parseNordnesCurrent,
+  const local=localDay.format(now);
+  if(facility.id!==nordnesId||local<currentFrom||local>springTo)return;
+  const spring=local>=springFrom;
+  return {id:nordnesId,url:nordnesPool.url,through:spring?springTo:to,parse:spring?parseNordnesSpring:parseNordnesCurrent,...(spring?{extraUrl:nordnesSeasonUrl}:{}),
     matches(f,s){
       if(f.name!=="Nordnes sjøbad"||f.operator!==f.name||f.municipalityCode!=="4601"||f.sections.length!==1||
         s.id!==nordnesId||s.name!==f.name||s.website!==nordnesSeasonUrl||s.address!=="Nordnesparken 30, 5005 Bergen"||
@@ -108,7 +140,7 @@ export function nordnesCurrentRoute(facility,now) {
         s.memberSwimming||s.reservationOnly||s.holidays.length||s.sources.hoursSupplement||s.sources.specialHours)return false;
       const prior=s.sources.hours;
       return prior?.url===nordnesUrl&&Date.parse(prior.checkedAt)<=+now&&
-        [nordnesProgramme(prior),nordnesCurrentProgramme(prior)].some(p=>same(s.hours,p.hours)&&same(s.exceptions,p.exceptions));
+        (spring?[nordnesCurrentProgramme(prior),nordnesSpringProgramme(prior)]:[nordnesProgramme(prior),nordnesCurrentProgramme(prior)]).some(p=>same(s.hours,p.hours)&&same(s.exceptions,p.exceptions));
     },
   };
 }

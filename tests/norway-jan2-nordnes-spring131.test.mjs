@@ -1,0 +1,25 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync as read} from "node:fs";
+import {load} from "cheerio";
+import {hoursFor} from "../src/availability.ts";
+import {nordnesCurrentRoute,nordnesUrl,nordnesSeasonUrl,parseNordnesCurrent,parseNordnesSpring} from "../scripts/norwegian-nordnes-hours.mjs";
+const fixture=name=>read(new URL("./fixtures/nordnes-kvina-2026-12-31/"+name,import.meta.url),"utf8");
+const id="no-nordnes-sjobad",priorAt="2027-01-01T22:45:09.277Z",at="2027-01-02T04:00:00Z";
+const old=fixture("nordnes.html"),p=load(old);
+p("table h3").filter((_,n)=>p(n).text().trim()==="Spesielle åpningstider").closest("table").find("tbody tr").remove();
+const table=p.html(),home="<h1>Vinterbading starter igjen lørdag 2.januar</h1><h2>og varer frem til 10.april</h2>";
+test("Nordnes operator exact current winter reopening and April10 end, no later schedule or outdoor status certification",()=>{
+ const f=structuredClone(JSON.parse(fixture("facilities.json")).find(f=>f.id===id)),s=f.sections[0],source={url:nordnesUrl,checkedAt:at};
+ const prior={url:nordnesUrl,checkedAt:priorAt};Object.assign(s,parseNordnesCurrent(old,prior,id));s.sources.hours=prior;
+ const route=nordnesCurrentRoute(f,new Date(at));assert.equal(route.matches(f,s),true);assert.equal(route.extraUrl,nordnesSeasonUrl);
+ const result={...route.parse(table,source,id,home),holidays:[]};
+ const available=day=>hoursFor(result,result.hours[0],day,"no");
+ assert.deepEqual(available("2027-01-01"),[]);assert.deepEqual(available("2027-01-02"),[{start:600,end:900}]);
+ assert.deepEqual(available("2027-04-10"),[{start:600,end:900}]);assert.equal(available("2027-04-11"),null);
+ assert.equal(route.through,"2027-04-10");assert.equal(nordnesCurrentRoute(f,new Date("2027-04-10T22:00:00Z")),undefined);
+ for(const [a,b] of [[table.replace("07:00","08:00"),home],[old,home],[table,home.replace("10.april","30.april")],[table,home.replace("<h1>","<h1 hidden>")],[table,home.replace("2.januar","3.januar")]])assert.throws(()=>parseNordnesSpring(a,source,id,b));
+ assert.deepEqual(result.exceptions,s.exceptions);
+ Object.assign(s,result);s.sources.hours=source;assert.equal(route.matches(f,s),true);
+ assert.equal(s.outdoorStatusRequired,true);assert.equal(s.sources.status,f.sections[0].sources.status);
+});
