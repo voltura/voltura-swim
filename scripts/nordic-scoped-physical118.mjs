@@ -779,6 +779,50 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{sauna:"Í Vatnaveröld er eimbað (rakt gufubað) samkvæmt núverandi rekstraraðila. Sjálfstæð núverandi staðarlýsing staðfestir að þar er engin sérstök þurr- eða innrauð sauna. Þetta á aðeins við almenna sundmiðstöðina og útilokar ekki eimbað, heita potta eða aðra starfsemi; staðfestið framboð við heimsókn."},
   },
 
+  // 131 Dalabyggð current complete operator pool footprint. Municipal
+  // public opening 2 April 2026:
+  // https://dalir.is/frettir/ithrottamidstod-opnun-sundlaugar-2-april/
+  // 2027-01-02T00:50:28.309Z SHA2ff5ef832b3875f514f911d5faeb6858464b492b7afbc8c6cd59da244838f706.
+  // Independent regional current exact constructed full roster:
+  // https://www.west.is/en/experiences/activities/swimming-pools/budardalur-swimming-pool
+  // 00:50:29.383Z SHA7d6c45fb454315e46efce9bde68694af02d529d92aa692fe2d08e0b18eaad225.
+  // Operator's visually inspected May 1 full completed pool footprint
+  // aerial (DJI_20260501183019_0017_D-1024x768.jpg on below page)
+  // native decoded 1024 x 768 at 00:50:39.009Z; both ends and entire
+  // constructed water area visible. Three ordinary start blocks only.
+  // No inference about swimming/diving safety or water access.
+  {
+    sectionId:"is-sundlaug-budardals",
+    destination:["Sundlaugin í Búðardal","Dalabyggð","3811","Sundlaugin í Búðardal","Miðbraut 8b, 370 Búðardalur","outdoor",false],
+    website:"https://dalir.is/ithrottamidstodin-i-budardal/",
+    url:"https://dalir.is/ithrottamidstodin-i-budardal/",
+    checkedAt:"2027-01-02T00:50:28.195Z",digest:"7c18a4402b3bdae097c39f444df1cefd2c19cba9c077da90d7e0b686f73b47f8",
+    poolNames:["25 m útilaug","Vaðlaug"],scopedPhysical118:true,validTo,until,
+    prior:{divingTower:undefined},absent:["divingTower"],
+    amenities:{divingTower:"25 metra útisundlaug með einstöku útssýni, heitum pottum, vaðlaug, sauna og köldu keri"},
+    amenityGuidance:{divingTower:"Nýja sundlaugarsvæðið í Búðardal var opnað almenningi í apríl 2026. Opinberar myndir af fullgerðu svæðinu í maí sýna hefðbundna startpalla við sundlaugina en engan sérstakan fastan stökkturn eða stökkpall. Niðurstaðan á aðeins við afmarkað sundlaugarsvæði; þetta er ekki öryggisleiðbeining um stökk, köfun eða aðgengi."},
+  },
+  // 131 completed Stapalaug public pool outdoor south-facing sunbathing
+  // between hot/cold soaks, not just an indoor pool or ordinary bench.
+  // Independent firsthand 20 June 2025 opening:
+  // https://www.vf.is/sjonvarp/glaesileg-stapasundlaug-opnud-formlega-i-reykjanesbae
+  // 2027-01-02T00:52:00.648Z SHA9ab40641c36a1e06d6429cf777d961cafeabb8120c6e9a8291b929ff3d7af56a.
+  // Current municipal owner same exact south-facing outdoor pottasvæði:
+  // https://www.reykjanesbaer.is/mannlif/sundlaugar/stapalaug
+  // 00:52:00.947Z SHAebc61851d8b920d6e06d79f8d81f279f53638d15a824d0643af19d68d039267b.
+  // Weather-dependent outdoor rest only; no indoor lounge/seating promise.
+  {
+    sectionId:"is-stapalaug",
+    destination:["Stapalaug","","2000","Stapalaug","Dalsbraut 11, 260 Reykjanesbær","mixed",false],
+    website:"https://www.reykjanesbaer.is/mannlif/sundlaugar/stapalaug",
+    url:"https://www.stapaskoli.is/is/frettir/ny-sundlaug-stapaskola-opnar-i-dag",
+    checkedAt:"2027-01-02T00:52:00.382Z",digest:"97d627d4029576cfb82d3d9315048182d02006903591f2b107153ba212fd0395",
+    poolNames:["25 m laug","Vaðlaug innandyra","Vaðlaug utandyra"],scopedPhysical118:true,validTo,until,
+    prior:{relaxArea:undefined},
+    amenities:{relaxArea:"gestir geta notið sólarbaða á milli þess sem þeir slaka á í heitum og köldum pottum"},
+    amenityGuidance:{relaxArea:"Rúmgott pottasvæði Stapalaugar utandyra snýr til suðurs. Við opnun var því lýst sem aðstöðu þar sem gestir geta notið sólbaða milli baða í heitum og köldum pottum; núverandi rekstraraðili staðfestir sama útisvæði. Um er að ræða veðurháða útiaðstöðu til slökunar, ekki sérstakt hvíldarherbergi innandyra eða tryggt sæti."},
+  },
+
 
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
