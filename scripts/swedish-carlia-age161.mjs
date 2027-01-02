@@ -18,6 +18,7 @@ export async function refreshCarliaAge161(facilities,previous,fetchOfficial,tryS
  const f=facilities.find(x=>x.id===id),s=f?.sections?.[0];if(!matches(f,s)||!s.amenities)return false;
  const a=s.amenities.babysim,p=previous?.get(id)?.amenities?.babysim;
  const remove=()=>{if(!owned(a))return false;s.amenities.babysim={available:null};return true};
+ if([a,p].some(x=>owned(x)&&Date.parse(x.source.checkedAt)>now))return false;
  if(today>validTo)return remove();
  if(f.babysim&&(!f.babysim.validTo||f.babysim.validTo>=today)||[a,p].some(x=>typeof x?.available==="boolean"&&!owned(x)))return false;
  let at=[a,p].filter(owned).map(x=>x.source.checkedAt).filter(x=>Date.parse(x)<=now).sort().at(-1)??first;

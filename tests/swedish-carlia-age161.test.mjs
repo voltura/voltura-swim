@@ -28,3 +28,12 @@ test("A changed complete native daypass verification retires the owned fact; tra
  await refreshCarliaAge161([f],new Map([[s.id,old]]),async()=>"<html>Unrelated</html>",safe,"2027-01-04T10:00:00Z","2027-01-04");
  assert.deepEqual(s.amenities.babysim,{available:null});
 });
+
+test("Carlia never overwrites a future-dated owned observation",async()=>{
+ const s=section(),f=facility(s);
+ await refreshCarliaAge161([f],new Map(),assert.fail,no,"2027-01-02T14:20:00Z","2027-01-02");
+ s.amenities.babysim.source.checkedAt="2027-01-05T00:00:00Z";
+ const future=structuredClone(s);
+ assert.equal(await refreshCarliaAge161([f],new Map(),assert.fail,no,"2027-01-02T14:30:00Z","2027-01-02"),false);
+ assert.deepEqual(s,future);
+});
