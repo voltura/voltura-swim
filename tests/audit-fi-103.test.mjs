@@ -248,6 +248,14 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.deepEqual(review.entries.find(e=>e.scoped154Source).amenities,{divingTower:false});
       reviewId+=":"+review.website;
     }
+    if(["fi-mynamaen-uimahalli","fi-pyhajarven-uimahalli","fi-teuvan-uimahalli"].includes(section.id)){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      const old=modes.find(r=>r.website.startsWith("https://api.lipas.fi/")),owner=modes.find(r=>!r.website.startsWith("https://api.lipas.fi/"));
+      assert.deepEqual(old.entries.find(e=>e.scoped154Source),owner.entries.find(e=>e.scoped154Source));
+      assert.deepEqual(review.entries.find(e=>e.scoped154Source).amenities,section.id==="fi-teuvan-uimahalli"?{divingTower:false,hotTub:false}:{divingTower:false});
+      reviewId+=review.website===old.website?":lipas":":owner";
+    }
     if(section.id==="fi-naisvuoren-uimahalli"){
       const proof=review.entries.find(e=>e.scoped153Source);
       if(proof)assert.deepEqual(proof.amenities,{babysim:false});
