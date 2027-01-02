@@ -7,6 +7,7 @@ const normalize=t=>t.normalize("NFC").replace(/\s+/gu," ").trim();
 const specs=[
   {id:"31a846894d6195e4408094366e6e3158bf55b116",headline:"Bad- och idrottshallsarbetare till Heby Arena, vikariat 75%",employer:"Heby kommun",organization:"2120002049",published:"2026-09-17T11:23:27",deadline:"2026-09-25T23:59:59",proof:"vilket innefattar kassa/kiosk, gym och simhall.",required:["perioden 1 oktober 2026 till 26 februari 2027","Här finns simhall, ett välutrustat gym och sporthallar som allmänheten kan hyra."]},
   {id:"352412ba1a7cc8a63ac736447e70ef4f6e4d3a19",headline:"Badmästare till Råneå badhus",employer:"Luleå kommun",organization:"2120002742",published:"2026-11-19T10:15:24",deadline:"2026-12-06T23:59:59",proof:"Café och försäljning: I arbetet ingår även att arbeta i vår caféverksamhet",required:["Råneå badhus bemannas av en medarbetare i taget","Tjänsten är en tillsvidare anställning"]},
+  {id:"dcddf7d053f154b436edf816c55c8b13f602856d",headline:"Handledare/servicemedarbetare Kågebadet",employer:"Kågebadets Vänner",organization:"8024533369",published:"2026-02-21T08:51:50",deadline:"2026-05-24T23:59:59",proof:"försäljning av glass, dryck, godis och enklare mat såsom korv och Panpizza.",required:["Kågebadets vänner kommer att driva badet även under 2026.","I kiosken jobbar vi med Paypal till försäljning"]},
 ];
 const byUrl=new Map(specs.map(s=>[origin+s.id,s]));
 export function jobtechCafeArticle(payload,url){
@@ -62,6 +63,16 @@ export const swedishJobtechCafeReviews=[
     url:origin+specs[1].id,checkedAt:"2027-01-01T21:05:44.186Z",validTo:"2027-03-31",
     digest:"4f74e2babedc90f4bfa9a95eedbe1463cd4b739950bcb4c2f2e6f737ccf6e329",proof:specs[1].proof,
     guidance:"Luleå kommuns badmästarannons för Råneå badhus i november 2026 beskriver försäljning i badets egen caféverksamhet. Exakta öppettider, sortiment och samtidig tillgång vid badpass är inte bekräftade. Detta avser inomhusbadet, inte utomhusbadet Rånepoolen."},
+  // The association advertised the same onsite food/snack kiosk in 2025
+  // (historical official ID 100dd7954c93718a709e68cd3d824eff02a47980)
+  // and 2026. Skellefteå's current municipal public page identifies the
+  // same operator and distinct Kåge outdoor pool; no 2027 staffing claim.
+  {market:"se",sectionId:"kagebadet",facilityId:"kagebadet",key:"cafe",available:true,
+    destination:["Kågebadet","Kågebadets vänner","2482","Kågebadet","Holmforsvägen 7","outdoor",false],
+    website:"https://www.facebook.com/kagebadet/",
+    url:origin+specs[2].id,checkedAt:"2027-01-02T00:45:42.759Z",validTo:"2027-05-31",
+    digest:"ba4ffa496eff3745bf3d85222793d60188033c7bf6ebadb098fa81d5ca1cdffa",proof:specs[2].proof,
+    guidance:"Kågebadets vänner beskrev badets kiosk för glass, dryck, godis och enklare mat i sina bemanningsannonser för 2025 och 2026. Skellefteå kommun anger föreningen som operatör för det separata utomhusbadet i Kåge. Kontrollera säsong, bemanning och aktuellt sortiment; kioskens öppning sommaren 2027 är inte bekräftad."},
 ];
 const projected=(a,url)=>{
   if(a?.url!==url||typeof a.digest!=="string"||typeof a.text!=="string")throw Error("Missing verified job advertisement projection");

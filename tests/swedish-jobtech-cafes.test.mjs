@@ -2,10 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {jobtechCafeArticle,fetchJobtechCafeArticle,swedishJobtechCafeReviews as rows,swedishJobtechCafePages,refreshSwedishJobtechCafes} from "../scripts/swedish-jobtech-cafes.mjs";
 import {sourceBodies} from "../scripts/source-response.mjs";
-const now="2027-01-01T23:00:00Z",today="2027-01-01";
+const now="2027-01-02T03:30:00Z",today="2027-01-02";
 const identities=[
  {headline:"Bad- och idrottshallsarbetare till Heby Arena, vikariat 75%",employer:{name:"Heby kommun",organization_number:"2120002049"},publication_date:"2026-09-17T11:23:27",application_deadline:"2026-09-25T23:59:59",description:{text:"vilket innefattar kassa/kiosk, gym och simhall. perioden 1 oktober 2026 till 26 februari 2027 Här finns simhall, ett välutrustat gym och sporthallar som allmänheten kan hyra."}},
  {headline:"Badmästare till Råneå badhus",employer:{name:"Luleå kommun",organization_number:"2120002742"},publication_date:"2026-11-19T10:15:24",application_deadline:"2026-12-06T23:59:59",description:{text:"Café och försäljning: I arbetet ingår även att arbeta i vår caféverksamhet. Råneå badhus bemannas av en medarbetare i taget. Tjänsten är en tillsvidare anställning."}},
+ {headline:"Handledare/servicemedarbetare Kågebadet",employer:{name:"Kågebadets Vänner",organization_number:"8024533369"},publication_date:"2026-02-21T08:51:50",application_deadline:"2026-05-24T23:59:59",description:{text:"Kågebadets vänner kommer att driva badet även under 2026. I kiosken jobbar vi med Paypal till försäljning av glass, dryck, godis och enklare mat såsom korv och Panpizza."}},
 ];
 const attempt=async(_name,fn)=>{try{return await fn()}catch{return undefined;}};
 for(const [i,r] of rows.entries()){
