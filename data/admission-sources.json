@@ -3323,6 +3323,14 @@
   ],
   "folkbastu-eldhasten": [
     {
+      "url": "https://folkbastu.se/",
+      "title": "Folkbastu – publicerade prisintervall",
+      "heading": "Eldhästen – gemensamt bastupass eller hel bastu",
+      "format": "registeredBooking127",
+      "venue": "folkbastu-eldhasten",
+      "requiredPriceRows": 2
+    },
+    {
       "url": "https://folkbastu.se/se/specialpass-1",
       "title": "Barnvagnsbastu – Eldhästen",
       "heading": "Bokad barnvagnsbastu på Söder Mälarstrand",
@@ -6777,6 +6785,17 @@
       "selector": "main:has(h1:contains('Öppet hus – simma, lek och träna i Långbrohallen')):has(p:contains('alla barn och ungdomar upp till 20 år')):has(p:contains('Fredagar kl. 17.00–18.00')):has(p:contains('Öppet hus kostar inget och ingen föranmälan behövs.'))",
       "rows": "p",
       "terms": "^(?:Gratis, ingen anmälan|Fredagar kl[.] 17[.]00–18[.]00)$"
+    }
+  ],
+  "lilla-sauna-sodermalm": [
+    {
+      "url": "https://lillasauna.se/bastu-stockholm",
+      "title": "Lilla Sauna – privat bastu",
+      "heading": "Hela bastun – 2 eller 3 timmar",
+      "format": "lillaRenderedHire130",
+      "venue": "lilla-sauna-sodermalm",
+      "requiredPriceRows": 4,
+      "requiredTermRows": 1
     }
   ],
   "lannalodge-spa": [

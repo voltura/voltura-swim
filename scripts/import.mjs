@@ -28,6 +28,7 @@ import babysim from "../data/babysim.json" with { type: "json" };
 import { importRegistered } from "./registered.mjs";
 import { applyReviewedPhotos } from "./reviewed-photos.mjs";
 import { refreshSwedishAmenities } from "./swedish-amenity-article.mjs";
+import {lillaTariffFormat,lillaTariffUrl,readLillaTariffVisible} from "./swedish-lilla-sauna-tariff-130.mjs";
 import { refreshOrnskoldsvikProgrammes } from "./swedish-ornskoldsvik-programmes.mjs";
 import { refreshSwimOrganisers } from "./swim-organisers.mjs";
 import { applyTrampoolinSessions } from "./trampoolin-application.mjs";
@@ -152,6 +153,10 @@ function fetchOfficial(url, format = "text", init = {}) {
 }
 
 async function downloadOfficial(url, format, init, bookVisit) {
+  if(format===lillaTariffFormat){
+    if(url!==lillaTariffUrl||Object.keys(init).length)throw Error("Unexpected Lilla Sauna rendered source");
+    return readLillaTariffVisible(url);
+  }
   // These two public Scandic pages time out on Lenovo with the collector's default user agent.
   const userAgent = scandicKarlskronaPages.has(url) && (!init.method || init.method === "GET")
     ? "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
