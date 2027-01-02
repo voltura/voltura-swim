@@ -2486,6 +2486,17 @@
   ],
   "clarion-grand-ostersund-relax": [
     {
+      "url": "https://www.strawberry.se/spa/sverige/ostersund/relax-clarion-hotel-grand-ostersund/",
+      "title": "Relaxentré – ingår för hotellgäster",
+      "format": "clarionGrandGuest158",
+      "heading": "Tillgång för boende på Clarion Hotel Grand Östersund",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 2,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
+    },
+    {
       "url": "https://www.tickster.com/se/sv/events/at/zrrx48at59bec5m/clarion-hotel-grand-ostersund",
       "title": "Se aktuella Breakfast & Relax-biljetter"
     }
