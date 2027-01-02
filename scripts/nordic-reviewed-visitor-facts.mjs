@@ -17,6 +17,7 @@ import {applyKongsbergGym149} from "./norwegian-kongsberg-gym149.mjs";
 import {applyFyriCafe149} from "./norwegian-fyri-cafe149.mjs";
 import {applyKongsbergTower149} from "./norwegian-kongsberg-tower149.mjs";
 import {applyFyriTower149} from "./norwegian-fyri-tower149.mjs";
+import {applyHatlestrandPhoto150} from "./norwegian-hatlestrand-photo150.mjs";
 import {applyStovnerTower147} from "./norwegian-stovner-tower147.mjs";
 import {applyAustevollTower147} from "./norwegian-austevoll-tower147.mjs";
 import {applyAustrattTower146} from "./norwegian-austratt-tower146.mjs";
@@ -255,6 +256,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyFyriCafe149(market,facility,section,entry,checkedAt))changed=true;
   if(applyKongsbergTower149(market,facility,section,entry,checkedAt))changed=true;
   if(applyFyriTower149(market,facility,section,entry,checkedAt))changed=true;
+  if(applyHatlestrandPhoto150(market,facility,section,entry,checkedAt))changed=true;
   if(applyStandaloneTower147(market,facility,section,entry,checkedAt))changed=true;
   if(applyValerPhysical143(market,facility,section,entry,checkedAt))changed=true;
   if(applyRoykenEvidence142(market,facility,section,entry,checkedAt))changed=true;
