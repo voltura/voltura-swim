@@ -21,10 +21,11 @@ const row={
  pages:[
  ["https://www.teamblaabjerg.dk/419836466/babysv-mning","6b3ba8ec9c6aaa456138a2d0ab74200a1a5d261da0703d4e6c480dd45e9bfde1"],
  ["https://www.teamblaabjerg.dk/sv-mning","d1704578913c0ff3bbb8d544238f3471a308d59d55bf6ed38ef92d9ca5ccb0d8"],
- ["https://www.formogfritid.dk/idraetsforeninger/nngu/svoemning","b23c3617186600b1c2b0e0ae3d28fe3150c268189510ffe1d68ac2d7b8b5ff5d"]
+ ["https://www.formogfritid.dk/idraetsforeninger/nngu/svoemning","b23c3617186600b1c2b0e0ae3d28fe3150c268189510ffe1d68ac2d7b8b5ff5d"],
+ ["https://www.teamblaabjerg.dk/421076801","d8b97ef674d14087a4507d1c7693603dfa5be7fea35b84497da6fc3662aedceb"]
  ],
  amenities:{babysim:"Form & Fritid henviser aktuelt til Team Blaabjerg Svømning. Klubbens Haletudserne beskriver organiserede, vejledte svømmeøvelser i varmtvandsbassinet for babyer og småbørn på 0–2 år med en ledsager. Den offentliggjorte 2026/27 tilmelding blev kontrolleret 2. januar 2027 og havde babyhold frem til 18. marts 2027."},
- amenityGuidance:{babysim:"Team Blaabjergs særskilt tilmeldte Haletudserne-hold er for babyer og småbørn 0–2 år med voksen i varmtvandsbassinet. Det gennemgåede 2026/27-forløb løber til 18. marts 2027. Se klubbens aktuelle tilmelding og betingelser; ikke almindelig drop-in eller garanti for plads."},
+ amenityGuidance:{babysim:"Team Blaabjergs særskilt tilmeldte Haletudserne-hold er for babyer og småbørn 0–2 år med voksen i varmtvandsbassinet. Det gennemgåede 2026/27-forløb løber til 18. marts 2027; klubbens kalender angiver ingen børneundervisning i juleferien (uge 51–53) eller vinterferien (uge 7). Se klubbens aktuelle tilmelding og betingelser; ikke almindelig drop-in eller garanti for plads."},
  absent:[]
 };
 export const scopedNoerreNebelBaby145Tuples={[row.sectionId]:row.pages.map(p=>p[1])};
