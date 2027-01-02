@@ -1,3 +1,4 @@
+import {exactFrederik160FourthPool} from "./danish-frederik160.mjs";
 import {readNordicVisitorDocument} from "./nordic-visitor-document.mjs";
 import {createHash} from "node:crypto";
 import {isDeepStrictEqual} from "node:util";
@@ -232,6 +233,6 @@ export function recordDanishScopedPhysical128(section,review,source){
  // The established exact Grindsted identity binds the pool entrance (11A) to the centre postal address (15).
  const exactAddress=section.address===r?.destination[4]||(section.id==="dk-grindsted-svoemmehal"&&r?.destination[4]==="Tinghusgade 11A, 7200 Grindsted"&&section.address==="Tinghusgade 15, 7200 Grindsted");
  if(!r||!isDeepStrictEqual(r,review)||source.url!==r.url||section.name!==r.destination[3]||!exactAddress||!(section.website===r.website)||section.environment!==r.destination[5]||Boolean(section.reservationOnly)!==r.destination[6]||!(Date.parse(source.checkedAt)>=Date.parse(r.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(r.until)))return false;
- if(section.pools?.some(p=>!r.poolNames.includes(p.name))||section.pools?.length>r.poolNames.length)return false;
+ if((section.pools?.some(p=>!r.poolNames.includes(p.name))||section.pools?.length>r.poolNames.length)&&!exactFrederik160FourthPool(section))return false;
  let changed=false;for(const key of Object.keys(r.amenities)){const current=section.amenities[key];if(current?.source||current?.available!=null)continue;section.amenities[key]={available:!r.absent.includes(key),source:{url:r.url,checkedAt:r.checkedAt},validTo:r.danishScopedPhysical128ValidTo,guidance:r.amenityGuidance[key]};changed=true;}return changed;
 }

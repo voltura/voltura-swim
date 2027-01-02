@@ -13,6 +13,13 @@ export const frederik160={sectionId:"dk-frederikssund-svoemmehal",website,url,ch
 const main=[["25 m bassin","lap",25],["Familiebassin","leisure",null],["Wellnessbassin","leisure",null]],full=[...main,["Modstrømsbassin","teaching",null]],addition={name:"Modstrømsbassin",kind:"teaching",restricted:true};
 const shape=s=>s.pools?.map(p=>[p.name,p.kind??null,p.length??null]);
 function pin(s,seed){return same(s.location,[55.8296093,12.0923267])&&s.poolCount===undefined&&s.sources?.facts?.url===website&&(seed&&same(shape(s),[])||[main,full].some(p=>same(shape(s),p)));}
+// The old reviewed café scope used three old catalogue labels
+// whereas the hot-tub review already accepted all four. Admit only the exact newer
+// fourth record with its independent inventory provenance. This preserves
+// the older assertions on a rebuilt catalogue without widening other venues.
+export function exactFrederik160FourthPool(section){
+ return section.id===frederik160.sectionId&&section.name===frederik160.destination[3]&&section.address===frederik160.destination[4]&&section.website===website&&section.environment==="indoor"&&pin(section,false)&&same(shape(section),full)&&same(section.pools[3],addition)&&same(section.sources.poolInventory,{url:frederik160.operator.url,checkedAt:frederik160.operator.checkedAt});
+}
 const unknown=a=>a===undefined||same(a,{available:null});
 export function applyFrederik160(market,f,s,entry,time){
  const r=frederik160,at=Date.parse(time);
