@@ -1,3 +1,4 @@
+import {applySudur160} from "./iceland-sudur160.mjs";
 import {applyBoerkop160} from "./danish-boerkop160.mjs";
 import {applyProgramme159} from "./nordic-programme-notes159.mjs";
 import {applySelarlaug159} from "./iceland-selarlaug159.mjs";
@@ -313,6 +314,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyHeydalur156(market,facility,section,entry,checkedAt))changed=true;
   if(applyBakkaflot156(market,facility,section,entry,checkedAt))changed=true;
   if(applyGrettislaug156(market,facility,section,entry,checkedAt))changed=true;
+  if(applySudur160(market,facility,section,entry,checkedAt))changed=true;
   if(applyBoerkop160(market,facility,section,entry,checkedAt))changed=true;
   if(applyProgramme159(market,facility,section,entry,checkedAt))changed=true;
   if(applySelarlaug159(market,facility,section,entry,checkedAt))changed=true;
