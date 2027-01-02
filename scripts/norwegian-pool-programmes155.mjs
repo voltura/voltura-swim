@@ -19,10 +19,9 @@ export const poolProgrammes155=[
  {url:gulsetPhoto,checkedAt:"2027-01-02T11:45:16.438Z",bytes:273638,digest:"f8db298440005f7540060676d46f5d033731bb34417e638ad20504cae100baff",proof:"Owner pool photograph from starting blocks toward far wall; single rectangular lane pool, no separate whirlpool basin or raised diving tower."},
  {url:gulsetMeet,checkedAt:"2027-01-02T11:45:47.014Z",digest:"d2723ea9fb9958b4a195375981805b183d55fa492a128edcbd259fa2d066a275",proof:"November 2026 local Skien club event at exact address; photo from opposite end toward starting blocks, no tower or separate basin. Event uses cafe room and kiosk with food."},
  {url:"https://www.medley.no/dokumenter/innbydelser/2025/Mars/20250308SkienSKSkiensrekrutten2025I.pdf",checkedAt:"2027-01-02T11:45:38.093Z",digest:"42e2c35d9478284a971feb8e963d22ccacb63e5e4718751f19dd6a444d7937c8",proof:"Separate March 2025 same exact swimming venue event identifies established cafe room and food kiosk during activity."}
- ],facts:{
+ ],note:"Skien Svømmeklubbs stevner i Gulsethallen i 2025 og november 2026 benyttet et kaférom og en kiosk med enkel matservering. Ordinær åpning ved folkebad er ikke bekreftet; spør hallen før besøk.",link:{title:"Skien Svømmeklubb – kafé ved novemberstevnet 2026",url:gulsetMeet},facts:{
  hotTub:{available:false,url:gulsetOwner,guidance:"Kommunens anleggsbeskrivelse og bassengbilder fra arrangør og svømmeklubb dokumenterer ett ordinært 25-metersbasseng i Gulsethallen uten eget varmt boblekar. Opplysningen gjelder ikke massasjedyser eller badelandet i Skien fritidspark."},
- divingTower:{available:false,url:gulset,guidance:"Bilder fra begge ender av Gulsethallens eneste svømmebasseng viser lave startpaller, baner og vanlig bassengkant, uten eget fast hevet stupetårn. Gjelder ikke om det er tillatt eller trygt å stupe fra kanten."},
- cafe:{available:true,url:gulsetMeet,guidance:"Skien Svømmeklubbs stevner i Gulsethallen i 2025 og november 2026 benyttet et kaférom og en kiosk med enkel matservering. Ordinær åpning ved folkebad er ikke bekreftet; spør hallen før besøk."}
+ divingTower:{available:false,url:gulset,guidance:"Bilder fra begge ender av Gulsethallens eneste svømmebasseng viser lave startpaller, baner og vanlig bassengkant, uten eget fast hevet stupetårn. Gjelder ikke om det er tillatt eller trygt å stupe fra kanten."}
  }},
  {sectionId:"no-randaberghallen",website:rand,directory:dir,checkedAt,
  destination:["Randaberghallen","Randaberghallen","1127","Randaberghallen","Torvmyrveien 13, 4096 Randaberg","indoor",false],location:[59.0019147,5.6307721],seedPools:[],pools:[["Hovedbasseng","lap",25],["Barnebasseng","leisure",undefined]],
@@ -47,6 +46,7 @@ export function applyPoolProgrammes155(market,f,s,entry,time){
  if(market!=="no"||!r||!Number.isFinite(at)||at<Date.parse(checkedAt)||at>=Date.parse("2027-04-01T00:00:00+02:00")||
  !isNordicReviewDestination(market,f,s,entry,r,time)||!same(f.sections.map(x=>x.id),[s.id])||!same(entry.facility.sections.map(x=>x.id),[s.id])||!f.sections.includes(s)||f.directory!==r.directory||entry.facility.directory!==r.directory||!geom(s,r,false)||!geom(entry.section,r,true))return false;
  let changed=false;
+ if(r.note&&!s.visit?.notes?.includes(r.note)){s.visit={...s.visit,notes:[...(s.visit?.notes??[]),r.note],links:[...(s.visit?.links??[]),...((s.visit?.links??[]).some(x=>x.url===r.link.url)?[]:[r.link])]};changed=true;}
  for(const [field,g] of Object.entries(r.facts)){if(!unknown(s.amenities[field])||!unknown(entry.section.amenities[field]))continue;
   s.amenities[field]={available:g.available,source:{url:g.url,checkedAt},validTo,guidance:g.guidance+" Ny kontroll senest 31. mars 2027."};changed=true;}
  return changed;
