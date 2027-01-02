@@ -8077,6 +8077,15 @@ const reviewedVisitorFacts = [
       // https://www.raseborg.fi/wp-content/uploads/2023/06/Badvattenprofil-for-KNIPAN_2023.pdf SHA ee80b61cb565b3f954a5b2ff408c90a65a302ba2e6fadef62604dbd878e6eee2;
       // https://www.raseborg.fi/artiklar/idrott/simmis-2/ SHA a402261582bde33239601cd73741cbb7b61a29af69199dc013125e7b1bf3e723
       {"url":"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/","sectionId":"fi-stallorenin-avantouintipaikka-raasepori","checkedAt":"2027-01-01T19:25:00.000Z","digest":"3889b1c8a1f2dd479cf44867fc230e31f9c958c69af7cb3468e3478f7f3ce87c","scoped117Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"gym":false,"hotTub":false,"cafe":false},"amenityNotes":{"gym":"Stallörenin Simmis-uimalan nykyisessä tavallisessa talviuinnin sauna-, pesu- ja pukutilapalvelussa ei ole omaa omatoimikuntosalia. Alueen muut ulkoliikuntapalvelut ovat erillisiä.","hotTub":"Stallörenin Simmis-uimalan nykyisessä tavallisessa talviuinnin sauna- ja pesutilapalvelussa ei ole erillistä lämmintä poreallasta. Esteetön merivesiallas ja muut rannan uintipalvelut ovat erillisiä.","cafe":"Stallörenin Simmis-uimalan nykyisessä tavallisessa talviuinnin sauna- ja pukutilapalvelussa ei ole omaa kahvilapalvelua. Rannan ja venesataman erilliset ravintolat, kesäjäätelökioski ja muut palvelut eivät kuulu arvioon."}},
+      // Current exact local association names the dedicated hopptorn at
+      // the same Simmis bathing installation, separate from the neighboring
+      // sand beach. City's current winter page (06:44:29.783Z,
+      // 3889b1c8a1f2dd479cf44867fc230e31f9c958c69af7cb3468e3478f7f3ce87c)
+      // shows the fixed raised platform in its actual published image
+      // (3cc88f019275675c52786bf503c4bec8671aba6072a4be1141c8d0c467ec496e).
+      // The municipal 2023 bathing profile above explicitly lists the tower.
+      // This is a physical structure, not a winter-use/safety statement.
+      {"url":"https://gamlastaniekenas.fi/sv/seochupplev/badstrander/","sectionId":"fi-stallorenin-avantouintipaikka-raasepori","checkedAt":"2027-01-02T06:44:29.783Z","digest":"399a1b98a398840ff7119f25bd0ea24134f4523f58bf256d5f76f16585abff40","scoped125Positive":true,"positiveProofThrough":"2027-06-30","amenities":{"divingTower":true},"amenityNotes":{"divingTower":"Simmis-uimalan laiturirakenteessa on kiinteä hyppytorni, joka näkyy myös kaupungin nykyisessä talviuintipaikan kuvassa. Tieto koskee fyysistä rakennetta, ei talvikäyttöä, sallittuja hyppykorkeuksia tai turvallista hyppäämistä. Tarkista käyttömahdollisuus ja olosuhteet kaupungilta."}},
     ]},
 
   {"section":"fi-bodom-bar-sauna","name":"Bodom Bar & Sauna","code":"049","address":"Merituulentie 35, 02200 Espoo","website":"https://www.bodombar.com/","environment":"indoor",entries:[
