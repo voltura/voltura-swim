@@ -1,0 +1,20 @@
+import test from "node:test";import assert from "node:assert/strict";
+import seed from "../public/pilots/dk/catalog.v1.json" with {type:"json"};
+import {svendborg2027Reviews as reviews} from "../scripts/danish-svendborg-tariffs159.mjs";
+import {recordNordicTicket,applyNordicTicketReview} from "../scripts/nordic-reviewed-tickets.mjs";
+import {nordicReviewedArticles} from "../scripts/nordic-reviewed-articles.mjs";
+import {applySvendborgLocation} from "../scripts/danish-reviewed-locations.mjs";
+const now="2027-01-02T13:40:00Z";
+for(const r of reviews)test(r.sectionId+" 2027 source refresh is correct and does not replace independent price",()=>{
+ const f=seed.facilities.find(f=>f.id===r.sectionId),entry={facility:f,section:f.sections[0]},v=structuredClone(f),s=v.sections[0];
+ s.admission=[];if(r.sectionId==="dk-svendborg-svoemmeland")applySvendborgLocation(v,s,entry,now);
+ assert.equal(applyNordicTicketReview("dk",v,s,entry,now),true);
+ assert.deepEqual(s.admission,[{url:r.url,checkedAt:r.checkedAt,...r.offer}]);
+ assert.ok(nordicReviewedArticles("dk",v,now,true).some(p=>p.url===r.url&&p.rules.includes(r)));
+ assert.equal(recordNordicTicket(s,r,{url:r.url,checkedAt:now},true),true);
+ assert.deepEqual(s.admission,[{url:r.url,checkedAt:now,...r.offer}]);
+ assert.equal(recordNordicTicket(s,r,{url:r.url,checkedAt:"2028-01-01T00:00:00Z"},true),false);
+ const n=structuredClone(v);n.sections[0].admission=[{url:r.website,checkedAt:now,title:"Independent",scope:"independent",prices:["1 kr."],terms:[]}];assert.equal(applyNordicTicketReview("dk",n,n.sections[0],entry,now),false);
+ const future=structuredClone(f);future.sections[0].admission=[];assert.equal(applyNordicTicketReview("dk",future,future.sections[0],entry,"2027-01-02T13:00:00Z"),false);
+ const invalid=structuredClone(f);invalid.sections[0].admission=[];invalid.name="Wrong";assert.equal(applyNordicTicketReview("dk",invalid,invalid.sections[0],entry,now),false);
+});

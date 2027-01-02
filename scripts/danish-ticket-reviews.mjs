@@ -1,7 +1,9 @@
+import {svendborg2027Reviews} from "./danish-svendborg-tariffs159.mjs";
 import {morudTariffUrl,morudTariffDigest} from "./danish-morud-tariff120.mjs";
 import {alhedeHolidayPoster,alhedeHolidayDigest,alhedeHolidayFrom,alhedeHolidayUntil} from "./danish-alhede-holiday-tariff.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const danishTicketReviews = [
+  ...svendborg2027Reviews,
   {
     sectionId:"dk-morud-friluftsbad",website:"https://www.visitfyn.dk/fyn/oplevelser/morud-friluftsbad-gdk623265",
     destination:["Morud Friluftsbad","Morud Friluftsbad","480","Morud Friluftsbad","Idrætsvej 9, 5462 Morud","outdoor",false],
