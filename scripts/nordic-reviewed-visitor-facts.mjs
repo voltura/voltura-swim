@@ -3,6 +3,7 @@ import {applyAskoyGroup133} from "./norwegian-askoy-group133.mjs";
 import {applyJondalSauna133} from "./norwegian-jondal-sauna133.mjs";
 import {applyHaraldshallenAbsence133} from "./norwegian-haraldshallen-absence133.mjs";
 import {applyGiskeTower133} from "./norwegian-giske-tower133.mjs";
+import {recordRandabergPool133} from "./norwegian-randaberg-pool133.mjs";
 import {applyGomaTower132,applyGomaStandalone132} from "./norwegian-goma-tower132.mjs";
 import {applyFlaaSafety132} from "./norwegian-flaa-safety132.mjs";
 import {applyFinnsnesWater132} from "./norwegian-finnsnes-water132.mjs";
@@ -184,6 +185,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.arndalBookedGroup131===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.norwegianBreivikRental130===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.oebroKurbadGym132===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
+    if(review.randabergPool133===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.klosterbakkenTower133===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.brolokkeGym132===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.breivikbotnProgramme132ValidTo!==undefined&&(!(Date.parse(checkedAt)<Date.parse(review.until))||!(Date.parse(checkedAt)>=Date.parse(review.from))))continue;
@@ -231,6 +233,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   if(review.danishScopedPhysical129ValidTo!==undefined)return recordDanishScopedPhysical129(section,review,source);
   if(review.norwegianNewVenue129ValidTo!==undefined)return recordNorwegianNewVenue129(section,review,source,evaluatedAt);
   if(review.oebroKurbadGym132===true)return recordOebroKurbadGym132(section,review,source,evaluatedAt);
+  if(review.randabergPool133===true)return recordRandabergPool133(section,review,source,evaluatedAt);
   if(review.klosterbakkenTower133===true)return recordKlosterbakkenTower133(section,review,source,evaluatedAt);
   if(review.brolokkeGym132===true)return recordBrolokkeGym132(section,review,source,evaluatedAt);
   if(review.breivikbotnProgramme132ValidTo!==undefined)return recordBreivikbotnProgramme132(section,review,source,evaluatedAt);
