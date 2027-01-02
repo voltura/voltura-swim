@@ -11,6 +11,8 @@ const r=stGeorgeEventPool({event:stGeorgeEventFingerprint(event).digest,primary:
 const src={url:r.url,checkedAt:"2026-12-31T12:00:00Z"};
 test("St George event fingerprint ignores only one visible date header, not dates, booking or restrictions",()=>{
   assert.equal(stGeorgeEventFingerprint(event).digest,stGeorgeEventFingerprint(event.replace("31 December, 2026","1 January, 2027")).digest);
+  assert.equal(stGeorgeEventFingerprint(event).digest,stGeorgeEventFingerprint(event.replace("31 December, 2026","02 January, 2027")).digest);
+  assert.throws(()=>stGeorgeEventFingerprint(event.replace("31 December, 2026","00 January, 2027")));
   assert.notEqual(stGeorgeEventFingerprint(event).digest,stGeorgeEventFingerprint(event.replace("adults","families")).digest);
   assert.notEqual(stGeorgeEventFingerprint(event).digest,stGeorgeEventFingerprint(event.replace("example.com/booking","example.com/other")).digest);
   assert.throws(()=>stGeorgeEventFingerprint(event.replace('class="time"','class="time" hidden')));

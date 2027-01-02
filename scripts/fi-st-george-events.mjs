@@ -15,7 +15,7 @@ export function stGeorgeEventFingerprint(html,url=stGeorgeEventUrl){
   // publication date; normalize only that single visible header leaf, not
   // any date in the body, event heading, admission terms or booking link.
   if(stamp.length!==1||stamp.children().length||!visible(stamp[0])||
-    !/^(?:[1-9]|[12]\d|3[01]) (?:January|February|March|April|May|June|July|August|September|October|November|December), 202[67]$/u.test(stamp.text().trim())||
+    !/^(?:0?[1-9]|[12]\d|3[01]) (?:January|February|March|April|May|June|July|August|September|October|November|December), 202[67]$/u.test(stamp.text().trim())||
     $("h1").toArray().filter(el=>$(el).text().trim()===title&&visible(el)).length!==1)
     throw Error("St. George Moonlight Swim header changed");
   const booking=$("a[href]").toArray().filter(el=>$(el).text().trim()==="REGISTER"&&visible(el));

@@ -1248,6 +1248,7 @@ export const finnishYearEndEditions = [
   { id: "fi-siuntion-uimahalli", code: "755", name: "Siuntion uimahalli",
     url: "https://www.siuntio.fi/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli/",
     proof: "7822d436d061e8d39958293ddd508675dbf4593a30b46e2eb413c622d6903e27",
+    alternate: "4b2c58f7c9172f722e0a35b41ee99cdfe807a0f493ac9fa82e7867a5e1330a83", alternateFrom:"2027-01-02T04:43:35.683Z",
     previous: "33ebd746ee7631807e84af7de7865fec6a882304e00513f1808d9ebdfa8fd478",
     schedule: siuntio },
   { id: "fi-vaasan-uimahalli", code: "905", name: "Vaasan uimahalli",
