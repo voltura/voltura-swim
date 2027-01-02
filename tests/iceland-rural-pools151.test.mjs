@@ -1,0 +1,8 @@
+import test from "node:test";import assert from "node:assert/strict";
+import seed from "../public/pilots/is/catalog.v1.json" with {type:"json"};
+import {applyRuralPools151 as apply,ruralPools151 as rows} from "../scripts/iceland-rural-pools151.mjs";
+import {applyNordicVisitorReview} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+const time="2027-01-02T10:00:00Z";
+function draft(r){const f=seed.facilities.find(f=>f.id===r.sectionId),v=structuredClone(f),s=v.sections[0];return {v,s,entry:{facility:f,section:f.sections[0]}};}
+for(const r of rows)test(r.sectionId+" exact pool physical scope",()=>{const {v,s,entry}=draft(r),before=structuredClone(s);assert.equal(apply("is",v,s,entry,time),true);for(const field of Object.keys(r.guidance)){assert.equal(s.amenities[field].available,false);before.amenities[field]=s.amenities[field];}assert.deepEqual(before,s);assert.equal(apply("is",v,s,entry,time),false);const a=draft(r);applyNordicVisitorReview("is",a.v,a.s,a.entry,time);for(const field of Object.keys(r.guidance))assert.equal(a.s.amenities[field].available,false);});
+test("rejects foreign destination, new basin, and expiry; preserves stronger fact",()=>{for(const r of rows){for(const [mut,at,m] of [[(v,s)=>s.pools.push({kind:"leisure"}),time,"is"],[(v,s)=>s.address="Other",time,"is"],[()=>{},"2027-01-02T09:00:00Z","is"],[()=>{},"2027-07-01T00:00:00Z","is"],[()=>{},time,"dk"]]){const {v,s,entry}=draft(r);mut(v,s);const before=structuredClone(s);assert.equal(apply(m,v,s,entry,at),false);assert.deepEqual(before,s);}const {v,s,entry}=draft(r),known={available:true};s.amenities.divingTower=known;apply("is",v,s,entry,time);assert.deepEqual(s.amenities.divingTower,known);}});
