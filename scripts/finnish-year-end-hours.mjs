@@ -223,7 +223,7 @@ const louhi119Observed="2027-01-01T20:00:33.174Z";
 const louhi119Digest="4426eaf87675925ecf406d939a85ce6981b6760492ca5f005b0cbc5e6ca3036d";
 const louhi119Previous="51f056adcce89618783fd80a6220021c468e6e8ccae035008e9f98d47cdb13b7";
 // Jan2 native main article retained the exact standing week, both cutoffs
-// and future Jan6 closure/holiday semantics. The full parser produced an
+// and dated January holiday semantics. The full parser produced an
 // identical programme fingerprint to the prior published one.
 const louhi137Observed="2027-01-02T03:50:30.525Z";
 const louhi137Digest="7e9074f5a8c53fb0b11969615ea4d27a0fe01cbfe660d064c47756672c791fa0";
