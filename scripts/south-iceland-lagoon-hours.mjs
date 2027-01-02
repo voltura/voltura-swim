@@ -37,12 +37,17 @@ export function parseSecretLagoonHours(html, faq, source) {
   const lines = pageLines(load(html));
   const previous = "*on 24rd and 31st of December open from 10:00 to 18:00";
   const updated = "*on 24rd of December open from 10:00 to 18:00";
-  const current = lines.includes(updated);
+  const corrected = "*on 24th of December open from 10:00 to 18:00";
+  const correctedCurrent = lines.includes(corrected);
+  if (correctedCurrent && (checkEdition(source) < "2027-01-02" || lines.includes(updated))) {
+    throw Error("Conflicting Secret Lagoon January notice");
+  }
+  const current = lines.includes(updated) || correctedCurrent;
   if (current && (checkEdition(source) < "2026-12-30" ||
       lines.some(line => /31st of December|new year/iu.test(line)))) throw Error("Conflicting Secret Lagoon holiday notices");
   assertCapturedLines(lines, [
     "Winter season", "1st of October to 31st of May", "Open daily: 10:00 to 19:00",
-    current ? updated : previous,
+    correctedCurrent ? corrected : current ? updated : previous,
   ]);
   const $ = load(faq);
   const text = normalized($("body").text());

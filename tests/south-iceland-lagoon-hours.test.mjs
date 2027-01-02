@@ -38,6 +38,19 @@ test("Secret Lagoon requires a scoped pool end and Fontana applies its water-out
   assert.throws(() => parseFontanaLagoonHours(fontana.replace("30 minutes", "15 minutes"), source(fontanaHoursUrl)), /Missing captured/u);
 });
 
+test("Secret Lagoon accepts only the dated spelling correction and does not restore New Year's Eve", () => {
+  const html=lines(["Winter season","1st of October to 31st of May","Open daily: 10:00 to 19:00",
+    "*on 24th of December open from 10:00 to 18:00"]);
+  const faq=lines(["How long can guests swim in the pool after purchasing a ticket?",
+    "Individual guests have no fixed stay. Our regular closing time is a natural limit."]);
+  const at={url:secretHoursUrl,checkedAt:"2027-01-02T04:21:00Z"};
+  const result=parseSecretLagoonHours(html,faq,at);
+  assert.deepEqual(result.hours[0].week[0],[{start:600,end:1140}]);
+  assert.deepEqual(result.exceptions[1],{from:"2026-12-31",to:"2026-12-31",kind:"swim",unconfirmed:true});
+  assert.throws(()=>parseSecretLagoonHours(html,faq,{...at,checkedAt:"2027-01-01T04:21:00Z"}),/Conflicting/u);
+  assert.throws(()=>parseSecretLagoonHours(html.replace("</body>","<p>31st of December closed</p></body>"),faq,at),/Conflicting/u);
+});
+
 test("Hrunalaug has a later start on 27 December and publishes no guaranteed timed entry", () => {
   const html = lines(["Opening hours during Christmas", "December 24th & 31st: Open from 10:00 to 16:00",
     "December 27th: Open from 11:30 to 20:00", "All other days: Open from 10:00 to 20:00",

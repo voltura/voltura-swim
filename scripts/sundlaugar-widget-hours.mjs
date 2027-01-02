@@ -25,6 +25,15 @@ const reviewed = new Map([
     "sundlaugin á laugum", "259e1c4b7818bbdebba23ad4f667ba07e9c1b6a6fab890c79a24f6c5a6122d57",
     "3fae462d548f4535d660153ae0f847eeef0a8b88dd406935a99fa0cc4ceeb062"]],
 ]);
+// January 2 native rendered pages still carry identical exact widget
+// projections, including each season and holiday row. Only these reviewed
+// page editions are added; older fingerprints remain valid.
+const januaryPages = new Map([
+  ["gudlaug", ["d0dbf2a43ef5b33899e69fbd997bc14fe9124fa938f51f2ab1098e70af205c9a", "2027-01-02T04:20:26.658Z"]],
+  ["jadarsbakki", ["f75ac72029c595a1e5024b909f7914ab3563fc881642def9b0841b2dc00c1874", "2027-01-02T04:20:28.832Z"]],
+  ["dalvik", ["258ae72e59650d144595ef4dc9086b7d389e691a0d92668fdc0025e81dd3f789", "2027-01-02T04:20:30.950Z"]],
+  ["thingeyjarsveit-laugum", ["2321a6e88f812486b46cd7171fa2354136f94baa0f7b13bb332e3a87b6bd58c6", "2027-01-02T04:20:33.087Z"]],
+]);
 const cell = value => value === "Lokað" ? [] : splitIntervals(value);
 export function readSundlaugarWidget(html, source, slug) {
   const $ = load(html);
@@ -36,7 +45,10 @@ export function readSundlaugarWidget(html, source, slug) {
   const title = $("main h1").filter((_, node) => $(node).text().trim() === name);
   const table = $("main .slg-panel.slg-hours table[data-pool-hours]");
   const script = $("script#slg-data[type='application/json']");
-  if (proof.canonical !== url || proof.digest !== pageDigest || $("main h1").length !== 1 ||
+  const current = januaryPages.get(slug);
+  const reviewedPage = proof.digest === pageDigest ||
+    (current && proof.digest === current[0] && Date.parse(source.checkedAt) >= Date.parse(current[1]));
+  if (proof.canonical !== url || !reviewedPage || $("main h1").length !== 1 ||
       title.length !== 1 || table.length !== 1 || table.attr("data-pool-hours") !== key ||
       script.length !== 1 || $("#slg-data").length !== 1 ||
       !isVisibleIcelandEvidence($, title[0]) || !isVisibleIcelandEvidence($, table[0]) ||
