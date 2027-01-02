@@ -1,3 +1,4 @@
+import {applyGiskeTower133} from "./norwegian-giske-tower133.mjs";
 import {applyGomaTower132,applyGomaStandalone132} from "./norwegian-goma-tower132.mjs";
 import {applyFlaaSafety132} from "./norwegian-flaa-safety132.mjs";
 import {applyFinnsnesWater132} from "./norwegian-finnsnes-water132.mjs";
@@ -131,6 +132,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyFlaaSafety132(market,facility,section,entry,checkedAt))changed=true;
   if(applyGomaTower132(market,facility,section,entry,checkedAt))changed=true;
   if(applyGomaStandalone132(market,facility,section,entry,checkedAt))changed=true;
+  if(applyGiskeTower133(market,facility,section,entry,checkedAt))changed=true;
   if(market==="is"&&applyForestBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applySuldalBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applyFlakeDatePrice123(facility,section,entry,checkedAt))changed=true;
