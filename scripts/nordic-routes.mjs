@@ -1,3 +1,4 @@
+import {velledalenStatusRoute137} from "./norwegian-velledalen-status137.mjs";
 import {olosaunaJanuaryHours} from "./fi-olosauna-january-hours.mjs";
 import {hollolaSpringProgramme} from "./fi-hollola-spring-programme.mjs";
 import {yrjonkatuPtvRoute} from "./fi-yrjonkatu-ptv-current-hours.mjs";
@@ -156,7 +157,7 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const finstrom = market === "ax" && facility.id === "ax-alands-idrottscenter" && section.website === godby;
   const drammen = market === "no" && drammenPools.get(facility.id);
   const norwegian = market === "no"
-    ? vollaHolidayRoute(facility,now) ?? aukraJanuaryRoute(facility,now) ?? roykenbadetJanuaryRoute(facility,now) ?? oygardenJanuaryRoute(facility,now) ?? kippermoenCurrentRoute(facility,now) ?? meloyCurrentRoute(facility,now) ?? austrattCurrentRoute(facility,now) ?? bjorkebadetYearEndRoute(facility,now) ?? nittedalCalendarRoute(facility,now) ?? tromsoCalendarRoute(facility,now) ?? solaCurrentRoute(facility,now) ?? lambertseterCurrentRoute(facility,now) ?? kragero2027Route(facility,now) ?? vannkantenCurrentRoute(facility,now) ?? jessheimCurrentRoute(facility,now) ?? brattvagWinterRoute(facility,now) ?? theWellHolidayRoute(facility,now) ?? nordnesCurrentRoute(facility,now) ?? aquaramaWinterRoute(facility,now) ?? oppkokRoute(facility,section,now) ?? skienSeasonalRoute(facility,section,now) ?? norwegianWinterRoute(facility.id, now) ??
+    ? vollaHolidayRoute(facility,now) ?? aukraJanuaryRoute(facility,now) ?? roykenbadetJanuaryRoute(facility,now) ?? oygardenJanuaryRoute(facility,now) ?? kippermoenCurrentRoute(facility,now) ?? meloyCurrentRoute(facility,now) ?? austrattCurrentRoute(facility,now) ?? bjorkebadetYearEndRoute(facility,now) ?? nittedalCalendarRoute(facility,now) ?? tromsoCalendarRoute(facility,now) ?? solaCurrentRoute(facility,now) ?? lambertseterCurrentRoute(facility,now) ?? kragero2027Route(facility,now) ?? vannkantenCurrentRoute(facility,now) ?? jessheimCurrentRoute(facility,now) ?? brattvagWinterRoute(facility,now) ?? theWellHolidayRoute(facility,now) ?? nordnesCurrentRoute(facility,now) ?? aquaramaWinterRoute(facility,now) ?? oppkokRoute(facility,section,now) ?? skienSeasonalRoute(facility,section,now) ?? velledalenStatusRoute137(facility,now) ?? norwegianWinterRoute(facility.id, now) ??
       norwegianAuditRenewal(facility.id, now) ?? norwegianPools.find(entry => entry.id === facility.id)
     : undefined;
   if (norwegian?.id === "no-bakkenteigen-svommehall" && !isBakkenteigenIdentity(facility, section)) return;
