@@ -5,6 +5,12 @@
 import {isDeepStrictEqual} from "node:util";
 
 const inventory = [
+  // Current owner complete three physical pools, corroborated active LIPAS505898 exact three.
+  // https://api.lipas.fi/v2/sports-sites/505898 checked 2027-01-02T07:19:28.157Z SHA256 8164ff96cd676af03a2ae65e4b6ee29f74e6265b420fdb2c60e05e3f6a73cc2f.
+  {section:"fi-lylyn-pisara",website:"https://lylynpisara.fi/uimahalli-toholampi/",address:"Lylyntie 30, 69410 Sykäräinen",
+    poolCount:undefined,shapes:[[["Pääallas",18,null],["Lastenallas",4.5,"leisure"],["Kylmävesiallas",null,"leisure"]]],
+    url:"https://lylynpisara.fi/uimahalli-toholampi/",checkedAt:"2027-01-02T07:19:28.100Z",digest:"7434bf5b2e12f9c02e22eeea73b1c8e8bbcc2cad365093bf5294cfcbd7b9a868",
+    note:"Lylyn Pisaran nykyisessä uimahallin esittelyssä ja aktiivisessa LIPAS-rekisterissä (505898) on kolme allasta: 18 metrin uima-allas, 4,5 metrin lastenallas ja kylmävesiallas. Erillistä lämmintä poreallasta ei ole. Tieto ei koske altaiden mahdollisia vesihierontatoimintoja."},
   // Current owner complete therapy-pool inventory and active LIPAS505923 exact three basins.
   // https://api.lipas.fi/v2/sports-sites/505923 checked 2027-01-02T07:17:31.801Z SHA256 bd777c93cd02a11081d5870a5baba43f5140978aaf7a329c9b76d6c2f005eb8c.
   {section:"fi-lehtimaen-opiston-uimahalli",website:"https://www.lehtimaenopisto.fi/palvelut/",address:"Opistotie 1, 63500 Lehtimäki",reservationOnly:true,
