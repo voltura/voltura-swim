@@ -13,6 +13,10 @@ export const capitalInventory161=[
  prior:[["25 m sundlaug","lap",25],["Barnalaug","leisure",null],["Barnavaðlaug","leisure",null]],additions:[leisure("Nuddpottur"),...numbered("Heitur pottur",3),...numbered("Kaldur pottur",2)],
  note:"Sveitarfélagið tilgreinir fjóra heita potta (einn nuddpott) með hitabili 38–44 °C samanlagt og tvo kalda potta með hitabili 4–8 °C samanlagt. Einstakir pottahitar eru ekki tilgreindir; númer hér greina aðeins á milli potta, ekki staðfesta staðsetningu eða hitastig."}
 ];
+export const seltjarnarnesGym161={sectionId:"is-seltjarnarneslaug",verifiedAt:"2027-01-02T14:19:27Z",prior:{available:false,source:{url:sel,checkedAt:"2026-12-10T21:30:00.000Z"}},
+ operator:{url:"https://www.worldclass.is/en/algengar-spurningar",checkedAt:"2027-01-02T14:19:26.295Z",digest:"26b304cfe216861a13ac7e077e4e72a8a1fed34885304e3ad82be0bc8f2f1831"},
+ booking:{url:"https://www.lifepass.is/venues/world-class-seltjarnarnes-gym-and-pool",checkedAt:"2027-01-02T14:19:25.941Z",digest:"b11726bd1cab468bd6ea0ef42509f2bd10aa2a5e0bfb39332475922679610169"},
+ guidance:"World Class rekur líkamsræktarstöð í beinum tengslum við sundlaugina á Suðurströnd 8. Dagspassi í ræktina með opnum hóptímum fæst hjá World Class, og aðgangur að sundlauginni fylgir World Class áskrift samkvæmt skilmálum. Almennur sundmiði einn veitir ekki sjálfkrafa aðgang að líkamsræktinni; kaup og skilmálar eru aðskilin."};
 const shape=s=>s.pools?.map(p=>[p.name,p.kind??null,p.length??null]);
 function pin(s,r){const full=[...r.prior,...r.additions.map(p=>[p.name,p.kind,null])];return same(s.location,r.location)&&s.poolCount===undefined&&[r.fact,r.url,r.independent.url].includes(s.sources?.facts?.url)&&[r.prior,full].some(p=>same(shape(s),p));}
 export function applyCapitalInventory161(market,f,s,entry,time){
@@ -21,6 +25,11 @@ export function applyCapitalInventory161(market,f,s,entry,time){
  const source={url:r.url,checkedAt:r.checkedAt};
  if(s.sources.poolInventory&&!same(s.sources.poolInventory,source))return false;
  let changed=false;
+ const g=seltjarnarnesGym161;
+ if(s.id===g.sectionId&&at>=Date.parse(g.verifiedAt)&&same(s.amenities.gym,g.prior)&&same(entry.section.amenities.gym,g.prior)){
+  s.amenities.gym={available:true,source:{url:g.operator.url,checkedAt:g.operator.checkedAt},validTo:"2027-06-30",guidance:g.guidance};changed=true;
+ }
+ if(s.id===g.sectionId&&at>=Date.parse(g.verifiedAt)&&same(s.amenities.gym,{available:true,source:{url:g.operator.url,checkedAt:g.operator.checkedAt},validTo:"2027-06-30",guidance:g.guidance})&&Array.isArray(s.visit?.links)&&!s.visit.links.some(x=>x.url===g.booking.url)){s.visit.links.push({url:g.booking.url,title:"World Class Seltjarnarnes – dagspassi"});changed=true;}
  if(same(shape(s),r.prior)){s.pools.push(...structuredClone(r.additions));s.sources.poolInventory=source;changed=true;}
  if(Array.isArray(s.visit?.notes)&&!s.visit.notes.includes(r.note)){s.visit.notes.push(r.note);changed=true;}
  return changed;
