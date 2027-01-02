@@ -17,7 +17,7 @@ test("reject additional pool, wrong destination or time and preserve contrary fa
   const {v,s,entry}=draft(r);s.amenities.accessible={available:false};assert.equal(applyPhotographedAccess156("no",v,s,entry,at),false);assert.equal(s.amenities.accessible.available,false);
  }
 });
-test("whole static review applies three physically evidenced access facts",async()=>{
+test("whole static review applies four physically evidenced access facts",async()=>{
  const actual=await refreshNordicCatalogue(structuredClone(seed),{now:new Date(at),reviewedSeed:seed,report:()=>{},canStartSource:()=>false,fetchImpl:()=>{throw Error("unexpected fetch")},download:()=>{throw Error("unexpected download")}});
  validateMarketCatalogue("no",actual,true);
  for(const r of photographedAccess156){const s=actual.facilities.find(x=>x.id===r.sectionId).sections.find(s=>s.id===r.sectionId);assert.equal(s.amenities.accessible?.available,true,r.sectionId);}
