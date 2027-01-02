@@ -1007,6 +1007,44 @@ export const nordicScopedPhysical118Reviews=[
   },
 
 
+
+  // 134 municipal September 2026 current pool page explicitly identifies the
+  // sole 12.5m indoor swim basin and separate hot/cold pots. The exact already
+  // catalogued municipal photo visibly shows the full low-ceiling swim hall
+  // (not a diving rule): https://akureyri.payload.is/api/media/file/sundlaugin-i-grimsey-2000x924.jpg
+  // native 2027-01-02T02:26:29.713Z, 2000×924 SHA10ecc21f663aa6886a7a53c14e6bfc43b5306a1dc742239769db7f29c063ce69.
+  // Regional exact same complete pool/pots scope corroboration:
+  // https://www.visitakureyri.is/en/see-and-do/you-can-do-anything/swimming-in-thermal-pools
+  // native 02:26:29.605Z SHAbadf95b7b96a3b97f6e1850202b78b489c021e400efed93f4db4ed12b16b3ee3;
+  // independently authored local operator https://www.arctictrip.is/about/faq/
+  // native 02:27:04.951Z SHAa2c157e36e13abcc4c643deecee60677f7d266b7ae3a46bbb5c44646d006d033.
+  {
+    sectionId:"is-sundlaugin-i-grimsey",
+    destination:["Sundlaugin í Grímsey","","6000","Sundlaugin í Grímsey","Vallargötu, 611 Grímsey","indoor",false],
+    website:"https://www.akureyri.is/grimsey/afthreying/sundlaug",
+    url:"https://www.akureyri.is/ithrottir/sundlaugar/sundlaugin-i-grimsey",
+    checkedAt:"2027-01-02T02:26:29.309Z",digest:"91095e769112333151e7184e9c7e21137c9ec34441f88bcb9f4ff40e5c68f6a9",
+    poolNames:["12,5 m innilaug"],scopedPhysical118:true,validTo,until,
+    prior:{divingTower:undefined},absent:["divingTower"],amenities:{divingTower:"12,5 metra innilaug, ásamt heitum potti og köldu keri"},
+    amenityGuidance:{divingTower:"Enginn sérstakur fastur dýfingapallur eða stökkturn er við þessa 12,5 metra innilaug, eins og heildarmynd sundlaugarsalarins og lýsing á baðaðstöðunni sýna. Þetta er ekki mat á öryggi við að stökkva eða kafa og á ekki við um aðra staði í eynni."},
+  },
+  // 134 current complete municipal island services specifically locate the
+  // café in the separate Sólberg guesthouse by the harbour. The independently
+  // operating café confirms its exact site, https://www.gullsol.is/gallery-cafe
+  // native 2027-01-02T02:27:04.005Z SHAe7194e4ce2e0ac879d7aec70ef354df7042a765640bfe02ff2a79588b9caeb55.
+  // Independent local operator ArcticTrip also explicitly distinguishes that
+  // gallery/restaurant and ordinary small pool (native receipt above).
+  {
+    sectionId:"is-sundlaugin-i-grimsey",
+    destination:["Sundlaugin í Grímsey","","6000","Sundlaugin í Grímsey","Vallargötu, 611 Grímsey","indoor",false],
+    website:"https://www.akureyri.is/grimsey/afthreying/sundlaug",
+    url:"https://www.akureyri.is/grimsey/thjonusta-i-grimsey",
+    checkedAt:"2027-01-02T02:27:03.867Z",digest:"1969409ddf0b6e113762fe940f7b874a3ae96d2b19b1fff7ac53526020c5e5f8",
+    poolNames:["12,5 m innilaug"],scopedPhysical118:true,validTo,until,
+    prior:{cafe:{available:null,source:{url:"https://www.akureyri.is/ithrottir/sundlaugar/sundlaugin-i-grimsey",checkedAt:"2026-12-08T00:00:00.000Z"}}},absent:["cafe"],amenities:{cafe:"Gallerí Sól - handverksverslun og kaffihús"},
+    amenityGuidance:{cafe:"Ekki er sérstakt kaffihús í almennu sundlaugarhúsnæðinu við Vallargötu. Í þjónustuyfirliti sveitarfélagsins er kaffihúsið Gallerí Sól sérstaklega staðsett í Sólbergi við höfnina, þar sem sjálfstæður rekstraraðili rekur það. Þetta segir ekkert um opnun Gallerís Sól eða aðrar veitingar á eynni."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
