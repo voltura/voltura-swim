@@ -8,6 +8,7 @@ import { applyIcelandTariff, icelandTariff } from "../scripts/iceland-reviewed-a
 import { secretLagoonCurrentEdition } from "../scripts/iceland-secret-lagoon-current-edition.mjs";
 import { matchesReviewedArticleDigest } from "../scripts/norwegian-roros-article-editions.mjs";
 import { icelandRenewableTickets } from "../scripts/iceland-renewable-tickets.mjs";
+import { icelandTicketReviews } from "../scripts/iceland-ticket-reviews.mjs";
 import { nordicPageFingerprint } from "../scripts/nordic-page-fingerprint.mjs";
 import { applyNordicReviewedArticle, nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
 import { applyReviewedSections } from "../scripts/nordic-reviewed-sections.mjs";
@@ -207,7 +208,24 @@ test("Every annual Iceland tariff leaves a full day for the displayed price to e
   const grandiSite=site("grandi-spa");
   assert.ok(pageFor(grandiSite,new Date(Date.parse(grandi.until)-1).toISOString())?.rules.includes(grandi));
   assert.ok(!pageFor(grandiSite,grandi.until)?.rules.includes(grandi));
-  const annual = icelandRenewableTickets.filter(r => r.until && r !== old && r !== grandi);
+  // These two operator observations also supersede a prior edition at
+  // an exact daytime receipt rather than an annual statutory boundary.
+  const observed = [
+    ["is-midgardur-spa","2027-01-02T03:36:17.878Z"],
+    ["is-reykjabod","2027-01-02T03:43:10.892Z"],
+  ].map(([sectionId,until])=>{
+    const prior=icelandRenewableTickets.find(r=>r.sectionId===sectionId&&r.until===until);
+    const current=icelandTicketReviews.find(r=>r.sectionId===sectionId&&r.checkedAt===until);
+    assert.ok(prior&&current&&prior.url===current.url);
+    const facility=site(sectionId.slice(3)),before=new Date(Date.parse(until)-1).toISOString();
+    const pages=stamp=>nordicReviewedArticles("is",facility,stamp,true).flatMap(page=>page.rules);
+    assert.ok(pages(before).includes(prior));
+    assert.ok(!pages(until).includes(prior));
+    assert.ok(!pages(before).includes(current));
+    assert.ok(pages(until).includes(current));
+    return prior;
+  });
+  const annual = icelandRenewableTickets.filter(r => r.until && r !== old && r !== grandi && !observed.includes(r));
   assert.ok(annual.some(r => r.until.startsWith("2026")) && annual.some(r => r.until.startsWith("2027")));
   for (const rule of annual) {
     const facility = site(rule.sectionId.slice(3));
