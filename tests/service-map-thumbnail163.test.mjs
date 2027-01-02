@@ -40,7 +40,7 @@ try: m.download(good)
 except ValueError as e: assert "did not return an image" in str(e)
 else: raise AssertionError("nonimage response accepted")
 `;
-  const result = spawnSync(process.platform === "win32" ? "python" : "python3", ["-c", script, downloader], {encoding:"utf8", timeout:15000});
+  const result = spawnSync(process.platform === "win32" ? "python" : "python3", ["-B", "-c", script, downloader], {encoding:"utf8", timeout:15000});
   if (result.error?.code === "ENOENT") return t.skip("Python thumbnail runtime unavailable");
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
