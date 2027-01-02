@@ -26,8 +26,14 @@ for(const id of ids){
 }
 
  test("159 preserves current and historical venue identities without repeating an exact destination",()=>{
- const exact=[["fi-savitaipaleen-uimahalli",2],["fi-virkistyskylpyla-kiannon-kuohut",2],["fi-saaristokylpyla-kasnas",1]];
+ const exact=[["fi-savitaipaleen-uimahalli",2],["fi-virkistyskylpyla-kiannon-kuohut",2],["fi-saaristokylpyla-kasnas",1],["fi-kunnonlahde-uimahalli",1],["fi-kyron-maauimala",1],["fi-viihdeuimala-rantakeidas",2]];
  for(const [id,count] of exact){const records=finnishVisitorReviews.filter(r=>r.section===id);assert.equal(records.length,count,id);assert.equal(new Set(records.map(r=>r.website)).size,count,id);for(const r of records){const own=r.entries.filter(e=>e.scoped159Source);assert.equal(own.length,1,id);assert.deepEqual(own[0].amenities,{divingTower:false});}}
  const savitaipale=finnishVisitorReviews.filter(r=>r.section==="fi-savitaipaleen-uimahalli");for(const r of savitaipale)assert.ok(r.entries.some(e=>e.amenities?.hotTub===false));
  const kasnas=finnishVisitorReviews.find(r=>r.section==="fi-saaristokylpyla-kasnas");assert.ok(kasnas.entries.some(e=>e.amenities?.accessible===true));
  });
+
+test("Kyrö fixed-tower proof expires before the planned spring construction",async()=>{
+ const id="fi-kyron-maauimala",f=structuredClone(catalogue.facilities.find(f=>f.sections.some(s=>s.id===id))),cat={...catalogue,facilities:[f]},section=f.sections.find(s=>s.id===id);
+ applyFinnishVisitorFacts(cat,at);assert.equal(section.amenities.divingTower.available,false);assert.equal(section.amenities.divingTower.validTo,"2027-03-31");
+ const queue=(await collectionHealth(cat,new Date("2027-04-01T10:00:00Z"))).queue;assert.ok(queue.some(q=>q.section===id&&q.field==="divingTower"));
+});
