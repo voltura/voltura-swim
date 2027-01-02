@@ -1,3 +1,4 @@
+import {booking157At,norefjellBookingItem,isNorefjellSlot157,reviewedNorefjellSlots157,collectNorefjellSlots157} from "./norwegian-norefjell-booking157.mjs";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual as same } from "node:util";
 import { winterDocument } from "./nordic-winter-document.mjs";
@@ -74,20 +75,22 @@ function ownsBath(section,now) {
   // Never overwrite extra independently reviewed conditions or facts. Only
   // timestamps on the current exact reviewed fields may move forward.
   const baseline=reviewedBoseterSection();
-  const ownedFields=["hours","holidays","exceptions","pools","admission","visit","booking"];
+  const ownedFields=["hours","holidays","exceptions","pools","admission","booking"];
   const ownedSources=["hours","hoursSupplement","facts","visit","poolMeasurements"];
   const ownedAmenities=["sauna","hotTub","gym"];
   return bathIdentity(section)&&!section.closure&&same(section.notices,baseline.notices)&&
     ownedFields.every(key=>same(omitTime(section[key]),omitTime(baseline[key])))&&
+    same(section.visit?.notes?.slice(0,baseline.visit.notes.length),baseline.visit.notes)&&
+    same(section.visit?.links?.slice(0,baseline.visit.links.length),baseline.visit.links)&&
     ownedSources.every(key=>same(omitTime(section.sources[key]),omitTime(baseline.sources[key])))&&
     ownedAmenities.every(key=>same(omitTime(section.amenities[key]),omitTime(baseline.amenities[key])))&&
     [...ownedSources.map(key=>section.sources[key]),...section.admission,...ownedAmenities.map(key=>section.amenities[key].source)]
         .every(s=>Date.parse(s.checkedAt)<=+now);
 }
 export async function refreshNorefjellBoseter({candidate,reviewedSeed,checkedAt,plan,canStartSource,sharedDownload,report}) {
-  if(candidate.market!=="no"||reviewedSeed?.market!=="no")return false;
-  const f=candidate.facilities.find(f=>f.id===facilityId), reviewed=reviewedSeed.facilities.find(f=>f.id===facilityId);
-  if(!isNorefjellBathPair(f)||!isNorefjellBathPair(reviewed)||hash(reviewed.sections[1])!==hash(reviewedBoseterSection()))return false;
+  if(candidate.market!=="no"||!plan&&reviewedSeed?.market!=="no"||reviewedSeed&&reviewedSeed.market!=="no")return false;
+  const f=candidate.facilities.find(f=>f.id===facilityId), reviewed=reviewedSeed?.facilities.find(f=>f.id===facilityId);
+  if(!isNorefjellBathPair(f)||reviewedSeed&&(!isNorefjellBathPair(reviewed)||hash(reviewed.sections[1])!==hash(reviewedBoseterSection())))return false;
   const s=f.sections[1],now=new Date(checkedAt);
   if(oslo.format(now)<validFrom||oslo.format(now)>validTo||!ownsBath(s,now))return false;
   if(plan){
@@ -104,7 +107,7 @@ export async function refreshNorefjellBoseter({candidate,reviewedSeed,checkedAt,
     verifyBoseterPages(bath,hours);
     const next=structuredClone(s);
     for(const source of [next.hours[0].source,next.sources.hours,next.sources.hoursSupplement])source.checkedAt=checkedAt;
-    for(const source of [next.sources.facts,next.sources.visit,next.sources.poolMeasurements,next.admission[0],...["sauna","hotTub","gym"].map(k=>next.amenities[k].source)])
+    for(const source of [next.sources.facts,...same(next.visit,reviewedBoseterSection().visit)?[next.sources.visit]:[],next.sources.poolMeasurements,next.admission[0],...["sauna","hotTub","gym"].map(k=>next.amenities[k].source)])
       if(+now-Date.parse(source.checkedAt)>=factsRefreshMs)source.checkedAt=checkedAt;
     f.sections[1]=next;return true;
   }catch(error){report("Bøseter Bad & Trening · hours/admission · "+bathUrl+" · "+error.message);return false;}
@@ -137,7 +140,8 @@ function ownsSpaHours(section,now){
   const source=section.sources.hours,supplement=section.sources.hoursSupplement;
   if(!section.hours.length&&source.checkedAt===""&&!supplement)return true;
   return Date.parse(source.checkedAt)<=+now&&supplement?.url===spaUrl&&
-    Date.parse(supplement.checkedAt)<=+now&&same(section.hours,norefjellSpaProgrammes(source));
+    Date.parse(supplement.checkedAt)<=+now&&same(section.hours.filter(g=>!isNorefjellSlot157(g)),norefjellSpaProgrammes(source))&&
+    section.hours.filter(isNorefjellSlot157).every(g=>Date.parse(g.source.checkedAt)<=+now);
 }
 export function applyNorefjellSpaHours(section,hours,spa,checkedAt){
   const now=new Date(checkedAt);
@@ -147,20 +151,21 @@ export function applyNorefjellSpaHours(section,hours,spa,checkedAt){
     throw Error("Velvære Spa destination or prior timetable changed");
   verifyNorefjellSpaPages(hours,spa);
   const next=structuredClone(section),source={url:mainUrl,checkedAt};
-  next.hours=norefjellSpaProgrammes(source);
+  next.hours=[...norefjellSpaProgrammes(source),...section.hours.filter(isNorefjellSlot157)];
   next.sources.hours=source;
   next.sources.hoursSupplement={url:spaUrl,checkedAt};
   return next;
 }
-export async function refreshNorefjellSpa({candidate,reviewedSeed,checkedAt,plan,canStartSource,sharedDownload,report}){
-  if(candidate.market!=="no"||reviewedSeed?.market!=="no")return false;
-  const f=candidate.facilities.find(f=>f.id===facilityId),reviewed=reviewedSeed.facilities.find(f=>f.id===facilityId);
-  if(!isNorefjellBathPair(f)||!isNorefjellBathPair(reviewed))return false;
+export async function refreshNorefjellSpa({candidate,reviewedSeed,checkedAt,plan,canStartSource,sharedDownload,report,fetchImpl}){
+  if(candidate.market!=="no"||!plan&&reviewedSeed?.market!=="no"||reviewedSeed&&reviewedSeed.market!=="no")return false;
+  const f=candidate.facilities.find(f=>f.id===facilityId),reviewed=reviewedSeed?.facilities.find(f=>f.id===facilityId);
+  if(!isNorefjellBathPair(f)||reviewedSeed&&!isNorefjellBathPair(reviewed))return false;
   const s=f.sections[0],now=new Date(checkedAt);
   if(oslo.format(now)<validFrom||oslo.format(now)>validTo||!ownsSpaHours(s,now))return false;
   if(plan){
     plan(s.id,"hours","norefjellSpa",mainUrl,undefined,validTo);
     plan(s.id,"hours","norefjellSpa",spaUrl,undefined,validTo);
+    if(+now>=Date.parse(booking157At))plan(s.id,"hours","norefjellSpaBooking",norefjellBookingItem,undefined,validTo);
     return false;
   }
   if(+now-Date.parse(s.sources.hours.checkedAt)<hoursRefreshMs||!canStartSource())return false;
@@ -168,7 +173,36 @@ export async function refreshNorefjellSpa({candidate,reviewedSeed,checkedAt,plan
     const hours=await sharedDownload(mainUrl);
     if(!canStartSource())return false;
     const spa=await sharedDownload(spaUrl);
-    f.sections[0]=applyNorefjellSpaHours(s,hours,spa,checkedAt);
-    return true;
+    const next=applyNorefjellSpaHours(s,hours,spa,checkedAt);
+    if(fetchImpl&&+now>=Date.parse(booking157At)&&canStartSource()&&(!next.sources.booking||next.sources.booking.url===norefjellBookingItem))try{
+      const booked=await collectNorefjellSlots157(spa,checkedAt,fetchImpl,canStartSource);
+      next.hours=[...next.hours.filter(g=>!isNorefjellSlot157(g)),...booked];
+      next.sources.booking={url:norefjellBookingItem,checkedAt};
+    }catch(error){report("Norefjell Velvære Spa · adult booking · "+norefjellBookingItem+" · "+error.message);}
+    f.sections[0]=next;return true;
   }catch(error){report("Norefjell Velvære Spa · hours · "+mainUrl+" · "+error.message);return false;}
+}
+
+// Native January 2 checked both existing operator articles and the actual
+// adult public two-hour inventory. Renew only our exact prior programmes.
+export function applyNorefjellBooking157Receipt(candidate,reviewedSeed,checkedAt){
+  const now=new Date(checkedAt),age=+now-Date.parse(booking157At);
+  if(candidate.market!=="no"||reviewedSeed?.market!=="no"||!Number.isFinite(age)||age<0||age>staleMs)return false;
+  const f=candidate.facilities.find(f=>f.id===facilityId),seed=reviewedSeed.facilities.find(f=>f.id===facilityId);
+  if(!isNorefjellBathPair(f)||!isNorefjellBathPair(seed)||hash(seed.sections[1])!==hash(reviewedBoseterSection()))return false;
+  let changed=false;
+  const spa=f.sections[0],bath=f.sections[1];
+  if(ownsSpaHours(spa,now)&&Date.parse(spa.sources.hours.checkedAt||"2026-01-01")<Date.parse(booking157At)&&
+     (!spa.sources.booking||spa.sources.booking.url===norefjellBookingItem&&Date.parse(spa.sources.booking.checkedAt)<Date.parse(booking157At))&&
+     !spa.hours.filter(isNorefjellSlot157).some(g=>Date.parse(g.source.checkedAt)>=Date.parse(booking157At))){
+    const source={url:mainUrl,checkedAt:booking157At};
+    spa.hours=[...norefjellSpaProgrammes(source),...reviewedNorefjellSlots157()];
+    spa.sources={...spa.sources,hours:source,hoursSupplement:{url:spaUrl,checkedAt:booking157At},booking:{url:norefjellBookingItem,checkedAt:booking157At}};
+    changed=true;
+  }
+  if(ownsBath(bath,now)&&Date.parse(bath.sources.hours.checkedAt)<Date.parse(booking157At)){
+    for(const source of [bath.hours[0].source,bath.sources.hours,bath.sources.hoursSupplement])source.checkedAt=booking157At;
+    changed=true;
+  }
+  return changed;
 }

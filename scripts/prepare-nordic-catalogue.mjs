@@ -15,7 +15,7 @@ import {retireSolabadetTariff145} from "./norwegian-solabadet-panels129.mjs";
 import {recordNordicTicket, retireExpiredNorwegianYearTickets, retirePublishedBomloPriceNote, retirePublishedRakkestadPriceNote, retirePublishedSaudaPriceNote, retirePublishedKongsbergPriceNote} from "./nordic-reviewed-tickets.mjs";
 import { reviewedVantaaCurrentCalendar, applyVantaaCurrentDetails } from "./fi-vantaa-current-calendar.mjs";
 import { reviewedEspooCurrentCalendar } from "./fi-espoo-current-calendar.mjs";
-import { refreshNorefjellBoseter, refreshNorefjellSpa } from "./norwegian-norefjell-boseter.mjs";
+import { refreshNorefjellBoseter, refreshNorefjellSpa, applyNorefjellBooking157Receipt } from "./norwegian-norefjell-boseter.mjs";
 import { parseKaringsundSeason } from "./aland-karingsund-season.mjs";
 import { applyReviewedFinnishTicketDocuments } from "./fi-ticket-documents.mjs";
 import { retireMisidentifiedPanoramaPhotos } from "./fi-panorama-photos134.mjs";
@@ -1472,7 +1472,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     candidate, reviewedSeed, checkedAt, plan, canStartSource, sharedDownload, report,
   })) candidate.generatedAt = checkedAt;
   if (await refreshNorefjellBoseter({ candidate, reviewedSeed, checkedAt, plan, canStartSource, sharedDownload, report })) candidate.generatedAt = checkedAt;
-  if (await refreshNorefjellSpa({ candidate, reviewedSeed, checkedAt, plan, canStartSource, sharedDownload, report })) candidate.generatedAt = checkedAt;
+  if (await refreshNorefjellSpa({ candidate, reviewedSeed, checkedAt, plan, canStartSource, sharedDownload, report, fetchImpl })) candidate.generatedAt = checkedAt;
   if (await refreshNordicSwimOrganisers({ candidate, reviewedSeed, checkedAt, plan, canStartSource, sharedDownload,
     ordinaryDownload: download === sourceHtml, fetchImpl, report })) {
     candidate.generatedAt = checkedAt;
@@ -1527,6 +1527,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   })) candidate.generatedAt = checkedAt;
   if (applyDecemberReview(candidate, reviewedSeed, checkedAt)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyDaySpa157Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
+  if (reviewedSeed && applyNorefjellBooking157Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedGrimseyProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedOrimattilaProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyPeurunkaHolidayProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
