@@ -3758,6 +3758,21 @@ const reviewedVisitorFacts = [
     code: "290", environment: "indoor", address: "Kuntokatu 1, 88900 KUHMO",
     website: "https://api.lipas.fi/v1/sports-places/505862",
     entries: [
+      // Exact current designated city gym directory enumerates the distinct
+      // sports-centre gym at Martinpolku 4 and Kalevala at Väinämöinen 4.
+      // Public pool at Kuntokatu 1 is the existing 1983 hall, not a future
+      // project. Native current pool 2027-01-02T06:29:39.384Z SHA
+      // be197e51a46b9c6c4a5765964a12730854e141feffbb6fed4b2ce9baf2428c64;
+      // city explicitly locates gym in separate red building beside tennis
+      // courts https://www.kuhmo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/urheilukeskus/
+      // native 06:29:39.221Z SHAfc816350e2ba8ca6e162de6ce5c351d5282456475afc2d20c016f9f9d41ec1e9.
+      // Independent technical current-existing 1982–83 hall physical inventory
+      // pp3–4 https://www.kuhmo.fi/wp-content/uploads/Sijainti-Uimahallirakentaminen-Kuhmo-julkinen-12-2021.pdf
+      // native 06:29:48.761Z SHA69efc1901fb7049fe73ada0cd88294d50485b046ee4ade1b2fe62e3c2f840556;
+      // lobby/cash-monitor, WCs/staff, changing/shower/sauna, 2 basins, basement
+      // technical/workshop only; separate sport-centre building. No future
+      // replacement project, outdoor exercise, or gym inclusion/price inference.
+      {url:"https://visitkuhmo.fi/nae-ja-koe/aktiviteetit/liikuntapaikat/kaupungin-kuntosalit/",sectionId:"fi-kuhmon-uimahalli",checkedAt:"2027-01-02T06:29:39.467Z",digest:"cdd1800745e1220f43046a8fbe9ee8aa0305abd4dbf629b0b98dd1d3c059fa8f",scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{gym:false},amenityNotes:{gym:"Kuhmon nykyisessä vuonna 1983 valmistuneessa uimahallirakennuksessa (Kuntokatu 1) ei ole omaa omatoimikuntosalia. Urheilukeskuksen erillinen kuntosali on Martinpolku 4:ssä punaisessa rakennuksessa tenniskenttien vieressä. Kalevalan kuntosali ja urheilukeskuksen ulkoliikuntalaitteet ovat erillisiä palveluja. Uimahallista voi hankkia erillisen kuntosalin avaimen."}},
       // Current exact owner explicitly counts two pools: 25m swimming and 10x5m teaching.
       // LIPAS505862 (2024-09-11) still lists exactly two and 300m² = 250+50.
       // No separate warm whirlpool; this does not assert absence of integral massage jets.
