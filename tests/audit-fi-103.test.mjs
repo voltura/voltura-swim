@@ -225,6 +225,14 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
     const links = structuredClone(section.visit.links);
     const notes = [...section.visit.notes];
     let reviewId=section.id;
+    if(["fi-teuvan-uimahalli","fi-padasjoen-uimahalli-jokihelmi","fi-mynamaen-uimahalli"].includes(section.id)){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      const old=modes.find(r=>r.website.startsWith("https://api.lipas.fi/")),owner=modes.find(r=>!r.website.startsWith("https://api.lipas.fi/"));
+      assert.deepEqual(old.entries.find(e=>e.scoped151Source),owner.entries.find(e=>e.scoped151Source));
+      assert.deepEqual(owner.entries.find(e=>e.scoped151Source).amenities,{accessible:true});
+      reviewId+=review.website===old.website?":lipas":":owner";
+    }
     if(section.id==="fi-lainesauna"){
       const current=review.entries.some(e=>e.scoped151Source);
       assert.equal(review.address,current?"Nissiläntie 21, 90650 Oulu":"Nissilänsilta 21, Oulu");

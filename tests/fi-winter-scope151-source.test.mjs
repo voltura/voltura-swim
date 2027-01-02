@@ -12,7 +12,7 @@ for(const id of ids){
   const f=structuredClone(catalogue.facilities.find(f=>f.id===id)),s=f.sections[0],cat={...catalogue,facilities:[f]};
   // Frozen current catalogue corrects Falkinkoski address from the old static 550 to the municipal Valpperintie 561.
   if(id==="fi-falkinkosken-sauna-nousiainen")s.address="Valpperintie 561, Nousiainen";
-  const entries=fi151SourceReviews.filter(r=>r.section===id).flatMap(r=>r.entries);
+  const entries=fi151SourceReviews.filter(r=>r.section===id).flatMap(r=>r.entries).filter((e,i,a)=>a.findIndex(v=>v.digest===e.digest&&v.sectionId===e.sectionId)===i);
   const fields=Object.assign({},...entries.map(e=>e.amenities)),keys=Object.keys(fields);
   applyFinnishVisitorFacts(cat,"2027-01-02T09:44:00.000Z");
   const before=structuredClone(s),q=(await collectionHealth(cat,new Date(at))).queue;for(const k of keys)assert.ok(q.some(v=>v.section===id&&v.field===k),k);
