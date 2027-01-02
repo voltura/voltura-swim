@@ -614,7 +614,31 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
           assert.deepEqual(section.amenities.divingTower,{available:null});
           continue;
         }
-        if(key==="divingTower"&&(expected.spaPhysical121Extra===true||expected.spaPhysical121==="xoTower")){
+        if(section.id==="fi-sinetan-saunahuone-rovaniemi"&&expected.scoped123Amenity===true&&["gym","hotTub"].includes(key)){
+          // The historical seed deliberately clears the pool inventory.
+          // The exact independently reviewed geometry is installed by
+          // the first pass, then the narrow amenity review can apply.
+          assert.deepEqual(section.pools,[{name:"Kylmäallas (lämpötila vaihtelee sään mukaan)",kind:"leisure",depth:[1.5,1.5],temperature:[4,10],temperatureSource:{url:expected.url,checkedAt:"2026-12-30T04:25:57.997Z"}}]);
+          assert.equal(expected.negativeProofThrough,"2027-06-30");
+          if(section.amenities[key].available===null){
+            assert.equal(review.address,null);
+            assert.equal(section.address,undefined);
+            assert.equal(fi.facilities.find(f=>f.id===section.id).sections[0].address,"Jaarasenharjuntie 5, 97220 Sinettä");
+            // The first pass retains unknowns on the historical addressless
+            // variant. Run the exact current address once it is restored.
+            section.address="Jaarasenharjuntie 5, 97220 Sinettä";
+            const old=structuredClone(section);
+            assert.equal(applyDecemberReview(catalogue,fi,now),true);
+            // The already-recorded self-service-kiosk correction also
+            // requires the restored address; verify it separately.
+            assert.deepEqual(old.amenities.cafe,{available:true,source:{url:expected.url,checkedAt:"2026-12-12T17:25:00.000Z"}});
+            assert.deepEqual(section.amenities.cafe,{available:null,note:"Itsepalvelukioskissa on jääkaapissa kivennäisvesiä. Saunavuoron yhteydessä voi itse keittää kahvia tai teetä; erillistä kahvilapalvelua ei ole nykyisissä omistajan palvelukuvauksissa vahvistettu."});
+            assert.deepEqual({...section,amenities:{...section.amenities,gym:old.amenities.gym,hotTub:old.amenities.hotTub,cafe:old.amenities.cafe}},old);
+          }
+          assert.deepEqual(section.amenities[key],{available:false,source:{url:expected.url,checkedAt:expected.checkedAt},validTo:"2027-06-30",note:expected.amenityNotes[key],guidance:expected.amenityNotes[key]});
+          continue;
+        }
+        if(key==="divingTower"&&(expected.spaPhysical121Extra===true||expected.spaPhysical121==="xoTower"||expected.spaPhysical121==="regattaTower")){
           assert.equal(section.amenities[key].available,false,section.id);
           assert.deepEqual(section.amenities[key],{available:false,source:{url:expected.url,checkedAt:expected.checkedAt},validTo:"2027-06-30",note:expected.amenityNotes[key]},section.id);
           continue;
