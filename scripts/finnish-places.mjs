@@ -334,3 +334,49 @@ export function applyFinnishPlace(facility, section, entry, checkedAt) {
   }
   return changed;
 }
+
+// Saunatemppeli relocated its yurt from Rauhaniemi to Kaupinoja in 2026.
+// Current operator https://www.saunatemppeli.fi/ (native 2027-01-02T11:41:55.448Z,
+// SHA256 da72c51a25a56461ce48a7ddccb0e6754fb93071624448475baa5fe77b814e4f)
+// explicitly names the new address and shared cashier. Host association
+// https://talviuimarit.fi/jurttasauna/ (11:41:55.596Z,
+// SHA256 ed3dc6bff9d88020f176d5b3022cc44b9b50f625ca675a1e259658274a4c17c2)
+// independently confirms Saunatemppeli operates the yurt and visitors enter
+// via Kaupinoja. Tampere public service address matches (11:41:55.545Z,
+// SHA256 8f864ba0e3a4e27507e84bdcf61addba2082bd1174757ab9de91a1734eff1ba2).
+// Use existing reviewed seed's common visitor entrance, not a purported
+// measurement of the separate yurt footprint; Mapcarta host W104405028
+// independently reports 61.51525,23.80443. No change to existing pool facts,
+// access model, prices, programme or separately sourced host amenities.
+const temppeliId="fi-saunatemppeli-tampere";
+const temppeliUrl="https://www.saunatemppeli.fi/";
+const temppeliOld=[61.51546,23.78524];
+const temppeliNew=[61.51525,23.80443];
+const temppeliAddress="Kaupinpuistonkatu 1A, 33500 Tampere";
+const temppeliProof={url:temppeliUrl,checkedAt:"2027-01-02T11:41:55.448Z"};
+function temppeliIdentity(section,point,address){
+  return section?.id===temppeliId&&section.name==="Saunatemppeli"&&section.website===temppeliUrl&&
+    section.environment==="indoor"&&!section.reservationOnly&&(section.address??null)===address&&
+    section.location?.length===2&&point.every((x,i)=>section.location[i]===x)&&section.pools?.length===0;
+}
+function temppeliOwner(facility,section){
+  return facility?.id===temppeliId&&facility.name==="Saunatemppeli"&&facility.municipalityCode==="837"&&
+    facility.sections?.length===1&&facility.sections[0]===section;
+}
+export function correctedSaunatemppeliSection(section){
+  return temppeliIdentity(section,temppeliNew,temppeliAddress)&&
+    (section.sources?.location?.url===temppeliProof.url&&section.sources.location.checkedAt===temppeliProof.checkedAt||
+      !section.sources?.location&&section.sources?.facts?.url==="https://talviuimarit.fi/jurttasauna/"&&
+      section.sources.facts.checkedAt==="2026-12-12T01:33:11.000Z");
+}
+export function applySaunatemppeliLocation(facility,section,entry,checkedAt){
+  const seed=entry?.section,owner=entry?.facility;
+  if(!(Date.parse(checkedAt)>=Date.parse(temppeliProof.checkedAt))||
+      !temppeliOwner(facility,section)||!temppeliOwner(owner,seed)||owner.operator!=="Saunatemppeli"||
+      !correctedSaunatemppeliSection(seed)||!temppeliIdentity(section,temppeliOld,null)||
+      (facility.operator??"")!==""||section.sources?.location||section.sources?.facts?.url!==temppeliUrl||
+      section.sources.facts.checkedAt!=="2026-12-07T17:43:22.149Z")return false;
+  section.location=[...temppeliNew];section.address=temppeliAddress;
+  section.sources.location={...temppeliProof};facility.operator=owner.operator;
+  return true;
+}

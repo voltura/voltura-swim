@@ -8,7 +8,7 @@ import { allowMariebadAmenityReview } from "./mariebad.mjs";
 import { isSupersededNordicTicket } from "./nordic-reviewed-tickets.mjs";
 import { applyNordicVisitorReview } from "./nordic-reviewed-visitor-facts.mjs";
 import {skipSelarlaugSchoolSeedClass} from "./iceland-scoped-corrections116.mjs";
-import { applyFinnishPlace } from "./finnish-places.mjs";
+import { applyFinnishPlace, applySaunatemppeliLocation } from "./finnish-places.mjs";
 import { applyNordicContactReview } from "./nordic-reviewed-contacts.mjs";
 import { fenceKildeskovVisitorReview } from "./kildeskovshallen-visitor-facts.mjs";
 import { createHash } from "node:crypto";
@@ -280,6 +280,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       section.website===oldHiltonUrl&&Date.parse(checkedAt)>=Date.parse(hiltonTransitionAt))continue;
     if (candidate.market === "dk" && facility.id === aarsId && !isAarsSuccessor(facility)) continue;
     const reviewedEntry = sections.get(section.id);
+    if (candidate.market === "fi" && seed.market === "fi" &&
+      applySaunatemppeliLocation(facility, section, reviewedEntry, checkedAt)) changed = true;
     if (candidate.market === seed.market && migrateNordicSite(candidate.market, facility, section, reviewedEntry, checkedAt)) changed = true;
     const reviewed = fenceKildeskovVisitorReview(candidate.market, facility, section, reviewedEntry?.section, checkedAt);
     if (candidate.market === "fi" && seed.market === "fi" &&

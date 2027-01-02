@@ -1,3 +1,4 @@
+import {correctedSaunatemppeliSection} from "./finnish-places.mjs";
 import {vammalaSpring153Ticket} from "./fi-vammala-spring153-ticket.mjs";
 import {winterCurrentTickets} from "./fi-zoolandia-santtio-current-tickets.mjs";
 import {stallorenCurrentTicket} from "./fi-stalloren-current-tickets.mjs";
@@ -119,7 +120,8 @@ function matchesSection(item, section, checkedAt) {
   // guard; the collector never changes the section's access classification.
   const reservationOnly = ticketProofAt(item, checkedAt).reservationOnly ?? item.reservationOnly;
   return section?.id === item.section && section.website === item.website && section.environment === item.environment &&
-    section.name === item.name && (section.address ?? null) === item.address &&
+    section.name === item.name && ((section.address ?? null) === item.address ||
+      item.section==="fi-saunatemppeli-tampere"&&item.address===null&&correctedSaunatemppeliSection(section)) &&
     Boolean(section.reservationOnly) === Boolean(reservationOnly) &&
     (!item.matchesExactSection || item.matchesExactSection(section));
 }
@@ -130,7 +132,7 @@ export function finnishTicketPages(market, facility, checkedAt, planning = false
   for (const item of venues.get(facility.id) ?? []) {
     const section = facility.sections.find(s => s.id === item.section);
     if (facility.municipalityCode !== item.code || !matchesSection(item, section, checkedAt) || !current(item, checkedAt) ||
-        (item.owner && (facility.name !== item.owner || (facility.operator ?? null) !== item.operator)) ||
+        (item.owner && (facility.name !== item.owner || ((facility.operator ?? null) !== item.operator && !(item.section==="fi-saunatemppeli-tampere"&&item.operator===""&&facility.operator==="Saunatemppeli"&&correctedSaunatemppeliSection(section))))) ||
         (!planning && reviewSlot(checkedAt) % 24 !== slots.get(item.url))) continue;
     result.push({ sectionId: section.id, url: item.url, keys: ["admission"], item });
   }

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { finnishPlaces } from "./finnish-places.mjs";
+import { finnishPlaces, correctedSaunatemppeliSection } from "./finnish-places.mjs";
 import {matchesFi154Source} from "./fi-winter-scope154-source.mjs";
 import {matchesFi153Source} from "./fi-winter-scope153-source.mjs";
 import {matchesFi152Source} from "./fi-winter-scope152-source.mjs";
@@ -947,7 +947,8 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       ["fi-sauna-hermanni-helsinki","https://www.saunahermanni.fi/","Hämeentie 63, 00550 Helsinki","indoor",false,"https://tpr.hel.fi/TPRalusta/en/notification/info/920/","ae24f8257ee55b3830a91856893a120d544cea2fd8aa915d08112ebc30bcc7ba","2027-06-30",["gym","hotTub"]],
       ["fi-sompasauna","https://sompasauna.fi/home.html","Kansanpuistonpolku 5, 00570 Helsinki","indoor",false,"https://paatokset.hel.fi/fi/asia/hel-2026-019877","f9d243b05347d0ee51e2c52e80655713b39fed16931cc72bfc51f1f20cc35dde","2027-06-30",["gym","hotTub"]],
     ].some(([id,website,address,environment,reservationOnly,url,digest,reviewBy,keys])=>
-      section.id===id&&section.website===website&&(section.address??null)===address&&section.environment===environment&&
+      section.id===id&&section.website===website&&((section.address??null)===address||
+        id==="fi-saunatemppeli-tampere"&&address===null&&correctedSaunatemppeliSection(section))&&section.environment===environment&&
       Boolean(section.reservationOnly)===reservationOnly&&entry.sectionId===id&&entry.url===url&&entry.digest===digest&&
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===0);
     if(entry.scoped108Amenity&&!scoped108Amenity)continue;
