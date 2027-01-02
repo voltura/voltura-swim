@@ -1,3 +1,4 @@
+import {haggardsPhotoArticle155,haggardsPoolReviews155,readHaggardsPool155} from "./swedish-haggards-pool-photo155.mjs";
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
@@ -573,7 +574,7 @@ export function verifiedSonjasRelaxBytes154(bytes){
  throw Error("Changed Sonjas pool photograph");
  return digest;
 }
-const photoReviews=[sonjasRelaxReview154,...arildPoolReviews153,...solvikenPhotoReviews,...grodisPhotoReviews,helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews,rorholmsRelaxReview,ansiaRelaxReview,...ramselePhotoReviews];
+const photoReviews=[...haggardsPoolReviews155,sonjasRelaxReview154,...arildPoolReviews153,...solvikenPhotoReviews,...grodisPhotoReviews,helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews,rorholmsRelaxReview,ansiaRelaxReview,...ramselePhotoReviews];
 const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
  const review=photoReviews.find(r=>r.url===url);
  if(!review||article?.digest!==review.digest||typeof article.text!=="string")throw Error("Unverified Swedish photo review");
@@ -581,5 +582,5 @@ const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
 },"swedishAmenities");
 export const swedishPhotoAmenityPages=amenities.pages;
 export function refreshSwedishPhotoAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
- return amenities.refreshSweden(facilities,previousSections,url=>url===sonjasRelaxArticle154?readSonjasRelax154(url,fetchOfficial):url===arildPoolArticle153?readArildPhoto153(url,fetchOfficial):url===solvikenPhotoArticle?readSolvikenPhoto(url,fetchOfficial):url===grodisPhotoArticle?readGrodisPhoto(url,fetchOfficial):url===ramselePhotoArticle?readRamselePhoto(url,fetchOfficial):url===ansiaRelaxArticle?readAnsiaRelax(url,fetchOfficial):url===rorholmsRelaxArticle?readRorholmsRelax(url,fetchOfficial):url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
+ return amenities.refreshSweden(facilities,previousSections,url=>url===haggardsPhotoArticle155?readHaggardsPool155(url,fetchOfficial):url===sonjasRelaxArticle154?readSonjasRelax154(url,fetchOfficial):url===arildPoolArticle153?readArildPhoto153(url,fetchOfficial):url===solvikenPhotoArticle?readSolvikenPhoto(url,fetchOfficial):url===grodisPhotoArticle?readGrodisPhoto(url,fetchOfficial):url===ramselePhotoArticle?readRamselePhoto(url,fetchOfficial):url===ansiaRelaxArticle?readAnsiaRelax(url,fetchOfficial):url===rorholmsRelaxArticle?readRorholmsRelax(url,fetchOfficial):url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
 }
