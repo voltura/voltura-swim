@@ -376,7 +376,9 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         reviewId+=":historical";
       } else {
         assert.equal(review.address,"Hernesaarenranta 4, 00150 Helsinki");
-        assert.equal(review.entries.length,1);
+        assert.equal(review.entries.length,2);
+        assert.deepEqual(review.entries[1].amenities,{hotTub:false,divingTower:false});
+        assert.equal(review.entries[1].checkedAt,"2027-01-02T10:56:28.086Z");
         assert.deepEqual(review.entries[0].amenities,{gym:false});
         assert.equal(review.entries[0].checkedAt,"2027-01-01T15:55:29.289Z");
         reviewId+=":current";
@@ -934,6 +936,14 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.equal(later.negativeProofThrough,"2027-06-30");
       dest.amenities.gym={available:false,source:{url:later.url,checkedAt:later.checkedAt},validTo:"2027-06-30",
         note:later.amenityNotes.gym,guidance:later.amenityNotes.gym};
+      applyDecemberReview(catalogue,fi,"2027-01-02T10:56:28.085Z");
+      assert.deepEqual(catalogue,expected,section.id);
+      const newer=finnishVisitorReviews.find(r=>r.section===section.id&&r.address==="Hernesaarenranta 4, 00150 Helsinki").entries.find(e=>e.scoped153Source);
+      assert.deepEqual(newer.amenities,{hotTub:false,divingTower:false});
+      for(const field of ["hotTub","divingTower"]){
+        assert.equal(dest.amenities[field].available,null);
+        dest.amenities[field]={available:false,source:{url:newer.url,checkedAt:newer.checkedAt},validTo:"2027-06-30",note:newer.amenityNotes[field],guidance:newer.amenityNotes[field]};
+      }
       applyDecemberReview(catalogue,fi,"2027-01-02T18:00:00Z");
       assert.deepEqual(catalogue,expected,section.id);
     }
