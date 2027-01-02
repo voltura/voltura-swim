@@ -174,7 +174,8 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
   // independent historical date-boundary tests into the future.
   const ids = new Set();
   for (const review of finnishVisitorReviews) {
-    const now = new Date(Math.max(Date.parse("2026-12-31T23:59:59.999Z"), ...review.entries.map(entry => Date.parse(entry.checkedAt) + 1))).toISOString();
+    const reviewedAt = new Date(Math.max(Date.parse("2026-12-31T23:59:59.999Z"), ...review.entries.map(entry => Date.parse(entry.checkedAt) + 1))).toISOString();
+    const now = review.section === "fi-lenkkisauna-asikkala" ? "2027-01-11T12:00:00.000Z" : reviewedAt;
     const { facility, section, catalogue } = snapshot(review);
     // A site may have two independently reviewed sections. Hold the
     // sibling's own review here to verify this section cannot change it.
@@ -414,6 +415,20 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       // Exercise the precise current ordinary identity in the generic
       // positive test as well as dedicated scope/expiry/actual tests.
       delete section.reservationOnly;
+    }
+    if(section.id==="fi-lenkkisauna-asikkala"){
+      // The exact published spring programme is not current on its Jan2
+      // proof date; the existing unknown must remain untouched until Jan11.
+      assert.equal(review.entries.length,1);
+      assert.equal(review.entries[0].courseValidFrom,"2027-01-11");
+      assert.equal(review.entries[0].positiveProofThrough,"2027-04-30");
+      assert.deepEqual(review.entries[0].amenities,{classes:true});
+      assert.equal(review.entries[0].url,"https://asikkala.fi/wp-content/uploads/2026/08/Terveysliikuntaryhmat-2026-2027.pdf");
+      for(const clock of [reviewedAt,"2027-01-10T12:00:00.000Z"]){
+        const prior=structuredClone(catalogue);
+        assert.equal(applyDecemberReview(catalogue,fi,clock),false);
+        assert.deepEqual(catalogue,prior);
+      }
     }
     assert.equal(applyDecemberReview(catalogue, fi, now), true, section.id);
     for (const entry of review.entries) {
