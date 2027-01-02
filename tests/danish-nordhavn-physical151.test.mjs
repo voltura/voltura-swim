@@ -1,0 +1,9 @@
+import test from "node:test";import assert from "node:assert/strict";
+import seed from "../public/pilots/dk/catalog.v1.json" with {type:"json"};
+import {applyNordhavnPhysical151 as apply,nordhavnPhysical151 as r} from "../scripts/danish-nordhavn-physical151.mjs";
+import {applyNordicVisitorReview} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+const time="2027-01-02T09:55:00Z",f=seed.facilities.find(f=>f.id===r.sectionId);
+function draft(){const v=structuredClone(f),s=v.sections[0];return {v,s,entry:{facility:f,section:f.sections[0]}};}
+test("complete Nordhavn sauna-daypass inventory distinguishes cold tubs and classes from warm spa and gym",()=>{const {v,s,entry}=draft(),before=structuredClone(s);assert.equal(apply("dk",v,s,entry,time),true);for(const field of ["gym","hotTub"]){assert.equal(s.amenities[field].available,false);before.amenities[field]=s.amenities[field];}assert.deepEqual(before,s);assert.equal(apply("dk",v,s,entry,time),false);});
+test("rejects foreign destination, new basin, conflicting physical evidence and expiry",()=>{for(const [mut,at,m] of [[(v,s)=>s.pools.push({kind:"leisure"}),time,"dk"],[(v,s)=>s.address="Other",time,"dk"],[(v,s)=>s.amenities.sauna.available=false,time,"dk"],[()=>{},"2027-01-02T09:30:00Z","dk"],[()=>{},"2027-07-01T00:00:00Z","dk"],[()=>{},time,"is"]]){const {v,s,entry}=draft();mut(v,s);const before=structuredClone(s);assert.equal(apply(m,v,s,entry,at),false);assert.deepEqual(before,s);}});
+test("preserves stronger live facts, classes and visitor review entrypoint",()=>{const {v,s,entry}=draft(),known={available:true,source:{url:r.url,checkedAt:time}};s.amenities.gym=known;s.amenities.classes=known;assert.equal(apply("dk",v,s,entry,time),true);assert.deepEqual(s.amenities.gym,known);assert.deepEqual(s.amenities.classes,known);const a=draft();applyNordicVisitorReview("dk",a.v,a.s,a.entry,time);assert.equal(a.s.amenities.gym.available,false);assert.equal(a.s.amenities.hotTub.available,false);});
