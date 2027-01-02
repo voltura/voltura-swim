@@ -342,7 +342,10 @@ const smokeSauna = "https://www.nakkilanverstas.fi/savusauna";
 export const nakkilaReview = {
   id: "fi-nakkilan-verstaan-avantosauna", code: "531", name: "Nakkilan Verstaan avantosauna", environment: "mixed",
   url: "https://www.nakkilanverstas.fi/tapahtumat", before: formerEvent, website: smokeSauna,
-  proof: "f99597dc171b6b10d403176ed7330fabe6f0e47a76fdb8689d3217b6b54f1855",
+  // January 2 exact native complete event-list edition: all nine dates,
+  // times, venue and booking controls remain identical, including the
+  // information-only Jan 7 18:00; unrelated concert package text changed.
+  proof: "d290da1e5b5b050f235132cbc4db5942370f97151ba298a03521d9272c863f1a",
   prior: "f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895",
   through: "2027-03-04",
   supplement: { url: smokeSauna, proof: "c53174d7a91f2c15d9cd814b39cd181d0c3edb5b736937bd3d8529938c853274" },
