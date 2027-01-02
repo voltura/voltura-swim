@@ -1743,8 +1743,8 @@ export const municipalFilters = [
   amenities:{ sauna:/YLEINEN SAUNA ON AVOINNA PERJANTAISIN KLO 15\.00-18\.00/u } }],
   ["fi-bodom-bar-sauna", { name:"Bodom Bar & Sauna", operator:"Bodom Bar & Sauna",
   code:"049", headings:[], url:"https://www.bodombar.com/",
-  amenities:{ sauna:/Bodom Bar & Sauna has three saunas/u,
-              cafe:/The bar has 15 beers on tap/u } }],
+  // A beer tap list proves a bar, not a cafe.
+  amenities:{ sauna:/Bodom Bar & Sauna has three saunas/u } }],
   // Tapioland/Otanmäki/Loiske Ähtäri verified raw official 2026-12-12 (worker-e r42).
 ["fi-tapioland", { name:"Tapioland", operator:"Tapion Tupa", code:"208", environment:"outdoor",
   h1:"Tapioland — vesipedon unelma",

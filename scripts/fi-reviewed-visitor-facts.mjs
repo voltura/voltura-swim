@@ -7871,6 +7871,12 @@ const reviewedVisitorFacts = [
       // 3edc777567a0320ee5027780c911e42da861a70c16aefaae59dadd827f875e02; https://www.cobhc.com/new-page SHA
       // 53aaf4bd4fa1495c5fc816ce370f44c18596920e56c3d77658a34a53b15ea4e2; https://ykkostyypit.fi/t/espoo-afterwork/ SHA
       // f57bcaa331cb91843db524d600abf45980b0c5a69e1d590d247417d3aec71da4
+      // Jan 2 native official band owner lists drinks and memorabilia at
+      // exact street address, current Visit Espoo confirms bar/beer/pizza.
+      // Legacy cafe regex was solely "The bar has 15 beers on tap".
+      // Direct old domain now serves an account suspended page; never infer closure.
+      {"url":"https://www.visitespoo.fi/en/visitor/see-do/activities/3-unique-sauna-experiences-espoo","sectionId":"fi-bodom-bar-sauna","checkedAt":"2027-01-02T02:43:20.115Z","digest":"bd9242078e33a9a4a9e579b0949f82c14b634d21307c3ba87d57592f1958b895","withdrawBodomBeerTapCafe":true},
+      {"url":"https://www.cobhc.com/new-page","sectionId":"fi-bodom-bar-sauna","checkedAt":"2027-01-02T02:43:19.667Z","digest":"53aaf4bd4fa1495c5fc816ce370f44c18596920e56c3d77658a34a53b15ea4e2","scopedNote":"Bodom Bar & Saunan vanha verkkosivu ei ollut käytettävissä 2.1.2027 tehdyn tarkistuksen aikana. Operaattorin virallinen yhtyesivu ohjaa ajankohtaisiin tietoihin Instagramissa (@bodombar)."},
       {"url":"https://www.visitespoo.fi/en/visitor/see-do/activities/3-unique-sauna-experiences-espoo","sectionId":"fi-bodom-bar-sauna","checkedAt":"2027-01-01T19:37:00.000Z","digest":"bd9242078e33a9a4a9e579b0949f82c14b634d21307c3ba87d57592f1958b895","scoped118Positive":true,"positiveProofThrough":"2027-06-30","amenities":{"relaxArea":true},"amenityNotes":{"relaxArea":"Bodom Bar & Saunan yleisten saunojen yhteydessä on suuri ulkoparveke/terassi, jossa saunojat voivat vilvoitella. Erillistä yksityistilaisuuksien Backstage-oleskelutilaa ei ole arvioitu tavalliseen saunakäyntiin kuuluvaksi."}},
     ]},
   {"section":"fi-veneskosken-avantosauna","name":"Veneskosken avantosauna","code":"743","address":"Kuortaneentie 905, 60640 Isokoski","website":"https://veneskoski.fi/avantosauna/","environment":"outdoor",entries:[
@@ -7930,6 +7936,10 @@ const reviewedVisitorFacts = [
     // National current exact listing as restaurant
     // https://www.visitfinland.com/en/product/7e6884fe-6c90-4dd0-b4d3-28260ad8d053/restaurant-mallassauna/
     // SHA 189423f81a3e1e72cfb1a8cccca5e9c2b17dacd1c9ef13961c0b615f9257bfba.
+    // Current operator-attributed Visit Oulu listing explicitly distinguishes
+    // summer free sauna visits and winter group prebooking. No published winter
+    // start/end dates or guaranteed appointment times.
+    {url:"https://visitoulu.fi/en/product/hailuodon-panimon-ravintola-mallassauna/",sectionId:"fi-mallassauna-oulu",checkedAt:"2027-01-02T02:43:20.615Z",digest:"fbfa32fe82bf4d219fbdb1b3057e993d5e275e474ec32fdd472b9776445ae66b",scopedNote:"Visit Oulun kohdekuvauksen mukaan pihasaunat ovat kesällä vapaasti käytettävissä ravintolan aukioloaikoina klo 21.30 asti. Talvikaudella saunat ovat vain ryhmien ennakkovarauksille puhelimitse tai sähköpostitse. Talvikauden tarkkoja päivämääriä ja vapaita vuoroja ei ole vahvistettu."},
     {url:"https://mallassauna.fi/",sectionId:"fi-mallassauna-oulu",checkedAt:"2027-01-01T20:33:00.000Z",digest:"afde8928e2f30f320ccb53de1de193a247f58e0df4446ec1c9006acec7d7ee59",withdrawLegacyFoodSaleCafe:true},
   ]},
   {"section":"fi-kempeleen-uimahalli-zimmari","name":"Kempeleen uimahalli Zimmari","code":"244","address":"Lehmikentäntie 2, 90450 KEMPELE","website":"https://api.lipas.fi/v1/sports-places/506028","environment":"indoor",entries:[

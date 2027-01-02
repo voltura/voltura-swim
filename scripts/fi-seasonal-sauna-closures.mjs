@@ -75,7 +75,7 @@ const specs=[
 function closure(spec) {return {from:spec.from,to:spec.to,text:spec.text,url:spec.supplement?.url??spec.url};}
 function programme(spec,source) {return {hours:[{...hoursEntry(spec.label??"Yleinen saunavuoro","swim",Array.from({length:7},()=>[]),spec.from,spec.to,source),...(spec.facilityOnly&&{facilityOnly:true})}],exceptions:spec.exceptions??[],...(spec.supplement&&{hoursSupplement:{url:spec.supplement.url,checkedAt:source.checkedAt}})};}
 export const seasonalSaunaClosurePools=specs.map(spec=>({
-  id:spec.id,url:spec.url,through:spec.to,...(spec.supplement&&{extraUrl:spec.supplement.url}),
+  id:spec.id,url:spec.url,through:spec.to,finiteSeasonClosure:true,...(spec.supplement&&{extraUrl:spec.supplement.url}),
   ...(spec.supplement?.pdf&&{extra:({fetchImpl})=>fetchSwimProgramme(spec.supplement.url,fetchImpl)}),
   matches(f,s) {
     return f.id===spec.id && f.name===spec.name && (f.operator??"")===spec.operator && f.municipalityCode===spec.code &&

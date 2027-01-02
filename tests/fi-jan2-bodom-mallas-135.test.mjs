@@ -1,0 +1,35 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import catalogue from "../public/pilots/fi/catalog.v1.json" with {type:"json"};
+import {nordicRoute} from "../scripts/nordic-routes.mjs";
+import {applyFinnishVisitorFacts} from "../scripts/fi-visitor-facts.mjs";
+import {finnishPoolFilterSource} from "../scripts/finnish-pool-filters.mjs";
+import {isCatalogue} from "../src/catalogue-schema.mjs";
+const now="2027-01-02T03:00:00Z";
+const fixture=id=>({...catalogue,facilities:[structuredClone(catalogue.facilities.find(f=>f.id===id))]});
+test("Bodom source-owned 15 beer tap match is not cafe; preserve independent facts and provide current operator link",()=>{
+ const c=fixture("fi-bodom-bar-sauna"),f=c.facilities[0],s=f.sections[0];
+ s.amenities.cafe={available:true,source:{url:s.website,checkedAt:"2026-12-12T08:17:18.983Z"}};
+ applyFinnishVisitorFacts(c,"2027-01-02T01:00:00Z");
+ const before=structuredClone(s);
+ assert.equal(s.amenities.cafe.available,true);
+ applyFinnishVisitorFacts(c,now);assert.ok(isCatalogue(c));
+ assert.equal(s.amenities.cafe.available,null);assert.match(s.amenities.cafe.note,/baari/);
+ assert.deepEqual({...s.amenities,cafe:before.amenities.cafe},before.amenities);
+ assert.deepEqual(s.hours,before.hours);assert.deepEqual(s.admission,before.admission);assert.deepEqual(s.pools,before.pools);
+ assert.ok(s.visit.links.some(l=>l.url==="https://www.cobhc.com/new-page"));assert.ok(s.visit.notes.some(n=>n.includes("@bodombar")));
+ const source=finnishPoolFilterSource("fi",f,s);assert.ok(source);assert.ok(!Object.hasOwn(source.amenities,"cafe"));
+ const independent={available:true,source:{url:"https://example.com/cafe",checkedAt:"2027-01-01T10:00:00.000Z"}};
+ s.amenities.cafe=independent;applyFinnishVisitorFacts(c,now);assert.deepEqual(s.amenities.cafe,independent);
+});
+test("Mallassauna expired closure edition is not scheduled again, but stored hours and current scoped booking guidance remain independent",()=>{
+ const c=fixture("fi-mallassauna-oulu"),f=c.facilities[0],s=f.sections[0];
+ const before=nordicRoute("fi",f,new Date("2027-01-01T21:59:59Z"),false);assert.equal(before.finnish.through,"2027-01-01");
+ const after=nordicRoute("fi",f,new Date("2027-01-01T22:00:00Z"),false);
+ assert.ok(!after.finnish||after.finnish.through!=="2027-01-01");
+ const hours=structuredClone(s.hours),admission=structuredClone(s.admission);
+ applyFinnishVisitorFacts(c,now);assert.ok(isCatalogue(c));
+ assert.deepEqual(s.hours,hours);assert.deepEqual(s.admission,admission);
+ assert.ok(s.visit.notes.some(n=>n.includes("vain ryhmien ennakkovarauksille")));
+ assert.ok(s.visit.links.some(l=>l.url==="https://visitoulu.fi/en/product/hailuodon-panimon-ravintola-mallassauna/"));
+});

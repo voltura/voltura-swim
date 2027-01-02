@@ -1527,6 +1527,20 @@ export function applyFinnishVisitorFacts(catalogue, checkedAt) {
         section.amenities.cafe={available:null,note:foodSaleScope[7]};
         changed=true;
       }
+      // Withdraw only the exact old Bodom beer-tap regex receipt. Current
+      // official visitor and owner descriptions corroborate drinks and food,
+      // not a dedicated cafe. Do not remove independent or newer cafe facts.
+      if(entry.withdrawBodomBeerTapCafe===true&&facility.id==="fi-bodom-bar-sauna"&&
+          facility.name==="Bodom Bar & Sauna"&&facility.operator===facility.name&&facility.municipalityCode==="049"&&
+          facility.sections.length===1&&section.id===facility.id&&section.name===facility.name&&
+          section.website==="https://www.bodombar.com/"&&section.address==="Merituulentie 35, 02200 Espoo"&&
+          section.environment==="indoor"&&!section.reservationOnly&&section.pools?.length===0&&
+          entry.url==="https://www.visitespoo.fi/en/visitor/see-do/activities/3-unique-sauna-experiences-espoo"&&
+          entry.digest==="bd9242078e33a9a4a9e579b0949f82c14b634d21307c3ba87d57592f1958b895"&&
+          isDeepStrictEqual(section.amenities.cafe,{available:true,source:{url:section.website,checkedAt:"2026-12-12T08:17:18.983Z"}})){
+        section.amenities.cafe={available:null,note:"Bodom Bar & Saunassa on baari, juomia ja pizzaa. Erillistä kahvilapalvelua ei ole vahvistettu."};
+        changed=true;
+      }
       if (recordFinnishVisitorFacts(section, entry, checkedAt)) changed = true;
     }
   }
