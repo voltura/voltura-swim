@@ -2731,3 +2731,33 @@ finnishTicketDocumentReviews.push({
     terms:["Uintiaika peseytymisineen ja pukeutumisineen 2 h; ylimenevästä ajasta peritään uusi uintimaksu."],
   },
 });
+
+// Current standing municipal tariff: adopted effective from 1.1.2026
+// without an end date, still explicitly linked by the city on 2 Jan 2027.
+// Exact PDF p.7 names Otanmäen outdoor pool and the separate adjacent hall;
+// SHA is taken before PDF text extraction. Native listing 05:47:35.009Z
+// SHA067b1f75e14b82aacfc397ab09e828c72d305bef48295201ad47a02be18b2845;
+// exact PDF 05:45:37.149Z. Current named venue page independently
+// corroborates admissions and 0–3-year-old free entry (native venue identity
+// 05:26:48.498Z SHA7fb021a1a6d883a5acc7bce3a8ba4ac4899fd83ae615f0ae73f640cbc6764f2c).
+// This is the currently published standing tariff, not a 2027 season
+// opening, final summer price guarantee or adjacent hall/gym tariff.
+finnishTicketDocumentReviews.push({
+  section:"fi-otanmaen-maauimala",market:"fi",code:"205",name:"Otanmäen maauimala",
+  website:"https://kajaani.fi/kulttuuri-ja-liikunta/liikunta/ulkoliikuntapaikat/otanmaen-maauimala/",
+  address:"Rullaajantie 4, 88200 OTANMÄKI",environment:"outdoor",
+  checkedAt:"2027-01-02T05:45:37.149Z",verifiedAt:"2027-01-02T05:47:35.009Z",through:"2027-03-31",
+  url:"https://kajaani.fi/tiedostot/liikunnan-maksut-ja-taksat-1-1-2026-alkaen/?1774360737",
+  listing:"https://kajaani.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikkojen-varaukset/",
+  type:"application/pdf",sha256:"98faf4f762b5d09d5dd907055599f5046430789034fd39b15864bd12471b6a8c",
+  digest:"0d97f61d07ecb878230305b49db9c89ab0ff8a531b2c96a2e0cc83c2eae250e7",
+  evidence:["Liikunnan maksut ja taksat 1.1.2026 alkaen SwimTicketDocumentLink"],
+  formerUrl:"https://kajaani.fi/kulttuuri-ja-liikunta/liikunta/ulkoliikuntapaikat/otanmaen-maauimala/",
+  formerDigest:"8b6ff71ef85ad8cc54c7a174ef34fdfd48265f6934fc9b5bacbfd82594635b90",
+  offer:{title:"Maauimalan julkaistu yleinen hinnasto",
+    prices:["Aikuiset 5,40 €","Alennettu 4,70 €","Lapset 4–7 vuotta 3,40 €","Alle 4-vuotiaat maksutta","Sarjalippu 10 kpl: aikuiset 46,60 €, alennusryhmät 39,70 €"],
+    terms:["Kaupungin voimassa olevaksi linkittämä taksa 1.1.2026 alkaen. Kesän 2027 toiminta-ajasta tai lopullisesta hinnasta ei ole vielä vahvistusta; tarkista ennen käyntiä.",
+      "Aleryhmät taksassa: opiskelijat, eläkeläiset, varusmiehet, työttömät ja 7–17-vuotiaat. Ikäryhmät menevät 7-vuotiaan osalta päällekkäin; varmista lapsen maksu kassalta.",
+      "Kaupungin erillinen maauimalasivu ilmoittaa 0–3-vuotiaiden maksuttomuuden.",
+      "Liiku Kajaanissa -ranneke käy myös maauimalan yleisövuoroilla."]},
+});

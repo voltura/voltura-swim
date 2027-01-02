@@ -15,7 +15,9 @@ const slotsPerHalfDay=24;
 // The approved Imatra 2027 PDF hashes to full slot 21; pin to spare 2.
 // The revised Finnish Oulu document replaces the English URL in its existing slot 20.
 // The new Haapavesi annual PDF supersedes its expired 2026 edition in slot 11.
-const newDocumentSlots = new Map([["UPxfr2yfaT8LZ34c",2],["ADE7qZyDmnyhu6pU",4],["QEyRMkXxSLCPV-hE",13],["Or2614_ivBlO8WEw",15],["tVN9qmgnnXRH-fsJ",10],["0WOR176fvTxP5KD9",21],["B4J4Y1vFh-tDNDt9",13],["C9MN88zJhj4TuO3a",0],["bU7bgss76kuiKtbW",2],["3OLPsT0a4zUZDwRf",20],["ox1Q0Y6-Kk_bVZib",11]]);
+// The current Otanmäki standing document hashes to full slot 11; use spare
+// slot 0 through its finite pre-season March review, no prior URL moves.
+const newDocumentSlots = new Map([["UPxfr2yfaT8LZ34c",2],["ADE7qZyDmnyhu6pU",4],["QEyRMkXxSLCPV-hE",13],["Or2614_ivBlO8WEw",15],["tVN9qmgnnXRH-fsJ",10],["0WOR176fvTxP5KD9",21],["B4J4Y1vFh-tDNDt9",13],["C9MN88zJhj4TuO3a",0],["bU7bgss76kuiKtbW",2],["3OLPsT0a4zUZDwRf",20],["ox1Q0Y6-Kk_bVZib",11],["nuUItu75bNmYwUd1",0]]);
 // The new Sinetän private tariff hashes to already-full page slot 16;
 // pin only its new URL to spare slot 10 before first release.
 const newPageSlots = new Map([["BjT6_r_hhDPJLCZC",10]]);
