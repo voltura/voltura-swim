@@ -8,8 +8,8 @@ const at="2027-01-02T13:00:00Z";
 function draft(r){const f=seed.facilities.find(f=>f.id===r.sectionId),v=structuredClone(f),entry={facility:f,section:f.sections.find(s=>s.id===r.sectionId)},s=v.sections.find(s=>s.id===r.sectionId);return {v,s,entry};}
 test("mapped exact venue entrances add only scoped access facts",()=>{
  for(const r of verifiedAccess156){const {v,s,entry}=draft(r),before=structuredClone(s);
-  assert.equal(applyVerifiedAccess156("no",v,s,entry,at),true,r.sectionId);assert.deepEqual(s.amenities.accessible,{available:true,source:{url:r.url,checkedAt:r.checkedAt},validTo:"2027-04-30",guidance:r.guidance});
-  before.amenities.accessible=s.amenities.accessible;assert.deepEqual(s,before);assert.equal(applyVerifiedAccess156("no",v,s,entry,at),false);
+  assert.equal(applyVerifiedAccess156("no",v,s,entry,at),true,r.sectionId);if(r.noteOnly){assert.equal(s.amenities.accessible,before.amenities.accessible);assert.ok(s.visit.notes.includes(r.guidance));before.visit=s.visit;} else {assert.deepEqual(s.amenities.accessible,{available:true,source:{url:r.url,checkedAt:r.checkedAt},validTo:"2027-04-30",guidance:r.guidance});
+  before.amenities.accessible=s.amenities.accessible;} assert.deepEqual(s,before);assert.equal(applyVerifiedAccess156("no",v,s,entry,at),false);
  }
 });
 test("reject additional pool, wrong destination or time and preserve contrary facts",()=>{
@@ -17,8 +17,8 @@ test("reject additional pool, wrong destination or time and preserve contrary fa
   const {v,s,entry}=draft(r);s.amenities.accessible={available:false};assert.equal(applyVerifiedAccess156("no",v,s,entry,at),false);assert.equal(s.amenities.accessible.available,false);
  }
 });
-test("whole static review applies three concrete visitor adaptations",async()=>{
+test("whole static review applies two access facts and one scoped renovation note",async()=>{
  const actual=await refreshNordicCatalogue(structuredClone(seed),{now:new Date(at),reviewedSeed:seed,report:()=>{},canStartSource:()=>false,fetchImpl:()=>{throw Error("unexpected fetch")},download:()=>{throw Error("unexpected download")}});
  validateMarketCatalogue("no",actual,true);
- for(const r of verifiedAccess156){const s=actual.facilities.find(x=>x.id===r.sectionId).sections.find(s=>s.id===r.sectionId);assert.equal(s.amenities.accessible?.available,true,r.sectionId);}
+ for(const r of verifiedAccess156){const s=actual.facilities.find(x=>x.id===r.sectionId).sections.find(s=>s.id===r.sectionId);if(r.noteOnly){assert.equal(s.amenities.accessible?.available,undefined,r.sectionId);assert.ok(s.visit.notes.includes(r.guidance));} else assert.equal(s.amenities.accessible?.available,true,r.sectionId);}
 });

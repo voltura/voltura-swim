@@ -26,7 +26,7 @@ export const verifiedAccess156=[
  {url:jor,checkedAt:"2027-01-02T12:13:01.090Z",digest:"948e9dcd80b2d2f4906d44ee2fe244d7511f80a1598906abca27ef5ae3f3bb1c",proof:"Current operator programme lists para swimming and Friday quiet hour except holidays/summer; not proof of physical access itself."},
  {url:jorBooking,checkedAt,proof:"Current Expedia inventory for same operator's Jorekstad Ferieleiligheter explicitly lists on-site pool access ramp, wheelchairs and wheelchair-accessible pool. Independent verified guest review 17 July 2025 confirms actual accessible indoor changing room and pool. Browser-read; native HTTP429."}
  ],url:jorBooking,guidance:"Jorekstad Ferieleiligheters aktuelle tilgjengelighetsoversikt oppgir bassengrampe og rullestolvennlig basseng ved felles badeanlegg. Et verifisert gjestebesøk fra juli 2025 bekrefter tilrettelagt garderobe og innendørsbasseng. Avklar dagens tilgang, utlånsutstyr og konkret basseng med Jorekstad Fritidsbad før ankomst."},
- {sectionId:"no-ankerskogen-svommehall-og-idrettspark",website:ank,directory:"https://badelandene.no/badeland/",checkedAt,
+ {sectionId:"no-ankerskogen-svommehall-og-idrettspark",noteOnly:true,website:ank,directory:"https://badelandene.no/badeland/",checkedAt,
  destination:["Ankerskogen svømmehall","Ankerskogen svømmehall","3403","Ankerskogen svømmehall","Ankerskogvegen 7, 2319 Hamar","indoor",false],
  location:[60.804,11.066],seedPools:[["Treningsbasseng","lap",25]],pools:[["Treningsbasseng","lap",25],["Terapibassenget","leisure",null]],
  witnesses:[
@@ -42,5 +42,13 @@ export function applyVerifiedAccess156(market,f,s,entry,time){
  const r=verifiedAccess156.find(x=>x.sectionId===s.id),at=Date.parse(time);
  if(market!=="no"||!r||!Number.isFinite(at)||at<Date.parse(checkedAt)||at>=Date.parse("2027-05-01T00:00:00+02:00")||
  !isNordicReviewDestination(market,f,s,entry,r,time)||!same(f.sections.map(x=>x.id),[s.id])||!same(entry.facility.sections.map(x=>x.id),[s.id])||!f.sections.includes(s)||f.directory!==r.directory||entry.facility.directory!==r.directory||!geom(s,r,false)||!geom(entry.section,r,true)||!unknown(s.amenities.accessible)||!unknown(entry.section.amenities.accessible))return false;
+ if(r.noteOnly){
+  s.visit??={};
+  s.visit.notes??=[];s.visit.links??=[];
+  if(s.visit.notes.includes(r.guidance))return false;
+  s.visit.notes.push(r.guidance);
+  if(!s.visit.links.some(x=>x.url===r.url))s.visit.links.push({title:"Hamar kommune – dokumentasjon på HC-garderober",url:r.url});
+  return true;
+ }
  s.amenities.accessible={available:true,source:{url:r.url,checkedAt},validTo,guidance:r.guidance};return true;
 }
