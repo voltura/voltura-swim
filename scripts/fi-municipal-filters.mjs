@@ -1962,7 +1962,7 @@ export const municipalFilters = [
 ["fi-panoraamasauna-kolari", { name:"Rönölän savotta- ja savusauna", operator:"Rönölä", code:"273",
   h1:"Rönölä",
   url:"https://www.ronola.fi/",
-  amenities:{ sauna:/avoimia yleisövuoroja/u,classes:/Jooga & Sauna -vuorot torstaisin/u,
+  amenities:{ sauna:/avoimia yleisövuoroja/u,
               relaxArea:/virkistäytyä avaralla terassilla/u } }],
 ["fi-loylykontti-matinkyla-espoo", { name:"Löylykontti Matinkylä", operator:"Löylykontti", code:"049", allowReservationOnly:true,
   h1:"Löylykontti Matinkylä",

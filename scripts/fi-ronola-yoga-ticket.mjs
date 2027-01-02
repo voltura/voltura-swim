@@ -25,12 +25,13 @@ const shared={
     ],
   }],
 };
-// The reviewed catalogue names the actual operator. Its deployed predecessor
-// still carries the old Panoraamasauna label but the identical exact venue
-// ID, municipality, environment and official website; neither matches any
-// different destination. Keep the two identities separate, not a fuzzy match.
-export const ronolaYogaTickets=[
+// The operator's package is explicitly Savottasauna, not the distinct
+// Panoraamasauna at the catalogue's existing point. Preserve the historical
+// source receipt for the exact withdrawal; never actively assign this package
+// to either alias of this ID.
+export const retiredRonolaYogaTickets=[
   {...shared,owner:"Rönölän savotta- ja savusauna",operator:"Rönölä",
     name:"Rönölän savotta- ja savusauna",address:"Rönöläntie 2, 95980 Ylläsjärvi"},
   {...shared,owner:"Panoraamasauna",operator:"",name:"Panoraamasauna",address:null},
 ];
+export const ronolaYogaTickets=[];
