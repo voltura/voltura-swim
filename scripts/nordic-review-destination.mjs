@@ -39,6 +39,14 @@ export function matchesReviewWebsite(section, expected) {
   if(section.id==="dk-vig-svoemmehal"&&section.name==="Vig Svømmehal"&&section.address==="Ravnsbjergvej 25, 4560 Vig"&&
       section.environment==="indoor"&&!section.reservationOnly&&(
         section.website===vigCurrent&&expected===vigFormer||section.website===vigFormer&&expected===vigCurrent))return true;
+  // Virtaala's exact municipality-authored old .html and current no-suffix
+  // pages were both read natively Jan1 23:55:26Z, both named the same
+  // Monitoimikeskus and therapy basin. SHA54a533f2... and be886c61...
+  // respectively. Only the exact bookable pool is eligible for this alias.
+  const virtaalaCurrent="https://www.ristijarvi.fi/matkailu-ja-vapaa-aika/retkeily-hiihto-ja-maastopyoraily/monitoimikeskus-virtaala";
+  const virtaalaFormer=virtaalaCurrent+".html";
+  if(section.id==="fi-monitoimikeskus-virtaalan-uima-allas"&&section.name==="Monitoimikeskus Virtaalan uima-allas"&&section.address==="Koulutie 4, 88400 Ristijärvi"&&section.environment==="indoor"&&section.reservationOnly===true&&(
+      section.website===virtaalaCurrent&&expected===virtaalaFormer||section.website===virtaalaFormer&&expected===virtaalaCurrent))return true;
   // The Skeiðalaug 2027 tariff is pinned to the same Brautarholt pool as
   // the existing municipal and directory access records. No other slug.
   if (section.id === "is-skeidalaug" && (

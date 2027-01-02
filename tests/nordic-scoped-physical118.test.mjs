@@ -14,12 +14,18 @@ const catalogue=r=>market(r)==="is"?isCatalogueSeed:market(r)==="fi"?fiCatalogue
 const seed=r=>{const f=structuredClone(catalogue(r).facilities.find(f=>f.id===(r.facilityId??r.sectionId)));if(r.facilityId)f.sections=f.sections.filter(s=>s.id===r.sectionId);
   // Actual normal 124 merge removes source-less null placeholders. Exact
   // Majvik actual124 shape has no divingTower key; retain strict real prior.
-  if(["fi-majvik-pools-sauna","fi-pohjanrannan-kylpyla","fi-hyvinvointikeskus-onnin-uima-allas"].includes(r.sectionId)){assert.deepEqual(f.sections[0].amenities.divingTower,{available:null});delete f.sections[0].amenities.divingTower;}
+  if(["fi-majvik-pools-sauna","fi-pohjanrannan-kylpyla","fi-hyvinvointikeskus-onnin-uima-allas","fi-monitoimikeskus-virtaalan-uima-allas"].includes(r.sectionId)){assert.deepEqual(f.sections[0].amenities.divingTower,{available:null});delete f.sections[0].amenities.divingTower;}
+  if(r.sectionId==="fi-monitoimikeskus-virtaalan-uima-allas"){
+    // Exact current public catalogue shape after the independently owned
+    // December 30 PTV pool review and the old/current municipal URL alias.
+    const s=f.sections[0];assert.equal(s.website,r.website+".html");assert.deepEqual(s.pools,[]);
+    s.website=r.website;s.pools=[{name:"Terapia- ja vesiliikunta-allas",kind:"leisure",temperature:[29,29],temperatureSource:{url:"https://www.suomi.fi/palvelut/terapia-ja-vesiliikunta-allas-ristijarven-kunta/a4a244e0-964b-40ae-b3d5-7817a58e026d",checkedAt:"2026-12-30T04:22:01.910Z"}}];
+  }
   return f;};
 const source=r=>({url:r.url,checkedAt:r.checkedAt});
 for(const r of rules){
   const keys=Object.keys(r.amenities),late=r.until;
-  const now=r.sectionId==="fi-hyvinvointikeskus-onnin-uima-allas"?"2027-01-02T03:00:00Z":["is-sundlaugin-hlodum","is-sundlaugin-faskrudsfirdi","ax-lappo-gasthamn-hamnbastu","ax-grona-udden-strandbastu","ax-hotell-adlon","ax-hotell-savoy","ax-alands-idrottscenter","ax-folkhalsans-allaktivitetshus","fi-majvik-pools-sauna","fi-pohjanrannan-kylpyla"].includes(r.sectionId)?"2027-01-02T02:30:00Z":["is-sundholl-isafjardar","is-sundlaugin-hofsosi","is-gvendarlaug","is-heydalur","is-hraunsnef-natturubod","is-grettislaug-reykjastrond","is-illugastadir"].includes(r.sectionId)?"2027-01-02T02:00:00Z":["is-sjalfsbjorg-sundlaug","is-landmannalaugar","is-laugarfell","is-pollurinn","is-sundlaugin-i-grimsey"].includes(r.sectionId)?"2027-01-02T01:00:00Z":r.sectionId==="ax-saunax"&&keys.length===1&&keys[0]==="cafe"?"2027-01-02T00:30:00Z":historicalNow;
+  const now=["fi-hyvinvointikeskus-onnin-uima-allas","fi-monitoimikeskus-virtaalan-uima-allas"].includes(r.sectionId)?"2027-01-02T03:00:00Z":["is-sundlaugin-hlodum","is-sundlaugin-faskrudsfirdi","ax-lappo-gasthamn-hamnbastu","ax-grona-udden-strandbastu","ax-hotell-adlon","ax-hotell-savoy","ax-alands-idrottscenter","ax-folkhalsans-allaktivitetshus","fi-majvik-pools-sauna","fi-pohjanrannan-kylpyla"].includes(r.sectionId)?"2027-01-02T02:30:00Z":["is-sundholl-isafjardar","is-sundlaugin-hofsosi","is-gvendarlaug","is-heydalur","is-hraunsnef-natturubod","is-grettislaug-reykjastrond","is-illugastadir"].includes(r.sectionId)?"2027-01-02T02:00:00Z":["is-sjalfsbjorg-sundlaug","is-landmannalaugar","is-laugarfell","is-pollurinn","is-sundlaugin-i-grimsey"].includes(r.sectionId)?"2027-01-02T01:00:00Z":r.sectionId==="ax-saunax"&&keys.length===1&&keys[0]==="cafe"?"2027-01-02T00:30:00Z":historicalNow;
   test(r.sectionId+" scoped physical "+keys.join(", "),async()=>{
     const f=seed(r),s=f.sections[0],before=structuredClone(s),cat={...catalogue(r),facilities:[f]};
     const pre=await collectionHealth(cat,new Date(now));

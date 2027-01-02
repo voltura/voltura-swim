@@ -621,6 +621,27 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{divingTower:"Onnin rajatulla sauna- ja allasosastolla on yksi 12,5 × 5,5 metrin perusallas, jonka yhteydessä on vesihierontapisteitä. Kunnan tilakuvauksen, toteutuneen terapeutisen allastilan suunnittelun ja aktiivisen LIPAS-inventaarion mukaan tähän allasosastoon ei kuulu erillistä kiinteää hyppytornia. Tämä ei koske muita rakennuksia eikä ole hyppäämisen turvallisuusohje."},
   },
 
+  // 129: exact operating cooperative's current singular therapy pool and
+  // completed 2005 building's independent municipal 2025 anniversary
+  // inventory (PDF SHA39361f7993737bc37dd7fc8185e55f527e3a13e4708f6c60eab44a7767e12c9c).
+  // Municipal PTV corroborates the exact same moveable-floor 29°C basin;
+  // no inference from depth or class schedule and no denied campus amenities.
+  {
+    sectionId:"fi-monitoimikeskus-virtaalan-uima-allas",
+    destination:["Monitoimikeskus Virtaalan uima-allas","Ristijärvi","697","Monitoimikeskus Virtaalan uima-allas","Koulutie 4, 88400 Ristijärvi","indoor",true],
+    website:"https://www.ristijarvi.fi/matkailu-ja-vapaa-aika/retkeily-hiihto-ja-maastopyoraily/monitoimikeskus-virtaala",
+    url:"https://www.virtaala.fi/palvelut/allas/",
+    checkedAt:"2027-01-01T23:53:58.871Z",digest:"696e7d44338f0741b0c57b09b9f7287670dc011e7b8cfb0549a6ef7a14f574ba",
+    poolNames:["Terapia- ja vesiliikunta-allas"],scopedPhysical118:true,validTo,until,
+    prior:{hotTub:blank,divingTower:undefined},absent:["hotTub","divingTower"],
+    amenities:{hotTub:"Terapia- ja vesiliikunta-allas",divingTower:"Terapia- ja vesiliikunta-allas"},
+    amenityGuidance:{
+      hotTub:"Virtaalan varattavassa allasosastossa on yksi terapia- ja vesiliikunta-allas sekä sauna. Toimijan nykyisen allaskuvauksen ja kunnan vuonna 2025 julkaistun toteutuneen rakennuskuvauksen perusteella allasosastoon ei kuulu erillistä lämmintä poreallasta. Tämä ei sulje pois terapia-altaan omia toimintoja eikä koske muita rakennuksen palveluja.",
+      divingTower:"Virtaalan varattava terapia- ja vesiliikunta-allas muodostaa oman allasosastonsa. Toimijan nykyinen allaskuvaus ja kunnan toteutuneen rakennuksen tilakuvaus eivät sisällä tähän allasosastoon erillistä kiinteää hyppytornia. Tämä ei ole hyppäämisen turvallisuusohje eikä koske muuta liikuntakeskusta."
+    },
+  },
+
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
