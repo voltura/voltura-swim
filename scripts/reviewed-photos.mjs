@@ -30,6 +30,24 @@ function correctRaumaSaunaPhoto(facility, section, photos, additions) {
   });
 }
 
+// The municipality's shared sauna page explicitly labels each independent
+// photograph with its exact venue and address. The Hietajärvi picture is
+// not an alternative view of Himoisten. Keep the separately reviewed cover.
+const vehmaaSaunaSource = "https://www.vehmaa.fi/hyvinvointi-ja-vapaa-aika/saunat-ja-uimarannat/";
+const wrongHimoistenUrl = "https://www.vehmaa.fi/client/vehmaa/userfiles/hietajarvi-vedesta-kuvattuna-.jpeg";
+const correctHimoistenUrl = "https://www.vehmaa.fi/client/vehmaa/userfiles/himoisten-sauna-5.jpeg";
+function correctVehmaaSaunaPhoto(facility, section, photos, additions) {
+  if (facility.id !== "fi-himoisten-rantasauna-vehmaa" || facility.municipalityCode !== "918" ||
+      facility.name !== "Himoisten rantasauna" || facility.operator !== "Himoisten kyläyhdistys ry" ||
+      section.id !== facility.id || section.name !== facility.name ||
+      section.address !== "Laituritie 27, Vehmaa" || section.website !== vehmaaSaunaSource) return photos;
+  const fixed = additions.find(photo => photo.url === correctHimoistenUrl && photo.source === vehmaaSaunaSource);
+  const wrong = photo => photo.url === wrongHimoistenUrl && photo.source === vehmaaSaunaSource;
+  if (!fixed || !photos.some(wrong)) return photos;
+  if (photos.some(photo => photo.url === fixed.url)) return photos.filter(photo => !wrong(photo));
+  return [...photos.filter(photo => !wrong(photo)), {...fixed}];
+}
+
 // Covers rejected in Leo's 2026-12-13 PR #148 provenance review: the exact
 // files do not appear on their claimed source pages, so they must not return
 // from a published baseline on refresh. Pinned to section id + exact URL.
@@ -407,7 +425,7 @@ export function applyReviewedPhotos(facilities, sources = reviewedPhotos, destin
       changed += newPhotos.length;
       continue;
     }
-    const previousPhotos = correctRaumaSaunaPhoto(facility, section, baseline, additions);
+    const previousPhotos = correctVehmaaSaunaPhoto(facility, section, correctRaumaSaunaPhoto(facility, section, baseline, additions), additions);
     const previews = new Map(additions.filter(photo => photo.preview).map(photo => [photo.url, photo.preview]));
     const licensed = new Map(additions.filter(photo => photo.license).map(photo => [photo.url, photo]));
     let attributionChanged = false;
