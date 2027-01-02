@@ -2,6 +2,7 @@ import {applyOsloTwoTower144} from "./norwegian-oslo-two-tower144.mjs";
 import {applyBolerTower143} from "./norwegian-boler-tower143.mjs";
 import {applyOkernScope143} from "./norwegian-okern-scope143.mjs";
 import {applyMeetWater143} from "./norwegian-meet-water143.mjs";
+import {applyGodbyTower150} from "./aland-godby-tower150.mjs";
 import {applyRiversidePhysical150} from "./iceland-riverside-physical150.mjs";
 import {applyOerestadTower150} from "./danish-oerestad-tower150.mjs";
 import {applyHoersholmWater149} from "./danish-hoersholm-water149.mjs";
@@ -218,6 +219,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyMeetWater143(market,facility,section,entry,checkedAt))changed=true;
   if(applyOerestadTower150(market,facility,section,entry,checkedAt))changed=true;
   if(applyRiversidePhysical150(market,facility,section,entry,checkedAt))changed=true;
+  if(applyGodbyTower150(market,facility,section,entry,checkedAt))changed=true;
   if(applyHoersholmWater149(market,facility,section,entry,checkedAt))changed=true;
   if(applyOkernScope143(market,facility,section,entry,checkedAt))changed=true;
   if(applyBolerTower143(market,facility,section,entry,checkedAt))changed=true;
