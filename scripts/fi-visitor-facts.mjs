@@ -301,6 +301,13 @@ function exactOutdoorNegative(section,entry,key,negativeEnd){
 
 function sameAddress(section, review) {
   if ((section.address ?? null) === review.address) return true;
+  // Actual retained Olkkola sauna listing lacks street address; accept only
+  // its exact original same-site seed address and independently verified point.
+  if(review.section==="fi-olkkolan-rantasauna-savitaipale"&&review.address===null&&
+      review.website==="https://olkkolanhovi.fi/"&&section.website===review.website&&
+      section.address==="Olkkolantie 2, 54800 Savitaipale"&&isDeepStrictEqual(section.location,[61.20284,27.67208])&&
+      section.sources?.facts?.url===review.website&&review.entries.some(e=>e.url==="https://olkkolanhovi.fi/tapahtumat/"&&
+        e.digest==="97d82715211679e6351ccf1607cc39b0055bb7c14a096821df7ac452707f955d"))return true;
   // Actual retained Kaupinoja listing has no street address; the original
   // same-site seed includes its verified address. Exact point and owner.
   if(review.section==="fi-kaupinojan-sauna-tampere"&&review.address===null&&
@@ -1142,6 +1149,9 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-kopparon-saunat-raasepori","Kopparön saunat","https://kopparo.fi/","Fåfängöntie 57, 10600 Tammisaari","mixed",false,"https://kopparo.fi/palvelut/satama-leirinta/","b4b8accd9d20cf9c2bfaaf37bf00dd3e0caef0f2e53e8e9707739dd0724f2a08","2027-06-30",["gym"],[]],
+      ["fi-olkkolan-rantasauna-savitaipale","Olkkolan rantasauna","https://olkkolanhovi.fi/","Olkkolantie 2, 54800 Savitaipale","indoor",false,"https://olkkolanhovi.fi/tapahtumat/","97d82715211679e6351ccf1607cc39b0055bb7c14a096821df7ac452707f955d","2027-06-30",["gym"],[]],
+      ["fi-olkkolan-rantasauna-savitaipale","Olkkolan rantasauna","https://olkkolanhovi.fi/",null,"indoor",false,"https://olkkolanhovi.fi/tapahtumat/","97d82715211679e6351ccf1607cc39b0055bb7c14a096821df7ac452707f955d","2027-06-30",["gym"],[]],
       ["fi-kaupinojan-sauna-tampere","Kaupinojan sauna","https://talviuimarit.fi/","Kaupinpuistonkatu 1A, 33500 Tampere","indoor",false,"https://talviuimarit.fi/palvelut-2/","6a2050de8d7ecaaa5d21f47a5ec3cae8820e19cc3e046ce9f7e9157861fd2292","2027-06-30",["gym"],[]],
       ["fi-kaupinojan-sauna-tampere","Kaupinojan sauna","https://talviuimarit.fi/",null,"indoor",false,"https://talviuimarit.fi/palvelut-2/","6a2050de8d7ecaaa5d21f47a5ec3cae8820e19cc3e046ce9f7e9157861fd2292","2027-06-30",["gym"],[]],
       ["fi-vetokannaksen-talviuimapaikka","Vetokannaksen talviuimapaikka","https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/vetokannaksen-talviuimapaikka","Vantaanlaaksontie 3, 01610 Vantaa","outdoor",false,"https://www.vantaa.fi/fi/ajankohtaista/uutinen/vetokannaksen-talviuimarit-voivat-ostaa-kulkuoikeuden-pukutiloihin-tammikuuksi","47242a7dbaac254b6b199756077450f185bbc1b3e969d06f40226465b832b294","2027-01-31",["hotTub"],[]],
@@ -1276,6 +1286,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped123Amenity&&(!scoped123Amenity||
+        section.id==="fi-olkkolan-rantasauna-savitaipale"&&(!isDeepStrictEqual(section.location,[61.20284,27.67208])||section.sources?.facts?.url!=="https://olkkolanhovi.fi/")||
         section.id==="fi-kaupinojan-sauna-tampere"&&(!isDeepStrictEqual(section.location,[61.51525,23.80443])||section.sources?.facts?.url!=="https://talviuimarit.fi/")||
         section.id==="fi-vetokannaksen-talviuimapaikka"&&key==="hotTub"&&(!isDeepStrictEqual(section.location,[60.27001,24.881071])||section.sources?.facts?.url!=="https://api.hel.fi/servicemap/v2/unit/56455/")||
         section.id==="fi-saunaravintola-kaihu-mikkeli"&&key==="hotTub"&&(section.poolCount!==undefined||!isDeepStrictEqual(section.pools[0]?.temperature,[28,28])||section.pools[0]?.temperatureSource?.url!=="https://www.raflaamo.fi/fi/ravintola/mikkeli/saunaravintola-kaihu"||section.pools[0]?.temperatureSource?.checkedAt!=="2027-01-02T00:48:28.453Z")||
