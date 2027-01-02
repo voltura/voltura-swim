@@ -1,3 +1,4 @@
+import {applyAskoyGroup133} from "./norwegian-askoy-group133.mjs";
 import {applyJondalSauna133} from "./norwegian-jondal-sauna133.mjs";
 import {applyHaraldshallenAbsence133} from "./norwegian-haraldshallen-absence133.mjs";
 import {applyGiskeTower133} from "./norwegian-giske-tower133.mjs";
@@ -138,6 +139,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyGiskeTower133(market,facility,section,entry,checkedAt))changed=true;
   if(applyHaraldshallenAbsence133(market,facility,section,entry,checkedAt))changed=true;
   if(applyJondalSauna133(market,facility,section,entry,checkedAt))changed=true;
+  if(applyAskoyGroup133(market,facility,section,entry,checkedAt))changed=true;
   if(market==="is"&&applyForestBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applySuldalBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applyFlakeDatePrice123(facility,section,entry,checkedAt))changed=true;
