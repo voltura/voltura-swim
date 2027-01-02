@@ -1066,6 +1066,29 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{divingTower:"Enginn sérstakur fastur dýfingapallur eða stökkturn er við þessa innisundlaug Sjálfsbjargar í Hátúni 12. Heildarmynd sundlaugarsalarins og lýsing á þessari sérhæfðu endurhæfingarlaug staðfesta afmörkunina. Þetta á ekki við um aðrar íþrótta- eða endurhæfingarstöðvar og segir ekkert um öryggi við dýfingar."},
   },
 
+
+  // 134 new independent operational partner directly linked by the owner
+  // for spa access: https://www.sinna.is/en/grandispa ordinary native
+  // rendered page HTTP200, checked 2027-01-02T02:32:01.010Z visible body
+  // normalized SHAbe999f13332b8a879e5d8f997d426b65dbf4bc429091648a43172dd8b2a107d8,
+  // confirms whole dedicated spa room list and exactly two tubs under
+  // circular skylight, not a swimming basin. Independent tourism authority
+  // https://visitreykjavik.is/service/grandi-spa native 02:31:38.557Z
+  // SHA9281edb3aaeccb0c6c459388c744578f9c3a0070ce9f347d822ff507cac1160b.
+  // Exact previously published bath-area photo from owner, current native
+  // 625×410 at 02:31:39.516Z SHA1fc18aa5f2e31c5ddbbdc7cbf6f0a765a7a6081d45c617e230419ecb36db7f6f
+  // visibly shows the two separate round soaking tubs with no dedicated
+  // dive platform. Scope only this exact dedicated indoor spa.
+  {
+    sectionId:"is-grandi-spa",
+    destination:["Grandi Spa","Center Hotels","0000","Grandi Spa","Seljavegur 2, 101 Reykjavík","indoor",true],
+    website:"https://www.centerhotels.com/is/spa",url:"https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa",
+    checkedAt:"2027-01-02T02:35:41.218Z",digest:"ebf95574f51887915585c74f0268a05b188c1045928cea8511034fa888ef173b",
+    poolNames:["Heitur pottur 38 °C","Heitur pottur 40 °C"],scopedPhysical118:true,validTo,until,
+    prior:{divingTower:undefined},absent:["divingTower"],amenities:{divingTower:"tveimur heitum pottum sem stilltir eru á 38°C og 40°C"},
+    amenityGuidance:{divingTower:"Enginn sérstakur fastur dýfingapallur eða stökkturn er í almennu baðrými Granda Spa við Seljaveg; þar eru tveir heitir setpottar undir hringlaga loftopi. Þetta á aðeins við hina afmörkuðu heilsulind, ekki aðra aðstöðu hótelsins, og er ekki mat á öryggi við dýfingar."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
