@@ -1,3 +1,4 @@
+import {applyHladir158} from "./iceland-hladir158.mjs";
 import {applyJesperSauna157} from "./danish-jesper-sauna157.mjs";
 import {applySaks157} from "./danish-saks157.mjs";
 import {applySydthyYoga157} from "./danish-sydthy-yoga157.mjs";
@@ -301,6 +302,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyHeydalur156(market,facility,section,entry,checkedAt))changed=true;
   if(applyBakkaflot156(market,facility,section,entry,checkedAt))changed=true;
   if(applyGrettislaug156(market,facility,section,entry,checkedAt))changed=true;
+  if(applyHladir158(market,facility,section,entry,checkedAt))changed=true;
   if(applyJesperSauna157(market,facility,section,entry,checkedAt))changed=true;
   if(applySaks157(market,facility,section,entry,checkedAt))changed=true;
   if(applySydthyYoga157(market,facility,section,entry,checkedAt))changed=true;
