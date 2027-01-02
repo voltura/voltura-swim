@@ -15,6 +15,7 @@ const bomloPlan="https://pub.framsikt.net/2027/bomlo/bm-2027-okplan2027-30vedtak
 export const bomloTariffUrl=bomloPlan+"#/generic/summary/feesmanagemant?scrollTo=t-13";
 const nesPlan="https://pub.framsikt.net/2027/nes/bm-2027-okonomiplan_2027-2030_med_budsjett_2027";
 export const nesTariffUrl=nesPlan+"#/generic/summary/feesmanagemant?scrollTo=t-87";
+export const nesFullTariffUrl141=nesPlan+"#/generic/summary/feesmanagemant?scrollTo=t-88&returnScrollId=%23frontPageCentralChap5";
 const rakkestadPlan="https://pub.framsikt.net/2027/rakkestad/bm-2027-budsjett2027og_okonimiplan2027_2030";
 export const rakkestadTariffUrl=rakkestadPlan+"#/generic/summary/feesmanagemant?scrollTo=t-34";
 const rakkestadMinutesPath="/download/18.580f3e481a23a662a9b232b/1796997167197/Samlet%20saksfremstilling%20(endelig)%20-%20Budsjett%202027%20og%20%C3%98konomiplan%202027%20-%202030.PDF";
@@ -194,6 +195,27 @@ const profiles=new Map([[ulsteinbadetTariffUrl,{
 }],[fordeSaunaTariffUrl,{
   ...fordeProfile,section:"t-181",label:"Badstue",table:"feemangementcitylevel-5511-15908",scopeChain:fordeOnlineScope,
 }]]);
+// Extra tables are present in the ordinary public rendered Nes 2027 tariff
+// chapter, observed Jan 2 at 05:14:20Z. Their visible table references
+// use the identical public Framsikt data format as the existing day tariff.
+const nesFullTables141=[
+  ["t-87","Enkeltbillett","feemangementcitylevel-4983-14090",3],
+  ["t-90","Familiebillett","feemangementcitylevel-4983-14097",4],
+  ["t-93","Halvårskort","feemangementcitylevel-4983-14091",3],
+  ["t-96","Helårskort","feemangementcitylevel-4983-14092",3],
+  ["t-99","Klippekort","feemangementcitylevel-4983-14093",6],
+  ["t-102","Morgensvømming fra kl. 06 til kl. 12","feemangementcitylevel-4983-14094",6],
+  ["t-105","Månedskort","feemangementcitylevel-4983-14096",3],
+  ["t-108","Tilgang til sauna","feemangementcitylevel-4983-14095",2],
+];
+const nesExtraProfiles141=new Map(nesFullTables141.map(([section,label,table,expectedRows],i)=>[
+  nesPlan+"#/generic/summary/feesmanagemant?scrollTo="+section,
+  {...profiles.get(nesTariffUrl),municipal:"https://www.nes.kommune.no/tjenester/politikk-og-administrasjon/priser-avgifter-og-gebyrer/",
+    heading:"Priser, avgifter og gebyrer",adoption:"Vedtatt gebyrliste 2027",planLink:nesFullTariffUrl141,linkText:"Gebyrliste Framsikt",
+    section,label,table,expectedRows,parentSection:undefined,
+    scopeChain:[...nesFullTables141.slice(0,i).map(([id,name])=>[id,name]).reverse(),["t-83","Nes svømmehall"]]},
+]));
+
 export const framsiktTariffUrls=[...profiles.keys()];
 const clean=t=>t.normalize("NFC").replace(/\s+/gu," ").trim();
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -207,7 +229,10 @@ const paths=p=>[
   p.plan+"/content/data/summary/feesmanagemant/"+p.table+".json",
 ];
 export function framsiktTariffEvidence(url,municipalHtml,title,chapterHtml,table,adoptionDigest,supportingDigest){
-  const p=profiles.get(url);if(!p)reject();
+  return framsiktEvidenceWithProfile(url,profiles.get(url),municipalHtml,title,chapterHtml,table,adoptionDigest,supportingDigest);
+}
+function framsiktEvidenceWithProfile(url,p,municipalHtml,title,chapterHtml,table,adoptionDigest,supportingDigest){
+  if(!p)reject();
   const $=load(municipalHtml),main=$("main"),h=main.find("h1");
   $("script,style,noscript,template,nav,[hidden],[inert],[aria-hidden=true i],s,strike,del").remove();
   $("[style]").filter((_,n)=>hidden($,n)).remove();
@@ -314,4 +339,34 @@ export async function readFramsiktTariff(url,fetchImpl=globalThis.fetch){
     (destination,options)=>fetchImpl(destination.href,options)).then(bytes=>createHash("sha256").update(bytes).digest("hex")));
   const results=await Promise.all(pending);
   return framsiktTariffEvidence(url,...results);
+}
+
+// The current edition hashes all eight directly observed public tables,
+// not just the day admission. Reuse shared metadata/municipal evidence
+// once per scheduled read, with a fixed finite set of visible references.
+export function nesFullTariffEvidence141(municipal,title,chapter,tables){
+  if(!Array.isArray(tables)||tables.length!==nesFullTables141.length)reject();
+  const sections=[...nesExtraProfiles141.keys()];
+  const rows=sections.map((url,i)=>JSON.parse(framsiktEvidenceWithProfile(url,nesExtraProfiles141.get(url),municipal,title,chapter,tables[i]).toString()));
+  return Buffer.from(JSON.stringify([nesFullTariffUrl141,rows]));
+}
+export async function readNesFullTariff141(url,fetchImpl=globalThis.fetch){
+  if(url!==nesFullTariffUrl141)reject();
+  const profile=nesExtraProfiles141.get(nesTariffUrl);
+  const requested=[...paths(profile).slice(0,3),...nesFullTables141.map(([, ,table])=>profile.plan+"/content/data/summary/feesmanagemant/"+table+".json")];
+  const result=[];
+  // Bound concurrency because every table belongs to a single municipal host.
+  for(let i=0;i<requested.length;i+=3){
+    result.push(...await Promise.all(requested.slice(i,i+3).map(async(u,j)=>{
+      const response=await fetchSourceResponse(u,{signal:AbortSignal.timeout(12000)},(destination,options)=>fetchImpl(destination.href,options));
+      const format=i+j===0||i+j===2?"html":"json";
+      if(response.status!==200||response.url!==u||response.headers.has("refresh")||
+        !(format==="html"?/^text\/html(?:;|$)/iu:/^application\/json(?:;|$)/iu).test(response.headers.get("content-type")??"")){
+        await response.body?.cancel();reject();
+      }
+      const text=await readSourceResponse(response,"html");
+      return format==="json"?JSON.parse(text):text;
+    })));
+  }
+  return nesFullTariffEvidence141(result[0],result[1],result[2],result.slice(3));
 }

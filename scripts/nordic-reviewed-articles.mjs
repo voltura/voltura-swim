@@ -112,7 +112,7 @@ import {rjukanAccessUrl,readRjukanAccess} from "./norwegian-rjukan-access.mjs";
 import {gardabaer2027TariffDigest} from "./gardabaer-2027-tariff-proof.mjs";
 import {kippermoenAdmissionUrl,readKippermoenAdmission} from "./norwegian-kippermoen-admission.mjs";
 import {melkarnTariffUrl,readMelkarnTariff} from "./norwegian-melkarn-tariff.mjs";
-import {framsiktTariffUrls,readFramsiktTariff} from "./norwegian-framsikt-tariff-source.mjs";
+import {framsiktTariffUrls,readFramsiktTariff,nesFullTariffUrl141,readNesFullTariff141} from "./norwegian-framsikt-tariff-source.mjs";
 import {norwegianRegistryUrl,readNorwegianRegistry,registeredPoolDigest} from "./norwegian-registered-pools.mjs";
 import {readAlandInventory,readSnackoSaunaTicket} from "./aland-inventory-snacko.mjs";
 import {readRjukanPrice} from "./norwegian-rjukan-price.mjs";
@@ -170,6 +170,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.melkarnTariff===true&&rule.url===melkarnTariffUrl)page.readDocument=readMelkarnTariff;
     if(rule.kippermoenAdmission===true&&rule.url===kippermoenAdmissionUrl){page.readDocument=readKippermoenAdmission;page.shareParent=true;}
     if(rule.framsiktTariff===true&&framsiktTariffUrls.includes(rule.url))page.readDocument=readFramsiktTariff;
+    if(rule.nesFullTariff141===true&&rule.url===nesFullTariffUrl141)page.readDocument=readNesFullTariff141;
     if(rule.capitalDirectory===true)page.readDocument=readCapitalDirectory;
     if(rule.worldClassGym===true)page.readDocument=readWorldClassGym;
     if(rule.compositeFrederiksberg)page.readDocument=readFrederiksbergLayout;

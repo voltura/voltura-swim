@@ -18,7 +18,7 @@ import {saudaAdmissionUrl,saudaAdmissionProofs} from "./norwegian-sauda-admissio
 import {senjaAdmissionUrl,senjaAdmissionProofs} from "./norwegian-senja-admission.mjs";
 import {melkarnTariffUrl} from "./norwegian-melkarn-tariff.mjs";
 import {kippermoenAdmissionUrl} from "./norwegian-kippermoen-admission.mjs";
-import {ulsteinbadetTariffUrl,heimHalsaTariffUrl,heimKyrksaeteroraTariffUrl,valleTariffUrl,surnadalTariffUrl,bomloTariffUrl,nesTariffUrl,rakkestadTariffUrl,vardoTariffUrl,sunndalTariffUrl,bjorkebadetTariffUrl,voldabadetTariffUrl,fordeOnlineTariffUrl,kongsbergTariffUrl,kongstenAdultTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
+import {ulsteinbadetTariffUrl,heimHalsaTariffUrl,heimKyrksaeteroraTariffUrl,valleTariffUrl,surnadalTariffUrl,bomloTariffUrl,nesTariffUrl,nesFullTariffUrl141,rakkestadTariffUrl,vardoTariffUrl,sunndalTariffUrl,bjorkebadetTariffUrl,voldabadetTariffUrl,fordeOnlineTariffUrl,kongsbergTariffUrl,kongstenAdultTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.mjs";
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
@@ -429,12 +429,42 @@ export const norwegianTicketReviews = [
     destination:["Nes svømmehall","Nes kommune","3228","Nes svømmehall","Kjuushagen 9, 2150 Årnes","indoor",false],
     // Do not renew in the final 24 hours before the 2027 tariff year ends.
     // The existing public admission window lasts up to 24 h.
-    url:nesTariffUrl,checkedAt:"2027-01-01T02:17:11.172Z",until:"2027-12-30T23:00:00Z",
+    url:nesTariffUrl,checkedAt:"2027-01-01T02:17:11.172Z",until:"2027-01-02T05:16:27.146Z",
     framsiktTariff:true,digest:"59977d890853762e62838a24fb45fc3921398177b600800f261a4815d2a3f5b1",
     proofs:["Vedtatt økonomiplan for 2027-2030 med budsjett for 2027 - verbalforslag","Enkeltbillett","Sats 2027","Barn 3 - 17 år enkeltbillett","Student / honnør enkeltbillett","Voksen enkeltbillett"],
     offer:{title:"Vedtatte ordinære billettpriser 2027",scope:"Ordinær enkeltbillett",
       prices:["Voksen 165 kr","Barn 3–17 år 90 kr","Student/honnør 130 kr"],
       terms:["Kommunens vedtatte økonomiplan for 2027. Særordninger, gratisbading for lokale barn, familie- og morgenbilletter må avklares på badeanleggets prisside."]}},
+  // All eight public venue-specific tables were rendered through the
+  // municipality's own "Vedtatt gebyrliste 2027" link Jan 2 at 05:14:20Z
+  // (normalized visible evidence a4fef5815190bb4aa55f7acea9d91871c09735c68c616273fba85a544c12c46b).
+  // The exact same published public tables were natively verified at
+  // 05:16:27Z. The old owner PRISLISTE 2026 narrative conflicts only in
+  // the grade-five wording; retain that explicit uncertainty, do not
+  // interpolate old wristband, rebate or student eligibility conditions.
+  {sectionId:"no-nes-svommehall",website:"https://www.nes.kommune.no/tjenester/kultur-og-aktivitet/nes-svommehall/",
+    destination:["Nes svømmehall","Nes kommune","3228","Nes svømmehall","Kjuushagen 9, 2150 Årnes","indoor",false],
+    url:nesFullTariffUrl141,checkedAt:"2027-01-02T05:16:27.146Z",until:"2027-12-30T23:00:00Z",nesFullTariff141:true,
+    digest:"1fd7064f455a9795fa6720c183949807257254c91ee2b952bc7dbf22fcb9d6ce",
+    proofs:["Vedtatt gebyrliste 2027","Sats 2027","Enkeltbillett","Familiebillett","Halvårskort","Helårskort","Klippekort","Morgensvømming fra kl. 06 til kl. 12","Månedskort","Tilgang til sauna"],
+    previous:{url:nesTariffUrl,checkedAt:"2027-01-01T04:45:20.125Z",title:"Vedtatte ordinære billettpriser 2027",scope:"Ordinær enkeltbillett",
+      prices:["Voksen 165 kr","Barn 3–17 år 90 kr","Student/honnør 130 kr"],
+      terms:["Kommunens vedtatte økonomiplan for 2027. Særordninger, gratisbading for lokale barn, familie- og morgenbilletter må avklares på badeanleggets prisside."]},
+    previousAlternatives:[{url:nesTariffUrl,checkedAt:"2027-01-01T02:17:11.172Z",title:"Vedtatte ordinære billettpriser 2027",scope:"Ordinær enkeltbillett",
+      prices:["Voksen 165 kr","Barn 3–17 år 90 kr","Student/honnør 130 kr"],
+      terms:["Kommunens vedtatte økonomiplan for 2027. Særordninger, gratisbading for lokale barn, familie- og morgenbilletter må avklares på badeanleggets prisside."]}],
+    offer:{title:"Vedtatte billettpriser 2027",scope:"Ordinære enkeltbilletter, familie-, klippe- og periodekort, morgensvømming og separat badstubillett",
+      prices:["Voksen 165 kr · barn 3–17 år 90 kr · student/honnør 130 kr",
+        "Familie 2 voksne + 2 barn 420 kr · ekstra barn 80 kr",
+        "Morgen kl. 06–12: voksen 140 kr · barn 3–17 år 80 kr · student/honnør 112 kr",
+        "12/25 klipp: voksen 1 680/3 150 kr · barn 850/1 625 kr · student/honnør 1 350/2 525 kr",
+        "Måneds-/halvårs-/helårskort: voksen 735/2 525/4 450 kr · barn 430/1 335/2 225 kr · student/honnør 605/1 999/3 625 kr",
+        "Familie halvår/helår: 6 155/9 100 kr",
+        "Morgen helår: voksen 3 600 kr · barn 1 870 kr · student/honnør 2 935 kr",
+        "Separat sauna: voksen 80 kr · månedskort sauna 430 kr"],
+      terms:["Kommunens vedtatte gebyrliste for 2027. Morgentariffen er oppgitt for kl. 06–12; dette er ikke en åpningstid.",
+        "I det vedtatte plandokumentet lest 2. januar 2027 står det at barn under tre år og barn 0–10 år bosatt i Nes bader gratis. Den eldre prissiden merket 2026 sier til fylte 11 år eller avsluttet femte klasse; eventuell skoleklasseutvidelse må avklares med badet.",
+        "Andre rabatter, armbåndsbetaling, gjeldende adgangsvilkår og badstuens inkludering i badebilletten er ikke stadfestet av de vedtatte tabellene."]}},
   {sectionId:"no-kippermoen-idrettssenter",website:"https://www.fritidivefsn.no/aktivitet/svommehall/",
     destination:["Kippermoen folkebad","Vefsn kommune","1824","Kippermoen folkebad","Kippermovegen 30, 8661 Mosjøen","indoor",false],
     url:kippermoenAdmissionUrl,checkedAt:"2026-12-31T18:10:58Z",until:"2027-01-31T23:00:00Z",
