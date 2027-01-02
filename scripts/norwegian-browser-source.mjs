@@ -1,3 +1,4 @@
+import {vestkant160,readVestkant160} from "./norwegian-vestkant160.mjs";
 import {sagene160,readSagene160} from "./norwegian-sagene160.mjs";
 import {periode159Urls,readPeriode159} from "./norwegian-periode159.mjs";
 import {oppkokShared158Urls,readOppkokShared158} from "./oppkok-shared-slots158.mjs";
@@ -75,6 +76,7 @@ export function isBrowserFallbackError(error, url) {
 }
 
 export function norwegianBrowserSource(url, format, method, read = readNorwegianPage) {
+  if(format==="vestkant-calendar"&&method==="GET"&&url===vestkant160.product)return readVestkant160(url,read);
   if(format==="sagene-date"&&method==="GET"&&url===sagene160.product)return readSagene160(url,read);
   if(format==="bookvisit"&&method==="GET"&&bookvisit158Urls.includes(url))return readBookvisit158(url,read);
   if(format==="periode-date"&&method==="GET"&&periode159Urls.includes(url))return readPeriode159(url,read);

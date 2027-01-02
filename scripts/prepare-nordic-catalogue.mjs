@@ -1,3 +1,4 @@
+import {applyVestkant160Receipt} from "./norwegian-vestkant160.mjs";
 import {applyOutdoor160Receipt} from "./norwegian-outdoor160.mjs";
 import {applySagene160Receipt} from "./norwegian-sagene160.mjs";
 import {applyBritannia160Receipt} from "./norwegian-britannia160.mjs";
@@ -1551,6 +1552,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (reviewedSeed && applyBritannia160Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applySagene160Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyOutdoor160Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
+  if (reviewedSeed && applyVestkant160Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyNorefjellBooking157Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedGrimseyProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedOrimattilaProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
