@@ -1,0 +1,20 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {nordicTicketReviews,recordNordicTicket} from "../scripts/nordic-reviewed-tickets.mjs";
+import {matchesReviewedArticleDigest} from "../scripts/norwegian-roros-article-editions.mjs";
+import {hornsyldCurrentDigest144,hornsyldCurrentObserved144} from "../scripts/danish-hornsyld-article-editions144.mjs";
+test("current Hornsyld undated single-ticket edition rechecks only the unchanged named prices",()=>{
+ const [rule]=nordicTicketReviews.get("dk-hornsyld-idraetscenter");
+ const t=hornsyldCurrentObserved144,d=hornsyldCurrentDigest144;
+ assert.equal(matchesReviewedArticleDigest(rule,d,"2027-01-02T06:30:59Z"),false);
+ assert.equal(matchesReviewedArticleDigest(rule,d,t),true);
+ assert.equal(matchesReviewedArticleDigest(rule,d,"2027-05-31T22:00:00Z"),false);
+ for(const wrong of [{...rule,sectionId:"dk-hornslet-svoemmehal"},{...rule,url:"https://example.invalid"}, {...rule,website:"https://example.invalid"},{...rule,offer:{...rule.offer,prices:["other"]}}])assert.equal(matchesReviewedArticleDigest(wrong,d,t),false);
+ assert.equal(matchesReviewedArticleDigest(rule,"0".repeat(64),t),false);
+ const s={id:rule.sectionId,admission:[{...rule.offer,url:rule.url,checkedAt:rule.checkedAt}]};
+ assert.ok(recordNordicTicket(s,rule,{url:rule.url,checkedAt:t},true));
+ assert.deepEqual(s.admission[0].prices,rule.offer.prices);
+ assert.equal(s.admission[0].checkedAt,t);
+ const independent={id:s.id,admission:[{title:"Separate offer",prices:["90 kr."],url:rule.url,checkedAt:t}]};
+ assert.equal(recordNordicTicket(independent,rule,{url:rule.url,checkedAt:t},true),false);
+});
