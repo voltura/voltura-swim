@@ -7,6 +7,181 @@ import {fetchSourceResponse,readSourceResponse} from "./source-response.mjs";
 // digests are retained. The photographs establish ordinary seating, not separate spa lounges.
 export const currentPhotoSeatingDossiers160=[
   {
+    "facilityId": "jorns-badhus",
+    "sectionId": "jorns-badhus",
+    "destination": [
+      "Jörns badhus",
+      "Jörns Bad & Sport AB",
+      "2482",
+      "Jörns badhus",
+      "Badhusgatan 4",
+      "indoor",
+      false
+    ],
+    "website": "https://jornsbadochsport.se/",
+    "url": "https://jornsbadochsport.se/",
+    "title": "JÖRNS BAD OCH SPORT",
+    "canonical": "https://jornsbadochsport.se/",
+    "proof": "Vi har en 16 meters bassäng som lämpar sig perfekt för motionssim.",
+    "photo": "https://jornsbadochsport.se/wp-content/uploads/2023/02/bassang-2048x1535.jpg",
+    "alt": "",
+    "bytes": 458761,
+    "digest": "02dcd1a43a4127f4222a7e481dda3e496698a1403f92949653d0c7af02497d28",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/jorns-badhus",
+        "Jörns badhus - Skellefteå kommun",
+        "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/jorns-badhus",
+        "Här kan du bada, motionsimma, basta och relaxa."
+      ]
+    ],
+    "guidance": "Operatörens aktuella bild visar fasta träbänkar och sittplatser längs bassängens väggar. Kommunen bekräftar namngiven badanläggning och möjlighet till avkoppling. Uppgiften avser vanlig sittyta vid bassängen, inte separat spaavdelning.",
+    "checkedAt": "2027-01-02T15:10:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "vastertorps-simhall",
+    "sectionId": "vastertorps-simhall",
+    "destination": [
+      "Västertorps simhall",
+      "Stockholms stad",
+      "0180",
+      "Västertorps simhall",
+      "Personnevägen 90",
+      "indoor",
+      false
+    ],
+    "website": "https://motionera.stockholm/trana-gymma-simma/vastertorps-simhall/",
+    "url": "https://motionera.stockholm/trana-gymma-simma/vastertorps-simhall/",
+    "title": "Västertorps simhall - Stockholms stad",
+    "canonical": "https://motionera.stockholm/trana-gymma-simma/vastertorps-simhall/",
+    "proof": "Vi har en 25-metersbassäng för både motionssim och lek, en 12-meters undervisningsbassäng, ett stort gym och ett brett utbud av olika gruppträningsaktiviteter.",
+    "photo": "https://motionera.stockholm/optimized/c2x1_medium/siteassets/motionera-simma-och-trana/simhallar/vastertorps-simhall.jpg?format=jpeg",
+    "alt": "En bassäng i Västertorps simhall.",
+    "bytes": 53260,
+    "digest": "a1a4b2493439bc097d6aee6b2a680ccf26e93ff0f8695ed9eb7daf0a8a26f4be",
+    "mime": "image/webp",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://monasimskola.com/vastertorps-simhall/",
+        "Västertorps simhall - Monas simskola",
+        "https://monasimskola.com/vastertorps-simhall/",
+        "Västertorps sim- och idrottshall har en 25-metersbassäng."
+      ]
+    ],
+    "guidance": "Stadens aktuella bild visar sittbänkar längs stora bassängens långsida. Uppgiften avser befintlig inomhushall, inte den planerade ersättningsbyggnaden eller en separat spaavdelning. Kontrollera driftstatus; den befintliga anläggningen planeras stänga under 2027.",
+    "checkedAt": "2027-01-02T15:10:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "actic-friskvagen-varberg",
+    "sectionId": "actic-friskvagen-varberg",
+    "destination": [
+      "Varmbadhuset Friskvågen",
+      "Actic",
+      "1383",
+      "Varmbadhuset Friskvågen",
+      "Strandgatan 5",
+      "indoor",
+      false
+    ],
+    "website": "https://www.actic.se/hitta-gym/gym-i-varberg/varberg-friskvagen/bad/",
+    "url": "https://www.actic.se/hitta-gym/gym-i-varberg/varberg-friskvagen/bad/",
+    "title": "Gym & bad i Varberg – Actic Friskvågen",
+    "canonical": "",
+    "proof": "I vårt varmbadhus kan du njuta av ett avkopplande bad i vår 12,5-metersbassäng, som är temperad till 32 grader.",
+    "photo": "https://www.actic.se/wp-content/uploads/2020/12/92379183_Actic_Friskvagen_Varberg8-kopiera.jpg",
+    "alt": "Actic Friskvågen Varberg simbassäng",
+    "bytes": 889766,
+    "digest": "48a8965e9fa4ce26d745c425bd1a6fb9429aac488195903303108764437cf2dd",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://visitvarberg.se/uppleva/varmbadhuset",
+        "Varmbadhuset | Visit Varberg",
+        "https://visitvarberg.se/uppleva/varmbadhuset",
+        "Än idag kan du njuta av ett avkopplande bad i 12,5 metersbassängen som är fylld med 32 gradigt vatten."
+      ]
+    ],
+    "guidance": "Actics aktuella bild från Varmbadhusets simbassäng visar fasta träbänkar längs båda långsidorna i det historiska bassängrummet. Uppgiften avser vanlig sittplats i inomhusbadet, inte separat spaavdelning.",
+    "checkedAt": "2027-01-02T15:10:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "adalshallen-simhall",
+    "sectionId": "adalshallen-simhall",
+    "destination": [
+      "Ådalshallen simhall",
+      "Kramfors kommun",
+      "2282",
+      "Ådalshallen simhall",
+      "Sporthallsgatan 1",
+      "indoor",
+      false
+    ],
+    "website": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/adalshallen.html",
+    "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/adalshallen.html",
+    "title": "Ådalshallen | Kramfors kommun",
+    "canonical": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/adalshallen.html",
+    "proof": "Simhallen är barnvänlig med två bassänger och ett badlandskap.",
+    "photo": "https://www.kramfors.se/images/18.1c52ea031a0adc190d9931b/1790079683740/_M5D1463.webp",
+    "alt": "En stor simbassäng med en jättestor badring.",
+    "bytes": 61820,
+    "digest": "843e7eef797ae6a3305ae3631af9a7f6d6d75e84afe550304783a031f24b5444",
+    "mime": "image/webp",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.barnsemester.se/index.php?Itemid=52&id=2743&kommunit=105&option=com_attractions&view=attraktioner",
+        "Ådalshallen Simhall (Barnsemester.se)",
+        "",
+        "Simhall i centrala Kramfors med flera bassänger och många olika möjligheter inom friskvården."
+      ]
+    ],
+    "guidance": "Kommunens aktuella bild visar vilstolar samt vanliga stolar och bord längs stora bassängens kant. Uppgiften avser möblerad sittyta i simhallen, inte separat spaavdelning.",
+    "checkedAt": "2027-01-02T15:10:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "osmo-simhall",
+    "sectionId": "osmo-simhall",
+    "destination": [
+      "Ösmo simhall",
+      "Nynäshamns kommun",
+      "0192",
+      "Ösmo simhall",
+      "Ösmo centrum 2",
+      "indoor",
+      false
+    ],
+    "website": "https://nynashamn.se/uppleva/se--gora/osmo-simhall",
+    "url": "https://nynashamn.se/uppleva/se--gora/osmo-simhall",
+    "title": "Ösmo simhall - Nynäshamns kommun",
+    "canonical": "https://nynashamn.se/uppleva/se--gora/osmo-simhall",
+    "proof": "Simhallen har tre olika bassänger för alla åldrar.",
+    "photo": "https://nynashamn.se/images/18.68d8913919b355c84d646f9f/1767009409506/simhallen.jpg",
+    "alt": "Simhall invändigt med stor bassäng",
+    "bytes": 585793,
+    "digest": "430dcb3aeae6e10c304751d0ac81e617689b2e062990b36622c9f372b29e2abb",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.osmosim.se/nyheter/2026-09/228-nyhetsbrev-september-2026/",
+        "Nyhetsbrev september 2026",
+        "",
+        "ÖSS använder simhallen många timmar per vecka och det är vårt hemmavatten."
+      ]
+    ],
+    "guidance": "Kommunens aktuella bild visar sittbänkar vid fönstren längs stora bassängen. Uppgiften avser vanlig sittyta vid inomhusbadet, inte en separat spaavdelning.",
+    "checkedAt": "2027-01-02T15:10:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
     "facilityId": "savar-simhall",
     "sectionId": "savar-simhall",
     "destination": [
@@ -1928,6 +2103,17 @@ export const isCurrentPhotoSeating160=url=>currentPhotoSeatingDossiers160.some(d
 const invisible=($,n)=>n.closest("[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike").length||n.parents().addBack().toArray().some(x=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)/iu.test($(x).attr("style")??""));
 const absolute=(src,url)=>{try{return new URL(src,url).href}catch{return ""}};
 function article(html,url,title,canonical,proof){
+ // Exact Jörn operator theme publishes its duplicate identical title.
+ if(url==="https://jornsbadochsport.se/"){
+  const $=load(html),titles=$("head > title"),links=$('head link[rel~="canonical" i]');
+  if(titles.length===2){
+   if(titles.toArray().some(n=>$(n).text().trim()!==title)||links.length!==1||links.attr("href")!==url||
+      $("h1").length!==1||$("h1").text().trim()!=="JÖRNS BAD OCH SPORT"||$("base,meta[http-equiv=refresh i]").length)
+    throw Error("Unverified exact Jörn duplicate-title source");
+   titles.eq(1).remove();html=$.html();
+  }
+ }
+
  // Two exact completed Liljewall project pages emit their self canonical and
  // a second empty SEO canonical. Normalize only that observed extra element.
  const projectNames=new Map([
@@ -1961,13 +2147,19 @@ export function verifyCurrentPhotoSeating160(url,owner,others){
  const text=article(owner,url,d.title,d.canonical,d.proof);
  return [text,...d.other.map(([u,t,c,p],i)=>article(others[i],u,t,c,p))].join(" ");
 }
-export function verifiedCurrentPhotoBytes160(url,bytes){
+// The same inspected Västertorp image is randomly returned by the image CDN
+// as one of two exact encoded variants. Only these pinned bytes are equivalent.
+const photoVariant160=d=>d.sectionId==="vastertorps-simhall"?{mime:"image/jpeg",bytes:118822,digest:"6776d58aae40c13809cdc32830bc8ce462afed89a3259db4b5a554e316a27a2d"}:null;
+export function verifiedCurrentPhotoBytes160(url,bytes,mime){
  const d=currentPhotoSeatingDossiers160.find(x=>x.url===url);
  if(!d||!(bytes instanceof Uint8Array))throw Error("Unknown current seating photograph");
- const exactAvif=d.mime==="application/octet-stream"&&["hertso-badhus","burlovsbadet"].includes(d.sectionId)&&d.photo.endsWith(".avif");
+ const alternate=photoVariant160(d);
+ const expected=alternate&&bytes.byteLength===alternate.bytes&&(mime===undefined||mime===alternate.mime)?alternate:d;
+ if(mime!==undefined&&expected.mime!==mime)throw Error("Changed current seating photo bytes");
+ const exactAvif=expected.mime==="application/octet-stream"&&["hertso-badhus","burlovsbadet"].includes(d.sectionId)&&d.photo.endsWith(".avif");
  const sig=exactAvif?Buffer.from(bytes.subarray(4,12)).toString("ascii")==="ftypavif":
-  d.mime==="image/jpeg"?bytes.subarray(0,3).join(",")==="255,216,255":d.mime==="image/png"?bytes.subarray(0,8).join(",")==="137,80,78,71,13,10,26,10":bytes.subarray(0,4).join(",")==="82,73,70,70"&&bytes.subarray(8,12).join(",")==="87,69,66,80";
- if(bytes.byteLength!==d.bytes||!sig||createHash("sha256").update(bytes).digest("hex")!==d.digest)throw Error("Changed current seating photo bytes");
+  expected.mime==="image/jpeg"?bytes.subarray(0,3).join(",")==="255,216,255":expected.mime==="image/png"?bytes.subarray(0,8).join(",")==="137,80,78,71,13,10,26,10":bytes.subarray(0,4).join(",")==="82,73,70,70"&&bytes.subarray(8,12).join(",")==="87,69,66,80";
+ if(bytes.byteLength!==expected.bytes||!sig||createHash("sha256").update(bytes).digest("hex")!==expected.digest)throw Error("Changed current seating photo bytes");
  return d.digest;
 }
 export async function readCurrentPhotoSeating160(url,fetchOfficial,fetchImpl=fetch){
@@ -1986,12 +2178,18 @@ export async function readCurrentPhotoSeating160(url,fetchOfficial,fetchImpl=fet
   }
   await alias.body?.cancel();photoUrl=new URL(location,d.photo).href;
  }
- const r=await fetchSourceResponse(photoUrl,{redirect:"error",headers:{accept:d.mime},signal:AbortSignal.timeout(12000)},fetchImpl);
+ // The exact Stockholm image optimizer URL explicitly requests JPEG; its
+ // observed negotiated response is WebP. Preserve the observed request and
+ // continue pinning the actual returned MIME, byte length and digest.
+ const photoAccept=d.sectionId==="vastertorps-simhall"?"image/jpeg":d.mime;
+ const r=await fetchSourceResponse(photoUrl,{redirect:"error",headers:{accept:photoAccept},signal:AbortSignal.timeout(12000)},fetchImpl);
+ const responseMime=(r.headers.get("content-type")??"").split(";")[0];
+ const alternate=photoVariant160(d),expected=alternate&&responseMime===alternate.mime?alternate:d;
  // This exact Hemsö photograph is gzip transport-encoded by its CDN. HTTP
  // Content-Length is encoded size; the decoded WebP remains length/hash pinned.
  const exactTransportEncoding=d.sectionId==="medley-tyreso-aquarena"&&r.headers.get("content-encoding")==="gzip";
- if(r.status!==200||r.redirected||r.url!==photoUrl||r.headers.has("refresh")||(r.headers.get("content-type")??"").split(";")[0]!==d.mime||(!exactTransportEncoding&&r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==d.bytes)){
+ if(r.status!==200||r.redirected||r.url!==photoUrl||r.headers.has("refresh")||responseMime!==expected.mime||(!exactTransportEncoding&&r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==expected.bytes)){
   await r.body?.cancel();throw Error("Current seating photograph unavailable or changed");
  }
- return {digest:verifiedCurrentPhotoBytes160(url,await readSourceResponse(r,"bytes")),text};
+ return {digest:verifiedCurrentPhotoBytes160(url,await readSourceResponse(r,"bytes"),responseMime),text};
 }

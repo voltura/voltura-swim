@@ -96,3 +96,24 @@ test("Exact Liljewall dual-canonical AVIF project keeps blank SEO only and decod
   assert.throws(()=>bytes(d.url,new Uint8Array([0,0,0,28,102,116,121,112,97,118,105,102])),/Changed current seating photo bytes/);
  }
 });
+test("Exact Jörn theme normalizes only its duplicate identical title",()=>{
+ const d=dossiers.find(r=>r.sectionId==="jorns-badhus"),b=others(d);
+ const a=own(d).replace("</head>","<title>"+d.title+"</title></head>");
+ assert.ok(verify(d.url,a,b).includes(d.proof));
+ assert.throws(()=>verify(d.url,a.replace("<title>"+d.title+"</title></head>","<title>Other venue</title></head>"),b));
+ assert.throws(()=>verify(d.url,a.replace("<h1>"+d.title+"</h1>","<h1>Other venue</h1>"),b));
+ assert.throws(()=>verify(d.url,a.replace("</head>","<title>"+d.title+"</title></head>"),b));
+ const unrelated=dossiers.find(r=>r.sectionId==="osmo-simhall");
+ assert.throws(()=>verify(unrelated.url,own(unrelated).replace("</head>","<title>"+unrelated.title+"</title></head>"),others(unrelated)));
+});
+test("Västertorp image optimizer keeps exact request and returned MIME and digest guards",async()=>{
+ const d=dossiers.find(r=>r.sectionId==="vastertorps-simhall"),get=u=>u===d.url?own(d):others(d)[0];
+ const fake=mime=>async(url,init)=>{
+  assert.equal(String(url),d.photo);assert.equal(new Headers(init.headers).get("accept"),"image/jpeg");
+  const r=new Response(new Uint8Array([82,73,70,70,0,0,0,0,87,69,66,80]),{status:200,headers:{"content-type":mime}});
+  Object.defineProperty(r,"url",{value:d.photo});return r;
+ };
+ await assert.rejects(read(d.url,get,fake("image/jpeg")),/Changed current seating photo bytes/);
+ await assert.rejects(read(d.url,get,fake("image/png")),/unavailable or changed/);
+ await assert.rejects(read(d.url,get,fake("image/webp")),/Changed current seating photo bytes/);
+});
