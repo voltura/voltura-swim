@@ -225,6 +225,19 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
     const links = structuredClone(section.visit.links);
     const notes = [...section.visit.notes];
     let reviewId=section.id;
+    if(section.id==="fi-ilmajoen-uimahalli"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      const old=modes.find(r=>r.website.startsWith("https://api.lipas.fi/")),owner=modes.find(r=>!r.website.startsWith("https://api.lipas.fi/"));
+      assert.deepEqual(old.entries.find(e=>e.scoped152Source),owner.entries.find(e=>e.scoped152Source));
+      assert.deepEqual(owner.entries.find(e=>e.scoped152Source).amenities,{accessible:true});
+      reviewId+=review.website===old.website?":lipas":":owner";
+    }
+    if(section.id==="fi-teivaan-hehku-lahti"){
+      const current=review.entries.some(e=>e.scoped152Source);
+      assert.equal(review.address,current?"Jalkarannantie 19, 15900 Lahti":null);
+      reviewId+=current?":exact-address":":historical-addressless";
+    }
     if(["fi-teuvan-uimahalli","fi-padasjoen-uimahalli-jokihelmi","fi-mynamaen-uimahalli"].includes(section.id)){
       const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
       assert.equal(modes.length,2);
@@ -504,7 +517,7 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         assert.deepEqual(oldSection.amenities.hotTub,{available:null});
       }
     }
-    if (section.id === "fi-teivaan-hehku-lahti") {
+    if (section.id === "fi-teivaan-hehku-lahti" && !review.entries.some(e=>e.scoped152Source)) {
       const prior=review.entries.find(e=>e.pools),next=review.entries.find(e=>e.scoped109Amenity);
       assert.equal(prior.checkedAt,"2026-12-30T04:25:58.780Z");
       assert.deepEqual(prior.pools,[{name:"Lämminvesiallas",kind:"leisure",add:true,temperature:[34,34]}]);
@@ -821,6 +834,7 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       reviewId==="fi-aurajarvi-sastamala:historical"?"2027-01-01T14:04:39.879Z":
       reviewId==="fi-loyly-helsinki:historical"?"2027-01-01T15:55:29.288Z":
       reviewId==="fi-luoto-kuopio:historical"?"2027-01-01T16:12:15.999Z":
+      reviewId==="fi-teivaan-hehku-lahti:historical-addressless"?"2027-01-02T10:09:22.070Z":
       reviewId==="fi-lainesauna:historical-address"?"2027-01-02T09:44:00.000Z":
       reviewId==="fi-ouluntullin-avantosaunat:old-address"?"2027-01-02T02:30:05.445Z":
       reviewId==="fi-keitelen-avantouintipaikka:old-address"?"2027-01-02T03:08:26.053Z":
