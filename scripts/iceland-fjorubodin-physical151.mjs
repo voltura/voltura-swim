@@ -26,6 +26,7 @@ export function applyFjorubodinPhysical151(market,f,s,entry,time){
  const at=Date.parse(time);
  if(market!=="is"||s.id!==r.sectionId||!Number.isFinite(at)||at<Date.parse(r.checkedAt)||at>=Date.parse("2027-07-01T00:00:00Z")||!isNordicReviewDestination(market,f,s,entry,r,time)||f.sections.length!==1||f.sections[0]!==s||f.directory!==r.directory||entry.facility.directory!==r.directory||!exact(s)||!exact(entry.section))return false;
  let changed=false;
- for(const field of ["gym","divingTower"])if(unknown(s.amenities[field])&&unknown(entry.section.amenities[field])){s.amenities[field]={available:false,source:{url:website,checkedAt:r.checkedAt},validTo:"2027-06-30",guidance:r.guidance[field]};changed=true;}
+ // The ordinary gym answer already has an independent reviewed route. Keep its exact source and only add the newly verified tower fact.
+ for(const field of ["divingTower"])if(unknown(s.amenities[field])&&unknown(entry.section.amenities[field])){s.amenities[field]={available:false,source:{url:website,checkedAt:r.checkedAt},validTo:"2027-06-30",guidance:r.guidance[field]};changed=true;}
  return changed;
 }
