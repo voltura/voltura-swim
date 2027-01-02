@@ -1,3 +1,4 @@
+import {solabadetWhirlpoolRow129,recordSolabadetWhirlpool129} from "./norwegian-solabadet-panels129.mjs";
 import {isDeepStrictEqual} from "node:util";
 import {kvinnheradAbsenceRows,isKvinnheradNamedPool} from "./norwegian-kvinnherad-pool-inventory.mjs";
 
@@ -17,6 +18,7 @@ const austevoll="https://www.austevollbadet.no/";
 const austratt="https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall";
 const rows=[
   ...kvinnheradAbsenceRows,
+  solabadetWhirlpoolRow129,
   // Current municipal public pool inventory (native23:50:42.958Z
   // 61fb128ccc3ac342f1fe29220f2c76ce99684fd3aaf292d381097fa1ada740e3)
   // identifies precisely the same two public pools, nominal 28/32°C.
@@ -858,6 +860,7 @@ export const norwegianOrdinaryPoolReviews=rows.map(({proof,guidance,until:rowUnt
 }));
 export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluatedAt=source.checkedAt){
   const pin=norwegianOrdinaryPoolReviews.find(r=>r.sectionId===section.id);
+  if(pin?.sectionId==="no-solabadet")return isDeepStrictEqual(pin,review)&&recordSolabadetWhirlpool129(section,pin,source,evaluatedAt);
   // The exact Kolvereid owner names two ordinary basins in its current
   // inventory, but historical records only attach lane provenance; no
   // poolMeasurements or nominal temperatures have been established.

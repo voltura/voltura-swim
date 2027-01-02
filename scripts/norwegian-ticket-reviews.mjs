@@ -1,3 +1,4 @@
+import {solabadetTicket129} from "./norwegian-solabadet-panels129.mjs";
 import {sagenePass123} from "./norwegian-sagene-pass123.mjs";
 import {eknesTariff123} from "./norwegian-eknes-tariff123.mjs";
 import {grimstadTariff2027} from "./norwegian-grimstad-2027-tariff.mjs";
@@ -20,6 +21,7 @@ import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  solabadetTicket129,
   eknesTariff123,
   sagenePass123,
   grimstadTariff2027,

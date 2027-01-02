@@ -219,7 +219,10 @@ function recordGeometryEdition(section, review, source, rechecked) {
     current?.url === "https://www.bjorkebadet.no/fasiliteter/" &&
     source.url === "https://www.bjorkebadet.no/fasiliteter/varmtvannsbasseng/" &&
     review.digest === "b0824fcfb9a825f2d8310c813db7e068cde0469a6e9cb204c23b71f67b7283b0";
-  const sameSourceExpansion = review.geometryPriorSource && (current?.url === source.url || vesturbaerTechnicalPage || hofnMunicipalPage || grottebadetFederationPage || odderOperatorPage || grindstedPoolPage || fjellhamarPhysicalPage || bjorkebadetTherapyPage) &&
+  const solabadetArchitectPage=section.id==="no-solabadet"&&section.website==="https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/solabadet/"&&
+    section.address==="Kornbergvegen 24, 4055 Sola"&&current?.url==="https://rogalandkunstsenter.no/2025/12/04/kunstkonsulent-til-solabadet-sola-kommune/"&&
+    source.url==="https://nunoarkitektur.no/prosjekter/bad/Sola-sv%C3%B8mmehall"&&review.digest==="6691481a1929aa89929cf0ba54559ba73685623318112b0e51a84497808b786c";
+  const sameSourceExpansion = review.geometryPriorSource && (current?.url === source.url || solabadetArchitectPage || vesturbaerTechnicalPage || hofnMunicipalPage || grottebadetFederationPage || odderOperatorPage || grindstedPoolPage || fjellhamarPhysicalPage || bjorkebadetTherapyPage) &&
     isDeepStrictEqual(current, review.geometryPriorSource) &&
     Date.parse(current.checkedAt) <= Date.parse(source.checkedAt) && isDeepStrictEqual(before, prior) &&
     prior.every((pool,i) => Object.entries(pool).every(([key,value]) => isDeepStrictEqual(next[i][key],value)));

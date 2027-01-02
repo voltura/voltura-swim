@@ -1,3 +1,4 @@
+import {solabadetPublicPanelDigest} from "./norwegian-solabadet-panels129.mjs";
 import {isEknesTariff123} from "./norwegian-eknes-tariff123.mjs";
 import {isDalenTariff121} from "./norwegian-dalen-tariff121.mjs";
 import {matchesStavangerTariff121} from "./norwegian-stavanger-tariffs121.mjs";
@@ -345,7 +346,7 @@ export function applyNordicReviewedArticle(page, section, data, checkedAt) {
       rule.hellulaugAccess && !matchesHellulaugAccessSection(section) || !(Date.parse(rule.checkedAt) <= Date.parse(checkedAt)))) {
     throw new Error("Operator article changed. Review the current wording before refreshing these facts.");
   }
-  const verified=page.rules.filter(rule=>matchesReviewedArticleDigest(rule, registry ? registeredPoolDigest(data,rule.registryId) : rule.gardabaerTariff2027 ? gardabaer2027TariffDigest(data,page.url) : rule.vokVisibleTariff === true ? vokVisiblePriceFingerprint(data,page.url).digest : rule.earthVisibleTariff === true ? earthLagoonVisiblePriceFingerprint(data,page.url).digest : digest, checkedAt));
+  const verified=page.rules.filter(rule=>matchesReviewedArticleDigest(rule, registry ? registeredPoolDigest(data,rule.registryId) : rule.solabadetPanel129 ? solabadetPublicPanelDigest(data,page.url,rule.solabadetPanel129) : rule.gardabaerTariff2027 ? gardabaer2027TariffDigest(data,page.url) : rule.vokVisibleTariff === true ? vokVisiblePriceFingerprint(data,page.url).digest : rule.earthVisibleTariff === true ? earthLagoonVisiblePriceFingerprint(data,page.url).digest : digest, checkedAt));
   let applicable=page.rules;
   if(verified.length!==page.rules.length){
     const tariff=page.rules.find(rule=>matchesStavangerTariff121(rule,data,checkedAt)||
