@@ -47,6 +47,7 @@ import {danishSnejbjerg140Readers} from "./danish-snejbjerg-physical140.mjs";
 import {danishStoevring140Readers} from "./danish-stoevring-physical140.mjs";
 import {danishTerndrup140Readers} from "./danish-terndrup-physical140.mjs";
 import {danishSydthy141Readers} from "./danish-sydthy-physical141.mjs";
+import {danishFrederikshavn142Readers} from "./danish-frederikshavn-physical142.mjs";
 import {danishFrederiksvaerk140Readers} from "./danish-frederiksvaerk-physical140.mjs";
 import {danishHoersholm140Readers} from "./danish-hoersholm-physical140.mjs";
 import {danishRoenne140Readers} from "./danish-roenne-physical140.mjs";
@@ -254,6 +255,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.danishStoevring140ValidTo!==undefined&&danishStoevring140Readers.has(rule.sectionId))page.readDocument=danishStoevring140Readers.get(rule.sectionId);
     if(rule.danishTerndrup140ValidTo!==undefined&&danishTerndrup140Readers.has(rule.sectionId))page.readDocument=danishTerndrup140Readers.get(rule.sectionId);
     if(rule.danishSydthy141ValidTo!==undefined&&danishSydthy141Readers.has(rule.sectionId))page.readDocument=danishSydthy141Readers.get(rule.sectionId);
+    if(rule.danishFrederikshavn142ValidTo!==undefined&&danishFrederikshavn142Readers.has(rule.sectionId))page.readDocument=danishFrederikshavn142Readers.get(rule.sectionId);
     if(rule.danishFrederiksvaerk140ValidTo!==undefined&&danishFrederiksvaerk140Readers.has(rule.sectionId))page.readDocument=danishFrederiksvaerk140Readers.get(rule.sectionId);
     if(rule.danishHoersholm140ValidTo!==undefined&&danishHoersholm140Readers.has(rule.sectionId))page.readDocument=danishHoersholm140Readers.get(rule.sectionId);
     if(rule.danishRoenne140ValidTo!==undefined&&danishRoenne140Readers.has(rule.sectionId))page.readDocument=danishRoenne140Readers.get(rule.sectionId);
