@@ -865,6 +865,23 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{cafe:"Við sjálfa jarðhitalaugina í Laugafelli er sér snyrtihús með salerni og búningsklefum, ekki sérstakt kaffihús. Núverandi sjálfstæð ferðalýsing ráðleggur gestum að taka allan mat og vistir með sér. Þetta á aðeins við afmarkaða baðaðstöðu og útilokar ekki eldunaraðstöðu í skálum; opnun skála, aðgengi og verð eru óstaðfest hér."},
   },
 
+  // 132 September 2026 commissioned aquatic unit. Current municipal
+  // commissioning report and independent complete phase-three room
+  // inventory from the actual contractor agree. Contractor's project page
+  // https://tharfathing.is/verkefnin-okkar/ native 2027-01-02T01:23:30.276Z
+  // SHAa25a3c5d5104d9d279710e3a4bf24daac42239abad51bbda7a127594357e2bbb.
+  // This is the ordinary aquatic unit, not the adjacent school sports hall.
+  {
+    sectionId:"is-urridaholtslaug",
+    destination:["Urriðaholtslaug","Garðabær","1300","Urriðaholtslaug","Vinastræti 1–3, 210 Garðabær","indoor",false],
+    website:"https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
+    url:"https://www.gardabaer.is/frettir/ithrottamidstod-urridaholts-tekin-formlega-i-notkun",
+    checkedAt:"2027-01-02T01:23:29.139Z",digest:"636da8bc82967e02c8f20101f5338154c38d3c4d6f84dee42e49c145af47b336",
+    poolNames:["Innilaug","Vaðlaug"],scopedPhysical118:true,validTo,until,
+    prior:{gym:blank},absent:["gym"],amenities:{gym:"íþróttasalur og innisundlaug"},
+    amenityGuidance:{gym:"Í afmarkaðri sundlaugaraðstöðu Urriðaholts er innilaug, búningsaðstaða, innrauð sauna, vaðlaug og heitur pottur, en ekki sérstakur tækjasalur. Íþróttasalur er sérstök aðstaða skólans og íþróttafélaga samkvæmt verktaka. Þetta á aðeins við sundlaugina, ekki aðra starfsemi, og staðfestir ekki opnun eða aðgang að íþróttasalnum."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
