@@ -162,6 +162,18 @@ const inventory = [
     poolCount:undefined,shapes:[[["Pääallas",50,"lap"]],[["Pääallas",50,"lap"],["Lastenallas",10,"leisure"]]],
     url:"https://hyvinvointia.kymenhva.fi/palveluhakemisto/uimahallit/",checkedAt:"2027-01-01T16:38:46.018Z",digest:"15e3d2ec93c2b9e34d4fce7aa824e6aef07274263ce37934b29fc5bccaca66d0",
     note:"Katariinan maauimalassa on erilliset 50 metrin uima-allas ja lastenallas. Tieto koskee tavallista kesäajan ulkoallasaluetta, ei vahvistus tulevasta aukiolosta. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // Current city complete four categories including integrated massage in
+  // multipurpose pool; independent technical registry 170 four typed
+  // basins (325+126+65+285=801m²), native SHA
+  // c63f5a77f1fe7a8a815c5aa27a827056a233c0d4730f4a2a9cd0b2d8f511c17c.
+  // Active LIPAS506027 SHA dbad17df6617213197a115bc55c8075c2cd3e14e76b0cfc6794a97ca39ea253c
+  // includes fourth pool temperature-only metadata and total801; the
+  // older three stored length rows are not a conflicting basin count.
+  // Do not infer temperature, water access, or future replacement inventory.
+  {section:"fi-virkistysuimala-vesikko",website:"https://www.joensuu.fi/vapaa-aika/liikunta-ja-ulkoilupaikat/vesikko/",address:"Uimarintie 1, 80100 JOENSUU",
+    poolCount:undefined,shapes:[[[ "Pääallas",25,"lap"],["Allas 2",13,null],["Allas 3",11,null]]],
+    url:"https://www.joensuu.fi/vapaa-aika/liikunta-ja-ulkoilupaikat/vesikko/",checkedAt:"2027-01-02T04:26:26.213Z",digest:"e8c0ecf807d660d273e9f9ce9d79226f86d2cf6e3893666daf8175ad3fdd693a",
+    note:"Joensuun kaupungin mukaan Vesikon nykyiset altaat ovat kuntouinti-, hyppy-, lasten- ja monitoimiallas. Monitoimialtaassa on vesiliukumäki ja hierontapisteitä. Tekninen allasluettelo vahvistaa neljä erillistä allastyyppiä. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tieto ei koske tulevaa Mehtimäen uimahallia. Tiedot tarkistettu 2.1.2027."},
   // Current municipal Nov24 and independent Ministry-supported post-expansion three outdoor typed https://www.uimahalliportaali.fi/SwimmingHalls/Details/18.
   {section:"fi-hyvinkaan-sveitsin-ulkouimala",website:"https://www.hyvinkaa.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/sveitsin-uimala/",address:"Teerimäenkatu 6, 05900 Hyvinkää",environment:"outdoor",
     poolCount:undefined,shapes:[[["Pääallas",50,"lap"],["Lastenallas",null,null],["Hyppyallas (1, 3, 5 ja 10 m)",null,null]],[["Pääallas",50,"lap"]]],
