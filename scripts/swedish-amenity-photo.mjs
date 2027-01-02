@@ -92,12 +92,52 @@ export async function readKramforsRelax(url,fetchOfficial,fetchImpl=fetch){
  if(bytes.byteLength!==87747||digest!==kramforsRelaxDigest)throw Error("Kramforsviken photograph changed");
  return {digest,text};
 }
-const amenities=reviewedFilterArticles([helsingborgTowerReview,kramforsRelaxReview],(article,url)=>{
- const review=[helsingborgTowerReview,kramforsRelaxReview].find(r=>r.url===url);
+
+export const siljansnasRelaxArticle="https://www.visitdalarna.se/boende/anlaggning/siljansnas-hotell";
+export const siljansnasRelaxOwner="https://siljansnashotell.se/om-oss/";
+export const siljansnasRelaxPhoto="https://images.citybreak.com/image.aspx?ImageId=14576155&fitaspect=1&width=750&height=460";
+export const siljansnasRelaxDigest="d683aa15f8e513a811b79cb905621b39f51c62ca7c9626e60f316e39b59784de";
+// Visit Dalarna's currently displayed photograph unmistakably shows actual
+// reclining sun loungers next to the outdoor pool, not just restaurant
+// furniture upstairs. Owner current page independently confirms the exact
+// address and seasonal pool; do not infer 2027 dates or seat availability.
+export const siljansnasRelaxReview={
+ market:"se",facilityId:"siljansnas-hotell-pool",sectionId:"siljansnas-hotell-pool",
+ key:"relaxArea",available:true,
+ destination:["Siljansnäs Hotells pool","Siljansnäs Hotell","2029","Siljansnäs Hotells pool","Buffils Annas väg 18","outdoor",false],
+ website:siljansnasRelaxOwner,url:siljansnasRelaxArticle,checkedAt:"2027-01-02T02:46:43.479Z",validTo:"2027-05-31",
+ digest:siljansnasRelaxDigest,proof:"Sommartid finns en utomhuspool och en stor härlig veranda.",
+ guidance:"Visit Dalarnas aktuellt publicerade foto av Siljansnäs Hotells utomhuspool visar särskilda solstolar vid bassängen. Hotellet bekräftar samma pool och adress, och anger att poolen är säsongsstängd. Kontrollera årets öppning och tillgång; ingen garanti för ledig solstol eller utebadets öppettider."
+};
+export function verifySiljansnasRelaxPages(regional,owner){
+ const $=load(regional),photo=$("img[src]").filter((_,n)=>$(n).attr("src")==="//images.citybreak.com/image.aspx?ImageId=14576155&fitaspect=1&width=750&height=460");
+ const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike";
+ if($("base,head meta[http-equiv=refresh i]").length||photo.length!==1||
+    photo.attr("alt")!=="Utomhuspool framför en vit byggnad med terrass, glasräcke och flera vita parasoller under blå himmel.."||
+    photo.closest(hidden).length||photo.parents().addBack().toArray().some(n=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)/iu.test($(n).attr("style")??"")))throw Error("Siljansnas pool photo attribution changed");
+ const regionalText=nordicPageFingerprint(regional,siljansnasRelaxArticle).text,own=nordicPageFingerprint(owner,siljansnasRelaxOwner).text;
+ if(!regionalText.includes("Siljansnäs Hotell")||!regionalText.includes(siljansnasRelaxReview.proof)||
+    !own.includes("Buffils Annas väg 18")||!own.includes("Poolen är nu stängd för säsongen."))throw Error("Siljansnas pool identity or season scope changed");
+ return regionalText;
+}
+export async function readSiljansnasRelax(url,fetchOfficial,fetchImpl=fetch){
+ if(url!==siljansnasRelaxArticle)throw Error("Wrong Siljansnas photo publisher");
+ const [regional,owner]=await Promise.all([fetchOfficial(url),fetchOfficial(siljansnasRelaxOwner)]);
+ const text=verifySiljansnasRelaxPages(regional,owner);
+ const r=await fetchSourceResponse(siljansnasRelaxPhoto,{redirect:"error",headers:{accept:"image/jpeg"},signal:AbortSignal.timeout(12000)},fetchImpl);
+ if(r.status!==200||r.redirected||r.url!==siljansnasRelaxPhoto||r.headers.has("refresh")||!/^image\/jpeg(?:;|$)/iu.test(r.headers.get("content-type")??"")||
+ (r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==27922)){await r.body?.cancel();throw Error("Siljansnas photograph unavailable or changed");}
+ const bytes=await readSourceResponse(r,"bytes"),digest=createHash("sha256").update(bytes).digest("hex");
+ if(bytes.byteLength!==27922||digest!==siljansnasRelaxDigest)throw Error("Siljansnas photograph changed");
+ return {digest,text};
+}
+const photoReviews=[helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview];
+const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
+ const review=photoReviews.find(r=>r.url===url);
  if(!review||article?.digest!==review.digest||typeof article.text!=="string")throw Error("Unverified Swedish photo review");
  return article;
 },"swedishAmenities");
 export const swedishPhotoAmenityPages=amenities.pages;
 export function refreshSwedishPhotoAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
- return amenities.refreshSweden(facilities,previousSections,url=>url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
+ return amenities.refreshSweden(facilities,previousSections,url=>url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
 }
