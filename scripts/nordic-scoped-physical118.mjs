@@ -718,6 +718,50 @@ export const nordicScopedPhysical118Reviews=[
   },
 
 
+
+  // 130: current Reykjavík owner full public pool and detailed
+  // construction inventory native @2027-01-02T00:25:55.042Z
+  // https://reykjavik.is/en/dalslaug-pool
+  // SHA0dac9c1e017177c194ed4637e8b3c1e97d376120bbf1872cc4e1a6d95fe8581a;
+  // https://reykjavik.is/en/dalslaug/about-dalslaug @00:25:55.402Z
+  // SHA7537551cee72516681e43d58a44f159d9fda642833b2b01d2644f93cfb1cec23.
+  // Current municipal comparative register explicitly distinguishes
+  // Dalslaug wet steam from Grafarvogslaug separate dry sauna barrels:
+  // https://reykjavik.is/adgengi-i-sundlaugum @00:26:26.400Z
+  // SHA0f0998a2ba4e7587b39cd8deb0a1adbaab2641be2df41011345c5478310cdba2.
+  // Independent current exact explicit no dry below. A second specialist
+  // route returned 429 and is not relied on or recorded as native proof.
+  {
+    sectionId:"is-dalslaug",
+    destination:["Dalslaug","Reykjavíkurborg","0000","Dalslaug","Úlfarsbraut 128, 113 Reykjavík","mixed",false],
+    website:"https://reykjavik.is/dalslaug",url:"https://www.fartravel.is/iceland/attractions/dalslaug",
+    checkedAt:"2027-01-02T00:25:56.177Z",digest:"800dab60a5edad6e8868d5505de05a4f4b17b35347a08ab51e8b64c0cbbe1307",
+    poolNames:["25 m laug","Innilaug","Barnalaug","Vaðlaug"],scopedPhysical118:true,validTo,until,
+    prior:{sauna:{available:null,source:{url:"https://reykjavik.is/dalslaug",checkedAt:"2026-12-31T11:44:27.772Z"}}},absent:["sauna"],
+    amenities:{sauna:"no dry sauna"},
+    amenityGuidance:{sauna:"Í afmarkaðri almenningssundlaug Dalslaugar er eimbað (rakt gufubað). Nákvæm núverandi lýsing staðfestir að engin sérstök þurr- eða innrauð sauna er í sundlauginni. Þetta útilokar hvorki eimbað né aðra starfsemi í skóla-, íþrótta- og menningarmiðstöðinni; staðfestið framboð við heimsókn."},
+  },
+  // 130: complete current Reykjanesbær owner scope, including steam
+  // https://www.reykjanesbaer.is/mannlif/sundlaugar/vatnaverold
+  // @2027-01-02T00:25:56.638Z SHAadf4ec53999f87635235e80b1085ea6d035509a005546b1854324fe887d516ce;
+  // separate independent current exact explicit no Finnish/dry below.
+  // Historical physical accessibility register corroborates same full
+  // bath footprint without proving current gym or access operation:
+  // https://godadgang.dk/faktaark/reykjanesbaer-sundmi-stoe-vatnaveroeld-7492
+  // @00:25:57.282Z SHAaac062e8de2571ef7e56696caadea2ea88a0b431af655150b6eeacf4b7140eec.
+  {
+    sectionId:"is-vatnaverold-reykjanesbae",
+    destination:["Vatnaveröld Reykjanesbæ","","2000","Vatnaveröld Reykjanesbæ","Sunnnubraut 31, 230 Reykjanesbæ","indoor",false],
+    website:"https://www.reykjanesbaer.is/mannlif/sundlaugar/vatnaverold",
+    url:"https://www.fartravel.is/iceland/attractions/vatnaverold",
+    checkedAt:"2027-01-02T00:25:56.988Z",digest:"2eafea28dd023953ac97f2532d18e1a9cd0ea838dc030957f79e8b8c226aefb5",
+    poolNames:["25 m útilaug","50 m innilaug","Vatnaveröld vatnsleikjagarður"],scopedPhysical118:true,validTo,until,
+    prior:{sauna:{available:null,source:{url:"https://www.visitreykjanes.is/en/experiences/swimming-and-geothermal-areas/swimming-pools/waterworld",checkedAt:"2026-12-31T13:13:00.567Z"}}},absent:["sauna"],
+    amenities:{sauna:"There is no sauna in the Finnish sense"},
+    amenityGuidance:{sauna:"Í Vatnaveröld er eimbað (rakt gufubað) samkvæmt núverandi rekstraraðila. Sjálfstæð núverandi staðarlýsing staðfestir að þar er engin sérstök þurr- eða innrauð sauna. Þetta á aðeins við almenna sundmiðstöðina og útilokar ekki eimbað, heita potta eða aðra starfsemi; staðfestið framboð við heimsókn."},
+  },
+
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){

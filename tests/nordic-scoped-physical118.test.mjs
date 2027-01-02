@@ -26,11 +26,16 @@ const seed=r=>{const f=structuredClone(catalogue(r).facilities.find(f=>f.id===(r
     const s=f.sections[0];assert.deepEqual(s.amenities.sauna,{available:null,source:{url:"https://www.geosea.is/",checkedAt:"2026-12-10T21:30:00.000Z"}});
     s.amenities.sauna=structuredClone(r.prior.sauna);
   }
+  if(["is-dalslaug","is-vatnaverold-reykjanesbae"].includes(r.sectionId)&&Object.hasOwn(r.amenities,"sauna")){
+    // Actual Dec31 steam-only review withdrew each old seed boolean.
+    const s=f.sections[0];assert.deepEqual(s.amenities.sauna,{available:null,source:{url:s.website,checkedAt:"2026-12-10T21:26:00.000Z"}});
+    s.amenities.sauna=structuredClone(r.prior.sauna);
+  }
   return f;};
 const source=r=>({url:r.url,checkedAt:r.checkedAt});
 for(const r of rules){
   const keys=Object.keys(r.amenities),late=r.until;
-  const now=(["fi-hyvinvointikeskus-onnin-uima-allas","fi-monitoimikeskus-virtaalan-uima-allas"].includes(r.sectionId)||["is-secret-lagoon","is-geosea","is-sundlaugin-hofsosi","is-gudlaug"].includes(r.sectionId)&&keys.includes("sauna"))?"2027-01-02T03:00:00Z":["is-sundlaugin-hlodum","is-sundlaugin-faskrudsfirdi","ax-lappo-gasthamn-hamnbastu","ax-grona-udden-strandbastu","ax-hotell-adlon","ax-hotell-savoy","ax-alands-idrottscenter","ax-folkhalsans-allaktivitetshus","fi-majvik-pools-sauna","fi-pohjanrannan-kylpyla"].includes(r.sectionId)?"2027-01-02T02:30:00Z":["is-sundholl-isafjardar","is-sundlaugin-hofsosi","is-gvendarlaug","is-heydalur","is-hraunsnef-natturubod","is-grettislaug-reykjastrond","is-illugastadir"].includes(r.sectionId)?"2027-01-02T02:00:00Z":["is-sjalfsbjorg-sundlaug","is-landmannalaugar","is-laugarfell","is-pollurinn","is-sundlaugin-i-grimsey"].includes(r.sectionId)?"2027-01-02T01:00:00Z":r.sectionId==="ax-saunax"&&keys.length===1&&keys[0]==="cafe"?"2027-01-02T00:30:00Z":historicalNow;
+  const now=["is-dalslaug","is-vatnaverold-reykjanesbae"].includes(r.sectionId)&&keys.includes("sauna")?"2027-01-02T03:30:00Z":(["fi-hyvinvointikeskus-onnin-uima-allas","fi-monitoimikeskus-virtaalan-uima-allas"].includes(r.sectionId)||["is-secret-lagoon","is-geosea","is-sundlaugin-hofsosi","is-gudlaug"].includes(r.sectionId)&&keys.includes("sauna"))?"2027-01-02T03:00:00Z":["is-sundlaugin-hlodum","is-sundlaugin-faskrudsfirdi","ax-lappo-gasthamn-hamnbastu","ax-grona-udden-strandbastu","ax-hotell-adlon","ax-hotell-savoy","ax-alands-idrottscenter","ax-folkhalsans-allaktivitetshus","fi-majvik-pools-sauna","fi-pohjanrannan-kylpyla"].includes(r.sectionId)?"2027-01-02T02:30:00Z":["is-sundholl-isafjardar","is-sundlaugin-hofsosi","is-gvendarlaug","is-heydalur","is-hraunsnef-natturubod","is-grettislaug-reykjastrond","is-illugastadir"].includes(r.sectionId)?"2027-01-02T02:00:00Z":["is-sjalfsbjorg-sundlaug","is-landmannalaugar","is-laugarfell","is-pollurinn","is-sundlaugin-i-grimsey"].includes(r.sectionId)?"2027-01-02T01:00:00Z":r.sectionId==="ax-saunax"&&keys.length===1&&keys[0]==="cafe"?"2027-01-02T00:30:00Z":historicalNow;
   test(r.sectionId+" scoped physical "+keys.join(", "),async()=>{
     const f=seed(r),s=f.sections[0],before=structuredClone(s),cat={...catalogue(r),facilities:[f]};
     const pre=await collectionHealth(cat,new Date(now));
