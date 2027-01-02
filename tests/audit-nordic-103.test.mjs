@@ -188,6 +188,19 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         assert.equal(recordNordicVisitorFacts(section,review,source),false);
         continue;
       }
+      if(review.sydthyYoga136===true){
+        const source={url:review.url,checkedAt:review.checkedAt};
+        assert.equal(section.id,"dk-sydthy");
+        assert.ok(isNordicReviewDestination(seed.market,draft,section,entry,review,review.from));
+        section.amenities.classes={available:null};
+        const before=structuredClone(section);
+        assert.equal(recordNordicVisitorFacts(section,review,source,false,observed),false);
+        assert.equal(recordNordicVisitorFacts(section,review,source,false,review.from),true);
+        before.amenities.classes={available:true,source,validTo:review.validTo,guidance:review.amenityGuidance.classes};
+        assert.deepEqual(section,before);
+        assert.equal(recordNordicVisitorFacts(section,review,source,false,review.from),false);
+        continue;
+      }
       if(review.breivikbotnProgramme132ValidTo){
         const source={url:review.url,checkedAt:review.checkedAt}, key=Object.keys(review.amenities)[0];
         assert.equal(section.id,"no-breivikbotn-folkebad");
