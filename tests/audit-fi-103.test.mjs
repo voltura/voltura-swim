@@ -709,6 +709,8 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
           "Palmuaseman 13.12.2020 julkaistussa omakohtaisessa esteettömyysarviossa Aulangon monitoimialtaassa ja kuntouintialtaassa oli levyallasnostimet suihkupyörätuolia varten. Naisten pukutiloissa oli esteetön wc, ja suihkupyörätuoleja oli lainattavana. Molemmat altaat löytyvät myös nykyisestä kylpyläkuvauksesta. Nostinten ja apuvälineiden nykyistä saatavuutta tai toimintaa ei ole vahvistettu; kysy kylpylästä ennen käyntiä.",
         ]:section.id==="fi-saunatemppeli-tampere"&&entry.url==="https://talviuimarit.fi/saunominen-2/"?[
           entry.note,review.entries.find(e=>e.culturalProgrammeNote).scopedNote,
+        ]:section.id==="fi-kumpeli-spa"?[
+          entry.note,review.entries.find(e=>e.sectionId==="fi-kumpeli-spa"&&e.scopedNote?.includes("2.1.2027")).scopedNote,
         ]:section.id==="fi-matinkylan-uimahalli"&&review.entries.some(e=>e.matinkylaPoolScope139)?[
           entry.note,"Espoon kaupungin nykyisessä allasluettelossa on viisi allasta. LIPASin aiempaa nimeämätöntä 6 metrin allasmerkintää ei ole yksiselitteisesti kohdistettu kaupungin nimeämiin altaisiin; merkinnästä ei ole päätelty erillistä kuudetta allasta. Kahluu- ja kylmävesialtaan pituutta ei ole vahvistettu.",
         ]:[entry.note];
