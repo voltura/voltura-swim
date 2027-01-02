@@ -246,9 +246,9 @@ export function saunaHours(review) {
     parse(html, source, key, extraHtml) {
       const today = dateIn(source);
       const currentLoyly = id === "fi-loyly-helsinki" && today >= "2027-01-02";
-      const currentNummi = id === "fi-nummilammen-sauna-rusko" &&
+      const currentObserved = ["fi-nummilammen-sauna-rusko","fi-sahanlammen-talviuintipaikka"].includes(id) &&
         Date.parse(source.checkedAt) >= Date.parse(review.january2Observed);
-      const primaryProofs = [review.proof,...((currentLoyly || currentNummi) && review.january2Proof ? [review.january2Proof] : [])];
+      const primaryProofs = [review.proof,...((currentLoyly || currentObserved) && review.january2Proof ? [review.january2Proof] : [])];
       const extraProofs = [supplement?.proof,...(currentLoyly && review.january2TemplateProof ? [review.january2TemplateProof] : [])];
       if (key !== id || source.url !== url || today < from || today > through ||
           !primaryProofs.includes(saunaDocument(html, review).digest) ||

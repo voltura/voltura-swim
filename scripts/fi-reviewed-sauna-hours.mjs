@@ -259,6 +259,10 @@ export const saunaReviews = [
     id:"fi-sahanlammen-talviuintipaikka",name:"Sahanlammen talviuintipaikka",code:"743",environment:"outdoor",
     url:"https://www.seinajoki.fi/avantouintikausi-on-alkanut-sahanlammella/",
     proof:"9f515ac2e24a3b44e02169344aa329b017c5a59383b793257d48013a5fcd70c3",
+    // Current city article retains exactly 24-hour changing-room access
+    // for the active 2026–27 winter season; not a water opening promise.
+    january2Proof:"be33a1e545aa427312bd3253231cce29af4443783da3f5e6cc83ffe5f2c87eff",
+    january2Observed:"2027-01-02T06:11:55.252Z",
     prior:"f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895",
     through:"2027-01-31",
     sessions:[{label:"Talviuinnin pukuhuoneet (kausikoodilla)",times:"0-24 0-24 0-24 0-24 0-24 0-24 0-24",

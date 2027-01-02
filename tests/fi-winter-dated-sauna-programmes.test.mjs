@@ -284,3 +284,16 @@ test("Nummilammen current exact recheck preserves private hire and no ordinary s
   assert.throws(()=>pool.parse(next,{...source,checkedAt:now},pool.id));
   assert.throws(()=>pool.parse(next.replace("no public","daily public"),source,pool.id));
 });
+
+test("Sahanlampi current changing access review is exact and not a water schedule",()=>{
+  const review=saunaReviews.find(r=>r.id==="fi-sahanlammen-talviuintipaikka");
+  const next=doc("<p>Reviewed current changing access, code required</p>");
+  const pool=saunaHours({...review,proof:saunaDocument(main).digest,january2Proof:saunaDocument(next).digest});
+  const old=pool.parse(main,{url:pool.url,checkedAt:now},pool.id);
+  const source={url:pool.url,checkedAt:"2027-01-02T06:12:00Z"};
+  const result=pool.parse(next,source,pool.id);
+  assert.equal(saunaTimetableKey(old),saunaTimetableKey(result));
+  assert.equal(result.hours[0].facilityOnly,true);
+  assert.throws(()=>pool.parse(next,{...source,checkedAt:now},pool.id));
+  assert.throws(()=>pool.parse(next.replace("code required","no code"),source,pool.id));
+});
