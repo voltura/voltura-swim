@@ -980,6 +980,8 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(review.danishStrib140ValidTo&&{validTo:review.danishStrib140ValidTo}),
           ...(review.danishSydthy141ValidTo&&{validTo:review.danishSydthy141ValidTo}),
           ...(review.danishFrederikshavn142ValidTo&&{validTo:review.danishFrederikshavn142ValidTo}),
+          ...(name==="dk-east-kilbride-badet.gym"&&{validTo:"2027-06-30"}),
+          ...(name==="dk-noerre-nebel-svoemmehal.babysim"&&{validTo:"2027-03-18"}),
           ...(review.danishTerndrup140ValidTo&&{validTo:review.danishTerndrup140ValidTo}),
           ...(review.erritsoePool135===true&&{validTo:review.validTo}),
           ...(review.faxePool135===true&&{validTo:review.validTo}),
@@ -1703,6 +1705,24 @@ for (const seed of [denmark, norway, iceland]) {
           assert.equal(recordNordicTicket(section,adopted,{url:adopted.url,checkedAt:rule.checkedAt},false),false);
           assert.equal(recordNordicTicket(section,adopted,{url:adopted.url,checkedAt:rule.checkedAt},true),true);
           before.admission[1].checkedAt=rule.checkedAt;assert.deepEqual(section,before);
+          continue;
+        }
+        if(rule.forestStanding145===true){
+          assert.equal(id,"is-skogarbod");
+          const source={url:rule.url,checkedAt:rule.checkedAt},early=new Date(Date.parse(rule.checkedAt)-1).toISOString();
+          delete section.admission;
+          assert.equal(applyNordicTicketReview(seed.market,draft,section,entry,source.checkedAt),false);
+          section.admission=[structuredClone(rule.previous)];
+          const prior=structuredClone(section);
+          assert.equal(applyNordicTicketReview(seed.market,draft,section,entry,early),false);
+          assert.deepEqual(section,prior);
+          assert.equal(applyNordicTicketReview(seed.market,draft,section,entry,source.checkedAt),true);
+          prior.admission=[{...source,...rule.offer}];assert.deepEqual(section,prior);
+          assert.equal(recordNordicTicket(section,rule,source),false);
+          section.admission[0].prices=["Independent correction"];
+          const changed=structuredClone(section),later={...source,checkedAt:new Date(Date.parse(source.checkedAt)+1000).toISOString()};
+          assert.equal(recordNordicTicket(section,rule,later,true),false);
+          assert.deepEqual(section,changed);
           continue;
         }
         if(rule.sagenePass123===true){
