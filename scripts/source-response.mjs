@@ -189,6 +189,7 @@ function holidayClubOutcome(gate, target, error) {
 
 export const sourceChecks = channel("voltura.swim.source");
 export const sourceBodies = channel("voltura.swim.source.body");
+export const sourceLatencies = channel("voltura.swim.source.latency");
 const monitored = new WeakMap();
 
 export async function fetchSourceResponse(url, options, request = fetch) {
@@ -196,18 +197,25 @@ export async function fetchSourceResponse(url, options, request = fetch) {
   // A deferred request never reaches sourceChecks, so it cannot be counted
   // as an attempted network fetch or successful source observation.
   const gate = enterHolidayClubCooldown(target, options);
-  if (!gate && !sourceChecks.hasSubscribers && !sourceBodies.hasSubscribers) return requestSource(url, options, request);
+  const timed = sourceLatencies.hasSubscribers;
+  if (!gate && !sourceChecks.hasSubscribers && !sourceBodies.hasSubscribers && !timed) return requestSource(url, options, request);
+  const started = timed ? performance.now() : 0;
   const key = target.origin + target.pathname;
+  const latency = ok => {
+    if (timed) sourceLatencies.publish({host:sourceDownloadGroup(target), ms:Math.max(0,performance.now()-started), ok});
+  };
   try {
     const response = await requestSource(url, options, request);
     holidayClubOutcome(gate, target);
     if (sourceBodies.hasSubscribers && response.status === 200 && !target.search &&
         (!options?.method || options.method === "GET") && !options?.body) monitored.set(response, key);
     sourceChecks.publish({ key, status: response.status, ok: response.ok });
+    latency(response.ok);
     return response;
   } catch (error) {
     holidayClubOutcome(gate, target, error);
     sourceChecks.publish({ key, status: error.cause?.code ?? error.name, ok: false });
+    latency(false);
     throw error;
   }
 }

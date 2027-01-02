@@ -31,6 +31,7 @@ import { applyIcelandTariff, icelandTariff } from "./iceland-reviewed-admission.
 import {retireIcelandAnnualAdmission} from "./iceland-annual-tariff-expiry.mjs";
 import { poolStatistics } from "../src/model.ts";
 import { monitorCandidate } from "./collection-history.mjs";
+import { nordicRunTiming } from "./nordic-run-timing.mjs";
 import { withSlagelseFallback } from "./danish-slagelse-source.mjs";
 import { withStrandparkFallback } from "./danish-strandpark.mjs";
 import { collectLillestrom, lillestromInEdition, lillestromVenue } from "./norwegian-lillestrom-folkebad.mjs";
@@ -122,7 +123,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   reviewedSeed, fetchImpl = snapshot.market === "dk" ? withSlagelseFallback(withStrandparkFallback(globalThis.fetch)) : globalThis.fetch,
   norwegianBrowser = norwegianBrowserSource, canStartSource = () => true, sourceDeadline=Infinity,
   plan, resumeAt, onBudgetReached = () => {}, onDanishTimetableSource = () => {}, onDanishFilterSource = () => {},
-  enableAdmissionRecovery = download === sourceHtml && fetchImpl === globalThis.fetch, enableReviewedRecovery = false } = {}) {
+  enableAdmissionRecovery = download === sourceHtml && fetchImpl === globalThis.fetch, enableReviewedRecovery = false, onTimingPhase = () => {} } = {}) {
   validateMarketCatalogue(snapshot.market, snapshot);
   const candidate = structuredClone(snapshot);
   const checkedAt = now.toISOString();
@@ -213,6 +214,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   // Reuse the ordinary cache and verification; reserve time for the regular
   // hours/filters pass. The overall publisher deadline still controls every
   // source start, including the recovery pass.
+  onTimingPhase("setup");
   if (enableAdmissionRecovery && reviewedSeed && !plan && snapshot.market === "fi") {
     const until = Math.min(sourceDeadline, performance.now() + FI_ADMISSION_RECOVERY_MS);
     const mayRecover = () => performance.now() < until && canStartSource();
@@ -266,6 +268,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   };
   // Resume at the first unattempted source after a partial run. Rotate
   // traversal only, not the public catalogue or any last-good timestamps.
+  onTimingPhase("admissionRecovery");
   const resumeIndex = candidate.facilities.findIndex(facility => facility.id === resumeAt);
   let hustadvikaHub;
   let lyngenEvidence;
@@ -1458,6 +1461,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       report(`${sourceName}${supplementaryUrl ? " · " + supplementaryUrl : ""} · ${sourceDiagnostic(error.message)}`);
     }
   }
+  onTimingPhase("venueTraversal");
   if (snapshot.market === "fi" && await refreshSuomiLocations({
     candidate, reviewedSeed, checkedAt, plan, canStartSource, sharedDownload, report,
   })) candidate.generatedAt = checkedAt;
@@ -1480,6 +1484,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   }
   // Opportunistically confirm outstanding already-reviewed ordinary articles after
   // the normal sources. No schedule change or extra browser/PDF work.
+  onTimingPhase("supplementalProgrammes");
   if (enableReviewedRecovery && reviewedSeed && download === sourceHtml && canStartSource()) {
     try {
       await recoverReviewedArticles(candidate, {checkedAt, canStartSource, sourceDeadline, fetchImpl:globalThis.fetch,
@@ -1493,6 +1498,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   // improves the catalogue — blocking the whole publish would protect
   // nothing. (The 75% guard was deleted 2026-12-09; no percentage
   // check anywhere in this branch may stop data reaching the site.)
+  onTimingPhase("reviewedArticleRecovery");
   if (applyCopenhagenLiftFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (applyGladsaxeVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (applyFunenVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
@@ -1540,6 +1546,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (retireMisidentifiedPanoramaPhotos(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (restorePanoramaLabel(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   validateMarketCatalogue(candidate.market, candidate);
+  onTimingPhase("staticReviewAndValidation");
   return candidate;
 }
 
@@ -1558,14 +1565,15 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const sourceDeadline = performance.now() + 12 * 60 * 1000;
   const diagnostics = [];
   const now = new Date();
+  const timing=nordicRunTiming();
   const collect = () => refreshNordicCatalogue(snapshot, {
     now, report(message) { diagnostics.push(message); console.warn(message); },
     reviewedSeed, sourceDeadline, enableReviewedRecovery:true, canStartSource: () => performance.now() < sourceDeadline,
-    resumeAt, onBudgetReached: id => { next = id; },
+    resumeAt, onBudgetReached: id => { next = id; }, onTimingPhase: timing.phase,
   });
-  const candidate = snapshot.market === "fi"
-    ? await withFinnishHolidayClubCooldown(collect)
-    : await collect();
+  const candidate = await timing.measure(()=>snapshot.market === "fi"
+    ? withFinnishHolidayClubCooldown(collect)
+    : collect());
   const index = { version: 1, generatedAt: candidate.generatedAt, statistics: poolStatistics(candidate.facilities), ids: candidate.facilities.map(({ id }) => id).sort() };
   const directory = resolve(output);
   await mkdir(directory);
@@ -1575,4 +1583,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   ]);
   await monitorCandidate(candidate, snapshot, now, diagnostics, refreshNordicCatalogue);
   if (cursorFile) await proposeCursor(cursorFile, candidate, baseRelease, resumeAt, next);
+  timing.phase("candidateWriteMonitor");
+  console.log("Nordic source timing " + JSON.stringify({market:snapshot.market,...timing.summary()}));
 }
