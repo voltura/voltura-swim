@@ -78,6 +78,23 @@ export const threeTower147=[
    {url:"https://pooltech.no/wp-content/uploads/2021/07/Ågotnes-Sv-Hall.jpeg",checkedAt:"2027-01-02T08:06:59.989Z",bytes:277571,sha256:"7e1e57cd425c7dc4bfacd54ab3c2d27f0c5320865684cd65551b63ae36557e25"}],
   pools:[["Symjebasseng",undefined,25]],basinSource:"https://www.oygarden.kommune.no/_f/p1/i3a7338b4-c9bf-46c5-ba03-14ba490aa6cb/behovsanalyse-idrettsanlegg-i-oygarden.pdf",emptyReviewedPool:true,receiptAt:"2027-01-01T07:46:17.201Z",seedReceiptAt:"2026-12-30T07:58:08.705Z",
   guidance:"Kommunens anleggsoversikt skil Ågotnes sitt eine 25-metersbasseng frå Hjeltefjorden, der stupetårn er spesifisert. Den ferdige rehabiliteringa og leverandørens oversiktsfoto dokumenterer Ågotnesbassenget utan eige fast heva stupetårn; dagens skule og badeoperatør stadfestar same anlegg. Låge startpallar er ikkje stupetårn. Gjelder ikkje andre basseng, reglar, løyve, tryggleik eller dagens drift. Ny kontroll seinast 30. juni 2027."
+ },
+ {sectionId:"no-ortun",website:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+  directory:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+  destination:["Ortun svømmehall","Bergen kommune","4601","Ortun svømmehall","Torgny Segerstedts vei 14, 5143 Fyllingsdalen","indoor",false],
+  location:[60.3454306,5.2877513],
+  url:"https://www.ulveseth.no/prosjekter/ortun-badeanlegg/",checkedAt:"2027-01-02T08:19:43.574Z",articleCheckedAt:"2027-01-02T08:19:23.741Z",digest:"5ee0ad9c3d25ce10f7217ad1d067b99acd2a8ccccb28dc500e43191d77cb41ff",
+  proof:"Det nye anlegget består av et treningsbasseng på 25x12,5 meter og et opplærings- og terapibasseng på 16,75 x 10,6 meter.",
+  current:{checkedAt:"2027-01-02T08:19:43.574Z",digest:"f08b37276acd334078a63959a3327ee87721a01cb7ac5e213eaeddba04c63cc0",proof:"Svømmehallen har to basseng, et opplæringsbasseng og et treningsbasseng. Begge bassengene har hev og senk bunn."},
+  architecture:{url:"https://norconsult.no/prosjekter/ortun-svoemmeanlegg/",checkedAt:"2027-01-02T08:19:23.397Z",digest:"e035510a4a8752d9f18add00a844dbbf74b4dbc772783dcca2846a27c6ca2c6b"},
+  municipality:{url:"https://www.bergen.kommune.no/hvaskjer/tema/arkitekturog-byformingsstrategi/eksempler/ortun-svommeanlegg",checkedAt:"2027-01-02T08:19:25.170Z",digest:"02fb917ce01f4f93ef15f6d3446898955b63ee97eb2318f1904a47a1b7e15ded"},
+  gallery:[
+   {url:"https://www.bergen.kommune.no/api/rest/bilder/V28980868?scaleWidth=1400&cropX1=0&cropY1=12&cropX2=1420&cropY2=814",bytes:113259,sha256:"48889183fdc1f6016e713efd40059ffa90b701115b481b3a92cc3ac530299a29"},
+   {url:"https://www.bergen.kommune.no/api/rest/bilder/V25718066?scaleWidth=1400&cropX1=0&cropY1=142&cropX2=1420&cropY2=944",bytes:152499,sha256:"1f4b767aad5825d0d3c3854674644425fadbb8d70e00f283a65cec0b08d27057"},
+   {url:"https://www.bergen.kommune.no/api/rest/bilder/V31440531?scaleWidth=1400&cropX1=0&cropY1=342&cropX2=1420&cropY2=1144",bytes:153455,sha256:"dbc340c2644906da99b940b96280b8b1280523e46a3e7633995aa2a3a44f599"},
+   {url:"https://norconsult.no/media/texlaucb/ortun-svoemmeanlegg_foto-hugo-lucherath_4.jpg?width=995&height=600&v=1d98fde07f63d30&format=webp",bytes:79644,sha256:"c13c82544e875fbe4655c6f578ec8686e87647f2c6bd4055be47cea7997a5df0"}],
+  pools:[["Treningsbasseng","lap",25],["Opplæringsbasseng","teaching",16.75]],basinSource:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+  guidance:"Kommunen og totalentreprenøren dokumenterer de to bassengene i det nye Ortun svømmeanlegg, åpnet i 2022. Kommunens plantegning/snitt og bilder av de ferdige bassengrommene viser anlegget uten eget fast hevet stupetårn. Lave startpaller er ikke stupetårn. Gjelder bare Ortun, ikke tillatelse, regler eller sikkerhet ved hopping og stup, eller dagens drift. Ny kontroll senest 30. juni 2027."
  }
 ];
 function exactPools(s,r){
