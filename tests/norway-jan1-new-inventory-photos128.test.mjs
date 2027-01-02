@@ -26,7 +26,7 @@ test("current exact publisher-embedded Norway inventory covers stay section-spec
     assert.equal(new URL(s.photos[0].url).protocol,"https:");
     assert.equal(s.photos[0].license,undefined);
   }
-  assert.equal(reviewed["no-lavik-symjehall"],undefined);
+  for(const id of ["no-lavik-symjehall","no-elvetun-svommebasseng","no-breivikbotn-folkebad","no-skjervoy-svommehall"])assert.ok(reviewed[id]?.some(p=>p.cover&&p.publisher&&p.source&&p.caption));
   assert.equal(reviewed["no-sandviken-sjobad"][0].credit,"Trude Haugen");
   assert.notEqual(reviewed["no-sandviken-sjobad"][0].url,reviewed["no-skuret-sauna"][0].url);
 });
