@@ -472,7 +472,7 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         reviewId+=":historical";
       }else{
         assert.equal(review.address,"Satamakatu 10, 40100 Jyväskylä");
-        assert.equal(review.entries.length,2);
+        assert.equal(review.entries.length,3);
         assert.deepEqual(review.entries[0].amenities,{gym:false});
         assert.equal(review.entries[0].checkedAt,"2027-01-01T16:12:16.000Z");
         assert.equal(review.entries[0].negativeProofThrough,"2027-06-30");
@@ -480,6 +480,11 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         assert.equal(review.entries[1].checkedAt,"2027-01-01T16:14:00.000Z");
         assert.equal(review.entries[1].url,"https://satamanviilu.fi/saunaan/");
         assert.deepEqual(review.entries[1].pools,[{name:"Järvivesiallas (Jyväsjärven vesi)",kind:"leisure",add:true},{name:"Porealtaat",kind:"leisure",quantity:2,add:true}]);
+        assert.equal(review.entries[2].scoped161Source,true);
+        assert.equal(review.entries[2].checkedAt,"2027-01-02T14:13:13.849Z");
+        assert.equal(review.entries[2].url,"https://satamanviilu.fi/saunaan/");
+        assert.equal(review.entries[2].negativeProofThrough,"2027-02-28");
+        assert.deepEqual(review.entries[2].amenities,{divingTower:false});
         reviewId+=":current";
       }
     }
@@ -702,6 +707,21 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.ok(modes.every(r=>r.entries.some(e=>e.amenities?.hotTub===false)));
       assert.deepEqual(current.entries.find(e=>e.scoped159Source).amenities,{divingTower:false});
       reviewId += review.address===old.address?":historical-address":":current-address";
+    }
+    if(section.id==="fi-simpukka-sauna-tuuri"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(new Set(modes.map(r=>r.website)),new Set(["https://en.tuuriresorts.fi/about-1","https://www.tuuriresorts.fi/about-1"]));
+      assert.ok(modes.every(r=>r.address==="Riihontie 200, 63610 Tuuri"));
+      const previous=modes.find(r=>r.website.startsWith("https://en.")),current=modes.find(r=>r.website.startsWith("https://www."));
+      assert.equal(previous.entries.length,2);
+      assert.equal(current.entries.length,1);
+      assert.deepEqual(previous.entries[0].amenities,{gym:false});
+      assert.deepEqual(previous.entries[1],current.entries[0]);
+      assert.equal(current.entries[0].scoped161Source,true);
+      assert.equal(current.entries[0].checkedAt,"2027-01-02T14:19:02.575Z");
+      assert.deepEqual(current.entries[0].amenities,{divingTower:false});
+      reviewId += ":"+review.website;
     }
     assert.ok(!ids.has(reviewId), reviewId);
     ids.add(reviewId);
