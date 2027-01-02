@@ -967,6 +967,13 @@ test("Borgholm matches the widget's substituted weekday rows to dated holidays w
   assert.equal(on(section, "2027-01-07"), null);
   assert.equal(on(section, "2027-01-08", 2), null);
   assert.throws(() => parse(id, html.replace("8:00 – 13:00", "9:00 – 13:00")), /Unmatched Borgholm/u);
+  const elapsed=html.replaceAll(row("31 dec","8:00 – 13:00"),"");
+  const current=parse(id,elapsed,{today:"2027-01-02"});
+  assert.deepEqual(spans(current,"2027-01-02"),[[600,960]]);
+  assert.equal(on(current,"2027-01-07"),null);
+  assert.throws(()=>parse(id,elapsed,{today:"2026-12-31"}),/Unmatched Borgholm/u);
+  assert.throws(()=>parse(id,elapsed.replace("8:00 – 13:00","9:00 – 13:00"),{today:"2027-01-02"}),/Unmatched Borgholm/u);
+
 });
 
 test("Arena Moliden uses the municipal Christmas calendar while the index contains only a link", () => {
