@@ -2,6 +2,7 @@ import {applyOsloTwoTower144} from "./norwegian-oslo-two-tower144.mjs";
 import {applyBolerTower143} from "./norwegian-boler-tower143.mjs";
 import {applyOkernScope143} from "./norwegian-okern-scope143.mjs";
 import {applyMeetWater143} from "./norwegian-meet-water143.mjs";
+import {applyHoersholmWater149} from "./danish-hoersholm-water149.mjs";
 import {applyTromsoObservedTariff143} from "./norwegian-tromso-observed-tariff143.mjs";
 import {applyAnkerskogenTower141,applyAnkerskogenTherapy141} from "./norwegian-ankerskogen-tower141.mjs";
 import {applyOrlandClasses142} from "./norwegian-orland-classes142.mjs";
@@ -207,6 +208,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyNorwegianOrdinaryAbsence131(market,facility,section,entry,checkedAt))changed=true;
   if(applyTonsbergAbsence132(market,facility,section,entry,checkedAt))changed=true;
   if(applyMeetWater143(market,facility,section,entry,checkedAt))changed=true;
+  if(applyHoersholmWater149(market,facility,section,entry,checkedAt))changed=true;
   if(applyOkernScope143(market,facility,section,entry,checkedAt))changed=true;
   if(applyBolerTower143(market,facility,section,entry,checkedAt))changed=true;
   if(applyOsloTwoTower144(market,facility,section,entry,checkedAt))changed=true;
