@@ -16,12 +16,26 @@ import {saudaAdmissionUrl,saudaAdmissionProofs} from "./norwegian-sauda-admissio
 import {senjaAdmissionUrl,senjaAdmissionProofs} from "./norwegian-senja-admission.mjs";
 import {melkarnTariffUrl} from "./norwegian-melkarn-tariff.mjs";
 import {kippermoenAdmissionUrl} from "./norwegian-kippermoen-admission.mjs";
-import {valleTariffUrl,surnadalTariffUrl,bomloTariffUrl,nesTariffUrl,rakkestadTariffUrl,vardoTariffUrl,sunndalTariffUrl,bjorkebadetTariffUrl,voldabadetTariffUrl,fordeOnlineTariffUrl,kongsbergTariffUrl,kongstenAdultTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
+import {heimHalsaTariffUrl,heimKyrksaeteroraTariffUrl,valleTariffUrl,surnadalTariffUrl,bomloTariffUrl,nesTariffUrl,rakkestadTariffUrl,vardoTariffUrl,sunndalTariffUrl,bjorkebadetTariffUrl,voldabadetTariffUrl,fordeOnlineTariffUrl,kongsbergTariffUrl,kongstenAdultTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.mjs";
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
   solabadetTicket129,
+  {sectionId:"no-kyrksaeterora-svommehall",website:"https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/svommehall-kyrksaeterora",
+    destination:["Svømmehall Kyrksæterøra","Heim kommune","5055","Svømmehall Kyrksæterøra","Trondheimsveien 22B, 7200 Kyrksæterøra","indoor",false],
+    url:heimKyrksaeteroraTariffUrl,checkedAt:"2027-01-02T00:12:30Z",until:"2027-12-31T23:00:00Z",framsiktTariff:true,
+    digest:"8b58261437aa53faf79caf349bca5470800422a843c5bdf0faf2928cff9ca319",
+    proofs:["Gebyrregulativ 2027","Billettpriser svømmehallen Kyrksæterøra - fritatt for MVA","Sats 2027","Voksne"],
+    offer:{title:"Vedtatt voksenbillett 2027 – Kyrksæterøra",scope:"Offentlig bading · voksen, per besøk",prices:["Voksen 30 kr"],terms:["Heim kommunestyre vedtok satsen 10. desember 2026, gjeldende fra 1. januar 2027.","Barnetakst er ikke angitt i 2027-tabellen; fri bruk for Hemne Revmatikerforening er en separat ordning."]}},
+
+  {sectionId:"no-halsa-svommehall",website:"https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/halsa-svommehall",
+    destination:["Halsa svømmehall","Heim kommune","5055","Halsa svømmehall","Glåmsmyrvegen 63, 6683 Vågland","indoor",false],
+    url:heimHalsaTariffUrl,checkedAt:"2027-01-02T00:10:30Z",until:"2027-12-31T23:00:00Z",framsiktTariff:true,
+    digest:"736cdce50a771ea47f80cc22aa67ca60f40bb1fb84f292af312a1eabcb8f1232",
+    proofs:["Gebyrregulativ 2027","Billettpriser svømmehallen Liabø - fritatt for MVA","Sats 2027","03 Voksne"],
+    offer:{title:"Vedtatte billettpriser 2027 – Liabø",scope:"Offentlig bading · enkeltbilletter og klippekort",prices:["Baby (inkl. bleie) 60 kr","Barn 40 kr","Voksen 90 kr","Familie 260 kr","Barn, 10 klipp 360 kr","Voksen, 10 klipp 810 kr"],terms:["Heim kommunestyre vedtok satsene 10. desember 2026, gjeldende fra 1. januar 2027.","Aldersgrenser og familiestørrelse er ikke angitt i regulativet. Utleie uten egne badevakter prises separat."]}},
+
   eknesTariff123,
   sagenePass123,
   grimstadTariff2027,

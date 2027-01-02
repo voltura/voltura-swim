@@ -34,6 +34,12 @@ export const kongsbergTariffUrl=kongsbergPlan+"#/generic/summary/feesmanagemant?
 const kongsbergCase="https://prod02.elementscloud.no/publikum/Documents/ShowDmbHandlingDocument/5a1cf4db-7b4b-480a-93df-df86d6e6d6b3/14011/";
 const fredrikstadPlan="https://pub.framsikt.net/2027/fredrikstad/bm-2027-budsjettogokonomiplanfredrikstad2020_2030";
 export const kongstenAdultTariffUrl=fredrikstadPlan+"#/generic/summary/feesmanagemant?scrollTo=t-341";
+const heimPlan="https://pub.framsikt.net/2027/heim/bm-2027-geb-27";
+const heimRoute=heimPlan+"#/generic/summary/feesmanagemant?scrollTo=";
+const heimReturn="&returnScrollId=%23frontPageCentralChap0";
+export const heimHalsaTariffUrl=heimRoute+"t-247"+heimReturn;
+export const heimKyrksaeteroraTariffUrl=heimRoute+"t-244"+heimReturn;
+const heimProfile={plan:heimPlan,planLink:heimRoute+"FeesManagemant-FeesSummary"+heimReturn,municipal:"https://www.heim.kommune.no/tjenester/okonomitjenester-og-gebyrer/betalingsregulativ-gebyrer",heading:"Gebyrregulativ",adoption:"Følgende satser ble vedtatt av Heim kommunestyre 10.12.2026 og gjelder fra 01.01.2027:",title:"Gebyrregulativ 2027",subtitle:"Heim kommune",columns:["Gebyr","Enhet","Sats 2026","Sats 2027","Endring i kr","Endring i %","Merknad"]};
 const fordeProfile={
   plan:sunnfjordPlan,planLink:sunnfjordPlan+"#/home",municipal:"https://www.sunnfjord.kommune.no/aktuelt-fra-kommunen/kommunestyret-har-vedteke-budsjett-og-okonomiplan-for-2027-2030.37851.aspx",
   heading:"Kommunestyret har vedteke budsjett og økonomiplan for 2027–2030",
@@ -42,7 +48,7 @@ const fordeProfile={
   columns:["Gebyr","Eining","Sats 2026","Sats 2027","Endring i kr","Endring i %"],
 };
 const fordeOnlineScope=[["t-177","Symjehall, nettkjøp"],["t-172","Symjehall"],["t-169","Ekstrautstyr"],["t-167","Idrettsdel - Førdehuset"]];
-const profiles=new Map([[valleTariffUrl,{
+const profiles=new Map([[heimHalsaTariffUrl,{...heimProfile,section:"t-246",label:"Billettpriser svømmehallen Liabø - fritatt for MVA",table:"feemangementcitylevel-5852-16842"}],[heimKyrksaeteroraTariffUrl,{...heimProfile,section:"t-243",label:"Billettpriser svømmehallen Kyrksæterøra - fritatt for MVA",table:"feemangementcitylevel-5852-16841"}],[valleTariffUrl,{
   plan:vallePlan,planLink:vallePlan,municipal:"https://www.valle.kommune.no/tenester/tekniske-tenester/prisar-og-gebyr/",
   heading:"Prisar og gebyr",adoption:"Gebyrregulativ 2026 og 2027",
   linkText:"Her finn du gebyrlista for 2026 og 2027",title:"Gebyrliste 2027",subtitle:"",
@@ -231,6 +237,7 @@ export function framsiktTariffEvidence(url,municipalHtml,title,chapterHtml,table
     // Review only the visibly published tariff and Merknad fields; the
     // tooltip's executable attributes and IDs must never be serialized.
     const tooltipLabel=i===0?(url===voldabadetTariffUrl?["Baby 0-2 år","Born 3-17 år"][rowIndex]:
+      url===heimKyrksaeteroraTariffUrl&&rowIndex===0?"Fri bruk Hemne Revmatikerforening":
       url===fordeOnlineTariffUrl&&rowIndex===2?"Familie":
       url===valleTariffUrl?[undefined,"Enkeltbillett, Ungdom, vgs.-alder","Enkeltbillett, vaksen","Årskort, familie",undefined,"Årskort, ungdom - vgs.-alder","Årskort, vaksen"][rowIndex]:undefined):undefined;
     if(tooltipLabel){

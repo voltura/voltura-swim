@@ -409,6 +409,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     }
     const heim=heimVenue(snapshot.market,facility);
     if(heim){
+      if(!await refreshFilters(facility,index,true))break;
       // These independently reviewed family-only hours are finite; the old
       // municipal tariff/course notices are not ordinary current prices.
       if(!heimDue(heim,checkedAt))continue;
@@ -427,6 +428,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       continue;
     }
     if (sandvikenVenue(snapshot.market,facility)) {
+      if(!await refreshFilters(facility,index,true))break;
       // The public seawater site and separately booked sauna have distinct
       // source ownership. Do not feed either through generic basin/price parsing.
       const keys=["site","free","shared","private"].filter(key=>sandvikenDue(key,checkedAt));

@@ -157,6 +157,21 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         assert.ok(applyJessheimLocation(draft,section,entry,observed));
         assert.equal(section.address,"Kanalvegen 100, 2069 Jessheim");
       }
+      if(review.norwegianNewVenue129ValidTo){
+        const source={url:review.url,checkedAt:review.checkedAt}, key=Object.keys(review.amenities)[0];
+        assert.ok(["no-sandviken-sjobad","no-halsa-svommehall"].includes(section.id));
+        assert.ok(isNordicReviewDestination(seed.market,draft,section,entry,review,observed));
+        section.amenities[key]={available:null};
+        const before=structuredClone(section);
+        assert.equal(recordNordicVisitorFacts(section,review,source),true);
+        before.amenities[key]={available:!review.absent.includes(key),source,validTo:"2027-06-30",guidance:review.amenityGuidance[key]};
+        if(section.id==="no-halsa-svommehall"&&before.pools[0].width===undefined&&before.sources.poolMeasurements?.url==="https://www.heimsvommeklubb.no/omklubben"){
+          before.pools[0].width=8;before.sources.poolMeasurements=source;
+        }
+        assert.deepEqual(section,before);
+        assert.equal(recordNordicVisitorFacts(section,review,source),false);
+        continue;
+      }
       if(review.norwegianScoped118){
         assert.equal(seed.market,"no");assert.equal(section.id,"no-kippermoen-idrettssenter");
         assert.equal(section.website,"https://www.fritidivefsn.no/aktivitet/svommehall/");
