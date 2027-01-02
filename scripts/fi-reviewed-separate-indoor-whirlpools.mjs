@@ -174,6 +174,24 @@ const inventory = [
     poolCount:undefined,shapes:[[[ "Pääallas",25,"lap"],["Allas 2",13,null],["Allas 3",11,null]]],
     url:"https://www.joensuu.fi/vapaa-aika/liikunta-ja-ulkoilupaikat/vesikko/",checkedAt:"2027-01-02T04:26:26.213Z",digest:"e8c0ecf807d660d273e9f9ce9d79226f86d2cf6e3893666daf8175ad3fdd693a",
     note:"Joensuun kaupungin mukaan Vesikon nykyiset altaat ovat kuntouinti-, hyppy-, lasten- ja monitoimiallas. Monitoimialtaassa on vesiliukumäki ja hierontapisteitä. Tekninen allasluettelo vahvistaa neljä erillistä allastyyppiä. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tieto ei koske tulevaa Mehtimäen uimahallia. Tiedot tarkistettu 2.1.2027."},
+  // Current Espoo complete five and completed engineering article:
+  // https://betoni.com/lehti/2022/10/04/matinkylan-uusi-uimahalli/
+  // exact named five in native body, SHA 898c94ed5c411210997ca94bb453249bab49630e5504c991487bf48b7ba1f280;
+  // independently completed contractor already reviewed for tower scope.
+  // Large 15x10m multipurpose/rehabilitation pool is not a separate whirlpool.
+  {section:"fi-matinkylan-uimahalli",website:"https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/matinkylan-uimahalli",address:"Tynnyritie 6, 02230 Espoo",
+    poolCount:undefined,shapes:[[[ "Pääallas",50,"lap"],["Allas 2",6,null]],[["Iso allas",50,"lap"],["Opetusallas 14×10 m",14,"teaching"],["Monitoimi- ja kuntoutusallas 15×10 m",15,"leisure"],["Kahluuallas",null,"leisure"],["Kylmävesiallas",null,"leisure"]]],
+    url:"https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/matinkylan-uimahalli",checkedAt:"2027-01-02T04:28:49.352Z",digest:"439a701d688854ab6641f18acbc5dd74129cc42d00b4d68364a2ff991213d779",
+    note:"Espoon kaupungin nykyinen allasluettelo ja valmistuneen hallin tekninen esittely nimeävät viisi allasta: iso uima-allas, opetusallas, monitoimi- ja kuntoutusallas (15 x 10 m), kahluuallas sekä kylmävesiallas. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tieto ei ota kantaa yksittäisiin hierontatoimintoihin. Tiedot tarkistettu 2.1.2027."},
+  // Current outdoor owner exactly three, plus use of the separate indoor
+  // diving pool. Completed AFRY architect explicitly distinguishes indoor
+  // whirlpools from outdoor three: SHA d5a87a216f349d99cfca4db5c080a6e70de8e652c45126877537250ca319daf8.
+  // 2026 announced repairs are outdoor tile work and indoor water circuits,
+  // not a new basin design; no 2027 seasonal opening guarantee.
+  {section:"fi-leppavaaran-maauimala",website:"https://www.espoo.fi/fi/liikunta-ja-luonto",address:"Veräjäpellonkatu 15, 02650 Espoo",environment:"outdoor",
+    poolCount:undefined,shapes:[[[ "Pääallas",50,"lap"],["Monitoimiallas",20,"leisure"],["Kahluuallas",null,"leisure"]]],
+    url:"https://www.espoo.fi/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/leppavaaran-maauimala",checkedAt:"2027-01-02T04:30:42.581Z",digest:"9f524d9daa87ac4d9c5a73b861c50c2d5b94f1a2ead3afe54543e5fa39b1f2f9",
+    note:"Espoon kaupungin ja valmistuneen kohteen suunnittelijan mukaan Leppävaaran maauimalassa on 50 metrin uima-allas, monitoimiallas ja kahluuallas. Maauimalan kävijät voivat myös käyttää sisäuimahallin hyppyallasta. Erillistä lämmintä poreallasta tai poreammetta ei ole maauimalan ulkoallasalueella; sisäuimahallin porealtaat ovat erillinen palvelu. Tieto ei vahvista tulevan kesän aukioloa. Tiedot tarkistettu 2.1.2027."},
   // Current municipal Nov24 and independent Ministry-supported post-expansion three outdoor typed https://www.uimahalliportaali.fi/SwimmingHalls/Details/18.
   {section:"fi-hyvinkaan-sveitsin-ulkouimala",website:"https://www.hyvinkaa.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/sveitsin-uimala/",address:"Teerimäenkatu 6, 05900 Hyvinkää",environment:"outdoor",
     poolCount:undefined,shapes:[[["Pääallas",50,"lap"],["Lastenallas",null,null],["Hyppyallas (1, 3, 5 ja 10 m)",null,null]],[["Pääallas",50,"lap"]]],
