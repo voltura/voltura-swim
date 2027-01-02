@@ -1098,6 +1098,8 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-varkauden-avantouintipaikka","Varkauden avantouintipaikka","https://varkaus.fi/fi/sivu/lajiliikunta","Wredenkatu, 78250 Varkaus","outdoor",false,"https://varkaus.fi/fi/sivu/lajiliikunta","1e607e593a6c151997a376df88e0f51d7f28d78da26141e58e05f4578954d4f4","2027-04-30",["gym","hotTub"],[]],
+      ["fi-rusutjarven-talviuintipaikka-tuusula","Rusutjärven talviuintipaikka","https://bin.yhdistysavain.fi/1606782/F6xQ0va5lR5g9BKmuFOG0czV5Q/Rusutj%C3%A4rven%20talviuinnin%20TURVALLISUUSASIAKIRJA%202025-26.pdf","Hiekkarannankuja 36, 04370 Rusutjärvi","mixed",false,"https://www.rusutjarviseura.fi/rusutjarven-uimaranta/","bf3cda5a0c342b20b2672cc4e6a29632eb3cf4524b997a1172ec7c8c367d61ee","2027-04-30",["gym","hotTub"],[]],
       ["fi-niksaaren-talviuintipaikka-salo","Niksaaren talviuintipaikka","https://salo.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/uimarannat/talviuinti/","Niksaarentie 340, 25640 Förby","mixed",false,"https://tiiranta.fi/sauna/","386c76a2f1ab0004e1550769f4aaee2d558dbf4ff8ce716bfab9fb09954c20d1","2027-04-30",["hotTub","cafe"],[]],
       ["fi-harjanvatsan-talviuintipaikka-salo","Härjänvatsan talviuintipaikka","https://salo.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/uimarannat/talviuinti/","Silvantie 2, 25390 Kiikala","mixed",false,"https://kohteet.visitsalo.fi/harjanvatsan-uimaranta/","84ad1fd6be7e3046bec0cb82536d8b2f44dbea88913b7338f36ed1adc60289ed","2027-04-30",["hotTub","cafe"],[]],
       ["fi-naarjarven-talviuintipaikka-salo","Naarjärven talviuintipaikka","https://salo.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/uimarannat/talviuinti/","Uimarannantie 245, 25540 Knaapila","mixed",false,"https://kohteet.visitsalo.fi/naarjarven-uimaranta/","46e16825393e4e3a993f5432c366d62a9b33c500a4c36b6fc378b28236ec3ee2","2027-04-30",["hotTub","cafe"],[]],
@@ -1200,6 +1202,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped123Amenity&&(!scoped123Amenity||
+        section.id==="fi-rusutjarven-talviuintipaikka-tuusula"&&!isDeepStrictEqual(section.location,[60.429917,24.9888648])||
         section.id==="fi-keitelen-avantouintipaikka"&&!isDeepStrictEqual(section.location,[63.179488,26.356267])||
         section.id==="fi-hayrylan-avantouintipaikka"&&(!isDeepStrictEqual(section.location,[62.624874,26.344268])||section.pools[0]?.restricted!==true||section.pools[0]?.swimLength!==25)||
         section.id==="fi-santtion-talviuintipaikka-uusikaupunki"&&!isDeepStrictEqual(section.location,[60.80919832012793,21.394659247908407])||
