@@ -4,7 +4,7 @@ import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
 import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
 import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
 const now="2027-01-02T12:30:00Z";
-for(const id of ["larslunda-simhall","storsjobadet","elements-spa-stockholm","grand-hotel-nordic-spa","smadalaro-gard-spa","huddingehallen","midgardsbadet","midgardsbadet-outdoor"])test(id+" exact named aquatic section fixed tower only",async()=>{
+for(const id of ["larslunda-simhall","storsjobadet","elements-spa-stockholm","grand-hotel-nordic-spa","smadalaro-gard-spa","huddingehallen","midgardsbadet","midgardsbadet-outdoor","kust-hotell-spa","vana-spa-skelleftea","vana-spa-saltsjoqvarn","hagastrand-spa"])test(id+" exact named aquatic section fixed tower only",async()=>{
  const r=swedishAmenityReviews.find(r=>r.sectionId===id&&r.key==="divingTower");
  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
  const s={id,name:sName,address,environment,reservationOnly,website:r.website,amenities:{sauna:{available:true},hotTub:{available:true}},hours:[],pools:[{name:"Ordinarie bassäng",length:25}],visit:{notes:["Kontrollera aktuellt utbud."],links:[]},sources:{}};
