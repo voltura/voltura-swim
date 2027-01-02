@@ -5,7 +5,7 @@ import {applyThreePoolAbsence136,threePoolAbsence136} from "../scripts/norwegian
 import {applyReviewedSections} from "../scripts/nordic-reviewed-sections.mjs";
 import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
 const at="2027-01-02T06:30:00Z";
-function fixture(r){const original=seed.facilities.find(f=>f.id===r.sectionId),f=structuredClone(original),s=f.sections[0],entry={facility:original,section:original.sections[0]};return {f,s,entry};}
+function fixture(r){const original=seed.facilities.find(f=>f.id===r.sectionId),f=structuredClone(original),s=f.sections[0],entry={facility:original,section:original.sections[0]};if(r.emptyReviewedPool){s.pools=[{name:"Svømmebasseng",length:25}];s.sources.poolMeasurements={url:r.emptyReviewedPool,checkedAt:"2026-12-30T22:15:45.639Z"};}return {f,s,entry};}
 for(const r of threePoolAbsence136)test(r.sectionId+" exact public complete pool roster, no standalone warm tub",()=>{
  const {f,s,entry}=fixture(r),before=structuredClone(s);
  assert.equal(applyThreePoolAbsence136("no",f,s,entry,at),true);
