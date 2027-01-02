@@ -1098,6 +1098,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-kinkamon-pirtin-savusauna-keuruu","Kinkamon pirtin savusauna","https://kinkamonpirtti.fi/en_US/smoke-sauna-shift","Kinkamontie 80, 42700 Keuruu","mixed",false,"https://kinkamonpirtti.fi/fi_FI/saunat/savusaunavuoro-2","d0659a8529b46fae29a7c6503ff75aaa40654d9d30fecc220d26ff1b7bf3c4c5","2027-06-30",["gym","hotTub"],[]],
       ["fi-ouluntullin-avantosaunat","Ouluntullin Avantosaunat","https://www.montunsaunacafe.fi/","Kokkokankaantie 414, 90450 Kempele","outdoor",false,"https://www.montunsaunacafe.fi/usein-kysytyt-kysymykset","bd1bff7129be88a00769aa1ee8cf8a748815f8f7e6881f39c92fa62f148753ac","2027-04-30",["gym","hotTub"],[]],
       ["fi-herralan-kylasauna","Herralan kyläsauna","https://kylmarinki.weebly.com/","Könnintie 27A, 60800 Ilmajoki","outdoor",false,"https://vello.fi/kylasauna","e3988993429a394f01463aaaedb6f95e3c95358227ffe6689a0fb12077daf2f8","2027-04-30",["gym","hotTub","cafe"],[]],
       ["fi-solvallan-rantasaunat","Solvallan rantasaunat","https://saunat.fi/lippu/solvallan-rantasaunat/","Nuuksiontie 82, 02820 Espoo","indoor",true,"https://www.solvalla.fi/fi/rantasauna","50dc28e5ff6a03b36c134928a5ee4692dff569a13a411fc75316986c74640914","2027-06-30",["gym","hotTub"],[]],
