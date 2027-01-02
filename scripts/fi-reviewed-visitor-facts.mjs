@@ -6531,6 +6531,8 @@ const reviewedVisitorFacts = [
         checkedAt:"2027-01-01T10:38:16.493Z",digest:"87e99a6b69dcc5c41808befafb6c7890c94c9b893a4e18984e6062b93168b41d",
         sectionId:"fi-tykkimaen-sauna-kouvola",
         scopedNote:"Saunan terassin sama pulahdusallas toimii kesällä +5 °C kylmävesialtaana ja talvella +39 °C kuumavesialtaana. Tarkkoja vaihtopäiviä ei ole julkaistu; varmista altaan senhetkinen käyttötapa toimijalta. Nämä eivät ole Käyrälammen luonnonveden lämpötiloja."},
+      // Exact current native confirmation one physical terrace plunge basin, explicitly separate from the natural 25m swimming course. Existing scoped visitor note already explains +5 summer and +39 winter, no exact switching dates. No numeric temperature field, duplicated basin, whirlpool or measurement claim.
+      {"url":"https://tykkimaensauna.fi/saunanpalvelut/saunaan-uimaan/","sectionId":"fi-tykkimaen-sauna-kouvola","checkedAt":"2027-01-02T04:36:34.765Z","digest":"b089c2b247746b2706c20d1a79aa17cacffdeba05413ed191f7de471521b75f0","tykkimaenTerracePool139":true},
     ] },
   { facility: "fi-harman-kylpyla", section: "fi-paanu-relax-spa", name: "Paanu Relax Spa",
     code: "233", environment: "indoor", address: "Vaasantie 22, 62375 Ylihärmä",

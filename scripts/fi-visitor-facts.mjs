@@ -403,6 +403,20 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
   // is not the temperature of the adjacent natural lake or avanto.
   // Exact complete owner physical inventory; retain any independently recorded
   // geometry/temperature, and never invent individual pavilion names.
+  // One owner-confirmed physical terrace basin with seasonal hot/cold
+  // switch. Retain the natural 25m course and its original proof; no
+  // temperature range or duplicate summer/winter pool is created.
+  if(entry.tykkimaenTerracePool139){
+    const prior={name:"Käyrälammen luonnonveden 25 m uintirata (ympärivuotinen; uintiolosuhteet varmistettava)",kind:"lap",swimLength:25,restricted:true};
+    if(entry.tykkimaenTerracePool139!==true||entry.sectionId!=="fi-tykkimaen-sauna-kouvola"||
+       section.id!==entry.sectionId||section.name!=="Tykkimäen Sauna"||section.website!=="https://tykkimaensauna.fi/"||
+       section.address!=="Kuumakuja 10, 45200 Kouvola"||section.environment!=="mixed"||Boolean(section.reservationOnly)||
+       section.poolCount!==undefined||section.pools?.length!==1||!isDeepStrictEqual(section.pools[0],prior)||
+       !isDeepStrictEqual(section.sources.poolMeasurements,{url:"https://tykkimaensauna.fi/saunanpalvelut/saunaan-uimaan/",checkedAt:"2027-01-01T04:05:59.537Z"})||
+       entry.url!=="https://tykkimaensauna.fi/saunanpalvelut/saunaan-uimaan/"||entry.checkedAt!=="2027-01-02T04:36:34.765Z"||
+       entry.digest!=="b089c2b247746b2706c20d1a79aa17cacffdeba05413ed191f7de471521b75f0"||dateIn({checkedAt})>"2027-06-30")return false;
+    section.pools.push({name:"Pulahdusallas (terassi; sama allas kesällä ja talvella)",kind:"leisure"});return true;
+  }
   if(entry.tahkoFiveBasins139){
     if(entry.tahkoFiveBasins139!==true||entry.sectionId!=="fi-metsakylpyla-lahde-tahko"||
         section.id!==entry.sectionId||section.name!=="Metsäkylpylä Lähde"||
