@@ -23733,5 +23733,23 @@
       "caption": "Lempoisten uimalan sauna, kunnan heinäkuussa 2026 julkaisema kuva.",
       "cover": false
     }
+  ],
+  "no-roldal-folkebading": [
+    {
+      "url": "https://ullensvang.kommune.no/handlers/bv.ashx/e1/ibd5a47d4-3d52-4516-af0c-0d324692220c/w640/h640/k14ca97599098/roldal-skule.jpg",
+      "source": "https://ullensvang.kommune.no/AnsattOversikt.aspx?MId1=15&pkid=8",
+      "publisher": "Ullensvang kommune",
+      "caption": "Røldal skule ved folkebassenget (utvendig skuleområde, ikkje symjebassenget).",
+      "cover": true
+    }
+  ],
+  "no-skare-folkebading": [
+    {
+      "url": "https://ullensvang.kommune.no/handlers/bv.ashx/ia36e0733-4a87-4193-b5e3-f8e0885a2301/w1200/q186/k6c51e3ab8226/skare-skule.jpg",
+      "source": "https://ullensvang.kommune.no/tenester/oppvekst-og-utdanning/skule/vare-skular/skare-barneskule/om-skare-barneskule/",
+      "publisher": "Ullensvang kommune",
+      "caption": "Skare barneskule, bygningen der folkebassenget ligg (utvendig).",
+      "cover": true
+    }
   ]
 }
