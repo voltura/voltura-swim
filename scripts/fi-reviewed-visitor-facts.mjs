@@ -8,6 +8,7 @@ import {withKatariinaPoolScope} from "./fi-katariina-pool-scope.mjs";
 import {withMatinkylaPoolScope139} from "./fi-matinkyla-pool-scope139.mjs";
 import {withFiSpaPhysical121,fiSpaPhysical121AdditionalReviews} from "./fi-spa-physical121.mjs";
 import {fi157SourceReviews} from "./fi-winter-scope157-source.mjs";
+import {fi158SourceReviews} from "./fi-winter-scope158-source.mjs";
 import {fi154SourceReviews} from "./fi-winter-scope154-source.mjs";
 import {fi153SourceReviews} from "./fi-winter-scope153-source.mjs";
 import {fi152SourceReviews} from "./fi-winter-scope152-source.mjs";
@@ -8542,6 +8543,7 @@ export const finnishVisitorReviews=consolidateBatch149ExactReviews([
   ...fi150SourceReviews,
   ...fi151SourceReviews,
   ...fi157SourceReviews,
+  ...fi158SourceReviews,
   ...fi154SourceReviews,
   ...fi153SourceReviews,
   ...fi152SourceReviews,
