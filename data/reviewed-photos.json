@@ -1,4 +1,26 @@
 {
+  "fi-stallorenin-avantouintipaikka-raasepori": [
+    {
+      "url": "https://www.raseborg.fi/wp-content/uploads/2026/09/DSC_7470-1154x768.jpg",
+      "source": "https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/",
+      "publisher": "Raaseporin kaupunki",
+      "caption": "Stallörenin talviuintipaikka Tammisaaressa talvella."
+    }
+  ],
+  "fi-paanu-relax-spa": [
+    {
+      "url": "https://harmankylpyla.fi/wp-content/uploads/2026/05/2025_Paanu_Brandikuvat_WEB_040.jpg",
+      "source": "https://harmankylpyla.fi/kylpyla/",
+      "publisher": "Härmän Kylpylä",
+      "caption": "Paanu Relax Span allasosasto, erillinen rentoutuskylpylä."
+    },
+    {
+      "url": "https://harmankylpyla.fi/wp-content/uploads/2025/12/Paanu-Relax-Spa-kylma-kuuma-kavelyallas.jpg",
+      "source": "https://harmankylpyla.fi/paanun-kylvyt/",
+      "publisher": "Härmän Kylpylä",
+      "caption": "Paanu Relax Span kylmä-kuumakävelyallas."
+    }
+  ],
   "fi-kavalton-tilan-savusauna-kaarina": [
     {
       "url": "https://www.kavaltontila.com/wp-content/uploads/2018/03/savu_2-1500x630.jpg",

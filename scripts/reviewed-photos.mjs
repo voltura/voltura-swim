@@ -87,6 +87,9 @@ function stripBrammingCover(facility, section, photos) {
 // fi-kuusijarven-talviuimapaikka 1200x630 SHA256 a4ebf90ab7d05feaf02ed71bf9c60fd7824acc3e35e02c5729a58ecc036eccb1
 // Höyry operator homepage 800x600 SHA256 e16f7c1d203433967476a863d7751bf92294ec6fbcB301d780619398bd73b4eb; same exact sauna photo on Visit Uusikaupunki.
 const exactPoolPhotoDestinations = {
+  // Current municipal single named winter bathing site, actual image:
+  // 1154x768 SHA256 3cc88f019275675c52786bf503c4bec8671aba6072a4be1141c8d0c467ec496e.
+  "fi-stallorenin-avantouintipaikka-raasepori":["Stallörenin avantouintipaikka","Raaseporin kaupunki","710","Stallörenin avantouintipaikka","Rantapuistikko, 10600 Tammisaari","mixed",false,"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/"],
   // Operator smoke-sauna gallery: verified exact pond and interior photos
   // with native 1500x630 files; SHA256 cb6adcc45bf9586d4d71181d9e0ead7666d15ee14520664da88fcbd2c4cfad03
   // and 83976af47abcbd28ad0645b552df526db4ff0876dd2bc4e9b3b5bb8e1849457f.
@@ -350,6 +353,11 @@ const exactPoolPhotoDestinations = {
 // b1b45d2f461e9a9b2185e14dc673225b8fd42b45f369645d423aab8a68dbcd37;
 // Kalmar 1024×1024 288c8430770d39e710d6aa2d1909af5321e670cb08061149836d1a5ae0bedaa0.
 const exactScopedSectionPhotoDestinations={
+  // Owner-labelled Paanu separate spa photo (2048x1365
+  // c1124f2de2841a814ef37680cff65e54f436fcb132c3632947006734e7b23f27)
+  // and actual walking bath (1080x1080
+  // 5d38ff826718be56dfa0dc39fdbeb8db6213735432e4bcb9f7aaa403ff0ffabf).
+  "fi-paanu-relax-spa":["fi-harman-kylpyla","Härmän kylpylä","","233","Paanu Relax Spa","Vaasantie 22, 62375 Ylihärmä","indoor",false,"https://harmankylpyla.fi/paanu/"],
   "akerbobadet-utomhus":["akerbobadet","Åkerbobadet","Borgholms kommun","0885","Åkerbobadets utomhusbad","Badringen 8","outdoor",false,"https://www.borgholm.se/akerbobadet/"],
   "vattnets-hus-kalmar-vattenlandet":["vattnets-hus-kalmar","Vattnets Hus Kalmar","Kunskapsporten AB","0880","Vattenlandet","Lotusvägen 11","indoor",false,"https://vattnetshuskalmar.se/simhall/"],
 };
