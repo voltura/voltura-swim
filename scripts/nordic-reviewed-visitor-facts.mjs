@@ -1,3 +1,4 @@
+import {applySkals157} from "./danish-skals157.mjs";
 import {applyHerfoelge157} from "./danish-herfoelge157.mjs";
 import {applyEngholm157} from "./danish-engholm157.mjs";
 import {applyGellerup157} from "./danish-gellerup157.mjs";
@@ -296,6 +297,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyHeydalur156(market,facility,section,entry,checkedAt))changed=true;
   if(applyBakkaflot156(market,facility,section,entry,checkedAt))changed=true;
   if(applyGrettislaug156(market,facility,section,entry,checkedAt))changed=true;
+  if(applySkals157(market,facility,section,entry,checkedAt))changed=true;
   if(applyHerfoelge157(market,facility,section,entry,checkedAt))changed=true;
   if(applyEngholm157(market,facility,section,entry,checkedAt))changed=true;
   if(applyGellerup157(market,facility,section,entry,checkedAt))changed=true;
