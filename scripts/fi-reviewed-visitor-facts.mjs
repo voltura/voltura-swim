@@ -4947,6 +4947,19 @@ const reviewedVisitorFacts = [
       {url:"https://www.suomi.fi/service/servicestalle/norrvalla-simhall-vora-kommun/eb2a63ee-e42b-4a45-b7fc-78652fd5e162",
         sectionId:"fi-norrvallan-uimahalli",checkedAt:"2027-01-01T13:56:14.392Z",digest:"742f20de5babf460aafe23b37b1abea64a4c788b7ed6a99afccf808e0d5db6bd",namedPhysicalInventory:true},
 
+      // Current municipal inventory and rule "Hyppää vain altaan syvään osaan"
+      // native 2027-01-02T06:41:51.846Z SHA b27f9eae3d7a8a382a6f2ca6ff0c2a3df7a70c8d5ee433e662dace54090d43ac.
+      // Completed contractor Feb22 2025 current native 06:41:51.469Z:
+      // https://www.nordicrakennus.fi/2025/02/22/folkhalsan-norrvallan-uusi-uimahalli-voyri/
+      // SHA e4c24e9749f6dc232772e85b78cde3dd65d482501130522613134df7d7221745.
+      // Actual completed full swimming-hall photo of both ordinary swim basins
+      // https://www.nordicrakennus.fi/wp-content/uploads/2025/02/norrvalla_simhall_01-1200x600.jpg
+      // native 06:41:52.056Z SHA 92351afe5ef6204af6caa04a5bb8fe5ed25eb03a2ac472b73f028268dd56c329.
+      // All sides and both ends of the adult pool, neighboring child pool;
+      // starting blocks and lift, no fixed elevated diving platform. Separate
+      // small cold basin per exact current municipal PTV and active LIPAS505918.
+      // No jump prohibition, safety guarantee, new temperature or geometry.
+      {url:"https://www.vora.fi/fi/palvelut/liikunta-ja-urheilu/norrvallan-uimahalli/",sectionId:"fi-norrvallan-uimahalli",checkedAt:"2027-01-02T06:41:51.846Z",digest:"08b59176452297a2748ceca4c66b59cb2027e64f490bec80fb2e18f1c781c932",scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{divingTower:false},amenityNotes:{divingTower:"Tammikuussa 2025 uudelleen avatussa Norrvallan uimahallissa on aikuisten ja lasten uima-altaat sekä erillinen kylmäallas. Toteutuneessa allasosastossa ei ole kiinteää kerroshyppytornia. Noudata uimahallin ohjetta: hyppää vain altaan syvään osaan henkilökunnan ohjeiden mukaisesti. Tämä ei ole lupa hyppäämiseen muualta eikä arvio sen turvallisuudesta."}},
       { url: "https://www.vora.fi/fi/palvelut/liikunta-ja-urheilu/norrvallan-uimahalli/",
         checkedAt: "2026-12-30T04:25:19.588Z",
         digest: "08b59176452297a2748ceca4c66b59cb2027e64f490bec80fb2e18f1c781c932",
