@@ -1,5 +1,6 @@
 import {applyRegistryCorrection163} from "./norwegian-register-corrections163.mjs";
 import {applyPreciseRegistry163} from "./norwegian-precise-register163.mjs";
+import {applyBounded163} from "./nordic-bounded-physical163.mjs";
 import {applyIsafjordurInventory162} from "./iceland-isafjordur-inventory162.mjs";
 import {applyHaarby162} from "./danish-haarby162.mjs";
 import {applyKlaustur162} from "./iceland-klaustur162.mjs";
@@ -560,6 +561,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyKlaustur162(market,facility,section,entry,checkedAt))changed=true;
   if(applyHaarby162(market,facility,section,entry,checkedAt))changed=true;
   if(applyIsafjordurInventory162(market,facility,section,entry,checkedAt))changed=true;
+  if(applyBounded163(market,facility,section,entry,checkedAt))changed=true;
   return changed;
 }
 
