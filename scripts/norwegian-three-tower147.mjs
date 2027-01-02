@@ -169,6 +169,23 @@ export const threeTower147=[
    {url:"https://public.steelpool.se/_astro/05_Sarpsborg_485x485.Cixt3W3O_2mNbz6.webp",bytes:37740,sha256:"6df27e7774fedae22aaa7a530f83e92e360703b1e32b0e9e6a6dc34ed96e746f"}],
   pools:[["Hovedbasseng","lap",25],["Opplæringsbasseng","teaching",9],["Plaskebasseng","leisure",4]],poolCount:3,basinSource:"https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/",
   guidance:"Kommunen og leverandøren av de tre rehabiliterte stålbassengene dokumenterer samme komplette svømmehall. Kommunens og leverandørens bilder av anlegget viser de tre bassengene og motsatte ender av hovedbassenget, uten eget fast hevet stupetårn. Lave startpaller er ikke stupetårn. Gjelder ikke andre bad, regler, tillatelse eller sikkerhet ved hopping og stup, eller dagens drift. Ny kontroll senest 30. juni 2027."
+ },
+ {sectionId:"no-askoy-arena",website:"https://askoyhallene.no/arenaer/askoy-arena/",
+  directory:"https://askoyhallene.no/kontakt/",
+  destination:["Askøy Arena","Askøyhallene KF","4627","Askøy Arena","Søre Myrane 12, 5300 Kleppestø","indoor",false],
+  location:[60.415561245378164,5.221345952287781],
+  url:"https://www.vivify.no/prosjekter/askoy-arena-bergen?itemId=y1t8rcmpzlblmedzxh36mfn0k0j1f2",checkedAt:"2027-01-02T08:38:24.432Z",articleCheckedAt:"2027-01-02T08:37:33.035Z",digest:"96496058e0c65d60fd1ca8b39de6feef6066ee8df3e5cda8cdbda2c3bf40bdad",
+  proof:"Myrane idretts- og svømmehall, nå omdøpt til Askøy Arena, er utviklet som et nytt anlegg for idrett, svømming og fellesaktiviteter. Innomhus leverte himlinger, absorbenter og dører.",
+  current:{checkedAt:"2027-01-02T08:38:24.432Z",digest:"7eae13259ba8a0f1a4c351779e39f64414e3e610713c946789904a594f397195",proof:"Askøy Arena har et 25 meters svømmebasseng, tilrettelagt for trening, undervisning og mosjon. I tillegg er det et 12,5 meters opplæringsbasseng med senk- og hevbar bunn"},
+  completed:{url:"https://backe.no/prosjekter/myrane-idrettshall-og-svoemmeanlegg",checkedAt:"2027-01-02T08:37:32.753Z",digest:"a5b40ad3f33e8c39796fd1224eead84b709ac51921d9ee43fcb8a82419b16ad2"},
+  gallery:[
+   {url:"https://askoyhallene.no/wp-content/uploads/bb-plugin/cache/Askoy-Arena-svommebasseng-3-scaled-panorama-80babffd28221a52a1ffd8ed9745f6a1-0uykaizd98p7.jpg",bytes:559069,sha256:"4eea08ec30c25dfdeec6d6096dd872adaa42011955acdb30a9cb0d3bf86a5cdc"},
+   {url:"https://askoyhallene.no/wp-content/uploads/bb-plugin/cache/Askoy-Arena-Svommebasseng-scaled-landscape-ab8ecc70664804ffb8b88a0472d68227-u19dx7bye2ov.jpg",bytes:767180,sha256:"380d1e89339687cda402df51b25af0b663ea38ae25684d7f971328925a88ea61"},
+   {url:"https://images.squarespace-cdn.com/content/v1/6a1571d91be69221f8bcbf83/cffcad94-2580-482a-aab3-6f171012087c/DSC_5271+1.jpg",bytes:765322,sha256:"c51826228e038360de547d21393f7e7cef715b1f933dcf09b42b5b8ae831206c"},
+   {url:"https://images.squarespace-cdn.com/content/v1/6a1571d91be69221f8bcbf83/a3eb7a20-0ba1-4f42-a8f9-5fd6eff1615f/DSC_5279+1.jpg",bytes:564996,sha256:"71f39c9332a6059c9df6df6dafdfbf4b40535391fc1e2169283da6daf9da9a36"},
+   {url:"https://images.squarespace-cdn.com/content/v1/6a1571d91be69221f8bcbf83/185a5f33-0ac5-4533-8123-2c004c792b06/DSC_5173+1.jpg",bytes:648586,sha256:"5c6d2c19c37cf3a0559802f32b1a22b598d93bb0dc09960b15fb398e36c222e0"}],
+  pools:[["25 m basseng","lap",25],["Opplæringsbasseng","teaching",12.5]],basinSource:"https://byggeprosjekter.bygg.no/2026-vestland/myrane-idrettshall-og-svommeanlegg/2931505",receiptAt:"2027-01-02T00:24:51.369Z",
+  guidance:"Askøyhallene dokumenterer de to bassengene i nye Askøy Arena. Operatørens og interiørentreprenørens bilder av begge ferdige bassengrom viser anlegget uten eget fast hevet stupetårn. Lave startpaller er ikke stupetårn. Gjelder bare Askøy Arena, ikke Askøy Terapibad, regler, tillatelse eller sikkerhet ved stuping og hopping, eller dagens drift. Ny kontroll senest 30. juni 2027."
  }
 ];
 function exactPools(s,r){
