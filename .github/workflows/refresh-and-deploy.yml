@@ -12,9 +12,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Run all files in the exact existing npm test glob, once across four
+  # isolated runners. The Pages deployment depends on every shard AND build.
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm install --global --ignore-scripts "$(node -p 'require("./package.json").packageManager')"
+      - name: Reject credential material in the checked-out tree
+        run: node scripts/check-secret-material.mjs --tree
+      - run: npm ci
+      - name: Run unit tests (shard ${{ matrix.shard }}/4)
+        run: node --test --test-shard=${{ matrix.shard }}/4 tests/*.test.mjs
+
   build:
     runs-on: ubuntu-latest
-    # Leave room for setup, all tests, a full normal catalogue refresh, and Pages build.
+    # Leave room for setup, catalogue publication verification, and Pages build.
     timeout-minutes: 70
     permissions:
       contents: read
@@ -36,7 +60,6 @@ jobs:
         run: node scripts/check-secret-material.mjs --tree
       - run: npm ci
       - run: npm run lint
-      - run: npm test
       - name: Check PHP endpoints
         run: |
           php tests/swim-report.test.php
@@ -62,7 +85,7 @@ jobs:
           path: dist
 
   deploy:
-    needs: build
+    needs: [build, unit-tests]
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
