@@ -11687,6 +11687,17 @@
     {
       "url": "https://www.sudersand.se/sv/aktiviteter/barn-och-familjeaktiviteter/pool-med-vattenrutschbana",
       "title": "Priser och badentré"
+    },
+    {
+      "url": "https://www.sudersand.se/sv/aktiviteter/barn-och-familjeaktiviteter/pool-med-vattenrutschbana",
+      "title": "Poolentré – separat avgift för alla besökare",
+      "format": "outdoorStanding153",
+      "heading": "Badbiljett även för boende och icke badande",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "sundbybergs-simhall": [

@@ -1,4 +1,5 @@
 import {swedishAmenityArticle} from "./swedish-amenity-article.mjs";
+import {sudersandVisibleArticle156,sudersandPoolUrl156} from "./swedish-sudersand-stream156.mjs";
 
 export const outdoorStandingRules153={
  "boda-sands-badland":{
@@ -455,6 +456,46 @@ Object.assign(outdoorStandingReceipts153, {
     ]
   }
 });
+// Wave156 exact native streamed pool article and independently verified
+// current browser-visible article normalized to the exact same digest.
+// Resort FAQ independently corroborates all guests pay, including lodging.
+// No 2027 price claimed from the earlier season's undated amount rows.
+Object.assign(outdoorStandingRules153, {
+  "sudersands-utomhusbad": {
+    "url": "https://www.sudersand.se/sv/aktiviteter/barn-och-familjeaktiviteter/pool-med-vattenrutschbana",
+    "title": "Poolentré – separat avgift för alla besökare",
+    "format": "outdoorStanding153",
+    "heading": "Badbiljett även för boende och icke badande",
+    "prices": true,
+    "requiredPriceRows": 1,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  }
+});
+Object.assign(outdoorStandingReceipts153, {
+  "sudersands-utomhusbad": {
+    "title": "Utomhuspooler & vattenrutschbana på Sudersand | Sudersand Resort",
+    "canonical": "https://sudersand.se/sv/aktiviteter/barn-och-familjeaktiviteter/pool-med-vattenrutschbana",
+    "digest": "decf0a1319c6ff99c6f4f76b97a8dc49473aee2d94ac12988d8133f41841765e",
+    "proofs": [
+      "Poolområdet erbjuder en barnpool, en vuxenpool, en spännande vattenrutschbana och bekväma solstolar.",
+      "Entrébiljetter köper ni i kiosken vid entrén och ger tillgång till hela området, inklusive poolerna, vattenrutschbanan och toaletten intill relaxentrén.",
+      "Alla som vistas inom poolområdet behöver betala entré, även om man inte badar.",
+      "Sista öppna dagen för säsongen är söndag 23 augusti.",
+      "Veckokort vuxen (7 dagar)",
+      "Säsongskort barn (upp till 12 år)"
+    ],
+    "prices": [
+      "Separat entréavgift för alla i poolområdet (2027 års belopp ej bekräftat)"
+    ],
+    "terms": [
+      "Stående villkor på anläggningens aktuella poolinformation: alla som vistas i poolområdet betalar, även den som inte badar. Poolentré ingår inte generellt i boendet. Kontrollera 2027 års priser och öppethållande.",
+      "Badbiljetterna köps i kiosken vid entrén och avser pooler, vattenrutschbana och toaletten intill relaxentrén; vecko- och säsongskort publiceras som separata produkter.",
+      "Sidan visar den tidigare säsongens prislista och sista öppetdag söndag 23 augusti; aktuella belopp 2027 är inte bekräftade. Egen mat och dryck får inte medtas enligt resortens publicerade regler."
+    ]
+  }
+});
 export function isOutdoorStandingRule153(facility,section,rule){
  const expected=outdoorStandingRules153[section];
  return facility===section&&Boolean(expected)&&Object.entries(expected).every(([key,v])=>rule?.[key]===v);
@@ -473,5 +514,5 @@ export function parseOutdoorStandingArticle153(article,rule,today){
  return {prices:[...r.prices],terms:[...r.terms]};
 }
 export function parseOutdoorStandingAdmission153(html,rule,today){
- return parseOutdoorStandingArticle153(swedishAmenityArticle(html,rule.url),rule,today);
+ return parseOutdoorStandingArticle153(rule.url===sudersandPoolUrl156?sudersandVisibleArticle156(html,rule.url):swedishAmenityArticle(html,rule.url),rule,today);
 }
