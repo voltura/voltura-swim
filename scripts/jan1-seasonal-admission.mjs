@@ -1,5 +1,6 @@
 import { load } from "cheerio";
 import { normal } from "./stockholm.mjs";
+import { shownBookVisitNode } from "./swedish-day-pass-hours.mjs";
 
 export const ansia2027Admission = "https://www.ansiabadpark.se/priser.html";
 
@@ -78,14 +79,19 @@ export async function collectSkepparholmenBreakfastOffer(rule, read, today) {
       rule.validFrom!=="2027-01-01" || rule.validTo!=="2027-12-31" ||
       !/^\d{4}-\d{2}-\d{2}$/.test(today) || today<rule.validFrom || today>rule.validTo) throw Error("Unexpected Skepparholmen public package");
   const listing=load(await read(skepparholmenOffers));
+  // The public category renders the same exact product through a Next.js
+  // insertion fragment on some responses. Accept only the reviewed reveal
+  // instruction, never a hidden or orphaned product card.
+  const usable=($,node)=>shownBookVisitNode($,node,true)&&!node.closest("[inert],[disabled],s,del,strike,[style*='visibility:hidden' i]").length;
   const links=listing("a[href]").filter((_,node)=>{
-    try {return new URL(listing(node).attr("href"),skepparholmenOffers).href===rule.url && normal(listing(node).find("h2").text())===rule.heading && !listing(node).closest("[hidden],[inert],[aria-hidden=true i]").length;}
+    try {const link=listing(node);return new URL(link.attr("href"),skepparholmenOffers).href===rule.url && link.find("h2").length===1 && normal(link.find("h2").text())===rule.heading && usable(listing,link)&&usable(listing,link.find("h2"));}
     catch{return false;}
   });
   if(normal(listing("title").text())!=="Dag- & Kvällsspa – Skepparholmen Nacka"||links.length!==1)throw Error("Missing currently listed Skepparholmen bookable package");
   const $=load(await read(rule.url));
-  $("script,style,noscript").remove();
   const heading=$("h1").filter((_,node)=>normal($(node).text())===rule.heading);
+  if(heading.length!==1||!usable($,heading))throw Error("Missing currently listed Skepparholmen bookable package");
+  $("script,style,noscript").remove();
   if (normal($("title").text())!=="Breakfast & spa – Skepparholmen Nacka" ||
       $('link[rel="canonical"]').attr("href")!==rule.url || heading.length!==1 ||
       !$("p").toArray().some(node=>/^(?:januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december) 2027$/i.test(normal($(node).text()))) ||
