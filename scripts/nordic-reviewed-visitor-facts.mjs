@@ -1,3 +1,4 @@
+import {applyBergenAbsence135} from "./norwegian-bergen-absence135.mjs";
 import {applyAskoyGym135} from "./norwegian-askoy-gym135.mjs";
 import {applyNarvikGroups135} from "./norwegian-narvik-groups135.mjs";
 import {applySolaOrdinary135} from "./norwegian-sola-ordinary135.mjs";
@@ -162,6 +163,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applySolaOrdinary135(market,facility,section,entry,checkedAt))changed=true;
   if(applyNarvikGroups135(market,facility,section,entry,checkedAt))changed=true;
   if(applyAskoyGym135(market,facility,section,entry,checkedAt))changed=true;
+  if(applyBergenAbsence135(market,facility,section,entry,checkedAt))changed=true;
   if(market==="is"&&applyForestBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applySuldalBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applyFlakeDatePrice123(facility,section,entry,checkedAt))changed=true;
