@@ -301,6 +301,24 @@ const inventory = [
     poolCount:undefined,shapes:[[[ "Iso allas",null,"lap"],["Monitoimiallas",null,"leisure"]]],
     url:"https://www.visitfinland.com/en/product/0f8f693a-0479-4981-9568-c6f8fb0abcdc/harjavalta-sports-and-swimming-hall/",checkedAt:"2027-01-02T05:16:56.312Z",digest:"15fa0999d89c9d78f0df4433ed7e29181b42dd9f55019dc3f0542742806d0cb9",
     note:"Harjavallan kaupungin ajantasainen Visit Finland -esittely ja hallin toteutuneiden kalusteiden toimittajan kohde-esittely nimeävät kuusi allasta: kuntouinti-, monitoimi-, opetus-, tenava-, kylmävesi- ja liukumäen pysäytysallas. Monitoimialtaan hierontapisteet kuuluvat samaan altaaseen. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 2.1.2027."},
+  // 146: exact redeveloped Kämp public/member wet facilities. The current
+  // FAQ calls the 10 m vitality basin the swimming pool (max 1.2 m):
+  // https://kampspa.com/faq native 2027-01-02T07:39:58.434Z
+  // SHA90f52824a5cb3755b7351ebe5b6fbb56171f528bf82463d46574eea67b5bf343.
+  // Installed Pool4You pool and cold plunge in independently authored
+  // actual completed Oct 2026 SpaBusiness project coverage, native
+  // https://www.spabusiness.com/wellness-news/Kamp-Spa-unveils-Finnish-inspired-wellness-concept-in-Helsinki-by-Raison-dEtre/363798
+  // 07:39:58.578Z SHAb0db05c235fcedb068c44a5bc08c754654951b43ed3cd91cbab915f6be641370.
+  // Independent Oct 9, 2026 firsthand actual new swimming pool + cold plunge:
+  // https://www.timeout.com/helsinki/things-to-do/best-spas-in-helsinki
+  // 07:39:58.624Z SHA2ec4da87cb56adc94d884f91bba03297a5c015215d2a708230cdab8a59dfb755.
+  // No claim about integrated hydro-massage, water temperature or adjacent hotel.
+  {section:"fi-kamp-spa",website:"https://kampspa.com/opening-hours",address:"Pohjoisesplanadi 29, 00100 Helsinki",reservationOnly:true,
+    poolCount:undefined,shapes:[[["Virkistysallas",10,"leisure"],["Kylmäallas",null,"leisure"]]],
+    exactPools:[{name:"Virkistysallas",kind:"leisure",length:10,depthMaximum:1.2},{name:"Kylmäallas",kind:"leisure"}],
+    measurementsPrior:{url:"https://kampspa.com/faq",checkedAt:"2027-01-01T02:25:58.615Z"},
+    url:"https://kampspa.com/about",checkedAt:"2027-01-02T07:40:11.752Z",digest:"c3e7047b72a8eb52c006217d1839119f7cb71fbb116a9f4c42d54758a4e512cd",
+    note:"Kämp Span vuonna 2026 uudistetun allasosaston ajantasaisessa esittelyssä ja riippumattomissa toteutuneen kylpylän kuvauksissa on kaksi erillistä allasta: 10 metrin virkistys-/uima-allas ja kylmäallas. Erillistä lämmintä poreallasta tai poreammetta ei ole tässä rajatussa allasosastossa. Tämä ei sulje pois virkistysaltaan sisäisiä vesihierontatoimintoja. Tiedot tarkistettu 2.1.2027."},
 ];
 
 // Only separately named omitted basins proven by the same completed
@@ -362,6 +380,7 @@ export function matchesReviewedSeparateIndoorWhirlpool(section,entry,key,negativ
     section.environment!==(r.environment??"indoor")||Boolean(section.reservationOnly)!==Boolean(r.reservationOnly)||
     (section.website!==r.website&&!r.aliases?.includes(section.website))||
     section.address!==r.address||section.poolCount!==r.poolCount)return false;
+  if(r.exactPools&&(!isDeepStrictEqual(section.pools,r.exactPools)||!isDeepStrictEqual(section.sources.poolMeasurements,r.measurementsPrior)))return false;
   const pools=section.pools?.map(p=>[p.name,p.length??null,p.kind??null]);
   if(!pools||section.pools.some(p=>(p.quantity??1)!==1))return false;
   const extra=separateNamedInventorySections[section.id];
