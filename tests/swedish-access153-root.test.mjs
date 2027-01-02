@@ -7,7 +7,7 @@ const exact=[["flobybadet","hotTub",false],["flobybadet","relaxArea",true],["ste
 for(const [id,key,expected] of exact)test(id+" exact named access or physical scope "+key,async()=>{
 const r=swedishAmenityReviews.find(x=>x.sectionId===id&&x.key===key);assert.equal(r.available,expected);
 const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
-const s={id,name:sName,address,environment,reservationOnly,website:r.website,amenities:{sauna:{available:true}},hours:[],pools:[],visit:{notes:[],links:[]},sources:{}};
+const s={id,name:sName,address,environment,reservationOnly,website:r.website,amenities:{cafe:{available:true}},hours:[],pools:[],visit:{notes:[],links:[]},sources:{}};
 const f={id:r.facilityId,name,operator,municipalityCode,sections:[s]},before=structuredClone(f);
 const a=reviewedFilterArticles([r],swedishAmenityArticle,"swedishAmenities"),skip=async()=>undefined;
 await a.refreshSweden([f],new Map(),assert.fail,skip,now,"2027-01-02");assert.equal(s.amenities[key].available,expected);delete s.amenities[key];assert.deepEqual(f,before);
