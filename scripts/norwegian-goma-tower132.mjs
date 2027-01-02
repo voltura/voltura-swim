@@ -20,3 +20,23 @@ export function applyGomaTower132(market,f,s,entry,checkedAt){
  if(!s.visit.links.some(x=>x.url===r.url))s.visit.links.push({title:"OPPKOKs åpningsnyhet for Goma, 19. november 2026",url:r.url});
  return true;
 }
+
+export function applyGomaStandalone132(market,f,s,entry,checkedAt){
+ const r=gomaTower132,at=Date.parse(checkedAt);
+ if(market!=="no"||s.id!==r.sectionId||!Number.isFinite(at)||at<Date.parse(r.current.checkedAt)||at>=Date.parse("2027-06-30T22:00:00Z")||
+   !isNordicReviewDestination(market,f,s,entry,r,checkedAt)||!isDeepStrictEqual(s.location,r.location)||!isDeepStrictEqual(entry.section.location,r.location)||
+   f.directory!==website||entry.facility.directory!==website||s.pools.length||s.poolCount!==undefined||
+   s.amenities.sauna?.available!==true||s.amenities.sauna.source?.url!==website||!s.visit?.notes||!s.visit?.links)return false;
+ const guidance="OPPKOKs åpningsnyhet og aktuelle bestillingsside beskriver det separate Goma-tilbudet som ett badstuerom med garderobe og dusj, utendørs badetrapp og sjøbad. Et eget varmt boblekar eller dedikert treningsrom er ikke del av det dokumenterte bookbare badstuetilbudet. Dette sier ikke noe om andre anlegg, den offentlige strandsonen eller dagens drift. Ny kontroll senest 30. juni 2027.";
+ let changed=false;
+ for(const field of ["hotTub","gym"]){
+  if(!isDeepStrictEqual(s.amenities[field],{available:null}))continue;
+  s.amenities[field]={available:false,source:{url:r.url,checkedAt:r.checkedAt},validTo:"2027-06-30",guidance};
+  changed=true;
+ }
+ if(changed){
+  if(!s.visit.notes.includes(guidance))s.visit.notes.push(guidance);
+  if(!s.visit.links.some(x=>x.url===r.url))s.visit.links.push({title:"OPPKOKs åpningsnyhet for Goma, 19. november 2026",url:r.url});
+ }
+ return changed;
+}
