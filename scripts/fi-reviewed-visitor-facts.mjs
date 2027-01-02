@@ -8303,6 +8303,24 @@ const adaptedBySection=new Map(adaptedAccessReviews.map(r=>[r.section,r]));
 // Current municipal exact two-pool inventory and Sept2026 uploaded photo https://kurikka.fi/wp-content/uploads/2026/09/Sarvijoen-maauimala-1384x460.jpg shows both fenced low pool footprints. Independent regional association current site identity/whole large basin photo https://visitsuupohja.fi/kohteet/sarvijoen-maauimala-jurva/ reviewed2027-01-02T05:24:25.153Z SHA9bd4836c10b88ca0161f402517183d85d62d8da09cdb9a31b88b755e73f4498e profile updated June28 2024, opposite view exact photo https://visitsuupohja.fi/wp-content/uploads/IMG_20230615_172131-1200x900.jpg covers full large basin deck. Current municipal both exact geometry and Aug2026 water samples confirm same current two basins. No jump/safety inference or future operation.
 const sarvijokiTower141={"url":"https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/sarvijoen-maauimala/","sectionId":"fi-sarvijoen-maauimala","checkedAt":"2027-01-02T05:24:23.337Z","digest":"56aebed754708dfa20e9da3a2f2219943e21d1036c6252b0169adc9c6c779003","scoped123Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"divingTower":false},"amenityNotes":{"divingTower":"Sarvijoen maauimalassa on erilliset iso ja pieni ulkoallas, joita ympäröivät matalat terassit ja aidat. Tässä rajatussa kesäuintialueessa ei ole erillistä kiinteää hyppytornia. Tieto ei koske hyppäämisen sallittavuutta, turvallisuutta tai vuoden 2027 käyttöaikoja."}};
 
+// The owner-supplied current complete six-basin inventory (above) is
+// corroborated by the current city deep-end photograph and the original
+// completed builder MVR case. Both show the fitness basin's ordinary
+// starting blocks, no elevated fixed tower. Keep all six named basins,
+// no inference about permissions to jump or other safety/geometry facts.
+// https://www.harjavalta.fi/wp-content/uploads/2025/09/HLU-Iso-allas-valvoja-kopista-kuva-syvan-paahan-300x200.jpeg
+// reviewed 2027-01-02T07:26:21.721Z SHA256 8696c1530be81556dc004c9e96579f09d57aa398f5e80db19ce9e04513f8e302.
+// https://mvr-yhtyma.fi/referenssit/ exact named completed 2013 case:
+// https://mvr-yhtyma.fi/wp-content/uploads/2019/12/hvalta8.jpg
+// reviewed 2027-01-02T07:26:21.743Z SHA256 338c983f59fee037e5a19f5c5c7ba7e7dc6db1f9d88b09b91ab4f04558f7e5ad.
+// Separate multipurpose and teaching/slide photographs respectively
+// https://mvr-yhtyma.fi/wp-content/uploads/2019/12/hvalta_3.jpg SHA256 22ef5c4737160b6f495482125c56188e16a1327eaec1f34ba55b27c86bdf13fc
+// and https://mvr-yhtyma.fi/wp-content/uploads/2019/12/hvalta9.jpg SHA256 ce1ca63a0243d78f0a0d12d3f7d2f4e70d6f1872875ef0735645297fe0c8b809, native same review.
+const harjavaltaTower146={url:"https://www.visitfinland.com/en/product/0f8f693a-0479-4981-9568-c6f8fb0abcdc/harjavalta-sports-and-swimming-hall/",sectionId:"fi-harjavallan-uimahalli",checkedAt:"2027-01-02T05:16:56.312Z",digest:"15fa0999d89c9d78f0df4433ed7e29181b42dd9f55019dc3f0542742806d0cb9",scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{divingTower:false},amenityNotes:{divingTower:"Harjavallan kaupungin nykyinen kuuden altaan kohde-esittely, kaupungin syvän päädyn allaskuva ja vuonna 2013 valmistuneen hallin rakennuttajan MVR:n allaskuvat vahvistavat, että kuntouintialtaan päässä on tavalliset lähtökorokkeet; kiinteää kerroshyppytornia ei ole. Tieto koskee nimettyä sisäallasosastoa. Hyppäämisen sallittavuutta tai turvallisuutta ei tällä tiedolla arvioida."}};
+function withHarjavaltaTower146(r){
+ return r.section==="fi-harjavallan-uimahalli"&&r.code==="079"&&r.address==="Yhdyskatu 2, 29200 Harjavalta"&&r.environment==="indoor"&&!r.reservationOnly&&r.website==="https://www.harjavalta.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-uimahalli/"&&r.entries.some(e=>e.namedPhysicalInventory&&e.digest===harjavaltaTower146.digest)?{...r,entries:[...r.entries,harjavaltaTower146]}:r;
+}
+
 export const finnishVisitorReviews=[
   ...reviewedVisitorFacts.map(r=>{
     const a=adaptedBySection.get(r.section);
@@ -8327,7 +8345,7 @@ export const finnishVisitorReviews=[
   }),
   ...adaptedBySection.values(),
   ...reviewedSeparateIndoorWhirlpoolAdditionalReviews,
-].map(withReviewedSeparateIndoorWhirlpool).map(withKatariinaPoolScope).map(withMatinkylaPoolScope139).map(withFiSpaPhysical121).concat(fiSpaPhysical121AdditionalReviews).map(withFiSpaTowers121Extra).map(r=>r.section==="fi-sarvijoen-maauimala"&&r.code==="301"&&r.address==="Eemelintie 1, 66340 Sarvijoki"&&r.environment==="outdoor"&&[
+].map(withReviewedSeparateIndoorWhirlpool).map(withHarjavaltaTower146).map(withKatariinaPoolScope).map(withMatinkylaPoolScope139).map(withFiSpaPhysical121).concat(fiSpaPhysical121AdditionalReviews).map(withFiSpaTowers121Extra).map(r=>r.section==="fi-sarvijoen-maauimala"&&r.code==="301"&&r.address==="Eemelintie 1, 66340 Sarvijoki"&&r.environment==="outdoor"&&[
   "https://api.lipas.fi/v1/sports-places/98166",
   "https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/sarvijoen-maauimala/"
 ].includes(r.website)&&r.entries.some(e=>e.amenities?.hotTub===false&&e.checkedAt==="2027-01-01T16:39:00.946Z")?{...r,entries:[...r.entries,sarvijokiTower141]}:r);
