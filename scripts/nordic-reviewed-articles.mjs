@@ -1,3 +1,4 @@
+import {readNorwegianBreivikRental130} from "./norwegian-breivikbotn-rental130.mjs";
 import {norwegianNewVenue130Readers} from "./norwegian-new-venue-physical130.mjs";
 import {solabadetPublicPanelDigest} from "./norwegian-solabadet-panels129.mjs";
 import {norwegianNewVenue129Readers} from "./norwegian-new-venue-physical129.mjs";
@@ -214,6 +215,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.danishScopedPhysical129ValidTo!==undefined&&danishScopedPhysical129Readers.has(rule.sectionId))page.readDocument=danishScopedPhysical129Readers.get(rule.sectionId);
     if(rule.norwegianNewVenue129ValidTo!==undefined&&norwegianNewVenue129Readers.has(rule.sectionId))page.readDocument=norwegianNewVenue129Readers.get(rule.sectionId);
     if(rule.norwegianNewVenue130ValidTo!==undefined&&norwegianNewVenue130Readers.has(rule.sectionId))page.readDocument=norwegianNewVenue130Readers.get(rule.sectionId);
+    if(rule.norwegianBreivikRental130===true)page.readDocument=readNorwegianBreivikRental130;
     if(rule.danishScopedPhysical110ValidTo!==undefined&&danishScopedPhysical110Readers.has(rule.url))page.readDocument=danishScopedPhysical110Readers.get(rule.url);
     if(rule.oebroKurbadMap===true&&rule.url===oebroKurbadMap)page.readDocument=readOebroKurbadMap;
     if(rule.url===hvidovreTariffUrl&&rule.pdfPage===9)page.readDocument=readHvidovreTariff;
@@ -244,7 +246,7 @@ for (const market of ["ax", "dk", "no", "is"]) {
 
 function articleKeys(rule) {
   const keys = [...Object.keys(rule.amenities ?? {}), ...Object.keys(rule.withdraw ?? {})];
-  if (rule.note || rule.visitLinkTitle || rule.supplementalVisit || rule.replaceVisit || rule.compositeFrederiksberg) keys.push("visitor");
+  if (rule.note || rule.visitLinkTitle || rule.supplementalVisit || rule.replaceVisit || rule.compositeFrederiksberg || rule.norwegianBreivikRental130) keys.push("visitor");
   if (rule.offer) keys.push("admission");
   if (rule.pools?.some(pool => pool.measuredLength || pool.width || pool.depth || pool.depthMaximum || pool.depthApproximate || pool.lanes)) keys.push("dimensions");
   if (rule.pools?.some(pool => pool.temperature || pool.temperatureRangeApproximate || pool.temperatureMinimum != null ||

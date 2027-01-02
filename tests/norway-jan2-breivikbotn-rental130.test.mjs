@@ -1,0 +1,22 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {norwegianBreivikRental130Review as r,breivikRental130Links,breivikRental130Tuple,readNorwegianBreivikRental130} from "../scripts/norwegian-breivikbotn-rental130.mjs";
+import {recordNordicVisitorFacts} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+const at="2027-01-02T03:30:00Z";
+test("Hasvik 2027 adopted rental is a separately attributed note, not public admission",async()=>{
+ const f=structuredClone(seed.facilities.find(f=>f.id===r.sectionId)),s=f.sections[0],source={url:r.url,checkedAt:r.checkedAt};
+ const before=structuredClone(s),page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(r));
+ assert.equal(page.readDocument,readNorwegianBreivikRental130);
+ await assert.rejects(readNorwegianBreivikRental130("https://wrong.invalid",()=>assert.fail("wrong route")));
+ await assert.rejects(readNorwegianBreivikRental130(r.url,async()=>new Response("changed",{headers:{"content-type":"application/pdf"}})));
+ assert.equal(recordNordicVisitorFacts({...s,address:"wrong"},r,source),false);
+ assert.equal(recordNordicVisitorFacts(s,r,source,false,r.until),false);
+ assert.throws(()=>applyNordicReviewedArticle(page,s,Buffer.from("changed"),at));
+ applyNordicReviewedArticle(page,s,Buffer.from(JSON.stringify(breivikRental130Tuple)),at);
+ before.visit.notes.push(r.nota);before.visit.links.push(...breivikRental130Links);
+ assert.deepEqual(s,before);
+ assert.equal(recordNordicVisitorFacts(s,r,source),false);
+ assert.ok(!nordicReviewedArticles("no",f,r.until,true).some(p=>p.rules.includes(r)));
+});

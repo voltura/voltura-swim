@@ -1,3 +1,4 @@
+import {breivikRental130Links} from "../scripts/norwegian-breivikbotn-rental130.mjs";
 import {migrateNordicSite} from "../scripts/nordic-site-moves.mjs";
 import { isDeepStrictEqual } from "node:util";
 import { createHash } from "node:crypto";
@@ -156,6 +157,16 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         assert.deepEqual(section,old);
         assert.ok(applyJessheimLocation(draft,section,entry,observed));
         assert.equal(section.address,"Kanalvegen 100, 2069 Jessheim");
+      }
+      if(review.norwegianBreivikRental130===true){
+        const source={url:review.url,checkedAt:review.checkedAt},before=structuredClone(section);
+        assert.equal(section.id,"no-breivikbotn-folkebad");
+        assert.ok(isNordicReviewDestination(seed.market,draft,section,entry,review,observed));
+        assert.equal(recordNordicVisitorFacts(section,review,source),true);
+        before.visit.notes.push(review.nota);before.visit.links.push(...breivikRental130Links);
+        assert.deepEqual(section,before);
+        assert.equal(recordNordicVisitorFacts(section,review,source),false);
+        continue;
       }
       if(review.norwegianNewVenue130ValidTo){
         const source={url:review.url,checkedAt:review.checkedAt}, key=Object.keys(review.amenities)[0], at=review.from??observed;
