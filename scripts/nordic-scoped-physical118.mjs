@@ -1148,6 +1148,32 @@ export const nordicScopedPhysical118Reviews=[
     },
   },
 
+
+  // 135 independent exact small public pool explicitly has no café; the
+  // incumbent's current 2027 accommodation offer distinguishes its own
+  // dining area and lounge from neighbouring Barðslaug:
+  // https://sotisummits.is/en/hotel/ native 2027-01-02T02:59:59.610Z
+  // SHA6984011648f6c8b2715cfb42932800e0c876ceb8dc9724c2791c7fb6fab4b59b.
+  // Incumbent direct 2025-12-13 article confirms its municipal management
+  // and the separate next-door pool:
+  // https://sotisummits.is/en/article/a-living-tradition-icelandic-pool-culture-at-soti-lodge/
+  // native 03:00:00.094Z SHAad220eae9dc93151048b280d210d1f0394d258fe4bd82b078735107c42a8f81f.
+  // Municipal council 2026-11-23 resolution directs continued lease
+  // arrangements, not a confirmed new opening/service schedule:
+  // https://www.skagafjordur.is/is/fundargerdir/sveitarstjorn-skagafjardar-2/5869
+  // native 03:00:00.557Z SHA05251838dc646af75d6affd39a4e9440ceca99ef866537df170b8d29020e2bf2.
+  // Shorter review through March because 2027 operating terms unconfirmed.
+  {
+    sectionId:"is-sundlaugin-solgordum",
+    destination:["Sundlaugin Sólgörðum","","5716","Sundlaugin Sólgörðum","Sólgörðum, 570 Fljótum","outdoor",false],
+    website:"https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
+    url:"https://www.fartravel.is/iceland/attractions/solgardar-i-fljotum",
+    checkedAt:"2027-01-02T02:59:59.428Z",digest:"420bcf394f0ddf38a72b015d92b1defd3cb4ca6ef31d49c9bb027168c077b5d3",
+    poolNames:["Barðslaug"],scopedPhysical118:true,validTo:"2027-03-31",until:"2027-04-01T00:00:00Z",
+    prior:{cafe:undefined},absent:["cafe"],amenities:{cafe:"There is no café"},
+    amenityGuidance:{cafe:"Ekki er sérstakt kaffihús í afmörkuðu almennu sundlaugarsvæði Barðslaugar á Sólgörðum. Matur og setustofa sem Sóti Lodge auglýsir eru í gistihúsinu við hlið laugarinnar, ekki sama baðrými. Ekki er verið að staðfesta aðgang að veitingum gistihússins eða opnun laugarinnar árið 2027; leitið staðfestingar hjá rekstraraðila."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
