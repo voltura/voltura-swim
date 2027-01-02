@@ -30,6 +30,25 @@ import {swedishJobtechCafePages,refreshSwedishJobtechCafes} from "./swedish-jobt
 import {swedishTdFoodPages,refreshSwedishTdFood} from "./swedish-td-food-amenities.mjs";
 
 export function swedishAmenityArticle(html, url) {
+  if(url==="https://www.medley.se/skarblackabadet/"){
+    const $=load(html),main=$("main"),footer=$("body > article.post-footer"),canonical=$('head link[rel~="canonical" i]');
+    const concealed=n=>n.is("[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike")||
+      /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse))\b/iu.test(n.attr("style")??"");
+    const heading="Skärblackabadet driftas av Medley på uppdrag av Norrköpings kommun";
+    if($("head > title").length!==1||$("head > title").text().trim()!=="Skärblackabadet - Bad, simskola, vattenträning & badkalas – Medley"||
+       canonical.length!==1||canonical.attr("href")!==url||$("base,meta[http-equiv=refresh i]").length||
+       main.length!==1||$("h1").length!==1||$("h1").text().replace(/\s+/gu," ").trim()!=="Skärblackabadet BAD & VATTENTRÄNING"||
+       footer.length!==1||$("article.post-footer").length!==1||footer.children("h3").length!==1||footer.children("h3").text().trim()!==heading||
+       footer.children("p").length!==2||footer.children().length!==3||
+       footer.add(footer.parents()).add(footer.find("*")).toArray().some(n=>concealed($(n))))
+      throw Error("Unverified exact Skärblackabadet operator article");
+    // Its venue-specific visible article is a sibling of main rather than a site footer.
+    // Normalize only this exact scoped article; leave all other source fingerprints unchanged.
+    main.empty().append(footer.contents());
+    footer.remove();
+    return nordicPageFingerprint($.html(),url);
+  }
+
   if(url==="https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/information-om-tranas-simhall/"){
     const $=load(html),titles=$("head > title"),canonical=$('head link[rel~="canonical" i]'),main=$("main");
     const name="Information om Tranås simhall";
