@@ -1,3 +1,4 @@
+import {lannalodgeHoursPages,refreshLannalodge130Hours} from "./swedish-lannalodge-130-hours.mjs";
 import { load } from "cheerio";
 import { refreshHoforsRehab } from "./swedish-hofors-rehab-water.mjs";
 import { reviewedFilterArticles } from "./reviewed-filter-articles.mjs";
@@ -110,7 +111,7 @@ export function swedishAmenityArticle(html, url) {
 
 const amenities = reviewedFilterArticles(swedishAmenityReviews, swedishAmenityArticle, "swedishAmenities");
 const partialAccess = reviewedFilterArticles(swedishPartialAccessNotes, swedishAmenityArticle, "swedishAmenities");
-export const swedishAmenityPages = (...args) => [...amenities.pages(...args),...partialAccess.pages(...args),...swedishPdfAmenityPages(...args),...swedishPhotoAmenityPages(...args),...swedishJobtechCafePages(...args)];
+export const swedishAmenityPages = (...args) => [...amenities.pages(...args),...partialAccess.pages(...args),...swedishPdfAmenityPages(...args),...swedishPhotoAmenityPages(...args),...swedishJobtechCafePages(...args),...lannalodgeHoursPages(...args)];
 export async function refreshSwedishAmenities(...args) {
   const changed=await amenities.refreshSweden(...args);
   const noted=await partialAccess.refreshSweden(...args);
@@ -126,5 +127,6 @@ export async function refreshSwedishAmenities(...args) {
   const kosta=await refreshKostaTemperatureNotice(...args,swedishAmenityArticle);
   const jobtech=await refreshSwedishJobtechCafes(...args);
   const hofors=await refreshHoforsRehab(...args,swedishAmenityArticle);
-  return changed||noted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||hofors;
+  const lannalodge=await refreshLannalodge130Hours(...args);
+  return changed||noted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||hofors||lannalodge;
 }
