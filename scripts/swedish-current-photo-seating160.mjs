@@ -7,6 +7,76 @@ import {fetchSourceResponse,readSourceResponse} from "./source-response.mjs";
 // digests are retained. The photographs establish ordinary seating, not separate spa lounges.
 export const currentPhotoSeatingDossiers160=[
   {
+    "facilityId": "ojeby-simhall",
+    "sectionId": "ojeby-simhall",
+    "destination": [
+      "Öjeby simhall",
+      "Piteå kommun",
+      "2581",
+      "Öjeby simhall",
+      "Norra Björklundavägen 4",
+      "indoor",
+      false
+    ],
+    "website": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/",
+    "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/ojebyns-bassanger/",
+    "title": "Öjebyns bassänger - Öjeby Simhall",
+    "canonical": "",
+    "proof": "Stora bassängen Bassängens mått 10 x 25 m",
+    "photo": "https://www.pitea.se/globalassets/tester/webbredaktorer/hanna-widman/ojeby-simhall-800x334.jpg",
+    "alt": "Stora bassängen",
+    "bytes": 159452,
+    "digest": "0d188d27edfe3554721cc5017bda2b7a02b21cf84e8e4f719aa83d2af0ea6eb1",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://visitpitea.se/produkter/actic-pitea-ojebyns-simhall/",
+        "Actic Piteå Öjebyns Simhall - Visit Piteå",
+        "https://visitpitea.se/produkter/actic-pitea-ojebyns-simhall/",
+        "Välkommen till Öjeby simhall samt Actic gym och träningslokaler."
+      ]
+    ],
+    "guidance": "Kommunens namngivna bild visar flera fåtöljer och bord längs fönstren vid stora bassängen. Aktuell turistinformation bekräftar samma simhall. Uppgiften avser vanlig möblerad sittyta vid inomhusbadet, inte en separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:32:45Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "munksunds-simhall",
+    "sectionId": "munksunds-simhall",
+    "destination": [
+      "Munksunds simhall",
+      "Piteå kommun",
+      "2581",
+      "Munksunds simhall",
+      "Munksundsvägen 44",
+      "indoor",
+      false
+    ],
+    "website": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/munksunds-simhall/",
+    "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/munksunds-simhall/munksunds-bassanger/",
+    "title": "Munksunds bassänger - Munksunds simhall",
+    "canonical": "",
+    "proof": "Munksund simhall har en bassäng",
+    "photo": "https://www.pitea.se/link/e9337384ec3c453abaa39188daba8a1f.aspx?width=800&height=334",
+    "alt": "Munksunds bassäng",
+    "bytes": 112020,
+    "digest": "2a4d366596ae4ce15455eeee9bd6d8aec14b02d87b4a6a18264e58f22d697104",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://visitpitea.se/produkter/munksunds-simhall/",
+        "Munksunds Simhall - Visit Piteå",
+        "https://visitpitea.se/produkter/munksunds-simhall/",
+        "Förutom vanligt allmänt bad kan vi erbjuda vattengymnastik"
+      ]
+    ],
+    "guidance": "Kommunens namngivna bild visar bänkar längs fönstren vid simbassängen. Aktuell turistinformation bekräftar samma simhall och allmänt bad. Uppgiften avser vanliga sittplatser vid inomhusbadet, inte en separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:32:45Z",
+    "validTo": "2027-06-30"
+  },
+  {
     "facilityId": "medley-fjaras-simhall",
     "sectionId": "medley-fjaras-simhall",
     "destination": [
@@ -1429,11 +1499,22 @@ export async function readCurrentPhotoSeating160(url,fetchOfficial,fetchImpl=fet
  if(!d)throw Error("Unknown current seating source");
  const [own,...others]=await Promise.all([fetchOfficial(url),...d.other.map(([u])=>fetchOfficial(u))]);
  const text=verifyCurrentPhotoSeating160(url,own,others);
- const r=await fetchSourceResponse(d.photo,{redirect:"error",headers:{accept:d.mime},signal:AbortSignal.timeout(12000)},fetchImpl);
+ let photoUrl=d.photo;
+ // Exact municipality image CMS alias, with only the observed same-origin
+ // redirect location accepted. Do not follow arbitrary image redirects.
+ if(d.sectionId==="munksunds-simhall"){
+  const alias=await fetchImpl(d.photo,{redirect:"manual",headers:{accept:d.mime},signal:AbortSignal.timeout(12000)});
+  const location="/contentassets/9655781fb219423c9a2da6251b4cd66b/munksunds-simhall-04-800x334.jpg?width=800&height=334";
+  if(alias.status!==301||alias.url!==d.photo||alias.redirected||alias.headers.get("location")!==location||alias.headers.has("refresh")){
+   await alias.body?.cancel();throw Error("Changed exact Munksund image alias");
+  }
+  await alias.body?.cancel();photoUrl=new URL(location,d.photo).href;
+ }
+ const r=await fetchSourceResponse(photoUrl,{redirect:"error",headers:{accept:d.mime},signal:AbortSignal.timeout(12000)},fetchImpl);
  // This exact Hemsö photograph is gzip transport-encoded by its CDN. HTTP
  // Content-Length is encoded size; the decoded WebP remains length/hash pinned.
  const exactTransportEncoding=d.sectionId==="medley-tyreso-aquarena"&&r.headers.get("content-encoding")==="gzip";
- if(r.status!==200||r.redirected||r.url!==d.photo||r.headers.has("refresh")||(r.headers.get("content-type")??"").split(";")[0]!==d.mime||(!exactTransportEncoding&&r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==d.bytes)){
+ if(r.status!==200||r.redirected||r.url!==photoUrl||r.headers.has("refresh")||(r.headers.get("content-type")??"").split(";")[0]!==d.mime||(!exactTransportEncoding&&r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==d.bytes)){
   await r.body?.cancel();throw Error("Current seating photograph unavailable or changed");
  }
  return {digest:verifiedCurrentPhotoBytes160(url,await readSourceResponse(r,"bytes")),text};

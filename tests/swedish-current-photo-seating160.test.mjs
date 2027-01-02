@@ -74,3 +74,15 @@ test("Tyresö gzip transport length never replaces the exact decoded byte digest
  await assert.rejects(read(d.url,get,async()=>reply("gzip")),/Changed current seating photo bytes/);
  await assert.rejects(read(d.url,get,async()=>reply("br")),/unavailable or changed/);
 });
+test("Munksund municipal image alias rejects alternate locations and preserves decoded digest verification",async()=>{
+ const d=dossiers.find(r=>r.sectionId==="munksunds-simhall");
+ const exact="/contentassets/9655781fb219423c9a2da6251b4cd66b/munksunds-simhall-04-800x334.jpg?width=800&height=334";
+ const fake=location=>async url=>{
+  url=String(url);
+  const r=url===d.photo?new Response(null,{status:301,headers:{location}}):new Response(new Uint8Array([255,216,255]),{status:200,headers:{"content-type":"image/jpeg"}});
+  Object.defineProperty(r,"url",{value:url});return r;
+ };
+ const get=url=>url===d.url?own(d):others(d)[0];
+ await assert.rejects(read(d.url,get,fake("https://example.test/other.jpg")),/Changed exact Munksund image alias/);
+ await assert.rejects(read(d.url,get,fake(exact)),/Changed current seating photo bytes/);
+});
