@@ -95,7 +95,10 @@ test("shared articles renew each exact field once, and altered article cannot ad
 });
 
 test("specific programme dates expire without removing independently observed classes",async()=>{
-  for(const r of rules.filter(r=>r.validTo)){
+  // Only classes programme rules have this expiry behavior; the new
+  // separately reviewed Daftö outdoor lounge also has a finite review.
+  // Its own expiry is covered by the dedicated scope test.
+  for(const r of rules.filter(r=>r.key==="classes"&&r.validTo)){
     const [f,s]=makeVenue(r);
     const now=r.checkedAt;
     await refreshSwedishAmenities([f],new Map(),noRead,ignored,now,now.slice(0,10));
