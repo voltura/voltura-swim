@@ -7158,3 +7158,43 @@ finnishTicketTables.push({
       terms:["Koko alueen vuokraan sisältyvät Laguna-saunat, iglusauna ja ulkoporeallas. Tarkista vapaa aika operaattorilta."]}
   ],
 });
+
+// Current standing separate private rental, including the pool. The exact
+// municipal facility page confirmed on 2 Jan 12:25:54.519Z byte SHA256
+// d778e99b5ae98c848fe315b185ea37d1ee89b0f1372ad92d8dc174c39137dbe6
+// explicitly allows private sauna bookings between Christmas and Epiphany,
+// and outside the public sessions. The separately linked current municipal
+// Asio booking card quotes EUR29 / first hour, EUR18 each additional hour.
+// Its response declares Windows-1252; accept only the two actual complete
+// fingerprints for its declared encoding and the collector's UTF-8 decode.
+// The 1.3.2025 municipal fee PDF independently repeats those exact rates:
+// https://parikkala.fi/wp-content/uploads/2025/02/Koulu-kokous-ja-liikuntatilojen-kayttomaksut-1.3.2025-alkaen.pdf
+// downloaded 12:26:51.658Z SHA fe0a5492b95b42457c4d0ca5ad2a75b4f3ed039428552097a2923152d6609c26.
+// Existing public tariff and its 11 January effective date are not renewed.
+const saari157Prior=finnishTicketTables.find(item=>item.section==="fi-saaren-uimahalli");
+const saari157Booking="https://varaus.asio.fi/onlinekalenteri/parikkala/guest.php?ctila=84&kt=tila,562&laji=Uima-altaat";
+const saari157Receipt="2027-01-02T12:26:51.322Z"; // byte SHA 021e6b0fd74d03ce54562afe8bee1b07a0c40453c263425027abdf0342eff687
+const saari157Expected={
+  "2ec50c9eef88aafb744a077c4219ea3dbf85e5fb4fd35f6391bfd238496ca163":"29,00 �/tunti, seuraava alkava tunti: 18,00 �/tunti",
+  "c2343e744143c5bca342940a98530b56890a4011e5dab389910220615875907a":"29,00 €/tunti, seuraava alkava tunti: 18,00 €/tunti",
+};
+function verifySaari157(html){
+  const a=finnishTicketArticle(html,saari157Booking);
+  const price=saari157Expected[a.digest];
+  return Boolean(price&&["Saaren uimahallin allas","Akapohjantie 19, 59510 SAARI",
+    "Tilaussauna ja allasosasto on varattavissa klo 11-20",price].every(phrase=>a.text.includes(phrase)));
+}
+finnishTicketTables.push({
+  section:saari157Prior.section,owner:saari157Prior.owner,operator:saari157Prior.operator,code:saari157Prior.code,name:saari157Prior.name,
+  website:saari157Prior.website,address:saari157Prior.address,environment:saari157Prior.environment,
+  url:saari157Booking,checkedAt:saari157Receipt,digest:"2ec50c9eef88aafb744a077c4219ea3dbf85e5fb4fd35f6391bfd238496ca163",
+  evidence:["Saaren uimahallin allas","Akapohjantie 19, 59510 SAARI","Tilaussauna ja allasosasto on varattavissa klo 11-20",
+    "29,00 �/tunti, seuraava alkava tunti: 18,00 �/tunti"],
+  verify:verifySaari157,
+  supplementalAdmission:{url:saari157Prior.url,offers:saari157Prior.offers},
+  offers:[{title:"Saaren uimahallin tilaussauna ja allas",scope:"Yksityisryhmän ennakkovaraus, ei yleisöuinnin kertalippu",
+    prices:["Ensimmäinen tunti 29 €","Seuraavat alkavat tunnit 18 € / tunti"],
+    terms:["Sisältää allasosaston. Tilaussauna ja allas varattavissa erillisellä vahvistettavalla varauksella klo 11–20 julkisen uintiohjelman ulkopuolella.",
+      "Kuluvalle viikolle varaukset viimeistään keskiviikkona; käytä kunnan Asio-palvelua tai Saaren kirjastoa. Ovikoodi saadaan varauksen yhteydessä.",
+      "Oma laudeliina; uimahalli, sauna ja pesutilat siivotaan vain arkityöpäivinä."]}],
+});
