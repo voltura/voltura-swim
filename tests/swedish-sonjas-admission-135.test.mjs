@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import rules from "../data/admission-sources.json" with {type:"json"};
+import {collectSonjasCamping2027,isSonjasCampingRule,parseSonjasReviewedArticles} from "../scripts/swedish-sonjas-admission-135.mjs";
+import {refreshAdmission} from "../scripts/admission.mjs";
+const id="sonjas-camping-pool",[old,r]=rules[id],now="2027-01-02T03:00:00Z";
+const p={canonical:r.url,title:"Pool & Bad på Norra Öland | Sonjas Camping & Stugor",digest:"08f073ec124a20ef2faae3bbb0ebb8e4ae518f6aba09d7944e2bfd40e890e520",text:"perioden 19 juni – 14 augusti är pool-badet avgiftsbelagt. Medföljande personer som inte vill bada utan är med som sällskap går in gratis. före den 19 juni och efter den 14 augusti, är det fritt inträde till stora poolen och barnpoolen för dig som incheckad gäst, övriga måste betala. Mellan klockan 19.00 – 21,30 är det fritt bad för barn under 15 år som är incheckad gäst, det gäller både låg- och högsäsong. Prislista Familj 2 vuxna + max 3 barn per dag - 240:- 1 vuxen person per dag - 80:- 1 barn per dag under 15 år - 60:- 7 dagars familjekort 2 vuxna + max 3 barn - 1680:-"};
+const s={canonical:"https://sonjascamping.se/pristillagg/",title:"Pristillägg - Sonjas Camping - En familjecamping på norra Öland",digest:"510cb83bff88fb1c7ef6f3ee351a7d297bf41ae1564734c1641ada6501ecc86e",text:"Poolen Familj 2 vuxna + 3 barn max per dag 240:- 1 vuxen person per dag 80:- 1 barn per dag under 15 år 60:- före den 19/6 -27 och efter den 14/8 -27 är det fritt inträde till poolen om man är incheckad gäst, övriga måste betala"};
+test("matching ordinary day rates require explicit 2027 pool supplement and exact season terms",()=>{
+ assert.ok(isSonjasCampingRule(id,id,r));assert.equal(old.validTo,"2026-12-31");
+ const out=parseSonjasReviewedArticles(p,s,r,"2027-01-02");
+ assert.deepEqual(out.prices,["Vuxen – 80 kr/dag","Barn under 15 år – 60 kr/dag","Familj (2 vuxna + max 3 barn) – 240 kr/dag","7-dagars familjekort (2 vuxna + max 3 barn) – 1 680 kr"]);
+ assert.match(out.terms[2],/inte bekräftade öppettider/);
+ assert.throws(()=>parseSonjasReviewedArticles(p,{...s,text:s.text.replace("-27","-26")},r,"2027-01-02"),/Changed/);
+ assert.throws(()=>parseSonjasReviewedArticles({...p,text:p.text.replace("80:-","70:-")},s,r,"2027-01-02"),/Changed/);
+ assert.throws(()=>parseSonjasReviewedArticles(p,{...s,digest:"changed"},r,"2027-01-02"),/identity/);
+ assert.throws(()=>parseSonjasReviewedArticles(p,s,r,"2027-10-05"),/season/);
+});
+test("wrong owner and expired current edition are not read, 2026 rule not resurrected",async()=>{
+ let reads=0,errors=0;
+ const read=()=>{reads++;throw Error("unexpected read")};
+ const safe=async(_,fn)=>{try{return await fn()}catch(e){if(/Incorrect Sonjas/.test(e.message))errors++;}};
+ const wrong={id,admission:[]};
+ await refreshAdmission([{id:"wrong",name:"Wrong",sections:[wrong]}],{[id]:[r]},new Map(),read,safe,now,"2027-01-02");
+ assert.equal(reads,0);assert.equal(errors,1);
+ const sec={id,admission:[]};
+ await refreshAdmission([{id,name:"Sonjas",sections:[sec]}],{[id]:[old,r]},new Map(),read,safe,"2027-10-05T03:00:00Z","2027-10-05");
+ assert.equal(reads,0);assert.equal(sec.admission,undefined);
+ await assert.rejects(collectSonjasCamping2027(r,read,"2027-10-05"),/season/);
+ assert.equal(reads,0);
+});

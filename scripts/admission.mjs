@@ -1,3 +1,4 @@
+import {collectSonjasCamping2027,isSonjasCampingRule,isSonjasPreviousRule} from "./swedish-sonjas-admission-135.mjs";
 import {isVocoPartialRule,parseVocoPartialSpa} from "./swedish-voco-partial-admission-131.mjs";
 import {isLillaTariffRule,cachedLillaTariff,parseLillaTariffVisible,lillaTariffFormat} from "./swedish-lilla-sauna-tariff-130.mjs";
 import { bohusgardenAdmission } from "./swedish-bohusgarden.mjs";
@@ -388,6 +389,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if (active) values=bohusgardenAdmission(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "venjanSpring2027") {
     if(active) values=parseVenjanSpringAdmission(await fetchOfficial(rule.url),rule,today);
+  } else if (rule.format === "sonjasCamping2027") {
+    if(active) values=await collectSonjasCamping2027(rule,fetchOfficial,today);
   } else if (rule.format === "jan1GoteborgCommon2027") {
     if (active) values = await collectGoteborgCommonAdmission(rule, fetchOfficial, today);
   } else if (rule.format === "jan1GoteborgOutdoorDay") {
@@ -581,6 +584,7 @@ function inactivePublicDayEdition(facility,section,rule,today) {
       (jonkoping.heading?rule.heading===jonkoping.heading:rule.caption===jonkoping.caption);
     if(old||current)return old?today>rule.validTo:today<rule.validFrom;
   }
+  if(isSonjasPreviousRule(facility.id,section.id,rule)||isSonjasCampingRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isVenjanSpringRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isHoganasFamilyLoanRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(rule.format==="osterasScoped2027"&&isOsterasScopedOwner(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
@@ -623,6 +627,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         }
       } : fetchOfficial;
       const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => {
+        if(rule.format==="sonjasCamping2027"&&!isSonjasCampingRule(facility.id,section.id,rule))throw Error("Incorrect Sonjas Camping pool admission attachment");
         if(rule.format==="vocoPartialSpa131"&&!isVocoPartialRule(facility.id,section.id,rule))throw Error("Incorrect Voco partial spa admission attachment");
         if(rule.format==="registeredBooking127"&&!isRegisteredBooking127(facility.id,section.id,rule))throw Error("Incorrect registered hire product attachment");
         if(rule.format===lillaTariffFormat){

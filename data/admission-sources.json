@@ -10615,6 +10615,16 @@
       "requiredPriceRows": 3,
       "validFrom": "2026-01-01",
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://sonjascamping.se/pool/",
+      "title": "Badentré 2027",
+      "heading": "Prislista 2027",
+      "format": "sonjasCamping2027",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-10-04",
+      "requiredPriceRows": 4,
+      "requiredTermRows": 3
     }
   ],
   "sorredsbadet": [
