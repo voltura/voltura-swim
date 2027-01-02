@@ -76,7 +76,14 @@ for (const [seed, contacts] of [[denmark, danishContactReviews], [norway, norweg
     }
     applyReviewedSections(candidate, seed, after);
     for (const [id, review] of Object.entries(contacts)) {
-      const section = candidate.facilities.find(f => f.id === (review.facilityId ?? id)).sections.find(s => s.id === id);
+      const owner = candidate.facilities.find(f => f.id === (review.facilityId ?? id));
+      const section = owner.sections.find(s => s.id === id);
+      if (seed.market === "no" && ["no-kyrksaeterora-svommehall","no-skuret-sauna"].includes(id)) {
+        assert.equal(section.contact, undefined, "later exact contact must not leak into December");
+        const originalOwner = seed.facilities.find(f => f.id === owner.id);
+        const originalSection = originalOwner.sections.find(s => s.id === id);
+        assert.equal(applyNordicContactReview("no",owner,section,{facility:originalOwner,section:originalSection},"2027-01-02T05:30:00Z"),true);
+      }
       for (const key of ["phone", "email"]) {
         if (!review[key]) continue;
         assert.equal(section.contact?.[key], review[key], id);

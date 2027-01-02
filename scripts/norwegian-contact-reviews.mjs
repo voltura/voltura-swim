@@ -1,5 +1,26 @@
 // Venue or reception contacts reviewed against the operator’s page.
 export const norwegianContactReviews = {
+  // The actual current Heim venue page has these municipal enquiries in its
+  // own Kontakt block, not a lifeguard/booking or private staff contact.
+  // Native exact page SHA256 fff137e00f094cfbcf530ee3585ec2ac57cac07497c522163f345c8ab8747563.
+  "no-kyrksaeterora-svommehall": {
+    sectionId:"no-kyrksaeterora-svommehall",
+    url:"https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/svommehall-kyrksaeterora",
+    checkedAt:"2027-01-02T02:25:00Z",
+    destination:["Svømmehall Kyrksæterøra","Heim kommune","5055","Svømmehall Kyrksæterøra","Trondheimsveien 22B, 7200 Kyrksæterøra","indoor",false],
+    phone:"72 46 00 00",email:"post@heim.kommune.no",
+  },
+  // AdO's separate Skuret Sauna purchase conditions section 12 names this
+  // booking mailbox, not an ordinary free Sandviken shore contact.
+  // Native exact page SHA256 aaf64b7519aa43057f9c44b066aee65901c47c1332b9a95b68e09318dc6d029e.
+  "no-skuret-sauna": {
+    sectionId:"no-skuret-sauna",facilityId:"no-sandviken-sjobad",
+    website:"https://adoarena.no/kurs-aktiviteter/sandviken-sjobad/skuret-sauna-felles-booking/",
+    url:"https://adoarena.no/informasjon/kjopsvilkaar-skuret-sauna/",
+    checkedAt:"2027-01-02T02:25:00Z",
+    destination:["Sandviken Sjøbad","AdO arena Drift AS","4601","Skuret Sauna","Elsesro 56, 5042 Bergen","indoor",true],
+    email:"kurs@adoarena.no",
+  },
   "no-andalsnes-svommehall": {
     url: "https://www.rauma.kommune.no/tjenester/kultur-fritid-og-friluftsliv/fritid-idrett-og-friluftsliv/idrett/svommehall/",
     checkedAt: "2026-12-30T04:22:08.588Z", phone: "46 88 34 82",
