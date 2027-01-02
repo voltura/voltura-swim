@@ -25,8 +25,8 @@ for(const r of threePoolAbsence136)test(r.sectionId+" exact public complete pool
   const before=structuredClone(s);assert.equal(applyThreePoolAbsence136("no",f,s,entry,t),false,mode);assert.deepEqual(s,before);
  }
 });
-test("Three exact pool-roster overlays preserve existing geometry and unrelated Garnes",()=>{
- const c=structuredClone(seed);applyReviewedSections(c,seed,at,()=>{});
+test("Three exact pool-roster overlays preserve existing geometry and unrelated Garnes before its later independent review",()=>{
+ const c=structuredClone(seed);applyReviewedSections(c,seed,"2027-01-02T08:30:00Z",()=>{});
  for(const r of threePoolAbsence136){const s=c.facilities.find(f=>f.id===r.sectionId).sections[0];assert.equal(s.amenities.hotTub.available,false);assert.equal(s.pools[0].length,r.poolNames[0][1]);assert.equal(s.pools.length,r.poolNames.length);}
  assert.notEqual(c.facilities.find(f=>f.id==="no-garnes").sections[0].amenities.hotTub.available,false);
  validateMarketCatalogue("no",c);
