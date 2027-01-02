@@ -1,3 +1,4 @@
+import {applyPeriode159Receipt} from "./norwegian-periode159.mjs";
 import {applyFlake159Receipt} from "./norwegian-flake-slots159.mjs";
 import {applyOppkokShared158Receipt} from "./oppkok-shared-slots158.mjs";
 import {planSkuretHours158,refreshSkuretHours158,applySkuretHours158Receipt} from "./norwegian-skuret-hours158.mjs";
@@ -1541,6 +1542,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (reviewedSeed && applySkuretHours158Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyOppkokShared158Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyFlake159Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
+  if (reviewedSeed && applyPeriode159Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyNorefjellBooking157Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedGrimseyProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedOrimattilaProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
