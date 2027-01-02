@@ -7,6 +7,146 @@ import {fetchSourceResponse,readSourceResponse} from "./source-response.mjs";
 // digests are retained. The photographs establish ordinary seating, not separate spa lounges.
 export const currentPhotoSeatingDossiers160=[
   {
+    "facilityId": "delphinenbadet",
+    "sectionId": "delphinenbadet",
+    "destination": [
+      "Delphinenbadet",
+      "Actic",
+      "1281",
+      "Delphinenbadet",
+      "Magistratsvägen 59",
+      "indoor",
+      false
+    ],
+    "website": "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/",
+    "url": "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/",
+    "title": "Gym & bad på Actic Lund Delphinenbadet - Träna och simma",
+    "canonical": "",
+    "proof": "Actic Lund Delphinenbadet erbjuder en komplett träningsupplevelse med gym, simning, gruppträning och simskola.",
+    "photo": "https://www.actic.se/wp-content/uploads/2020/12/bassang-delphinenbadet-actic.jpg",
+    "alt": "",
+    "bytes": 1712119,
+    "digest": "e281112a089a461df707497672ed31205ee90e5b2eb7a1336aa0a89859cc428b",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.afbostader.se/om-oss/nyhetsarkiv/2025/10/15/delphinenbadet-kvar-till-2027/",
+        "Delphinenbadet kvar till 2027 - AF Bostäder",
+        "",
+        "I dag är badet en del av Actics träningsanläggning på Delphi."
+      ]
+    ],
+    "guidance": "Actics aktuella bild visar vita stolar längs simbassängen. Uppgiften avser vanlig sittyta vid inomhusbadet, inte separat spaavdelning. Fastighetsägaren uppger att simhallen kommer att vara öppen som längst till 31 december 2027.",
+    "checkedAt": "2027-01-02T15:15:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "stuguns-inomhusbad",
+    "sectionId": "stuguns-inomhusbad",
+    "destination": [
+      "Inomhusbadet i Stugun",
+      "Ragunda kommun",
+      "2303",
+      "Inomhusbadet i Stugun",
+      "Gjurds väg 6",
+      "indoor",
+      false
+    ],
+    "website": "https://www.ragunda.se/upplevaochgora/badplatserochinomhusbad.1371.html",
+    "url": "https://www.ragunda.se/upplevaochgora/nyheterupplevaochgora/nyhetsarkiv/badhusetistugunaroppet.5939.html",
+    "title": "Badhuset i Stugun är öppet - Ragunda kommun",
+    "canonical": "https://www.ragunda.se/upplevaochgora/nyheterupplevaochgora/nyhetsarkiv/badhusetistugunaroppet.5939.html",
+    "proof": "Nu har vi öppet på badhuset i Stugun igen och önskar alla badgäster välkomna!",
+    "photo": "https://www.ragunda.se/images/18.79547f9918ecba44e3b61/1712815528569/Badhuset_Stugun_730px.webp",
+    "alt": "",
+    "bytes": 193538,
+    "digest": "aa27ad0c7c420d53f92d7daa7cf7c0dd9fbefa51481ba8efcc1f74d309c961f9",
+    "mime": "image/webp",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.ragunda.se/upplevaochgora/badplatserochinomhusbad.1371.html",
+        "Badplatser och inomhusbad - Ragunda kommun",
+        "https://www.ragunda.se/upplevaochgora/badplatserochinomhusbad.1371.html",
+        "Vid sporthallen på Hansåkerskolan i Stugun finns en simbassäng som är 6 x 16,5 meter (3 banor)."
+      ]
+    ],
+    "guidance": "Kommunens namngivna bild av Stuguns badhus, återanvänd i det aktuella badutbudet, visar en vit stol på bassängdäcket. Uppgiften avser vanlig sittplats i inomhusbadet, inte separat spaavdelning. Ordinarie vårsäsong med bad börjar 14 januari.",
+    "checkedAt": "2027-01-02T15:15:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "brickebackens-bad",
+    "sectionId": "brickebackens-bad",
+    "destination": [
+      "Brickebackens bad",
+      "Örebro kommun",
+      "1880",
+      "Brickebackens bad",
+      "Björkrisvägen 18",
+      "indoor",
+      false
+    ],
+    "website": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/brickebackens-bad.html",
+    "url": "https://www.orebro.se/kultur--fritid/kultur--sevardheter/offentlig-konst/konstverk/hopp-i.html",
+    "title": "Hopp i - orebro.se",
+    "canonical": "https://www.orebro.se/kultur--fritid/kultur--sevardheter/offentlig-konst/konstverk/hopp-i.html",
+    "proof": "Placering: Brickebackens bad Ägare: Örebro kommun",
+    "photo": "https://www.orebro.se/images/18.14c099e8187082663aa4a/1679471225093/HoppiFotoSusanneFlink.jpg",
+    "alt": "Konst på vägg intill en bassäng.",
+    "bytes": 907179,
+    "digest": "87ba0c24c55180adc1b1f03bd4240035b9e710065126525b50c4c92668d21899",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/brickebackens-bad.html",
+        "Brickebackens bad - orebro.se",
+        "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/brickebackens-bad.html",
+        "I simhallen bedrivs motionssim, vattengymnastik och simskola."
+      ]
+    ],
+    "guidance": "Kommunens dokumentation av konstverket Hopp i, med placering Brickebackens bad, visar fasta träbänkar längs bassängens vägg. Kommunens aktuella badinformation bekräftar att samma simhall används. Uppgiften avser vanlig sittyta vid bassängen, inte separat spaavdelning.",
+    "checkedAt": "2027-01-02T15:15:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "arjangs-bad-och-friskvardscenter",
+    "sectionId": "arjangs-bad-och-friskvardscenter",
+    "destination": [
+      "Årjängs bad- och friskvårdscenter",
+      "Årjängs kommun",
+      "1765",
+      "Årjängs bad- och friskvårdscenter",
+      "Kvarnåsgatan 10",
+      "indoor",
+      false
+    ],
+    "website": "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/arjangsbadochfriskvardscenter.8550.html",
+    "url": "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/arjangsbadochfriskvardscenter/bassangomradet.8640.html",
+    "title": "Bassängområdet - Årjäng",
+    "canonical": "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/arjangsbadochfriskvardscenter/bassangomradet.8640.html",
+    "proof": "Vår nya anläggning med toppmoderna bassänger och bastur är en en symbol för både hälsa och gemenskap.",
+    "photo": "https://www.arjang.se/images/18.180fb71e19ed4285b0118cff/1784278616608/Stora%20bass%C3%A4ngen.jpg",
+    "alt": "Stora bassängen, Årjängs simhall",
+    "bytes": 163931,
+    "digest": "2071fadb96e8feec44ebc353384fc954f82ea320b01d87934996758be978b5d6",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://peab.se/projekt/simhall-arjang/",
+        "Simhall, Årjäng - Peab",
+        "https://peab.se/projekt/simhall-arjang/",
+        "samt relaxavdelning med bastu och bubbelpool."
+      ]
+    ],
+    "guidance": "Kommunens aktuella bassängbild visar en lång fast kaklad sittkant längs bassängens vägg. Den slutförda byggentreprenaden beskriver också relaxavdelning med bastu och bubbelpool; kommunens aktuella bassänginventering bekräftar bastur och jacuzzi. Kontrollera aktuella villkor för eventuella separata relaxytor.",
+    "checkedAt": "2027-01-02T15:15:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
     "facilityId": "jorns-badhus",
     "sectionId": "jorns-badhus",
     "destination": [
