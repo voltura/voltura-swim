@@ -7,6 +7,41 @@ import {fetchSourceResponse,readSourceResponse} from "./source-response.mjs";
 // digests are retained. The photographs establish ordinary seating, not separate spa lounges.
 export const currentPhotoSeatingDossiers160=[
   {
+    "facilityId": "savar-simhall",
+    "sectionId": "savar-simhall",
+    "destination": [
+      "Sävar simhall",
+      "Umeå kommun",
+      "2480",
+      "Sävar simhall",
+      "Drottningvägen 7B",
+      "indoor",
+      false
+    ],
+    "website": "https://www.umea.se/savarsimhall",
+    "url": "https://www.umea.se/savarsimhall",
+    "title": "Sävar simhall - Umeå kommun",
+    "canonical": "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/savarsimhall.4.7d7d901172bb372c5d38fd.html",
+    "proof": "Sävar simhall är en familjevänlig och varm simhall som ger möjlighet till träning och avkoppling för alla.",
+    "photo": "https://www.umea.se/images/18.174670ac18f90cfab9a23c7c/1716549937672/Savar%20simhall%202024.jpg",
+    "alt": "Stora bassängen på Sävar simhall.",
+    "bytes": 208998,
+    "digest": "6e0509abdb5a8cf1eb5d0f528572acf487a87d477caebaf61342f98818e6f47d",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://kikaofika.se/aktiviteter/vasterbottens-lan/umea/savar-simhall/",
+        "Sävar simhall i Umeå - Kika & Fika",
+        "https://kikaofika.se/aktiviteter/vasterbottens-lan/umea/savar-simhall/",
+        "Sävar simhall är ett inomhusbad som har en större bassäng (16 m) och en mindre plaskbassäng."
+      ]
+    ],
+    "guidance": "Kommunens aktuella bild av stora bassängen visar blå och gröna stolar och bord längs bassängkanten. Uppgiften avser vanlig möblerad sittyta vid inomhusbadet, inte en separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:59:30Z",
+    "validTo": "2027-06-30"
+  },
+  {
     "facilityId": "hallefors-badhus",
     "sectionId": "hallefors-badhus",
     "destination": [
