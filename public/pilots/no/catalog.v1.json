@@ -45653,7 +45653,39 @@
             61.10380540342125,
             5.513848681240201
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Ordinær publikumsbading",
+              "kind": "swim",
+              "facilityOnly": true,
+              "week": [
+                [
+                  {
+                    "start": 960,
+                    "end": 1200
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 960,
+                    "end": 1200
+                  }
+                ],
+                [],
+                [],
+                [],
+                []
+              ],
+              "notes": [
+                "Kommunen si side, sist endra 18. desember 2026. Sjekk eventuelle ferieavvik hos kommunen. Den organiserte tysdagsgruppa har eige program."
+              ],
+              "source": {
+                "url": "https://www.hoyanger.kommune.no/tenester/kultur-mangfald-og-fritid/lavik-symjehall-2/",
+                "checkedAt": "2027-01-02T00:30:58.675Z"
+              }
+            }
+          ],
           "holidays": [],
           "exceptions": [],
           "notices": [],
@@ -45680,7 +45712,7 @@
                 "checkedAt": "2027-01-01T22:49:35.833Z"
               },
               "validTo": "2027-06-15",
-              "guidance": "Frisklivssentralen Høyanger tilbyr organisert styrke- og kondisjonstrening i terapibassenget i Lavik. Vårprogrammet 2027 gjeld vaksne frå 18 år og kostar 50 kr per gong. Sjekk aktuell dato og eventuelle vilkår med arrangøren; ordinær publikumsbading utanom gruppa er ikkje stadfesta."
+              "guidance": "Frisklivssentralen Høyanger tilbyr organisert styrke- og kondisjonstrening i terapibassenget i Lavik. Vårprogrammet 2027 gjeld vaksne frå 18 år og kostar 50 kr per gong. Sjekk aktuell dato og eventuelle vilkår med arrangøren."
             },
             "divingTower": {
               "available": null
@@ -45718,8 +45750,47 @@
                 "50 kr per deltakar per gong"
               ],
               "terms": [
-                "Frå 18 år etter arrangementet. Sjekk dato og eventuelle vilkår hos Frisklivssentralen. Ingen ordinær badebillett eller utleige stadfesta."
+                "Frå 18 år etter arrangementet. Sjekk dato og eventuelle vilkår hos Frisklivssentralen. Dette er betaling for den organiserte gruppa; ordinær badebillett og timebasert gruppetrening er separate tilbod."
               ]
+            },
+            {
+              "url": "https://www.hoyanger.kommune.no/tenester/kultur-mangfald-og-fritid/lavik-symjehall-2/",
+              "checkedAt": "2027-01-02T00:30:58.675Z",
+              "title": "Enkeltbillettar – Lavik symjehall",
+              "scope": "Ordinær publikumsbading",
+              "prices": [
+                "Barn 2–5 år 40 kr",
+                "Barn 6–16 år 65 kr",
+                "Vaksne frå 17 år 85 kr",
+                "Pensjonist / honnør / student 75 kr",
+                "Familie (2 vaksne og eigne barn under 16 år) 270 kr"
+              ],
+              "terms": []
+            },
+            {
+              "url": "https://www.hoyanger.kommune.no/tenester/kultur-mangfald-og-fritid/lavik-symjehall-2/",
+              "checkedAt": "2027-01-02T00:30:58.675Z",
+              "title": "Klippekort – Lavik symjehall",
+              "scope": "10 klipp til ordinær publikumsbading",
+              "prices": [
+                "Barn 2–5 år 180 kr",
+                "Barn 6–16 år 280 kr",
+                "Vaksne frå 17 år 460 kr",
+                "Pensjonist / honnør / student 345 kr"
+              ],
+              "terms": []
+            },
+            {
+              "url": "https://www.hoyanger.kommune.no/tenester/kultur-mangfald-og-fritid/lavik-symjehall-2/",
+              "checkedAt": "2027-01-02T00:30:58.675Z",
+              "title": "Trening for lag og organisasjonar – Lavik symjehall",
+              "scope": "Eige timebasert gruppe-/arrangementstilbod, ikkje ordinær billett",
+              "prices": [
+                "Lag og organisasjonar frå kommunen 120 kr per time",
+                "Trening for arrangement, lag/organisasjonar frå kommunen 185 kr per time",
+                "Trening for dei som ikkje er heimehøyrande i Høyanger kommune 895 kr per time"
+              ],
+              "terms": []
             }
           ],
           "sources": {
@@ -45736,8 +45807,8 @@
               "checkedAt": "2027-01-01T22:49:19.768Z"
             },
             "hours": {
-              "url": "https://hoyanger.friskus.com/events/c294b2c3-b7b9-481e-8ce9-cc380195e274",
-              "checkedAt": ""
+              "url": "https://www.hoyanger.kommune.no/tenester/kultur-mangfald-og-fritid/lavik-symjehall-2/",
+              "checkedAt": "2027-01-02T00:30:58.675Z"
             },
             "visit": {
               "url": "https://hoyanger.friskus.com/events/c294b2c3-b7b9-481e-8ce9-cc380195e274",
@@ -45746,8 +45817,9 @@
           },
           "visit": {
             "notes": [
-              "Frisklivssentralen Høyanger tilbyr organisert styrke- og kondisjonstrening i terapibassenget i Lavik. Vårprogrammet 2027 gjeld vaksne frå 18 år og kostar 50 kr per gong. Sjekk aktuell dato og eventuelle vilkår med arrangøren; ordinær publikumsbading utanom gruppa er ikkje stadfesta.",
-              "Berre organisert bassengtrening i regi av Frisklivssentralen er stadfesta. Arrangøren oppgir tysdagar til 15. juni 2027 og at ein møter 12.30 for å vera klar i bassenget 12.45. Sjekk aktuell aktivitetskalender; dette er ikkje ordinær opningstid for fri bading."
+              "Frisklivssentralen Høyanger tilbyr organisert styrke- og kondisjonstrening i terapibassenget i Lavik. Vårprogrammet 2027 gjeld vaksne frå 18 år og kostar 50 kr per gong. Sjekk aktuell dato og eventuelle vilkår med arrangøren.",
+              "Arrangøren oppgir tysdagar til 15. juni 2027 og at ein møter 12.30 for å vera klar i bassenget 12.45. Sjekk aktuell aktivitetskalender; dette er ikkje ordinær opningstid for fri bading.",
+              "Kommunen si ordinære publikumsside vart sist endra 18. desember 2026 og oppgir måndag og onsdag kl. 16–20, med eigne billettar og klippekort. Den organiserte Frisklivsgruppa tysdag er eit separat tilbod. Sjekk ferieavvik med kommunen."
             ],
             "links": [
               {
@@ -45757,6 +45829,10 @@
               {
                 "title": "Kommunens Frisklivstilbod",
                 "url": "https://www.hoyanger.kommune.no/tenester/helse-og-omsorg/frisklivssentralen-hoyanger/treningstilbod/"
+              },
+              {
+                "title": "Kommunens ordinære opningstider og billettar",
+                "url": "https://www.hoyanger.kommune.no/tenester/kultur-mangfald-og-fritid/lavik-symjehall-2/"
               }
             ]
           }

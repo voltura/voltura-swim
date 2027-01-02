@@ -1,4 +1,5 @@
 import {isDeepStrictEqual} from "node:util";
+import {recordLavikOrdinary130,lavikOrdinaryUrl} from "./norwegian-lavik-ordinary130.mjs";
 import {reviewedArticleFingerprint} from "./nordic-review-article-source.mjs";
 
 export const lavikId="no-lavik-symjehall";
@@ -14,8 +15,8 @@ export const lavikSources={
 const src=(k,at=lavikSources[k].checkedAt)=>({url:lavikSources[k].url,checkedAt:at});
 const guidance="Frisklivssentralen Høyanger tilbyr organisert styrke- og kondisjonstrening i terapibassenget i Lavik. Vårprogrammet 2027 gjeld vaksne frå 18 år og kostar 50 kr per gong. Sjekk aktuell dato og eventuelle vilkår med arrangøren; ordinær publikumsbading utanom gruppa er ikkje stadfesta.";
 const note="Berre organisert bassengtrening i regi av Frisklivssentralen er stadfesta. Arrangøren oppgir tysdagar til 15. juni 2027 og at ein møter 12.30 for å vera klar i bassenget 12.45. Sjekk aktuell aktivitetskalender; dette er ikkje ordinær opningstid for fri bading.";
-const ticket=(at=lavikSources.event.checkedAt)=>({...src("event",at),title:"Bassengtrening – Lavik",scope:"Organisert vaksengruppe, vårprogram fram til 15. juni 2027",prices:["50 kr per deltakar per gong"],terms:["Frå 18 år etter arrangementet. Sjekk dato og eventuelle vilkår hos Frisklivssentralen. Ingen ordinær badebillett eller utleige stadfesta."]});
-const amenity=(at=lavikSources.event.checkedAt)=>({available:true,source:src("event",at),validTo,guidance});
+const ticket=(at=lavikSources.event.checkedAt,ordinary=false)=>({...src("event",at),title:"Bassengtrening – Lavik",scope:"Organisert vaksengruppe, vårprogram fram til 15. juni 2027",prices:["50 kr per deltakar per gong"],terms:[ordinary?"Frå 18 år etter arrangementet. Sjekk dato og eventuelle vilkår hos Frisklivssentralen. Dette er betaling for den organiserte gruppa; ordinær badebillett og timebasert gruppetrening er separate tilbod.":"Frå 18 år etter arrangementet. Sjekk dato og eventuelle vilkår hos Frisklivssentralen. Ingen ordinær badebillett eller utleige stadfesta."]});
+const amenity=(at=lavikSources.event.checkedAt,ordinary=false)=>({available:true,source:src("event",at),validTo,guidance:ordinary?guidance.replace("; ordinær publikumsbading utanom gruppa er ikkje stadfesta.","."):guidance});
 const schedule=(at=lavikSources.event.checkedAt)=>({title:"Frisklivssentralen – bassengtrening i Lavik",url:event,validFrom:"2027-01-05",validTo,checkedAt:at});
 export function lavikReviewedSeed(){
  const blank=Object.fromEntries(["sauna","hotTub","gym","classes","divingTower","cafe","babysim","accessible","relaxArea"].map(k=>[k,{available:null}]));
@@ -23,7 +24,9 @@ export function lavikReviewedSeed(){
   pools:[{name:"Terapibasseng",kind:"leisure"}],amenities:{...blank,classes:amenity()},schedules:[schedule()],booking:[],admission:[ticket()],
   sources:{facts:src("event"),directory:src("directory"),location:{url:location,checkedAt:"2027-01-01T22:49:19.768Z"},hours:{url:event,checkedAt:""},visit:src("event")},
   visit:{notes:[guidance,note],links:[{title:"Aktuell organisert bassengtrening",url:event},{title:"Kommunens Frisklivstilbod",url:directory}]}};
- return {id:lavikId,name,operator,municipality:"Høyanger",municipalityCode:"4638",directory,sections:[s]};
+ const facility={id:lavikId,name,operator,municipality:"Høyanger",municipalityCode:"4638",directory,sections:[s]};
+ recordLavikOrdinary130(facility);
+ return facility;
 }
 export function lavikVenue(market,f){
  const s=f?.sections?.[0];
@@ -37,10 +40,11 @@ export function verifyLavik(key,html){const r=lavikSources[key];return r&&review
 export function applyLavikReceipt(f,at,eventHtml,directoryHtml){
  if(!lavikVenue("no",f)||!lavikDue(at)||!verifyLavik("event",eventHtml)||!verifyLavik("directory",directoryHtml))return false;
  const s=f.sections[0];let changed=false;
+ const ordinary=s.hours.some(x=>x.source?.url===lavikOrdinaryUrl);
  const prior=s.admission?.find(x=>x.url===event&&x.title==="Bassengtrening – Lavik");
- if(prior&&Date.parse(prior.checkedAt)<=Date.parse(at)&&isDeepStrictEqual(prior,ticket(prior.checkedAt))){s.admission=s.admission.map(x=>x===prior?ticket(at):x);changed=true;}
+ if(prior&&Date.parse(prior.checkedAt)<=Date.parse(at)&&[false,true].some(mode=>isDeepStrictEqual(prior,ticket(prior.checkedAt,mode)))){s.admission=s.admission.map(x=>x===prior?ticket(at,ordinary):x);changed=true;}
  const cls=s.amenities.classes;
- if(cls?.source&&Date.parse(cls.source.checkedAt)<=Date.parse(at)&&isDeepStrictEqual(cls,amenity(cls.source.checkedAt))){s.amenities.classes=amenity(at);changed=true;}
+ if(cls?.source&&Date.parse(cls.source.checkedAt)<=Date.parse(at)&&[false,true].some(mode=>isDeepStrictEqual(cls,amenity(cls.source.checkedAt,mode)))){s.amenities.classes=amenity(at,ordinary);changed=true;}
  const sch=s.schedules.find(x=>x.url===event&&x.title==="Frisklivssentralen – bassengtrening i Lavik");
  if(sch&&Date.parse(sch.checkedAt)<=Date.parse(at)&&isDeepStrictEqual(sch,schedule(sch.checkedAt))){s.schedules=s.schedules.map(x=>x===sch?schedule(at):x);changed=true;}
  return changed;

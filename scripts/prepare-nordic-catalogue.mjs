@@ -40,6 +40,7 @@ import { applyOvreEikerFacts, applyOvreEikerHours, fetchOvreEikerSchoolDigest, o
 import { collectTelemark, telemarkReader, telemarkSources, telemarkVenue, telemarkThrough, telemarkSchoolUrl, telemarkInEdition } from "./norwegian-telemark-pool-hours.mjs";
 import {northernSchoolVenue,northernSchoolDue,northernSchoolReviewSources,applyNorthernSchoolReceipts,northernSchoolIds} from "./norwegian-northern-school-pools127.mjs";
 import {askoyVenue,askoyDue,askoyReviewSources,applyAskoyPrices} from "./norwegian-askoy-inventory127.mjs";
+import {lavikOrdinaryUrl,lavikOrdinaryDue130,applyLavikOrdinary130} from "./norwegian-lavik-ordinary130.mjs";
 import {lavikVenue,lavikDue,lavikSources,applyLavikReceipt} from "./norwegian-lavik-inventory127.mjs";
 import {heimVenue,heimDue,heimReviewSources,applyHeimHours} from "./norwegian-heim-inventory125.mjs";
 import { sandvikenVenue, sandvikenSources, sandvikenDue, applySandvikenReceipt, skuretId } from "./norwegian-sandviken-sjobad124.mjs";
@@ -386,6 +387,23 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       continue;
     }
     if(lavikVenue(snapshot.market,facility)){
+      // Separate current municipal public hours and tariffs, independent
+      // of the guided group's event page and source failures.
+      if(lavikOrdinaryDue130(checkedAt)){
+        if(plan){
+          plan(section.id,"hours","lavik-ordinary",lavikOrdinaryUrl,undefined,"2027-06-30");
+          plan(section.id,"admission","lavik-ordinary",lavikOrdinaryUrl,undefined,"2027-06-30");
+        }else{
+          if(!canStartSource()){onBudgetReached(facility.id);break;}
+          try{
+            const html=await sharedDownload(lavikOrdinaryUrl,download===sourceHtml?address=>fetchNordicSource(address,{fetchImpl,retries:0}):requiredPage);
+            if(applyLavikOrdinary130(facility,checkedAt,html)){
+              validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+              candidate.facilities[index]=structuredClone(facility);candidate.generatedAt=checkedAt;
+            }
+          }catch(error){report(section.id+" · "+sourceDiagnostic(error.message));}
+        }
+      }
       // The public 18+ guided group is not an ordinary public swimming
       // timetable. No transfer from the other Høyanger facility.
       if(!lavikDue(checkedAt))continue;
