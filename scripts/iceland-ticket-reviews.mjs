@@ -8,6 +8,20 @@ import { icelandRenewableTickets } from "./iceland-renewable-tickets.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const icelandTicketReviews = [
   klausturTicketReview,dalvikWalletTicketReview,seljavallalaugTicketReview,hellulaugTicketReview,
+  // 152: independently observed exact bilingual 2027 tariff at named Hrafnagil pool.
+  // Icelandic page raw SHA 55d46e36601ad8ee2bcbe40e6e68f2d9c7b04210def1c67c8e19b4ca8b4e3f16.
+  // English page SHA 999c51ee94cafa711be662ca96a4bfb216db16ed80762c8ebe4918140451a535 (10:18:00.402Z).
+  // Municipal council adopted 2027 rates on 10 Dec 2026, but its pool page still says 2026:
+  // https://www.esveit.is/eyjafjardarsveit/stjornsysla/skjol-og-utgefid-efni/fundargerdir/sveitarstjorn/3126
+  // SHA 2c74e7ec4182f32a2ca8b2293c552cfae1582e6348bc80182f8edbbbd3387233.
+  // Exact amounts from the dated directory table, not derived or individually confirmed by council.
+  {sectionId:"is-sundlaugin-hrafnagili",destination:["Sundlaugin Hrafnagili","","6513","Sundlaugin Hrafnagili","Skólatröð 1, 605 Akureyri (dreifbýli)","outdoor",false],
+    website:"https://www.esveit.is/eyjafjardarsveit/thjonusta/ferdathjonusta/sundlaug-eyjafjardarsveitar",url:"https://sundlaugar.is/sundlaugasafn/ithrottamidstod-eyjafjardarsveitar/",
+    checkedAt:"2027-01-02T10:19:25.411Z",digest:"1a3853ecf19227407463d90ce5dc3f04d715df18ecba7dcb5a05a1086040d6ee",
+    until:"2028-01-01T00:00:00Z",proofs:["Verðskrá 2027","Börn, 6 - 17 ára Stakt gjald 360 kr. 10 miðar 3.300 kr. Árskort 3.300 kr.","Fullorðnir, 18 - 66 ára Stakt gjald 1.130 kr. 10 miðar 6.150 kr. 30 miðar 15.400 kr. Árskort 36.900 kr.","Eldri borgarar, 67 ára og eldri Stakt gjald 510 kr. 10 miðar 4.600 kr. Árskort 18.500 kr.","Námsmenn Árskort 18.500 kr.","Leiga Sundföt 1.025 kr. Handklæði 1.025 kr. Handklæði og sundföt 1.690 kr. Annað Sturta 510 kr.","Hrafnagilsskóla, 601 Eyjafirði"],
+    previous:{url:"https://www.esveit.is/eyjafjardarsveit/mannlif/ithrottir-og-utivist/sundlaug-eyjafjardarsveitar",checkedAt:"2026-12-11T10:43:03.490Z",title:"Gjaldskrá fyrir sund og líkamsrækt",scope:"Stakt sund 2026",prices:["Fullorðnir 1.100 ISK","Börn 6–17 ára 350 ISK","Eldri borgarar 67+ 500 ISK"],terms:[]},
+    offer:{title:"Birt gjaldskrá Hrafnagils 2027 – Sundlaugar.is",scope:"Stakur aðgangur í sundlaug og fjölskiptakort 2027",prices:["Fullorðnir 18–66 ára 1.130 ISK","Börn 6–17 ára 360 ISK","Eldri borgarar 67+ 510 ISK","Börn: 10 miðar 3.300 ISK, árskort 3.300 ISK","Fullorðnir: 10 miðar 6.150 ISK, 30 miðar 15.400 ISK, árskort 36.900 ISK","Eldri borgarar: 10 miðar 4.600 ISK, árskort 18.500 ISK","Námsmenn: árskort 18.500 ISK","Leiga: sundföt eða handklæði hvort um sig 1.025 ISK; bæði 1.690 ISK","Sturta 510 ISK"],terms:["Fjárhæðir samkvæmt sérstakri 2027 verðskrá á Sundlaugar.is. Sveitarstjórn samþykkti gjaldskrár 2027 þann 10. desember 2026 en eigin sundlaugarsíða sveitarfélagsins sýnir enn 2026 verð. Staðfestið nýju fjárhæðirnar og önnur aldurs- og afsláttarkjör hjá sundlauginni."]}},
+
   // 145: the current explicitly labelled 2027 directory prices agree with
   // the exact Jan 2 one-adult direct booking receipt preserved separately.
   // Operator homepage still publishes the old 2026 amounts while announcing
