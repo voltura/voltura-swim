@@ -4,7 +4,7 @@ import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
 import {applyThreePoolAbsence136,threePoolAbsence136} from "../scripts/norwegian-three-pool-absence136.mjs";
 import {applyReviewedSections} from "../scripts/nordic-reviewed-sections.mjs";
 import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
-const at="2027-01-02T06:30:00Z";
+const at="2027-01-02T11:30:00Z";
 function fixture(r){const original=seed.facilities.find(f=>f.id===r.sectionId),f=structuredClone(original),s=f.sections[0],entry={facility:original,section:original.sections[0]};if(r.emptyReviewedPool){s.pools=r.poolNames.map(([name,length])=>({name,length}));s.sources.poolMeasurements={url:r.emptyReviewedPool,checkedAt:r.poolReceiptAt??"2026-12-30T22:15:45.639Z"};}return {f,s,entry};}
 for(const r of threePoolAbsence136)test(r.sectionId+" exact public complete pool roster, no standalone warm tub",()=>{
  const {f,s,entry}=fixture(r),before=structuredClone(s);
