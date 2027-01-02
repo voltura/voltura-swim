@@ -1,3 +1,4 @@
+import {scopedAdmissionVenue159,collectScopedAdmission159} from "./swedish-scoped-admission159.mjs";
 import {isClarionArlandaRule158,collectClarionArlanda158} from "./swedish-clarion-arlanda-admission158.mjs";
 import {bookvisitVenue158,collectBookvisit158,cachedBookvisit158,retainedBookvisit158} from "./swedish-bookvisit-calendar158.mjs";
 import {spaTransportVenue158,retainedSpaTransport158,currentSpaAuthority158} from "./swedish-spa-transport158.mjs";
@@ -410,6 +411,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today, bookVisitPac
     if(active) values=parseVenjanSpringAdmission(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "landbadetStanding144") {
     if(active)values=await collectLandbadetStanding(rule,fetchOfficial,today);
+  } else if (rule.format === "swedishScopedAdmission159") {
+    if(active)values=await collectScopedAdmission159(rule,fetchOfficial,today);
   } else if (rule.format === "bookvisitCalendar158") {
     if(active)values=await collectBookvisit158(rule,fetchOfficial,today,bookVisitPace);
   } else if (rule.format === "clarionArlandaGuest158") {
@@ -684,6 +687,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       return;
     }
     const checked = await Promise.all(sources.map(async rule => {
+      if(rule.format==="swedishScopedAdmission159"&&(today<rule.validFrom||today>rule.validTo||!scopedAdmissionVenue159(facility.id,section.id,rule)))return undefined;
       if(rule.format==="bookvisitCalendar158"&&(today<rule.validFrom||today>rule.validTo||!bookvisitVenue158(facility.id,section.id,rule)))return undefined;
       if(rule.format==="clarionArlandaGuest158"&&(today<rule.validFrom||today>rule.validTo||!isClarionArlandaRule158(facility.id,section.id,rule)))return undefined;
       if(rule.format==="clarionGrandGuest158"&&(today<rule.validFrom||today>rule.validTo||!isClarionGrandRule158(facility.id,section.id,rule)))return undefined;
@@ -836,6 +840,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
           if(retained)return retained;
         }
       }
+      if(rule.format==="swedishScopedAdmission159")return undefined;
       if(rule.format==="bookvisitCalendar158")return undefined;
       if(rule.format==="clarionArlandaGuest158")return undefined;
       if(rule.format==="clarionGrandGuest158")return undefined;

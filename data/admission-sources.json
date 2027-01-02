@@ -388,6 +388,17 @@
   ],
   "actic-friskvagen-varberg": [
     {
+      "url": "https://www.actic.se/hitta-gym/gym-i-varberg/",
+      "title": "Plus-medlemskap – gym och bad i Varberg",
+      "format": "swedishScopedAdmission159",
+      "heading": "Actic Varberg Plus – bad på Friskvågen",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 2,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
+    },
+    {
       "url": "https://www.actic.se/hitta-gym/gym-i-varberg/varberg-friskvagen/bad/",
       "title": "Entré och badregler"
     }
@@ -11808,6 +11819,17 @@
     }
   ],
   "sundinska-vreten": [
+    {
+      "url": "https://vastmanland.rbu.se/bad/",
+      "title": "RBU:s familjebad – två kostnadsfria provtillfällen",
+      "format": "swedishScopedAdmission159",
+      "heading": "Föranmälda provbad med RBU Västerås",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
+    },
     {
       "url": "https://vastmanland.rbu.se/bad/",
       "title": "Provbad och medlemsvillkor",
