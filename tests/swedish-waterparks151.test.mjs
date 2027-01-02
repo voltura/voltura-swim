@@ -4,7 +4,7 @@ import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
 import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
 import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
 const now="2027-01-02T12:30:00Z";
-const cases=[["dafto-resort-poolomrade","divingTower",false],["hafstens-poolomrade","divingTower",false],["slite-strand-resort-pool","divingTower",false]];
+const cases=[["dafto-resort-poolomrade","divingTower",false],["hafstens-poolomrade","divingTower",false],["slite-strand-resort-pool","divingTower",false],["aminne-bassang","divingTower",false],["aminne-bassang","hotTub",false],["lillpitepoolen","gym",true],["tjornbro-arena-pool","divingTower",false]];
 for(const [id,key,expected] of cases)test(id+" "+key+" exact waterpark scope",async()=>{
  const r=swedishAmenityReviews.find(row=>row.sectionId===id&&row.key===key),[name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
  assert.equal(r.available,expected);
