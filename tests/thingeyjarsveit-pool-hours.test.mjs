@@ -98,6 +98,18 @@ test("Changed primary or shared municipality keeps per-venue last-good hours and
         guidance: "Janus heilsuefling býður skipulagða styrktar- og þolþjálfun í íþróttamiðstöðinni. Sérskráning og skilmálar hjá Janusi; venjulegur sundmiði staðfestir ekki aðgang.",
       };
       expected.sections[0].visit.links.push({title:"Janus heilsuefling – æfingaáætlun og skráning",url:programme.url});
+      // A separate physical review at Laugum is newer than the last-good
+      // timetable stamps. Preserve the full-object regression below.
+      assert.equal(expected.sections[0].amenities.divingTower, undefined);
+      expected.sections[0].amenities.divingTower = {
+        available: false,
+        source: {
+          url: "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus/sundlaugin-a-laugum",
+          checkedAt: "2027-01-02T11:11:10.423Z",
+        },
+        validTo: "2027-06-30",
+        guidance: "Þingeyjarsveit lýsir 25 m laug, tveimur heitum pottum og vaðlaug við íþróttahöllina á Laugum. Myndir af allri afmarkaðri laugaraðstöðunni sýna lága bakka og startpalla en engan fastan stökkturn. Startpallar eru ekki stökkturnar. Ekki leyfi til stökkva eða köfunar.",
+      };
       const pools = expected.sections[0].pools;
       Object.assign(pools[0], { temperatureApproximate: 30, temperatureSource });
       pools.push(

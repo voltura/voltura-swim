@@ -1,3 +1,4 @@
+import {applyIsPhysical154} from "./iceland-pool-physical154.mjs";
 import {applyAxPhysical153} from "./aland-physical153.mjs";
 import {applyDkCampingPhysical153} from "./danish-camping-physical153.mjs";
 import {applyIsPhysical153} from "./iceland-outdoor-physical153.mjs";
@@ -257,6 +258,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyAxPhysical152(market,facility,section,entry,checkedAt))changed=true;
   if(applyAxPhysical153(market,facility,section,entry,checkedAt))changed=true;
   if(applyDkCampingPhysical153(market,facility,section,entry,checkedAt))changed=true;
+  if(applyIsPhysical154(market,facility,section,entry,checkedAt))changed=true;
   if(applyIsPhysical153(market,facility,section,entry,checkedAt))changed=true;
   if(applySpaPhysical152(market,facility,section,entry,checkedAt))changed=true;
   if(applyWesternPools152(market,facility,section,entry,checkedAt))changed=true;
