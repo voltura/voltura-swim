@@ -5,6 +5,14 @@
 import {isDeepStrictEqual} from "node:util";
 
 const inventory = [
+  // Current hotel operator explicitly describes the sole 17 m pool and sauna;
+  // independently active LIPAS505971 confirms exactly one basin (109 m²).
+  // https://api.lipas.fi/v2/sports-sites/505971, checked 2027-01-02T07:02:19.970Z,
+  // SHA256 6fe401dd1487fdc8e3b6508285d8caa2f823833a0c961640d498c53a295d0011.
+  {section:"fi-taivalkosken-uimahalli",website:"https://tieraresort.fi/uimahalli/",address:"Taivalvaarantie 2, 93400 Taivalkoski",
+    poolCount:undefined,shapes:[[[ "Uima-allas",17,"lap"]]],
+    url:"https://tieraresort.fi/uimahalli/",checkedAt:"2027-01-02T07:01:20.250Z",digest:"a46c9f45bf17670c5a99c723d741ad6458f55fbb3500142870631725b7cf1cb8",
+    note:"Tiera Resortin nykyinen uimahallin esittely ja aktiivinen LIPAS-liikuntapaikkarekisteri (505971) vahvistavat yhden 17 metrin uima-altaan. Uimahallissa ei ole erillistä lämmintä poreallasta. Saunaan pääsee uimalipun yhteydessä. Tieto koskee uimahallia, ei muita hotellipalveluja."},
   // https://www.muurame.fi/tutustu-muuramen-uuteen-monitoimitaloon/; 2024-10-29 completed expansion added multifunction and cold; current Uinti.info same four. Older LIPAS505907 only two before expansion, not relied on.
   {section:"fi-muuramen-uimahalli",website:"https://www.muurame.fi/palvelut/uimahalli-kuntosali-aallotar/",address:"Nisulantie 5, 40950 Muurame",
     poolCount:4,shapes:[[["Kuntouintiallas",25,"lap"],["Lastenallas",8,"leisure"],["Monitoimiallas",8,"leisure"],["Kylmäallas",2,"leisure"]]],
