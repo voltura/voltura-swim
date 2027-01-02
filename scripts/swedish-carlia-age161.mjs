@@ -10,7 +10,7 @@ const id="carlia-spa-club-lagoon",website="https://www.carlia.com/sv/lagoon",rul
 const source=rule.url,first="2027-01-02T14:19:00.000Z",validTo="2027-01-31";
 const products=["2cab25c4-7f83-4bea-a1e9-88517ce76903","976ece7c-2232-4fe0-85b3-c35d212218c7"].map(p=>"https://booking.carlia.com/extras/"+p+"?channelid=d4ef2834-3082-4790-a6ba-9b3a8c903e30&langid=1");
 const guidance="Båda publicerade dagspassen till Spa Club Lagoon (vardag och helg) har åldersgräns 16 år i målsmans sällskap. Därför erbjuds inte babysim inom det dokumenterade ordinarie offentliga spaerbjudandet. Uppgiften avser spaet, inte hela hotellet eller andra verksamheter.";
-const matches=(f,s)=>f?.id===id&&s?.id===id&&f.name==="Spa Club Lagoon"&&f.operator==="Quality Hotel Carlia"&&f.municipalityCode==="1485"&&f.sections.length===1&&s.name===f.name&&s.website===website&&s.address==="Norra Drottninggatan 26"&&s.environment==="indoor"&&s.reservationOnly===true;
+const matches=(f,s)=>f?.id===id&&s?.id===id&&f.name==="Spa Club Lagoon"&&f.operator==="Quality Hotel Carlia"&&f.municipalityCode==="1485"&&f.sections?.length===1&&s.name===f.name&&s.website===website&&s.address==="Norra Drottninggatan 26"&&s.environment==="indoor"&&s.reservationOnly===true;
 const owned=a=>a?.available===false&&a.source?.url===source&&a.validTo===validTo&&a.guidance===guidance&&Date.parse(a.source.checkedAt)>=Date.parse(first);
 export function carliaAgePages161(f,s,today){return matches(f,s)&&today>=first.slice(0,10)&&today<=validTo?[{url:source,keys:["babysim"],validTo}]:[]}
 export async function refreshCarliaAge161(facilities,previous,fetchOfficial,trySource,stamp,today){
