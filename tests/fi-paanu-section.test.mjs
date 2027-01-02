@@ -73,6 +73,13 @@ test("Paanu collector plans secondary fields and isolates source failure from pr
   const fetchImpl=async u=>new Response(String(u)==="https://harmankylpyla.fi/kylpyla/"?html:"unavailable",
     {status:String(u)==="https://harmankylpyla.fi/kylpyla/"?200:404,headers:{"content-type":"text/html"}});
   const result=await refreshNordicCatalogue(snapshot,{now,download:async u=>String(u)==="https://harmankylpyla.fi/kylpyla/"?html:undefined,fetchImpl,report:()=>{}});
-  assert.deepEqual(host(result).sections[1],host(snapshot).sections[1]);
+  const expectedSecondary=structuredClone(host(snapshot).sections[1]);
+  // Independently reviewed photos are merged even when the programme fetch fails.
+  // All other secondary-section fields must remain byte-for-byte unchanged.
+  expectedSecondary.photos=[
+    {url:"https://harmankylpyla.fi/wp-content/uploads/2026/05/2025_Paanu_Brandikuvat_WEB_040.jpg",source:"https://harmankylpyla.fi/kylpyla/",publisher:"Härmän Kylpylä",caption:"Paanu Relax Span allasosasto, erillinen rentoutuskylpylä.",cover:true},
+    {url:"https://harmankylpyla.fi/wp-content/uploads/2025/12/Paanu-Relax-Spa-kylma-kuuma-kavelyallas.jpg",source:"https://harmankylpyla.fi/paanun-kylvyt/",publisher:"Härmän Kylpylä",caption:"Paanu Relax Span kylmä-kuumakävelyallas.",cover:false}
+  ];
+  assert.deepEqual(host(result).sections[1],expectedSecondary);
   assert.equal(host(result).sections[0].sources.hours.checkedAt,now.toISOString());
 });
