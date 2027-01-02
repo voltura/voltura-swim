@@ -1110,6 +1110,44 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{relaxArea:"Ljósmynd á upplýsingasíðu sveitarfélagsins fyrir Neslaug í Árnesi sýnir hvíldarbekki og stóla utandyra við sundlaugina sjálfa. Þetta á við hvíldarsvæðið við laugina, ekki sérstaka innanhússstofu eða tjaldsvæðið. Sætaframboð og aðgengi á tilteknum tíma eru ekki staðfest; virðið gildandi árstíðabundna lokun laugarinnar."},
   },
 
+
+  // 135 exact current municipal aquatic inventory, explicitly sole wet
+  // steam bath, not dry/infrared:
+  // https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar
+  // native 2027-01-02T02:56:43.485Z SHA2099955ae5fcbcbaad486af35c52117a15744f46c7906393eda750a5841fd34b.
+  // Independent FAR exact article below expressly distinguishes no dry
+  // sauna and gym/sports hall as separate facilities, while current
+  // https://laug.is/laug/sundlaug-hafnar-i-hornafirdi native 02:56:44.280Z
+  // SHAe858ec2ffd9e2d0a7324c477f7b87b67bb29bcbdce084274e2a9f012148760ab
+  // likewise confirms wet steam and the same exact aquatic footprint.
+  // Separate municipal sports hall at Víkurbraut is joined to Heppuskóli,
+  // https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/ithrotamidstod-hornafjardar
+  // native 02:56:43.853Z SHA33b90121a4e4bee66d5fe6b2749b5ead0df5644a2a3b00232772c80a4988e3a5.
+  // Independently operated sports gym leases premises from the municipality,
+  // https://www.sporthollin.com/um-okkur native 02:56:43.996Z
+  // SHAa1eaf84541b1bb67a72e38698e1bbd483d8d64bc97024018afc2d50fd2c2a93d,
+  // and current own public facility site names Álaugarvegur 7, not pool
+  // Víkurbraut 9: https://www.sporthollin.com/ native 02:56:44.066Z
+  // SHA6a3816b34c417973a887507bf96e0cdeda4ca014bc7ac887bdd5510e79bb79b4.
+  {
+    sectionId:"is-sundlaug-hafnar-i-hornafirdi",
+    destination:["Sundlaug Hafnar í Hornafirði","","8401","Sundlaug Hafnar í Hornafirði","Víkurbraut 9, 780 Höfn í Hornafirði","outdoor",false],
+    website:"https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar",
+    url:"https://www.fartravel.is/iceland/attractions/hofn-swimming-pool",
+    checkedAt:"2027-01-02T02:56:43.811Z",digest:"80c54606c1255e85b10e5dbc3a8265453edf79ca1faff6f22eca513f3b0cff16",
+    poolNames:["25 m laug","Vaðlaug"],scopedPhysical118:true,validTo,until,
+    prior:{
+      sauna:{available:null,source:{url:"https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar",checkedAt:"2026-12-31T11:46:19.745Z"}},
+      gym:{available:null,source:{url:"https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar",checkedAt:"2026-12-10T22:30:00.000Z"}},
+    },
+    absent:["sauna","gym"],
+    amenities:{sauna:"no dry sauna",gym:"The sports hall and gym next door are separate facilities"},
+    amenityGuidance:{
+      sauna:"Sundlaug Hafnar við Víkurbraut er með rakt gufubað innandyra. Nákvæmt núverandi yfirlit yfir baðaðstöðuna staðfestir að ekki er sérstök þurr- eða innrauð sauna í þessari sundlaug. Þetta útilokar ekki gufubaðið; staðfestið framboð við heimsókn.",
+      gym:"Ekki er sérstakur líkamsræktarsalur innan afmarkaðs sundlaugarsvæðis Sundlaugar Hafnar við Víkurbraut 9. Íþróttahús Hafnar er sjálfstætt íþróttamannvirki við grunnskólann og Sporthöllin er sérstök líkamsræktarstöð við Álaugarveg 7. Þetta segir ekkert um opnun, verð eða aðgang að annarri íþróttaaðstöðu.",
+    },
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
