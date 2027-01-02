@@ -1195,6 +1195,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-verkkorannan-rantasauna-eurajoki","Verkkorannan rantasauna","https://luviantalviuimarit.fi/","Verkkorannantie 95, 29100 Luvia","indoor",false,"https://luviantalviuimarit.fi/saunan-sahkojarjestelman-ja-energiatehokkuuden-parantaminen/","192ffa3bf902c0f5c6450354687b98227f253072eac7c2d430d9352580ed9d05","2027-05-31",["gym","hotTub","cafe"],[]],
       ["fi-satamosaaren-laiturin-sauna-lappeenranta","Satamosaaren Laiturin sauna","https://ekvas.fi/saunat/","Satamosaari, Lappeenranta","indoor",false,"https://saimaageopark.fi/satamosaari-jaatikkojokikerrostuma/","c4892b1250ec919dcb993c0b11b51b3291eb6f0ddd0314aa655d142fa79a8a32","2027-03-31",["gym","hotTub","cafe"],[]],
       ["fi-koveron-nuorisoseuran-avantosauna-joensuu","Koveron Nuorisoseuran avantosauna Löyly","https://www.koveronnuorisoseura.com/l%C3%B6yly","Tuupovaarantie 82 C, Joensuu","mixed",false,"https://www.koveronnuorisoseura.com/l%C3%B6yly","8c92220d1cccfa95c73a821e331567dbfda42faaa717c5c6690143a0c6c1c7a4","2027-05-31",["gym","hotTub","cafe"],[]],
       ["fi-vaasan-pingviinit-hietasaari","Vaasan Pingviinit Hietasaari","https://www.vaasanpingviinit.fi/","Hietasaari, Vaasa","mixed",false,"https://yle.fi/a/74-20132635","07fb79562ab3da38dfe8d90fc0e840602137a31692b653505d5bc3dc23fecd04","2027-06-30",["gym","hotTub"],[]],
@@ -1392,6 +1393,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped123Amenity&&(!scoped123Amenity||
+        section.id==="fi-verkkorannan-rantasauna-eurajoki"&&(!isDeepStrictEqual(section.location,[61.38899,21.54738])||section.sources?.facts?.url!=="https://luviantalviuimarit.fi/"||section.poolCount!==undefined)||
         section.id==="fi-satamosaaren-laiturin-sauna-lappeenranta"&&(!isDeepStrictEqual(section.location,[61.19469,28.55672])||section.sources?.facts?.url!=="https://ekvas.fi/saunat/")||
         section.id==="fi-koveron-nuorisoseuran-avantosauna-joensuu"&&(!isDeepStrictEqual(section.location,[62.5415608,30.532821])||section.sources?.facts?.url!=="https://www.koveronnuorisoseura.com/l%C3%B6yly"||section.poolCount!==undefined)||
         section.id==="fi-vaasan-pingviinit-hietasaari"&&(section.location!==undefined||section.sources?.facts?.url!=="https://www.vaasanpingviinit.fi/"||section.poolCount!==undefined)||
