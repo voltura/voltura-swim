@@ -643,6 +643,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122MonninkylaPositive&&!scoped122MonninkylaPositive)continue;
     const scoped125Positive=entry.scoped125Positive===true && [
+      ["fi-lenkkisauna-asikkala","Lenkkisauna","https://asikkala.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat2/","Asikkalantie 14, 17200 Vääksy","indoor",false,"https://asikkala.fi/wp-content/uploads/2026/08/Terveysliikuntaryhmat-2026-2027.pdf","8d16efc2590cf00b94f8169529d9071d87a0c056cc050693aa819a1b5f8445fc","2027-04-30",["classes"],[]],
       ["fi-liinalammin-talviuintipaikka-janakkala","Liinalammin talviuintipaikka","https://www.janakkala.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/talviuinti/","Liinalammintie 3, 14200 Turenki","outdoor",false,"https://www.janakkala.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/uimarannat-ja-paikat/","b0cd634fdb6814a7eb7ddc272f157e5c7c409c5422f7090e5333382e670fd33a","2027-06-30",["divingTower"],[]],
       ["fi-lempoisten-uimala-ja-avanto-lempaala","Lempoisten uimala ja avanto","https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntapaikat/ulkoliikunta-ja-ulkoilu/uimarannat-saunat-ja-talviuinti/lempoisten-uimala-ja-avanto/","Nokkatie 5 A, 37500 Lempäälä","mixed",true,"https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntapaikat/ulkoliikunta-ja-ulkoilu/uimarannat-saunat-ja-talviuinti/uimarannat/","189473a7ebfa4ec079b0c086cfbff8a2b4623f5472138ab9b835270614fa6213","2027-06-30",["accessible"],[]],
       ["fi-puuhamaan-vesipuisto","Puuhamaan vesipuisto","https://www.puuhamaa.fi/","Vähikkäläntie 11, 12400 Tervakoski","outdoor",false,"https://www.janakkala.fi/vapaa-aika-ja-matkailu/matkailu/nae-ja-koe/","a4d810886118b064eefc569be5ae7d916f8a50913f4734817c0f2ed28bde7a08","2027-06-30",["relaxArea"],[]],
@@ -664,6 +665,9 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       entry.positiveProofThrough===reviewBy&&keys.includes(key)&&Boolean(note)&&available===true&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped125Positive&&!scoped125Positive)continue;
+    // This exact scheduled spring class proof must not answer before its first programme date.
+    if(entry.scoped125Positive && section.id === "fi-lenkkisauna-asikkala" &&
+      (entry.courseValidFrom !== "2027-01-11" || dateIn({checkedAt}) < entry.courseValidFrom))continue;
     if (entry.positiveProofThrough !== undefined && (entry.courseValidTo !== undefined ||
         entry.negativeProofThrough !== undefined ||
         !(scoped125Positive || scoped122MonninkylaPositive || scoped118Positive || scoped117Positive || scoped114Positive || scoped111Positive || scoped110Positive || kemiExistingBubble && entry.positiveProofThrough === "2027-04-30" ||
