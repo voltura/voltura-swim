@@ -1,6 +1,6 @@
 
 import test from "node:test";import assert from "node:assert/strict";import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
-const ids=["storsjobadet-sommarbad","hargebadets-utomhuspool","lundegards-beachpool","sydpoolen-saxnas","solviken-gamleby","tosselilla-vattenlandet","sunne-sommarland","barnens-gard-vattenland","gustavsvik-sommarbadet","toftagarden-pool","kneippbyn-vattenland","tjornbro-arena-pool","tofta-beach-club"];
+const ids=["storsjobadet-sommarbad","hargebadets-utomhuspool","lundegards-beachpool","sydpoolen-saxnas","solviken-gamleby","tosselilla-vattenlandet","sunne-sommarland","barnens-gard-vattenland","gustavsvik-sommarbadet","toftagarden-pool","kneippbyn-vattenland","tjornbro-arena-pool","tofta-beach-club","ratansbadet","slite-strand-resort-pool"];
 for(const id of ids)test(id+" exact reviewed seasonal furnished relaxation only",async()=>{
  const r=swedishAmenityReviews.find(r=>r.sectionId===id&&r.key==="relaxArea");assert.equal(r.available,true);assert.equal(r.validTo,"2027-05-31");
  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
