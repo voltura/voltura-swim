@@ -38,3 +38,10 @@ test("Saaga preserves historical scope and reopens tower proof before seasonal i
  const s=f.sections.find(s=>s.id===id);assert.equal(s.amenities.divingTower.available,false);assert.equal(s.amenities.divingTower.validTo,"2027-04-30");
  assert.ok((await collectionHealth(cat,new Date("2027-05-01T12:00:00Z"))).queue.some(q=>q.section===id&&q.field==="divingTower"));
 });
+
+test("Kumpeli and Holiday Club Vierumäki preserve independent historical scope",()=>{
+ for(const id of ["fi-kumpeli-spa","fi-holiday-club-vierumaen-kylpyla"]){
+  const rows=finnishVisitorReviews.filter(r=>r.section===id);assert.equal(rows.length,1,id);assert.equal(rows[0].entries.filter(e=>e.scoped160Source).length,1,id);
+ }
+ assert.ok(finnishVisitorReviews.find(r=>r.section==="fi-kumpeli-spa").entries.some(e=>e.checkedAt==="2026-12-30T04:23:43.613Z"));
+});
