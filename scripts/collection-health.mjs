@@ -115,6 +115,8 @@ export async function collectionRoutes(catalogue, now, refresh) {
         // recurring private sauna booking envelope (not public swim hours).
         if (f.id === "lilla-sauna-sodermalm" && s.id === f.id && v.url === "https://lillasauna.se/bastu-stockholm")
           plan(s.id, "hours", "lillaPrivateSaunaBookingWindow", v.url);
+        if (f.id === "kramforsviken-bastu" && s.id === f.id && v.url === "https://kramforsviken.se/aktiviteter/")
+          plan(s.id, "hours", "kramforsvikenPrivateSaunaBlocks", v.url);
         if (s.id === "varbergs-kallbadhus") {
           if (today <= "2026-12-31") plan(s.id, "hours", "varbergColdBathEdition", varbergColdBathPdf, undefined, "2026-12-31");
           if (today <= "2027-03-31") plan(s.id, "status", "varbergColdBathEdition", varbergColdBathProject);

@@ -16,7 +16,7 @@ const attempt=async(_,work)=>{try{return await work()}catch{return undefined;}};
 test("Exact current independent new Kramforsviken sauna keeps location, booking, and natural river separate",()=>{
  const h=html(),f=parseRegistered(v,h,h,today,stamp),s=f.sections[0];
  assert.equal(f.id,id);assert.deepEqual(s.location,[62.9395,17.7753]);assert.equal(s.reservationOnly,true);
- assert.deepEqual(s.pools,[]);assert.deepEqual(s.hours,[]);assert.equal(s.amenities.sauna.available,true);
+ assert.deepEqual(s.pools,[]);assert.equal(s.hours.length,1);assert.ok(s.hours[0].facilityOnly&&s.hours[0].weeklyBookingSlots);assert.deepEqual(s.hours[0].week,Array.from({length:7},()=>[{start:660,end:840,restricted:true,publicBookable:true},{start:870,end:1050,restricted:true,publicBookable:true},{start:1080,end:1260,restricted:true,publicBookable:true}]));assert.deepEqual(s.sources.hours,{url:v.url,checkedAt:stamp});assert.equal(s.amenities.sauna.available,true);
  assert.equal(s.amenities.gym.available,null);assert.equal(s.amenities.hotTub.available,null);
  assert.deepEqual(s.admission[0].prices,expected);assert.ok(s.visit.notes.some(n=>n.includes("campingområdet")));
  assert.throws(()=>parseRegistered(v,html(scoped.replace("upp till 4","upp till 6")),html(),today,stamp),/Incomplete|scope|changed|Unexpected/i);
@@ -29,7 +29,7 @@ test("Registered imports retain current admission after the actual common admiss
  assert.deepEqual(s.admission[0].prices,expected);assert.deepEqual(s.admission[0].terms.length,1);
  assert.equal(s.admission[0].scope,"Hela bastun, upp till fyra personer");
  const c={version:1,market:"se",generatedAt:stamp,directories:[],facilities:[f]};assert.ok(isCatalogue(c));
- const q=await collectionHealth(c,new Date(stamp));assert.ok(q.queue.every(x=>x.section===id));assert.equal(q.queue.length,11);
+ const q=await collectionHealth(c,new Date(stamp));assert.ok(q.queue.every(x=>x.section===id));assert.equal(q.queue.length,10);
  // Changed price is parsed only inside the same explicit whole-hire terms.
  const changed=html(scoped.replace("500:-","550:-"));assert.equal(parseRegisteredBooking127(changed,rules[id][0]).prices[0],"Egen ved och uppvärmning: 550 kr");
  assert.throws(()=>parseRegisteredBooking127(html(scoped+scoped),rules[id][0]),/Incomplete/);

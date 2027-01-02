@@ -17,6 +17,12 @@ export function scopeKramforsviken127(page,venue,section,checkedAt,previous){
  section.pools=previous?.pools??[];if(previous?.poolCount!==undefined)section.poolCount=previous.poolCount;else delete section.poolCount;
  section.hours=(previous?.hours??[]).filter(g=>g.source?.url&&g.source.url!==url);
  if(section.hours.length&&previous?.sources?.hours?.url&&previous.sources.hours.url!==url)section.sources.hours=previous.sources.hours;
+ // The operator explicitly publishes three recurring private hire blocks
+ // every day of the year; this is not continuous public swimming access.
+ section.hours.push({label:"Bastu – bokningsbara tretimmarspass",kind:"swim",facilityOnly:true,weeklyBookingSlots:true,
+   week:Array.from({length:7},()=>[{start:660,end:840,restricted:true,publicBookable:true},{start:870,end:1050,restricted:true,publicBookable:true},{start:1080,end:1260,restricted:true,publicBookable:true}]),source,
+   notes:["Förbokning via telefon krävs. Publicerade fasta tretimmarspass gäller hela den privata bastun, inte tillgång till älvbadet eller garanterade lediga pass."]});
+ section.sources.hours=source;
  section.amenities={sauna:{available:true,source},hotTub:{available:null},gym:{available:null},classes:{available:null},...independent};
  const notes=[...(venue.visit?.notes??[]),...(previous?.visit?.notes??[]).filter(n=>!n.startsWith("Bokningsbara tretimmarspass"))];
  notes.push("Bokningsbara tretimmarspass året runt varje dag kl. 11.00–14.00, 14.30–17.30 och 18.00–21.00. Högst åtta personer; ring för ledig tid.");
