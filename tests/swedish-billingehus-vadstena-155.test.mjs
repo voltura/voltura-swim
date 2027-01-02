@@ -137,3 +137,22 @@ test("local Lillhärdal length requires both exact reports and the current munic
  assert.equal(await refreshLillhardal155([protectedFixture],new Map(),assert.fail,attempt,now,"2027-01-02"),false);
  assert.deepEqual(protectedFixture,protectedOriginal);
 });
+test("Tibro bath and Storfors completed shallow basin stay within exact visitor and physical scope",async()=>{
+ const selected=swedishAmenityReviews.filter(r=>r.sectionId==="tibro-badhus"&&["cafe","hotTub"].includes(r.key)||r.sectionId==="storfors-simbassang"&&r.key==="divingTower");
+ assert.equal(selected.length,3);
+ const a=reviewedFilterArticles(selected,swedishAmenityArticle,"swedishAmenities");
+ const mk=r=>{const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
+  return {id:r.facilityId,name,operator,municipalityCode,sections:[{id:r.sectionId,name:sName,address,environment,reservationOnly,website:r.website,amenities:{sauna:{available:true}},visit:{notes:[],links:[]}}]};};
+ const tibro=mk(selected[0]),storfors=mk(selected.find(r=>r.sectionId==="storfors-simbassang"));
+ await a.refreshSweden([tibro,storfors],new Map(),assert.fail,async()=>undefined,now,"2027-01-02");
+ assert.equal(tibro.sections[0].amenities.cafe.available,false);
+ assert.equal(tibro.sections[0].amenities.hotTub.available,false);
+ assert.equal(storfors.sections[0].amenities.divingTower.available,false);
+ assert.deepEqual(tibro.sections[0].amenities.sauna,{available:true});
+ const wrong=mk(selected[0]);wrong.sections[0].address="Fredsgatan 38";
+ await a.refreshSweden([wrong],new Map(),assert.fail,async()=>undefined,now,"2027-01-02");
+ assert.equal(wrong.sections[0].amenities.cafe,undefined);
+ const changed=mk(selected.find(r=>r.sectionId==="storfors-simbassang"));changed.sections[0].name="Other";
+ await a.refreshSweden([changed],new Map(),assert.fail,async()=>undefined,now,"2027-01-02");
+ assert.equal(changed.sections[0].amenities.divingTower,undefined);
+});
