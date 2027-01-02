@@ -1291,6 +1291,10 @@ export const norwegianFirstProgrammes = [
   { id: "no-elverum-svommehall", code: "3420", name: "Elverum svømmehall",
     url: "https://www.elverum.kommune.no/vare-tjenester/kultur-idrett-og-fritid/svommehallen/",
     proof: "028e067ea650c0cb744ace047ccefe0631cc74a5d2ada13566cf91a76b140ef7",
+    // The operator removed its elapsed Christmas/New Year display. On 2 Jan
+    // 2027 the full public ordinary table and its water-exit times were
+    // rechecked; the previously documented past exceptions remain intact.
+    alternate: "454abf46bd197a2a41f05773090f246779f3b2db954b1a7808c6bfdc6772a690",
     label: "Svømmehallen", schedule: elverum },
   { id: "no-nannestad-svommehall", code: "3238", name: "Nannestad svømmehall",
     url: "https://www.nannestad.kommune.no/tjenester/kultur-og-aktivitet/kultur-fritid-og-idrett/svommehallen/",
