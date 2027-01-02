@@ -8,6 +8,7 @@ import {applyOrlandClasses142} from "./norwegian-orland-classes142.mjs";
 import {applyArdalClasses145} from "./norwegian-ardal-classes145.mjs";
 import {applySageneRelax146} from "./norwegian-sagene-relax146.mjs";
 import {applyNordnesRelax146} from "./norwegian-nordnes-relax146.mjs";
+import {applyFjordlineTower146} from "./norwegian-fjordline-tower146.mjs";
 import {applyValerPhysical143} from "./norwegian-valer-physical143.mjs";
 import {applyRoykenEvidence142} from "./norwegian-royken-evidence142.mjs";
 import {applyBritanniaAccess141} from "./norwegian-britannia-access141.mjs";
@@ -230,6 +231,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyArdalClasses145(market,facility,section,entry,checkedAt))changed=true;
   if(applySageneRelax146(market,facility,section,entry,checkedAt))changed=true;
   if(applyNordnesRelax146(market,facility,section,entry,checkedAt))changed=true;
+  if(applyFjordlineTower146(market,facility,section,entry,checkedAt))changed=true;
   if(applyValerPhysical143(market,facility,section,entry,checkedAt))changed=true;
   if(applyRoykenEvidence142(market,facility,section,entry,checkedAt))changed=true;
   if(applyBritanniaAccess141(market,facility,section,entry,checkedAt))changed=true;
