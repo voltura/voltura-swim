@@ -124,3 +124,28 @@ export const alandPoolVisitorReviews=mariebadWebsites.map(website=>({
     prior:{url:"https://handicampen.ax/app/uploads/2025/05/rapport-mariebad.pdf#page=20",checkedAt:"2026-12-11T05:06:00.000Z"},
   },
 })));
+
+// Current exact operator separately lists a jump ledge on the floating
+// M/S Sauna Marin. Eckerö Linjen's current named vessel description
+// independently identifies the upper-deck jumping feature:
+// https://www.eckerolinjen.se/en/see-and-do/saunax
+// native 2027-01-02T06:22:47.284Z SHAe7b458d8038c690bcb933549d4ecad5c0982447c3e15d81eecbaad8d0543460e.
+// This is visitor guidance only, not a geographically fixed diving tower,
+// permission to jump, or a water/safety assessment.
+alandPoolVisitorReviews.push({
+  sectionId:"ax-saunax",
+  destination:["Saunax – M/S Sauna Marin","Saunax","478","Saunax – M/S Sauna Marin","Östra hamnen, 22100 Mariehamn","mixed",true],
+  website:"https://www.saunax.ax/",url:"https://www.saunax.ax/",
+  checkedAt:"2027-01-02T06:22:47.040Z",digest:"c85e8eeb065b8ae9ff63d0ad676a50304c95c6e73d94df7bb9c11c4234bae0c9",
+  visitLinkTitle:"Saunax – bastuflottens utrustning",visitProof:"Hoppavsats",
+  supplementalVisit:{
+    note:"Operatören listar en hoppavsats ombord på M/S Sauna Marin; rederiets beskrivning nämner övre däck. Det är en flytande bastuflotte, inte ett bekräftat fast hopptorn. Kontrollera operatörens regler och förhållandena vid besöket; uppgiften är inte ett besked om att det är tillåtet eller säkert att hoppa.",
+    proof:"Hoppavsats",
+    prior:{url:"https://www.saunax.ax/information",checkedAt:"2026-12-31T11:36:37.976Z"},
+    priorNotes:[
+      "Privat bokningsbar bastuflotte med el- och vedbastu, lounge, takterrass, dusch och möjlighet till dopp i havet. Ingen ordinarie drop-in-tid bekräftad.",
+      "Bokaren ska vara minst 18 år; minderåriga behöver ha en vuxen med under hela besöket. Ta med flytväst för barn. Vid körning max 12 gäster; bryggbokning kan ha fler gäster.",
+      "Hårda vindar kan påverka bokningar. Under isbildning ligger flotten vid bryggan.",
+    ],
+  },
+});
