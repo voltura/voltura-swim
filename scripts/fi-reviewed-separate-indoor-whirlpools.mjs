@@ -5,6 +5,15 @@
 import {isDeepStrictEqual} from "node:util";
 
 const inventory = [
+  // Current owner describes main, teaching, therapy and paddling pools; separate cold pool corroborated by
+  // https://saunahaaste.fi/maakunnat/pohjois-pohjanmaa checked 2027-01-02T07:22:12.791Z SHA256 e2b244ade4d89c82ab3a06a8bfcb7cbcf7ac8b1a1f96e651186b5912ea81beee.
+  // Complete historical five-basin engineering inventory https://uimahalliportaali.fi/SwimmingHalls/Details/87 checked 2027-01-02T07:22:12.270Z SHA256 a1e5d9024b18aaf699308b6c486477202b1978271d2ca9beb975b8dc54b24a91.
+  // All five historical basin areas sum to 530 m², unchanged in active LIPAS505916 native 2027-01-02T07:21:38.688Z SHA256 4df112c28ea1c2505787b2f6911f4ab9c42f34131cae16b491b425dd03e14e3b.
+  // Do not infer current dimensions/temperatures from the historical engineering inventory.
+  {section:"fi-nivalan-uimahalli-uikko",website:"https://liikunta.nivala.fi/liikuntakeskus-uikko/uimala/",address:"Kalliontie 59, 85500 Nivala",
+    poolCount:undefined,shapes:[[["Pääallas",25,"lap"],["Allas 2",10,null]]],
+    url:"https://liikunta.nivala.fi/liikuntakeskus-uikko/uimala/",checkedAt:"2027-01-02T07:22:11.977Z",digest:"c7c7c10c4e971d16b4b54ff76127c1159cb5e8e769af2634a14108e1d9d0a86e",
+    note:"Uikon nykyinen allasesittely, dokumentoitu viiden altaan kokonaisuus ja aktiivinen LIPAS-rekisteri (505916) vahvistavat pää-, opetus-, kahluu-, terapia- ja kylmäaltaiden kokonaisuuden. Terapia-altaassa on vesihierontapisteitä. Erillistä lämmintä poreallasta ei ole. Tieto ei ota kantaa altaiden nykyisiin lämpötiloihin."},
   // Current owner complete three physical pools, corroborated active LIPAS505898 exact three.
   // https://api.lipas.fi/v2/sports-sites/505898 checked 2027-01-02T07:19:28.157Z SHA256 8164ff96cd676af03a2ae65e4b6ee29f74e6265b420fdb2c60e05e3f6a73cc2f.
   {section:"fi-lylyn-pisara",website:"https://lylynpisara.fi/uimahalli-toholampi/",address:"Lylyntie 30, 69410 Sykäräinen",
