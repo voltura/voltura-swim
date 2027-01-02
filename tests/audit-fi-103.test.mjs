@@ -158,6 +158,13 @@ function snapshot(review) {
       checkedAt: "2026-12-10T21:32:29.526Z",
     };
   }
+  // The archived Kakola seed predates the independently verified current
+  // four-basin inventory. Exercise that exact scope rather than granting
+  // a separate-whirlpool negative to an empty historical catalogue.
+  if (section.id === "fi-kakola-spa" && review.entries.some(e => e.scoped123Amenity && e.amenities?.hotTub === false)) {
+    assert.deepEqual(section.pools, []);
+    section.pools = ["Pääallas", "Suola-allas", "Kylmävesiallas", "Lämminvesiallas"].map(name => ({name,kind:"leisure"}));
+  }
   const catalogue = { ...fi, facilities: [facility], cardThumbnails: undefined };
   return { facility, section, catalogue };
 }
