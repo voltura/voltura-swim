@@ -566,7 +566,21 @@ const publicDayEditionPairs = new Map([
   ["skultunabadet",{url:"https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",oldTitle:"Priser och badentré 2026",currentTitle:"Publicerade engångsavgifter – Skultunabadet"}],
   ["strandangsbadet",{url:"https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Idrottsanlaggningar-och-bad/Avgifter/",oldTitle:"Dagkort 2026 – Strandängsbadet",currentTitle:"Publicerad kommunal dagkortstaxa"}],
 ]);
+const jonkopingEditionPairs = new Map([
+  ["norrahammar-sportcenter",{url:"https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter/priser-entreavgift",selector:"#svid12_4da3cff01874b5a045d30223",heading:"Priser 2027"}],
+  ["stadsgardsbadet",{url:"https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/stadsgardsbadet-raslatt/priser-entreavgifter",selector:"#svid12_15b168bb18ba908dc725ae6d",caption:"Priser och entréavgifter från 2 januari 2027"}],
+]);
 function inactivePublicDayEdition(facility,section,rule,today) {
+  // Both operator pages removed their old table at the effective date.
+  // An expired table must not produce a false failure or empty offer beside
+  // the current exact tariff. Continue to verify every active edition.
+  const jonkoping=jonkopingEditionPairs.get(section.id);
+  if(jonkoping&&facility.id===section.id&&rule.url===jonkoping.url){
+    const old=rule.title==="Priser och badentré"&&rule.selector===jonkoping.selector&&rule.validTo==="2027-01-01";
+    const current=rule.title==="Priser och badentré från 2 januari 2027"&&rule.validFrom==="2027-01-02"&&
+      (jonkoping.heading?rule.heading===jonkoping.heading:rule.caption===jonkoping.caption);
+    if(old||current)return old?today>rule.validTo:today<rule.validFrom;
+  }
   if(isVenjanSpringRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isHoganasFamilyLoanRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(rule.format==="osterasScoped2027"&&isOsterasScopedOwner(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
