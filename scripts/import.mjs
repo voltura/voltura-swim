@@ -1,4 +1,5 @@
 import { monitorCandidate } from "./collection-history.mjs";
+import { sourceRunTiming } from "./source-run-timing.mjs";
 import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { setDefaultResultOrder } from "node:dns";
 import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
@@ -73,6 +74,7 @@ const lenovoSources = await readSourceHandoff(process.env.GITHUB_EVENT_PATH);
 if (lenovoSources.size) console.log("Received", lenovoSources.size, "public fallback pages collected by the Lenovo");
 const usedLenovoSources = new Set();
 const requests = new Map();
+const sourceTiming = sourceRunTiming();
 const hostDownloads = new Map();
 const pendingDownloads = [];
 let activeDownloads = 0;
@@ -130,20 +132,28 @@ function fetchOfficial(url, format = "text", init = {}) {
   const cacheable = Object.keys(init).length === 0;
   const fallback = cacheable && format === "text" ? lenovoSources.get(source.href) : undefined;
   const key = format + " " + source.href;
-  if (cacheable && requests.has(key)) return requests.get(key);
+  if (cacheable && requests.has(key)) { sourceTiming.cacheHit(); return requests.get(key); }
   const host = sourceDownloadGroup(source);
+  const timing = sourceTiming.queue(host);
   const promise = new Promise((resolve, reject) => {
     pendingDownloads.push({
       host,
-      run: () => downloadOfficial(source.href, format, init, host === bookVisitHost).then(resolve, error => {
-        if (fallback === undefined) {
-          reject(error);
-          return;
-        }
-        usedLenovoSources.add(source.href);
-        console.log("Lenovo fallback:", source.href, "after", sourceDiagnostic(error.message), error.cause?.code ?? "");
-        resolve(fallback);
-      }),
+      run: () => {
+        const finish = timing.start();
+        return downloadOfficial(source.href, format, init, host).then(value => {
+          finish(true);
+          resolve(value);
+        }, error => {
+          finish(false);
+          if (fallback === undefined) {
+            reject(error);
+            return;
+          }
+          usedLenovoSources.add(source.href);
+          console.log("Lenovo fallback:", source.href, "after", sourceDiagnostic(error.message), error.cause?.code ?? "");
+          resolve(fallback);
+        });
+      },
     });
   });
   // Each download handles its own transient retries. Share its final result for this run.
@@ -152,7 +162,8 @@ function fetchOfficial(url, format = "text", init = {}) {
   return promise;
 }
 
-async function downloadOfficial(url, format, init, bookVisit) {
+async function downloadOfficial(url, format, init, host) {
+  const bookVisit = host === bookVisitHost;
   if(format===lillaTariffFormat){
     if(url!==lillaTariffUrl||Object.keys(init).length)throw Error("Unexpected Lilla Sauna rendered source");
     return readLillaTariffVisible(url);
@@ -166,6 +177,7 @@ async function downloadOfficial(url, format, init, bookVisit) {
   const request = async (attempt = 0) => {
     try {
       if (bookVisit) await bookingPace.beforeRequest(url);
+      sourceTiming.attempt(host);
       const response = await fetchSourceResponse(url, { ...options, signal: AbortSignal.timeout(16_000) });
       const recovery = await recoverSodraKajen403(url, response, format, options)
         ?? await recoverNest403(url, response, format, options);
@@ -359,6 +371,7 @@ for (const facility of byFacility.values()) {
 }
 
 const [medley, registered, verifiedBabysim, trampoolinSessions] = await Promise.all([medleyImport, registeredImport, babysimImport, trampoolinImport]);
+sourceTiming.phase("directoryAndRegisteredImports");
 const municipalityCodes = new Map(geography.municipalities.map(([code, name]) => [name, code]));
 const babysimById = new Map(verifiedBabysim);
 const facilities = [...byFacility.values(), ...medley.venues, ...registered].sort((a, b) => a.name.localeCompare(b.name, "sv"));
@@ -386,11 +399,15 @@ const [cityClasses, medleyClasses] = await Promise.all([
   refreshAdmission(facilities, admissionSources, previousSections, fetchOfficial, trySource, stamp, today),
   refreshReviewedAccessibility(facilities, accessibilitySources, previousSections, fetchOfficial, trySource, stamp),
 ]);
+sourceTiming.phase("classAdmissionAccessibility");
 applyClassTimetables(facilities, previous?.facilities ?? [], today, cityClasses, medleyClasses);
 applyTrampoolinSessions(facilities, previous?.facilities ?? [], trampoolinSessions, stamp);
 await refreshSwimOrganisers(facilities, previousSections, fetchOfficial, trySource, stamp, today);
+sourceTiming.phase("swimOrganisers");
 await refreshSwedishAmenities(facilities, previousSections, fetchOfficial, trySource, stamp, today);
+sourceTiming.phase("amenities");
 await refreshOrnskoldsvikProgrammes(facilities, previousSections, stamp, today, trySource);
+sourceTiming.phase("finalProgrammes");
 const directories = [[indoorDirectory, indoor], [outdoorDirectory, outdoor], [indoorStatus, statusIndoor], [outdoorStatus, status]].flatMap(([url, success]) =>
   success ? [{ url, checkedAt: stamp }] : previous?.directories.filter(source => source.url === url) ?? []);
 if (medley.source) directories.push(medley.source);
@@ -405,6 +422,8 @@ await writeFile(temp, JSON.stringify(catalogue));
 await rename(temp, target);
 await monitorCandidate(catalogue, previous, new Date(stamp),
   [...sourceFailures].map(([source, reason]) => source + ": " + reason));
+sourceTiming.phase("validationWriteMonitor");
+console.log("Swim source timing " + JSON.stringify(sourceTiming.summary()));
 console.log("Published " + facilities.length + " facilities, " + freshHours + " with opening-hours sources checked this run, "
   + registered.length + " registered venues, " + sourceFailures.size + " source failures and "
   + facilities.filter(facility => facility.classes).length + " class timetables");
