@@ -985,6 +985,28 @@ export const nordicScopedPhysical118Reviews=[
   },
 
 
+
+  // 133 current exact upstream walking route, not the trailhead or Reykjaböð.
+  // Regional tourism current direct explicitly states hiking trail not accessible;
+  // independent operating hiking providers corroborate the route as not wheelchair
+  // accessible. https://icebreakerapp.is/tours/private-hiking-up-reykjadalur-valley-hot-river
+  // native 2027-01-02T02:01:00.834Z SHA088603ccf7e88966a3bd49fe1e1394df5f6b1252764024b0e5d7f73e6d23de57.
+  // https://www.iceland-highlights.com/tour/private-hot-river-hike-in-reykjadalur/
+  // native 02:01:03.412Z SHAd79caa8c2ac0770e60059a09e5a820b6732523e48c2705897f5796081863c69f.
+  // Exact official municipality and Visit Hveragerði 3.5 km hike scope was
+  // reviewed in 110, not re-stamped here.
+  {
+    sectionId:"is-reykjadalslaug",
+    destination:["Reykjadalur – baðsvæðið í Reykjadalsá","","8717","Reykjadalur – baðsvæðið í Reykjadalsá","Klambragil, Reykjadalur, Ölfus","outdoor",false],
+    website:"https://www.olfus.is/is/mannlif/gestir-og-gangandi/ahugaverdir-stadir/reykjadalur",
+    url:"https://goldencircle.is/reykjadalur-valley",
+    checkedAt:"2027-01-02T02:01:00.307Z",digest:"655212ba9765ec3eb0dcd61ad322326b7d434df43e86ef18a0659e6e0e6e131b",
+    poolNames:["Baðsvæði við Klambragil"],scopedPhysical118:true,validTo,until,
+    prior:{accessible:undefined},absent:["accessible"],amenities:{accessible:"Hiking trail not accessible"},
+    amenityGuidance:{accessible:"Venjuleg gönguleið upp að náttúrulega baðsvæðinu við Klambragil hentar ekki hjólastólanotendum samkvæmt ferðaupplýsingum svæðisins og gönguferðaaðilum. Þetta á aðeins við gönguleiðina að baðsvæðinu uppi í dalnum, ekki þjónustumiðstöðina né Reykjaböð við upphaf leiðarinnar. Aðrar aðgengisþarfir og öryggi eru ekki metin."},
+  },
+
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
