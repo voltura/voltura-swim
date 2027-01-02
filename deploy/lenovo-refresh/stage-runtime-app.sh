@@ -12,7 +12,7 @@ if [[ -e "$source_dir/.git" ]]; then
   # 0700 folders. Git tree modes are independent of checkout permissions.
   git -c "safe.directory=$source_dir" -C "$source_dir" archive --format=tar HEAD -- \
     package.json package-lock.json scripts src data public/data/catalog.v1.json \
-    'public/pilots/*/catalog.v1.json' public/photos 'deploy/lenovo-refresh/*.mjs' \
+    'public/pilots/*/catalog.v1.json' 'deploy/lenovo-refresh/*.mjs' \
     'deploy/lenovo-refresh/*.py' 'deploy/lenovo-refresh/*.sh' \
     | tar --extract --no-same-owner --no-same-permissions
 else
@@ -24,9 +24,6 @@ else
     seed="public/pilots/$market/catalog.v1.json"
     install -D -m 0644 "$source_dir/$seed" "./$seed"
   done
-  if [[ -d "$source_dir/public/photos" ]]; then
-    cp -R -- "$source_dir/public/photos" ./public/photos
-  fi
   install -d ./deploy/lenovo-refresh
   cp -- "$source_dir"/deploy/lenovo-refresh/*.{mjs,py,sh} ./deploy/lenovo-refresh/
 fi

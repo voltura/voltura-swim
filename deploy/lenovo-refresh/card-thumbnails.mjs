@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { lstat, readFile, rename, writeFile } from "node:fs/promises";
+import { readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -9,7 +9,6 @@ import { facilityThumbnails } from "../../src/photos.ts";
 const exec = promisify(execFile);
 const downloader = fileURLToPath(new URL("./download-thumbnail.py", import.meta.url));
 const encoder = fileURLToPath(new URL("./encode-thumbnail.mjs", import.meta.url));
-const photoRoot = fileURLToPath(new URL("../../public/photos/", import.meta.url));
 const maxPhotoBytes = 12 * 1024 * 1024;
 const kotkaPhotos = new Set([
   "https://www.kotka.fi/wp-content/uploads/2026/09/P1111719-1-scaled.jpg",
@@ -31,26 +30,6 @@ const cacheRules = Buffer.from([
   "",
 ].join("\n"));
 
-// New catalogue releases can precede GitHub Pages' static-file release.
-// For our own exact tracked photo paths, use the same staged source bytes
-// rather than waiting on an HTTP deployment. Never interpret arbitrary
-// remote URLs, queries, percent encodings, paths or symlinks as local files.
-export async function readBundledPhoto(url, signal, root = photoRoot) {
-  const match = /^https:\/\/swim\.voltura\.se\/photos\/([A-Za-z0-9][A-Za-z0-9._-]*\.(?:jpe?g|png|webp|gif|avif))$/u.exec(url);
-  if (!match) return undefined;
-  signal.throwIfAborted();
-  const path = join(root, match[1]);
-  let info;
-  try { info = await lstat(path); }
-  catch (error) { if (error.code === "ENOENT") return undefined; throw error; }
-  if (!info.isFile() || info.size <= 0 || info.size > maxPhotoBytes) {
-    throw new Error("Invalid staged photo: " + match[1]);
-  }
-  const bytes = await readFile(path, { signal });
-  if (bytes.length !== info.size || bytes.length > maxPhotoBytes) throw new Error("Staged photo changed while reading");
-  return bytes;
-}
-
 async function encode(python, url, signal) {
   const encodeBytes = async bytes => {
     const encoding = exec(process.execPath, [encoder], { encoding: "buffer", timeout: 14_000, signal, maxBuffer: 512_000 });
@@ -58,8 +37,6 @@ async function encode(python, url, signal) {
     encoding.child.stdin.end(bytes);
     return (await encoding).stdout;
   };
-  const bundled = await readBundledPhoto(url, signal);
-  if (bundled) return encodeBytes(bundled);
   try {
     const result = await exec(python, [downloader, url], { encoding: "buffer", timeout: 14_000, signal, maxBuffer: maxPhotoBytes });
     return encodeBytes(result.stdout);
