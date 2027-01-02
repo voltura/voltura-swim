@@ -323,8 +323,17 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       reviewId+=":"+review.website;
     }
     if (section.id === "fi-niemenkylan-maauimala") {
-      assert.ok(["https://api.lipas.fi/v1/sports-places/98178", "https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/niemenkylan-maauimala/"].includes(review.website));
-      reviewId += ":" + review.website;
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      const oldAddress="Uimalantie 18, 66320 Niemenkylä",currentAddress="Uimalantie 14, 66300 Jurva";
+      const registry="https://api.lipas.fi/v1/sports-places/98178",municipal="https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/niemenkylan-maauimala/";
+      assert.equal(modes.length,3);
+      assert.deepEqual(new Set(modes.map(r=>r.address+"|"+r.website)),new Set([oldAddress+"|"+registry,currentAddress+"|"+registry,currentAddress+"|"+municipal]));
+      const receipts=modes.filter(r=>r.address===currentAddress).map(r=>r.entries.find(e=>e.scoped158Source));
+      assert.ok(receipts.every(e=>e.checkedAt==="2027-01-02T13:17:10.514Z"));
+      assert.deepEqual(receipts.map(e=>e.amenities),[{divingTower:false},{divingTower:false}]);
+      assert.ok(modes.find(r=>r.address===oldAddress).entries.some(e=>e.amenities?.classes===true));
+      assert.ok(modes.every(r=>r.entries.some(e=>e.amenities?.hotTub===false)));
+      reviewId += review.address===oldAddress?":historical-address":review.website===registry?":current-registry":":current-municipal";
     } else if (section.id === "fi-narvijoen-maauimala") {
       assert.ok(["https://api.lipas.fi/v1/sports-places/98169", "https://www.narvijoki.com/vapaa-ajanalue/"].includes(review.website));
       reviewId += ":" + review.website;
@@ -991,8 +1000,21 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       reviewId==="fi-ouluntullin-avantosaunat:old-address"?"2027-01-02T02:30:05.445Z":
       reviewId==="fi-keitelen-avantouintipaikka:old-address"?"2027-01-02T03:08:26.053Z":
       reviewId==="fi-alavuden-uimahalli:historical-address"?"2027-01-02T12:53:05.905Z":
+      reviewId==="fi-niemenkylan-maauimala:historical-address"?"2027-01-02T13:17:10.513Z":
       ["fi-kotkan-uimala-katariina","fi-katariinan-maauimala"].includes(reviewId)?"2027-01-01T16:48:07.770Z":"2027-01-02T18:00:00Z");
     assert.deepEqual(catalogue, applied, section.id);
+    if(reviewId==="fi-niemenkylan-maauimala:historical-address"){
+      const successor=finnishVisitorReviews.find(r=>r.section===section.id&&r.address.startsWith("Uimalantie 14")).entries.find(e=>e.scoped158Source);
+      assert.equal(section.address,"Uimalantie 14, 66300 Jurva");
+      assert.deepEqual(section.amenities.divingTower,{available:null});
+      const expected=structuredClone(applied),dest=expected.facilities[0].sections.find(s=>s.id===section.id);
+      applyDecemberReview(catalogue,fi,"2027-01-02T18:00:00Z");
+      const actual=section.amenities.divingTower;
+      assert.equal(actual.available,false);
+      assert.deepEqual(actual.source,{url:successor.url,checkedAt:successor.checkedAt});
+      dest.amenities.divingTower=structuredClone(actual);
+      assert.deepEqual(catalogue,expected,section.id);
+    }
     if(reviewId==="fi-alavuden-uimahalli:historical-address"){
       const successor=finnishVisitorReviews.find(r=>r.section===section.id&&r.address.startsWith("Kirkkotie")).entries.find(e=>e.scoped158Source);
       assert.equal(section.address,"Kirkkotie 12 B, 63300 Alavus");
