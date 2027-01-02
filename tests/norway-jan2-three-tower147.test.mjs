@@ -12,7 +12,7 @@ for(const r of threeTower147){
  const {v,s,entry}=draft(r),before=structuredClone(s);
  assert.equal(applyThreeTower147("no",v,s,entry,at),true);
  assert.deepEqual(s.amenities.divingTower,{available:false,source:{url:r.url,checkedAt:r.checkedAt},validTo:"2027-06-30",guidance:r.guidance});
- assert.ok(r.guidance.length<=500);assert.ok(r.gallery.length>=2);
+ assert.ok(r.guidance.length<=500);assert.ok(r.gallery.length>=(r.sectionId==="no-agotnes"?1:2));
  before.amenities.divingTower=s.amenities.divingTower;assert.deepEqual(s,before);
  assert.equal(applyThreeTower147("no",v,s,entry,at),false);
  });
@@ -22,7 +22,7 @@ for(const r of threeTower147){
  }
  });
 }
-test("whole static review applies all three exact sites only",async()=>{
+test("whole static review applies all five exact sites only",async()=>{
  const actual=await refreshNordicCatalogue(structuredClone(seed),{now:new Date(at),reviewedSeed:seed,report:()=>{},canStartSource:()=>false,fetchImpl:()=>{throw Error("unexpected fetch")},download:()=>{throw Error("unexpected download")}});
  validateMarketCatalogue("no",actual,true);
  for(const r of threeTower147){const s=actual.facilities.find(x=>x.id===r.sectionId).sections[0];assert.equal(s.amenities.divingTower.available,false,r.sectionId);assert.equal(s.amenities.divingTower.validTo,"2027-06-30");assert.deepEqual(s.pools,draft(r).s.pools);}

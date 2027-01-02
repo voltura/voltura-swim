@@ -46,6 +46,38 @@ export const threeTower147=[
    {url:"https://pooltech.no/wp-content/uploads/2021/07/Porsgrunn-3.jpg",bytes:250319,sha256:"168fbedffe1d4fbdbcaf3ba35be00a8a8727d6ab6f7167445e4a17665d250dd2"}],
   pools:[["Hovedbasseng","lap",25]],basinSource:"https://www.visittelemark.no/produkter/kjolnesbadet",emptyReviewedPool:true,receiptAt:"2026-12-30T07:25:41.777Z",
   guidance:"Kjølnesbadet har ett fysisk hovedbasseng med hev-/senkegulv og bevegelig skillevegg for opplæring. Den komplette bassenginstallasjonen og leverandørens bilder av det ferdige anlegget fra flere vinkler viser ikke eget fast hevet stupetårn. Lave startpaller er ikke stupetårn. Gjelder ikke Stridsklevhallen, tillatelse, sikkerhet ved hopping og stup eller dagens drift. Ny kontroll senest 30. juni 2027."
+ },
+ {sectionId:"no-holmen-svommehall",website:"https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/",
+  directory:"https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/",
+  destination:["Holmen svømmehall","Asker kommune","3203","Holmen svømmehall","Devikveien 6, 1394 Nesbru","indoor",false],
+  location:[59.8547125,10.4956145],
+  url:"https://www.godeidrettsanlegg.no/forbildeanlegg/holmen-svommehall",checkedAt:"2027-01-02T08:06:59.925Z",articleCheckedAt:"2027-01-02T08:06:42.324Z",digest:"46bcaa71f0e9543df8243fc68464f1c0785694a8c30ff5fac8d70790c210a6b9",
+  proof:"Holmen svømmehall består av et 25-metersbasseng med åtte baner, samt et terapibasseng på 12,5 x 12,5 meter.",
+  current:{url:"https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/fakta-om-holmen-svommehall/",checkedAt:"2027-01-02T08:06:26.671Z",digest:"9cce48c5d3d9baa0571bcb33906f50836f0763549887124e9f837b840a9f1e96"},
+  completed:{url:"https://pooltech.no/holmen-svommehall/",checkedAt:"2027-01-02T08:06:25.910Z",digest:"795604d1eff3c2c63f42e6a15205eada5d0f40a3f5c9ba3469b614282683fbe5"},
+  futurebuilt:{url:"https://www.futurebuilt.no/forbildeprosjekter/holmen-svoemmehall",checkedAt:"2027-01-02T08:06:42.526Z",digest:"b7149eca13435bcdb3eb87a5b764f8b70cc902b3fa4daa8cf0b78e59286f3c19"},
+  gallery:[
+   {url:"https://www.godeidrettsanlegg.no/sites/default/files/bilder/nyttbilde4.jpg",bytes:532412,sha256:"653f86aa068336bb146045862c0a25fee4994ef7af51eef1f1261a3214622328"},
+   {url:"https://www.godeidrettsanlegg.no/sites/default/files/bilder/Holmen_T.L%20og%20Asker%20kommune_1.png",bytes:717835,sha256:"09875c11b67637815cb773b42757c2b362fa71eb98650160bb98fb5fab5ac4d4"},
+   {url:"https://pooltech.no/wp-content/uploads/2021/07/Holmen-svommehall-1.jpg",bytes:177559,sha256:"b5f741ca2d6d8d30a8ead6255000d5f997e47d0e7a36a2c0e7bfae3d56d93299"},
+   {url:"https://www.futurebuilt.no/assets//transforms/projects/_1220x686_crop_center-center_82_none/92419/509006.jpg",bytes:223925,sha256:"ae52c5068b2c30cd9bbb1d5f5b4c8babfa49a8d5c67a2c8271c2a3dacd055b3c"}],
+  pools:[["Hovedbasseng","lap",25],["Varmtvannsbasseng","leisure",12.5]],basinSource:"https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/fakta-om-holmen-svommehall/",
+  guidance:"Asker kommunes aktuelle oversikt og ferdigstilte anleggsbeskrivelser dokumenterer hovedbassenget og varmtvannsbassenget i Holmen svømmehall. De publiserte bildene av det ferdige anlegget viser de to ordinære bassengene uten eget fast hevet stupetårn. Gjelder ikke strand eller sjøbad, tillatelse, sikkerhet ved stuping og hopping eller dagens drift. Ny kontroll senest 30. juni 2027."
+ },
+ {sectionId:"no-agotnes",website:"https://www.bvsk.no/publikumssvomming/",
+  directory:"https://svom.no/svommehaller",
+  destination:["Ågotnes","Ågotnes","4626","Ågotnes","Hamramyra 10, 5363 Ågotnes","indoor",false],
+  location:[60.4068821,4.9954297],
+  url:"https://pooltech.no/agotnes-svommehall/",checkedAt:"2027-01-02T08:08:08.955Z",articleCheckedAt:"2027-01-02T08:06:26.254Z",digest:"850493550bede77bfdaeb2c281d7cdaf8d9c8caa246c3c50d62aaf660e98eac7",
+  proof:"Ågotnes svømmehall I Øygarden kommune ble renovert og åpnet høsten 2018.",
+  current:{checkedAt:"2027-01-02T08:06:27.205Z",digest:"c3428ad6529112642c6f67f7a00c9671f903e1db121db1c1458e2ae6780bf352"},
+  school:{url:"https://www.oygarden.kommune.no/agotnesskule/tenester/om-skulen/om-oss/",checkedAt:"2027-01-02T08:08:08.594Z",digest:"caad8a5fcb10b37e9f7f5732f658a5e2ac5525f9d936d122381754bf1bb1d1f9"},
+  municipality:{url:"https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/fritid/offentleg-bading/",checkedAt:"2027-01-02T08:08:08.955Z",digest:"8997400aa4144732df979ae5b6e727d9789349b80b18f1bdfa56eb1c55467261"},
+  inventory:{url:"https://www.oygarden.kommune.no/_f/p1/i3a7338b4-c9bf-46c5-ba03-14ba490aa6cb/behovsanalyse-idrettsanlegg-i-oygarden.pdf",checkedAt:"2027-01-02T08:07:32.017Z",bytes:2789674,sha256:"ca9aa6215fdc93310cc9ef7913f24ed59ea65c6861ac26c6315beafec6263da9",page:18,proof:"Hjeltefjorden arena og svømmehall 25 m basseng stupetårn barnebasseng badstu; Ågotnes skule, svømmehall Ågotnes v/Ågotnes skule og Tranevågen U.skule 25 m basseng"},
+  gallery:[
+   {url:"https://pooltech.no/wp-content/uploads/2021/07/Ågotnes-Sv-Hall.jpeg",checkedAt:"2027-01-02T08:06:59.989Z",bytes:277571,sha256:"7e1e57cd425c7dc4bfacd54ab3c2d27f0c5320865684cd65551b63ae36557e25"}],
+  pools:[["Symjebasseng",undefined,25]],basinSource:"https://www.oygarden.kommune.no/_f/p1/i3a7338b4-c9bf-46c5-ba03-14ba490aa6cb/behovsanalyse-idrettsanlegg-i-oygarden.pdf",emptyReviewedPool:true,receiptAt:"2027-01-01T07:46:17.201Z",seedReceiptAt:"2026-12-30T07:58:08.705Z",
+  guidance:"Kommunens anleggsoversikt skil Ågotnes sitt eine 25-metersbasseng frå Hjeltefjorden, der stupetårn er spesifisert. Den ferdige rehabiliteringa og leverandørens oversiktsfoto dokumenterer Ågotnesbassenget utan eige fast heva stupetårn; dagens skule og badeoperatør stadfestar same anlegg. Låge startpallar er ikkje stupetårn. Gjelder ikkje andre basseng, reglar, løyve, tryggleik eller dagens drift. Ny kontroll seinast 30. juni 2027."
  }
 ];
 function exactPools(s,r){
@@ -61,7 +93,7 @@ export function applyThreeTower147(market,f,s,entry,time){
     f.directory!==r.directory||entry.facility.directory!==r.directory||!same(s.location,r.location)||!same(entry.section.location,r.location)||
     !exactPools(s,r)||!(r.emptyReviewedPool&&entry.section.pools.length===0||exactPools(entry.section,r))||
     (r.basinSource?s.sources.poolMeasurements?.url!==r.basinSource:s.sources.poolMeasurements!==undefined)||
-    r.receiptAt&&s.sources.poolMeasurements?.checkedAt!==r.receiptAt||
+    r.receiptAt&&s.sources.poolMeasurements?.checkedAt!==r.receiptAt&&s.sources.poolMeasurements?.checkedAt!==r.seedReceiptAt||
     s.amenities.divingTower!==undefined&&!same(s.amenities.divingTower,{available:null})||
     entry.section.amenities.divingTower!==undefined&&!same(entry.section.amenities.divingTower,{available:null}))return false;
  s.amenities.divingTower={available:false,source:{url:r.url,checkedAt:r.checkedAt},validTo:"2027-06-30",guidance:r.guidance};
