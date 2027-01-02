@@ -86,3 +86,13 @@ test("Munksund municipal image alias rejects alternate locations and preserves d
  await assert.rejects(read(d.url,get,fake("https://example.test/other.jpg")),/Changed exact Munksund image alias/);
  await assert.rejects(read(d.url,get,fake(exact)),/Changed current seating photo bytes/);
 });
+test("Exact Liljewall dual-canonical AVIF project keeps blank SEO only and decoded bytes pinned",()=>{
+ for(const id of ["hertso-badhus","burlovsbadet"]){
+  const d=dossiers.find(r=>r.sectionId===id),b=others(d);
+  const a=own(d).replace("<h1>"+d.title+"</h1>","<h1>"+d.destination[0]+"</h1>").replace("</head>",'<link rel="canonical" href=""></head>');
+  assert.ok(verify(d.url,a,b).includes(d.proof));
+  assert.throws(()=>verify(d.url,a.replace('href=""','href="https://example.test/other"'),b));
+  assert.throws(()=>verify(d.url,a.replace("<h1>"+d.destination[0]+"</h1>","<h1>Other venue</h1>"),b));
+  assert.throws(()=>bytes(d.url,new Uint8Array([0,0,0,28,102,116,121,112,97,118,105,102])),/Changed current seating photo bytes/);
+ }
+});

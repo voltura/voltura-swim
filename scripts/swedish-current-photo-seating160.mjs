@@ -6,6 +6,114 @@ import {fetchSourceResponse,readSourceResponse} from "./source-response.mjs";
 // Current venue-bound source images visually inspected in memory; only immutable source
 // digests are retained. The photographs establish ordinary seating, not separate spa lounges.
 export const currentPhotoSeatingDossiers160=[
+  // Hertsö completed seating independently specified in Boverket 2026 case-study PDF
+  // https://www.boverket.se/globalassets/publikationer/dokument/2026/att-planera-och-gestalta-lokaler-och-anlaggningar-for-idrott---exempelsamling#page=124
+  // Native bytes SHA dcf10a2fdf49143d0f18dc2fb2e561a25ca148022298677cd58520de7f20ab56, extracted p124 explicitly identifies Hertsö and approx. 25 cafe seats.
+  {
+    "facilityId": "hertso-badhus",
+    "sectionId": "hertso-badhus",
+    "destination": [
+      "Hertsö badhus",
+      "Luleå kommun",
+      "2580",
+      "Hertsö badhus",
+      "Hertsötorget 2",
+      "indoor",
+      false
+    ],
+    "website": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
+    "url": "https://www.liljewall.se/projekt/hertso-badhus/",
+    "title": "Hertsö badhus ‹ Liljewall – ett arkitektkontor i Göteborg, Stockholm & Malmö",
+    "canonical": "https://www.liljewall.se/projekt/hertso-badhus/",
+    "proof": "en mindre lekbassäng och ett café i den välkomnande entréhallen.",
+    "photo": "https://www.liljewall.se/wp-content/uploads/2024/03/PD_250313_7913-w_2-1024x704.avif",
+    "alt": "",
+    "bytes": 74367,
+    "digest": "4a9e11e610c93da8c139c57f4e0b39e48834f0843c1d9a0ac312d0f6a586a6f7",
+    "mime": "application/octet-stream",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
+        "Hertsö badhus - Luleå kommun",
+        "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
+        "Badhuset har en plaskbassäng för barn, en motionsbassäng, en multibassäng samt ett café."
+      ]
+    ],
+    "guidance": "Arkitektens färdigställda anläggningsfoto visar flera bord och stolar i entrékaféet. Boverkets exempelstudie 2026 dokumenterar cirka 25 sittplatser där och kommunen bekräftar aktuell servering. Uppgiften avser kaféets sittyta, inte bassängkanten eller separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:48:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "burlovsbadet",
+    "sectionId": "burlovsbadet",
+    "destination": [
+      "Burlövsbadet",
+      "Burlövs kommun",
+      "1231",
+      "Burlövsbadet",
+      "Badhusvägen 31",
+      "indoor",
+      false
+    ],
+    "website": "https://burlov.se/kulturfritid/burlovsbadet",
+    "url": "https://www.liljewall.se/projekt/burlovsbadet/",
+    "title": "Burlövsbadet ‹ Liljewall – ett arkitektkontor i Göteborg, Stockholm & Malmö",
+    "canonical": "https://www.liljewall.se/projekt/burlovsbadet/",
+    "proof": "Nu när allt är på plats kommer Burlövsbadet kunna ta emot 200 000 badgäster varje år.",
+    "photo": "https://www.liljewall.se/wp-content/uploads/2023/10/f1209c_7bf56d6e372147bf9912b11e3b768bd9mv2-1-768x1024.avif",
+    "alt": "",
+    "bytes": 71317,
+    "digest": "471ad8ce35b834061a37c65038d5afb60619932ee5abbbfdae9432ba0055e766",
+    "mime": "application/octet-stream",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://burlov.se/kulturfritid/burlovsbadet/badetsbistro.4.5261febd17e2ec582e87fc61.html",
+        "Badets bistro - Burlöv",
+        "https://burlov.se/kulturfritid/burlovsbadet/badetsbistro.4.5261febd17e2ec582e87fc61.html",
+        "Välkommen till badets bistro! Här kan du ta en paus från alla aktiviteter och fylla på med energi."
+      ]
+    ],
+    "guidance": "Arkitektens färdigställda bild visar bord och stolar i badets bistro. Kommunen bekräftar att badgäster kan ta en paus i den aktuella bistron. Uppgiften avser vanlig kafésittyta, inte separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:48:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "gammelstads-badhus",
+    "sectionId": "gammelstads-badhus",
+    "destination": [
+      "Gammelstads badhus",
+      "Luleå kommun",
+      "2580",
+      "Gammelstads badhus",
+      "Stadsötorget 2B",
+      "indoor",
+      false
+    ],
+    "website": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
+    "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
+    "title": "Gammelstads badhus - Luleå kommun",
+    "canonical": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
+    "proof": "I Gammelstads badhus finns flera bassänger och ett café.",
+    "photo": "https://www.lulea.se/images/18.70acc4a71932eb01fe8af4a/1732529491055/G-stad-web--2.jpg",
+    "alt": "",
+    "bytes": 660923,
+    "digest": "40a753cfd3c164b284159175acd42f24b1cb99ad2a94e510fe8b2cc304d514cb",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://visitlulea.se/destinationer/gammelstads-badhus/",
+        "Gammelstads Badhus",
+        "",
+        "Besöksadress Stadsötorget 2B"
+      ]
+    ],
+    "guidance": "Kommunens namngivna aktuella anläggningsbild visar flera röda bänkar vid stora bassängen. Visit Luleå bekräftar exakt anläggning. Uppgiften avser vanlig sittplats vid inomhusbadet, inte bubbelpoolens område som renoveras eller en separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:48:00Z",
+    "validTo": "2027-06-30"
+  },
   {
     "facilityId": "fagerstahallen",
     "sectionId": "fagerstahallen",
@@ -1610,6 +1718,22 @@ export const isCurrentPhotoSeating160=url=>currentPhotoSeatingDossiers160.some(d
 const invisible=($,n)=>n.closest("[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike").length||n.parents().addBack().toArray().some(x=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)/iu.test($(x).attr("style")??""));
 const absolute=(src,url)=>{try{return new URL(src,url).href}catch{return ""}};
 function article(html,url,title,canonical,proof){
+ // Two exact completed Liljewall project pages emit their self canonical and
+ // a second empty SEO canonical. Normalize only that observed extra element.
+ const projectNames=new Map([
+  ["https://www.liljewall.se/projekt/hertso-badhus/","Hertsö badhus"],
+  ["https://www.liljewall.se/projekt/burlovsbadet/","Burlövsbadet"]
+ ]);
+ if(projectNames.has(url)){
+  const $=load(html),links=$('head link[rel~="canonical" i]');
+  if(links.length===2){
+   if($("head > title").length!==1||$("head > title").text().trim()!==title||links.eq(0).attr("href")!==url||
+      links.eq(1).attr("href")!==""||$("main").length!==1||$("h1").length!==1||
+      $("h1").text().trim()!==projectNames.get(url)||$("base,meta[http-equiv=refresh i]").length)
+    throw Error("Unverified exact Liljewall project dual canonical");
+   links.eq(1).remove();html=$.html();
+  }
+ }
  const n=nordicPageFingerprint(html,url);
  if(n.title!==title||n.canonical!==canonical||!n.text.includes(proof))throw Error("Changed current seating venue identity or visible evidence");
  return n.text;
@@ -1630,7 +1754,9 @@ export function verifyCurrentPhotoSeating160(url,owner,others){
 export function verifiedCurrentPhotoBytes160(url,bytes){
  const d=currentPhotoSeatingDossiers160.find(x=>x.url===url);
  if(!d||!(bytes instanceof Uint8Array))throw Error("Unknown current seating photograph");
- const sig=d.mime==="image/jpeg"?bytes.subarray(0,3).join(",")==="255,216,255":d.mime==="image/png"?bytes.subarray(0,8).join(",")==="137,80,78,71,13,10,26,10":bytes.subarray(0,4).join(",")==="82,73,70,70"&&bytes.subarray(8,12).join(",")==="87,69,66,80";
+ const exactAvif=d.mime==="application/octet-stream"&&["hertso-badhus","burlovsbadet"].includes(d.sectionId)&&d.photo.endsWith(".avif");
+ const sig=exactAvif?Buffer.from(bytes.subarray(4,12)).toString("ascii")==="ftypavif":
+  d.mime==="image/jpeg"?bytes.subarray(0,3).join(",")==="255,216,255":d.mime==="image/png"?bytes.subarray(0,8).join(",")==="137,80,78,71,13,10,26,10":bytes.subarray(0,4).join(",")==="82,73,70,70"&&bytes.subarray(8,12).join(",")==="87,69,66,80";
  if(bytes.byteLength!==d.bytes||!sig||createHash("sha256").update(bytes).digest("hex")!==d.digest)throw Error("Changed current seating photo bytes");
  return d.digest;
 }
