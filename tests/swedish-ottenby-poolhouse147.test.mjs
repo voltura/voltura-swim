@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
 import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
 import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
-const id="ottenby-vandrarhem-pool",wanted=[["relaxArea",true],["sauna",false]],now="2027-01-02T12:00:00Z";
+const id="ottenby-vandrarhem-pool",wanted=[["sauna",false]],now="2027-01-02T12:00:00Z";
 for(const [key,expected] of wanted)test("Ottenby "+key+" exact ordinary poolhouse scope",async()=>{
  const r=swedishAmenityReviews.find(r=>r.sectionId===id&&r.key===key),[name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
  const s={id,name:sName,address,environment,reservationOnly,website:r.website,amenities:{gym:{available:false},hotTub:{available:false}},hours:[],pools:[{name:"Ordinarie bassäng"}],visit:{notes:[],links:[]},sources:{}},f={id,name,operator,municipalityCode,sections:[s]},before=structuredClone(f);
@@ -15,3 +15,4 @@ for(const [key,expected] of wanted)test("Ottenby "+key+" exact ordinary poolhous
  const independent={available:!expected,source:{url:"https://example.test/independent",checkedAt:now}};
  s.amenities[key]=independent;await a.refreshSweden([f],new Map(),assert.fail,safe,now,"2027-01-02");assert.deepEqual(s.amenities[key],independent);
 });
+ test("Ottenby owner poolhouse does not confirm day-bather access to dedicated relaxation",()=>{assert.equal(swedishAmenityReviews.some(x=>x.sectionId===id&&x.key==="relaxArea"),false);});

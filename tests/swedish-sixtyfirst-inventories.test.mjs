@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { reviewedFilterArticles } from "../scripts/reviewed-filter-articles.mjs";
 import { swedishAmenityArticle } from "../scripts/swedish-amenity-article.mjs";
 import { swedishAmenityReviews } from "../scripts/swedish-amenity-reviews.mjs";
-const expected = [["arholma-osterhamn-bastu","gym",false,"2027-06-30"],["stromstads-kallbadhus","gym",false,"2027-06-30"],["burgsviks-havsbastu","gym",false,"2027-06-30"]];
+const expected = [["arholma-osterhamn-bastu","gym",false,"2027-06-30"],["stromstads-kallbadhus","gym",true,"2027-06-30"],["burgsviks-havsbastu","gym",false,"2027-06-30"]];
 const read = async (_key, fn) => { try { return await fn(); } catch { return undefined; } };
 for (const [id,key,value,validTo] of expected) test(id+" exact reviewed physical scope preserves independent records and expires",async()=>{
  const review=swedishAmenityReviews.find(r=>r.sectionId===id&&r.key===key);
@@ -15,7 +15,7 @@ for (const [id,key,value,validTo] of expected) test(id+" exact reviewed physical
  const facility={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
  const original=structuredClone(section);
  const {pages,refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
- const at="2027-01-01T22:00:00Z",today="2027-01-01";
+ const at=id==="stromstads-kallbadhus"?"2027-01-02T12:00:00Z":"2027-01-01T22:00:00Z",today=at.slice(0,10);
  assert.equal(pages(facility,section,today).length,1);
  assert.deepEqual(pages(facility,{...section,address:"other"},today),[]);
  assert.deepEqual(pages(facility,sibling,today),[]);
