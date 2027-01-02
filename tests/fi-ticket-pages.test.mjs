@@ -18,7 +18,22 @@ test("initial publication uses each Finnish or Åland ticket's original timestam
   for (const item of finnishTicketReviews) {
     const { catalogue, section } = site(item);
     const at = delta => new Date(Date.parse(item.checkedAt) + delta).toISOString();
-    assert.equal(applyReviewedFinnishTickets(catalogue, at(-1)), false);
+    const predecessor = finnishTicketReviews.find(previous =>
+      previous !== item && previous.section === item.section && previous.retiredAt === item.checkedAt);
+    if (predecessor) {
+      // A replacement may be reviewed moments before the previous proof's
+      // 24-hour visibility expires. Prior evidence is valid until its exact
+      // retirement and the replacement cannot be published before its review.
+      const prior = site(item);
+      const oldProof = predecessor.currentProof ?? predecessor;
+      assert.ok(Date.parse(oldProof.checkedAt) < Date.parse(item.checkedAt));
+      assert.equal(applyReviewedFinnishTickets(prior.catalogue, at(-1)), true, item.section);
+      assert.ok(prior.section.admission.every(offer => offer.checkedAt === oldProof.checkedAt));
+      assert.ok(prior.section.admission.every(offer => admissionVisible(offer, new Date(at(-1)))));
+      assert.equal(finnishTicketPages(catalogue.market, prior.facility, item.checkedAt, true).some(page => page.item === predecessor), false);
+    } else {
+      assert.equal(applyReviewedFinnishTickets(catalogue, at(-1)), false);
+    }
     assert.equal(applyReviewedFinnishTickets(catalogue, at(86_400_001)), false);
     assert.equal(applyReviewedFinnishTickets(catalogue, at(1800000)), true, item.section);
     const fresh = structuredClone(section);
