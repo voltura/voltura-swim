@@ -23688,5 +23688,21 @@
       "caption": "Vanadisbadets utomhusbassänger sedda ovanifrån",
       "cover": true
     }
+  ],
+  "fi-lempoisten-uimala-ja-avanto-lempaala": [
+    {
+      "url": "https://www.lempaala.fi/wp-content/uploads/2026/07/lempoistenuimala-681x451.jpg",
+      "source": "https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/tilat-ja-alueet/vuokrattavat-tilat/saunat/lempoisten-uimala/",
+      "publisher": "Lempäälän kunta",
+      "caption": "Lempoisten uimala edestä kuvattuna, kunnan heinäkuussa 2026 julkaisema kuva.",
+      "cover": true
+    },
+    {
+      "url": "https://www.lempaala.fi/wp-content/uploads/2026/07/kuva-17-681x511.png",
+      "source": "https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/tilat-ja-alueet/vuokrattavat-tilat/saunat/lempoisten-uimala/",
+      "publisher": "Lempäälän kunta",
+      "caption": "Lempoisten uimalan sauna, kunnan heinäkuussa 2026 julkaisema kuva.",
+      "cover": false
+    }
   ]
 }
