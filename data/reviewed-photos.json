@@ -1,4 +1,20 @@
 {
+  "fi-kiperin-talviuintipaikka-eura": [
+    {
+      "url": "https://www.visitpyhajarviseutu.fi/wp-content/uploads/kiperi-1-600x300.jpg",
+      "source": "https://www.visitpyhajarviseutu.fi/uimarannat-ja-saunat/",
+      "publisher": "Visit Pyhäjärviseutu",
+      "caption": "Kiperin uimaranta Pyhäjärven rannalla kesäaikaan; sama virkistysalue palvelee talviuimareita."
+    }
+  ],
+  "fi-turarannan-rantasauna-eura": [
+    {
+      "url": "https://www.visitpyhajarviseutu.fi/wp-content/uploads/turaranta-600x300.jpg",
+      "source": "https://www.visitpyhajarviseutu.fi/uimarannat-ja-saunat/",
+      "publisher": "Visit Pyhäjärviseutu",
+      "caption": "Turarannan uimapaikka Turajärven rannalla, samassa sauna- ja ranta-alueessa."
+    }
+  ],
   "no-brattvag-svommehall": [
     {
       "url": "https://www.haram.kommune.no/handlers/bv.ashx/i85f0332a-27f6-4c8c-abab-20389d79f3fa/w1200/q2602/kca80cb3c4051/basseng-brattvag-svommehall-til-nett.jpeg",

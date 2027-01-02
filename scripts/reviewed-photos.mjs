@@ -87,6 +87,10 @@ function stripBrammingCover(facility, section, photos) {
 // fi-kuusijarven-talviuimapaikka 1200x630 SHA256 a4ebf90ab7d05feaf02ed71bf9c60fd7824acc3e35e02c5729a58ecc036eccb1
 // Höyry operator homepage 800x600 SHA256 e16f7c1d203433967476a863d7751bf92294ec6fbcB301d780619398bd73b4eb; same exact sauna photo on Visit Uusikaupunki.
 const exactPoolPhotoDestinations = {
+  // Exact named destination cards, native reviewed January 2. Seasonal
+  // outdoor photographs describe the real site, not live conditions.
+  "fi-kiperin-talviuintipaikka-eura":["Kiperin talviuintipaikka","Euran Pallo ry","050","Kiperin talviuintipaikka","Kiperintie 83, Eura","mixed",false,"https://www.eura.fi/kulttuuri-ja-vapaa-aika/luonto-ja-ulkoilu/rantasaunat-ja-uimarannat/"],
+  "fi-turarannan-rantasauna-eura":["Turarannan rantasauna","Länsi-Euran Palloilijat ry","050","Turarannan rantasauna","Etelärannantie 239, Turajärvi","mixed",false,"https://www.eura.fi/kulttuuri-ja-vapaa-aika/luonto-ja-ulkoilu/rantasaunat-ja-uimarannat/"],
   // Haram kommune's Dec 11 renovation article shows this exact pool.
   // Native January 2 JPEG 1200×734 sha256 0762313fceb80b8a2b36c8591f1f436cafa271591f303aead8c878c3a945fc75.
   "no-brattvag-svommehall": ["Brattvåg svømmehall","Brattvåg Svømmeklubb","1508","Brattvåg svømmehall","Dalevegen, 6270 Brattvåg","indoor",false,"https://bra-svom.com/"],
