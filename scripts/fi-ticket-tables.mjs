@@ -7003,3 +7003,30 @@ for(const revision of loylykontti156){
     offers:predecessor.updated,updated:predecessor.updated.map(row=>({...row,prices:revision.prices}))
   });
 }
+
+// Current Mikkelipuisto tariff 2027-01-02T12:02:58.053Z byte SHA256
+// caefb0b5aa60fd8db25fbcc480c93f0f80f112e012361ea9cede05f0d1254d02.
+// The named S Group operator's detailed private booking page separately
+// confirms the EUR500 is minimum total spend, not per person:
+// https://www.raflaamo.fi/fi/ravintola/mikkeli/saunaravintola-kaihu/sivu/varaa-yksityistilaisuus
+// 12:02:59.245Z byte SHA256 3ce741fedc4a6e769bb4b17b4781efc2e66be6f1a51f52b00c1aff3a4650b0fc.
+// No transfer of the secondary tourism directory's inconsistent old child
+// cutoff or reduced rates; leave future dated morning events separate.
+const kaihu156Prior=finnishTicketTables.find(item=>item.section==="fi-saunaravintola-kaihu-mikkeli");
+const kaihu156At="2027-01-02T12:02:58.053Z";
+kaihu156Prior.retiredAt=kaihu156At;
+finnishTicketTables.push({...kaihu156Prior,retiredAt:undefined,checkedAt:kaihu156At,
+  evidence:[...kaihu156Prior.evidence,
+    "Myynnissä sarjalippuja: 3 krt 40 €, 5 krt 60 € ja 10 krt 110 €",
+    "Kausikortti: 3kk henkilökohtainen sarjakortti 199€",
+    "Vuokralle: Pyyhe 5 € Kylpytakki ja tossut 7 €/setti Omaksi: Uimahousut 15 € Tossut 3 €",
+    "Maksimikapasiteetti on 30 henkilöä ja tarjolla on tällä hetkellä kolme erilaista saunamenua. Hinnat alkaen 500€ / 2h."],
+  offers:kaihu156Prior.updated,updated:[
+    kaihu156Prior.updated[0],
+    {title:"Saunavarusteet",scope:"Erikseen vuokrattavat ja ostettavat varusteet",prices:["Kylpytakki ja tossut vuokralle 7 € / setti","Uimahousut omaksi 15 €","Tossut omaksi 3 €"],terms:[]},
+    {title:"KAIHU yksityiseen käyttöön",scope:"Erillinen ryhmävaraus, ei yleisövuoron henkilöhinta",prices:["Takuumyynti 500 € / 2 h"],terms:[
+      "Alakerran tilat terassialueineen; suositeltu enintään 30 hengen ryhmälle. Lisäaika erikseen.",
+      "Kaihun ravintolaostot ja lisäpalvelut kerryttävät takuumyyntisummaa, erotus veloitetaan tarvittaessa tilavuokrana. Tarkista tarjous myyntipalvelusta.",
+      "Tarkemmat yksityisvarauksen ehdot: https://www.raflaamo.fi/fi/ravintola/mikkeli/saunaravintola-kaihu/sivu/varaa-yksityistilaisuus"
+    ]}
+  ]});
