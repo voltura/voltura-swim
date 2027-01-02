@@ -1,3 +1,4 @@
+import {isClarionArlandaRule158,collectClarionArlanda158} from "./swedish-clarion-arlanda-admission158.mjs";
 import {bookvisitVenue158,collectBookvisit158,cachedBookvisit158,retainedBookvisit158} from "./swedish-bookvisit-calendar158.mjs";
 import {spaTransportVenue158,retainedSpaTransport158,currentSpaAuthority158} from "./swedish-spa-transport158.mjs";
 import {isClarionGrandRule158,collectClarionGrand158} from "./swedish-clarion-grand-admission158.mjs";
@@ -411,6 +412,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today, bookVisitPac
     if(active)values=await collectLandbadetStanding(rule,fetchOfficial,today);
   } else if (rule.format === "bookvisitCalendar158") {
     if(active)values=await collectBookvisit158(rule,fetchOfficial,today,bookVisitPace);
+  } else if (rule.format === "clarionArlandaGuest158") {
+    if(active)values=await collectClarionArlanda158(rule,fetchOfficial,today);
   } else if (rule.format === "clarionGrandGuest158") {
     if(active)values=await collectClarionGrand158(rule,fetchOfficial,today);
   } else if (rule.format === "riksgransenPartial157") {
@@ -682,6 +685,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
     }
     const checked = await Promise.all(sources.map(async rule => {
       if(rule.format==="bookvisitCalendar158"&&(today<rule.validFrom||today>rule.validTo||!bookvisitVenue158(facility.id,section.id,rule)))return undefined;
+      if(rule.format==="clarionArlandaGuest158"&&(today<rule.validFrom||today>rule.validTo||!isClarionArlandaRule158(facility.id,section.id,rule)))return undefined;
       if(rule.format==="clarionGrandGuest158"&&(today<rule.validFrom||today>rule.validTo||!isClarionGrandRule158(facility.id,section.id,rule)))return undefined;
       if(rule.format==="riksgransenPartial157"&&(today<rule.validFrom||today>rule.validTo||!isRiksgransenRule157(facility.id,section.id,rule)))return undefined;
       if(rule.format==="nattaroBooking157"&&(today<rule.validFrom||today>rule.validTo||!isNattaroRule157(facility.id,section.id,rule)))return undefined;
@@ -833,6 +837,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         }
       }
       if(rule.format==="bookvisitCalendar158")return undefined;
+      if(rule.format==="clarionArlandaGuest158")return undefined;
       if(rule.format==="clarionGrandGuest158")return undefined;
       if(rule.format==="riksgransenPartial157")return undefined;
       if(rule.format==="nattaroBooking157")return undefined;

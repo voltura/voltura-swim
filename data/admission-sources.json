@@ -2501,6 +2501,17 @@
   "clarion-arlanda-takpool": [
     {
       "url": "https://www.strawberry.se/spa/sverige/stockholm/relax-clarion-hotel-arlanda-airport/",
+      "title": "Takpool och relax – ingår för hotellgäster",
+      "format": "clarionArlandaGuest158",
+      "heading": "Tillgång för boende på Clarion Hotel Arlanda Airport Terminal",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 2,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
+    },
+    {
+      "url": "https://www.strawberry.se/spa/sverige/stockholm/relax-clarion-hotel-arlanda-airport/",
       "title": "Dagskort och aktuellt pris hos hotellet"
     }
   ],
