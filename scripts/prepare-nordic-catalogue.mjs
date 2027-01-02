@@ -1,3 +1,4 @@
+import {applyFarris161Receipt} from "./norwegian-farris-tariff161.mjs";
 import {applyVestkant160Receipt} from "./norwegian-vestkant160.mjs";
 import {applyOutdoor160Receipt} from "./norwegian-outdoor160.mjs";
 import {applySagene160Receipt} from "./norwegian-sagene160.mjs";
@@ -1541,6 +1542,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       ? "append-only" : "skip";
   })) candidate.generatedAt = checkedAt;
   if (applyDecemberReview(candidate, reviewedSeed, checkedAt)) candidate.generatedAt = checkedAt;
+  if(reviewedSeed&&applyFarris161Receipt(candidate,reviewedSeed,checkedAt))candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyDaySpa157Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyBookvisit158Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyKleppTickets158Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;

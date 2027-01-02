@@ -1,3 +1,4 @@
+import {farris161,matchFarrisVenue161,matchFarrisOffer161} from "./norwegian-farris-tariff161.mjs";
 import {suldalBookingUrl,suldalTariffRoute,readSuldalBooking,applySuldalBookingTariff} from "./norwegian-suldal-booking-ticket.mjs";
 import { isNorefjellBathPair } from "./norwegian-norefjell-boseter.mjs";
 import { createHash } from "node:crypto";
@@ -579,7 +580,10 @@ export function norwegianTariffRoute(facility, now, plan) {
       (newLuster && section.reservationOnly)) return;
   const newBardu = facility.id === bardu.id && now.getTime() >= bardu.reviewed;
   const newDrammen = facility.id === drammenCurrent.id && now.getTime() >= drammenCurrent.reviewed;
-  if (newDrammen) {
+  const newFarris=facility.id===farris161.id&&now.getTime()>=Date.parse(farris161.checkedAt);
+  if(newFarris){
+    if(!matchFarrisVenue161(facility,section)||Date.parse(section.admission[0].checkedAt)>now.getTime())return;
+  } else if (newDrammen) {
     if (!matchesNordicReviewPin(facility, section, drammenCurrent.destination) ||
         ![drammenCurrent.previous, drammenCurrent.offer].some(offer => matchesDrammenOffer(section, offer)) ||
         Date.parse(section.admission[0].checkedAt) > now.getTime()) return;
@@ -599,7 +603,7 @@ export function norwegianTariffRoute(facility, now, plan) {
     }
     return;
   }
-  if (newDrammen && matchesDrammenOffer(section, drammenCurrent.previous) ||
+  if (newFarris&&matchFarrisOffer161(section,farris161.previous)||newDrammen && matchesDrammenOffer(section, drammenCurrent.previous) ||
       now.getTime() - Date.parse(offer.checkedAt) >= halfDay) return urls;
 }
 
@@ -607,7 +611,11 @@ export function norwegianTariffRoute(facility, now, plan) {
 // matched. The ordinary route advances just the verification timestamp.
 export function applyVerifiedNorwegianTariff(section, urls, checkedAt, verified) {
   if(urls[0]===suldalBookingUrl)return applySuldalBookingTariff(section,urls,checkedAt,verified);
-  if (section.id === drammenCurrent.id && Date.parse(checkedAt) >= drammenCurrent.reviewed) {
+  if(section.id===farris161.id&&Date.parse(checkedAt)>=Date.parse(farris161.checkedAt)){
+    if(!verified||!isDeepStrictEqual(urls,[farris161.url])||![farris161.previous,farris161.offer].some(o=>matchFarrisOffer161(section,o))||Date.parse(section.admission[0].checkedAt)>Date.parse(checkedAt))return;
+    if(matchFarrisOffer161(section,farris161.offer)&&Date.parse(checkedAt)-Date.parse(section.admission[0].checkedAt)<halfDay)return;
+    section.admission=[{url:farris161.url,checkedAt,...structuredClone(farris161.offer)}];
+  } else if (section.id === drammenCurrent.id && Date.parse(checkedAt) >= drammenCurrent.reviewed) {
     if (!isDeepStrictEqual(urls, [drammenCurrent.url]) ||
         ![drammenCurrent.previous, drammenCurrent.offer].some(offer => matchesDrammenOffer(section, offer)) ||
         Date.parse(section.admission[0].checkedAt) > Date.parse(checkedAt)) return;
@@ -658,7 +666,7 @@ export async function verifyNorwegianTariff(urls, page, fetchImpl, canStartSourc
     if (!canStartSource()) return false;
     const poster = posters[url];
     const expected = url === drammenCurrent.url && Date.parse(checkedAt) >= drammenCurrent.reviewed
-      ? drammenCurrent.digest : pages[url];
+      ? drammenCurrent.digest : url===farris161.url&&Date.parse(checkedAt)>=Date.parse(farris161.checkedAt)?farris161.digest:pages[url];
     if (visiblePage(await page(url), url, poster) !== expected)
       throw Error("Tariff or conditions changed: " + url);
     if (poster) {
