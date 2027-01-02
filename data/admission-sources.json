@@ -2758,6 +2758,36 @@
     {
       "url": "https://overtornea.se/oppettider/#ae88e3baac4d40c5f",
       "title": "Priser och badentré"
+    },
+    {
+      "url": "https://overtornea.se/wp-admin/admin-ajax.php?juwpfisadmin=false&action=wpfd&task=file.download&wpfd_category_id=296&wpfd_file_id=20668#page=19",
+      "title": "Kommunens beslutade dagentré (stående taxa)",
+      "heading": "Ekobadet, engångsentré under öppen säsong",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "ekobadet-overtornea",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-05-31",
+      "requiredPriceRows": 4
+    },
+    {
+      "url": "https://overtornea.se/wp-admin/admin-ajax.php?juwpfisadmin=false&action=wpfd&task=file.download&wpfd_category_id=296&wpfd_file_id=20668#page=19",
+      "title": "Kommunens beslutade säsongskort (stående taxa)",
+      "heading": "Ekobadet, säsongskort",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "ekobadet-overtornea",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-05-31",
+      "requiredPriceRows": 5
+    },
+    {
+      "url": "https://overtornea.se/wp-admin/admin-ajax.php?juwpfisadmin=false&action=wpfd&task=file.download&wpfd_category_id=296&wpfd_file_id=20668#page=19",
+      "title": "Kommunens beslutade privata hyra (stående taxa)",
+      "heading": "Ekobadet, separat privat uthyrning",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "ekobadet-overtornea",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-05-31",
+      "requiredPriceRows": 1
     }
   ],
   "eksjo-simhall": [
@@ -4750,6 +4780,16 @@
     {
       "url": "https://overtornea.se/oppettider/#67f7edb8d0ae17b4f",
       "title": "Privat bokning av Hedenäsets simhall"
+    },
+    {
+      "url": "https://overtornea.se/wp-admin/admin-ajax.php?juwpfisadmin=false&action=wpfd&task=file.download&wpfd_category_id=296&wpfd_file_id=22640#page=9",
+      "title": "Kommunens beslutade hallhyra (stående taxa)",
+      "heading": "Hedenäsets simhall, privat bokning av hela simhallen",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "hedenaset-simhall",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-05-31",
+      "requiredPriceRows": 3
     }
   ],
   "helsingborg-simhallsbadet": [

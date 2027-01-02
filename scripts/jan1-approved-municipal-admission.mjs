@@ -285,7 +285,103 @@ const moga2027Products=[
   }
 ];
 
+// Signed standing municipal rates independently corroborated by the current official venue page. No assumption of the next seasonal opening.
+const overtorneaEcoProducts=[
+  {
+    "url": "https://overtornea.se/wp-admin/admin-ajax.php?juwpfisadmin=false&action=wpfd&task=file.download&wpfd_category_id=296&wpfd_file_id=20668#page=19",
+    "title": "Kommunens beslutade dagentré (stående taxa)",
+    "scope": "Ekobadet, engångsentré under öppen säsong",
+    "validTo": "2027-05-31",
+    "overtorneaProof": "ekobadet-overtornea",
+    "docs": [
+      [
+        "https://overtornea.se/wp-admin/admin-ajax.php?juwpfisadmin=false&action=wpfd&task=file.download&wpfd_category_id=296&wpfd_file_id=20668",
+        "19accc212e36fcb2dedb0ee4119765886616e6a445611034f672d20cb1248a2d"
+      ]
+    ],
+    "prices": [
+      "Barn 3–18 år – 50 kr",
+      "Pensionär – 50 kr",
+      "Vuxen – 90 kr",
+      "Familj – 250 kr"
+    ],
+    "terms": [
+      "Kommunens beslutade taxa 2025-05-05 (§37), förtydligad 2025-06-23 (§74), har inget angivet slutdatum. Den senaste publicerade besökssidan återger samma avgifter men badet är stängt för säsongen. Kontrollera pris och öppning inför sommaren 2027.",
+      "Ingen begränsning av antalet barn i familjepriset enligt beslutet."
+    ]
+  },
+  {
+    "url": "https://overtornea.se/wp-admin/admin-ajax.php?juwpfisadmin=false&action=wpfd&task=file.download&wpfd_category_id=296&wpfd_file_id=20668#page=19",
+    "title": "Kommunens beslutade säsongskort (stående taxa)",
+    "scope": "Ekobadet, säsongskort",
+    "validTo": "2027-05-31",
+    "overtorneaProof": "ekobadet-overtornea",
+    "docs": [
+      [
+        "https://overtornea.se/wp-admin/admin-ajax.php?juwpfisadmin=false&action=wpfd&task=file.download&wpfd_category_id=296&wpfd_file_id=20668",
+        "19accc212e36fcb2dedb0ee4119765886616e6a445611034f672d20cb1248a2d"
+      ]
+    ],
+    "prices": [
+      "Barn 3–18 år – 550 kr",
+      "Pensionär – 550 kr",
+      "Vuxen – 800 kr",
+      "Familj – 2 200 kr",
+      "Familj folkbokförd i Övertorneå kommun – 1 000 kr"
+    ],
+    "terms": [
+      "Kommunens beslutade taxa 2025-05-05 (§37), förtydligad 2025-06-23 (§74), har inget angivet slutdatum. Den senaste publicerade besökssidan återger samma avgifter men badet är stängt för säsongen. Kontrollera pris och öppning inför sommaren 2027.",
+      "Ingen begränsning av antalet barn i familjepriset. Kommunkortet gäller endast boende i Övertorneå kommun, inte boende i Ylitornio kommun."
+    ]
+  },
+  {
+    "url": "https://overtornea.se/wp-admin/admin-ajax.php?juwpfisadmin=false&action=wpfd&task=file.download&wpfd_category_id=296&wpfd_file_id=20668#page=19",
+    "title": "Kommunens beslutade privata hyra (stående taxa)",
+    "scope": "Ekobadet, separat privat uthyrning",
+    "validTo": "2027-05-31",
+    "overtorneaProof": "ekobadet-overtornea",
+    "docs": [
+      [
+        "https://overtornea.se/wp-admin/admin-ajax.php?juwpfisadmin=false&action=wpfd&task=file.download&wpfd_category_id=296&wpfd_file_id=20668",
+        "19accc212e36fcb2dedb0ee4119765886616e6a445611034f672d20cb1248a2d"
+      ]
+    ],
+    "prices": [
+      "Privat hyra av hela Ekobadet – 1 000 kr/timme"
+    ],
+    "terms": [
+      "Kommunens beslutade taxa 2025-05-05 (§37), förtydligad 2025-06-23 (§74), har inget angivet slutdatum. Den senaste publicerade besökssidan återger samma avgifter men badet är stängt för säsongen. Kontrollera pris och öppning inför sommaren 2027.",
+      "Förfrågan krävs; vid ostädad anläggning debiteras faktisk städkostnad. Ingen tillgänglig tid bekräftad."
+    ]
+  }
+];
+const overtorneaHedenProducts=[
+  {
+    "url": "https://overtornea.se/wp-admin/admin-ajax.php?juwpfisadmin=false&action=wpfd&task=file.download&wpfd_category_id=296&wpfd_file_id=22640#page=9",
+    "title": "Kommunens beslutade hallhyra (stående taxa)",
+    "scope": "Hedenäsets simhall, privat bokning av hela simhallen",
+    "validTo": "2027-05-31",
+    "overtorneaProof": "hedenaset-simhall",
+    "docs": [
+      [
+        "https://overtornea.se/wp-admin/admin-ajax.php?juwpfisadmin=false&action=wpfd&task=file.download&wpfd_category_id=296&wpfd_file_id=22640",
+        "4b9ba0037e998f17ae43afd2dffd5804ab91c6d8e1096c57e6e25b198190bd6d"
+      ]
+    ],
+    "prices": [
+      "Säsongsbokning – 250 kr/timme",
+      "Enstaka hyrestillfälle – 500 kr/timme",
+      "Ideell förening i Övertorneå kommun – 0 kr/timme"
+    ],
+    "terms": [
+      "Kommunens stående taxa 2025-11-03 (§81) gäller från 1 januari 2026 utan angivet slutdatum. Aktuell besökssida anger att Hedenäsets simhall kan bokas privat september–maj. Kontrollera aktuellt pris och bekräfta bokning; ingen individuell badentré eller ledig tid är bekräftad.",
+      "Vid ostädad lokal debiteras faktisk städkostnad. Större arrangemang kräver separat avtal."
+    ]
+  }
+];
 const owned = new Map([
+  ["ekobadet-overtornea",overtorneaEcoProducts],
+  ["hedenaset-simhall",overtorneaHedenProducts],
   ["moga-fritid-simhall",moga2027Products],
   ["arvika-simhall",arvika2027Products],
   ["dalbybadet",lundOutdoorProducts],["genarpsbadet",lundOutdoorProducts],["kallbybadet",lundOutdoorProducts],
@@ -422,6 +518,15 @@ export function cachedJan1ApprovedMunicipalAdmission(id, rule, previous, stamp, 
 export async function collectJan1ApprovedMunicipalAdmission(rule, fetchOfficial, today, fingerprint = digest, article = nordicPageFingerprint) {
   const product = exact(rule);
   if (!period(today, product)) return { prices: [], terms: [] };
+  if (product.overtorneaProof) {
+    const portal="https://overtornea.se/oppettider/";
+    const page=article(await fetchOfficial(portal),portal);
+    const proof=product.overtorneaProof==="ekobadet-overtornea"
+      ? "Ekobadet OBS! STÄNGT FÖR SÄSONGEN!"
+      : "Hedenäset simhall är tillgänglig för privata bokningar september-maj.";
+    if(page.title!=="Öppettider - Övertorneå kommun" || page.digest!=="0325554a0e6350b9cb4b2ae647666b9ff5d612e7659ac21f6cd78fa1c19762cb" || !page.text.includes(proof))
+      throw Error("Övertorneå current exact seasonal or private scope changed");
+  }
   if (product.mogaClosure) {
     const page=article(await fetchOfficial(product.mogaClosure),product.mogaClosure);
     if(page.canonical!==product.mogaClosure || page.title!=="Friskvårdsanläggning Moga Fritid - Svenljunga.se" ||
