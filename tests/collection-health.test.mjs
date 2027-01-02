@@ -38,8 +38,9 @@ test("collector plans use actual Finnish filter routing without downloads or see
   const planned = registry.filter(row => row.sources.some(r => r.adapter === "finnishPoolFilters"));
   // BASE now has an exact legacy booking migration, so planning can
   // include its independently scoped filter source. The other three
-  // historical identities must remain unwired.
-  assert.equal(planned.length, 391);
+  // historical identities must remain unwired. Panorama is a distinct
+  // sauna: the former Savotta alias no longer admits that source.
+  assert.equal(planned.length, 390);
   const laine = planned.find(row => row.section === "fi-lainesauna");
   assert.deepEqual(laine.sources.filter(r => r.adapter === "finnishPoolFilters"), [{
     field:"filters", adapter:"finnishPoolFilters", url:"https://www.lainesauna.fi/yleinen-sauna/",
@@ -51,7 +52,7 @@ test("collector plans use actual Finnish filter routing without downloads or see
     keys:["sauna","cafe","relaxArea","babysim"],
   }]);
   for (const id of ["fi-kesan-sauna-oulu", "fi-lauteet-hameenlinna",
-    "fi-solvallan-rantasaunat"]) {
+    "fi-solvallan-rantasaunat", "fi-panoraamasauna-kolari"]) {
     assert.ok(!planned.some(row => row.section === id), id);
   }
   assert.deepEqual(c, before);
