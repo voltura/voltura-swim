@@ -289,7 +289,46 @@ export async function readRorholmsRelax(url,fetchOfficial,fetchImpl=fetch){
  if(bytes.byteLength!==304780||digest!==rorholmsRelaxDigest)throw Error("Rörholmsbadet photograph changed");
  return {digest,text};
 }
-const photoReviews=[helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews,rorholmsRelaxReview];
+export const ansiaRelaxArticle="https://www.ansiabadpark.se/";
+export const ansiaRelaxIndependent="https://visitlycksele.se/ansia-badpark/";
+export const ansiaRelaxMap="https://www.ansiabadpark.se/uploads/1/3/4/7/134783736/karta-fr-n-folder-utan-grill_orig.jpg";
+export const ansiaRelaxDigest="820759416e8719a37dce3749a539e827c9ca426873a529feda8d39526389ef2a";
+// The current official map explicitly labels a separate SOLDECK immediately
+// adjacent to the wave pool, distinct from the ordinary grass and restaurant
+// seating. This is a dedicated outdoor sun-rest space, not evidence of
+// loungers, covered seating or indoor spa access. Independent DMO identifies
+// this exact waterpark and its separate nearby campground/hotel.
+export const ansiaRelaxReview={
+ market:"se",facilityId:"ansia-badpark",sectionId:"ansia-badpark",key:"relaxArea",available:true,
+ destination:["Ansia Badpark","Lycksele kommun","2481","Ansia Badpark","Sorselevägen 1","outdoor",false],
+ website:ansiaRelaxArticle,url:ansiaRelaxArticle,checkedAt:"2027-01-02T09:25:39.726Z",validTo:"2027-05-31",
+ digest:ansiaRelaxDigest,proof:"Välkommen till Ansia Badpark",
+ guidance:"Ansia Badparks aktuella officiella anläggningskarta markerar ett särskilt soldäck direkt vid vågbassängen. Detta är en avsedd sol- och viloyta i själva utebadet, inte den närliggande campingens relax. Solstolar, tak och lediga platser är inte bekräftade. Kontrollera årets säsong och tillgång."
+};
+export function verifyAnsiaRelaxPages(operator,independent){
+ const $=load(operator),path=new URL(ansiaRelaxMap).pathname,
+  map=$("img[src]").filter((_,n)=>$(n).attr("src")===path);
+ const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike";
+ if($("base,head meta[http-equiv=refresh i]").length||map.length!==1||map.attr("alt")!=="Ansia Badpark Karta"||map.closest(hidden).length||
+  map.parents().addBack().toArray().some(n=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)/iu.test($(n).attr("style")??"")))throw Error("Ansia Badpark map binding changed");
+ const a=nordicPageFingerprint(operator,ansiaRelaxArticle),d=nordicPageFingerprint(independent,ansiaRelaxIndependent);
+ if(a.title!=="Start"||!a.text.includes(ansiaRelaxReview.proof)||!a.text.includes("På Ansia Badpark finns många spännande attraktioner och bassänger.")||
+  d.canonical!==ansiaRelaxIndependent||d.title!=="Ansia Badpark – Visit Lycksele"||!d.text.includes("Sorselevägen 1, Lycksele")||
+  !d.text.includes("Badparken ligger inom gångavstånd från såväl First camp Ansia som Hotell Lappland"))throw Error("Ansia Badpark exact site identity changed");
+ return a.text;
+}
+export async function readAnsiaRelax(url,fetchOfficial,fetchImpl=fetch){
+ if(url!==ansiaRelaxArticle)throw Error("Wrong Ansia map publisher");
+ const [operator,independent]=await Promise.all([fetchOfficial(ansiaRelaxArticle),fetchOfficial(ansiaRelaxIndependent)]);
+ const text=verifyAnsiaRelaxPages(operator,independent);
+ const r=await fetchSourceResponse(ansiaRelaxMap,{redirect:"error",headers:{accept:"image/jpeg"},signal:AbortSignal.timeout(12000)},fetchImpl);
+ if(r.status!==200||r.redirected||r.url!==ansiaRelaxMap||r.headers.has("refresh")||!/^image\/jpeg(?:;|$)/iu.test(r.headers.get("content-type")??"")||
+  (r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==130372)){await r.body?.cancel();throw Error("Ansia Badpark map unavailable or changed");}
+ const bytes=await readSourceResponse(r,"bytes"),digest=createHash("sha256").update(bytes).digest("hex");
+ if(bytes.byteLength!==130372||digest!==ansiaRelaxDigest)throw Error("Ansia Badpark map changed");
+ return {digest,text};
+}
+const photoReviews=[helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews,rorholmsRelaxReview,ansiaRelaxReview];
 const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
  const review=photoReviews.find(r=>r.url===url);
  if(!review||article?.digest!==review.digest||typeof article.text!=="string")throw Error("Unverified Swedish photo review");
@@ -297,5 +336,5 @@ const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
 },"swedishAmenities");
 export const swedishPhotoAmenityPages=amenities.pages;
 export function refreshSwedishPhotoAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
- return amenities.refreshSweden(facilities,previousSections,url=>url===rorholmsRelaxArticle?readRorholmsRelax(url,fetchOfficial):url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
+ return amenities.refreshSweden(facilities,previousSections,url=>url===ansiaRelaxArticle?readAnsiaRelax(url,fetchOfficial):url===rorholmsRelaxArticle?readRorholmsRelax(url,fetchOfficial):url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
 }
