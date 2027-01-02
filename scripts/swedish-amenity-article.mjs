@@ -1,3 +1,4 @@
+import {refreshTjarnhedenPlan160} from "./swedish-tjarnheden-plan160.mjs";
 import {refreshSundsta159} from "./swedish-sundsta-activity159.mjs";
 import {swedishTdSeatingPages159,refreshSwedishTdSeating159} from "./swedish-td-seating159.mjs";
 import {refreshRamseleGeometry159} from "./swedish-ramsele-pool-geometry159.mjs";
@@ -269,6 +270,7 @@ export async function refreshSwedishAmenities(...args) {
   const pdf=await refreshSwedishPdfAmenities(...args);
   const photo=await refreshSwedishPhotoAmenities(...args);
   const closure=await refreshGetingeClosure(...args);
+  const tjarnhedenPlan=refreshTjarnhedenPlan160(...args);
   const plan=refreshKampementPlan(...args);
   const future=await refreshSwedishFutureClosures(...args,swedishAmenityArticle);
   const emmaboda=refreshEmmabodaClosureNote(...args);
@@ -292,5 +294,5 @@ export async function refreshSwedishAmenities(...args) {
   const scopedHotelAccess=correctScopedHotelBuildingAccess(args[0],args[4]);
   const firstCampMaps=await refreshFirstCampMap154(...args);
   const campingMaps=await refreshCampingMap155(...args);
-  return sundsta||changed||noted||visitorNoted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||tdFood||tdSeating||hofors||lannalodge||outdoorWater||sliteGeometry||firstCampMaps||billingGeometry||vadstenaEntrance||lillhardal||scopedHotelAccess||campingMaps||arvidsjaurGeometry||ramseleGeometry;
+  return sundsta||changed||noted||visitorNoted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||tdFood||tdSeating||hofors||lannalodge||outdoorWater||sliteGeometry||firstCampMaps||billingGeometry||vadstenaEntrance||lillhardal||scopedHotelAccess||campingMaps||arvidsjaurGeometry||ramseleGeometry||tjarnhedenPlan;
 }
