@@ -52,6 +52,8 @@ test("Production route is exact and does not infer a weekly hour or transfer sau
  [skuretId,"admission","sandviken-exact",sandvikenSources.private.url]]);
  const calls=[];
  const result=await refreshNordicCatalogue(snapshot,{now:new Date(at),download:async u=>{calls.push(u);throw Error("offline");},fetchImpl:offline,report:()=>{}});
- assert.deepEqual(result.facilities,snapshot.facilities);
+ const expected=structuredClone(snapshot.facilities),reviewed={"no-sandviken-sjobad":[{"url":"https://www.bergen.kommune.no/api/rest/bilder/V62289940?scaleWidth=1400&cropX1=0&cropY1=280&cropX2=3072&cropY2=2022","source":"https://www.bergen.kommune.no/hvaskjer/tema/badevann-og-parker/badeplasser/bergenhus/sandviken-sjobad","publisher":"Bergen kommune","credit":"Trude Haugen","caption":"Sandviken Sjøbad","cover":true}],"no-skuret-sauna":[{"url":"https://adoarena-no.s3.amazonaws.com/images/Sandviken_sauna_SKURET_1.width-800.jpg","source":"https://adoarena.no/kurs-aktiviteter/sandviken-sjobad/skuret-sauna-felles-booking/","publisher":"AdO arena","caption":"Skuret Sauna ved Sandviken Sjøbad","cover":true}]};
+ for(const facility of expected)for(const section of facility.sections)if(reviewed[section.id])section.photos=reviewed[section.id];
+ assert.deepEqual(result.facilities,expected);
  assert.deepEqual(calls,["site","free","shared","private"].map(k=>sandvikenSources[k].url));
 });

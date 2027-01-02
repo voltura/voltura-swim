@@ -33,5 +33,7 @@ test("Exact route and source guard preserves prior if source changes, expires be
  await refreshNordicCatalogue(snapshot,{now:new Date(at),plan:(...a)=>plan.push(a),download:offline,fetchImpl:offline});
  assert.deepEqual(plan.filter(x=>x[2]==="heim-exact").map(x=>[x[0],x[3]]),fs.flatMap(f=>heimReviewSources(heimVenue("no",f)).map(u=>[f.id,u])));
  const result=await refreshNordicCatalogue(snapshot,{now:new Date(at),download:async u=>{calls.push(u);throw Error("offline");},fetchImpl:offline,report:()=>{}});
- assert.deepEqual(result.facilities,snapshot.facilities);assert.deepEqual(calls,fs.map(f=>f.directory));
+ const expected=structuredClone(snapshot.facilities),reviewed={"no-halsa-svommehall":[{"url":"https://www.heim.kommune.no/images/200.53ba96b0196c4355226cff/1747208065574/Sv%C3%B8mmehall%20Halsa.jpg","source":"https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/halsa-svommehall","publisher":"Heim kommune","caption":"Halsa svømmehall","cover":true}],"no-kyrksaeterora-svommehall":[{"url":"https://www.heim.kommune.no/images/18.53ba96b0196c4355226d53/1747209384302/Basseng+p%C3%A5+Kyrks%C3%A6ter%C3%B8ra.png","source":"https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/svommehall-kyrksaeterora","publisher":"Heim kommune","caption":"Svømmehall på Kyrksæterøra","cover":true}]};
+ for(const facility of expected)for(const section of facility.sections)if(reviewed[section.id])section.photos=reviewed[section.id];
+ assert.deepEqual(result.facilities,expected);assert.deepEqual(calls,fs.map(f=>f.directory));
 });

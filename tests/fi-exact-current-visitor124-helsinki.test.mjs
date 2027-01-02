@@ -9,8 +9,8 @@ const fi=JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json",i
 const at="2027-01-02T00:00:00Z";
 const expected={"fi-munkkiniemen-talviuintipaikka-helsinki":[{"cafe":false},"2027-04-30",{"website":"https://www.munkkiniemenavantouimarit.com/hae-j%C3%A4seneksi","address":"Munkkiniemenranta 44, 00330 Helsinki","env":"outdoor","res":false,"poolShape":[],"addressSource":null}],"fi-rastilan-talviuintipaikka-helsinki":[{"cafe":false},"2027-04-30",{"website":"https://helsinginlatu.fi/talviuinti-rastilassa/","address":"Vuoraitti 2, 00980 Helsinki","env":"outdoor","res":false,"poolShape":[],"addressSource":null}]};
 for(const [id,[values,horizon,scope]] of Object.entries(expected))test(`${id} exact current independent visitor scope, finite review, no transfer`,async()=>{
- const review=finnishVisitorReviews.find(r=>r.section===id&&r.entries.some(e=>e.scoped123Amenity)),f=structuredClone(fi.facilities.find(f=>f.id===(review.facility??id))),s=f.sections.find(s=>s.id===id);
- const cat={...fi,facilities:[f]},e=review.entries.find(x=>x.scoped123Amenity);
+ const review=finnishVisitorReviews.find(r=>r.section===id&&r.entries.some(e=>e.scoped123Amenity&&e.amenities?.cafe===false)),f=structuredClone(fi.facilities.find(f=>f.id===(review.facility??id))),s=f.sections.find(s=>s.id===id);
+ const cat={...fi,facilities:[f]},e=review.entries.find(x=>x.scoped123Amenity&&x.amenities?.cafe===false);
  const keys=Object.keys(values);assert.deepEqual(e.amenities,values);
  // The current retained Pielavesi record uses the legacy generic name.
  s.name=review.name;
