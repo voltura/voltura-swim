@@ -3910,6 +3910,17 @@ const reviewedVisitorFacts = [
         checkedAt: "2026-12-30T04:23:43.613Z",
         digest: "ccf72de40d22d0067799cad1081fd65509f25e179e8630483e7c54308e5b7b40",
         note: "Kylpylän yhteydessä olevaa kuntosalia saa käyttää kylpyläkäynnillä ilman lisämaksua." },
+      // 146 dated source conflict, not a new tariff or timetable. Main Finnish spa
+      // page native 2027-01-02T07:35:14.532Z SHA298f625ef8fa895caeeb3d4282db7fd20f80a2f48014c602d23ac9ae29802bdf.
+      // EN spa page 07:35:14.551Z SHA749f777859479283579814499cd7c8f1eb443656bb357782df0b6069aa583ea0.
+      // https://hulluporospa.fi/fi/contact-and-location/aukioloajat 07:35:14.566Z
+      // SHAf9eba46a3c0e29f456666aa54f420cb6e682bdb97bacb0285b6c45f32d0021ce;
+      // https://hulluporospa.fi/en-1/info/opening-hours 07:35:14.483Z
+      // SHA6f7c42deec5949271dee18a6cd22c6fe20a6e8284c9a0dfdf858fe820b5ebd32.
+      // Static explicitly dated guidance only: do not schedule new recurring
+      // source URLs that would shift existing visitor source assignments.
+      { url:"https://hulluporospa.fi/fi/spa/",sectionId:"fi-kumpeli-spa",checkedAt:"2027-01-02T07:35:14.566Z",
+        scopedNote:"Kylpylän suomen- ja englanninkieliset sivut antoivat 2.1.2027 eri tiedot: suomenkielisen kylpyläsivun kertaliput 23/25 € (ma–pe) ja 27/29 € (viikonloppu/pyhä), englanninkielisen sivun ja erillisen hinnaston 24/26 € ja 28/30 €. Pyyhkeiden määrä vaihtelee sivuilla. Molemmat kylpyläsivut ilmoittavat avoinna 12–21; erillinen suomenkielinen aukiolosivu ilmoittaa aikaisempia aikoja, joiden yleisökäyttöä ei ole vahvistettu. Tarkista lopullinen hinta, pyyhkeet ja mahdolliset aikaisemmat uintiajat kylpylältä." },
     ] },
   { section: "fi-kunnonlahde-uimahalli", name: "Kunnonlähde uimahalli",
     code: "214", environment: "indoor", address: "Kelankaari 4, 38700 Kankaanpää",
