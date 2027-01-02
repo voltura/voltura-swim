@@ -240,6 +240,14 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.deepEqual(proof.amenities,section.id==="fi-rautalammin-uimahalli"?{hotTub:false,divingTower:false}:section.id==="fi-vihdin-uimahalli"?{divingTower:false}:{sauna:true});
       reviewId+=":"+review.website;
     }
+    if(section.id==="fi-vapaa-aikakeskus-rysan-uimahalli"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(new Set(modes.map(r=>r.website)),new Set(["https://merikarvia.fi/","https://merikarvia.fi/vapaa-aika-ja-hyvinvointi/liikuntatilat/uimahalli/"]));
+      assert.deepEqual(modes[0].entries.find(e=>e.scoped154Source),modes[1].entries.find(e=>e.scoped154Source));
+      assert.deepEqual(review.entries.find(e=>e.scoped154Source).amenities,{divingTower:false});
+      reviewId+=":"+review.website;
+    }
     if(section.id==="fi-naisvuoren-uimahalli"){
       const proof=review.entries.find(e=>e.scoped153Source);
       if(proof)assert.deepEqual(proof.amenities,{babysim:false});
