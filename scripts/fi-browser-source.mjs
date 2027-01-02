@@ -105,7 +105,7 @@ export function fetchFinnishAdmissionRecoveryPage(url, options) {
     : fetchNordicSource(url, { ...options, retries: 0 });
 }
 
-export async function fetchFinnishPage(url, options) {
+export async function fetchFinnishPage(url, options, {read=readPoolPage, direct=fetchNordicSource, onTurkuFallback=()=>{}, onTurkuDirect=()=>{}}={}) {
   // Exact English public Aulanko hotel page returns the reviewed edition
   // using an ordinary English HTML request. One direct fetch; no trial
   // request, browser fallback, or alternate representation on failure.
@@ -113,16 +113,51 @@ export async function fetchFinnishPage(url, options) {
     return readNordicHtml(url, options, "Scandic public hotel", "en-GB,en;q=0.9");
   try {
     const timeoutMs = turkuPages.has(url) ? 3000 : undefined;
-    return await fetchNordicSource(url, { timeoutMs, ...options });
+    const result = await direct(url, { timeoutMs, ...options });
+    if (turkuPages.has(url)) onTurkuDirect();
+    return result;
   } catch (error) {
     if (error.status === 403 && scandicPages.has(url)) return readNordicHtml(url, options, "Scandic spa");
     if (error.status === 500 && municipalPages.has(url)) return readNordicHtml(url, options, "municipal pool");
     if (options.fetchImpl === globalThis.fetch) {
-      const fallback = finnishBrowserFallback(url, error);
-      if (fallback) return fallback;
+      const fallback = finnishBrowserFallback(url, error, read);
+      if (fallback) {
+        const result = await fallback;
+        // Only a successful already-approved normal browser read after
+        // a real direct timeout is evidence of a working transport.
+        if (turkuPages.has(url) && error.name === "TimeoutError") onTurkuFallback();
+        return result;
+      }
     }
     throw error;
   }
+}
+
+// Prefer the existing normal browser path only after two exact Turku
+// pages needed it successfully in this collection. The last run measured
+// 13 direct timeouts at three seconds each. No persistent host block,
+// no wider destination, no changed parser or response validation.
+export function createFinnishPageReader({page=fetchFinnishPage,read=readPoolPage}={}) {
+  const timedOutUrls = new Set();
+  const stats={successfulOrdinaryFallbacks:0,preferredReads:0,preferredFailures:0};
+  const reader = async (url,options) => {
+    const eligible = turkuPages.has(url) && options.fetchImpl === globalThis.fetch;
+    const hooks = {read,onTurkuFallback:()=>{if(eligible){timedOutUrls.add(url);stats.successfulOrdinaryFallbacks++;}},
+      onTurkuDirect:()=>{if(eligible)timedOutUrls.clear();}};
+    if (eligible && timedOutUrls.size >= 2) {
+      stats.preferredReads++;
+      try { return await read(url); }
+      catch {
+        // The browser is transiently unavailable or this exact page differs.
+        // Restore ordinary transport and its current verified fallback policy.
+        stats.preferredFailures++;
+        timedOutUrls.clear();
+      }
+    }
+    return page(url, options, hooks);
+  };
+  reader.stats=()=>({...stats});
+  return reader;
 }
 
 async function readPoolPage(url) {

@@ -31,9 +31,9 @@ import { fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.m
 // Filter pages have independent evidence and may succeed even when a timetable fails.
 export async function refreshNordicFilters({ independentOnly = false, candidate, facility, index, checkedAt, plan, canStartSource,
   sharedDownload, ordinaryDownload, requiredPage, fetchImpl, finnishFailures, danishFailures, norwegianFailures, icelandFailures, report, onDanishFilterSource,
-  recoveryPages, recoveryAttempted }) {
+  recoveryPages, recoveryAttempted, finnishPageReader=fetchFinnishPage }) {
   const { market } = candidate;
-  let articleReader = recoveryPages ? fetchFinnishAdmissionRecoveryPage : ({ fi: fetchFinnishPage, is: fetchIcelandicArticle, no: fetchNorwegianArticle }[market] ?? fetchNordicSource);
+  let articleReader = recoveryPages ? fetchFinnishAdmissionRecoveryPage : ({ fi: finnishPageReader, is: fetchIcelandicArticle, no: fetchNorwegianArticle }[market] ?? fetchNordicSource);
   const section = facility.sections[0];
   const copenhagenFilters = copenhagenPoolFilterSource(market, facility, section);
   const aarhusFilters = aarhusPoolFilterSource(market, facility, section);

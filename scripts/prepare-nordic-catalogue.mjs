@@ -93,7 +93,7 @@ import { kinnulaR4PoolUrl, isSupersededKinnulaClosure } from "./finnish-pool-hou
 import { fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.mjs";
 import { parseSavoyClosure, savoyPoolUrl, savoyStatusUrl } from "./aland-savoy-status.mjs";
 import { newerSource, isDanish42, preserveVerifiedClosures, retainsNamedVerifiedClosures, addReviewedVenues, matchesReviewedIcelandDestination, applyReviewedSections } from "./nordic-reviewed-sections.mjs";
-import { fetchFinnishPage } from "./fi-browser-source.mjs";
+import { createFinnishPageReader } from "./fi-browser-source.mjs";
 import { refreshNordicFilters } from "./nordic-filters.mjs";
 import { withdrawExpiredFinnishAnnualTickets, finnishAdmissionRecoveryGroups, FI_ADMISSION_RECOVERY_MS, boundedApparaRecoveryFetch, boundedMunicipalRecoveryFetch, boundedDocumentActivationFetch, boundedPageActivationFetch, boundedLinkedPublicationFetch } from "./fi-admission-recovery.mjs";
 import { fetchedAdmissionChanges, icelandFetchedAdmissionEligible } from "./nordic-fetched-admission.mjs";
@@ -196,15 +196,16 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     if (!sharedPages.has(url)) sharedPages.set(url, load(url));
     return sharedPages.get(url);
   };
+  const readFinnishPage=createFinnishPageReader();
   const directFinnishHoursPage=finnishHoursPageReader(
     snapshot.market==="fi"&&!plan&&download===sourceHtml
       ? sharedFinnishHoursUrls(candidate.facilities,facility=>nordicRoute("fi",facility,now,false))
-      : new Set(),address=>fetchFinnishPage(address,{fetchImpl}));
+      : new Set(),address=>readFinnishPage(address,{fetchImpl}));
   const recoveryAttempted = new Set();
   const refreshFilters = async (facility, index, independentOnly = false) => {
     if (await refreshNordicFilters({ candidate, facility, index, checkedAt, plan, canStartSource, independentOnly,
       sharedDownload, ordinaryDownload: download === sourceHtml, requiredPage, fetchImpl,
-      finnishFailures, danishFailures, norwegianFailures, icelandFailures, report, onDanishFilterSource, recoveryAttempted })) return true;
+      finnishFailures, danishFailures, norwegianFailures, icelandFailures, report, onDanishFilterSource, recoveryAttempted, finnishPageReader:readFinnishPage })) return true;
     onBudgetReached(facility.id);
     report(`Nordic ${snapshot.market}: filter refresh budget reached; preserving unprocessed venues`);
     return false;
@@ -930,7 +931,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         if(!canStartSource()){onBudgetReached(facility.id);break;}
         const verified=await tryNordicSource(extraOutdoor.section.name+" · hours · "+extraOutdoor.url,async()=>{
           const html=await priorPage(extraOutdoor.url)??await sharedDownload(extraOutdoor.url,download===sourceHtml
-            ? address=>fetchFinnishPage(address,{fetchImpl}) : requiredPage);
+            ? address=>readFinnishPage(address,{fetchImpl}) : requiredPage);
           const next=structuredClone(facility);
           applySecondaryOutdoorClosure(next,html,checkedAt);
           validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[next]});
@@ -1546,6 +1547,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (retireMisidentifiedPanoramaPhotos(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (restorePanoramaLabel(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   validateMarketCatalogue(candidate.market, candidate);
+  if(snapshot.market==="fi"&&download===sourceHtml&&fetchImpl===globalThis.fetch)
+    console.log("Turku source route timing "+JSON.stringify(readFinnishPage.stats()));
   onTimingPhase("staticReviewAndValidation");
   return candidate;
 }
