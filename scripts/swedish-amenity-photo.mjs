@@ -248,7 +248,48 @@ export async function readTosselillaMap(url,fetchOfficial,fetchImpl=fetch){
  if(bytes.byteLength!==1490347||digest!==tosselillaMapDigest)throw Error("Tosselilla map changed");
  return {digest,text};
 }
-const photoReviews=[helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews];
+export const rorholmsRelaxArticle="https://www.rorholmsbadet.se/services/pool/";
+export const rorholmsRelaxMunicipal="https://www.tierp.se/underwebbar/badhus-och-utebad/badkarta/rorholmsbadet-i-soderfors.html";
+export const rorholmsRelaxPhoto="https://www.rorholmsbadet.se/_astro/6a2280e854b9814ebfcafa19_2000px-POOL-12.Bx4yHUdm.webp";
+export const rorholmsRelaxDigest="ab3b93f47533913e8dc0a63179d37aa1aa23e3afdaf8c372fb939cd35254e06e";
+// Operator exact photographed outdoor pool deck has a row of dedicated
+// reclining loungers. The municipality's updated 18 Nov 2026 named page
+// locates the privately owned bath next to Rörholmsbadets camping. Operator
+// explicitly states the pool is a family bath with day-pass entry; future
+// season opening and furniture availability are not inferred.
+export const rorholmsRelaxReview={
+ market:"se",facilityId:"rorholmsbadet",sectionId:"rorholmsbadet",key:"relaxArea",available:true,
+ destination:["Rörholmsbadet","Rörholmsbadet Camping","0360","Rörholmsbadet","Ängsbacksvägen 1","outdoor",false],
+ website:rorholmsRelaxArticle,url:rorholmsRelaxArticle,checkedAt:"2027-01-02T09:07:45.487Z",validTo:"2027-05-31",
+ digest:rorholmsRelaxDigest,proof:"Här kan du njuta av soliga dagar, svalkande dopp och en härlig stund vid vår utomhuspool.",
+ guidance:"Rörholmsbadets aktuella, officiella bild visar särskilda solstolar vid den avgränsade utomhuspoolens trädäck. Tierps kommun bekräftar att badet ligger vid den namngivna campingen. Kontrollera årets säsongsöppning och tillgång; ingen garanti för ledig stol eller avgift."
+};
+export function verifyRorholmsRelaxPages(operator,municipal){
+ const $=load(operator),path=new URL(rorholmsRelaxPhoto).pathname,
+  photo=$("img[src]").filter((_,n)=>$(n).attr("src")===path);
+ const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike";
+ if($("base,head meta[http-equiv=refresh i]").length||photo.length!==1||photo.closest(hidden).length||
+    photo.parents().addBack().toArray().some(n=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)/iu.test($(n).attr("style")??"")))throw Error("Rörholmsbadet photo attribution changed");
+ const a=nordicPageFingerprint(operator,rorholmsRelaxArticle),m=nordicPageFingerprint(municipal,rorholmsRelaxMunicipal);
+ if(a.title!=="Rörholmsbadet Camping"||a.canonical!==rorholmsRelaxArticle||a.headings.length!==1||a.headings[0]!=="Simbassäng"||
+   !a.text.includes(rorholmsRelaxReview.proof)||!a.text.includes("På Rörholmsbadet Camping hittar du en badanläggning för hela familjen.")||
+   m.canonical!==rorholmsRelaxMunicipal||!m.text.includes("Badet ligger i anslutning till Rörholmsbadets camping.")||
+   !m.text.includes("Rörholmsbadet är privatägt.")||!m.text.includes("Ängsbacksvägen 1, 815 76 Söderfors"))
+    throw Error("Rörholmsbadet physical pool identity changed");
+ return a.text;
+}
+export async function readRorholmsRelax(url,fetchOfficial,fetchImpl=fetch){
+ if(url!==rorholmsRelaxArticle)throw Error("Wrong Rörholmsbadet photo publisher");
+ const [operator,municipal]=await Promise.all([fetchOfficial(url),fetchOfficial(rorholmsRelaxMunicipal)]);
+ const text=verifyRorholmsRelaxPages(operator,municipal);
+ const r=await fetchSourceResponse(rorholmsRelaxPhoto,{redirect:"error",headers:{accept:"image/webp"},signal:AbortSignal.timeout(12000)},fetchImpl);
+ if(r.status!==200||r.redirected||r.url!==rorholmsRelaxPhoto||r.headers.has("refresh")||!/^image\/webp(?:;|$)/iu.test(r.headers.get("content-type")??"")||
+    (r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==304780)){await r.body?.cancel();throw Error("Rörholmsbadet photograph unavailable or changed");}
+ const bytes=await readSourceResponse(r,"bytes"),digest=createHash("sha256").update(bytes).digest("hex");
+ if(bytes.byteLength!==304780||digest!==rorholmsRelaxDigest)throw Error("Rörholmsbadet photograph changed");
+ return {digest,text};
+}
+const photoReviews=[helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews,rorholmsRelaxReview];
 const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
  const review=photoReviews.find(r=>r.url===url);
  if(!review||article?.digest!==review.digest||typeof article.text!=="string")throw Error("Unverified Swedish photo review");
@@ -256,5 +297,5 @@ const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
 },"swedishAmenities");
 export const swedishPhotoAmenityPages=amenities.pages;
 export function refreshSwedishPhotoAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
- return amenities.refreshSweden(facilities,previousSections,url=>url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
+ return amenities.refreshSweden(facilities,previousSections,url=>url===rorholmsRelaxArticle?readRorholmsRelax(url,fetchOfficial):url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
 }

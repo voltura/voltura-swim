@@ -4,7 +4,7 @@ import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
 import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
 import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
 const now="2027-01-02T12:30:00Z";
-const cases=[["kneippbyn-vattenland","sauna",true],["kneippbyn-vattenland","gym",false],["furuviks-aventyrspool","gym",false],["furuviks-aventyrspool","sauna",false],["furuviks-aventyrspool","hotTub",false],["furuviks-aventyrspool","divingTower",false],["sunne-sommarland","gym",false]];
+const cases=[["kneippbyn-vattenland","sauna",true],["kneippbyn-vattenland","gym",false],["furuviks-aventyrspool","gym",false],["furuviks-aventyrspool","sauna",false],["furuviks-aventyrspool","hotTub",false],["furuviks-aventyrspool","divingTower",false],["sunne-sommarland","gym",false],["solviken-gamleby","gym",false],["solviken-gamleby","sauna",false],["solviken-gamleby","divingTower",false],["ratansbadet","gym",false]];
 for(const [id,key,expected] of cases)test(id+" "+key+" exact waterpark scope",async()=>{
  const r=swedishAmenityReviews.find(row=>row.sectionId===id&&row.key===key),[name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
  assert.equal(r.available,expected);
