@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
 import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
 import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
-const expected=["aquasund-malmo","victoriabadet","stadsparksbadet","haganasbadet","hogevall","ulricehamns-simhall","uppsala-simarena","ystad-arena-bad","medley-solskiftesbadet","medley-pingvinen","ekero-badhus","medley-taby-simhall"];
+const expected=["aquasund-malmo","victoriabadet","stadsparksbadet","haganasbadet","hogevall","ulricehamns-simhall","uppsala-simarena","ystad-arena-bad","medley-solskiftesbadet","medley-pingvinen","ekero-badhus","medley-taby-simhall","eriksdalsbadet","oasen-sim-och-ishall","arena-skovde-motionssim","tranas-simhall"];
 for(const id of expected)test("Scoped ordinary seating at "+id,async()=>{
  const r=swedishAmenityReviews.find(x=>x.sectionId===id&&x.key==="relaxArea");assert.ok(r);assert.equal(r.available,true);
  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
@@ -16,3 +16,15 @@ for(const id of expected)test("Scoped ordinary seating at "+id,async()=>{
  assert.match(r.guidance,id==="aquasund-malmo"?/kursbesök/:/inte en separat spaavdelning/);
 });
 
+
+test("Tranås only normalizes exact identical canonical tags",()=>{
+ const u="https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/information-om-tranas-simhall/";
+ const title="Information om Tranås simhall | tranas.se", heading="Information om Tranås simhall";
+ const doc=(second=u,name=title,h=heading)=>'<html><head><title>'+name+'</title><link rel="canonical" href="'+u+'"><link rel="canonical" href="'+second+'"></head><body><main><h1>'+h+'</h1><p>Ni är varmt välkomna att sitta vid caféborden om ni vill fika eller äta.</p></main></body></html>';
+ assert.ok(swedishAmenityArticle(doc(),u).text.includes("sitta vid caféborden"));
+ assert.throws(()=>swedishAmenityArticle(doc("https://tranas.se/other/"),u));
+ assert.throws(()=>swedishAmenityArticle(doc(u,"Wrong facility"),u));
+ assert.throws(()=>swedishAmenityArticle(doc(u,title,"Wrong facility"),u));
+ assert.throws(()=>swedishAmenityArticle(doc().replace("<head>","<head><base href='"+u+"'>"),u));
+ assert.throws(()=>swedishAmenityArticle(doc().replace("<head>","<head><meta http-equiv='refresh' content='0'>"),u));
+});

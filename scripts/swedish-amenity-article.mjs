@@ -27,6 +27,16 @@ import {swedishJobtechCafePages,refreshSwedishJobtechCafes} from "./swedish-jobt
 import {swedishTdFoodPages,refreshSwedishTdFood} from "./swedish-td-food-amenities.mjs";
 
 export function swedishAmenityArticle(html, url) {
+  if(url==="https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/information-om-tranas-simhall/"){
+    const $=load(html),titles=$("head > title"),canonical=$('head link[rel~="canonical" i]'),main=$("main");
+    const name="Information om Tranås simhall";
+    if(titles.length!==1||titles.text().trim()!==name+" | tranas.se"||canonical.length!==2||
+       canonical.toArray().some(n=>$(n).attr("href")!==url)||$("base,meta[http-equiv=refresh i]").length||
+       main.length!==1||$("h1").length!==1||main.find("h1").text().trim()!==name)
+      throw Error("Unverified exact Tranås duplicate-canonical article identity");
+    canonical.eq(1).remove();
+    return nordicPageFingerprint($.html(),url);
+  }
   if(url==="https://gottsundabadet.se/bad/kiosk/"){
     const $=load(html),titles=$("head > title"),canonical=$('head link[rel~="canonical" i]'),main=$("main");
     const name="Vår kiosk i simhallen med barnens favoriter | Gottsundabadet";
