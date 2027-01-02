@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
+import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
+import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
+const expected = [["vattenhuset-saltskog", "babysim"], ["vattenhuset-tyreso", "babysim"], ["vattenhuset-vasastan", "babysim"], ["vattenhuset-alvsjo", "babysim"], ["vattenhuset-bergshamra", "babysim"], ["vattenhuset-hammarby-sjostad", "babysim"], ["vattenhuset-ostermalm", "babysim"], ["trampoolin-kungsholmstorg", "babysim"], ["trampoolin-rosenlundsbadet", "babysim"], ["eksjo-simhall", "babysim"]];
+for (const [id,key] of expected) test("Exact named facility babysim course " + id + ":" + key, async () => {
+ const r=swedishAmenityReviews.find(x=>x.sectionId===id&&x.key===key);
+ assert.ok(r);assert.equal(r.available,true);
+ const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
+ const s={id:r.sectionId,name:sName,address,environment,reservationOnly,website:r.website,amenities:{},hours:[],pools:[{name:"Pool"}],visit:{notes:["Current independent note."],links:[]},sources:{}};
+ const sibling={...structuredClone(s),id:"another-pool"};
+ const f={id:r.facilityId,name,operator,municipalityCode,sections:[s,sibling]},prior=structuredClone(f);
+ const a=reviewedFilterArticles([r],swedishAmenityArticle,"swedishAmenities"),safe=async(_,fn)=>fn(),now="2027-01-02T13:30:00Z";
+ await a.refreshSweden([f],new Map(),assert.fail,safe,now,"2027-01-02");
+ assert.equal(s.amenities[key].available,true);assert.equal(s.amenities[key].validTo,"2027-03-31");
+ delete s.amenities[key];assert.deepEqual(f,prior);
+ await a.refreshSweden([f],new Map(),assert.fail,safe,"2027-04-01T13:30:00Z","2027-04-01");assert.deepEqual(f,prior);
+ const independent={available:false,source:{url:"https://example.test/independent",checkedAt:now}};
+ s.amenities[key]=independent;await a.refreshSweden([f],new Map(),assert.fail,safe,now,"2027-01-02");assert.deepEqual(s.amenities[key],independent);
+});
