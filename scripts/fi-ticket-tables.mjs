@@ -6705,3 +6705,32 @@ finnishTicketTables.push({
   updated:[{title:"Yleisen maauimalan sisäänpääsymaksu",scope:"Yleisöuinti kesäkaudella uimalan ollessa avoinna.",
     prices:["Maksuton sisäänpääsy"],terms:["Hyvinkään kaupungin liikuntapaikkaluettelo ilmoittaa juuri Kaupunkisillan maauimalan maksuttomaksi. Tarkista kesän 2027 toiminta-aika ja mahdolliset muutokset kaupungin uimarantojen sivulta; maksuttomuustieto ei vahvista aukioloa."]}],
 });
+
+// Current adopted Äänekoski municipal tariff effective January 1.
+// Current authority's shared pool page explicitly covers both named
+// facilities. Its linked approved three-page tariff PDF independently
+// corroborates the exact changed rows (native 2027-01-02T01:27:52.562Z,
+// SHA1e5036d158c5d4d34bd0264441ff56c0ea44ba0e3830f8581c9dcc49e202c878).
+// https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/kuntosalien-hinnasto-ohjeet-ja-saannot/Liikuntapalveluiden_hinnasto_1.1.2027_alkaen_hyv._KULTLIIK_7.10.2026.pdf
+// Retire only each identical source-owned historic product; preserve all
+// other receipt ownership and the actual new observation time.
+const aanekoskiObserved132="2027-01-02T01:27:28.323Z";
+for(const section of ["fi-aanekosken-uimahalli-vesivelho","fi-suolahden-uimahalli"]){
+  const prior=finnishTicketTables.find(item=>item.section===section);
+  prior.retiredAt=aanekoskiObserved132;
+  finnishTicketTables.push({...prior,retiredAt:undefined,from:"2027-01-01",checkedAt:aanekoskiObserved132,
+    digest:"1bfd558afd52a4bb400855024d06bd41f6914bbaad3310988b869700d75ef97c",
+    evidence:["Liikuntapalveluiden koko hinnasto 1.1.2027 alkaen","Aikuiset 6,80 10,50 60,40 133,20",
+      "Lapset 6-17-vuotiaat 4,40 8,00 38,60 92,70",
+      "Perhelippu (1-2 aikuista ja saman perheen alle 18-vuotiaat lapset) 18,00",
+      "korttimaksu on 7,40 eur","Alle 6-vuotiaat ilmaiseksi maksavan aikuisen seurassa",
+      "Äänekoskelaiset sotaveteraanit/sotainvalidit puolisoineen maksutta."],
+    updated:[{title:"Kertamaksut (hinnasto 1.1.2027 alkaen)",
+      prices:["Aikuiset 6,80 €","Eläkeläiset, työttömät, opiskelijat, varusmiehet 4,40 €","Lapset 6–17 v. 4,40 €",
+        "Alle 6-vuotiaat maksutta maksavan aikuisen seurassa","Perhelippu (1–2 aikuista ja saman perheen alle 18-vuotiaat lapset) 18,00 €",
+        "Sarjaliput 10 kpl: aikuiset 60,40 €, alennusryhmät/lapset 38,60 €"],
+      terms:["Kertauinti + kuntosali: aikuiset 10,50 €, alennusryhmät/lapset 8,00 €.",
+        "Sarjaliput ja kausikortit ladataan älykortille, korttimaksu 7,40 €.",
+        "Äänekoskelaiset sotaveteraanit/sotainvalidit puolisoineen maksutta."]}],
+  });
+}
