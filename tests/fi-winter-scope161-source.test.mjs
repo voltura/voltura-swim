@@ -31,3 +31,10 @@ test("Viilu maintains historical identity and date-bound scope without changing 
  const s=f.sections.find(s=>s.id===id),prior=structuredClone(s.amenities.accessible);applyFinnishVisitorFacts(cat,at);assert.deepEqual(s.amenities.accessible,prior);assert.equal(s.amenities.divingTower.validTo,"2027-02-28");
  assert.ok((await collectionHealth(cat,new Date("2027-03-01T12:00:00Z"))).queue.some(q=>q.section===id&&q.field==="divingTower"));
 });
+
+test("Simpukka retains prior proof and feed/seed website identities; Teivaan historical null-address stays disjoint",async()=>{
+ const id="fi-simpukka-sauna-tuuri",rows=finnishVisitorReviews.filter(r=>r.section===id);assert.deepEqual(rows.map(r=>r.website).sort(),["https://en.tuuriresorts.fi/about-1","https://www.tuuriresorts.fi/about-1"]);assert.ok(rows.find(r=>r.website==="https://en.tuuriresorts.fi/about-1").entries.some(e=>e.scoped109Amenity));
+ const f=structuredClone(catalogue.facilities.find(f=>f.sections.some(s=>s.id===id))),cat={...catalogue,facilities:[f]};applyFinnishVisitorFacts(cat,at);const s=f.sections.find(s=>s.id===id);assert.equal(s.amenities.divingTower.validTo,"2027-03-07");
+ assert.ok((await collectionHealth(cat,new Date("2027-03-08T12:00:00Z"))).queue.some(q=>q.section===id&&q.field==="divingTower"));
+ const t=finnishVisitorReviews.filter(r=>r.section==="fi-teivaan-hehku-lahti");assert.ok(t.some(r=>r.address===null));assert.equal(t.filter(r=>r.address==="Jalkarannantie 19, 15900 Lahti").length,1);
+});
