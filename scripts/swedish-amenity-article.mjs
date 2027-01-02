@@ -1,3 +1,4 @@
+import {refreshSliteGeometry154} from "./swedish-slite-pool-geometry-154.mjs";
 import {swedishOutdoorWater152Pages,refreshSwedishOutdoorWater152} from "./swedish-private-outdoor-water-152.mjs";
 import {refreshLannalodge130Hours} from "./swedish-lannalodge-130-hours.mjs";
 import { load } from "cheerio";
@@ -224,5 +225,6 @@ export async function refreshSwedishAmenities(...args) {
   const hofors=await refreshHoforsRehab(...args,swedishAmenityArticle);
   const lannalodge=await refreshLannalodge130Hours(...args);
   const outdoorWater=await refreshSwedishOutdoorWater152(...args);
-  return changed||noted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||tdFood||hofors||lannalodge||outdoorWater;
+  const sliteGeometry=await refreshSliteGeometry154(...args);
+  return changed||noted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||tdFood||hofors||lannalodge||outdoorWater||sliteGeometry;
 }

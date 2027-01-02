@@ -1,3 +1,4 @@
+import {sliteGeometryRoute154} from "./swedish-slite-pool-geometry-154.mjs";
 import { satraBrunnRoutes } from "./swedish-satra-brunn-pool-access.mjs";
 import { vastervikClubRoutes } from "./swedish-vastervik-club-amenities.mjs";
 import { sharedBuildingCafeRoute } from "./swedish-shared-building-cafes.mjs";
@@ -100,6 +101,8 @@ export async function collectionRoutes(catalogue, now, refresh) {
       if(snackvikenWater)plan(s.id,"temperature","snackvikenDatedWater",snackvikenWater,undefined,snackvikenWaterReviewBy);
       const mossebergWater=mossebergWaterRoute(f,s);
       if(mossebergWater)plan(s.id,"temperature","mossebergPublicPoolWater",mossebergWater);
+      const sliteGeometry=sliteGeometryRoute154(f,s,today);
+      if(sliteGeometry)plan(s.id,"dimensions","sliteOwnerQuestionnaireGeometry154",sliteGeometry,undefined,"2027-12-31");
       const campingPool=campingMemberPoolRoute(f,s);
       if(campingPool)plan(s.id,"dimensions","campingMemberPool",campingPool);
       const programme = ornskoldsvikProgrammeRoute(f,s);
