@@ -196,6 +196,14 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
     const reviewedAt = new Date(Math.max(Date.parse("2026-12-31T23:59:59.999Z"), ...review.entries.map(entry => Date.parse(entry.checkedAt) + 1))).toISOString();
     const now = review.section === "fi-lenkkisauna-asikkala" ? "2027-01-11T12:00:00.000Z" : reviewedAt;
     const { facility, section, catalogue } = snapshot(review);
+    // Rukatonttu's current scoped gym fact is pinned to the exact migrated
+    // street address; the historical missing-address tariff fixture stays.
+    if(section.id==="fi-rukatonttu-kuusamo"){
+      assert.equal(section.address,undefined);
+      assert.equal(review.address,null);
+      assert.ok(review.entries.some(e=>e.scoped123Amenity&&e.amenities?.gym===false));
+      section.address="Hiihtostadionintie 1, 93825 Rukatunturi";
+    }
     // A site may have two independently reviewed sections. Hold the
     // sibling's own review here to verify this section cannot change it.
     for (const other of facility.sections) {

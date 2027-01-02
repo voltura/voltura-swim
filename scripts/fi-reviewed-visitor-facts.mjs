@@ -5427,6 +5427,8 @@ const reviewedVisitorFacts = [
     code: "305", environment: "indoor", address: null,
     website: "https://rukatonttu.fi/sauna/",
     entries: [
+      // Current exact owner Finnish and English https://rukatonttu.fi/en/sauna-2/ at2027-01-02T05:13:26.687Z SHA573a0edce933a6ebea1e4e87b4f59c58826b68815015a7d7ff56ca5e298e4322 confirms two ordinary 25-person male/female saunas, one separately rented private 10-person sauna/lounge, own lake pier/ice swimming. Independent public travel operator hotel inventory https://markantnet.be/uploads/documenten/Fins-Lapland-Flavours-of-Lapland-Avonturenweek-Markant-klant.pdf#page=16 reviewed05:13:35.319Z SHAeefa9b5f1636b3274e76cc13820f0e88f88ba9856e84d4ce22f4a63e1964541a names actual existing same three sauna rooms and natural winter water, separate restaurant/guest rooms. Current exact ordinary sauna scope only, no whole hotel or Ruka inference.
+      {"url":"https://rukatonttu.fi/sauna/","sectionId":"fi-rukatonttu-kuusamo","checkedAt":"2027-01-02T05:13:29.448Z","digest":"c85ab774f9770ede31f6abc05bd06879690309cbc4c236eb2da55af2103a58db","scoped123Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Rukatontun yleisessä saunapalvelussa ovat erilliset miesten ja naisten saunat sekä Talvijärven uimalaituri/avanto. Hotellilla on erillinen tilaussauna oleskelutiloineen. Tässä rajatussa yleisessä saunaosastossa ei ole erillistä kuntosalia. Hotellin majoitus, ravintola ja Rukan muut liikuntapalvelut ovat eri asia."}},
       { url: "https://rukatonttu.fi/sauna/",
         checkedAt: "2026-12-30T04:25:26.307Z",
         digest: "3bdbcaadfc7f8528c877176ff4a82acdeba24447c525643028ad11da3f92d6f9",
