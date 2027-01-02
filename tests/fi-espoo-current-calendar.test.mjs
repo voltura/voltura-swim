@@ -57,3 +57,20 @@ test("Espoonlahti exact January successor retains future scoped competition rows
   assert.throws(()=>parseEspooCurrentCalendar(newHtml,{...source,checkedAt:"2027-01-01T01:00:00Z"},id,spec,parse));
   assert.throws(()=>parseEspooCurrentCalendar(newHtml,source,id,spec,()=>{const p=parse();p.exceptions[1].intervals=normal();return p;}));
 });
+
+test("Keski-Espoo and Leppävaara current successor drops only elapsed December, retains future unknown holidays",()=>{
+  for(const id of ["fi-keski-espoon-uimahalli","fi-leppavaaran-uimahalli"]){
+    const time="2027-01-02T04:03:00Z",source={url:finnishCityPoolUrl(id),checkedAt:time},through="2027-01-31";
+    const parse=()=>({hours:["swim","entry"].map(kind=>({kind,label:kind,source,notes:[],validFrom:"2026-12-31",validTo:through,
+      week:Array.from({length:7},()=>normal())})),
+      exceptions:[{from:"2026-12-31",to:"2026-12-31",kind:"swim",intervals:[]},
+        {from:"2027-01-06",to:"2027-01-06",kind:"swim",unconfirmed:true}]});
+    const old={through,proof:saunaDocument(html).digest};
+    const expected=parseEspooCurrentCalendar(html,source,id,old,parse);
+    expected.hours.forEach(h=>h.validFrom="2027-01-01");
+    expected.exceptions=expected.exceptions.filter(e=>e.from>="2027-01-01");
+    const spec={...old,successor:{checkedAt:time,proof:saunaDocument(html).digest,key:saunaTimetableKey(expected)}};
+    assert.deepEqual(parseEspooCurrentCalendar(html,source,id,spec,parse),expected);
+    assert.throws(()=>parseEspooCurrentCalendar(html,source,id,spec,()=>{const p=parse();p.exceptions[1].unconfirmed=false;p.exceptions[1].intervals=[];return p;}),/timetable changed/);
+  }
+});

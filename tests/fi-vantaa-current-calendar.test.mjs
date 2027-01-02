@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {parseVantaaCurrentCalendar,applyVantaaCurrentDetails} from "../scripts/fi-vantaa-current-calendar.mjs";
 import {finnishCityPoolUrl} from "../scripts/finnish-icelandic-pool-hours.mjs";
-import {saunaDocument} from "../scripts/fi-sauna-hours.mjs";
+import {saunaDocument,saunaTimetableKey} from "../scripts/fi-sauna-hours.mjs";
 import {hoursFor,noticeApplies} from "../src/availability.ts";
 const now="2026-12-31T16:00:00Z";
 const article="https://www.vantaa.fi/fi/ajankohtaista/uutinen/korjaustoita-hakunilan-uimahallissa-ja-vetokannaksen-talviuimapaikalla-korson-uimahalli-sulkeutuu-ensi-kevaana";
@@ -39,4 +39,22 @@ test("Myyrmäki competition and repair days close pools only, gym remains separa
   assert.equal(s.notices.length,2);
   assert.match(s.notices[1].text,/kuntosali avoinna/);
   applyVantaaCurrentDetails(s,id,p);assert.equal(s.notices.length,2);
+});
+
+test("Korso and Myyrmäki exact January successors retain remaining scoped exceptions and closing status",()=>{
+ for(const [id,through] of [["fi-korson-uimahalli","2027-03-31"],["fi-myyrmaen-uimahalli","2027-03-06"]]){
+  const source={url:finnishCityPoolUrl(id),checkedAt:"2027-01-02T04:03:10Z"},x=result(id,through);
+  const old=x.parse;
+  const parse=(h,src,site,end)=>{const p=old(h,src,site,end);p.hours.forEach(g=>g.source=source);p.exceptions.push({from:"2026-12-31",to:"2026-12-31",kind:"swim",intervals:[]});return p;};
+  const expected=parse(main,source,id,through);
+  if(id==="fi-korson-uimahalli")for(const kind of ["swim","entry"])expected.exceptions.push({from:"2027-03-31",to:"2027-03-31",kind,unconfirmed:true});
+  expected.hours.forEach(h=>h.validFrom="2027-01-01");
+  expected.exceptions=expected.exceptions.filter(e=>e.from>="2027-01-01");
+  const proofs={...x.proofs,key:saunaTimetableKey(expected)};
+  const parsed=parseVantaaCurrentCalendar(main,source,id,extra,proofs,parse);
+  assert.deepEqual(parsed.hours,expected.hours);
+  assert.deepEqual(parsed.exceptions,expected.exceptions);
+  assert.equal(Boolean(parsed.vantaaClosure),id==="fi-korson-uimahalli");
+  assert.throws(()=>parseVantaaCurrentCalendar(main,source,id,extra,proofs,(...args)=>{const p=parse(...args);p.hours[0].week[0]=[];return p;}),/timetable changed/);
+ }
 });
