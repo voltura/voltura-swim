@@ -1,3 +1,4 @@
+import {applyPreciseRegistry163} from "./norwegian-precise-register163.mjs";
 import {applyIsafjordurInventory162} from "./iceland-isafjordur-inventory162.mjs";
 import {applyHaarby162} from "./danish-haarby162.mjs";
 import {applyKlaustur162} from "./iceland-klaustur162.mjs";
@@ -445,6 +446,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyBomloBaby162(market,facility,section,entry,checkedAt))changed=true;
   if(applyFurumoTower162(market,facility,section,entry,checkedAt))changed=true;
   if(applyValleRegister162(market,facility,section,entry,checkedAt))changed=true;
+  if(applyPreciseRegistry163(market,facility,section,entry,checkedAt))changed=true;
   if(applyDyreparkenTower161(market,facility,section,entry,checkedAt))changed=true;
   if(applyPhysicalTour161(market,facility,section,entry,checkedAt))changed=true;
   if(applyPoolAdaptations155(market,facility,section,entry,checkedAt))changed=true;
