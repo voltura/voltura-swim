@@ -1259,6 +1259,46 @@ for (const catalogue of [denmark, norway, iceland]) {
           assert.deepEqual(section,retained,id);
           continue;
         }
+        if(rule.andebuDetail130||rule.registryNominal130){
+          // These exact newer observations extend the already attributed
+          // width-only Andebu pool or named/blank registered school pool.
+          // Preserve the historical generic test on each predecessor.
+          if(rule.andebuDetail130){
+            assert.equal(id,"no-andebu-svommehall");
+            section.pools=[{name:"Svømmebasseng",width:10}];
+            section.sources.poolMeasurements={url:rule.url,checkedAt:"2027-01-01T10:58:31.351Z"};
+          }else if(id==="no-oyatun-svommehall"){
+            section.pools=[{name:"Opplæringsbasseng",kind:"teaching"}];
+            section.sources.poolMeasurements={url:"https://www.kvinnherad.kommune.no/download/18.790e625d194d84c07a2153/1739189700392/Reglar_og_rutinar_i_symjebassenga_2024.pdf",checkedAt:"2027-01-01T17:33:20.837Z"};
+          }else{
+            assert.ok(["no-tingvoll-svommehall","no-eide-svommehall","no-skiptvet-folkebad","no-lenangen-svommehall"].includes(id));
+            section.pools=[];delete section.sources.poolMeasurements;
+          }
+          delete section.poolCount;
+          const source={url:rule.url,checkedAt:rule.checkedAt},initial=structuredClone(section);
+          const early=new Date(Date.parse(rule.checkedAt)-1).toISOString();
+          assert.equal(recordNordicPoolReview(section,rule,{...source,checkedAt:early}),false,id);
+          assert.deepEqual(section,initial,id);
+          assert.ok(!nordicReviewedArticles(market,facility,early,true).some(page=>page.rules.includes(rule)),id);
+          const independent=structuredClone(section);
+          independent.pools=[{name:"Independent geometry",kind:"lap",length:25}];
+          const preserved=structuredClone(independent);
+          assert.equal(recordNordicPoolReview(independent,rule,source),false,id);
+          assert.deepEqual(independent,preserved,id);
+          assert.equal(applyNordicPoolReview(market,facility,section,entry,rule.checkedAt),true,id);
+          const r=rule.pools[0];
+          const expected=rule.andebuDetail130?{name:r.name,width:r.width,length:r.measuredLength,temperatureRangeApproximate:r.temperatureRangeApproximate,temperatureSource:source}:
+             {name:r.name,kind:r.kind,length:r.measuredLength,width:r.width};
+          assert.deepEqual(section.pools,[expected],id);
+          assert.deepEqual(section.sources.poolMeasurements,source,id);
+          const comparable=structuredClone(section);comparable.pools=initial.pools;comparable.sources=initial.sources;
+          if(initial.visit===undefined)delete comparable.visit;else comparable.visit=initial.visit;
+          assert.deepEqual(comparable,initial,id);
+          const published=structuredClone(section);
+          assert.equal(applyNordicPoolReview(market,facility,section,entry,rule.checkedAt),false,id);
+          assert.deepEqual(section,published,id);
+          continue;
+        }
         section.pools = (rule.inventory ?? []).map(name => ({ name }));
         const existing = rule.pools.filter(p => !p.add);
         for (const observation of existing) {
