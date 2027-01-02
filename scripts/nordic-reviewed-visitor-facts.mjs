@@ -1,3 +1,4 @@
+import {applySaks157} from "./danish-saks157.mjs";
 import {applySydthyYoga157} from "./danish-sydthy-yoga157.mjs";
 import {applyThy157} from "./danish-thy157.mjs";
 import {applySkals157} from "./danish-skals157.mjs";
@@ -299,6 +300,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyHeydalur156(market,facility,section,entry,checkedAt))changed=true;
   if(applyBakkaflot156(market,facility,section,entry,checkedAt))changed=true;
   if(applyGrettislaug156(market,facility,section,entry,checkedAt))changed=true;
+  if(applySaks157(market,facility,section,entry,checkedAt))changed=true;
   if(applySydthyYoga157(market,facility,section,entry,checkedAt))changed=true;
   if(applyThy157(market,facility,section,entry,checkedAt))changed=true;
   if(applySkals157(market,facility,section,entry,checkedAt))changed=true;
