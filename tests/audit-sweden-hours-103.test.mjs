@@ -1138,6 +1138,17 @@ test("Delphinen retains verifiable sessions and withholds the malformed Thursday
   assert.deepEqual(spans(section, "2027-01-01"), []);
   assert.equal(on(section, "2027-01-08"), null);
   assert.throws(() => parse(id, html.replace("31 Dec</span><span>11.00-14.30.30", "1 Jan</span><span>11.00-14.30.30")), /Delphinen/u);
+  const remaining = html.replace(term("31 Dec","11.00-14.30"),term("6 Jan","10.00-15.30"))
+    .replace(term("30 Dec","09.00-19.30")+term("31 Dec","11.00-14.30.30")+term("1 Jan","Stängt"),"")
+    .replace(term(weekdays[5],"09.00-19.30"),term(weekdays[5],"09.00-14.30"))
+    .replace(term(weekdays[6],"09.00-19.30"),term(weekdays[6],"12.00-16.30"));
+  const current = parse(id,remaining,{today:"2027-01-02",previous:section});
+  assert.deepEqual(spans(current,"2027-01-02"),[[540,870]]);
+  assert.deepEqual(spans(current,"2027-01-03"),[[720,990]]);
+  assert.equal(on(current,"2027-01-04"),null);
+  assert.deepEqual(current.exceptions.filter(r=>r.from==="2027-01-06").map(r=>r.intervals),[[{start:600,end:930}]]);
+  assert.throws(()=>parse(id,remaining,{today:"2027-01-01"}),/Delphinen/u);
+  assert.throws(()=>parse(id,remaining.replace("12.00-16.30","12.00-17.00"),{today:"2027-01-02"}),/Delphinen/u);
 });
 
 const balstaBoard = (label = "Simhallens entré/<br>Reception") => {

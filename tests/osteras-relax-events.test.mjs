@@ -19,6 +19,11 @@ test("Österåsbadet publishes the two bookable wellness programmes without open
   assert.ok(events.every(e => !("intervals" in e) && e.from === e.to));
   assert.equal(osterasRelaxNotices(page, "2027-01-01").length, 1);
   assert.equal(osterasRelaxNotices(page, "2027-01-16").length, 0);
+  const january=page.replace("2026-12-15T14:10:22+01:00","2027-01-01T09:19:39+01:00");
+  assert.deepEqual(osterasRelaxNotices(january,"2027-01-02"),[events[1]]);
+  assert.throws(()=>osterasRelaxNotices(january,"2026-12-31"),/edition/u);
+  assert.throws(()=>osterasRelaxNotices(january.replace("09:19:39","12:00:00"),"2027-01-02"),/edition/u);
+  assert.deepEqual(osterasRelaxNotices(january.replace("250 kr","260 kr"),"2027-01-02"),[]);
 });
 
 test("Österåsbadet rejects date, public-access, or booking-link changes independently", () => {

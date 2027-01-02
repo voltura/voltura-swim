@@ -961,11 +961,27 @@ function parseActic($, venue, source, today) {
     else addOverride(exceptions, group, date, windows);
   }
   if (withheld !== undefined) {
-    if (!exceptions.some(row => row.unconfirmed) || today < "2026-12-28" || today > "2027-01-03") {
+    const pool = entry.find(group => group.label === "Simhall öppen");
+    const dayIntervals = value => value === null ? null : value.map(({start,end})=>[start,end]);
+    const exactRemainingWeek = [
+      [[540,1170]],[[540,1170]],[[540,1170]],null,[],[[540,870]],[[720,990]],
+    ];
+    const poolOverrides=exceptions.filter(row=>row.label===pool?.label && row.kind===pool?.kind);
+    // Actic removed the elapsed 31 December malformed date from the list
+    // while leaving that exact Thursday typo in the currently displayed
+    // week. Recognise only the final weekend and the independently dated
+    // 6 January override, never reinterpret the malformed past time or
+    // promote this holiday week into the next ordinary programme.
+    const remaining = today >= "2027-01-02" && today <= "2027-01-03" &&
+      withheld===weekday("2026-12-31") && pool &&
+      JSON.stringify(pool.week.map(dayIntervals))===JSON.stringify(exactRemainingWeek) &&
+      poolOverrides.length===1 && poolOverrides[0].from==="2027-01-06" &&
+      poolOverrides[0].to==="2027-01-06" && Array.isArray(poolOverrides[0].intervals) &&
+      JSON.stringify(dayIntervals(poolOverrides[0].intervals))===JSON.stringify([[600,930]]);
+    if ((!exceptions.some(row => row.unconfirmed) && !remaining) || today < "2026-12-28" || today > "2027-01-03") {
       throw Error("Unverified Delphinen holiday programme");
     }
-    const pool = entry.find(group => group.label === "Simhall öppen");
-    pool.validFrom = "2026-12-28";
+    pool.validFrom = remaining ? today : "2026-12-28";
     pool.validTo = "2027-01-03";
   }
   return { hours: entry, exceptions, datedOnly: withheld !== undefined };
@@ -23766,9 +23782,14 @@ const osterasEvents = [
 
 export function osterasRelaxNotices(html, today, previous = []) {
   const page = load(html);
+  const edition=page("time[datetime]").first().attr("datetime");
+  // The municipality updated the exact same relaxation page on January 1.
+  // Expired family events are still excluded; the existing January event
+  // must independently satisfy its original full terms and booking link.
+  const currentEdition = today >= "2027-01-01" && edition==="2027-01-01T09:19:39+01:00";
   if (page("link[rel=canonical]").length !== 1 || page("link[rel=canonical]").attr("href") !== osterasRelaxUrl ||
       normal(page("main h1").text()) !== "Relaxavdelningen" ||
-      !page("time[datetime]").first().attr("datetime")?.startsWith("2026-12-15T")) {
+      (!edition?.startsWith("2026-12-15T") && !currentEdition)) {
     throw new Error("Unverified Österåsbadet Relax events edition");
   }
   return osterasEvents.flatMap(({ id, title, date, proof, text }) => {
