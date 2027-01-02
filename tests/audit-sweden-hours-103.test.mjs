@@ -792,6 +792,13 @@ test("Karlsrobadet reads the holiday-only accordions and keeps unstaffed entry l
   assert.ok(on(section, "2026-12-30", 2)[0].restricted);
   assert.equal(on(section, "2027-01-11"), null);
   assert.throws(() => parse(id, html.replace("Öppettider Hinderbana", "Reception")), /holiday programme/u);
+  const january=html.replace("2026-12-22T12:29:38","2027-01-02T14:12:46");
+  const current=parse(id,january,{today:"2027-01-02",previous:section});
+  assert.deepEqual(spans(current,"2027-01-06",1),[[375,1170]]);
+  assert.ok(on(current,"2027-01-06",2)[0].restricted);
+  assert.equal(on(current,"2027-01-11"),null);
+  assert.ok(!current.exceptions.some(x=>x.from.startsWith("2028")));
+  assert.throws(()=>parse(id,january.replace("Öppettider Hinderbana","Reception"),{today:"2027-01-02",previous:section}),/holiday programme/u);
 });
 
 

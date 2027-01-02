@@ -14385,9 +14385,13 @@ function parseKarlsrobadet($, _venue, source, today) {
   const aliases = ["mån", "tis", "ons", "tors", "fre", "lör", "sön"];
   const year = eslovYear($);
   const tables = $("main table");
-  const datedOnly = year === 2026 && heading($, "^Jullovs Öppettider Karlsrobadet").length === 1 &&
-    $("main time[datetime]").first().attr("datetime")?.startsWith("2026-12-22T") &&
-    $("link[rel=canonical]").attr("href") === source.url;
+  const updated=$("main time[datetime]").first().attr("datetime")??"";
+  const christmasHeading=heading($,"^Jullovs Öppettider Karlsrobadet");
+  const januaryEdition=year===2027&&/^2027-01-(?:0[2-9]|10)T/u.test(updated)&&updated.slice(0,10)<=today&&today<="2027-01-10"&&
+    normal(christmasHeading.text())==="Jullovs Öppettider Karlsrobadet (gäller den 21/12-10/1)";
+  const datedOnly = (year===2026&&updated.startsWith("2026-12-22T")||januaryEdition)&&christmasHeading.length===1&&
+    $("link[rel=canonical]").attr("href")===source.url;
+  const holidayYear=datedOnly?2026:year;
   const groups = [
     { name: /^Äventyrsbadet$/iu, label: "Äventyrsbadet", kind: "swim", poolKind: "leisure" },
     { name: /^Simhallen/iu, label: "Simhallen och undervisningsbassängen", kind: "swim" },
@@ -14427,7 +14431,7 @@ function parseKarlsrobadet($, _venue, source, today) {
       const passWindow = passRule && outdoorClockRanges(passRule[2])?.[0];
       for (const [label, value] of tableRows($, table).slice(1)) {
         const [day, month] = label.match(/\d{1,2}\/\d{1,2}/u)?.[0].split("/") ?? [];
-        const date = day && year ? dateOf(day + "/" + month, today, year + Number(month === "1")) : undefined;
+        const date = day && holidayYear ? dateOf(day + "/" + month, today, holidayYear + Number(month === "1")) : undefined;
         const intervals = windows(value ?? "");
         if (datedOnly && (!date || !intervals)) throw Error("Missing Karlsrobadet holiday clock");
         const weekday = label.match(weekdayStart)?.[0].toLowerCase();
