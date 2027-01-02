@@ -765,6 +765,7 @@ const tariffs = [
     url: "https://www.centerhotels.com/is/hotel-midgardur-reykjavik-midgardur-spa",
     checkedAt: "2026-12-30T09:22:13.180Z",
     digest: "b92fe2be3bb91c0109a147e160a10375d1feaea3b4ae4849a7604835f106b2df",
+    until: "2027-01-02T03:36:17.878Z", // Exact current operator receipt supersedes this article edition.
     proofs: ["Við komu fá gestir afhent handklæði, baðsloppa og inniskó.","það kostar 4.700 kr. á mann.","Bóka þarf aðgang að spainu með a.m.k. 24 tíma fyrirvara.","5 manna hóp eða fleiri er á 4.000 kr. á mann."],
     previous: {"url":"https://www.centerhotels.com/is/hotel-midgardur-reykjavik-midgardur-spa","checkedAt":"2026-12-11T11:00:54.992Z","title":"Miðgarður Spa","scope":"Stakur aðgangur að heilsulind","prices":["Stakur aðgangur 4.700 ISK","Hópar 5+ 4.000 ISK á mann"],"terms":["Handklæði, baðsloppur og inniskór innifalin. Bóka þarf með að minnsta kosti 24 tíma fyrirvara."]},
     venues: [

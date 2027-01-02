@@ -20,6 +20,18 @@ export const icelandTicketReviews = [
     previous:{url:"https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa",checkedAt:"2026-12-31T17:15:19.616Z",
       title:"Verð hjá Granda spa",scope:"Stök heimsókn",prices:["Aðgangur 5.900 ISK"],terms:["Aðgangur að tækjasal er innifalinn. Bóka þarf með að minnsta kosti 24 klst. fyrirvara."]},
     offer:{title:"Verð hjá Granda spa",scope:"Stök heimsókn",prices:["Aðgangur 5.900 ISK"],terms:["Aðgangur að tækjasal er innifalinn. Bóka þarf með að minnsta kosti 24 klst. fyrirvara."]}},
+  // Exact same published ordinary price and group price, current bilingual
+  // owner confirmation 02 Jan. EN projection ec8e7c775b7a1655dc66618185e13a7e0ce80bd5eabc38c702658a5148c1c8bb
+  // independently corroborates the price/booking terms; age-policy conflict
+  // remains in the existing visitor guidance, not the tariff.
+  {sectionId:"is-midgardur-spa",destination:["Miðgarður Spa","Center Hotels","0000","Miðgarður Spa","Laugavegur 120, 105 Reykjavík","mixed",true],
+    website:"https://www.centerhotels.com/en/hotel-midgardur-reykjavik-midgardur-spa",
+    url:"https://www.centerhotels.com/is/hotel-midgardur-reykjavik-midgardur-spa",checkedAt:"2027-01-02T03:36:17.878Z",
+    digest:"d40d7444c9597ee857083e4a189e918f6cda60b0dda32cb7da6d05960460c5fa",
+    proofs:["Við komu fá gestir afhent handklæði, baðsloppa og inniskó.","það kostar 4.700 kr. á mann.","Bóka þarf aðgang að spainu með a.m.k. 24 tíma fyrirvara.","5 manna hóp eða fleiri er á 4.000 kr. á mann."],
+    previous:{url:"https://www.centerhotels.com/is/hotel-midgardur-reykjavik-midgardur-spa",checkedAt:"2026-12-31T22:45:41.858Z",
+      title:"Miðgarður Spa",scope:"Stakur aðgangur að heilsulind",prices:["Stakur aðgangur 4.700 ISK","Hópar 5+ 4.000 ISK á mann"],terms:["Handklæði, baðsloppur og inniskór innifalin. Bóka þarf með að minnsta kosti 24 tíma fyrirvara."]},
+    offer:{title:"Miðgarður Spa",scope:"Stakur aðgangur að heilsulind",prices:["Stakur aðgangur 4.700 ISK","Hópar 5+ 4.000 ISK á mann"],terms:["Handklæði, baðsloppur og inniskór innifalin. Bóka þarf með að minnsta kosti 24 tíma fyrirvara."]}},
   {sectionId:"is-hilton-reykjavik-spa",destination:hiltonCurrentPin,url:hiltonCurrentUrl,checkedAt:hiltonTransitionAt,digest:hiltonCurrentDigest,
     proofs:["Reykjavík Spa Hilton - Admission Spa admission: ISK 6.900 Hotel guest rate: ISK 4.590","The minimum age for access to Reykjavík Spa Hilton and massage treatments is 16 years."],
     offer:hiltonCurrentOffer},
