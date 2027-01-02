@@ -1,17 +1,21 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
-import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
-import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
+import {swedishAmenityPages,refreshSwedishAmenities} from "../scripts/swedish-amenity-article.mjs";
+import {swedishAmenityReviews,swedishVisitorNotes} from "../scripts/swedish-amenity-reviews.mjs";
 test("Malung rehab-only 34 C and reported outdoor whirlpool remain scoped notes", async () => {
- const rows=swedishAmenityReviews.filter(x=>x.sectionId==="malung-salens-simhall"&&x.noteOnly);
+ assert.ok(swedishAmenityReviews.every(r=>!r.noteOnly));
+ const rows=swedishVisitorNotes.filter(x=>x.sectionId==="malung-salens-simhall"&&x.noteOnly);
  assert.equal(rows.length,2);
  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=rows[0].destination;
  const s={id:rows[0].sectionId,name:sName,address,environment,reservationOnly,website:rows[0].website,amenities:{hotTub:{available:true}},hours:[],pools:[{name:"Multibassängen",kind:"teaching",length:12}],visit:{notes:["Current independent note."],links:[]},sources:{}};
+ const tower=swedishAmenityReviews.find(r=>r.sectionId===s.id&&r.key==="divingTower");
+ assert.ok(tower);
+ s.amenities.divingTower={available:tower.available,source:{url:tower.url,checkedAt:tower.checkedAt},validTo:tower.validTo,guidance:tower.guidance};
  const sibling={...structuredClone(s),id:"another-pool"};
  const f={id:rows[0].facilityId,name,operator,municipalityCode,sections:[s,sibling]},prior=structuredClone(f);
- const a=reviewedFilterArticles(rows,swedishAmenityArticle,"swedishAmenities"),safe=async()=>undefined,now="2027-01-02T13:30:00Z";
- const refresh=()=>a.refreshSweden([f],new Map(),assert.fail,safe,now,"2027-01-02");
+ const safe=async()=>undefined,now="2027-01-02T13:30:00Z";
+ assert.ok(rows.every(r=>swedishAmenityPages(f,s,"2027-01-02").some(p=>p.url===r.url&&p.keys.includes("visitor"))));
+ const refresh=()=>refreshSwedishAmenities([f],new Map(),assert.fail,safe,now,"2027-01-02");
  await refresh();
  assert.match(s.visit.notes[1],/Vid rehabpassen.*34 °C/);
  assert.match(s.visit.notes[1],/Temperaturen under ordinarie badtid är inte bekräftad/);
