@@ -53,7 +53,7 @@ test("building accessibility preserves existing data and explicit limitations; e
   if(r.conference){assert.match(note,/statliga konferensavtal/);assert.doesNotMatch(note,/90 cm/);}
   else assert.match(note,/90 cm/);
   assert.equal(s.address,r.address);assert.deepEqual(s.amenities.gym,f.sections[0].amenities.gym);assert.deepEqual(s.pools,f.sections[0].pools);assert.deepEqual(s.hours,[]);assert.deepEqual(s.closure,f.sections[0].closure);assert.equal(s.visit.links.length,2+(r.extraLinks?.length??0));
-  const changed=await collectAdditionalHotelBuildingAccess(out,out.sections[0],later,async u=>u===r.hotelUrl?p[u].replace(r.hotelEvidence[0],"Separat byggnad"):p[u],attempt);assert.equal(changed.sections[0].amenities.accessible.available,null);assert.deepEqual(changed.sections[0].visit.notes,f.sections[0].visit.notes);
+  const changed=await collectAdditionalHotelBuildingAccess(out,out.sections[0],later,async u=>u===r.hotelUrl?p[u].replace(r.hotelEvidence[0],"Separat byggnad"):p[u],attempt);assert.equal(changed.sections[0].amenities.accessible.available,null);assert.deepEqual(changed.sections[0].visit.notes,[...f.sections[0].visit.notes,...(r.partialAccessNote?[r.partialAccessNote]:[])]);
   const expired=await collectAdditionalHotelBuildingAccess(out,out.sections[0],r.conference?"2028-01-01T00:00:00Z":"2030-07-01T00:00:00Z",read,attempt);assert.equal(expired.sections[0].amenities.accessible.available,null);
   assert.equal((await collectAdditionalHotelBuildingAccess({...f,municipalityCode:"0000"},undefined,now,read,attempt)).sections[0].amenities.accessible,undefined);
   const retry=await collectAdditionalHotelBuildingAccess(f,s,later,async()=>{throw Error("transport")},attempt);assert.deepEqual(retry.sections[0].amenities.accessible,s.amenities.accessible);
@@ -167,4 +167,18 @@ test("Blommenhof hotel-building declaration never becomes a spa accessibility cl
  const removed=await collectAdditionalHotelBuildingAccess(out,s,later,async u=>u===r.hotelUrl?p[u].replace(r.hotelEvidence[0],"Separat byggnad"):p[u],attempt);
  assert.equal(removed.sections[0].amenities.accessible.available,null);
  assert.deepEqual(removed.sections[0].visit.notes,f.sections[0].visit.notes);
+});
+
+test("Copperhill direct spa FAQ explicitly limits access and prevents hotel-wide claim",async()=>{
+ const r=rules.find(r=>r.id==="copperhill-level-spa"),f=create(r),p=pages(r),read=async u=>p[u];
+ const out=await collectAdditionalHotelBuildingAccess(f,undefined,now,read,attempt),s=out.sections[0];
+ assert.equal(s.amenities.accessible.available,null);
+ assert.ok(s.visit.notes.includes(r.partialAccessNote));
+ assert.ok(s.visit.links.some(l=>l.url==="https://www.copperhill.se/hotellet/om-copperhill/faq/"));
+ const old=structuredClone(out);old.sections[0].amenities.accessible.available=true;
+ old.sections[0].amenities.accessible.guidance=s.visit.notes.find(n=>n.includes("tillgänglig väg till spaet"));
+ assert.equal(correctBlommenhofBuildingScope([old],later),true);
+ assert.deepEqual(old,out);
+ const modified=await collectAdditionalHotelBuildingAccess(f,undefined,now,async u=>u.includes("/faq/")?p[u].replace("spaavdelningen har begränsad tillgänglighet","spaavdelningen är helt tillgänglig"):p[u],attempt);
+ assert.equal(modified.sections[0].amenities.accessible,undefined);
 });

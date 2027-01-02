@@ -87,7 +87,7 @@ export async function collectDeclaredBuildingAccess(f,previous,stamp,fetchOffici
   const value=live===true?{available:true,source:{url:r.url,checkedAt:stamp},guidance:note}:live===undefined&&prior&&now-Date.parse(prior.source.checkedAt)<14*86400000?{...prior}:undefined;
   if(value&&r.buildingAccessOnly){value.available=null;delete value.guidance;}
   const visit=s.visit??{notes:[],links:[]},notes=visit.notes.filter(n=>n!==note),vlinks=visit.links.filter(l=>!links.some(x=>x.url===l.url&&x.title===l.title));
-  if(value){notes.push(note);for(const l of links)if(!vlinks.some(v=>v.url===l.url))vlinks.push(l);}
+  if(value){notes.push(note);if(r.partialAccessNote&&!notes.includes(r.partialAccessNote))notes.push(r.partialAccessNote);for(const l of links)if(!vlinks.some(v=>v.url===l.url))vlinks.push(l);}
   if(!value&&!owned(s,r,now)&&!visit.notes.includes(note))return f;
   return {...f,sections:[{...s,amenities:{...s.amenities,accessible:value??{available:null}},visit:{...visit,notes,links:vlinks}}]};
 }

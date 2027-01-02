@@ -2,16 +2,18 @@ import {collectDeclaredBuildingAccess} from "./swedish-vana-building-access.mjs"
 const avropa="https://www.avropa.se/ramavtal/ramavtalsomraden/rese--och-motestjanster/",print="https://www.avropa.se/HotelConferenceAgreementPage/ShowAccessibility/";
 const conference=(size,passage)=>({size,start:"2024-01-01",end:"2027-12-31",passage,parking:"framkomlig gångväg från parkering till huviúdentré (för person som använder rullstol/rullator)?"});
 const raw=[
- {id:"copperhill-level-spa",name:"Copperhill Level Spa",operator:"Copperhill Mountain Lodge",city:"Åre",municipalityCode:"2321",address:"Åre Björnen 62",environment:"mixed",hotel:"Copperhill Mountain Lodge",
+ // Official spa-specific FAQ 2027-01-02T11:50:42.712Z raw f02f32da4f31a296130375caf6c63b9367e2f6d65f8e4e35fce68c6ff217fcc4; normalized 03bb13e4ffb6887b1b2371a84bb066fbd73e3a8100cc44793f7dd890968a08a1.
+ {id:"copperhill-level-spa",buildingAccessOnly:true,name:"Copperhill Level Spa",operator:"Copperhill Mountain Lodge",city:"Åre",municipalityCode:"2321",address:"Åre Björnen 62",environment:"mixed",hotel:"Copperhill Mountain Lodge",
   contractId:"23.3-17848-2025-001",contractAddress:"Björnen Copperhill 60 837 97 Åre",contractHeading:"Jämtlands län - Åre",category:5,contractPath:"hotelltjanster/jamtlands-lan/are/are---behovskategori-5/",printId:1211313,
   site:"https://www.copperhill.se/spa/",spaTitle:"Spa | Lyxigt spa i Åre med fjällutsikt | Copperhill Mountain Lodge",spaHeading:"Spa with a view",spaEvidence:["om du är hotellgäst eller extern besökare.","Vårt spa har två inomhuspooler, en utomhuspool"],
   hotelUrl:"https://www.copperhill.se/hotellet/om-copperhill/",hotelTitle:"Om Copperhill | Exklusivt designhotell | Copperhill Mountain Lodge",hotelHeading:"Ett designhotell av internationella mått",hotelEvidence:["När Copperhill öppnade 2008 var det Nordens största träbyggnad","För avkoppling erbjuder hotellet ett välrenommerat spa"],
-  extraPages:[{url:"https://www.strawberry.se/spa/sverige/are/spa-copperhill-mountain-lodge/",title:"Spapaket på Copperhill Mountain Lodge i Åre | Strawberry",heading:"Spa med panoramavy över Årefjällen",evidence:["Adress Björnen Copperhill 62, 837 97 Åre"]}],
+  extraPages:[{url:"https://www.strawberry.se/spa/sverige/are/spa-copperhill-mountain-lodge/",title:"Spapaket på Copperhill Mountain Lodge i Åre | Strawberry",heading:"Spa med panoramavy över Årefjällen",evidence:["Adress Björnen Copperhill 62, 837 97 Åre"]},{url:"https://www.copperhill.se/hotellet/om-copperhill/faq/",title:"Vanliga frågor | FAQ & information | Copperhill Mountain Lodge",heading:"Vanliga frågor & svar",evidence:["Vänligen notera att spaavdelningen har begränsad tillgänglighet."]}],
+  partialAccessNote:"Hotellet uppger att spaavdelningen har begränsad tillgänglighet. Kontakta Copperhill för att planera besöket.",
   // Independently verified immutable 2024 signed supplier annex, p57, section
   // 4.61.1 explicitly names postal 60 and visiting 62 for this same hotel.
   // SHA256 2b4fab4e9ba906e39f8113bb81829ca4adc9b5626116055fc5d8cc1e4a6b3d86.
   // No recurring full historical PDF download or address overwrite.
-  extraLinks:[{title:"Avropa – samma hotell, postadress 60 och besöksadress 62 (2024, s. 57)",url:"https://www.avropa.se/globalassets/bilagor/1.-aktuella-rao/konferenser-och-moten-2022/hp-61-150-kompl/23.3-264-2024-010.pdf?v=8dc7582d6389b00#page=57"}]},
+  extraLinks:[{title:"Avropa – samma hotell, postadress 60 och besöksadress 62 (2024, s. 57)",url:"https://www.avropa.se/globalassets/bilagor/1.-aktuella-rao/konferenser-och-moten-2022/hp-61-150-kompl/23.3-264-2024-010.pdf?v=8dc7582d6389b00#page=57"},{title:"Copperhill – begränsad tillgänglighet i spaet",url:"https://www.copperhill.se/hotellet/om-copperhill/faq/"}]},
  {id:"garden-spa-ronneby-brunn",name:"Garden Spa Ronneby Brunn",operator:"Ronneby Brunn",city:"Ronneby",municipalityCode:"1081",address:"Reddvägen 2",environment:"indoor",hotel:"Ronneby Brunn Hotell",
   contractId:"23.3-15031-2024-155",contractAddress:"Reddvägen 2 372 73 Ronneby",contractHeading:"Blekinge län - Ronneby",category:4,contractPath:"hotelltjanster/blekinge-lan/ronneby2/ronneby---behovskategori-4/",printId:1073900,
   site:"https://ronnebybrunn.se/garden-spa/spa-2/",spaTitle:"Spa på Ronneby Brunn",spaHeading:[],spaEvidence:["Garden Spa boka spapaket Boka dagspapaket","Dagspapaket SE ALLA DAGSPAPAKET"],
@@ -132,17 +134,25 @@ export function collectAdditionalHotelBuildingAccess(f,previous,stamp,fetchOffic
 
 // Apply this evidence correction to a cached/previous catalogue too; a verified
 // general hotel document cannot be exposed as a verified spa-level filter.
-export function correctBlommenhofBuildingScope(facilities,stamp){
- const r=byId.get("blommenhof-skogens-ro"),f=facilities.find(f=>f.id===r.id),s=f?.sections?.[0],a=s?.amenities?.accessible;
- const at=Date.parse(a?.source?.checkedAt),now=Date.parse(stamp);
- if(!f||f.name!==r.name||f.operator!==r.operator||f.municipalityCode!==r.municipalityCode||
-  !Array.isArray(f.sections)||f.sections.length!==1||s?.id!==r.id||s.name!==r.name||s.website!==r.site||s.address!==r.address||
-  s.environment!==r.environment||a?.available!==true||a.source?.url!==r.url||!Number.isFinite(at)||!Number.isFinite(now)||at>now||
-  !a.guidance?.includes("tillgänglig väg till spaet, hissens aktuella drift, omklädningsrum och bassängernas vatteninträde är inte verifierade."))return false;
- const note=a.guidance;
- s.amenities.accessible={...a,available:null};delete s.amenities.accessible.guidance;
- const visit=s.visit??={notes:[],links:[]};if(!visit.notes.includes(note))visit.notes.push(note);
- if(!visit.links.some(l=>l.url===r.url))visit.links.push({url:r.url,title:"Avropa – hotellets tillgänglighetsdeklaration"});
- if(!visit.links.some(l=>l.url===r.regional))visit.links.push({url:r.regional,title:"Avropa – gällande konferensavtal i "+r.city});
- return true;
+export function correctScopedHotelBuildingAccess(facilities,stamp){
+ let changed=false;
+ const now=Date.parse(stamp);
+ for(const r of additionalHotelBuildingRules.filter(r=>r.buildingAccessOnly)){
+  const f=facilities.find(f=>f.id===r.id),s=f?.sections?.[0],a=s?.amenities?.accessible;
+  const at=Date.parse(a?.source?.checkedAt);
+  if(!f||f.name!==r.name||f.operator!==r.operator||f.municipalityCode!==r.municipalityCode||
+   !Array.isArray(f.sections)||f.sections.length!==1||s?.id!==r.id||s.name!==r.name||s.website!==r.site||s.address!==r.address||
+   s.environment!==r.environment||a?.available!==true||a.source?.url!==r.url||!Number.isFinite(at)||!Number.isFinite(now)||at>now||
+   !a.guidance?.includes("tillgänglig väg till spaet, hissens aktuella drift, omklädningsrum och bassängernas vatteninträde är inte verifierade."))continue;
+  const note=a.guidance;
+  s.amenities.accessible={...a,available:null};delete s.amenities.accessible.guidance;
+  const visit=s.visit??={notes:[],links:[]};if(!visit.notes.includes(note))visit.notes.push(note);
+  if(r.partialAccessNote&&!visit.notes.includes(r.partialAccessNote))visit.notes.push(r.partialAccessNote);
+  if(!visit.links.some(l=>l.url===r.url))visit.links.push({url:r.url,title:"Avropa – hotellets tillgänglighetsdeklaration"});
+  if(!visit.links.some(l=>l.url===r.regional))visit.links.push({url:r.regional,title:"Avropa – gällande "+(r.conference?"konferensavtal":"hotellavtal")+" i "+r.city});
+  for(const link of r.extraLinks??[])if(!visit.links.some(l=>l.url===link.url))visit.links.push({...link});
+  changed=true;
+ }
+ return changed;
 }
+export const correctBlommenhofBuildingScope=correctScopedHotelBuildingAccess;
