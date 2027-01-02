@@ -228,13 +228,20 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
     if (section.id === "fi-saariselan-sauna") {
       const entry=review.entries[0];
       if (entry.inventory) {
-        assert.equal(review.entries.length,2);
+        assert.equal(review.entries.length,3);
         const gym=review.entries[1];
         assert.equal(gym.url,entry.url);
         assert.equal(gym.digest,entry.digest);
         assert.equal(gym.checkedAt,"2027-01-01T18:05:00.000Z");
         assert.equal(gym.negativeProofThrough,"2027-06-30");
         assert.deepEqual(gym.amenities,{gym:false});
+        const tower=review.entries[2];
+        assert.equal(tower.url,entry.url);
+        assert.equal(tower.digest,entry.digest);
+        assert.equal(tower.checkedAt,entry.checkedAt);
+        assert.equal(tower.negativeProofThrough,"2027-06-30");
+        assert.deepEqual(tower.amenities,{divingTower:false});
+
         assert.equal(entry.checkedAt,"2027-01-01T12:47:28.952Z");
         assert.deepEqual(entry.inventory,[]);
         assert.deepEqual(entry.pools.map(p=>p.name),["Drop-poreallas","Kylmäallas ulkona"]);
