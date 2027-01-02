@@ -611,7 +611,13 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         assert.deepEqual(section.sources.poolMeasurements, { url, checkedAt }, section.id);
       }
       for (const rule of entry.pools ?? []) {
-        const pool = section.pools.find(p => p.name === rule.name);
+        // The current complete Matinkylä owner inventory supersedes the
+        // old unidentified LIPAS label but preserves this exact 50m
+        // main-basin lane and temperature proof.
+        const restoredMatinkyla=section.id==="fi-matinkylan-uimahalli"&&rule.name==="Pääallas"&&review.entries.some(e=>e.matinkylaPoolScope139);
+        if(restoredMatinkyla)assert.deepEqual(section.pools.map(p=>p.name),
+          ["Iso allas","Opetusallas 14×10 m","Monitoimi- ja kuntoutusallas 15×10 m","Kahluuallas","Kylmävesiallas"]);
+        const pool = section.pools.find(p => p.name === (restoredMatinkyla?"Iso allas":rule.name));
         assert.ok(pool, section.id + " " + rule.name);
         if (section.id === "fi-kruunupuiston-kylpyla" && entry.geometryPrior) {
           const prior = fi.facilities.find(f=>f.id===section.id).sections[0].pools.find(p=>p.name===rule.name);
@@ -661,6 +667,8 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
           "Palmuaseman 13.12.2020 julkaistussa omakohtaisessa esteettömyysarviossa Aulangon monitoimialtaassa ja kuntouintialtaassa oli levyallasnostimet suihkupyörätuolia varten. Naisten pukutiloissa oli esteetön wc, ja suihkupyörätuoleja oli lainattavana. Molemmat altaat löytyvät myös nykyisestä kylpyläkuvauksesta. Nostinten ja apuvälineiden nykyistä saatavuutta tai toimintaa ei ole vahvistettu; kysy kylpylästä ennen käyntiä.",
         ]:section.id==="fi-saunatemppeli-tampere"&&entry.url==="https://talviuimarit.fi/saunominen-2/"?[
           entry.note,review.entries.find(e=>e.culturalProgrammeNote).scopedNote,
+        ]:section.id==="fi-matinkylan-uimahalli"&&review.entries.some(e=>e.matinkylaPoolScope139)?[
+          entry.note,"Espoon kaupungin nykyisessä allasluettelossa on viisi allasta. LIPASin aiempaa nimeämätöntä 6 metrin allasmerkintää ei ole yksiselitteisesti kohdistettu kaupungin nimeämiin altaisiin; merkinnästä ei ole päätelty erillistä kuudetta allasta. Kahluu- ja kylmävesialtaan pituutta ei ole vahvistettu.",
         ]:[entry.note];
         assert.deepEqual(section.visit.notes, expectedNotes, section.id);
         assert.deepEqual(section.sources.visit, { url, checkedAt });
