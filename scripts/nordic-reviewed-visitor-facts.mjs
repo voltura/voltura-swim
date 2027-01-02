@@ -5,6 +5,7 @@ import {applyMeetWater143} from "./norwegian-meet-water143.mjs";
 import {applyTromsoObservedTariff143} from "./norwegian-tromso-observed-tariff143.mjs";
 import {applyAnkerskogenTower141,applyAnkerskogenTherapy141} from "./norwegian-ankerskogen-tower141.mjs";
 import {applyOrlandClasses142} from "./norwegian-orland-classes142.mjs";
+import {applyArdalClasses145} from "./norwegian-ardal-classes145.mjs";
 import {applyValerPhysical143} from "./norwegian-valer-physical143.mjs";
 import {applyRoykenEvidence142} from "./norwegian-royken-evidence142.mjs";
 import {applyBritanniaAccess141} from "./norwegian-britannia-access141.mjs";
@@ -222,6 +223,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyBrattvagStatus141(market,facility,section,entry,checkedAt))changed=true;
   if(applyStemmemyrenVanngym141(market,facility,section,entry,checkedAt))changed=true;
   if(applyOrlandClasses142(market,facility,section,entry,checkedAt))changed=true;
+  if(applyArdalClasses145(market,facility,section,entry,checkedAt))changed=true;
   if(applyValerPhysical143(market,facility,section,entry,checkedAt))changed=true;
   if(applyRoykenEvidence142(market,facility,section,entry,checkedAt))changed=true;
   if(applyBritanniaAccess141(market,facility,section,entry,checkedAt))changed=true;
