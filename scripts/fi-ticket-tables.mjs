@@ -7126,3 +7126,35 @@ finnishTicketTables.push({...urpola156Prior,retiredAt:undefined,currentProof:und
     {title:"Saunamaraton, seitsemän saunaa ja kaksi kylpyä",scope:"Vain touko–syyskuu, yksityisryhmän ennakkovaraus",prices:["2 300 € + 9 €/henkilö"],
       terms:["Viiden saunan paketin lisäksi puumaja- ja keinusauna sekä höyrykylpy; vain touko–syyskuussa. Tarkista vapaa aika operaattorilta."]}
   ]});
+
+// Current standing Laguna product is distinct from the dated Sauna Hopping
+// ticket. Operator native 2027-01-02T12:19:22.439Z SHA256
+// 01a707b28ae1c841b58b8d196021c66b9ecaf606ddd78939226cae9a230d64b2.
+// Exact regional Visit Jyväskylä and Visit Finland product descriptions
+// independently confirm EUR25 and year-round availability:
+// https://visitjyvaskyla.fi/tuotteet/hemmottelusauna-laguna-beachilla/
+// 12:19:38.661Z SHA256 8bafafcc3e8c3c36c2543fcfb325b38bbabf5e335734150bf2c08727cf304cc6
+// https://www.visitfinland.com/en/product/10a99ed4-690b-4f10-8004-a37ce10df1bb/pampering-sauna-at-lakelands-laguna-beach/
+// 12:19:38.813Z SHA256 94545589b962a64853629f09f6bd6d722bdfe936e0d8c2b9c09fd04a2f85d212.
+// Private group offers are separate; retain the exact independent public
+// January 23 event and its receipt (not all five saunas on other dates).
+finnishTicketTables.push({
+  section:"fi-revontulen-saunamaailma-hankasalmi",owner:"Revontulen Saunamaailma",operator:"Revontuli Resort",code:"077",name:"Revontulen Saunamaailma",
+  website:"https://revontuli.fi/en/sauna-eng/",address:"Revontulentie 1, 41500 Hankasalmi",environment:"mixed",
+  url:"https://revontuli.fi/laguna-beach/",checkedAt:"2027-01-02T12:19:22.439Z",
+  digest:"d3a818515de75ab22b38be3cff7f71d2451a7f0bd7fff776919b19e01f1858bb",
+  evidence:["Koko Laguna Beach sis. Laguna-saunat, iglusaunan sekä ulkoporealtaan 2,5 h 250 €",
+    "Yksi Laguna-sauna 1h yksityisvuorolle alkaen 50 €",
+    "Yleinen Hemmottelusaunavuoro perjantaisin ja lauantaisin klo 17-21 25 € /aikuinen"],
+  supplementalAdmission:{url:"https://keskisuomi.fi/en/event/revontuli-sauna-hopping-103/",offers:[{
+    title:"Sauna Hopping 23.1.2027 klo 17–21",
+    prices:["Aikuinen 29 €","Alle 12-vuotias lapsi 14,50 €"],
+    terms:["Maksu etukäteen nettikaupassa tai vastaanotossa."]}]},
+  offers:[
+    {title:"Laguna Beach – yleinen hemmottelusaunavuoro",scope:"Aikuisten Laguna- ja iglusaunakäynti, ei koko saunamaailman Sauna Hopping",
+      prices:["Aikuinen 25 €"],terms:["Perjantaisin ja lauantaisin klo 17–21 operaattorin julkaisemana. Sisältää Laguna- ja iglusaunat sekä yhteisen ulkoporealtaan. Tarkista vuoron saatavuus varauksesta."]},
+    {title:"Laguna Beach – yksityisvaraus",scope:"Erikseen varattava sauna tai koko Laguna Beach; ei henkilöhinta",
+      prices:["Yksi Laguna-sauna alkaen 50 € / 1 h","Koko Laguna Beach 250 € / 2,5 h"],
+      terms:["Koko alueen vuokraan sisältyvät Laguna-saunat, iglusauna ja ulkoporeallas. Tarkista vapaa aika operaattorilta."]}
+  ],
+});
