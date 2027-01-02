@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
 import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
 import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
-const expected = [["delsbo-utebad", "relaxArea"], ["ekbacksbadet-utebad", "relaxArea"], ["eriksdalsbadets-utomhusbassanger", "relaxArea"], ["stora-skondals-bassangbad", "relaxArea"]];
+const expected = [["delsbo-utebad", "relaxArea"], ["ekbacksbadet-utebad", "relaxArea"], ["eriksdalsbadets-utomhusbassanger", "relaxArea"], ["stora-skondals-bassangbad", "relaxArea"], ["umelagun", "relaxArea"], ["kvarnbadet", "relaxArea"]];
 for (const [id,key] of expected) test("Exact municipal outdoor seating " + id + ":" + key, async () => {
  const r=swedishAmenityReviews.find(x=>x.sectionId===id&&x.key===key);
  assert.ok(r);assert.equal(r.available,true);
