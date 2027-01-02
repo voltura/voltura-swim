@@ -1,3 +1,4 @@
+import {applyDaySpa157Receipt} from "./norwegian-day-spa157.mjs";
 import {applyReviewedGrimseyProgramme} from "./iceland-grimsey-current-hours.mjs";
 import {applyOlosaunaJanuaryHours} from "./fi-olosauna-january-hours.mjs";
 import {applyLahtiFebruaryClosure} from "./fi-lahti-february-closure.mjs";
@@ -1525,6 +1526,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       ? "append-only" : "skip";
   })) candidate.generatedAt = checkedAt;
   if (applyDecemberReview(candidate, reviewedSeed, checkedAt)) candidate.generatedAt = checkedAt;
+  if (reviewedSeed && applyDaySpa157Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedGrimseyProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedOrimattilaProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyPeurunkaHolidayProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
