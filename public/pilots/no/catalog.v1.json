@@ -45823,12 +45823,19 @@
             {
               "name": "25 m basseng",
               "kind": "lap",
-              "length": 25
+              "length": 25,
+              "lanes": 6,
+              "lanesSource": {
+                "url": "https://byggeprosjekter.bygg.no/2026-vestland/myrane-idrettshall-og-svommeanlegg/2931505",
+                "checkedAt": "2027-01-02T00:24:51.369Z"
+              },
+              "depthMaximum": 3.8
             },
             {
               "name": "Opplæringsbasseng",
               "kind": "teaching",
-              "length": 12.5
+              "length": 12.5,
+              "width": 9.7
             }
           ],
           "amenities": {
@@ -45841,7 +45848,13 @@
               "guidance": "Kommunen beskriver badstue i Askøy Arena, også i det separate gratis mandagstilbudet. Sjekk aktuell tilgang og vilkår."
             },
             "hotTub": {
-              "available": null
+              "available": false,
+              "source": {
+                "url": "https://askoy.kommune.no/aktuelt/gratis-svomming-hver-mandag-i-askoy-arena",
+                "checkedAt": "2027-01-02T00:24:05.679Z"
+              },
+              "validTo": "2027-06-30",
+              "guidance": "Kommunen og den organiserte svømmearrangøren beskriver begge de to ordinære bassengene i Askøy Arena: 25 m treningsbasseng og varmt opplæringsbasseng. Ikke eget offentlig boblebad dokumentert i denne komplette bassengoversikten; integrerte dyser eller utstyr omtales ikke."
             },
             "gym": {
               "available": null
@@ -45853,7 +45866,13 @@
               "available": null
             },
             "cafe": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://askoyhallene.no/arenaer/askoy-arena/",
+                "checkedAt": "2027-01-02T00:24:06.942Z"
+              },
+              "validTo": "2027-06-30",
+              "guidance": "Kiosk i arenaens fellesareal ved resepsjon og lobby. Dette er ikke dokumentasjon på en egen kafé ved bassengkanten, bemanning eller bestemte åpningstider."
             },
             "babysim": {
               "available": true,
@@ -45865,7 +45884,13 @@
               "guidance": "Øyane SK tilbyr babysvøm 1 fra 12 uker og babysvøm 2 fra 9 måneder ved Askøy Arena i vårperioden 12. januar–9. mars 2027. Avklar påmelding og vilkår med klubben."
             },
             "accessible": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://byggeprosjekter.bygg.no/2026-vestland/myrane-idrettshall-og-svommeanlegg/2931505",
+                "checkedAt": "2027-01-02T00:24:51.369Z"
+              },
+              "validTo": "2027-06-30",
+              "guidance": "Den ferdige arenaen er dokumentert med tilkomst til opplærings-/terapibassenget for bevegelseshemmede. Type hjelpemiddel, selvstendig overføring, aktuell tilgjengelighet og eventuell tilkomst til treningsbassenget er ikke stadfestet; avklar med anlegget."
             },
             "relaxArea": {
               "available": null
@@ -45935,8 +45960,8 @@
               "checkedAt": "2027-01-01T22:56:02.894Z"
             },
             "poolMeasurements": {
-              "url": "https://askoyhallene.no/arenaer/askoy-arena/",
-              "checkedAt": "2027-01-01T22:55:04.409Z"
+              "url": "https://byggeprosjekter.bygg.no/2026-vestland/myrane-idrettshall-og-svommeanlegg/2931505",
+              "checkedAt": "2027-01-02T00:24:51.369Z"
             },
             "hours": {
               "url": "https://askoyhallene.no/besok/apningstider/",
@@ -45950,7 +45975,8 @@
           "visit": {
             "notes": [
               "25 m svømmebasseng og 12,5 m opplæringsbasseng med hev-/senkbar bunn. Operatøren beskriver kiosk og trimrom for lag tilknyttet IRA; ordinær publikumsadgang til trimrommet og kioskens åpningstider er ikke stadfestet.",
-              "Kommunen beskriver et separat gratis mandagstilbud med Psykiatrialliansen kl. 14–15 for svømmedyktige; avklar aktuelt program med arrangøren. Dette er ikke ordinær publikumsbadetid."
+              "Kommunen beskriver et separat gratis mandagstilbud med Psykiatrialliansen kl. 14–15 for svømmedyktige; avklar aktuelt program med arrangøren. Dette er ikke ordinær publikumsbadetid.",
+              "Prosjektrapporten etter overlevering i mars 2026 dokumenterer seks baner i treningsbassenget, maksimal dybde 3,8 m (også oppgitt av operatøren), og et opplæringsbasseng på 12,5 × 9,7 m. Rapporten oppgir bare klargjøring for stupetårn, ikke at et tårn er installert."
             ],
             "links": [
               {
@@ -45976,6 +46002,18 @@
               {
                 "title": "Øyane SK – babysvøm",
                 "url": "https://www.tryggivann.no/finnkursklubb.aspx?arr=96&kurstype=10"
+              },
+              {
+                "title": "Dokumentert ferdig svømmeanlegg (2026)",
+                "url": "https://byggeprosjekter.bygg.no/2026-vestland/myrane-idrettshall-og-svommeanlegg/2931505"
+              },
+              {
+                "title": "Operatørens spørsmål og svar",
+                "url": "https://askoyhallene.no/faq/"
+              },
+              {
+                "title": "Psykiatrialliansens svømmetilbud",
+                "url": "https://psykiatrialliansen.no/nyhet.php?id=275&lang=1"
               }
             ]
           }

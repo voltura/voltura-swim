@@ -1,4 +1,5 @@
 import {isDeepStrictEqual} from "node:util";
+import {applyAskoyArenaEvidence130} from "./norwegian-askoy-arena-evidence130.mjs";
 import {reviewedArticleFingerprint} from "./nordic-review-article-source.mjs";
 
 const base="https://askoyhallene.no/",operator="Askøyhallene KF",municipality="Askøy",municipalityCode="4627",contact=base+"kontakt/";
@@ -46,7 +47,9 @@ export function askoyReviewedSeed(){
    s.amenities.classes={available:true,source:facts,guidance:"Operatøren tilbyr egen vanngym mandag 09–10 og torsdag 11–12 og 20–21. Avklar neste økt, ferieavvik og betaling med badet."};
    s.visit={notes:["Hovedbasseng 12 × 7,5 m og eget barnebasseng. Anlegget oppgir nominell vanntemperatur 34 °C. Sittebenker med bobler og massasjedyser er i barnebassenget; dette dokumenterer ikke et separat boblebad.","Operatøren beskriver tilrettelagt garderobe, personheis og rullestolrampe ned i bassenget. Vanngym har egen betaling og egen oppgitt økttid; sjekk aktuell programplan."],links};
   }
-  return {id:r.id,name:r.name,operator,municipality,municipalityCode,directory:contact,sections:[s]};
+  const facility={id:r.id,name:r.name,operator,municipality,municipalityCode,directory:contact,sections:[s]};
+  if(r.arena)applyAskoyArenaEvidence130(facility);
+  return facility;
  });
 }
 export function askoyVenue(market,f){
@@ -59,7 +62,7 @@ export function askoyReviewSources(r){return [r.website,prices.url];}
 // times or unrelated amenities. Ordinary current owner identity must match.
 export function applyAskoyPrices(f,at,venueHtml,priceHtml){
  const r=askoyVenue("no",f);if(!r||!askoyDue(at)||reviewedArticleFingerprint(venueHtml,r.website).digest!==r.digest||reviewedArticleFingerprint(priceHtml,prices.url).digest!==prices.digest)return false;
- const s=f.sections[0];let changed=false;
+ const s=f.sections[0];let changed=r.arena&&applyAskoyArenaEvidence130(f,at);
  s.admission=s.admission?.map(x=>{
   if(x.url!==prices.url||Date.parse(x.checkedAt)>Date.parse(at)||!ticketRows(r,x.checkedAt).some(t=>isDeepStrictEqual(t,x)))return x;
   changed=true;return {...x,checkedAt:at};
