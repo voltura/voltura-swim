@@ -7,6 +7,7 @@ import {withReviewedSeparateIndoorWhirlpool,reviewedSeparateIndoorWhirlpoolAddit
 import {withKatariinaPoolScope} from "./fi-katariina-pool-scope.mjs";
 import {withMatinkylaPoolScope139} from "./fi-matinkyla-pool-scope139.mjs";
 import {withFiSpaPhysical121,fiSpaPhysical121AdditionalReviews} from "./fi-spa-physical121.mjs";
+import {fi149SecondReviews} from "./fi-winter-scope149-second.mjs";
 import {withFiSpaTowers121Extra} from "./fi-spa-towers121-extra.mjs";
 
 // Kurikka's exact standing village profile (published 2021) says the
@@ -8498,6 +8499,7 @@ export const finnishVisitorReviews=[
   }),
   ...adaptedBySection.values(),
   ...reviewedSeparateIndoorWhirlpoolAdditionalReviews,
+  ...fi149SecondReviews,
 ].map(withReviewedSeparateIndoorWhirlpool).map(withHarjavaltaTower146).map(withKatariinaPoolScope).map(withMatinkylaPoolScope139).map(withFiSpaPhysical121).concat(fiSpaPhysical121AdditionalReviews).map(withFiSpaTowers121Extra).map(r=>r.section==="fi-sarvijoen-maauimala"&&r.code==="301"&&r.address==="Eemelintie 1, 66340 Sarvijoki"&&r.environment==="outdoor"&&[
   "https://api.lipas.fi/v1/sports-places/98166",
   "https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/sarvijoen-maauimala/"

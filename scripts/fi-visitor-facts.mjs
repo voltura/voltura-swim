@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import { finnishPlaces } from "./finnish-places.mjs";
+import {matchesFi149Second} from "./fi-winter-scope149-second.mjs";
 import { finnishVisitorReviews } from "./fi-reviewed-visitor-facts.mjs";
 import { recordNordicPoolReview } from "./nordic-reviewed-pools.mjs";
 import { recordFlamingoSportLane } from "./fi-flamingo-sport-lane.mjs";
@@ -635,6 +636,8 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
   if ((entry.completeCoolInventory||entry.basinInventoryOnly) && appendCoolInventoryBasins(section,entry,source,checkedAt)) changed=true;
   for (const [key, available] of Object.entries(entry.basinInventoryOnly ? {} : entry.amenities ?? {})) {
     const prior = section.amenities[key];
+    const scoped149Second=entry.scoped149Second===true&&matchesFi149Second(section,entry,key,available);
+    if(entry.scoped149Second&&!scoped149Second)continue;
     const note = entry.amenityNotes?.[key];
     const guidance = key === "classes" ? entry.classGuidance : note;
     // A named dated course/event is not a permanent amenity. It may add
@@ -782,7 +785,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       (entry.courseValidFrom !== "2027-01-11" || dateIn({checkedAt}) < entry.courseValidFrom))continue;
     if (entry.positiveProofThrough !== undefined && (entry.courseValidTo !== undefined ||
         entry.negativeProofThrough !== undefined ||
-        !(scoped125Positive || scoped122MonninkylaPositive || scoped118Positive || scoped117Positive || scoped114Positive || scoped111Positive || scoped110Positive || kemiExistingBubble && entry.positiveProofThrough === "2027-04-30" ||
+        !(scoped149Second || scoped125Positive || scoped122MonninkylaPositive || scoped118Positive || scoped117Positive || scoped114Positive || scoped111Positive || scoped110Positive || kemiExistingBubble && entry.positiveProofThrough === "2027-04-30" ||
           siilasPhysicalSauna && entry.positiveProofThrough === "2027-03-31" ||
           vahajarviSeasonalTower && entry.positiveProofThrough === "2027-06-30" ||
           vartiokylaSeasonalSauna && entry.positiveProofThrough === "2027-04-30" ||
@@ -1571,11 +1574,11 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===(exactCoolInventory[2]??"2027-06-30") && section.environment==="indoor" &&
       (!coolInventoryAdditions[section.id] || section.poolCount===undefined) && section.pools?.length===exactCoolInventory[1].length &&
       exactCoolInventory[1].every(expected=>section.pools.some(p=>sameCoolInventoryPool(p,expected)));
-    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || distinctGymVisitorScope || ohrasaariSeparateGym || vaasaSeparateClubSauna || sotkuWinterAmenities || scoped105Amenity || scoped106Amenity || scoped107Amenity || scoped108Amenity || scoped109Amenity || scoped110Amenity || scoped111Amenity || scoped112Amenity || scoped113Amenity || scoped114Amenity || scoped115Amenity || scoped116Amenity || scoped117Amenity || scoped118Amenity || scoped119Amenity || scoped121Amenity || scoped122Amenity || scoped123Amenity || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || kuhmoPadasjokiWhirlpool || piispalaWhirlpool || matchesReviewedSeparateIndoorWhirlpool(section,entry,key,negativeEnd) || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
+    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || distinctGymVisitorScope || ohrasaariSeparateGym || vaasaSeparateClubSauna || sotkuWinterAmenities || scoped105Amenity || scoped106Amenity || scoped107Amenity || scoped108Amenity || scoped109Amenity || scoped110Amenity || scoped111Amenity || scoped112Amenity || scoped113Amenity || scoped114Amenity || scoped115Amenity || scoped116Amenity || scoped117Amenity || scoped118Amenity || scoped119Amenity || scoped121Amenity || scoped122Amenity || scoped123Amenity || scoped149Second || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || kuhmoPadasjokiWhirlpool || piispalaWhirlpool || matchesReviewedSeparateIndoorWhirlpool(section,entry,key,negativeEnd) || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
     const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;
-    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || (kemiExistingBubble || siilasPhysicalSauna || vahajarviSeasonalTower || vartiokylaSeasonalSauna || stGeorgeAccessibleRoute || aaltoOutdoorRest || apparaOutdoorRest || scoped110Positive || scoped111Positive || scoped114Positive || scoped117Positive || scoped118Positive || scoped122MonninkylaPositive || scoped125Positive || vasatokkaAccessibleRoute) && entry.positiveProofThrough !== undefined) ||
+    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || (kemiExistingBubble || siilasPhysicalSauna || vahajarviSeasonalTower || vartiokylaSeasonalSauna || stGeorgeAccessibleRoute || aaltoOutdoorRest || apparaOutdoorRest || scoped110Positive || scoped111Positive || scoped114Positive || scoped117Positive || scoped118Positive || scoped122MonninkylaPositive || scoped125Positive || scoped149Second || vasatokkaAccessibleRoute) && entry.positiveProofThrough !== undefined) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd) ||
         !Number.isFinite(Date.parse(courseEnd)) || dateIn({checkedAt}) > courseEnd ||
         prior?.validTo && prior.validTo !== courseEnd)) continue;
