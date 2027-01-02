@@ -6906,3 +6906,49 @@ finnishTicketTables.push({section:"fi-ahveniston-maauimala",facility:"fi-ahvenis
   url:"https://www.appara.fi/ahveniston-maauimala",checkedAt:"2027-01-02T05:54:24.757Z",digest:"dc15ddd403f212f0b5cd414834ea8c525f07d8466044442236956d962a6781ce",
   evidence:["Ahveniston maauimalassa on yksi suuri allas","Maauimalan hinnasto Yksittäisliput Tyyppi Hinta Aikuiset 5,10€ Lapset/Opiskelijat 3,5€ Alle 4v lapset Ilmaiseksi aikuisen seurassa Perhelippu (2aik + 2 lasta) 15€ Eläkeläiset (klo 8-16) 3,5€ Varusmiehet, työttömät 3,5€ Saattaja 2€ Sarjakortit (10x) Tyyppi Hinta Aikuiset 45€ Lapset ja alennusryhmät 30€","Pääset vesiesterataan 5e/päivä hintaan, normaalin maauimalalipun lisäksi."],
   offers:[ahvenistoPrior142],updated:[{...ahvenistoPrior142,terms:["Vesiesterata 5 €/päivä maauimalalipun lisäksi.","Kausikohde. Operaattorin 2.1.2027 tarkistettu julkaistu, päiväämätön hinnasto; kesäkauden 2027 lopullisia hintoja eikä aukioloa ole vahvistettu. Tarkista ennen käyntiä."]}],through:"2027-03-31"});
+
+// Current exact Alajärvi comprehensive municipal tariff; the general
+// visitor page also still labels these current 1.1.2026 rates beside the
+// new-year 2027 closures (native 2027-01-02T11:39:39.599Z,
+// SHA256 11f1adf93171ad7bc99487ae6d764d33b96ddd2c29a4924f5b69eb840de5924e).
+// Dedicated tariff article native 11:46:34.766Z,
+// SHA256 ced5835b2c91dd2c04b39f2b9a87f7e9830d076070ee00651ca52f5e75918e0a.
+// This expands the independently published current offer, not an annual
+// assumption or generic ticket carried to another sports facility.
+const alajarvi155At="2027-01-02T11:46:34.766Z";
+const alajarvi155Prior=finnishTicketTables.find(item=>item.section==="fi-alajarven-uimahalli");
+alajarvi155Prior.retiredAt=alajarvi155At;
+finnishTicketTables.push({...alajarvi155Prior,retiredAt:undefined,checkedAt:alajarvi155At,
+  previousUrl:alajarvi155Prior.url,url:"https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/uimahallin-hinnasto/",
+  digest:"58b804600c47e5e250f26395055fa80ada8a353d0cf2c733926130a0ee91fc02",
+  evidence:["Uimahallin hinnasto, voimassa 1.1.2026 alkaen Uimahallilipulla pääsee myös kuntosalille. Uintiaika 1,5 tuntia.",
+    "Aikuiset 8,00 € Lapset (4 – 16 vuotiaat) 4,00 €", "Henkilökohtaisen avustajan ilmaiseen sisäänpääsyyn oikeuttava kortti esitettävä kassalla) 3,00 € 0,00 €", "Pesumaksu (uimapuku ja/tai pyyhe) 2,00 € Vuokrapyyhe Vuokrauimapuku 2,00 € 2,00 € Asiakaskortin lunastusmaksu 10,00 €",
+    "Sarjalippu 10 kpl 25 kpl 50 kpl kk-kortti** Aikuiset 70,00 € 150,00 € 300,00 € 60,00 € Muut 55,00 € 105,00 € 175,00 € 45,00 € Lapset (alle 17v.) 35,00 € 85,00 € 135,00 € 30,00 €",
+    "½ vuoden kortti** Vuosilippu** Aikuiset 210,00 € Aikuiset 380,00 € Muut (ei työttömät) 160,00 € Muut (ei työttömät) 250,00 € Lapset (alle 17v.) 120,00 € Lapset (alle 17v.) 200,00 €"],
+  updated:[
+    {...alajarvi155Prior.offers[0],prices:[...alajarvi155Prior.offers[0].prices,
+      "Ohjaaja, terapeutti tai muu ohjaava henkilö maksavan asiakkaan seurassa 3 €","Henkilökohtainen avustaja maksutta avustettavan seurassa (esitä oikeuttava kortti)"],
+      terms:[...alajarvi155Prior.offers[0].terms,"Alennukseen oikeuttava kortti on esitettävä pyydettäessä; ryhmävaraukset etukäteen."]},
+    {title:"Uinnin ja kuntosalin sarja- ja kausikortit",scope:"Yksittäisten asiakkaiden sarja- ja kausituotteet",prices:[
+      "10 / 25 / 50 kertaa: aikuiset 70 / 150 / 300 €, muut 55 / 105 / 175 €, alle 17-vuotiaat 35 / 85 / 135 €",
+      "Kuukausikortti: aikuiset 60 €, muut 45 €, alle 17-vuotiaat 30 €",
+      "Puolivuosikortti: aikuiset 210 €, muut (ei työttömät) 160 €, alle 17-vuotiaat 120 €",
+      "Vuosikortti: aikuiset 380 €, muut (ei työttömät) 250 €, alle 17-vuotiaat 200 €",
+      "Ladattavan asiakaskortin lunastusmaksu 10 €"],terms:["Puolivuosikortti voimassa 6 kk ensimmäisestä leimauksesta. Tarkista alennusryhmän ja kortin voimassaolon ehdot hinnastosta."]},
+    {title:"Erilliset välinevuokrat",scope:"Lisäpalvelut, eivät uintilippuja",prices:["Vuokrapyyhe 2 €","Vuokrauimapuku 2 €","Pesumaksu 2 €"],terms:[]},
+  ]});
+
+// Bodom direct operator article, 2027-01-02T11:47:04.608Z and
+// 11:46:33.272Z identical raw SHA256 1293b16ee689b0fd158a255cde6ed7fa9b074e0abaaba1905326ccc3f57c5d94.
+// Independent current regional Visit Espoo public sauna entry corroborates
+// EUR12, towel EUR4 and children with adult free. The newly documented
+// separate Backstage & Relentless private rental is NOT a public ticket.
+const bodom155Url="https://www.bodombar.com/";
+const bodom155Public={title:"Saunan kertamaksu",prices:["Sauna (walk-in) 12 €"],terms:["Lapset maksutta aikuisen seurassa.","Pyyhevuokra 4 €."]};
+finnishTicketTables.push({section:"fi-bodom-bar-sauna",owner:"Bodom Bar & Sauna",operator:"Bodom Bar & Sauna",code:"049",name:"Bodom Bar & Sauna",
+  website:bodom155Url,address:"Merituulentie 35, 02200 Espoo",environment:"indoor",url:bodom155Url,
+  previousUrl:"https://www.visitespoo.fi/en/visitor/see-do/sauna/espoos-public-saunas",checkedAt:"2027-01-02T11:47:04.608Z",
+  digest:"ac4dfd93c675b7a28dc123547a40f3a468410f8096f6f61ee89588b122f55d38",
+  evidence:["Walk ins are welcome at all times 12€ (towel rent 4€). Kids coming with an adult are free.","Backstage lounge and the Relentless sauna will be reserved for your party exclusively, up to 20 people.","Pricing for Fridays and Saturdays: 300€ per 2 hrs 400€ per 3 hrs 500€ per 4 hrs"],
+  offers:[bodom155Public],updated:[bodom155Public,{title:"Backstage & Relentless -saunan yksityisvuokra",scope:"Enintään 20 henkilön yksityinen tila ja sauna; ei yleinen saunalippu.",
+    prices:["Pe–la 300 € / 2 h","Pe–la 400 € / 3 h","Pe–la 500 € / 4 h"],terms:["Sisältää Backstage-oleskelutilan, Relentless-saunan, erillisen äänentoiston, TV:n, dartsin ja seurueen pyyhkeet.","Muiden viikonpäivien varaukset ja hinnat operaattorilta."]}]});

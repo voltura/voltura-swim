@@ -828,3 +828,16 @@ export const finnishTicketReviews = [
     updated: [{ title: "Sauna", prices: ["Aikuiset 28 €", "Lapset 22 €", "Alle 3-vuotiaat maksutta"], terms: ["Alle 18-vuotiaat aina aikuisen seurassa.", "Hintaan sisältyy pyyhe, laudeliina, shampoo ja vesi."] }],
   },
 ];
+
+// Current Kultur sauna full operator article, repeated natively 2 January
+// 11:46:33.222Z and 11:47:04.552Z. The normalized identity is unchanged
+// between reads; the new January 13 programme is explicitly published
+// alongside the still-current standing public tariff.
+const kulttuuri155At="2027-01-02T11:47:04.552Z";
+const kulttuuri155Prior=finnishTicketReviews.find(item=>item.section==="fi-kulttuurisauna-helsinki");
+kulttuuri155Prior.retiredAt=kulttuuri155At;
+finnishTicketReviews.push({...kulttuuri155Prior,retiredAt:undefined,currentProof:undefined,reservationOnly:false,checkedAt:kulttuuri155At,
+  digest:"f1c9d71a5db983b4e0e8c66e1db18a2cb924ba17da87472ec07072d12b8e8ed0",
+  evidence:[...kulttuuri155Prior.currentProof.evidence,"If you are a first-time bather at Kulttuurisauna, we recommend to come alone.",
+    "Duration of sauna reservation is 90 min.","Bookings are paid at the sauna upon arrival. No cash accepted."],
+});
