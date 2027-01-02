@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
 import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
 import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
-const expected=["tumlaren","lidkopings-badhus"];
+const expected=["tumlaren","lidkopings-badhus","myresjo-simhall"];
 for(const id of expected)test("Scoped ordinary seating at "+id,async()=>{
  const r=swedishAmenityReviews.find(x=>x.sectionId===id&&x.key==="relaxArea");assert.ok(r);assert.equal(r.available,true);
  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
