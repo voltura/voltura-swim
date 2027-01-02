@@ -721,6 +721,7 @@ const tariffs = [
     url: "https://reykjabod.is/",
     checkedAt: "2026-12-30T09:22:10.475Z",
     digest: "6ef11f5c5d7e20530a9dc9a280f5db3d7ea29533a0bd1e2eed79c16f0a9e8355",
+    until: "2027-01-02T03:43:10.892Z", // Exact current operator package prices supersede this edition.
     proofs: ["Classic admission Hot Springs Pass","Price from 8,900 ISK Find out more Signature admission Hot Springs & Bathhouse Pass","Price from 16,900 ISK"],
     previous: {"url":"https://reykjabod.is/","checkedAt":"2026-12-11T12:10:22.568Z","title":"Aðgangur í Reykjaböð","scope":"Stakur almennur Hot Springs Pass","prices":["Classic frá 8.900 ISK"],"terms":["Signature með Bathhouse er sérpakki frá 16.900 ISK, bundinn við 18 ára og eldri."]},
     offer: {"title":"Aðgangur í Reykjaböð","scope":"Stakur almennur Hot Springs Pass","prices":["Classic frá 8.900 ISK"],"terms":["Signature með Bathhouse er sérpakki frá 16.900 ISK."]},

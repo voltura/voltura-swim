@@ -32,6 +32,17 @@ export const icelandTicketReviews = [
     previous:{url:"https://www.centerhotels.com/is/hotel-midgardur-reykjavik-midgardur-spa",checkedAt:"2026-12-31T22:45:41.858Z",
       title:"Miðgarður Spa",scope:"Stakur aðgangur að heilsulind",prices:["Stakur aðgangur 4.700 ISK","Hópar 5+ 4.000 ISK á mann"],terms:["Handklæði, baðsloppur og inniskór innifalin. Bóka þarf með að minnsta kosti 24 tíma fyrirvara."]},
     offer:{title:"Miðgarður Spa",scope:"Stakur aðgangur að heilsulind",prices:["Stakur aðgangur 4.700 ISK","Hópar 5+ 4.000 ISK á mann"],terms:["Handklæði, baðsloppur og inniskór innifalin. Bóka þarf með að minnsta kosti 24 tíma fyrirvara."]}},
+  // Current owner landing page + both named package pages checked 02 Jan:
+  // /hotsprings 9a6e4b0c81dc5744859241571a6e50af0c38eac3c1132ffd0e5c68a4dbcd6e97
+  // /bathhouse 72ef37742a57d4314134ff56e52ef352d1521b86b1a674d4166894d75855e2d1.
+  // Both are published starting prices, not a quoted reservation price.
+  {sectionId:"is-reykjabod",destination:["Reykjaböð","Reykjaböð","8717","Reykjaböð","Reykjadalur, 810 Hveragerði","mixed",false],
+    url:"https://reykjabod.is/",checkedAt:"2027-01-02T03:43:10.892Z",
+    digest:"5ce327c4c579c9340426807b9b40148ef65c810f82220fcf6e1cbd76931181c5",
+    proofs:["Classic admission Hot Springs Pass","Price from 9,490 ISK Find out more Signature admission Hot Springs & Bathhouse Pass","Price from 18,490 ISK"],
+    previous:{url:"https://reykjabod.is/",checkedAt:"2027-01-01T01:15:02.084Z",title:"Aðgangur í Reykjaböð",scope:"Stakur almennur Hot Springs Pass",prices:["Classic frá 8.900 ISK"],terms:["Signature með Bathhouse er sérpakki frá 16.900 ISK."]},
+    previousAlternatives:[{url:"https://reykjabod.is/",checkedAt:"2026-12-11T12:10:22.568Z",title:"Aðgangur í Reykjaböð",scope:"Stakur almennur Hot Springs Pass",prices:["Classic frá 8.900 ISK"],terms:["Signature með Bathhouse er sérpakki frá 16.900 ISK, bundinn við 18 ára og eldri."]}],
+    offer:{title:"Aðgangur í Reykjaböð",scope:"Stakur almennur Hot Springs Pass",prices:["Classic frá 9.490 ISK"],terms:["Signature með Bathhouse er sérpakki frá 18.490 ISK."]}},
   {sectionId:"is-hilton-reykjavik-spa",destination:hiltonCurrentPin,url:hiltonCurrentUrl,checkedAt:hiltonTransitionAt,digest:hiltonCurrentDigest,
     proofs:["Reykjavík Spa Hilton - Admission Spa admission: ISK 6.900 Hotel guest rate: ISK 4.590","The minimum age for access to Reykjavík Spa Hilton and massage treatments is 16 years."],
     offer:hiltonCurrentOffer},
