@@ -1,3 +1,4 @@
+import {applySpaInventory161} from "./nordic-spa-inventory161.mjs";
 import {applyTommerup161} from "./danish-tommerup161.mjs";
 import {applyCapitalInventory161} from "./iceland-capital-inventory161.mjs";
 import {applyFrederik160} from "./danish-frederik160.mjs";
@@ -538,6 +539,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     const source = { url: review.url, checkedAt: review.checkedAt };
     if (recordNordicVisitorFacts(section, review, source, false, checkedAt)) changed = true;
   }
+  if(applySpaInventory161(market,facility,section,entry,checkedAt))changed=true;
   return changed;
 }
 
