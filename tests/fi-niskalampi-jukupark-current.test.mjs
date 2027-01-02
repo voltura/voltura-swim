@@ -60,3 +60,23 @@ test("Tampere outdoor seasonal closure retires only exact legacy redundant holid
   old.exceptions.pop();
   assert.equal(r.ownsPrevious(old,result,new Date(source.checkedAt)),false);
 });
+test("Niskalampi current owner pair plus municipal season proof retains original New Year receipt",()=>{
+  const currentMain=doc("Current owner dates"),currentSeason=doc("Current regular season dates"),municipal=doc("Municipal explicit 2027 season"),
+    currentEvent=doc("Historical event current page"),currentNewYear=doc("Historical exact closing time"),regional=doc("Exact event envelope"),municipalEvent=doc("Exact Jan2 event identity");
+  const currentAt="2027-01-02T06:38:14.746Z",historicalAt="2026-12-31T23:45:35.702Z";
+  const r=niskalampiCurrentPool({main:hash(main),season:hash(season),event:hash(event),newYear:hash(newYear),current:{
+    checkedAt:currentAt,main:hash(currentMain),season:hash(currentSeason),municipal:hash(municipal),
+    event:hash(currentEvent),newYear:hash(currentNewYear),regional:hash(regional),municipalEvent:hash(municipalEvent),historicalAt}});
+  const old=r.parse(main,{url:r.url,checkedAt:historicalAt},r.id,{regularPage:season,eventPage:event,newYearPage:newYear});
+  const e={regularPage:currentSeason,eventPage:currentEvent,newYearPage:currentNewYear,municipalPage:municipal,regionalPage:regional,municipalEventPage:municipalEvent},src={url:r.url,checkedAt:currentAt};
+  const next=r.parse(currentMain,src,r.id,e);
+  assert.equal(next.hours[0].source.checkedAt,currentAt);
+  assert.deepEqual(next.exceptions.find(x=>x.from==="2026-12-31"),old.exceptions.find(x=>x.from==="2026-12-31"));
+  assert.ok(next.exceptions.filter(x=>["2027-01-02","2027-01-30","2027-02-27","2027-03-27"].includes(x.from)&&x.label.startsWith("Koko Kansan")).every(x=>x.intervals[0].start===840&&x.intervals[0].end===1140&&x.source.url.startsWith("https://www.visitmikkeli.fi/")));
+  assert.ok(!next.exceptions.some(x=>x.label.startsWith("Koko Kansan")&&x.unconfirmed));
+  assert.deepEqual(next.exceptions.find(x=>x.from==="2027-02-27"&&x.label.startsWith("Niskalammen")).intervals,[]);
+  assert.ok(r.ownsPrevious({...old,sources:{hours:{url:r.url,checkedAt:historicalAt}}},next,new Date(currentAt)));
+  assert.throws(()=>r.parse(currentMain,{...src,checkedAt:"2027-01-02T06:38:14.000Z"},r.id,e));
+  for(const [key,val] of [["municipalPage",doc("Wrong dates")],["regionalPage",doc("Wrong event hours")],["municipalEventPage",doc("Wrong event day")],["regularPage",season],["newYearPage",newYear],["eventPage",event]])
+    assert.throws(()=>r.parse(currentMain,src,r.id,{...e,[key]:val}));
+});
