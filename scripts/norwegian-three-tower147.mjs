@@ -128,6 +128,20 @@ export const threeTower147=[
    {url:"https://www.lorenskog.kommune.no/handlers/bv.ashx/i5322a7d5-0f29-4cd6-bbdf-da82303a2714/w1200/q11899/ke7df5a91b8fa/ferdig-svommehall-2.jpg",bytes:147601,sha256:"56a5f4dee29db730ebbe077ffa0654fcebf108e8346a4a3a1399bf8b8358c2eb"}],
   pools:[["Konkurransebasseng","lap",25],["Opplæringsbasseng","teaching",12]],basinSource:"https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/ofte-stilte-sporsmal/",
   guidance:"Kommunen oppgir at Fjellhamar arena har konkurransebasseng og opplæringsbasseng, og at stupebrett finnes på Kjenn folkebad, ikke Fjellhamar. Den ferdige anleggsbeskrivelsen og kommunens bilder viser de to bassengrommene uten eget fast hevet stupetårn. Lave startpaller er ikke stupetårn. Gjelder ikke Kjenn, regler, tillatelse eller sikkerhet ved stuping og hopping, eller dagens drift. Ny kontroll senest 30. juni 2027."
+ },
+ {sectionId:"no-langhusbadet",website:"https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/",
+  directory:"https://svom.no/svommehaller",
+  destination:["Langhusbadet","Nordre Follo kommune","3207","Langhusbadet","Berghagan 6A","indoor",false],
+  location:[59.760548,10.842152],
+  url:"https://www.arklf.no/langhusbadet",checkedAt:"2027-01-02T08:30:22.476Z",articleCheckedAt:"2027-01-02T08:29:22.631Z",digest:"94b204f6a1db9e770b34651b9dee2bab1f13d30a56592006b01ce1f471b75e6e",
+  proof:"Anlegget omfatter klubblokaler, en sosial sone og et konkurransebasseng med åtte baner, hvor tre av banene er utstyrt med heve- og senkebunn. Bassenget er bygget i stål og har dimensjonene 25 x 21 meter.",
+  current:{checkedAt:"2027-01-02T08:29:22.262Z",digest:"f1675dcd93bd75120086efa2893fc38f2b6ff36f421443ee69a5918c1d14a01d",proof:"Bassenget er på 25m x 21m (konkurransebasseng) og er inndelt i åtte baner. Tre baner har heve- og senkbar bunn."},
+  club:{url:"https://kolbotnil.no/vare-idretter/svomming/langhusbadet-og-sofiemyrhallen",checkedAt:"2027-01-02T08:29:22.812Z",digest:"797a9c35f2c3f9782cb7789e2b4303470c36bcc26deeb3e2c731f76b467f4e64"},
+  gallery:[
+   {url:"https://res.cloudinary.com/ssp/image/fetch/w_1110,c_fill,ar_3.166666/https://www.nordrefollo.kommune.no//globalassets/nordre-follo/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/toppbilde/langhusbadet_svommehall_ski_03777.jpg",bytes:140763,sha256:"9d3932da070b452453f5d5e2e5d52b5dc2ba1bd5ffe5f843abd4babf1842d185"},
+   {url:"https://kolbotnil.no/storage/media/241/conversions/Langhusbadet_SEPT2024-main.webp?v=1791395678",bytes:58858,sha256:"120140989b0967e758b98fcaeea48f11c1e6f4cbe1e890c8ee21398c0da7be7d"}],
+  pools:[["Konkurransebasseng","lap",25]],basinSource:"https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/",
+  guidance:"Kommunen og arkitekten dokumenterer ett fysisk konkurransebasseng i ferdige Langhusbadet, med tre baner med hev-/senkebunn. Kommunens og svømmeklubbens bilder av den ferdige hallen fra motsatte ender viser ikke eget fast hevet stupetårn. Lave startpaller er ikke stupetårn. Gjelder ikke Sofiemyr, regler, tillatelse eller sikkerhet ved stuping og hopping, eller dagens drift. Ny kontroll senest 30. juni 2027."
  }
 ];
 function exactPools(s,r){
