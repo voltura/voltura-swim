@@ -1,4 +1,5 @@
 import {recordNorwegianNewVenue130} from "./norwegian-new-venue-physical130.mjs";
+import {applyAskoyTerapibad130} from "./norwegian-askoy-terapibad130.mjs";
 import {recordNorwegianNewVenue129} from "./norwegian-new-venue-physical129.mjs";
 import {norwegianHotelAccess126Reviews,recordNorwegianHotelAccess126} from "./norwegian-hotel-access126.mjs";
 import {recordNorwegianCafeScope125} from "./norwegian-cafe-scope125.mjs";
@@ -109,6 +110,7 @@ export const nordicVisitorReviews = Map.groupBy([...danishVisitorReviews, ...dan
 // reconfirm them, replace contrary evidence, or infer anything from silence.
 export function applyNordicVisitorReview(market, facility, section, entry, checkedAt) {
   let changed = applyNordicPoolReview(market, facility, section, entry, checkedAt);
+  if(applyAskoyTerapibad130(market,facility,section,entry,checkedAt))changed=true;
   if(market==="is"&&applyForestBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applySuldalBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applyFlakeDatePrice123(facility,section,entry,checkedAt))changed=true;
