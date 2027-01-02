@@ -1,3 +1,4 @@
+import {isVarbergCalendar150,collectVarbergCalendar150,cachedVarbergCalendar150} from "./swedish-varberg-calendar150.mjs";
 import {isLandbadetStandingRule,collectLandbadetStanding} from "./swedish-landbadet-admission-144.mjs";
 import {isTjornbroStandingRule,parseTjornbroStanding} from "./swedish-tjornbro-admission-143.mjs";
 import {isOrmobadetStandingRule,parseOrmobadetStanding} from "./swedish-ormobadet-admission-143.mjs";
@@ -407,6 +408,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if(active)values=parseFalsterboStanding(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "torebodaAnnual138") {
     if(active) values=parseTorebodaAnnual(await fetchOfficial(rule.url),rule,today);
+  } else if (rule.format === "varbergCalendar150") {
+    if(active) values=await collectVarbergCalendar150(rule,fetchOfficial,today);
   } else if (rule.format === "siljansnasCombined137") {
     if(active) values=parseSiljansnasCombined(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "sonjasCamping2027") {
@@ -616,6 +619,7 @@ function inactivePublicDayEdition(facility,section,rule,today) {
   if(facility.id==="falsterbo-utomhuspool"&&section.id===facility.id&&rule.url==="https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/falsterbo-utomhuspool"&&rule.title==="Badentré"&&rule.validTo==="2026-12-31")return today>rule.validTo;
   if(facility.id==="ormobadet"&&section.id===facility.id&&rule.url==="https://www.laget.se/KongaSK/Page/259486"&&rule.title==="Badentré 2026"&&rule.validTo==="2026-12-31")return today>rule.validTo;
   if(facility.id==="landbadet-uddevalla"&&section.id===facility.id&&rule.url==="https://www.uddevallasim.se/sida/?ID=498060"&&rule.title==="Dagsentré (2026)"&&rule.validTo==="2026-12-31")return today>rule.validTo;
+  if(isVarbergCalendar150(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isLandbadetStandingRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isTjornbroStandingRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isOrmobadetStandingRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
@@ -663,6 +667,12 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         }
       } : fetchOfficial;
       const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => {
+        if(rule.format==="varbergCalendar150"){
+          if(!isVarbergCalendar150(facility.id,section.id,rule))throw Error("Incorrect Varberg day spa attachment");
+          const matching=previousSections.get(section.id)?.admission?.filter(offer=>offer.url===rule.url&&offer.title===rule.title)??[];
+          const cached=matching.length===1?cachedVarbergCalendar150(rule,matching[0],stamp,today):undefined;
+          if(cached)return cached;
+        }
         if(rule.format==="landbadetStanding144"&&!isLandbadetStandingRule(facility.id,section.id,rule))throw Error("Incorrect Landbadet tariff attachment");
         if(rule.format==="tjornbroStanding143"&&!isTjornbroStandingRule(facility.id,section.id,rule))throw Error("Incorrect Tjörnbro tariff attachment");
         if(rule.format==="ormobadetStanding143"&&!isOrmobadetStandingRule(facility.id,section.id,rule))throw Error("Incorrect Örmobadet tariff attachment");
@@ -761,6 +771,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         return verifiedAdmission(rule, read, stamp, today);
       });
       if (current !== undefined) return current;
+      if(rule.format==="varbergCalendar150")return undefined;
       if(rule.format==="landbadetStanding144")return undefined;
       if(rule.format==="tjornbroStanding143")return undefined;
       if(rule.format==="ormobadetStanding143")return undefined;

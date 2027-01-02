@@ -12831,6 +12831,15 @@
   ],
   "varbergs-kusthotell-spa": [
     {
+      "url": "https://boka.varbergskusthotell.se/en/extras/d0a39ee1-19f8-4eff-bf9e-ab58f6784169",
+      "title": "Dagspa – daterade kalenderpriser",
+      "format": "varbergCalendar150",
+      "heading": "Dagspa utan övernattning",
+      "validFrom": "2027-01-02",
+      "validTo": "2027-01-31",
+      "requiredTermRows": 2
+    },
+    {
       "url": "https://varbergskusthotell.se/spa-varberg/",
       "title": "Dagspa och bokning"
     },
