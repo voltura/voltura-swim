@@ -8104,6 +8104,18 @@ const reviewedVisitorFacts = [
     ]},
 
   {section:"fi-mallassauna-oulu",name:"Mallassauna",code:"564",environment:"mixed",address:"Pikisaarentie 15, 90100 Oulu",website:"https://mallassauna.fi/",entries:[
+    // Current owner describes the entire two-floor restaurant (lower bar,
+    // upper private/event restaurant room) and detached carried-water sauna
+    // buildings. January 2 native SHA d6c457905faa289b2d00220da723515f84930019bbc3734814fccac67a63147e.
+    // Exact current operator-attributed Visit Oulu profile below independently
+    // describes the two small electric saunas and separate changing tent,
+    // winter group reservations only. Municipal adopted 5.9.2024 plan identifies
+    // the existing 2-floor Mallassauna separately at Pikisaarentie 15 C, and
+    // D Mallassauna Restaurant 334 m2 (pages 18,104–105). Future culture
+    // sauna / accommodation / ateliers are not current ordinary facilities.
+    // https://www.ouka.fi/media/11401/download native 2027-01-02T06:06:30.984Z
+    // and 06:06:44.796Z, SHA f437ad6c34de2f66c91197053998e304bb76b71d41e5b0d3fa3bf31b62af8f36.
+    {url:"https://mallassauna.fi/",sectionId:"fi-mallassauna-oulu",checkedAt:"2027-01-02T06:07:03.811Z",digest:"afde8928e2f30f320ccb53de1de193a247f58e0df4446ec1c9006acec7d7ee59",scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{gym:false},amenityNotes:{gym:"Mallassaunan tavalliseen saunapalveluun kuuluvat kaksi pientä pihasaunaa ja pukuteltta; ravintolarakennuksen alakerrassa on baari ja yläkerrassa ravintola- ja tapahtumasali. Tässä rajatussa nykyisessä palvelussa ei ole omaa omatoimikuntosalia. Talven ryhmävaraukset, muut toimijat ja tulevat aluehankkeet säilyvät erillisinä."}},
     // Current owner describes beer restaurant, brewery shop and courtyard
     // saunas; regional tourism confirms the exact restaurant scope
     // https://visitoulu.fi/product/hailuodon-panimon-ravintola-mallassauna/
