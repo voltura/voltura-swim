@@ -1089,6 +1089,27 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{divingTower:"Enginn sérstakur fastur dýfingapallur eða stökkturn er í almennu baðrými Granda Spa við Seljaveg; þar eru tveir heitir setpottar undir hringlaga loftopi. Þetta á aðeins við hina afmörkuðu heilsulind, ekki aðra aðstöðu hótelsins, og er ekki mat á öryggi við dýfingar."},
   },
 
+
+  // 135 the exact municipal 2027 Neslaug page publishes the poolside image
+  // https://www.skeidgnup.is/static/files/Myndir/Sundlaugar/neslaug-arnesi-1666176923788.jpg
+  // native 2027-01-02T02:49:23.612Z 500x480 SHA47e35de3f066c13d6757d45729dfa2747338a0529be586fc5fa477cf7376b76e.
+  // The actual image shows two white reclining loungers and separate chairs
+  // immediately by the pool, inside its own fenced bathing area. Independent
+  // regional tourism authority confirms this same small Neslaug Árnes pool,
+  // https://www.south.is/en/service/arnes-swimming-pool native
+  // 2027-01-02T02:49:23.179Z SHAb7434162fb6e765e00186983a41605f276cef247c81eac6b513d6b43bd9fc356.
+  // Current municipal winter closure and seasonal opening times are unchanged.
+  {
+    sectionId:"is-neslaug",
+    destination:["Neslaug","","8720","Neslaug","Árnesi, 804 Selfossi (dreifbýli)","outdoor",false],
+    website:"https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi",
+    url:"https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi",
+    checkedAt:"2027-01-02T02:49:22.755Z",digest:"f87172587b855427c92aa18b60f89adc75631a5e08dadede1413e126520f4a19",
+    poolNames:["12.5×12.5 m laug"],scopedPhysical118:true,validTo,until,
+    prior:{relaxArea:undefined},amenities:{relaxArea:"Neslaug í Árnesi"},
+    amenityGuidance:{relaxArea:"Ljósmynd á upplýsingasíðu sveitarfélagsins fyrir Neslaug í Árnesi sýnir hvíldarbekki og stóla utandyra við sundlaugina sjálfa. Þetta á við hvíldarsvæðið við laugina, ekki sérstaka innanhússstofu eða tjaldsvæðið. Sætaframboð og aðgengi á tilteknum tíma eru ekki staðfest; virðið gildandi árstíðabundna lokun laugarinnar."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
