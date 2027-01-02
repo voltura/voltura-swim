@@ -1,5 +1,6 @@
 import { monitorCandidate } from "./collection-history.mjs";
 import { sourceRunTiming } from "./source-run-timing.mjs";
+import { activeBookingPrefetchUrls, nextSourceDownloadIndex } from "./booking-download-prefetch.mjs";
 import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { setDefaultResultOrder } from "node:dns";
 import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
@@ -77,6 +78,9 @@ const requests = new Map();
 const sourceTiming = sourceRunTiming();
 const hostDownloads = new Map();
 const pendingDownloads = [];
+const pendingByCacheKey = new Map();
+const prefetched = new Map();
+let prefetchedConsumed = 0, prefetchedReady = 0;
 let activeDownloads = 0;
 const bookingPace = bookVisitPacing();
 const maxSourceRetryDelay = 15_000;
@@ -111,11 +115,18 @@ const previousBabysim = new Map(previous?.facilities.map(facility => [facility.i
 const babysimImport = Promise.all(Object.entries(babysim).map(async ([id, source]) => [
   id, await refreshBabysim(id, source, previousBabysim.get(id), fetchOfficial, trySource, stamp, today),
 ]));
+// Enqueue independently known plain booking reads early with queued ordinary
+// work taking precedence in the same transport/cache. Consumers still parse and
+// attach the same current response at the ordinary admission stage.
+for (const url of activeBookingPrefetchUrls(previousSections, admissionSources, today)) {
+  void fetchOfficial(url, "text", {}, true).catch(() => {});
+}
 function startPendingDownloads() {
   while (activeDownloads < 32) {
-    const index = pendingDownloads.findIndex(({ host }) => (hostDownloads.get(host) ?? 0) < (host === bookVisitHost ? 1 : 5));
+    const index = nextSourceDownloadIndex(pendingDownloads, hostDownloads);
     if (index < 0) return;
-    const [{ host, run }] = pendingDownloads.splice(index, 1);
+    const [{ host, run, cacheKey }] = pendingDownloads.splice(index, 1);
+    if (cacheKey) pendingByCacheKey.delete(cacheKey);
     activeDownloads++;
     hostDownloads.set(host, (hostDownloads.get(host) ?? 0) + 1);
     void run().finally(() => {
@@ -126,18 +137,34 @@ function startPendingDownloads() {
   }
 }
 
-function fetchOfficial(url, format = "text", init = {}) {
+function fetchOfficial(url, format = "text", init = {}, background = false) {
   const source = new URL(url);
   source.hash = "";
   const cacheable = Object.keys(init).length === 0;
   const fallback = cacheable && format === "text" ? lenovoSources.get(source.href) : undefined;
   const key = format + " " + source.href;
-  if (cacheable && requests.has(key)) { sourceTiming.cacheHit(); return requests.get(key); }
+  if (cacheable && requests.has(key)) {
+    sourceTiming.cacheHit();
+    // A real consumer arriving before a speculative read starts promotes
+    // the existing job rather than issuing another download.
+    const queued = pendingByCacheKey.get(key);
+    const prefetch = prefetched.get(key);
+    if (!background && prefetch && !prefetch.consumed) {
+      prefetch.consumed = true;
+      prefetchedConsumed++;
+      if (prefetch.complete) prefetchedReady++;
+    }
+    if (!background && queued?.background) {
+      queued.background = false;
+      startPendingDownloads();
+    }
+    return requests.get(key);
+  }
   const host = sourceDownloadGroup(source);
   const timing = sourceTiming.queue(host);
   const promise = new Promise((resolve, reject) => {
-    pendingDownloads.push({
-      host,
+    const job = {
+      host, background, cacheKey: cacheable ? key : undefined,
       run: () => {
         const finish = timing.start();
         return downloadOfficial(source.href, format, init, host).then(value => {
@@ -154,10 +181,17 @@ function fetchOfficial(url, format = "text", init = {}) {
           resolve(fallback);
         });
       },
-    });
+    };
+    pendingDownloads.push(job);
+    if (cacheable) pendingByCacheKey.set(key, job);
   });
   // Each download handles its own transient retries. Share its final result for this run.
   if (cacheable) requests.set(key, promise);
+  if (background && cacheable) {
+    const prefetch = {consumed:false, complete:false};
+    prefetched.set(key, prefetch);
+    void promise.then(() => { prefetch.complete = true; }, () => { prefetch.complete = true; });
+  }
   startPendingDownloads();
   return promise;
 }
@@ -423,7 +457,7 @@ await rename(temp, target);
 await monitorCandidate(catalogue, previous, new Date(stamp),
   [...sourceFailures].map(([source, reason]) => source + ": " + reason));
 sourceTiming.phase("validationWriteMonitor");
-console.log("Swim source timing " + JSON.stringify(sourceTiming.summary()));
+console.log("Swim source timing " + JSON.stringify({...sourceTiming.summary(), bookingPrefetch: {queued:prefetched.size, consumed:prefetchedConsumed, readyAtFirstUse:prefetchedReady}}));
 console.log("Published " + facilities.length + " facilities, " + freshHours + " with opening-hours sources checked this run, "
   + registered.length + " registered venues, " + sourceFailures.size + " source failures and "
   + facilities.filter(facility => facility.classes).length + " class timetables");
