@@ -1,3 +1,4 @@
+import {breivikbotnProgramme132Reviews} from "./norwegian-breivikbotn-programmes132.mjs";
 import {nordnesGym131Review} from "./norwegian-nordnes-gym131.mjs";
 import {norwegianBreivikRental130Review} from "./norwegian-breivikbotn-rental130.mjs";
 import {norwegianNewVenue130Reviews} from "./norwegian-new-venue-physical130.mjs";
@@ -20,6 +21,7 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  ...breivikbotnProgramme132Reviews,
   ...norwegianNewVenue130Reviews,
   norwegianBreivikRental130Review,
   nordnesGym131Review,

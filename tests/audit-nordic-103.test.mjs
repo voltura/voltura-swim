@@ -181,6 +181,19 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         assert.equal(recordNordicVisitorFacts(section,review,source),false);
         continue;
       }
+      if(review.breivikbotnProgramme132ValidTo){
+        const source={url:review.url,checkedAt:review.checkedAt}, key=Object.keys(review.amenities)[0];
+        assert.equal(section.id,"no-breivikbotn-folkebad");
+        assert.ok(isNordicReviewDestination(seed.market,draft,section,entry,review,review.from));
+        section.amenities[key]={available:null};
+        const before=structuredClone(section);
+        assert.equal(recordNordicVisitorFacts(section,review,source,false,observed),false);
+        assert.equal(recordNordicVisitorFacts(section,review,source,false,review.from),true);
+        before.amenities[key]={available:true,source,validTo:review.breivikbotnProgramme132ValidTo,guidance:review.amenityGuidance[key]};
+        assert.deepEqual(section,before);
+        assert.equal(recordNordicVisitorFacts(section,review,source,false,review.from),false);
+        continue;
+      }
       if(review.norwegianNewVenue130ValidTo){
         const source={url:review.url,checkedAt:review.checkedAt}, key=Object.keys(review.amenities)[0], at=review.from??observed;
         assert.ok(["no-breivikbotn-folkebad","no-kyrksaeterora-svommehall","no-skuret-sauna"].includes(section.id));
