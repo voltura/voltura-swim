@@ -74391,15 +74391,15 @@
   },
   {
    "id":"fi-panoraamasauna-kolari",
-   "name":"Rönölän savotta- ja savusauna",
+   "name":"Panoraamasauna",
    "municipality":"Kolari",
    "municipalityCode":"273",
-   "operator":"Rönölä",
+   "operator":"",
    "directory":"https://www.ronola.fi/",
    "sections":[
     {
      "id":"fi-panoraamasauna-kolari",
-     "name":"Rönölän savotta- ja savusauna",
+     "name":"Panoraamasauna",
      "website":"https://www.ronola.fi/",
      "environment":"indoor",
      "location":[
@@ -74426,11 +74426,7 @@
        "available":null
       },
       "classes":{
-       "available":true,
-       "source":{
-        "url":"https://www.ronola.fi/",
-        "checkedAt":"2026-12-13T12:00:00.000Z"
-       }
+       "available":null
       },
       "babysim":{
        "available":null
@@ -74453,12 +74449,7 @@
       }
      },
      "schedules":[],
-     "booking":[
-      {
-       "title":"Varaa sauna",
-       "url":"https://www.ronola.fi/"
-      }
-     ],
+     "booking":[],
      "sources":{
       "hours":{
        "url":"https://www.ronola.fi/",
@@ -74471,7 +74462,7 @@
      },
      "visit":{
       "notes":[
-       "Puulämmitteiset savotta- ja savusauna Luosujärven rannalla. Yksityisvuorot varattavissa; avoimia yleisövuoroja (mm. Jooga & Sauna torstaisin) kauden mukaan, paikka varataan kalenterista. Aukioloaikoja ei ole julkaistu."
+       "Rönölän ilmoittama Jooga & Savottasauna -yhdistelmävuoro koskee erillistä Savottasaunaa; Panoraamasaunan tämänhetkistä yleisövuoroa, joogaa tai hintaa ei ole vahvistettu. Tarkista Panoraamasaunan käyntimahdollisuus erikseen ylläpitäjältä."
       ],
       "links":[
        {
@@ -74480,7 +74471,6 @@
        }
       ]
      },
-     "address":"Rönöläntie 2, 95980 Ylläsjärvi",
      "photos":[],
      "reservationOnly":false,
      "contact":{

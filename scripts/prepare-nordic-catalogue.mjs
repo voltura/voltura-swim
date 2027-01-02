@@ -17,7 +17,7 @@ import { refreshNorefjellBoseter, refreshNorefjellSpa } from "./norwegian-norefj
 import { parseKaringsundSeason } from "./aland-karingsund-season.mjs";
 import { applyReviewedFinnishTicketDocuments } from "./fi-ticket-documents.mjs";
 import { retireMisidentifiedPanoramaPhotos } from "./fi-panorama-photos134.mjs";
-import { retirePanoramaSavottaProgramme } from "./fi-panorama-identity134.mjs";
+import { retirePanoramaSavottaProgramme, restorePanoramaLabel } from "./fi-panorama-identity134.mjs";
 import { applyReviewedFinnishTickets } from "./fi-ticket-pages.mjs";
 import { refreshSuomiLocations } from "./suomi-service-locations.mjs";
 import { refreshNordicSwimOrganisers } from "./swim-organisers.mjs";
@@ -1538,6 +1538,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (reviewedSeed && retireReykjavikPredecessor(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (retirePanoramaSavottaProgramme(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (retireMisidentifiedPanoramaPhotos(candidate, checkedAt)) candidate.generatedAt = checkedAt;
+  if (restorePanoramaLabel(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   validateMarketCatalogue(candidate.market, candidate);
   return candidate;
 }

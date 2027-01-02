@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { ronolaYogaTickets,retiredRonolaYogaTickets } from "../scripts/fi-ronola-yoga-ticket.mjs";
 import { applyReviewedFinnishTickets, finnishTicketPages } from "../scripts/fi-ticket-pages.mjs";
-import { retirePanoramaSavottaProgramme } from "../scripts/fi-panorama-identity134.mjs";
+import { retirePanoramaSavottaProgramme,restorePanoramaLabel } from "../scripts/fi-panorama-identity134.mjs";
 const at="2027-01-02T05:30:00Z";
 const seed=JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url),"utf8"));
 function site(item){
@@ -56,4 +56,21 @@ test("Exact withdrawal preserves newer independent evidence and different destin
     assert.deepEqual(section.amenities.classes,newClass);
     assert.equal(facility.id,item.section);
   }
+});
+
+test("Restore exact renamed Panorama seed alias, never change actual original or independent location",()=>{
+  const seedF=seed.facilities.find(f=>f.id==="fi-panoraamasauna-kolari");
+  assert.equal(seedF.name,"Panoraamasauna");
+  assert.equal(seedF.sections[0].name,"Panoraamasauna");
+  assert.equal(seedF.sections[0].address,undefined);
+  assert.deepEqual(seedF.sections[0].amenities.classes,{available:null});
+  const old=site(retiredRonolaYogaTickets[0]),s=old.section,f=old.facility;
+  const independent={title:"Independent link",url:"https://example.org/"};
+  s.booking=[{title:"Varaa sauna",url:"https://www.ronola.fi/"},independent];
+  assert.equal(restorePanoramaLabel(old.catalogue,at),true);
+  assert.equal(f.name,"Panoraamasauna");assert.equal(s.name,f.name);
+  assert.equal(s.address,undefined);assert.deepEqual(s.location,[67.52864,24.12846]);
+  assert.deepEqual(s.booking,[independent]);assert.equal(restorePanoramaLabel(old.catalogue,at),false);
+  const mismatch=site(retiredRonolaYogaTickets[0]);mismatch.section.address="Different address";
+  assert.equal(restorePanoramaLabel(mismatch.catalogue,at),false);
 });

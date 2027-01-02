@@ -42,3 +42,26 @@ export function retirePanoramaSavottaProgramme(catalogue,checkedAt){
   }
   return changed;
 }
+
+// Correct only the exact old renamed seed alias at the known Panorama point.
+// The separate Savottasauna name and generic reservation instruction were
+// transferred to this ID without verifying the distinct Panorama service.
+// Leave independently changed address, names, booking links or notes alone.
+const legacyBooking={title:"Varaa sauna",url:home};
+const legacyVisit="Puulämmitteiset savotta- ja savusauna Luosujärven rannalla. Yksityisvuorot varattavissa; avoimia yleisövuoroja (mm. Jooga & Sauna torstaisin) kauden mukaan, paikka varataan kalenterista. Aukioloaikoja ei ole julkaistu.";
+export function restorePanoramaLabel(catalogue,checkedAt){
+  if(catalogue.market!=="fi"||!(Date.parse(checkedAt)>=Date.parse(panoramaIdentityEvidence.reviewedAt)))return false;
+  let changed=false;
+  for(const f of catalogue.facilities)for(const s of f.sections){
+    if(f.sections.length!==1||!exactPanorama(f,s)||f.name!=="Rönölän savotta- ja savusauna")continue;
+    f.name=s.name="Panoraamasauna";f.operator="";
+    delete s.address;
+    if(Array.isArray(s.booking))s.booking=s.booking.filter(b=>!same(b,legacyBooking));
+    if(s.visit?.notes?.includes(legacyVisit)){
+      s.visit.notes=s.visit.notes.filter(n=>n!==legacyVisit);
+      if(!s.visit.notes.includes(note))s.visit.notes.push(note);
+    }
+    changed=true;
+  }
+  return changed;
+}
