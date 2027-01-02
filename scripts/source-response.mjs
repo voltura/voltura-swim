@@ -1,4 +1,5 @@
 import { channel } from "node:diagnostics_channel";
+import { AsyncLocalStorage } from "node:async_hooks";
 import { setTimeout as delay } from "node:timers/promises";
 const redirectStatuses = new Set([301, 302, 303, 307, 308]);
 const sourceHost = url => url.hostname.replace(/^www\./u, "");
@@ -124,21 +125,88 @@ export function isTransientSourceError(error) {
   return error?.[transientSourceError] === true;
 }
 
+// Physical Finland runs on 2027-01-02 repeatedly exhausted the source
+// budget on this exact origin (54 connect failures in the prior 85 minutes).
+// A native probe confirmed UND_ERR_CONNECT_TIMEOUT, not an HTTP or parser
+// error. Defer only this origin following two distinct connection failures;
+// a successful half-open response immediately restores normal fetching.
+const holidayClubOrigin = "https://www.holidayclubresorts.com";
+const holidayClubCooldownMs = 120_000;
+const holidayClubScope = new AsyncLocalStorage();
+export async function withFinnishHolidayClubCooldown(operation, {
+  clock = () => performance.now(), report = console.warn,
+} = {}) {
+  const state = { clock, report, paths: new Map(), until: 0, probing: false, deferred: 0, opened: 0, recovered: 0 };
+  try { return await holidayClubScope.run(state, operation); }
+  finally {
+    if (state.deferred) report("Finnish Holiday Club origin cooldown: deferred " + state.deferred +
+      " requests, " + state.opened + " cooldowns, " + state.recovered + " successful recovery probes. No source was renewed by a deferral.");
+  }
+}
+function cooldownError(state) {
+  state.deferred++;
+  const error = new Error("Holiday Club source deferred after repeated connection timeouts");
+  error.name = "SourceOriginCooldown";
+  Object.defineProperty(error, transientSourceError, { value: true });
+  return error;
+}
+function enterHolidayClubCooldown(target, options) {
+  const state = holidayClubScope.getStore();
+  if (!state || target.origin !== holidayClubOrigin || !officialUrl(target) ||
+      (options?.method && options.method !== "GET") || options?.body) return undefined;
+  const now = state.clock();
+  if (state.until > now || state.probing) throw cooldownError(state);
+  const probe = state.until > 0;
+  if (probe) state.probing = true;
+  return { state, probe };
+}
+function holidayClubOutcome(gate, target, error) {
+  if (!gate) return;
+  const { state, probe } = gate;
+  if (probe) state.probing = false;
+  const now = state.clock();
+  if (!error) {
+    if (state.until > 0) state.recovered++;
+    state.until = 0;
+    state.paths.clear();
+    return;
+  }
+  // HTTP responses (including 429), body timeouts, parse errors and other
+  // failures never open this circuit. Those retain existing exact behavior.
+  if (error.cause?.code !== "UND_ERR_CONNECT_TIMEOUT") {
+    if (probe) { state.until = 0; state.paths.clear(); }
+    return;
+  }
+  if (!probe && state.until > now) return; // already-open in-flight request
+  for (const [path, at] of state.paths) if (now-at > holidayClubCooldownMs) state.paths.delete(path);
+  state.paths.set(target.pathname, now);
+  if (probe || state.paths.size >= 2) {
+    state.until = now + holidayClubCooldownMs;
+    state.paths.clear();
+    state.opened++;
+  }
+}
+
 export const sourceChecks = channel("voltura.swim.source");
 export const sourceBodies = channel("voltura.swim.source.body");
 const monitored = new WeakMap();
 
 export async function fetchSourceResponse(url, options, request = fetch) {
-  if (!sourceChecks.hasSubscribers && !sourceBodies.hasSubscribers) return requestSource(url, options, request);
   const target = new URL(url);
+  // A deferred request never reaches sourceChecks, so it cannot be counted
+  // as an attempted network fetch or successful source observation.
+  const gate = enterHolidayClubCooldown(target, options);
+  if (!gate && !sourceChecks.hasSubscribers && !sourceBodies.hasSubscribers) return requestSource(url, options, request);
   const key = target.origin + target.pathname;
   try {
     const response = await requestSource(url, options, request);
+    holidayClubOutcome(gate, target);
     if (sourceBodies.hasSubscribers && response.status === 200 && !target.search &&
         (!options?.method || options.method === "GET") && !options?.body) monitored.set(response, key);
     sourceChecks.publish({ key, status: response.status, ok: response.ok });
     return response;
   } catch (error) {
+    holidayClubOutcome(gate, target, error);
     sourceChecks.publish({ key, status: error.cause?.code ?? error.name, ok: false });
     throw error;
   }

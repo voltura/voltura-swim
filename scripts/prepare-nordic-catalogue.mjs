@@ -67,7 +67,7 @@ import { applyCopenhagenOperatingNotice, readCopenhagenOperatingNotice } from ".
 import { frederiksbergHoursUrl, frederiksbergHolidayUrl, frederiksbergThrough, parseFrederiksbergBadene } from "./frederiksberg-badene-hours.mjs";
 import { parseAarhusPool, parseBergenPool, parseStavangerPool } from "./nordic-public-hours.mjs";
 import { parseFinnishCityPool, parseHafnarfjordurPool, parseKopavogurPool, parseOuluPool, parseReykjavikPool } from "./finnish-icelandic-pool-hours.mjs";
-import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./source-response.mjs";
+import { fetchSourceResponse, readSourceResponse, sourceDiagnostic, withFinnishHolidayClubCooldown } from "./source-response.mjs";
 import { applyReviewedPhotos } from "./reviewed-photos.mjs";
 import { applyGladsaxeVisitorFacts } from "./gladsaxe-visitor-facts.mjs";
 import { collectGladsaxeOutdoorEvidence, gladsaxeOutdoorUrl } from "./gladsaxe-indoor-hours.mjs";
@@ -1553,11 +1553,14 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const sourceDeadline = performance.now() + 12 * 60 * 1000;
   const diagnostics = [];
   const now = new Date();
-  const candidate = await refreshNordicCatalogue(snapshot, {
+  const collect = () => refreshNordicCatalogue(snapshot, {
     now, report(message) { diagnostics.push(message); console.warn(message); },
     reviewedSeed, sourceDeadline, enableReviewedRecovery:true, canStartSource: () => performance.now() < sourceDeadline,
     resumeAt, onBudgetReached: id => { next = id; },
   });
+  const candidate = snapshot.market === "fi"
+    ? await withFinnishHolidayClubCooldown(collect)
+    : await collect();
   const index = { version: 1, generatedAt: candidate.generatedAt, statistics: poolStatistics(candidate.facilities), ids: candidate.facilities.map(({ id }) => id).sort() };
   const directory = resolve(output);
   await mkdir(directory);
