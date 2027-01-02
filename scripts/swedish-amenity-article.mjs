@@ -18,6 +18,24 @@ import {swedishJobtechCafePages,refreshSwedishJobtechCafes} from "./swedish-jobt
 import {swedishTdFoodPages,refreshSwedishTdFood} from "./swedish-td-food-amenities.mjs";
 
 export function swedishAmenityArticle(html, url) {
+  if(url==="https://www.haninge.se/uppleva-och-gora/idrott-och-friluftsliv/utegym/"){
+    const $=load(html),main=$("main"),canonical=$('head link[rel~="canonical" i]');
+    const headings=main.find("h1").map((_,n)=>$(n).text().trim()).get();
+    const button=main.find("button.faq-block__heading").filter((_,n)=>$(n).text().trim()==="Jordbro utegym");
+    const parent=button.parent(".faq-block"),panel=button.next("div.faq-block__body");
+    const concealed=n=>n.is("[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike")||
+      /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse))\b/iu.test(n.attr("style")??"");
+    if($("head > title").length!==1||$("head > title").text()!=="Utegym i Haninge - Haninge kommun"||
+       canonical.length!==1||canonical.attr("href")!==url||main.length!==1||headings.length!==2||headings.some(h=>h!=="Utegym i Haninge")||
+       button.length!==1||button.attr("aria-expanded")!=="false"||parent.length!==1||parent.children().length!==2||
+       button.add(button.parents()).toArray().some(n=>concealed($(n)))||panel.length!==1||panel.attr("aria-hidden")!=="true"||!panel.hasClass("hide")||
+       panel.is("[hidden],[inert],template")||/(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse))\b/iu.test(panel.attr("style")??""))
+      throw Error("Unverified exact Haninge Jordbro gym visitor accordion");
+    // Unique public button opens its adjacent panel; no other closed panels
+    // are exposed. Continue to omit any hidden descendants.
+    panel.removeAttr("aria-hidden").removeClass("hide");
+    return nordicPageFingerprint($.html(),url);
+  }
   if (url === "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/skonviks-varmbad/") {
     const $ = load(html);
     const canonical = $('head link[rel~="canonical" i]');
