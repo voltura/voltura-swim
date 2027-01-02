@@ -1106,6 +1106,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-stansvikin-kartanon-rantasauna-helsinki","Stansvikin kartanon rantasauna","https://stansvikinkartano.fi/rantasauna/talvikausi","Stansvikintie 1, 00590 Helsinki","mixed",false,"https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/ulkoilualueet/stansvikin-ulkoilualue","459a0abf1b0492f7744b8c1bf53d36c72d9f4048fc24418b51a91feb543489f1","2027-05-02",["gym"],[]],
       ["fi-nakkilan-verstaan-avantosauna","Nakkilan Verstaan avantosauna","https://www.nakkilanverstas.fi/savusauna","Pyssykankaantie 170, Nakkila","mixed",false,"https://www.nakkilanverstas.fi/savusauna","8ec6f82791abe09e864b928b56bdc808c96f8ac3488d6d3ebab440e040f388ee","2027-03-31",["gym"],[]],
       ["fi-vasatokan-avantosauna-inari","Vasatokan avantosauna","https://vasatokka.fi/ajankohtaista/vasatokan-avanto-ja-sauna/","Angelintie 696, 99870 Inari","mixed",true,"https://vasatokka.fi/ajankohtaista/vasatokka-on-hyva-kohde-tyhypaivaan/","c404256a16c28876a8083b6cdf9ccc43a4cac02882512bf61328bad0499e34b7","2027-03-27",["gym","hotTub","cafe"],[]],
       ["fi-vainolanniemen-sauna-kuopio","Väinölänniemen sauna","https://www.kuopiontalviuimarit.com/hinnat/maksu/","Väinölänniemi 26, 70100 Kuopio","indoor",false,"https://www.kuopiontalviuimarit.com/vainolanniemi/","20cc523a8f6f044527916dbb36f94548ad32d3094f88966882e7bdd04fb3f6bf","2027-05-31",["gym","hotTub","cafe"],[]],
@@ -1223,6 +1224,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped123Amenity&&(!scoped123Amenity||
+        section.id==="fi-stansvikin-kartanon-rantasauna-helsinki"&&(!isDeepStrictEqual(section.location,[60.16284,25.028986])||section.sources?.facts?.url!=="https://api.hel.fi/servicemap/v2/unit/79508/")||
         section.id==="fi-rusutjarven-talviuintipaikka-tuusula"&&!isDeepStrictEqual(section.location,[60.429917,24.9888648])||
         section.id==="fi-keitelen-avantouintipaikka"&&!isDeepStrictEqual(section.location,[63.179488,26.356267])||
         section.id==="fi-hayrylan-avantouintipaikka"&&(!isDeepStrictEqual(section.location,[62.624874,26.344268])||section.pools[0]?.restricted!==true||section.pools[0]?.swimLength!==25)||

@@ -1758,6 +1758,16 @@ const reviewedVisitorFacts = [
         digest:"78d3320196cfbf059662bf5edf531bc6cd1ef58aa488004c66e538bc204983ab",
         plannedNotice:{from:"2026-12-19",ongoing:true,
           text:"Ravintola Pisara Stansvik ilmoittaa olevansa talvikaudeksi suljettu 19.12.2026 alkaen (tiedote tarkistettu 1.1.2027). Talviuimareiden lounasetu on erillinen ravintolapalvelu; tarkista ravintolan avautuminen ennen vierailua. Tiedote ei koske rantasaunan uinti- tai saunavuoroja."}},
+      // Existing exact current public operator bundle fi-stansvik-public-programme.mjs SHA7367f1cda810bbff356fc9bf5f43eced2f4959b51be66e8b20fd73b7f8de0784,
+      // native public programme observed actual135 2027-01-02T03:45:07.400Z, latest exact price terms 00:46:19.432Z:
+      // sole public winter sauna/locker/shower/drinking water/WC and separate private sauna. Prior operator module proof reused; shell not bypassed.
+      // Current exact public municipal same named standalone identity plus city TPR separate private tub/natural-water description
+      // https://tpr.hel.fi/TPRalusta/en/notification/info/11845/ SHA263779a778082dda265ef6955865b99f76cc94b18e1f8fdc2b08b17d1ff1816b at04:00:39.859Z.
+      // City museum native structural inventory confirms separate post1940 caretaker dwelling, restaurant and beach sauna, not main estate:
+      // https://www.hel.fi/hel2/kaumuseo/rakennusinventoinnit/laajasalo/jakelu/rakennukset/09141200010253027.htm
+      // SHAa263cf27d67d01001cf76ab645fe7394bb0a13c6670d402126fc29c84e579e29 at04:01:56.563Z.
+      // Scoped only actual winter ordinary sauna product until May2, no estate/outdoor/other access or price inference.
+      {"url":"https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/ulkoilualueet/stansvikin-ulkoilualue","sectionId":"fi-stansvikin-kartanon-rantasauna-helsinki","checkedAt":"2027-01-02T04:00:41.437Z","digest":"459a0abf1b0492f7744b8c1bf53d36c72d9f4048fc24418b51a91feb543489f1","scoped123Amenity":true,"negativeProofThrough":"2027-05-02","amenities":{"gym":false},"amenityNotes":{"gym":"Stansvikin kartanon rantasaunan talvikauden tavallisessa yleisessä saunapalvelussa ovat oma rantasauna, puku- ja suihkutilat, juomavesi ja WC-käyttöoikeus; tässä rajatussa yleisessä rantasaunapalvelussa ei ole erillistä kuntosalia. Erikseen varattava porepalju, kartanon ravintola ja muut rakennukset sekä yleisen ulkoilualueen palvelut ovat eri asia."}},
     ]},
   { section: "fi-rautalammin-uimahalli", name: "Rautalammin uimahalli", code: "686",
     environment: "indoor", address: "Koulutie 14, 77700 Rautalampi",
