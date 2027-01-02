@@ -49,6 +49,11 @@ export const saunaReviews = [
       proof:"328ab939a420b87c69076dd817e69927e5ea6ce3a6a3ac5b8af9f39a2b0e5d08"},
     through:"2027-05-06",prior:"e37c5f3b1fa972c4fbb3a0ed5b954556e5ec25bb3a585bfbd3ec1dd72a6b7ffe",
     additionalPrior:["954ca485b11d732829491e38436d57010c968d61ca96a588d6a77ecfb4e8389b","177b2a0fc7f054144ffbaf82d3c929a27a466e88725707a1962d7da2fe4acef1"],
+    // Actual January publication normalizes the verified all-closed winter
+    // hours with redundant closed 1.1 and 6.1 swim/entry rows. Both exact
+    // native primary and adopted decision fingerprints were unchanged Jan2.
+    // Accept only those two precise normalized forms (1.1+6.1 or 6.1 only).
+    currentPrior:["26ea519128bc0930d5830be65f20326399aef8e62e5e38dd4fc1cf3e5c8f5944","9cc23b0541da0bb3062b07b524b663425083ff50514e9348f5cb82c049ed81c6"],
     entry:"- - - - - - -",entryLabel:"Sisäänpääsy maauimalaan",
     sessions:[{label:"Maauimala, kausisulku",times:"- - - - - - -",waterOpen:true,useSupplement:true,
       notes:["Kaupungin päätöksen 6.7.2026 (§ 83) mukaan maauimalan kesäkausi on 7.5.–26.9.2027. Päivittäisiä aukioloaikoja ei ole vielä vahvistettu tällä sivulla. Uintikeskuksen sisäaltaiden aukiolo on erillinen."]}],

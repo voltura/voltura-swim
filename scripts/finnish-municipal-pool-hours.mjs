@@ -585,8 +585,25 @@ export function parseTamperePool(html, source, id, extraHtml) {
   if(januaryHervanta&&(!isExactJanuaryHervanta(swimDated,entryDated))){
     throw Error("Hervanta January exceptions do not match reviewed owner edition");
   }
+  // Three exact 2 January owner pages now omit elapsed December 2026
+  // entries but publish 1 and 6 January. Their December 2027 rows are
+  // outside this edition. Do not accept a missing or changed January row.
+  const januaryRegular = !hervanta && source.url===tamperePoolUrl(id) &&
+    dateIn(source,"Europe/Helsinki")>="2027-01-02" &&
+    JSON.stringify([...swimDated.keys()])===JSON.stringify(["2027-01-01","2027-01-06"]);
+  if(januaryRegular){
+    const openJan1=id==="fi-tampereen-uintikeskus";
+    const jan1Swim=openJan1?[{start:600,end:1050}]:[];
+    const jan1Entry=openJan1?[{start:600,end:1005}]:[];
+    if(JSON.stringify(swimDated.get("2027-01-01"))!==JSON.stringify(jan1Swim)||
+      JSON.stringify(entryDated.get("2027-01-01"))!==JSON.stringify(jan1Entry)||
+      JSON.stringify(swimDated.get("2027-01-06"))!==JSON.stringify([{start:600,end:1050}])||
+      JSON.stringify(entryDated.get("2027-01-06"))!==JSON.stringify([{start:600,end:1005}]))
+      throw Error("Tampere January exceptions do not match reviewed owner edition");
+  }
+  const januaryEdition=januaryHervanta||januaryRegular;
   const rolled = hasRolledOver(source) && [...swimDated.keys()][0] === "2026-12-31";
-  const first = januaryHervanta ? "2027-01-01" : rolled ? renewalStart : editionStart;
+  const first = januaryEdition ? "2027-01-01" : rolled ? renewalStart : editionStart;
   if (rolled && source.url !== tamperePoolUrl(id)) throw Error("Tampere pool source changed");
   if (id === "fi-tampereen-uintikeskus") {
     if (!extraHtml) throw new Error("Tampere Christmas memo missing");
@@ -595,8 +612,8 @@ export function parseTamperePool(html, source, id, extraHtml) {
     requireText(memo, "On Christmas 24–25 December all swimming pools are closed", "Tampere memo 24-25.12");
     requireText(memo, "On 26 December only Tampere Swimming Centre is open from 10-18", "Tampere memo 26.12");
     requireText(memo, "On 31 December all swimming pools are open: Tampere Swimming Centre from 10-18", "Tampere memo 31.12");
-    requireText(memo, rolled ? "Updated 18.12.2026" : "Updated 11.12.2026", "Tampere memo edition");
-    if (rolled) {
+    requireText(memo, rolled||januaryRegular ? "Updated 18.12.2026" : "Updated 11.12.2026", "Tampere memo edition");
+    if (rolled||januaryRegular) {
       requireText(memo, "On 1 January 2027, only Tampere Swimming Centre are open from 10-18.", "Tampere memo 1.1");
       requireText(memo, "On 6 January 2027 all swimming pools are open from 10-18.", "Tampere memo 6.1");
     }
@@ -604,8 +621,9 @@ export function parseTamperePool(html, source, id, extraHtml) {
     if (swimDated.has("2026-12-26") &&
         JSON.stringify(swimDated.get("2026-12-26")) !== JSON.stringify(memoSwim))
       throw new Error("Tampere 26.12 venue page conflicts with Christmas memo");
-    if (rolled) {
-      for (const day of ["2026-12-31","2027-01-01","2027-01-06"]) {
+    if (rolled||januaryRegular) {
+      const confirmedDays=januaryRegular?["2027-01-01","2027-01-06"]:["2026-12-31","2027-01-01","2027-01-06"];
+      for (const day of confirmedDays) {
         if (JSON.stringify(swimDated.get(day)) !== JSON.stringify(memoSwim) ||
             JSON.stringify(entryDated.get(day)) !== JSON.stringify(memoEntry)) {
           throw Error("Tampere New Year hours conflict with the municipal memo");
@@ -622,11 +640,11 @@ export function parseTamperePool(html, source, id, extraHtml) {
     "fi-hervannan-uimahalli": ["2026-12-14", "2026-12-19", "2026-12-21", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-28", "2026-12-31", "2027-01-01", "2027-01-06"],
     "fi-tesoman-uimahalli": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"],
   }[id];
-  if (nextWeek && !rolled && !januaryHervanta || JSON.stringify([...swimDated.keys()].sort()) !== JSON.stringify(januaryHervanta ? ["2027-01-01","2027-01-06"] : currentRows(expected, rolled))) {
+  if (nextWeek && !rolled && !januaryHervanta || JSON.stringify([...swimDated.keys()].sort()) !== JSON.stringify(januaryEdition ? ["2027-01-01","2027-01-06"] : currentRows(expected, rolled))) {
     throw new Error(`Tampere exceptions changed for ${id}: ${[...swimDated.keys()].sort().join(",")}`);
   }
   const swim = regularHours("Yleisöuinti", "swim", swimWeek, first, nextWeek ? "2027-01-10" : through, source);
-  if (rolled && id === "fi-tesoman-uimahalli") {
+  if ((rolled||januaryRegular) && id === "fi-tesoman-uimahalli") {
     requireText(lines, "Uimahallissa on lukukausien aikana koululaisten uinteja maanantaisin, keskiviikkoisin, torstaisin ja perjantaisin pääsääntöisesti aamupäivällä.", "Tesoma school hours");
     swim.notes.push("Koulujen lukukausina koululaisuintia on ma, ke, to ja pe yleensä aamupäivisin.");
   }

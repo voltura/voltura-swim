@@ -33,3 +33,20 @@ test("Tampere adopted outdoor season corrects the false opening-date note, but d
   independent.exceptions.push({from:"2027-02-14",to:"2027-02-14",intervals:[{start:720,end:800}]});
   assert(!route.ownsPrevious(independent,result,new Date(now)));
 });
+
+test("Tampere Maauimala renews the identical adopted winter closure after holiday normalization",()=>{
+  const now="2027-01-02T03:34:02.764Z";
+  const parsed=route.parse(primary,{url:review.url,checkedAt:now},s.id,adopted);
+  const old=structuredClone(s);
+  old.hours=parsed.hours;
+  old.sources.hours={url:review.url,checkedAt:"2027-01-01T01:16:04.287Z"};
+  old.sources.hoursSupplement={url:review.supplement.url,checkedAt:old.sources.hours.checkedAt};
+  old.exceptions=["2027-01-01","2027-01-06"].flatMap(from=>["entry","swim"].map(kind=>({from,to:from,kind,intervals:[]})));
+  assert.equal(saunaTimetableKey(old),review.currentPrior[0]);
+  assert(route.ownsPrevious(old,parsed,new Date(now)));
+  old.exceptions=old.exceptions.filter(e=>e.from==="2027-01-06");
+  assert.equal(saunaTimetableKey(old),review.currentPrior[1]);
+  assert(route.ownsPrevious(old,parsed,new Date(now)));
+  old.exceptions[0].intervals=[{start:720,end:800}];
+  assert(!route.ownsPrevious(old,parsed,new Date(now)));
+});
