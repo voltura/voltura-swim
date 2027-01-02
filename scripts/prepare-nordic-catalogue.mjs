@@ -1,3 +1,4 @@
+import {planSkuretHours158,refreshSkuretHours158,applySkuretHours158Receipt} from "./norwegian-skuret-hours158.mjs";
 import {applyKleppTickets158Receipt} from "./norwegian-klepp-tickets158.mjs";
 import {applyBookvisit158Receipt} from "./norwegian-bookvisit-slots158.mjs";
 import {applyDaySpa157Receipt} from "./norwegian-day-spa157.mjs";
@@ -463,6 +464,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       // source ownership. Do not feed either through generic basin/price parsing.
       const keys=["site","free","shared","private"].filter(key=>sandvikenDue(key,checkedAt));
       if (plan) {
+        planSkuretHours158(facility,checkedAt,plan);
         for(const key of keys) {
           const id=key==="site"||key==="free"?section.id:skuretId;
           if(key==="site"||key==="shared")plan(id,"filters","sandviken-exact",sandvikenSources[key].url,[key==="site"?"divingTower":"sauna"],sandvikenSources[key].through);
@@ -475,7 +477,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         if(!canStartSource())break;
         try{
           const read=url=>sharedDownload(url,download===sourceHtml?address=>fetchNordicSource(address,{fetchImpl,retries:0}):requiredPage);
-          if(applySandvikenReceipt(facility,key,checkedAt,await read(sandvikenSources[key].url))){
+          const html=await read(sandvikenSources[key].url);
+          let changed=applySandvikenReceipt(facility,key,checkedAt,html);
+          if(key==="shared"&&canStartSource())try{changed=await refreshSkuretHours158(facility,html,checkedAt,{norwegianBrowser,canStartSource,sourceDeadline})||changed;}catch(error){report(skuretId+" · hours · "+sourceDiagnostic(error.message));}
+          if(changed){
             validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
             candidate.facilities[index]=structuredClone(facility);candidate.generatedAt=checkedAt;
           }
@@ -1531,6 +1536,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (reviewedSeed && applyDaySpa157Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyBookvisit158Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyKleppTickets158Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
+  if (reviewedSeed && applySkuretHours158Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyNorefjellBooking157Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedGrimseyProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedOrimattilaProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
