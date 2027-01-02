@@ -5,6 +5,7 @@ import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 import { adaptedAccessReviews } from "./fi-adapted-venue-source.mjs";
 import {withReviewedSeparateIndoorWhirlpool,reviewedSeparateIndoorWhirlpoolAdditionalReviews} from "./fi-reviewed-separate-indoor-whirlpools.mjs";
 import {withKatariinaPoolScope} from "./fi-katariina-pool-scope.mjs";
+import {withMatinkylaPoolScope139} from "./fi-matinkyla-pool-scope139.mjs";
 import {withFiSpaPhysical121,fiSpaPhysical121AdditionalReviews} from "./fi-spa-physical121.mjs";
 import {withFiSpaTowers121Extra} from "./fi-spa-towers121-extra.mjs";
 
@@ -8129,4 +8130,4 @@ export const finnishVisitorReviews=[
   }),
   ...adaptedBySection.values(),
   ...reviewedSeparateIndoorWhirlpoolAdditionalReviews,
-].map(withReviewedSeparateIndoorWhirlpool).map(withKatariinaPoolScope).map(withFiSpaPhysical121).concat(fiSpaPhysical121AdditionalReviews).map(withFiSpaTowers121Extra);
+].map(withReviewedSeparateIndoorWhirlpool).map(withKatariinaPoolScope).map(withMatinkylaPoolScope139).map(withFiSpaPhysical121).concat(fiSpaPhysical121AdditionalReviews).map(withFiSpaTowers121Extra);

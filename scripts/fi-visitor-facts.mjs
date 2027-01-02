@@ -9,6 +9,7 @@ import {dateIn} from "./finnish-pool-hours-shared.mjs";
 import {adaptedAccessMatches} from "./fi-adapted-venue-source.mjs";
 import {matchesReviewedSeparateIndoorWhirlpool,reviewedSeparateIndoorWhirlpoolSiteAlias} from "./fi-reviewed-separate-indoor-whirlpools.mjs";
 import {recordKatariinaPoolScope} from "./fi-katariina-pool-scope.mjs";
+import {recordMatinkylaPoolScope139} from "./fi-matinkyla-pool-scope139.mjs";
 import {recordFiSpaPhysical121,matchesRegattaPhysical121} from "./fi-spa-physical121.mjs";
 import {recordFiSpaTowers121Extra} from "./fi-spa-towers121-extra.mjs";
 import {recordFiCulturalProgrammeNote,recordFiCulturalCashierRecovery} from "./fi-cultural-programme-notes114.mjs";
@@ -395,6 +396,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
   let changed = false;
 
   if(entry.katariinaPoolScope&&recordKatariinaPoolScope(section,entry,checkedAt))changed=true;
+  if(entry.matinkylaPoolScope139&&recordMatinkylaPoolScope139(section,entry,checkedAt))changed=true;
 
   // Current ordinary Kaihu floating facility: one independently confirmed
   // constructed heated outdoor basin. Its nominal owner-published 28 C
