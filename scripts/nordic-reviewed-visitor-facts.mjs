@@ -1,3 +1,4 @@
+import {applyIsbjornTower140} from "./norwegian-isbjorn-tower140.mjs";
 import {applyStrynInventory138} from "./norwegian-stryn-inventory138.mjs";
 import {applyDrammenKiosk137} from "./norwegian-drammen-kiosk137.mjs";
 import {applyStavangerSaunaNotice137} from "./norwegian-stavanger-sauna-notice137.mjs";
@@ -190,6 +191,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyBergenAbsence135(market,facility,section,entry,checkedAt))changed=true;
   if(applyMoaDiving139(market,facility,section,entry,checkedAt))changed=true;
   if(applyGullbringTower139(market,facility,section,entry,checkedAt))changed=true;
+  if(applyIsbjornTower140(market,facility,section,entry,checkedAt))changed=true;
   if(applyTwoSchoolInventories139(market,facility,section,entry,checkedAt))changed=true;
   if(applyLillestromInventory139(market,facility,section,entry,checkedAt))changed=true;
   if(applyThreePoolAbsence136(market,facility,section,entry,checkedAt))changed=true;
