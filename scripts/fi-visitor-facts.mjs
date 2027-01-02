@@ -300,6 +300,13 @@ function exactOutdoorNegative(section,entry,key,negativeEnd){
 
 function sameAddress(section, review) {
   if ((section.address ?? null) === review.address) return true;
+  // Exact reviewed Ankkalampi delegated building address; retained actual
+  // section may lack address while the existing seed has this spelling.
+  // Neither variant changes address or pin, and unrelated addresses fail.
+  if(review.section==="fi-maauimalan-sauna-paimio"&&review.address===null&&
+      review.website==="https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/ulkoliikunta/uimarannat/maauimalan-sauna/"&&
+      section.website===review.website&&section.address==="Sähköyhtiöntie 193, Paimio"&&
+      review.entries.some(e=>e.url==="https://www.kh3j.fi/palvelut/tilavuokraus/"&&e.digest==="9fed46b38152eac4788dd97bccf022695d5ac8fa51cd98e9ab74b42432f2a03b"))return true;
   // The actual retained Saunatemppeli listing may lack the address while
   // the current exact reviewed seed already has Kaupinojan location.
   // Match only the operator-confirmed same yurt at its current address,
@@ -1098,6 +1105,10 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-maauimalan-sauna-paimio","Maauimalan sauna","https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/ulkoliikunta/uimarannat/maauimalan-sauna/",null,"indoor",false,"https://www.kh3j.fi/palvelut/tilavuokraus/","9fed46b38152eac4788dd97bccf022695d5ac8fa51cd98e9ab74b42432f2a03b","2027-06-30",["gym","hotTub","cafe"],[]],
+      ["fi-maauimalan-sauna-paimio","Maauimalan sauna","https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/ulkoliikunta/uimarannat/maauimalan-sauna/",null,"indoor",false,"https://www.paimio.fi/uploads/2025/06/19e9e26f-uimavesiprofiili-ankkalampi-oinilan-uimaranta-2025.pdf#page=4","9b7931d0f06020fae0d048cc6e88ec84679e570bc8702f6cff184579ff29a0ca","2027-06-30",["divingTower"],[]],
+      ["fi-maauimalan-sauna-paimio","Maauimalan sauna","https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/ulkoliikunta/uimarannat/maauimalan-sauna/","Sähköyhtiöntie 193, Paimio","indoor",false,"https://www.kh3j.fi/palvelut/tilavuokraus/","9fed46b38152eac4788dd97bccf022695d5ac8fa51cd98e9ab74b42432f2a03b","2027-06-30",["gym","hotTub","cafe"],[]],
+      ["fi-maauimalan-sauna-paimio","Maauimalan sauna","https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/ulkoliikunta/uimarannat/maauimalan-sauna/","Sähköyhtiöntie 193, Paimio","indoor",false,"https://www.paimio.fi/uploads/2025/06/19e9e26f-uimavesiprofiili-ankkalampi-oinilan-uimaranta-2025.pdf#page=4","9b7931d0f06020fae0d048cc6e88ec84679e570bc8702f6cff184579ff29a0ca","2027-06-30",["divingTower"],[]],
       ["fi-kuusijarven-saunat-vantaa","Kuusijärven saunat","https://www.cafekuusijarvi.fi/saunat","Kuusijärventie 3, 01260 Vantaa","indoor",false,"https://www.cafekuusijarvi.fi/saunat","ff4759ba09b89be3c665f33ddab712558ffdbb59f9f14e6bd2a1150372414ef5","2027-06-30",["hotTub"],[]],
       ["fi-niemi-kapeen-savusauna-tampere","Niemi-Kapeen savusauna","https://www.niemikapee.fi/saunat/yleinen-saunavuoro/","Kapeenniementie 22, 34260 Terälahti","indoor",true,"https://www.niemikapee.fi/en/saunas/smoke-sauna/","2c1fad768e876ffba48e640b6b71e0684903d81583893422f55140db277f79da","2027-06-30",["gym"],[]],
       ["fi-harjun-portti-saunaranta-savonlinna","Harjun Portti Saunaranta","https://www.harjunportti.fi/saunaranta","Tuunaansaarentie 2, 58450 Punkaharju","mixed",false,"https://www.harjunportti.fi/saunaranta","1c86da12dac44a42f87f42ab45bb059dc868933d38ab0e3682ad5943bed8b475","2027-06-30",["gym"],[]],
