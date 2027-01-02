@@ -2368,6 +2368,16 @@
       "priceRows": "^(?:Vuxna|Barn 7-14 år) \\(exkl\\. lån av handduk\\): [0-9]+ SEK$",
       "requiredPriceRows": 2,
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://capeeast.se/sv/activities/",
+      "title": "Senast publicerade sommarpriser – ej bekräftade 2027",
+      "heading": "Separat utomhuspool – föregående säsong",
+      "format": "capeEastPriorSeason139",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-05-31",
+      "requiredPriceRows": 4,
+      "requiredTermRows": 2
     }
   ],
   "carlia-spa-club-lagoon": [
