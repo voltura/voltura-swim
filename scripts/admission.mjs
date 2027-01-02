@@ -1,3 +1,4 @@
+import {collectPiggelinsContinuing140} from "./piggelins-continuing-140.mjs";
 import {collectCapeEastPriorSeason139} from "./cape-east-prior-season-139.mjs";
 import {isTorebodaAnnualRule,parseTorebodaAnnual} from "./swedish-toreboda-admission-138.mjs";
 import {isSiljansnasCombinedRule,parseSiljansnasCombined} from "./swedish-siljansnas-admission-137.mjs";
@@ -471,6 +472,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     values = await collectVilanOutdoorDay(rule, fetchOfficial, today);
   } else if (active && rule.format === "allehallenOutdoorDay") {
     values = await collectAllehallenOutdoorDay(rule, fetchOfficial);
+  } else if (active && rule.format === "piggelinsContinuing140") {
+    values = await collectPiggelinsContinuing140(rule, fetchOfficial, today);
   } else if (active && rule.format === "capeEastPriorSeason139") {
     values = await collectCapeEastPriorSeason139(rule, fetchOfficial, today);
   } else if (active && rule.format === "simrishamn2027") {
@@ -712,6 +715,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
           const cached = matching.length === 1 ? cachedJan1ApprovedMunicipalAdmission(section.id, rule, matching[0], stamp, today) : undefined;
           if (cached) return cached;
         }
+        if (rule.format === "piggelinsContinuing140" && section.id !== "piggelins-martenslund") throw Error("Incorrect Mårtenslund continuing course attachment");
         if (rule.format === "capeEastPriorSeason139" && section.id !== "cape-east-utomhuspool") throw Error("Incorrect Cape East outdoor rate attachment");
         if (rule.format === "osthammarAdopted2027") {
           if (section.id !== rule.osthammarVenue) throw Error("Incorrect Östhammar annual tariff attachment");

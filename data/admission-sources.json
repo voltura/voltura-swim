@@ -13868,6 +13868,16 @@
       "priceRows": "^(Enstaka bad:|Terminskort:)",
       "validFrom": "2026-08-17",
       "validTo": "2026-12-17"
+    },
+    {
+      "url": "https://www.piggelins.se/lamna-besked-om-kommande-kursstart/",
+      "title": "Kursavgift för fortsättande deltagare",
+      "heading": "Mårtenslund – kurs vecka 3–11 2027",
+      "format": "piggelinsContinuing140",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-03-21",
+      "requiredPriceRows": 1,
+      "requiredTermRows": 2
     }
   ],
   "upper-house-spa": [
