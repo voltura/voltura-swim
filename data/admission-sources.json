@@ -12723,6 +12723,17 @@
       "requiredPriceRows": 3,
       "validFrom": "2026-01-01",
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.valkebobadet.se/Medlemskap/Information",
+      "title": "Badentré – barn under tre och medlemskap",
+      "format": "outdoorStanding153",
+      "heading": "Stående barn- och medlemsvillkor",
+      "prices": true,
+      "requiredPriceRows": 3,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "vallabadet": [

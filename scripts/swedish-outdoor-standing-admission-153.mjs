@@ -496,6 +496,47 @@ Object.assign(outdoorStandingReceipts153, {
     ]
   }
 });
+// Wave156 standing membership scope, exact current operator source. Current
+// 2027 season announcement at https://www.valkebobadet.se/Start normalized ce12add5ac1618bd5a49afda67fe72350e453f661920a6bf76b2d3a69a68e9c7
+// links prior 2026 opening hours, while the separate expired 2026 tariff rule is retained.
+// https://www.valkebobadet.se/Priser normalized bf84b28365d590d821bdf1e92082ffed929702ce8a10e19c1eafb6ea862a008b displays earlier fee rows; no assumed 2027 amount.
+Object.assign(outdoorStandingRules153, {
+  "valkebobadet": {
+    "url": "https://www.valkebobadet.se/Medlemskap/Information",
+    "title": "Badentré – barn under tre och medlemskap",
+    "format": "outdoorStanding153",
+    "heading": "Stående barn- och medlemsvillkor",
+    "prices": true,
+    "requiredPriceRows": 3,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  }
+});
+Object.assign(outdoorStandingReceipts153, {
+  "valkebobadet": {
+    "title": "Valkebobadet",
+    "canonical": "",
+    "digest": "1b7233d0b67c1ecad6b41cba3fa28503df3927e94a74ff562ecfcb61838ac74a",
+    "proofs": [
+      "När du köper badkort blir du automatiskt medlem under innevarande säsong.",
+      "Fritt bad under säsongen för familjemedlemmar tillhörande samma hushåll (max 2 vuxna och 4 barn 3-19 år).",
+      "Barn under tre år går in gratis och behöver inget badkort.",
+      "Personligt medlemskap Fritt bad under säsongen för en person",
+      "Medlemskapet betalas i entrékassan när du hämtar ut dina badkort. Du kan betala med kort eller swish."
+    ],
+    "prices": [
+      "Barn under 3 år: fri entré, inget badkort krävs",
+      "Personligt medlemskap: säsongsbad för en person",
+      "Familjemedlemskap: säsongsbad, samma hushåll (max 2 vuxna + 4 barn 3–19 år)"
+    ],
+    "terms": [
+      "Stående villkor på föreningens ordinarie medlemsinformation. Badet är säsongsstängt och välkomnar besökare åter sommaren 2027. Kontrollera årets öppning och avgifter.",
+      "Familjemedlemskap gäller samma hushåll med möjlighet till tillägg för extra barn. Barn under tre år går in gratis utan badkort. Personligt medlemskap avser en person.",
+      "Medlemskap betalas i entrén när badkorten hämtas ut, med kort eller Swish. Den tidigare prislistan avser 2026; aktuella belopp och årets öppningserbjudande är ännu inte bekräftade för 2027."
+    ]
+  }
+});
 export function isOutdoorStandingRule153(facility,section,rule){
  const expected=outdoorStandingRules153[section];
  return facility===section&&Boolean(expected)&&Object.entries(expected).every(([key,v])=>rule?.[key]===v);
