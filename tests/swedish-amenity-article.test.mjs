@@ -970,7 +970,7 @@ test("Himlabadet ordinary outdoor pool inventory does not include separate relax
 });
 
 test("summer facility inventory and seating respect each exact reviewed destination",async()=>{
-  for(const [id,key,expected] of [["forshedabadet","hotTub",false],["forshedabadet","divingTower",false],["forshedabadet","relaxArea",true],["nackstabadet","relaxArea",true],["malandsbadet","hotTub",false],["fjarran-hojderbadet-utomhus","divingTower",false],["fjarran-hojderbadet-utomhus","hotTub",false],["kopings-bad-och-sport-utebad","hotTub",false]]){
+  for(const [id,key,expected] of [["forshedabadet","hotTub",false],["forshedabadet","divingTower",false],["forshedabadet","relaxArea",true],["nackstabadet","relaxArea",true],["malandsbadet","hotTub",false],["fjarran-hojderbadet-utomhus","divingTower",false],["fjarran-hojderbadet-utomhus","hotTub",false],["kopings-bad-och-sport-utebad","hotTub",false],["kantarellbadet","divingTower",false],["vabadet","divingTower",false],["gamlegardsbadet","divingTower",false]]){
     const review=swedishAmenityReviews.find(row=>row.sectionId===id&&row.key===key);
     const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
     const pools=[{name:"Motionsbassäng",length:25,temperature:[27,27]},{name:"Barnpool"}];
