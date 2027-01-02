@@ -154,3 +154,69 @@ export async function refreshVadstenaEntrance155(facilities,previous,fetchOffici
  if(!s.sources.visit||s.sources.visit.url===v.guide)s.sources.visit={url:v.guide,checkedAt:verified};
  return true;
 }
+
+/** Exact municipal Lillhärdal school bath; two independently documented physical
+ * lengths agree. Do not copy width, hours, prices or separate campground tubs. */
+// Native current municipal page 2027-01-02T11:43:11.950Z raw 237e4331bf43eaee7aef52b2bc75ffe3ccdffd146102d69cdbe35daed9c0c89e; normalized e4605f88f9653af2c009f8991d5ec8eea49f1a9ba4dcc01edf216af2c47b873f.
+// Local camping operator 2027-01-02T11:43:12.836Z raw d869054690860285b0ad4987ec85e9e2de8bd428cff146c1bf39197c2446ed10; normalized 8ee5895004794e3bd39353354c45610a943a2874b1952f90c804a119d927bd7c.
+// Independent local accommodation owner 2027-01-02T11:43:11.991Z raw 203e5a5302e5ab899bf4116b109f4aa77c1f75b53d42e7dc8b4f9ee5c90cbfbf; normalized fba00910bd94f8b170d3981d4a7ccc4dc420d2005c0b93ba2ce832ae233f6aed.
+export const lillhardal155={
+ id:"lillhardals-simhall",name:"Simhallen i Lillhärdal",operator:"Härjedalens kommun",municipalityCode:"2361",
+ address:"Ängebyvägen 2",website:"https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhall-lillhardal.html",environment:"indoor",
+ local:"https://www.lillhardalscamping.se/aktiviteter/",corroborating:"https://www.stugnet.se/objekt.asp?ar=2027&id=16986",
+ checkedAt:"2027-01-02T11:43:12.836Z",validTo:"2027-12-31",
+ note:"Lokal besöksinformation anger att bassängen i Lillhärdals badhus är 16 m lång. Bredden är inte bekräftad i aktuella uppgifter. Kommunens simhall är inte campingens separata relaxavdelning."
+};
+const l=lillhardal155,lLink={url:l.local,title:"Lokal besöksinformation om simhallens längd"};
+export function verifyLillhardal155(owner,local,corroborating){
+ page(owner,l.website,"Simhall Lillhärdal - Härjedalens kommun","Simhallen i Lillhärdal",[
+   "Simhallen ligger vid skolan i Lillhärdal."
+ ]);
+ page(local,l.local,"Aktiviteter - Lillhärdals Camping","Aktiviteter",[
+   "Vintertid rekommenderas ett besök i Lillhärdals badhus med 16 meters-bassäng och bastu.",
+   "Eller så njuter du i campingens relaxavdelning med bastu och två badtunnor med härliga bubblor."
+ ]);
+ page(corroborating,"https://www.stugnet.se/objekt.asp?id=16986","Fint semesterhus i Härjedalen · Lillhärdal, Härjedalen · Stugnet.se","Fint semesterhus i Härjedalen · Lillhärdal, Härjedalen",[
+   "Lillhärdal är en av de få byar som har badhus i Härjedalen.",
+   "Bassängen är 16 meter lång"
+ ]);
+ return true;
+}
+const single=s=>s?.pools?.length===1&&s.pools[0].name==="Simbassäng"&&(s.pools[0].quantity??1)===1;
+const ownLength=s=>single(s)&&s.pools[0].length===16&&s.pools[0].swimLength===undefined&&s.pools[0].width===undefined&&s.sources?.poolMeasurements?.url===l.local&&
+ Number.isFinite(Date.parse(s.sources.poolMeasurements.checkedAt))&&Date.parse(s.sources.poolMeasurements.checkedAt)>=Date.parse(l.checkedAt);
+const hasGeometry=s=>s&&(s.sources?.poolMeasurements!==undefined||s.pools?.some(p=>["length","swimLength","width"].some(k=>p[k]!==undefined)));
+export function lillhardalGeometryRoute155(f,s,today){return section(f,s,l)&&s.reservationOnly!==true&&single(s)&&today<=l.validTo?l.local:undefined;}
+export async function refreshLillhardal155(facilities,previous,fetchOfficial,trySource,stamp,today){
+ const now=Date.parse(stamp),first=Date.parse(l.checkedAt);
+ if(!Number.isFinite(now)||now<first)return false;
+ const f=facilities.find(f=>f.id===l.id),s=f?.sections?.[0];
+ if(!section(f,s,l)||s.reservationOnly===true||!single(s)||!s.sources)return false;
+ const candidate=previous?.get(s.id),old=section(f,candidate,l)&&candidate.reservationOnly!==true&&single(candidate)?candidate:undefined;
+ if([s,old].some(x=>hasGeometry(x)&&!ownLength(x))||[s,old].filter(ownLength).some(x=>Date.parse(x.sources.poolMeasurements.checkedAt)>now))return false;
+ const remove=()=>{
+   if(!ownLength(s))return false;
+   delete s.pools[0].length;
+   delete s.sources.poolMeasurements;
+   if(s.visit){s.visit.notes=s.visit.notes.filter(n=>n!==l.note);s.visit.links=s.visit.links.filter(a=>!sameLink(a,lLink));}
+   return true;
+ };
+ if(today>l.validTo)return remove();
+ const at=[s,old].filter(ownLength).map(x=>x.sources.poolMeasurements.checkedAt).sort().at(-1)??l.checkedAt;
+ let verified=at;
+ if(now-Date.parse(at)>=([s,old].some(ownLength)?7*86400000:23*3600000)){
+   let mismatch=false;
+   const result=await trySource(l.local,async()=>{
+     const [a,c,d]=await Promise.all([fetchOfficial(l.website),fetchOfficial(l.local),fetchOfficial(l.corroborating)]);
+     try{return verifyLillhardal155(a,c,d)}catch{mismatch=true;throw Error("Changed Lillhärdal pool evidence");}
+   });
+   if(mismatch)return remove();
+   if(result===true)verified=stamp;
+   else if(!ownLength(s)&&!ownLength(old))return false;
+ }
+ s.pools[0].length=16;
+ s.sources.poolMeasurements={url:l.local,checkedAt:verified};
+ const visit=s.visit??={notes:[],links:[]};if(!visit.notes.includes(l.note))visit.notes.push(l.note);
+ if(!visit.links.some(a=>a.url===l.local))visit.links.push({...lLink});
+ return true;
+}

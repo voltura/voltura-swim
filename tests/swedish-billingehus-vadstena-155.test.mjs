@@ -108,3 +108,32 @@ test("Elevation verified physical filters never borrow the neighboring Earth Spa
  await a.refreshSweden([wrong],new Map(),assert.fail,async()=>undefined,now,"2027-01-02");
  assert.equal(wrong.sections[0].amenities.hotTub,undefined);
 });
+
+import {lillhardal155 as l,verifyLillhardal155,refreshLillhardal155,lillhardalGeometryRoute155} from "../scripts/swedish-billingehus-vadstena-155.mjs";
+const lOwner=doc(l.website,"Simhall Lillhärdal - Härjedalens kommun","Simhallen i Lillhärdal",para("Simhallen ligger vid skolan i Lillhärdal."));
+const lLocal=doc(l.local,"Aktiviteter - Lillhärdals Camping","Aktiviteter",para("Vintertid rekommenderas ett besök i Lillhärdals badhus med 16 meters-bassäng och bastu.","Eller så njuter du i campingens relaxavdelning med bastu och två badtunnor med härliga bubblor."));
+const lOther=doc("https://www.stugnet.se/objekt.asp?id=16986","Fint semesterhus i Härjedalen · Lillhärdal, Härjedalen · Stugnet.se","Fint semesterhus i Härjedalen · Lillhärdal, Härjedalen",para("Lillhärdal är en av de få byar som har badhus i Härjedalen.","Bassängen är 16 meter lång och 8 meter bred."));
+const lFetch=async u=>{assert.ok([l.website,l.local,l.corroborating].includes(u));return u===l.website?lOwner:u===l.local?lLocal:lOther;};
+test("local Lillhärdal length requires both exact reports and the current municipal facility, never the campground",async()=>{
+ assert.ok(verifyLillhardal155(lOwner,lLocal,lOther));
+ assert.throws(()=>verifyLillhardal155(lOwner,lLocal.replace("16 meters","15 meters"),lOther));
+ assert.throws(()=>verifyLillhardal155(lOwner,lLocal,lOther.replace("16 meter","17 meter")));
+ assert.throws(()=>verifyLillhardal155(lOwner.replace("vid skolan","vid campingen"),lLocal,lOther));
+ const f=fixture(l),s=f.sections[0];s.pools=[{name:"Simbassäng",temperature:[28,28]}];
+ const original=structuredClone(f);
+ assert.equal(lillhardalGeometryRoute155(f,s,"2027-01-02"),l.local);
+ await refreshLillhardal155([f],new Map(),assert.fail,attempt,now,"2027-01-02");
+ assert.deepEqual(s.pools,[{name:"Simbassäng",temperature:[28,28],length:16}]);
+ assert.equal(s.pools[0].width,undefined);assert.equal(s.sources.poolMeasurements.checkedAt,l.checkedAt);
+ assert.ok(s.visit.notes.includes(l.note));
+ const saved=structuredClone(f);
+ await refreshLillhardal155([f],new Map(),no,attempt,later,"2027-01-10");assert.deepEqual(f,saved);
+ await refreshLillhardal155([f],new Map(),lFetch,attempt,later,"2027-01-10");assert.equal(s.sources.poolMeasurements.checkedAt,later);
+ const changed=async u=>u===l.local?lLocal.replace("16 meters","15 meters"):lFetch(u);
+ await refreshLillhardal155([f],new Map(),changed,attempt,"2027-01-18T13:00:00Z","2027-01-18");assert.deepEqual(f,original);
+ await refreshLillhardal155([saved],new Map(),no,attempt,expired,"2028-01-01");assert.deepEqual(saved,original);
+ const protectedFixture=structuredClone(original);protectedFixture.sections[0].pools[0].length=17;
+ const protectedOriginal=structuredClone(protectedFixture);
+ assert.equal(await refreshLillhardal155([protectedFixture],new Map(),assert.fail,attempt,now,"2027-01-02"),false);
+ assert.deepEqual(protectedFixture,protectedOriginal);
+});
