@@ -1,4 +1,17 @@
 {
+  "boda-sands-badland": [
+    {
+      "url": "https://www.bodasand.se/gora/bad/badlandet/",
+      "title": "Senast publicerade boendevillkor – badlandet",
+      "format": "outdoorStanding153",
+      "heading": "Boende vecka 33–34 och separata dagsbiljetter",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
+    }
+  ],
   "balingebadet": [
     {
       "url": "https://www.simkraften.se/balingebadet",
@@ -4720,7 +4733,14 @@
   "hassela-aventyrsland": [
     {
       "url": "https://hasselaif.se/aventyrsland.html",
-      "title": "Priser och badentré"
+      "title": "Senast publicerade dagsentré – säsongsbad",
+      "format": "outdoorStanding153",
+      "heading": "Dagsentré och småbarn",
+      "prices": true,
+      "requiredPriceRows": 2,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "hassela-badpalatset": [
@@ -5618,6 +5638,17 @@
       "terms": "^(?:Betalas med Swish|Samtliga besökare betalar entré|Kommunens säsongskort|Alla barn som ej fyllt 7 år badar fritt)",
       "validFrom": "2026-04-20",
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/huarodsbadet.4928.html",
+      "title": "Senast publicerade badentré – ej bekräftad 2027",
+      "format": "outdoorStanding153",
+      "heading": "Huarödsbadets dags- och säsongskort",
+      "prices": true,
+      "requiredPriceRows": 7,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "huddingehallen": [
@@ -14648,6 +14679,17 @@
       "priceRows": "^(?:Vuxen|Barn 0[–-]17 år)\\b",
       "requiredPriceRows": 2,
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/torsebrobadet.4930.html",
+      "title": "Senast publicerade badentré – ej bekräftad 2027",
+      "format": "outdoorStanding153",
+      "heading": "Torsebrobadets dags- och säsongskort",
+      "prices": true,
+      "requiredPriceRows": 5,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "landbadet-uddevalla": [
