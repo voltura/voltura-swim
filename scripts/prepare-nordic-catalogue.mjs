@@ -1,3 +1,4 @@
+import {applyMunicipal159Receipt} from "./norwegian-municipal159.mjs";
 import {applyPeriode159Receipt} from "./norwegian-periode159.mjs";
 import {applyFlake159Receipt} from "./norwegian-flake-slots159.mjs";
 import {applyOppkokShared158Receipt} from "./oppkok-shared-slots158.mjs";
@@ -1543,6 +1544,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (reviewedSeed && applyOppkokShared158Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyFlake159Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyPeriode159Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
+  if (reviewedSeed && applyMunicipal159Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyNorefjellBooking157Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedGrimseyProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedOrimattilaProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
