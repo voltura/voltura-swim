@@ -55,6 +55,10 @@ function snapshot(review) {
   // separate exact physical inventory guards; exercise the recorded mode.
   if (["fi-lauteet-hameenlinna","fi-kiulu-rantasauna-vihti"].includes(section.id))
     section.reservationOnly = Boolean(review.reservationOnly);
+  // The current Lauteet physical review pins the actual reservation-only
+  // row, which has no coordinate in the published snapshot. Do not use
+  // the archived independent seed's different coordinate as a proxy.
+  if(section.id==="fi-lauteet-hameenlinna"&&review.entries.some(e=>e.scoped150Source))delete section.location;
 
   // The current public winter programme is prebooked; the historical
   // static seed predates the exact runtime reservation-mode adjustment.
@@ -128,6 +132,11 @@ function snapshot(review) {
       section.sources.visit = { url: entry.url, checkedAt: entry.priorVisitDate };
     }
     for (const key of Object.keys(entry.amenities ?? {})) section.amenities[key] = { available: null };
+    if(section.id==="fi-bodom-bar-sauna"&&entry.scoped150Source&&entry.priorUnknownAmenities?.cafe){
+      // The exact current café determination consumes the already
+      // published cautious note, not a blank unknown or older beer-tap fact.
+      section.amenities.cafe=structuredClone(entry.priorUnknownAmenities.cafe);
+    }
     // Kruunupuisto's completed reconstruction and fourth named basin are
     // partial enrichments of the exact old three independently measured pools,
     // not replacement inventory. Keep all existing temperature provenance.
@@ -354,8 +363,11 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
       assert.equal(modes.length,2);
       assert.deepEqual(modes.map(r=>r.address),[historical,current]);
-      assert.equal(review.entries.length,1);
+      assert.equal(review.entries.length,!luoto&&review.address===current&&review.entries.some(e=>e.scoped150Source)?4:1);
       const entry=review.entries[0];
+      if(!luoto&&review.address===current&&review.entries.some(e=>e.scoped150Source)){
+        assert.deepEqual(review.entries.slice(1).map(e=>e.amenities),[{divingTower:false},{cafe:false},{relaxArea:true}]);
+      }
       if(review.address===historical){
         assert.equal(entry.correctedAddress,current);
         assert.equal(Boolean(review.reservationOnly),false);

@@ -8495,9 +8495,13 @@ const batch149ExactDestinationIds=new Set([
   "fi-aurajarvi-sastamala",
 ]);
 function consolidateBatch149ExactReviews(reviews){
+  // The next isolated source module uses the same canonical destination
+  // rule automatically, but only where its explicit reviewed entry exists.
+  const destinations=new Set(batch149ExactDestinationIds);
+  for(const r of reviews)if(r.entries.some(e=>e.scoped150Source))destinations.add(r.section);
   const found=new Map(),out=[];
   for(const r of reviews){
-    if(!batch149ExactDestinationIds.has(r.section)){out.push(r);continue;}
+    if(!destinations.has(r.section)){out.push(r);continue;}
     const key=JSON.stringify([r.section,r.facility??r.section,r.name,r.code,r.website,r.address??null,r.environment,Boolean(r.reservationOnly)]);
     if(found.has(key)){const index=found.get(key);out[index]={...out[index],entries:[...out[index].entries,...r.entries]};}
     else{found.set(key,out.length);out.push(r);}
