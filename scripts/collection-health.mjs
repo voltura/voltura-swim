@@ -1,3 +1,4 @@
+import {vasastanWaterRoute163} from "./swedish-vasastan-water163.mjs";
 import {upperHouseDepthRoute163} from "./swedish-upperhouse-depth163.mjs";
 import {smygehusGeometryRoute162} from "./swedish-smygehus-geometry162.mjs";
 import {tanumAccessRoute162} from "./swedish-tanumstrand-access162.mjs";
@@ -115,6 +116,8 @@ export async function collectionRoutes(catalogue, now, refresh) {
       if(sliteGeometry)plan(s.id,"dimensions","sliteOwnerQuestionnaireGeometry154",sliteGeometry,undefined,"2027-12-31");
       const billingGeometry=billingehusGeometryRoute155(f,s,today);
       if(billingGeometry)plan(s.id,"dimensions","billingehusCompletedOutdoorPair155",billingGeometry,undefined,"2027-12-31");
+      const vasastanWater=vasastanWaterRoute163(f,s,today);
+      if(vasastanWater)plan(s.id,"temperature","vasastanCompletedWater163",vasastanWater,undefined,"2027-06-30");
       const upperHouseDepth=upperHouseDepthRoute163(f,s,today);
       if(upperHouseDepth)plan(s.id,"dimensions","upperHouseExactDepthOnly163",upperHouseDepth,undefined,"2027-12-31");
       const smygehusGeometry=smygehusGeometryRoute162(f,s,today);
