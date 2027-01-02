@@ -268,7 +268,40 @@ const stockholmCafePdfAmenities=reviewedFilterArticles(stockholmWinterCafeReview
   if (!stockholmWinterCafeReviews.some(r=>r.url===url) || article?.digest!==stockholmCafeDigest || typeof article.text!=="string") throw Error("Unverified Stockholm café PDF review");
   return article;
 },"swedishAmenities");
-export const swedishPdfAmenityPages=(...args)=>[...(args[2]<"2027-01-01"?pdfAmenities.pages(...args):[]),...storumanPdfAmenities.pages(...args),...overtorneaPdfAmenities.pages(...args),...ostraJokkmokkPdfAmenities.pages(...args),...smedstorpPdfAmenities.pages(...args),...stockholmCafePdfAmenities.pages(...args)];
+// Kristianstad's exact adopted 2025–2034 facility inventory, independently
+// corroborated by the named Huaröd public swimming-facility record
+// https://www.onlineresultat.se/arenas/258 and current municipal operator page.
+// The municipal 2026 page names current association management; do not
+// treat the plan's prior operator grouping as visitor access.
+export const huarodPool156Review={
+  market:"se",facilityId:"huarodsbadet",sectionId:"huarodsbadet",key:"hotTub",available:false,
+  destination:["Huarödsbadet","Huaröds byalag","1290","Huarödsbadet","Skönabäcksvägen 22","outdoor",false],
+  website:"https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/huarodsbadet.4928.html",
+  url:"https://www.kristianstad.se/download/18.62f44a1c1961dfe2370535a3/1745414309730/Anl%C3%A4ggningsplan%20idrottsanl%C3%A4ggningar%202025-2034.pdf#page=37",
+  checkedAt:"2027-01-02T12:12:00.000Z",validTo:"2027-05-31",
+  digest:"70276f1b682a7129d7b825fa843f3bfcc138c1e29b68307ee1bb2a48cde66d65",
+  proof:"Huarödsbadet Kantarellbadet 25-meters bassäng 25-meters bassäng Barnbassäng Undervisningsbassäng Omklädningsrumsbyggnad Barnbassäng Litet vattenland Omklädningsrumsbyggnad",
+  guidance:"Kommunens anläggningsplan 2025–2034 anger en 25-metersbassäng och en barnbassäng för Huarödsbadet. Den separata simanläggningsförteckningen bekräftar samma två bassänger. Ingen separat varm bubbelpool ingår i det dokumenterade ordinarie badområdet. Badet drivs av Huaröds byalag; kontrollera aktuell säsong."
+};
+export function verifyHuarodPool156Text(pages){
+  if(!Array.isArray(pages)||pages.length!==46||!normal(pages[0]).includes("Anläggningsplan idrottsanläggningar 2025-2034")) throw Error("Changed Kristianstad facility plan identity");
+  const text=normal(pages[36]);
+  if(!text.includes("De kommunala friluftsbaden innehåller följande faciliteter:")||!text.includes(huarodPool156Review.proof))throw Error("Changed exact Huaröd basin table");
+  return text;
+}
+async function readHuarodPool156(bytes){
+  if(!(bytes instanceof Uint8Array)||bytes.byteLength>4_000_000||Buffer.from(bytes.subarray(0,5)).toString("ascii")!=="%PDF-")throw Error("Invalid Kristianstad facility plan PDF");
+  const digest=createHash("sha256").update(bytes).digest("hex");
+  if(digest!==huarodPool156Review.digest)throw Error("Changed Kristianstad facility plan edition");
+  const {text:pages}=await extractText(bytes.slice(),{mergePages:false});
+  return {digest,text:verifyHuarodPool156Text(pages)};
+}
+const huarodPdfAmenities=reviewedFilterArticles([huarodPool156Review],(article,url)=>{
+  if(url!==huarodPool156Review.url||article?.digest!==huarodPool156Review.digest||typeof article.text!=="string")throw Error("Unverified exact Huaröd facility inventory");
+  return article;
+},"swedishAmenities");
+
+export const swedishPdfAmenityPages=(...args)=>[...(args[2]<"2027-01-01"?pdfAmenities.pages(...args):[]),...storumanPdfAmenities.pages(...args),...overtorneaPdfAmenities.pages(...args),...ostraJokkmokkPdfAmenities.pages(...args),...smedstorpPdfAmenities.pages(...args),...stockholmCafePdfAmenities.pages(...args),...huarodPdfAmenities.pages(...args)];
 export async function refreshSwedishPdfAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
   const b=Date.parse(stamp)<Date.parse(conflictChecked)?await pdfAmenities.refreshSweden(facilities,previousSections,async url => readBollnasPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today):retireBollnasTower(facilities,previousSections,stamp);
   const s=await storumanPdfAmenities.refreshSweden(facilities,previousSections,async url => readStorumanPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today);
@@ -276,5 +309,6 @@ export async function refreshSwedishPdfAmenities(facilities,previousSections,fet
   const j=await ostraJokkmokkPdfAmenities.refreshSweden(facilities,previousSections,async url => readOstraJokkmokkPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today);
   const sm=await smedstorpPdfAmenities.refreshSweden(facilities,previousSections,async url => readSmedstorpAccess153(await fetchOfficial(url,"bytes")),trySource,stamp,today);
   const c=await stockholmCafePdfAmenities.refreshSweden(facilities,previousSections,async url => readStockholmWinterCafePdf(await fetchOfficial(url,"bytes"),url),trySource,stamp,today);
-  return b||s||o||j||sm||c;
+  const h=await huarodPdfAmenities.refreshSweden(facilities,previousSections,async url => readHuarodPool156(await fetchOfficial(url,"bytes")),trySource,stamp,today);
+  return b||s||o||j||sm||c||h;
 }

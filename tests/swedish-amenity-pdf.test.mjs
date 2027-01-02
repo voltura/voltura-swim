@@ -149,3 +149,21 @@ test("Östra named recurring association water exercise is scoped and expires wi
   await refreshSwedishPdfAmenities([venue],new Map(),assert.fail,read,"2027-04-01T10:00:00Z","2027-04-01");
   assert.deepEqual(section.amenities.classes,{available:null});
 });
+
+test("Huaröd two ordinary pools use only exact municipal plan edition and destination",async()=>{
+  const {huarodPool156Review:r,verifyHuarodPool156Text}=await import("../scripts/swedish-amenity-pdf.mjs");
+  const pages=Array(46).fill("");pages[0]="Anläggningsplan idrottsanläggningar 2025-2034";
+  pages[36]="De kommunala friluftsbaden innehåller följande faciliteter: "+r.proof;
+  assert.ok(verifyHuarodPool156Text(pages).includes(r.proof));
+  assert.throws(()=>verifyHuarodPool156Text(pages.slice(1)));
+  const changed=[...pages];changed[36]=changed[36].replace("Huarödsbadet","Annat bad");assert.throws(()=>verifyHuarodPool156Text(changed));
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
+  const section={id:r.sectionId,name:sName,address,environment,reservationOnly,website:r.website,amenities:{hotTub:{available:null}}};
+  const sibling={...structuredClone(section),id:"other-pool",amenities:{hotTub:{available:true}}};
+  const venue={id:r.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const stamp="2027-01-02T12:20:00Z";
+  assert.ok(swedishAmenityPages(venue,section,stamp.slice(0,10)).some(p=>p.url===r.url));
+  assert.ok(!swedishAmenityPages(venue,sibling,stamp.slice(0,10)).some(p=>p.url===r.url));
+  await refreshSwedishPdfAmenities([venue],new Map(),assert.fail,read,stamp,stamp.slice(0,10));
+  assert.equal(section.amenities.hotTub.available,false);assert.equal(sibling.amenities.hotTub.available,true);
+});
