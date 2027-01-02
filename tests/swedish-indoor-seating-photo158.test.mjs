@@ -70,4 +70,3 @@ test("Exact lazy photo binding and stronger current visitor proof are mandatory"
  assert.ok(verify(m.url,solnaOwner,solnaInd,solnaService).includes(m.proof));
  assert.throws(()=>verify(m.url,solnaOwner,solnaInd,solnaService.replace(m.proof,"Unrelated proof")));
 });
-

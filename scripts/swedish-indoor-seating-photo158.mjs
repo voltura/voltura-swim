@@ -829,4 +829,3 @@ export async function readIndoorSeatingPhoto158(url,fetchOfficial,fetchImpl=fetc
    (r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==size)){await r.body?.cancel();throw Error("Indoor seating photo unavailable or changed");}
  return {digest:verifiedIndoorSeatingBytes158(url,await readSourceResponse(r,"bytes")),text};
 }
-
