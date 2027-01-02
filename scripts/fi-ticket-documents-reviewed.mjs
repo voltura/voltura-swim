@@ -2692,6 +2692,24 @@ export const finnishTicketDocumentReviews = [
   })),
 ];
 
+// Post-effective 2 January review of the same official Kuopio decision.
+// The listing fingerprint changed, but the exact signed attachment SHA,
+// all four listing markers, both venue identities and every rate/term
+// are unchanged. Decision §24/2026 p1 explicitly takes effect 1.1.2027
+// (main PDF SHA f9d8354870c78f170812ef5476c60e39bf87cf5172c4968231d5ab2526301dae).
+// Current attachment and two independent listing reads completed before
+// the new proof window. Historical activation remains exact.
+const kuopioReviewedAt="2027-01-02T04:17:59.111Z";
+for(const section of ["fi-kuntolaakson-uimahalli","fi-lippumaen-uimahalli"]){
+  const prior=finnishTicketDocumentReviews.find(item=>item.section===section&&
+    item.digest==="ffbfdb945a56e723363f0fff217e18ca6ad14f9dcfde56841f1087f7e7dd0e90"&&
+    item.sha256==="f406e0664e8c8a0485316ee86bd8fc856d0a64eacbc5a3a0676ed9e7a68ae17e");
+  prior.retiredAt=kuopioReviewedAt;
+  finnishTicketDocumentReviews.push({...prior,retiredAt:undefined,
+    checkedAt:"2027-01-02T04:15:28.166Z",verifiedAt:kuopioReviewedAt,
+    digest:"dfe23e64b311cb1901c527756e4870b0114f444eba817797d6979e493893c8e8"});
+}
+
 // Current Nivala operator article still uses its older tariff-heading date.
 // The revised amounts were observed today; no claim about when prices changed.
 const nivalaPriorTicket=finnishTicketDocumentReviews.find(item=>item.section==="fi-nivalan-uimahalli-uikko");

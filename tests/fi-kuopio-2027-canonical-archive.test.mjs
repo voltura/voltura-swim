@@ -11,7 +11,7 @@ test("Kuopio final decision appendix supplies a single canonical current 2027 ta
  const id="fi-kuntolaakson-uimahalli",old=finnishTicketTables.find(x=>x.section===id),item=reviews.find(x=>x.section===id&&x.from==="2027-01-01");
  assert.equal(finnishTicketTables.filter(x=>x.section===id).length,1);
  assert.equal(old.through,"2026-12-31");
- const shared=reviews.filter(x=>x.section==="fi-lippumaen-uimahalli"&&x.url===item.url);assert.equal(shared.length,1);assert.equal(shared[0].from,"2027-01-01");
+ const shared=reviews.filter(x=>x.section==="fi-lippumaen-uimahalli"&&x.url===item.url&&(!x.retiredAt||Date.parse(x.retiredAt)>Date.parse("2026-12-31T22:00:00Z"))&&Date.parse(x.verifiedAt)<=Date.parse("2026-12-31T22:00:00Z"));assert.equal(shared.length,1);assert.equal(shared[0].from,"2027-01-01");
  const s={id,name:item.name,website:item.website,address:item.address,environment:item.environment,
  admission:[{...structuredClone(old.updated[0]),url:old.url,checkedAt:"2026-12-30T09:23:21.412Z"}]};
  const f={id,name:item.owner,operator:item.operator,municipalityCode:item.code,sections:[s]};
