@@ -1,7 +1,8 @@
 import {oldImpivaaraOffer,correctedImpivaaraOffer} from "./fi-impivaara-admission-note.mjs";
 // Each tariff requires a matching venue, offer and full official article.
 // Dates use Helsinki civil time. Future tariffs need a new download once effective.
-import {mallassaunaTicketProof} from "./fi-ticket-articles.mjs";
+import {mallassaunaTicketProof,finnishTicketArticle} from "./fi-ticket-articles.mjs";
+import {load} from "cheerio";
 
 export const finnishTicketTables = [
   // Current native operator and public shop corroborate the exact 2026–27
@@ -6792,4 +6793,59 @@ finnishTicketTables.push({...mustanPrior142,retiredAt:undefined,checkedAt:mustan
     {title:"Pelkkä avantouinti",scope:"Erillinen uintituote, ei saunalippu.",prices:["26 €/4 kk"],terms:[]},
     {title:"Yksityistilaisuudet",scope:"Erillinen tilavuokra, ei yleisövuoron kertalippu.",prices:["100 €/tunti"],terms:[]},
   ],
+});
+
+// Current municipal outdoor standing price parity, with a precise link to
+// the current indoor tariff rather than transferring unrelated indoor
+// products. Outdoor native 2027-01-02T05:39:16.818Z SHA
+// 57949dda57a9d143a86a32b10190794bc1a4f488620ae5fab5896119a0819820;
+// linked indoor current 05:39:18.943Z SHA
+// 2a23c0bdfbd1271006d09eb799934fe2c7942a81d667a2ab397300ea27ead0b2.
+// No completed reopening, summer price guarantee, morning, gym or
+// senior product transfer. Both official exact articles must still match.
+const keravaOutdoor142="https://www.kerava.fi/kulttuuri-ja-vapaa-aika/liikunta/maauimala/";
+const keravaIndoor142="https://www.kerava.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/";
+const keravaObserved142="2027-01-02T05:39:18.943Z";
+const keravaOuterProof142="8dab0e3ffb18dd4ae854418cf9da0ef111a9b74fbff6fd2d979ac1a7f176ac19";
+const keravaInnerProof142="ff57c00f1c1e568d2ea4c182ad2371ae86729cefae841c264e7ecc1d26ae78c0";
+const keravaOuterEvidence142=["Maauimalassa on samat pääsymaksut kuin uimahallissa: hintatiedot.",
+  "Peruskorjaus valmistuu vuoden 2026 lopulla ja maauimala on käytössä kesällä 2027."];
+const keravaInnerEvidence142=[
+  "Alennusryhmät: lapset 7-17 vuotta, eläkeläiset, opiskelijat, erityisryhmät, varusmiehet, työttömät *Alle 7-vuotiaat veloituksetta aikuisen seurassa Kertakäynti Uinti aikuiset 6,80 euroa alennusryhmät* 3,40 euroa",
+  "Perhelippu uinti (1-2 aikuista ja 1-3 lasta) 15,60 euroa",
+  "Uinti 10x* aikuiset 61,40 euroa alennusryhmät* 29 euroa",
+];
+function keravaArticle142(html,url,digest,evidence){
+  if(typeof html!=="string")return false;
+  const article=finnishTicketArticle(html,url);
+  return article.digest===digest&&evidence.every(phrase=>article.text.includes(phrase));
+}
+function keravaOuter142(html,item){
+  if(!keravaArticle142(html,keravaOutdoor142,item.digest,item.evidence))return false;
+  const $=load(html);
+  const links=$("main a").filter((_,el)=>$(el).text().trim()==="hintatiedot.");
+  return links.length===1&&links.attr("href")===keravaIndoor142;
+}
+async function readKeravaPrice142({url,html,readPage,canStartSource}){
+  if(url!==keravaOutdoor142||!keravaOuter142(html,this)||typeof readPage!=="function"||!canStartSource())
+    throw Error("Outdoor municipal price parity evidence changed");
+  return {outer:html,inner:await readPage(keravaIndoor142)};
+}
+function verifyKeravaPrice142(pair){
+  return keravaOuter142(pair?.outer,this)&&keravaArticle142(pair?.inner,keravaIndoor142,this.innerDigest,this.innerEvidence);
+}
+const keravaOutdoorPrior142={title:"Pääsymaksut (samat kuin uimahallissa)",
+  prices:["Uinti, aikuiset 6,80 €","Alennusryhmät 3,40 €","Perhelippu uinti (1–2 aikuista ja 1–3 lasta) 15,60 €","Uinti 10x aikuiset 61,40 €, alennusryhmät 29 €"],
+  terms:["Maauimala on suljettu peruskorjauksen vuoksi; käytössä kesällä 2027. Hinnat tarkistettava ennen kesää 2027.",
+    "Alennusryhmät: lapset 7–17 vuotta, eläkeläiset, opiskelijat, erityisryhmät, varusmiehet, työttömät.","Alle 7-vuotiaat veloituksetta aikuisen seurassa."]};
+finnishTicketTables.push({
+  section:"fi-keravan-maauimala",facility:"fi-keravan-uimahalli",owner:"Keravan uimahalli",operator:"Keravan kaupunki",
+  code:"245",name:"Keravan maauimala",website:keravaOutdoor142,address:"Tuusulantie 45, 04200 Kerava",environment:"outdoor",
+  url:keravaOutdoor142,checkedAt:keravaObserved142,digest:keravaOuterProof142,evidence:keravaOuterEvidence142,
+  innerDigest:keravaInnerProof142,innerEvidence:keravaInnerEvidence142,
+  read:readKeravaPrice142,verify:verifyKeravaPrice142,through:"2027-05-31",
+  offers:[keravaOutdoorPrior142],updated:[{...keravaOutdoorPrior142,
+    terms:["Maauimala on suljettu peruskorjauksen vuoksi; suunniteltu käyttö kesällä 2027. Päivämäärää eikä kesän lopullisia hintoja ole vahvistettu.",
+      "Kaupungin 2.1.2027 tarkistettu maauimalasivu ohjaa uimahallin voimassa olevaan yleiseen uintihinnastoon. Tarkista hinnat ennen kesää.",
+      ...keravaOutdoorPrior142.terms.slice(1)]}],
 });
