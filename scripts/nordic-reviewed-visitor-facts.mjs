@@ -1,3 +1,4 @@
+import {applyWesternPools152} from "./iceland-west-pools152.mjs";
 import {applySauna85Physical152} from "./danish-sauna85-physical152.mjs";
 import {applyCopenhotPhysical151} from "./danish-copenhot-physical151.mjs";
 import {applyOsloTwoTower144} from "./norwegian-oslo-two-tower144.mjs";
@@ -239,6 +240,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyFjorubodinPhysical151(market,facility,section,entry,checkedAt))changed=true;
   if(applyNordhavnPhysical151(market,facility,section,entry,checkedAt))changed=true;
   if(applyRuralPools151(market,facility,section,entry,checkedAt))changed=true;
+  if(applyWesternPools152(market,facility,section,entry,checkedAt))changed=true;
   if(applySauna85Physical152(market,facility,section,entry,checkedAt))changed=true;
   if(applyCopenhotPhysical151(market,facility,section,entry,checkedAt))changed=true;
   if(applyHolstebroPhysical151(market,facility,section,entry,checkedAt))changed=true;
