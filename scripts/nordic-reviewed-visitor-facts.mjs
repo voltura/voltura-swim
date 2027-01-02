@@ -1,3 +1,4 @@
+import {applyMuritunetHealth163} from "./norwegian-muritunet-health163.mjs";
 import {applyRegistryCorrection163} from "./norwegian-register-corrections163.mjs";
 import {applyPreciseRegistry163} from "./norwegian-precise-register163.mjs";
 import {applyBounded163} from "./nordic-bounded-physical163.mjs";
@@ -450,6 +451,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyValleRegister162(market,facility,section,entry,checkedAt))changed=true;
   if(applyPreciseRegistry163(market,facility,section,entry,checkedAt))changed=true;
   if(applyRegistryCorrection163(market,facility,section,entry,checkedAt))changed=true;
+  if(applyMuritunetHealth163(market,facility,section,entry,checkedAt))changed=true;
   if(applyDyreparkenTower161(market,facility,section,entry,checkedAt))changed=true;
   if(applyPhysicalTour161(market,facility,section,entry,checkedAt))changed=true;
   if(applyPoolAdaptations155(market,facility,section,entry,checkedAt))changed=true;
