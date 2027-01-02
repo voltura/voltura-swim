@@ -16,7 +16,7 @@ export const daftoWater152={
  value:25
 };
 const r=daftoWater152;
-const fits=(f,s)=>f?.id===r.id&&f.name===r.name&&f.operator===r.operator&&f.municipalityCode===r.municipalityCode&&f.sections.length===1&&s?.id===r.id&&s.name===r.name&&s.address===r.address&&s.website===r.url&&s.environment==="outdoor"&&!s.reservationOnly;
+const fits=(f,s)=>f?.id===r.id&&f.name===r.name&&f.operator===r.operator&&f.municipalityCode===r.municipalityCode&&Array.isArray(f.sections)&&f.sections.length===1&&s?.id===r.id&&s.name===r.name&&s.address===r.address&&s.website===r.url&&s.environment==="outdoor"&&!s.reservationOnly;
 const match=p=>p?.name==="Utomhusbassäng"&&p.kind==="leisure"&&p.length===25.5&&p.width===12.5;
 const sourceOwn=s=>s?.url===r.url&&typeof s.checkedAt==="string"&&Date.parse(s.checkedAt)>=Date.parse(r.checkedAt)&&Object.keys(s).sort().join("|")==="checkedAt|url";
 const own=p=>match(p)&&p.temperatureApproximate===r.value&&sourceOwn(p.temperatureSource)&&p.temperature===undefined&&p.temperatureMinimum===undefined&&p.temperatureMinimumSource===undefined&&p.temperatureRangeApproximate===undefined;
@@ -33,7 +33,7 @@ export function swedishOutdoorWater152Pages(f,s,today){
 export async function refreshSwedishOutdoorWater152(facilities,previous,fetchOfficial,trySource,stamp,today){
  const now=Date.parse(stamp),first=Date.parse(r.checkedAt);
  if(!Number.isFinite(now)||now<first)return false;
- const f=facilities.find(f=>f.id===r.id),s=f?.sections[0];
+ const f=facilities.find(f=>f.id===r.id),s=f?.sections?.[0];
  if(!fits(f,s)||!complete(s.pools))return false;
  const current=s.pools.find(match),prior=previous?.get(s.id),old=fits(f,prior)&&complete(prior.pools)?prior.pools.find(match):undefined;
  const remove=()=>{if(!own(current))return false;delete current.temperatureApproximate;delete current.temperatureSource;return true;};
