@@ -2442,6 +2442,21 @@ const reviewedVisitorFacts = [
         amenityNotes:{hotTub:"Allas Poolin 1.1.2027 tarkistettu allasluettelo sisältää 25 m:n lämminvesialtaan (27 °C), 11 m:n merivesialtaan (lämpötila vaihtelee vuodenajan mukaan) ja 17 m:n lastenaltaan (27 °C, vain kesäkaudella). Nykyisessä merikylpylässä ei ole erillistä lämmintä poreallasta tai poreammetta."},
         allasSeaGeometry:true },
 
+      // Exact current Studio is a multipurpose 10 m x 8.5 m separate side-building
+      // space for guided classes/private wellness and conferences, including
+      // yoga mats, blocks and blankets or empty/conference furniture; it is
+      // not a dedicated independently usable gym. Current ordinary pool/sauna
+      // operator scope explicitly includes three named pools, five saunas and
+      // guided Studio classes (not free weights/equipment gym).
+      // https://www.allaspool.fi/en/pools-and-saunas/ native 2027-01-02T06:01:23.687Z
+      // SHA fc03a2b04f837b0db5634ed7674f3b6d2d0b018218920042acf0f659e0da549f.
+      // Independent completed three floating structures https://studiopuisto.fi/work/allas-sea-pool-floating-saunas/
+      // native 06:01:23.716Z SHA4b90abbe360ef645eeb338748bb473d5d7fba0955700db906b02e81255aa06fb;
+      // original main building https://www.huttunen-lipasti.fi/projects/allas-sea-pool/
+      // native 06:01:23.763Z SHA4b02f65db2782f352633d16f28abca2971c992f2d603b553eb68a4696fa632ad.
+      // Studio native SHA3bd14c60291bfa232a03d557aa761189c147a56f5d771da8e937fc52cf3cfd11.
+      {url:"https://www.allaspool.fi/studio/",sectionId:"fi-allas-pool",checkedAt:"2027-01-02T06:01:23.608Z",digest:"2215b53d082033c9414acc956d7a34bf28fd6bd99e2ff7f340eda1870a69fe06",scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{gym:false},amenityNotes:{gym:"Allas Poolin nykyisessä tavallisessa uinti- ja saunapalvelussa ei ole erillistä omatoimikuntosalia. Sivurakennuksen Studio on monikäyttöinen ohjattujen wellness-tuntien ja kokousten tila; wellness-varustukseen kuuluvat joogamatot, blokit ja viltit. Ohjatut ryhmätunnit ja yksityiset tilaisuudet säilyvät erillisenä tarjontana. Mahdollisia tulevia rakennushankkeita ei arvioida."}},
+
       { url: "https://www.allaspool.fi/info/",
         checkedAt: "2026-12-30T04:33:12.349Z",
         digest: "a3a8482a799268c997262db1338e3b4d30365095a42ecd6d5a8f6f8c8deb4f14",
