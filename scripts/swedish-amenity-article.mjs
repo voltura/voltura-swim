@@ -1,3 +1,4 @@
+import {refreshHavsbadenWater163} from "./swedish-havsbaden-water163.mjs";
 import {refreshVasastanWater163} from "./swedish-vasastan-water163.mjs";
 import {refreshUpperHouseDepth163} from "./swedish-upperhouse-depth163.mjs";
 import {refreshSmygehusGeometry162} from "./swedish-smygehus-geometry162.mjs";
@@ -320,6 +321,7 @@ export async function refreshSwedishAmenities(...args) {
   const billingGeometry=await refreshBillingehus155(...args);
   const vadstenaEntrance=await refreshVadstenaEntrance155(...args);
   const lillhardal=await refreshLillhardal155(...args);
+  const havsbadenWater=await refreshHavsbadenWater163(...args);
   const vasastanWater=await refreshVasastanWater163(...args);
   const upperHouseDepth=await refreshUpperHouseDepth163(...args);
   const smygehusGeometry=await refreshSmygehusGeometry162(...args);
@@ -333,5 +335,5 @@ export async function refreshSwedishAmenities(...args) {
   const scopedHotelAccess=correctScopedHotelBuildingAccess(args[0],args[4]);
   const firstCampMaps=await refreshFirstCampMap154(...args);
   const campingMaps=await refreshCampingMap155(...args);
-  return hudikBaby||carliaAge||sundsta||changed||noted||visitorNoted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||tdFood||tdSeating||hofors||lannalodge||outdoorWater||sliteGeometry||firstCampMaps||billingGeometry||vadstenaEntrance||lillhardal||scopedHotelAccess||campingMaps||arvidsjaurGeometry||ramseleGeometry||parkenGeometry||strandangsGeometry||vittangiGeometry||hammarGeometry||tanumAccess||smygehusGeometry||upperHouseDepth||vasastanWater||tjarnhedenPlan;
+  return hudikBaby||carliaAge||sundsta||changed||noted||visitorNoted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||tdFood||tdSeating||hofors||lannalodge||outdoorWater||sliteGeometry||firstCampMaps||billingGeometry||vadstenaEntrance||lillhardal||scopedHotelAccess||campingMaps||arvidsjaurGeometry||ramseleGeometry||parkenGeometry||strandangsGeometry||vittangiGeometry||hammarGeometry||tanumAccess||smygehusGeometry||upperHouseDepth||vasastanWater||havsbadenWater||tjarnhedenPlan;
 }
