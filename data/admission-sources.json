@@ -9606,6 +9606,16 @@
       "title": "Priser och badentré",
       "prices": false,
       "match": "Priser"
+    },
+    {
+      "url": "https://pitehavsbad.se/se-gora/aventyrsbadet/",
+      "title": "Äventyrsbad – barn 0–3 år och Bada & Bo",
+      "format": "piteIndoorStanding157",
+      "prices": true,
+      "requiredPriceRows": 2,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-02-28"
     }
   ],
   "plasket-vansbro": [
