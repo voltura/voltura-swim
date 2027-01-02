@@ -87,6 +87,9 @@ function stripBrammingCover(facility, section, photos) {
 // fi-kuusijarven-talviuimapaikka 1200x630 SHA256 a4ebf90ab7d05feaf02ed71bf9c60fd7824acc3e35e02c5729a58ecc036eccb1
 // Höyry operator homepage 800x600 SHA256 e16f7c1d203433967476a863d7751bf92294ec6fbcB301d780619398bd73b4eb; same exact sauna photo on Visit Uusikaupunki.
 const exactPoolPhotoDestinations = {
+  // Haram kommune's Dec 11 renovation article shows this exact pool.
+  // Native January 2 JPEG 1200×734 sha256 0762313fceb80b8a2b36c8591f1f436cafa271591f303aead8c878c3a945fc75.
+  "no-brattvag-svommehall": ["Brattvåg svømmehall","Brattvåg Svømmeklubb","1508","Brattvåg svømmehall","Dalevegen, 6270 Brattvåg","indoor",false,"https://bra-svom.com/"],
   "fi-saunalaituri-hoyry-uusikaupunki": [
     "Saunalaituri Höyry",
     "Saunalaituri Höyry",
