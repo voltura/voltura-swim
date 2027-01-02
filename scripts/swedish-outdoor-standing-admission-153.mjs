@@ -228,6 +228,98 @@ Object.assign(outdoorStandingReceipts153, {
     ]
   }
 });
+// Wave155 exact current operator articles, native normalized receipts
+// checked 2 January 2027. Separate historical amounts from standing visitor terms.
+Object.assign(outdoorStandingRules153, {
+  "parkenbadet": {
+    "url": "https://parkenzoo.se/infor-besoket/fragor-svar/",
+    "title": "Parkentré – dagsbiljett och säsongskort 2027",
+    "format": "outdoorStanding153",
+    "heading": "Badentré ingår i parkens biljett",
+    "prices": true,
+    "requiredPriceRows": 1,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  },
+  "lundegards-beachpool": {
+    "url": "https://lundegard.se/aktiviteter/beachpoolen/",
+    "title": "Senast publicerade badentré – säsongsbad",
+    "format": "outdoorStanding153",
+    "heading": "Entré till badområdet och barnvillkor",
+    "prices": true,
+    "requiredPriceRows": 1,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  },
+  "sydpoolen-saxnas": {
+    "url": "https://kcsaxnas.se/boende/camping",
+    "title": "Poolentré – stående villkor för campinggäster",
+    "format": "outdoorStanding153",
+    "heading": "Campingbokning sju nätter och rabatterad entré",
+    "prices": true,
+    "requiredPriceRows": 1,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  }
+});
+Object.assign(outdoorStandingReceipts153, {
+  "parkenbadet": {
+    "title": "Frågor & Svar – Parken Zoo",
+    "digest": "1d075f175e4f93e68b8033a2ce5c2aa9065b709b28bc105be48c39ce67c29d9d",
+    "proofs": [
+      "Hos oss ingår allt i entrén – Djurparken, fria åk i Tivolit, Parkenbadet och konserter! Det gäller både dagsbiljetter och säsongskort, under respektive upplevelses öppettider och programdagar.",
+      "Då är säsongskort 2027 det perfekta valet! Allt ingår och ni kan besöka oss hur många gånger ni vill under parkens öppetdagar.",
+      "Ledsagare eller assistent till gäst med synlig eller dold funktionsvariation erhåller fri entré mot uppvisande av ett ledsagar-/assistensintyg"
+    ],
+    "prices": [
+      "Parkenbadet ingår i parkens dagsbiljett och säsongskort 2027 när badet är öppet"
+    ],
+    "terms": [
+      "Stående villkor på Parken Zoos aktuella frågor och svar. Badet omfattas av respektive upplevelses öppettider och programdagar. Kontrollera 2027 års badöppning och biljettpris.",
+      "Det aktuella priset för parkbiljetten framgår inte på denna informationssida. Ingen separat offentlig badentré under parkens dagöppet är bekräftad för 2027.",
+      "Ledsagare eller personlig assistent kan få fri parkentré mot intyg enligt operatörens besöksvillkor."
+    ]
+  },
+  "lundegards-beachpool": {
+    "title": "Beachpoolen – tempererad utomhuspool på Öland | Lundegård",
+    "digest": "e973f57fae9bb0b0896a165f42a7165179207ba9353810723f33857d600a08f5",
+    "proofs": [
+      "Alla som tillträder poolområdet betalar inträde, även de som inte badar.",
+      "Barn under 2 år badar kostnadsfritt tillsammans med en vuxen.",
+      "Dagsentré 80 kr, 7-dagarskort 490 kr, säsongsband 1 200 kr. Säsongsbandet gäller endast incheckade gäster och bärs under hela vistelsen.",
+      "Poolen har öppet sista dagen för säsongen söndag 17/8"
+    ],
+    "prices": [
+      "Barn under 2 år: kostnadsfritt tillsammans med en vuxen"
+    ],
+    "terms": [
+      "Stående besöksvillkor och småbarnsundantag på operatörens ordinarie frågor och svar. Kontrollera årets villkor och priser inför säsongen 2027.",
+      "Separat inträde krävs även för den som inte själv badar, med det publicerade undantaget för barn under två år.",
+      "Senast visade belopp: dagsentré 80 kr, 7-dagarskort 490 kr, säsongsband 1 200 kr endast för incheckade gäster. Sidan har äldre säsongsdatum; beloppen är inte bekräftade för 2027."
+    ]
+  },
+  "sydpoolen-saxnas": {
+    "title": "Boka Campingplats på Öland! Tält, Husvagn & Husbil | Saxnäs Camping",
+    "canonical": "",
+    "digest": "697b8794b8cc297ef780631514e6e5959f559f5722e79e30f68147ca2b57cf17",
+    "proofs": [
+      "Camping & Husbil",
+      "Rabatterad entré till Sydpoolen och om du bokar 7 nätter ingår 10-entréer till Sydpoolen.",
+      "Saxnäs Camping Öland AB Saxnäs 402-404 386 95 Färjestaden, Sweden"
+    ],
+    "prices": [
+      "Campingbokning 7 nätter: 10 entréer till Sydpoolen ingår"
+    ],
+    "terms": [
+      "Operatörens aktuella campingbokningssida anger att campinggäster har rabatterad entré. Kontrollera 2027 års villkor, eventuell förskottsbetalning och tillgång när du bokar.",
+      "Poolentré ingår inte generellt för alla gäster. Det publicerade villkoret om 10 entréer gäller campingbokning om sju nätter; tillämpning på andra boendeprodukter är inte bekräftad.",
+      "Aktuella dagsbesöksbelopp anges inte på campingbokningssidan; den separata prislistan är fortfarande märkt 2026."
+    ]
+  }
+});
 export function isOutdoorStandingRule153(facility,section,rule){
  const expected=outdoorStandingRules153[section];
  return facility===section&&Boolean(expected)&&Object.entries(expected).every(([key,v])=>rule?.[key]===v);
@@ -241,7 +333,7 @@ export function parseOutdoorStandingArticle153(article,rule,today){
  const section=Object.keys(outdoorStandingRules153).find(id=>isOutdoorStandingRule153(id,id,rule));
  if(!section||today<rule.validFrom||today>rule.validTo)throw Error("Unexpected outdoor seasonal admission period");
  const r=outdoorStandingReceipts153[section];
- if(article?.canonical!==rule.url||article.title!==r.title||article.digest!==r.digest||
+ if(article?.canonical!==(r.canonical??rule.url)||article.title!==r.title||article.digest!==r.digest||
     typeof article.text!=="string"||!r.proofs.every(p=>article.text.includes(p)))throw Error("Changed outdoor seasonal admission or venue identity");
  return {prices:[...r.prices],terms:[...r.terms]};
 }

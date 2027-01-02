@@ -15537,5 +15537,44 @@
       "validFrom": "2027-01-02",
       "validTo": "2027-05-31"
     }
+  ],
+  "parkenbadet": [
+    {
+      "url": "https://parkenzoo.se/infor-besoket/fragor-svar/",
+      "title": "Parkentré – dagsbiljett och säsongskort 2027",
+      "format": "outdoorStanding153",
+      "heading": "Badentré ingår i parkens biljett",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
+    }
+  ],
+  "lundegards-beachpool": [
+    {
+      "url": "https://lundegard.se/aktiviteter/beachpoolen/",
+      "title": "Senast publicerade badentré – säsongsbad",
+      "format": "outdoorStanding153",
+      "heading": "Entré till badområdet och barnvillkor",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
+    }
+  ],
+  "sydpoolen-saxnas": [
+    {
+      "url": "https://kcsaxnas.se/boende/camping",
+      "title": "Poolentré – stående villkor för campinggäster",
+      "format": "outdoorStanding153",
+      "heading": "Campingbokning sju nätter och rabatterad entré",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
+    }
   ]
 }

@@ -4,7 +4,7 @@ import {refreshAdmission} from "../scripts/admission.mjs";
 import rules from "../data/admission-sources.json" with {type:"json"};
 import {outdoorStandingRules153,outdoorStandingReceipts153,isOutdoorStandingRule153,inactiveLegacyOutdoor153,parseOutdoorStandingArticle153} from "../scripts/swedish-outdoor-standing-admission-153.mjs";
 const today="2027-01-02",stamp="2027-01-02T12:30:00Z";
-const exact=id=>{const r=outdoorStandingReceipts153[id],rule=outdoorStandingRules153[id];return {canonical:rule.url,title:r.title,digest:r.digest,text:r.proofs.join(" ")};};
+const exact=id=>{const r=outdoorStandingReceipts153[id],rule=outdoorStandingRules153[id];return {canonical:r.canonical??rule.url,title:r.title,digest:r.digest,text:r.proofs.join(" ")};};
 for(const [id,rule] of Object.entries(outdoorStandingRules153)){
  test(id+" standing admission is exact source, scope and pre-season only",()=>{
   assert.deepEqual(rules[id].at(-1),rule);
@@ -65,4 +65,11 @@ test("2027 Slite booking and standing lodging terms never claim free admission f
  assert.ok(vastervik.terms[1].includes("separat entré"));
  assert.ok(vastervik.terms[2].includes("Inget belopp"));
  assert.ok(!vastervik.prices.some(p=>/100|160|465|410/u.test(p)));
+});
+
+test("Parken, Lundegård and Saxnäs preserve exact scopes and no current historical amounts",()=>{
+ const get=id=>parseOutdoorStandingArticle153(exact(id),outdoorStandingRules153[id],today);
+ const p=get("parkenbadet");assert.ok(p.prices[0].includes("när badet är öppet"));assert.ok(p.terms[2].includes("mot intyg"));
+ const l=get("lundegards-beachpool");assert.deepEqual(l.prices,["Barn under 2 år: kostnadsfritt tillsammans med en vuxen"]);assert.ok(l.terms[2].includes("inte bekräftade för 2027"));
+ const s=get("sydpoolen-saxnas");assert.ok(s.prices[0].includes("Campingbokning 7 nätter"));assert.ok(s.terms[1].includes("inte generellt"));assert.ok(s.terms[2].includes("märkt 2026"));
 });
