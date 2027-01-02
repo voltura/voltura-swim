@@ -237,6 +237,18 @@ const inventory = [
     poolCount:undefined,shapes:[[["Pääallas",50,"lap"]]],
     url:"https://www.poytya.fi/voi-hyvin/liikunta/muut-liikuntapaikat/",checkedAt:"2027-01-01T16:45:54.746Z",digest:"beac9ba34973e055bde30881ee46346252b5fa1137fcf1f0844c5a13d1b5e50b",
     note:"Pöytyän kunnan nykyisen tilaluettelon mukaan Kyrön maauimalassa on yksi 30 x 50 metrin uima-allas sekä sauna-, pesu- ja pukutilat. Tieto koskee nykyistä rakennettua allasaluetta ennen keväälle 2027 suunniteltua perusparannusta; ei vahvistus tulevasta aukiolosta tai työn valmistumisesta. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // Current owner-supplied Visit Finland DataHub listing explicitly names
+  // Harjavallan kaupunki at Yhdyskatu 2 and a comprehensive six-basin
+  // inventory; independent installed supplier Punta confirms the same
+  // exact six and integrated multipurpose massage.
+  // https://www.punta.fi/harjavallan-moderni-liikunta-ja-uimahalli-ihastuttaa/
+  // native 2027-01-02T05:17:23.532Z SHA0d9a8f591f808d3bcad0319c4144b2a2d3d2175c13e26c8fdd26566b03c9b10b.
+  // Active LIPAS508586 (2013) at the same address confirms identity only;
+  // current city venue page native 05:17:34.040Z SHA6db4eebb4f3d7105c58aa843d75d338036be045910b3766cba497649fab3f474.
+  {section:"fi-harjavallan-uimahalli",website:"https://www.harjavalta.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-uimahalli/",address:"Yhdyskatu 2, 29200 Harjavalta",
+    poolCount:undefined,shapes:[[[ "Iso allas",null,"lap"],["Monitoimiallas",null,"leisure"]]],
+    url:"https://www.visitfinland.com/en/product/0f8f693a-0479-4981-9568-c6f8fb0abcdc/harjavalta-sports-and-swimming-hall/",checkedAt:"2027-01-02T05:16:56.312Z",digest:"15fa0999d89c9d78f0df4433ed7e29181b42dd9f55019dc3f0542742806d0cb9",
+    note:"Harjavallan kaupungin ajantasainen Visit Finland -esittely ja hallin toteutuneiden kalusteiden toimittajan kohde-esittely nimeävät kuusi allasta: kuntouinti-, monitoimi-, opetus-, tenava-, kylmävesi- ja liukumäen pysäytysallas. Monitoimialtaan hierontapisteet kuuluvat samaan altaaseen. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 2.1.2027."},
 ];
 
 // Only separately named omitted basins proven by the same completed
