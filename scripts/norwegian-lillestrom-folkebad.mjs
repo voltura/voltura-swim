@@ -1,6 +1,7 @@
 import {createHash} from "node:crypto";
 import {isDeepStrictEqual as same} from "node:util";
 import {load} from "cheerio";
+import {exactLillestromInventory139} from "./norwegian-lillestrom-inventory139.mjs";
 import {correctedDalenDestination} from "./norwegian-reviewed-location.mjs";
 import {fetchNordicSource} from "./nordic-source-resilience.mjs";
 
@@ -88,7 +89,7 @@ export function lillestromVenue(market,facility,section) {
       !(key==="d"&&correctedDalenDestination(facility,section,r.address)))||section.environment!=="indoor"||
     facility.hotel||facility.upcoming||section.poolCount!==undefined||section.reservationOnly||section.memberSwimming||
     section.statusRequired||section.outdoorStatusRequired||section.closure||section.holidays.length||
-    !(section.pools.length===0||reviewedDalen||reviewedMelvold||r.pool&&same(section.pools,[r.pool]))) return undefined;
+    !(section.pools.length===0||reviewedDalen||reviewedMelvold||exactLillestromInventory139(key,section)||r.pool&&same(section.pools,[r.pool]))) return undefined;
   return key;
 }
 function slot(start,end,restricted=false) {return {start,end,...(restricted&&{restricted:true})};}
