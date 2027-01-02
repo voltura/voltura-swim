@@ -37,7 +37,7 @@ test("exact public price ranges and facility hours stay distinct from actual boo
  const changed=html(castor,[...proofs[castor.id],price.replace("154-224","155-225")]);
  const changedSection=parseRegistered(castor,changed,changed,today,stamp).sections[0];assert.equal(changedSection.admission,undefined);
  const lilla=variants.get("lilla-sauna-sodermalm"),l=html(lilla,[...proofs[lilla.id],"Öppet varje dag 06:00–01:00 Hela året om"]);
- const ls=parseRegistered(lilla,l,l,today,stamp).sections[0];assert.ok(ls.visit.notes.some(x=>x.includes("06.00–01.00")));assert.deepEqual(ls.hours,[]);assert.equal(ls.admission,undefined);
+ const ls=parseRegistered(lilla,l,l,today,stamp).sections[0];assert.ok(ls.visit.notes.some(x=>x.includes("06.00–01.00")));assert.equal(ls.hours.length,1);assert.equal(ls.hours[0].facilityOnly,true);assert.deepEqual(ls.hours[0].week,Array.from({length:7},()=>[{start:0,end:60,restricted:true,publicBookable:true},{start:360,end:1440,restricted:true,publicBookable:true}]));assert.deepEqual(ls.sources.hours,{url:lilla.url,checkedAt:stamp});assert.equal(ls.admission,undefined);
 });
 test("new sauna registry produces only three separately identified public bookable venues, no invented pools or sibling data",async()=>{
  const byUrl=new Map([...variants.values()].map(v=>{
@@ -57,5 +57,5 @@ test("new sauna registry produces only three separately identified public bookab
  const catalogue={version:1,market:"se",generatedAt:stamp,directories:[],facilities:own};
  assert.ok(isCatalogue(catalogue));
  const health=await collectionHealth(catalogue,new Date(stamp));assert.ok(health.queue.every(q=>ids.includes(q.section)));
- assert.equal(health.queue.length,35);console.log("New sauna inventory questions only:",health.queue.length);
+ assert.equal(health.queue.length,34);console.log("New sauna inventory questions only:",health.queue.length);
 });

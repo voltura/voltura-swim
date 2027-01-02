@@ -111,6 +111,10 @@ export async function collectionRoutes(catalogue, now, refresh) {
         // booking/edition collectors after the main venue import.
         if (s.id === "copperhill-level-spa") plan(s.id, "hours", "copperhillAdultDaySlots", copperhillEntrance);
         if (s.id === "hotell-ostersund-cloud-spa") plan(s.id, "hours", "cloudSpaDatedSessions", cloudSpaPublicPage);
+        // The exact Lilla Sauna facts-only route also publishes its explicitly
+        // recurring private sauna booking envelope (not public swim hours).
+        if (f.id === "lilla-sauna-sodermalm" && s.id === f.id && v.url === "https://lillasauna.se/bastu-stockholm")
+          plan(s.id, "hours", "lillaPrivateSaunaBookingWindow", v.url);
         if (s.id === "varbergs-kallbadhus") {
           if (today <= "2026-12-31") plan(s.id, "hours", "varbergColdBathEdition", varbergColdBathPdf, undefined, "2026-12-31");
           if (today <= "2027-03-31") plan(s.id, "status", "varbergColdBathEdition", varbergColdBathProject);

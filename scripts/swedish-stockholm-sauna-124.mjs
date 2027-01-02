@@ -38,7 +38,8 @@ export function scopeRegisteredStockholmSauna(page,venue,section,checkedAt,previ
   section.address=pin.address;section.location=[...pin.location];
   section.pools=previous?.pools??[];
   if(previous?.poolCount!==undefined)section.poolCount=previous.poolCount;else delete section.poolCount;
-  // Booking hours are not guaranteed swimming hours and a neighboring quay
+  // Booking hours are not guaranteed swimming hours. The explicit recurring
+  // private sauna booking envelope below is marked facility-only. A neighboring quay
   // is not a constructed pool. The self-service fridge is not a cafe.
   section.hours=(previous?.hours??[]).filter(group=>group.source?.url&&group.source.url!==pin.url);section.reservationOnly=true;
   if(section.hours.length&&previous?.sources?.hours?.url&&previous.sources.hours.url!==pin.url)section.sources.hours=previous.sources.hours;
@@ -61,6 +62,10 @@ export function scopeRegisteredStockholmSauna(page,venue,section,checkedAt,previ
   }
   if(venue.id==="lilla-sauna-sodermalm"&&article.text.includes("Öppet varje dag 06:00–01:00 Hela året om")){
     notes.push("Operatören anger öppet varje dag 06.00–01.00 året om. Det gäller bokad bastu; kontrollera lediga tider i bokningen.");
+    section.hours.push({label:"Bastu – bokningsram",kind:"swim",facilityOnly:true,
+      week:Array.from({length:7},()=>[{start:0,end:60,restricted:true,publicBookable:true},{start:360,end:1440,restricted:true,publicBookable:true}]),
+      source:receipt,notes:["Operatörens publicerade bokningsram för privat bastu, 06.00–01.00 varje dag. Förbokning krävs; alla tider är inte nödvändigtvis lediga. Den separata kommunala badbryggans tillträde ingår inte."]});
+    section.sources.hours=receipt;
   }
   const links=[...(venue.visit?.links??[])];
   for(const link of previous?.visit?.links??[])if(!links.some(item=>item.url===link.url&&item.title===link.title))links.push(link);

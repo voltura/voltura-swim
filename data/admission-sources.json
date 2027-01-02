@@ -3311,6 +3311,24 @@
       "format": "registeredBooking127",
       "venue": "folkbastu-castor-pollux",
       "requiredPriceRows": 2
+    },
+    {
+      "url": "https://folkbastu.se/se/specialpass-1",
+      "title": "Barnvagnsbastu – Castor & Pollux",
+      "heading": "Bokad barnvagnsbastu i Skanstull",
+      "format": "registeredBooking127",
+      "venue": "folkbastu-castor-pollux",
+      "requiredPriceRows": 1
+    }
+  ],
+  "folkbastu-eldhasten": [
+    {
+      "url": "https://folkbastu.se/se/specialpass-1",
+      "title": "Barnvagnsbastu – Eldhästen",
+      "heading": "Bokad barnvagnsbastu på Söder Mälarstrand",
+      "format": "registeredBooking127",
+      "venue": "folkbastu-eldhasten",
+      "requiredPriceRows": 1
     }
   ],
   "folkhalsocentrum-laholm": [
