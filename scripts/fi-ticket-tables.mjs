@@ -6849,3 +6849,31 @@ finnishTicketTables.push({
       "Kaupungin 2.1.2027 tarkistettu maauimalasivu ohjaa uimahallin voimassa olevaan yleiseen uintihinnastoon. Tarkista hinnat ennen kesää.",
       ...keravaOutdoorPrior142.terms.slice(1)]}],
 });
+
+// Current municipal edition explicitly updated 1 January 2027, verified
+// natively on 2 January 05:45:19 UTC. The public 2h adult entry is now
+// EUR 6, not EUR 5. Keep the historical edition and exact ownership guard;
+// the new observation is never used for an earlier collection date.
+const virkkuObserved142="2027-01-02T05:45:19.603Z";
+const virkkuPrior142=finnishTicketTables.find(item=>item.section==="fi-virkistysuimala-virkku");
+virkkuPrior142.retiredAt=virkkuObserved142;
+finnishTicketTables.push({...virkkuPrior142,retiredAt:undefined,checkedAt:virkkuObserved142,
+  digest:"e0ac52d1287dab336d64c5696e5aa0cb6de056f4ec485d3b1eb84c0b4ed490ba",
+  evidence:["Päivitetty 1.1.2027","Uinti (uima-aika 2 h) Kertakortti: Aikuinen 6,00 euroa 16-17 v., opiskelija, eläkeläinen, varusmies, työtön 3,00 euroa Alle 16 v. maksutta",
+    "Sotaveteraanit ja yli 75 vuotiaat Kauhajokiset maksutta Virkun palveluihin.",
+    "Sarjakortti (voimassa ostopäivästä 2 vuotta): 10 krt aikuinen 50,00 euroa 10 krt 16-17 v., opiskelija, eläkeläinen, varusmies 25,00 euroa 30 krt aikuinen 125,00 euroa 30 krt opiskelija, eläkeläinen, varusmies 75,00 euroa",
+    "Kuukausikortti (voimassa ostopäivästä 1 kk): Aikuinen 30,00 euroa 16-17 v., opiskelija, eläkeläinen, varusmies 20,00 euroa",
+    "Puolivuosikortti (voimassa ostopäivästä 6 kk): Aikuinen 120,00 euroa 16-17 v., opiskelija, eläkeläinen 85,00 euroa",
+    "Vuosikortti (11 kk/huoltokuukausi, voimassa ostopäivästä 1 vuoden): Aikuinen 245,00 euroa 16-17 v., opiskelija, eläkeläinen 175,00 euroa",
+    "Vuosi- ja sarjakortteihin on lunastettava ladattava kortti, jonka panttimaksu on 4 euroa"],
+  updated:[
+    {title:"Uinnin kertaliput (päivitetty 1.1.2027)",scope:"Yleisöuinti",prices:["Aikuisten kertakortti 6,00 €","16–17-vuotiaat, opiskelijat, eläkeläiset, varusmiehet ja työttömät 3,00 €","Alle 16-vuotiaat maksutta","Sotaveteraanit ja yli 75-vuotiaat kauhajokiset maksutta"],
+      terms:["Uima-aika 2 h. Alennukseen oikeuttava kortti esitettävä palvelupisteellä."]},
+    {title:"Uinnin sarja- ja kausikortit",scope:"Yleisöuinti; ei yritys- tai ryhmäuinti.",prices:["10 kerran kortti aikuiselle 50 €; 16–17-vuotiaalle, opiskelijalle, eläkeläiselle tai varusmiehelle 25 €",
+      "30 kerran kortti aikuiselle 125 €; opiskelijalle, eläkeläiselle tai varusmiehelle 75 €",
+      "Kuukausikortti aikuiselle 30 €; 16–17-vuotiaalle, opiskelijalle, eläkeläiselle tai varusmiehelle 20 €",
+      "Puolivuosikortti aikuiselle 120 €; 16–17-vuotiaalle, opiskelijalle tai eläkeläiselle 85 €",
+      "Vuosikortti aikuiselle 245 €; 16–17-vuotiaalle, opiskelijalle tai eläkeläiselle 175 €"],
+      terms:["Sarjakortit voimassa 2 vuotta ostopäivästä. Kuukausi-, puolivuosi- ja vuosikortit voimassa 1, 6 ja 12 kuukautta ostopäivästä; vuosikortin 11 kk / huoltokuukausi huomioitu. Vuosi- ja sarjakortin ladattavan kortin panttimaksu 4 €; pantti hyvitetään korttia palautettaessa, ellei kortille ladata lisää käyttökertoja."]},
+  ],
+});
