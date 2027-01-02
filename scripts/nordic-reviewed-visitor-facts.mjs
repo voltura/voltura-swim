@@ -1,3 +1,4 @@
+import {applyStemmemyrenVanngym141} from "./norwegian-stemmemyren-programme141.mjs";
 import {applyBrattvagStatus141} from "./norwegian-brattvag-status141.mjs";
 import {applyIsbjornTower140} from "./norwegian-isbjorn-tower140.mjs";
 import {applyStrynInventory138} from "./norwegian-stryn-inventory138.mjs";
@@ -203,6 +204,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyThreePoolAbsence136(market,facility,section,entry,checkedAt))changed=true;
   if(applyVelledalenStatus137(market,facility,section,entry,checkedAt))changed=true;
   if(applyBrattvagStatus141(market,facility,section,entry,checkedAt))changed=true;
+  if(applyStemmemyrenVanngym141(market,facility,section,entry,checkedAt))changed=true;
   if(applyStavangerSaunaNotice137(market,facility,section,entry,checkedAt))changed=true;
   if(applyDrammenKiosk137(market,facility,section,entry,checkedAt))changed=true;
   if(applyStrynInventory138(market,facility,section,entry,checkedAt))changed=true;
