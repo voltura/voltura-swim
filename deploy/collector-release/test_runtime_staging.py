@@ -17,7 +17,7 @@ class PublisherStaging(unittest.TestCase):
             stage.parent.mkdir(parents=True)
             shutil.copyfile(helper, stage)
             paths = ["package.json", "package-lock.json", "scripts/import.mjs", "src/photos.ts",
-                     "data/catalogue-english.json", "public/data/catalog.v1.json",
+                     "data/catalogue-english.json", "public/data/catalog.v1.json", "public/photos/test.jpg",
                      "deploy/lenovo-refresh/check-medley.mjs", "deploy/lenovo-refresh/build-candidate.py"]
             paths.extend(f"public/pilots/{market}/catalog.v1.json" for market in ("ax", "dk", "fi", "is", "no"))
             for name in paths:
