@@ -1,0 +1,22 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {andebuDetail130} from "../scripts/norwegian-andebu-detail130.mjs";
+import {applyNordicPoolReview,recordNordicPoolReview} from "../scripts/nordic-reviewed-pools.mjs";
+import {applyNordicVisitorReview} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import {nordicReviewedArticles} from "../scripts/nordic-reviewed-articles.mjs";
+const id=andebuDetail130.sectionId,at="2027-01-02T03:30:00Z",source={url:andebuDetail130.url,checkedAt:andebuDetail130.checkedAt};
+test("Detailed Andebu public pool panel adds precise published nominal length and approximate range while preserving old summary context",()=>{
+ const original=seed.facilities.find(f=>f.id===id),f=structuredClone(original),s=f.sections[0],entry={facility:original,section:original.sections[0]};
+ applyNordicVisitorReview("no",f,s,entry,"2027-01-01T15:00:00Z");assert.deepEqual(s.pools,[{name:"Svømmebasseng",width:10}]);
+ const before=structuredClone(s);assert.ok(applyNordicPoolReview("no",f,s,entry,at));
+ assert.deepEqual(s.pools,[{name:"Svømmebasseng",width:10,length:12.5,temperatureRangeApproximate:[28,32],temperatureSource:source}]);
+ assert.deepEqual(s.sources.poolMeasurements,source);assert.ok(s.visit.notes.some(x=>/12,5 × 10.*28–32.*kortomtalen.*12 × 10.*ca. 28.*ikke en aktuell måling/.test(x)));
+ assert.deepEqual(s.hours,before.hours);assert.deepEqual(s.amenities,before.amenities);assert.deepEqual(s.admission,before.admission);
+ assert.ok(nordicReviewedArticles("no",f,at,true).some(p=>p.rules.includes(andebuDetail130)&&p.keys.includes("dimensions")&&p.keys.includes("temperature")));
+ const after=structuredClone(s);applyNordicVisitorReview("no",f,s,entry,at);assert.deepEqual(s,after);
+ const changed=structuredClone(before);changed.pools[0].temperature=[30,30];const saved=structuredClone(changed);
+ assert.equal(recordNordicPoolReview(changed,andebuDetail130,source),false);assert.deepEqual(changed,saved);
+ assert.equal(recordNordicPoolReview(s,andebuDetail130,{url:source.url,checkedAt:at},true),true);
+ assert.equal(s.pools[0].temperatureSource.checkedAt,at);assert.equal(s.sources.poolMeasurements.checkedAt,at);
+});

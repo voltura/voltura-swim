@@ -1,3 +1,4 @@
+import {andebuDetail130} from "./norwegian-andebu-detail130.mjs";
 import {norwegianRegisteredNominal129,norwegianRegisteredNominal130} from "./norwegian-registered-pools.mjs";
 import {solabadetGeometry129} from "./norwegian-solabadet-panels129.mjs";
 import { hitraNamedGeometry121, romskogNamedPartial121 } from "./norwegian-hitra-romskog-physical121.mjs";
@@ -89,6 +90,7 @@ export const norwegianPoolReviews = [
     url:"https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/andebu-svommehall.30739.aspx",
     checkedAt:"2027-01-01T10:58:31.351Z",digest:"380ec11394716d99a12b4c0f40de3485a429ff1a58349e75a021fea274cb079d",inventory:[],
     pools:[{name:"Svømmebasseng",add:true,width:10,proof:"Svømmebasseng er 12,5 x 10 m."}]},
+  andebuDetail130,
 
   // Meløy kommune's own local profiling programme ("Meløy tett på")
   // reports around 34°C specifically in the therapy pool. The current
