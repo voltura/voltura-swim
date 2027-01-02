@@ -6747,3 +6747,28 @@ for(const section of ["fi-aanekosken-uimahalli-vesivelho","fi-suolahden-uimahall
         "Äänekoskelaiset sotaveteraanit/sotainvalidit puolisoineen maksutta."]}],
   });
 }
+
+// Current final 2027 tariff table supersedes the earlier announcement and
+// confirms the formerly unknown child prices. Two identical native reads
+// 2027-01-02T05:31:03.404Z and 05:31:31.760Z, SHA
+// 3faf2d234ce6ca680816229173238053daa3440396730b8c338525e282cd5a1c.
+// Distinguish public admission and private group room rentals; preserve
+// the exact owned prior edition until this actual observation.
+const kauhtuaObserved141="2027-01-02T05:31:31.760Z";
+const kauhtuaPrior141=finnishTicketTables.find(item=>item.section==="fi-kauhtuan-sauna-hameenkyro");
+kauhtuaPrior141.retiredAt=kauhtuaObserved141;
+finnishTicketTables.push({...kauhtuaPrior141,retiredAt:undefined,checkedAt:kauhtuaObserved141,
+  digest:"b6f36eb2b85ca5cbb3904c79c8f03070360c8582acbbf58061e08af4ffc6bfe9",
+  evidence:["kertamaksu 10 € (alle 10-vuotiaat ilmaiseksi,10-16 vuotiaat 2 €) lippukortti 10 kertaa 85 € vuosikortti 330 €/jäsenille (tammi-joulukuu)",
+    "Jäsenmaksu vuonna 2027 on 20 €, joka on voimassa tammikuusta joulukuuhun.",
+    "Vuokrahinnat koko illan varaus 200 € (tavallinen sauna lämmitettynä,takkatupa,kota) yleisen saunavuoron jälkeen 200 € (ma,ke,pe,la) sis.kota savusaunailta 400 €",
+    "takkatuvan vuokra 20 €/tunti,yli kolmen tunnin vuokraus 100 €"],
+  offers:kauhtuaPrior141.updated,
+  updated:[
+    {title:"Yleinen saunavuoro 1.1.2027 alkaen",prices:["Kertamaksu 10 €","10–16-vuotiaat 2 €, alle 10-vuotiaat maksutta","Lippukortti 10 kertaa 85 €","Vuosikortti jäsenille 330 €"],
+      terms:["Vuoden 2027 jäsenmaksu 20 €, voimassa tammikuusta joulukuuhun."]},
+    {title:"Tavallisen saunan yksityisvuokra",scope:"Erillinen tilavuokra, ei yleisen saunavuoron kertalippu.",prices:["Koko illan varaus 200 €","Yleisen saunavuoron jälkeen 200 € (ma, ke, pe, la)"],
+      terms:["Koko illan varaus sisältää lämmitetyn tavallisen saunan, takkatuvan ja kodan; yleisen vuoron jälkeinen varaus sisältää kodan."]},
+    {title:"Savusaunailta ja takkatuvan vuokraus",scope:"Erilliset tilavuokrat, eivät yleisen saunavuoron kertalippuja.",prices:["Savusaunailta 400 €","Takkatupa 20 €/tunti, yli kolmen tunnin vuokra 100 €"],terms:[]},
+  ],
+});

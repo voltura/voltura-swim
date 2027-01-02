@@ -17,6 +17,12 @@ test("January tariff upgrades preserve exact prior ownership, scoped memberships
   if(id===ids[1]){assert.equal(s.admission[1].prices[0],"200 €");assert.ok(s.admission[0].terms.some(x=>x.includes("Lasten uuden hinnaston maksua ei ole vahvistettu")));}
   if(id===ids[2])assert.ok(s.admission[1].prices.includes("3 kk 100 €, 6 kk 180 €, 12 kk 330 €"));
   s.admission[0].prices=["independent correction"];
-  assert.equal(applyFinnishTicketPage(proof,s,"","2027-01-02T10:00:00Z"),false);
+  if(id===ids[1]){
+    // The exact Jan2 final table retires this earlier announcement.
+    // The historical proof still rejects independent edits before retirement
+    // and cannot be reused after the newly observed successor.
+    assert.equal(applyFinnishTicketPage(proof,s,"","2027-01-01T11:00:00Z"),false);
+    assert.throws(()=>applyFinnishTicketPage(proof,s,"","2027-01-02T10:00:00Z"));
+  }else assert.equal(applyFinnishTicketPage(proof,s,"","2027-01-02T10:00:00Z"),false);
  }
 });
