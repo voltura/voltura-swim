@@ -1,3 +1,4 @@
+import {applyFroyaAbsence134} from "./norwegian-froya-absence134.mjs";
 import {applyAdoPublicCanteen134} from "./norwegian-ado-public-canteen134.mjs";
 import {applyHotelNorgeOrdinary134} from "./norwegian-hotel-norge-ordinary134.mjs";
 import {recordBaerumDiving134} from "./norwegian-baerum-diving134.mjs";
@@ -150,6 +151,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyNannestadAbsence133(market,facility,section,entry,checkedAt))changed=true;
   if(applyHotelNorgeOrdinary134(market,facility,section,entry,checkedAt))changed=true;
   if(applyAdoPublicCanteen134(market,facility,section,entry,checkedAt))changed=true;
+  if(applyFroyaAbsence134(market,facility,section,entry,checkedAt))changed=true;
   if(market==="is"&&applyForestBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applySuldalBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applyFlakeDatePrice123(facility,section,entry,checkedAt))changed=true;
