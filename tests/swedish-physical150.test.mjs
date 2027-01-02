@@ -4,11 +4,11 @@ import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
 import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
 import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
 const now="2027-01-02T12:30:00Z";
-const exact=[["midgardsbadet-outdoor","gym"],["storsjobadet-sommarbad","hotTub"],["storsjobadet-sommarbad","gym"],["storsjobadet-sommarbad","sauna"],["the-lamp-spa","divingTower"],["trosa-stadshotell-spa","divingTower"],["trosa-stadshotell-spa","hotTub"],["sense-spa-lulea","divingTower"],["sense-spa-lulea","hotTub"],["kalk-spa-face-fairy","divingTower"],["kalk-spa-face-fairy","hotTub"]];
+const exact=[["midgardsbadet-outdoor","gym"],["storsjobadet-sommarbad","hotTub"],["storsjobadet-sommarbad","gym"],["storsjobadet-sommarbad","sauna"],["the-lamp-spa","divingTower"],["trosa-stadshotell-spa","divingTower"],["trosa-stadshotell-spa","hotTub"],["sense-spa-lulea","divingTower"],["sense-spa-lulea","hotTub"],["kalk-spa-face-fairy","divingTower"],["kalk-spa-face-fairy","hotTub"],["vattenhuset-hammarby-sjostad","hotTub"],["vattenhuset-hammarby-sjostad","divingTower"],["vattenhuset-hammarby-sjostad","gym"],["vattenhuset-vasastan","hotTub"],["vattenhuset-vasastan","divingTower"],["vattenhuset-vasastan","gym"],["vattenhuset-vasastan","cafe"],["vattenhuset-bergshamra","hotTub"],["vattenhuset-bergshamra","divingTower"],["vattenhuset-bergshamra","gym"],["vattenhuset-bergshamra","cafe"],["vattenhuset-alvsjo","hotTub"],["vattenhuset-alvsjo","divingTower"],["vattenhuset-alvsjo","gym"]];
 for(const [id,key] of exact)test(id+" exact named aquatic section "+key,async()=>{
  const r=swedishAmenityReviews.find(r=>r.sectionId===id&&r.key===key);
  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
- const s={id,name:sName,address,environment,reservationOnly,website:r.website,amenities:{cafe:{available:true}},hours:[],pools:[{name:"Ordinarie bassäng",length:25}],visit:{notes:["Kontrollera aktuellt utbud."],links:[]},sources:{}};
+ const s={id,name:sName,address,environment,reservationOnly,website:r.website,amenities:{[key==="cafe"?"gym":"cafe"]:{available:true}},hours:[],pools:[{name:"Ordinarie bassäng",length:25}],visit:{notes:["Kontrollera aktuellt utbud."],links:[]},sources:{}};
  const f={id:r.facilityId,name,operator,municipalityCode,sections:[s]},before=structuredClone(f);
  const a=reviewedFilterArticles([r],swedishAmenityArticle,"swedishAmenities"),skip=async()=>undefined;
  await a.refreshSweden([f],new Map(),assert.fail,skip,now,"2027-01-02");
