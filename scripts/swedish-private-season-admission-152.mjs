@@ -198,15 +198,206 @@ Object.assign(privateSeasonReceipts152, {
     ]
   }
 });
+
+// Native current exact pool articles observed on 2027-01-02 10:28:29 UTC.
+// Do not treat 2026 dated annual passes, group offers or public prices as
+// newly confirmed 2027 rates. Individual currently printed standing day
+// rates and membership conditions retain a clear last-published label.
+Object.assign(privateSeasonRules152, {
+  "fellingsbrobadet": {
+    "url": "https://www.laget.se/FellingsbroGoIF/Page/117305",
+    "title": "Senast publicerade badentré – säsongsbad",
+    "format": "privateSeasonStanding152",
+    "heading": "Fellingsbrobadets dags- och säsongskort",
+    "prices": true,
+    "requiredPriceRows": 8,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  },
+  "balingebadet": {
+    "url": "https://www.simkraften.se/balingebadet",
+    "title": "Senast publicerade badentré – dagsbiljett",
+    "format": "privateSeasonStanding152",
+    "heading": "Bälingebadets entrébiljett",
+    "prices": true,
+    "requiredPriceRows": 3,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  },
+  "first-camp-sommarvik-utomhusbad": {
+    "url": "https://firstcamp.se/destinationer/sommarvik-arjang/pool",
+    "title": "Senast publicerade poolavgifter – säsongsbad",
+    "format": "privateSeasonStanding152",
+    "heading": "Sommarviks poolområde",
+    "prices": true,
+    "requiredPriceRows": 2,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  },
+  "gustavsvik-sommarbadet": {
+    "url": "https://gustavsvik.se/camping/utebad/",
+    "title": "Senast publicerade badentré – kortvillkor",
+    "format": "privateSeasonStanding152",
+    "heading": "Sommarbadets gymkort och Lost City-årskort",
+    "prices": true,
+    "requiredPriceRows": 1,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  },
+  "melonenbadet": {
+    "url": "https://www.wisbysim.se/sida/?ID=517699",
+    "title": "Senast publicerade badentré – boendevillkor",
+    "format": "privateSeasonStanding152",
+    "heading": "Wisby Simsällskap: Melonen",
+    "prices": true,
+    "requiredPriceRows": 1,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  },
+  "terra-novabadet": {
+    "url": "https://www.wisbysim.se/sida/?ID=517699",
+    "title": "Senast publicerade badentré – boendevillkor",
+    "format": "privateSeasonStanding152",
+    "heading": "Wisby Simsällskap: Terra Nova",
+    "prices": true,
+    "requiredPriceRows": 1,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  }
+});
+Object.assign(privateSeasonReceipts152, {
+  "fellingsbrobadet": {
+    "title": "Badet | Fellingsbro GoIF",
+    "digest": "1df307f9cca0d5f4fb60f1fb3e712570d847a0e36b7b6d7d227885b38531757d",
+    "proofs": [
+      "Fellingsbrobadet är en kontantfri anläggning, det går bra att betala med kort eller swish.",
+      "Inträde: Barn 0 - 7 år: Gratis Ungdom: 8 - 18 år: 25 kr Vuxna: 40 kr Pensionär: 25 kr",
+      "Säsongskort: Ungdom: 8 - 18 år: 300 kr Vuxna: 350 kr Pensionär: 300 kr Familj: 850 kr"
+    ],
+    "prices": [
+      "Dagsentré barn 0–7 år: gratis",
+      "Dagsentré ungdom 8–18 år: 25 kr",
+      "Dagsentré vuxen: 40 kr",
+      "Dagsentré pensionär: 25 kr",
+      "Säsongskort ungdom 8–18 år: 300 kr",
+      "Säsongskort vuxen: 350 kr",
+      "Säsongskort pensionär: 300 kr",
+      "Säsongskort familj: 850 kr"
+    ],
+    "terms": [
+      "Senast publicerade priser på föreningens ordinarie badsida; ingen bekräftad 2027-tariff. Kontrollera årets priser och säsong.",
+      "Kontantfri anläggning; betalning med kort eller Swish.",
+      "Familjekortets exakta hushållsvillkor behöver kontrolleras med föreningen."
+    ]
+  },
+  "balingebadet": {
+    "title": "Simskola & Sommaraktiviteter på Bälingebadet – Simkraften",
+    "digest": "e11aa82cfea1933a3ea23ce9b31c9963013ba3d8d765bcc95c9f60533b6af33c",
+    "proofs": [
+      "Priser Entrébiljett ‍ Vuxen (från 16år): 40:- Pensionär: 30:- Barn/ungdom (6-15 år): 30:-",
+      "Säsongsband (Giltigt 1/6 – 31/8 2026)",
+      "Klippkort – 10 klipp (Giltigt 1/6 – 31/8 2026)"
+    ],
+    "prices": [
+      "Dagsentré vuxen från 16 år: 40 kr",
+      "Dagsentré pensionär: 30 kr",
+      "Dagsentré barn/ungdom 6–15 år: 30 kr"
+    ],
+    "terms": [
+      "Senast publicerade dagsentré på Simkraftens Bälingebadssida, inte uttryckligen bekräftade 2027. Kontrollera årets priser och öppettider.",
+      "Pris för barn under 6 år anges inte i den publicerade entrélistan.",
+      "Säsongsband och klippkort med uttrycklig giltighetstid 2026 omfattas inte. Andra aktiviteter har separata avgifter."
+    ],
+    "canonical": ""
+  },
+  "first-camp-sommarvik-utomhusbad": {
+    "title": "Poolområde på First Camp Sommarvik - Årjäng",
+    "digest": "3188d74aced00aa02f8dd97b7f998be972867f0cd982471e05b46f842126626c",
+    "proofs": [
+      "Alla poolerna värms upp med solenergi och håller en temperatur på ungefär 20–25 grader.",
+      "Priser 40 kr per person 140 kr för familj",
+      "Öppettider 2026"
+    ],
+    "prices": [
+      "Poolentré: 40 kr/person",
+      "Poolentré familj: 140 kr"
+    ],
+    "terms": [
+      "Senast publicerade poolavgifter på sidan med 2026 års öppettider. Avgifterna är inte bekräftade 2027. Kontrollera årets priser och öppettider.",
+      "Familjens storlek och eventuella åldersgränser i familjepriset anges inte på sidan; kontrollera med campingen.",
+      "Poolavgiften avser poolområdet, inte andra aktiviteter eller boendepaket."
+    ]
+  },
+  "gustavsvik-sommarbadet": {
+    "title": "Sommarbadet – Gustavsvik",
+    "digest": "9f9f7f76111893c546b756ba22b31a0dee0fe7abea48e4edff37912d892425d8",
+    "proofs": [
+      "Alla med gymkort & Lost City-årskort har fri entré till Sommarbadet!",
+      "Priser Vuxen från 12 år 85 kr Barn 3-11 år 50 kr Barn 0-2 år fritt inträde",
+      "Priser sommarbadkort: Sommarbadkort från 12 år 600 kr* Sommarbadkort barn 3-11 år 300 kr*",
+      "Sommarbadet är öppet 12 juni till och med 16 augusti 2026."
+    ],
+    "prices": [
+      "Publicerat kortvillkor: fri entré med Gustavsviks gymkort eller Lost City-årskort"
+    ],
+    "terms": [
+      "Senast publicerade villkor på Sommarbadssidan, inte bekräftade 2027. Kontrollera årets priser och att kortet är giltigt efter inomhusbadets underhåll.",
+      "2026 års publicerade referenspriser: vuxen från 12 år 85 kr, barn 3–11 år 50 kr, barn 0–2 år gratis; sommarbadkort från 12 år 600 kr, barn 3–11 år 300 kr. Inte bekräftade för 2027.",
+      "Sommarbadet är separat utomhusbad. Inga aktuella 2027 öppettider eller entrégarantier."
+    ]
+  },
+  "melonenbadet": {
+    "title": "Utomhusbad — Wisby Simsällskap",
+    "digest": "f1abe46fd5eca4272f8175e79c2ebd27203812d6035c562851e621ed4ceccc7f",
+    "proofs": [
+      "Wisby Simsällskap har i uppdrag av Gotlandshem att driva poolerna på Terra Nova (Terra Nova torg) och Melonen (Irisdalsgatan) under sommaren.",
+      "Öppettider 2026",
+      "Priser Endagsbiljett 75 kr Endagsbiljett, barn 3 - 12 år 50 kr Säsongskort 800 kr Säsongskort, barn 3 - 12 år 550 kr 10-kort 550 kr Boende Gotlandshem gratis",
+      "Deltagare i någon av Wisby Simsällskaps grupper 2026 gratis"
+    ],
+    "prices": [
+      "Publicerat boendevillkor: fri entré för boende hos Gotlandshem"
+    ],
+    "terms": [
+      "Senast publicerade boendevillkor för både Melonen och Terra Nova. Kontrollera årets priser och att Gotlandshemsvillkoret fortsätter 2027.",
+      "2026 års publicerade referenspriser: endagsbiljett 75 kr, barn 3–12 år 50 kr, säsongskort 800 kr, barn 3–12 år 550 kr, 10-kort 550 kr. Inte bekräftade 2027.",
+      "Det uttryckligen daterade erbjudandet för Wisby Simsällskaps grupper 2026 omfattas inte av ett aktuellt boendevillkor."
+    ]
+  },
+  "terra-novabadet": {
+    "title": "Utomhusbad — Wisby Simsällskap",
+    "digest": "f1abe46fd5eca4272f8175e79c2ebd27203812d6035c562851e621ed4ceccc7f",
+    "proofs": [
+      "Wisby Simsällskap har i uppdrag av Gotlandshem att driva poolerna på Terra Nova (Terra Nova torg) och Melonen (Irisdalsgatan) under sommaren.",
+      "Öppettider 2026",
+      "Priser Endagsbiljett 75 kr Endagsbiljett, barn 3 - 12 år 50 kr Säsongskort 800 kr Säsongskort, barn 3 - 12 år 550 kr 10-kort 550 kr Boende Gotlandshem gratis",
+      "Deltagare i någon av Wisby Simsällskaps grupper 2026 gratis"
+    ],
+    "prices": [
+      "Publicerat boendevillkor: fri entré för boende hos Gotlandshem"
+    ],
+    "terms": [
+      "Senast publicerade boendevillkor för både Melonen och Terra Nova. Kontrollera årets priser och att Gotlandshemsvillkoret fortsätter 2027.",
+      "2026 års publicerade referenspriser: endagsbiljett 75 kr, barn 3–12 år 50 kr, säsongskort 800 kr, barn 3–12 år 550 kr, 10-kort 550 kr. Inte bekräftade 2027.",
+      "Det uttryckligen daterade erbjudandet för Wisby Simsällskaps grupper 2026 omfattas inte av ett aktuellt boendevillkor."
+    ]
+  }
+});
 export function isPrivateSeasonRule152(facility,section,rule){
  const expected=privateSeasonRules152[section];
- return facility===section&&Boolean(expected)&&Object.entries(expected).every(([key,v])=>rule?.[key]===v);
+ return facility===(section==="gustavsvik-sommarbadet"?"gustavsvik":section)&&Boolean(expected)&&Object.entries(expected).every(([key,v])=>rule?.[key]===v);
 }
 export function parsePrivateSeasonArticle152(article,rule,today){
- const section=Object.keys(privateSeasonRules152).find(id=>isPrivateSeasonRule152(id,id,rule));
+ const section=Object.keys(privateSeasonRules152).find(id=>isPrivateSeasonRule152(id==="gustavsvik-sommarbadet"?"gustavsvik":id,id,rule));
  if(!section||today<rule.validFrom||today>rule.validTo)throw Error("Unexpected private seasonal admission period");
  const r=privateSeasonReceipts152[section];
- if(article?.canonical!==rule.url||article.title!==r.title||article.digest!==r.digest||
+ if(article?.canonical!==(r.canonical??rule.url)||article.title!==r.title||article.digest!==r.digest||
     typeof article.text!=="string"||!r.proofs.every(p=>article.text.includes(p)))throw Error("Changed private seasonal admission or venue identity");
  return {prices:[...r.prices],terms:[...r.terms]};
 }

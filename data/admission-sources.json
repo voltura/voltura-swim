@@ -1,4 +1,17 @@
 {
+  "balingebadet": [
+    {
+      "url": "https://www.simkraften.se/balingebadet",
+      "title": "Senast publicerade badentré – dagsbiljett",
+      "format": "privateSeasonStanding152",
+      "heading": "Bälingebadets entrébiljett",
+      "prices": true,
+      "requiredPriceRows": 3,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
+    }
+  ],
   "bassangen-pa-hedens-by": [
     {
       "title": "Aqua Barn – kurspriser Krabban – Hönö Hedens by HÖNÖ - Varmbassäng",
@@ -3186,16 +3199,15 @@
   ],
   "fellingsbrobadet": [
     {
-      "url": "https://www.visitlindesberg.se/se--gora/natur-och-friluftsliv/badplatser/fellingsbrobadet",
-      "title": "Badentré 2026",
-      "selector": "ul:has(> li:contains(\"Barn upp till 7 år\")):has(> li:contains(\"Vuxna\"))",
-      "match": "Ungdom 8 - 18 år och pensionärer",
-      "rows": "li",
+      "url": "https://www.laget.se/FellingsbroGoIF/Page/117305",
+      "title": "Senast publicerade badentré – säsongsbad",
+      "format": "privateSeasonStanding152",
+      "heading": "Fellingsbrobadets dags- och säsongskort",
       "prices": true,
-      "priceRows": "^(?:Barn upp till 7 år|Ungdom 8|Vuxna\\b)",
-      "requiredPriceRows": 3,
-      "validFrom": "2026-03-31",
-      "validTo": "2026-12-31"
+      "requiredPriceRows": 8,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "filborna-arena": [
@@ -3239,13 +3251,14 @@
   "first-camp-sommarvik-utomhusbad": [
     {
       "url": "https://firstcamp.se/destinationer/sommarvik-arjang/pool",
-      "title": "Säsongens publicerade poolavgifter",
-      "selector": "html:has(head link[rel=canonical][href='https://firstcamp.se/destinationer/sommarvik-arjang/pool']) div.break-word:has(>p:contains('Öppettider {year}')):has(>p>strong:contains('Priser'))",
-      "calendarYear": true,
-      "rows": "p:contains('Priser') + p,p:contains('Priser') + p + p",
+      "title": "Senast publicerade poolavgifter – säsongsbad",
+      "format": "privateSeasonStanding152",
+      "heading": "Sommarviks poolområde",
       "prices": true,
-      "priceRows": "^\\d+ kr (?:per person|för familj)$",
-      "requiredPriceRows": 2
+      "requiredPriceRows": 2,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "fittjabadet": [
@@ -4050,7 +4063,14 @@
   "gustavsvik-sommarbadet": [
     {
       "url": "https://gustavsvik.se/camping/utebad/",
-      "title": "Priser och badentré"
+      "title": "Senast publicerade badentré – kortvillkor",
+      "format": "privateSeasonStanding152",
+      "heading": "Sommarbadets gymkort och Lost City-årskort",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "grasgards-bastu": [
@@ -14412,25 +14432,27 @@
   "melonenbadet": [
     {
       "url": "https://www.wisbysim.se/sida/?ID=517699",
-      "title": "Dagsbiljett (2026)",
-      "selector": ".sa-start-columns__main:has(h2:contains(\"Öppettider 2026\")) .sa-paragraph__body table:has(td:contains(\"Endagsbiljett\"))",
-      "rows": "tr",
+      "title": "Senast publicerade badentré – boendevillkor",
+      "format": "privateSeasonStanding152",
+      "heading": "Wisby Simsällskap: Melonen",
       "prices": true,
-      "priceRows": "^Endagsbiljett",
-      "validTo": "2026-12-31",
-      "requiredPriceRows": 2
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "terra-novabadet": [
     {
       "url": "https://www.wisbysim.se/sida/?ID=517699",
-      "title": "Dagsbiljett (2026)",
-      "selector": ".sa-start-columns__main:has(h2:contains(\"Öppettider 2026\")) .sa-paragraph__body table:has(td:contains(\"Endagsbiljett\"))",
-      "rows": "tr",
+      "title": "Senast publicerade badentré – boendevillkor",
+      "format": "privateSeasonStanding152",
+      "heading": "Wisby Simsällskap: Terra Nova",
       "prices": true,
-      "priceRows": "^Endagsbiljett",
-      "validTo": "2026-12-31",
-      "requiredPriceRows": 2
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "lugnets-utebad": [
