@@ -45,3 +45,10 @@ test("Kumpeli and Holiday Club Vierumäki preserve independent historical scope"
  }
  assert.ok(finnishVisitorReviews.find(r=>r.section==="fi-kumpeli-spa").entries.some(e=>e.checkedAt==="2026-12-30T04:23:43.613Z"));
 });
+
+test("Tahko Spa and Rauhalahti retain existing source evidence",()=>{
+ for(const id of ["fi-tahko-spa","fi-kylpylahotelli-rauhalahti"]){
+  const rows=finnishVisitorReviews.filter(r=>r.section===id);assert.equal(rows.length,1,id);assert.equal(rows[0].entries.filter(e=>e.scoped160Source).length,1,id);
+  assert.ok(rows[0].entries.some(e=>!e.scoped160Source),id);
+ }
+});
