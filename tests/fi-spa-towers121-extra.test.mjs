@@ -11,6 +11,7 @@ const now="2027-01-01T22:30:00Z",until="2027-07-01T00:00:00Z";
 const fFor=r=>structuredClone(catalogue.facilities.find(f=>f.id===(r.facility??r.section)));
 const sFor=(f,r)=>f.sections.find(s=>s.id===r.section);
 for(const r of reviews){
+  const now=r.section==="fi-arctic-forest-spa-rovaniemi"?"2027-01-02T11:30:00Z":"2027-01-01T22:30:00Z";
   test(r.section+" exact dedicated spa excludes fixed diving tower",async()=>{
     const f=fFor(r),s=sFor(f,r),e=r.entries[0],cat={...catalogue,facilities:[f]};
     // Existing independently reviewed geometry/temperatures first.

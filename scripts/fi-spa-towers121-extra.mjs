@@ -11,6 +11,9 @@ const paanuSource=ref(paanuUrl,"2027-01-01T04:11:30.309Z");
 const paanuRows=[{name:"Paanun poreet",kind:"leisure",temperature:[34,34],temperatureSource:paanuSource},
   {name:"Kuumavesiallas",kind:"leisure",temperature:[38,38],temperatureSource:paanuSource},
   {name:"Kylmävesirooppi",kind:"leisure",temperature:[6,8],temperatureSource:paanuSource}];
+const arcticUrl="https://invisibleforestlodge.com/invisible-spa";
+const arcticPools=[{name:"Blue Lagoon -lämmin ulkoallas",kind:"leisure"},{name:"Ulkoporeammeet",kind:"leisure",quantity:4}];
+const arcticSource=ref(arcticUrl,"2027-01-01T12:43:48.574Z");
 const tower=(id,url,checkedAt,digest,note,scopedNote)=>({
   sectionId:id,spaPhysical121:id,spaPhysical121Extra:true,url,checkedAt,digest,negativeProofThrough:validTo,
   amenities:{divingTower:false},amenityNotes:{divingTower:note},...(scopedNote&&{scopedNote}),
@@ -44,7 +47,26 @@ export const fiSpaTowers121ExtraReviews=[
     entries:[tower("fi-paanu-relax-spa",paanuUrl,"2027-01-01T20:46:12.492Z",
       "a1561947858be720ef8a2cdee5414904e106953778e8f756d519b3763278d1f3",
       "Paanun erillisessä allastilassa on pore-, kuuma- ja kylmävesialtaat sekä jalkojen kuuma-kylmäkävelyallas. Tähän rajattuun osastoon ei kuulu erillistä kiinteää hyppytornia tai hyppytasoa. Tämä ei koske viereistä Härmän Kylpylän tavallista allasosastoa eikä vahvista turvallista hyppäämistä tai veteenmenoa.",
-      "Paanun jalkojen kuuma-kylmäkävelyaltaassa kuuma osuus on toimijan mukaan 38 °C ja kylmä osuus 6–8 °C. Kyseessä on jalkakylpy, ei erillinen uintiallas.")]}
+      "Paanun jalkojen kuuma-kylmäkävelyaltaassa kuuma osuus on toimijan mukaan 38 °C ja kylmä osuus 6–8 °C. Kyseessä on jalkakylpy, ei erillinen uintiallas.")]},
+  // 146: exact current complete public wet scope, same four independently
+  // reviewed hot tubs and singular new roofed outdoor Blue Lagoon. Current
+  // https://invisibleforestlodge.com/blue-lagoon native 2027-01-02T07:29:14.344Z
+  // SHA9680c9122893126e7cbff81f838a4405a05d07750c2ae1c4839cf2379a9468d7.
+  // Current owner gallery shows entire main pool and surrounding low canopy
+  // at both ends (ordinary public image reads, no retained image):
+  // /img/blue-lagoon-winter-pool.webp, 07:29:14.933Z SHAa9784f101852f677fefa66ec72704bd50ada09f7d77f8486417b875a3a329f8a;
+  // /img/blue-lagoon-winter-couple.webp, 07:29:14.979Z SHAd969eb912c478acddca2a519d7afccadf7e635c5d5598a9e812cd7ea449bcbb2.
+  // Independent actual original public spa hot tubs, not private cabins:
+  // https://capturetheatlas.com/invisible-forest-lodge-review/ (March 2025 firsthand)
+  // 07:31:24.256Z SHAbe4a71f90657ca35f79f43a495bdfa64cf2642188d6e0aa1c5a3e3b9a58de1e9;
+  // https://scanmagazine.co.uk/invisible-forest-lodge-spa-a-lodge-to-remember-in-arctic-finland/
+  // 07:29:14.823Z SHA99880fb70dfc14659df5bf5983e126a229405581aebb0faf9edb2401ea58afb8.
+  {section:"fi-arctic-forest-spa-rovaniemi",name:"Arctic Forest Spa",code:"698",environment:"mixed",reservationOnly:true,
+    address:"Ketavaarantie 21, 96900 Rovaniemi",website:"https://invisibleforestlodge.com/fi/kylpyla",
+    entries:[tower("fi-arctic-forest-spa-rovaniemi",arcticUrl,"2027-01-02T07:29:14.631Z",
+      "b8e9be0411115be320d3ed5699de0a20fb9562023e2ca7cf0c2cc1a11814dc67",
+      "Arctic Forest Span nykyinen yhteinen kylpyläalue sisältää katetun Blue Lagoon -ulkoaltaan ja neljä ulkoporeammetta. Tälle rajatulle allasalueelle ei kuulu erillistä kiinteää hyppytornia tai hyppytasoa. Tieto ei koske majoitusten yksityisiä altaita tai muita alueita eikä vahvista hyppäämisen sallittavuutta tai turvallisuutta.")]}
+
 ];
 const byId=new Map(fiSpaTowers121ExtraReviews.map(r=>[r.section,r]));
 export function withFiSpaTowers121Extra(review){
@@ -62,7 +84,10 @@ export function recordFiSpaTowers121Extra(section,entry,checkedAt){
       section.poolCount!==undefined||!Array.isArray(section.pools)||!(Date.parse(checkedAt)>=Date.parse(pin.checkedAt))||
       dateIn({checkedAt})>validTo)return false;
   const isAisti=r.section==="fi-aisti-sauna-spa";
-  const scope=isAisti
+  const isArctic=r.section==="fi-arctic-forest-spa-rovaniemi";
+  const scope=isArctic
+    ? isDeepStrictEqual(section.pools,arcticPools)&&isDeepStrictEqual(section.sources.poolMeasurements,arcticSource)
+    : isAisti
     ? isDeepStrictEqual(section.pools,[aistiPrior])&&isDeepStrictEqual(section.sources.poolMeasurements,ref(aistiUrl,"2026-12-12T09:35:00.000Z"))||
       isDeepStrictEqual(section.pools,[{...aistiPrior,length:8,width:4}])&&isDeepStrictEqual(section.sources.poolMeasurements,ref(aistiBuilder,"2027-01-01T09:26:39.767Z"))
     : isDeepStrictEqual(section.pools,paanuRows)&&isDeepStrictEqual(section.sources.poolMeasurements,paanuSource)||
