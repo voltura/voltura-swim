@@ -4,9 +4,10 @@ import {test} from "node:test";
 import {applyReviewedFinnishTickets,finnishTicketPages} from "../scripts/fi-ticket-pages.mjs";
 import {finnishTicketTables} from "../scripts/fi-ticket-tables.mjs";
 import {finnishTicketReviews} from "../scripts/fi-reviewed-tickets.mjs";
+import {tampere155AdditionalProducts} from "../scripts/fi-tampere-2027-ticket.mjs";
 const now="2027-01-02T13:00:00Z";
 const seeds=JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url))).facilities;
-const cases=[["fi-alajarven-uimahalli",finnishTicketTables],["fi-bodom-bar-sauna",finnishTicketTables],["fi-kulttuurisauna-helsinki",finnishTicketReviews]];
+const cases=[["fi-alajarven-uimahalli",finnishTicketTables],["fi-bodom-bar-sauna",finnishTicketTables],["fi-kulttuurisauna-helsinki",finnishTicketReviews],["fi-kruunupuiston-kylpyla",finnishTicketTables],...tampere155AdditionalProducts.map(item=>[item.section,tampere155AdditionalProducts])];
 for(const [id,reviews] of cases)test(`${id}: exact 2027 observed public tariff and no unrelated data change`,()=>{
  const item=reviews.filter(x=>x.section===id).at(-1);
  function prior(){const f=structuredClone(seeds.find(x=>x.id===id)),s=f.sections[0];

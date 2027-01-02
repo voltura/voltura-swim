@@ -43,7 +43,7 @@ import { finnishBookingTickets } from "./fi-booking-tickets.mjs";
 import { puikkariTickets } from "./northern-ostrobothnia-pool-hours.mjs";
 import { uunisaunaTickets } from "./fi-uunisauna-tickets.mjs";
 import { finnishMissingTickets } from "./fi-missing-tickets.mjs";
-import { tampere2027IndoorTickets,tampere2027OutdoorTicket } from "./fi-tampere-2027-ticket.mjs";
+import { tampere2027IndoorTickets,tampere2027OutdoorTicket,tampere155AdditionalProducts } from "./fi-tampere-2027-ticket.mjs";
 import { tampereChildPass } from "./fi-tampere-child-pass.mjs";
 import { helsinkiFamilyTickets } from "./fi-helsinki-family-tickets.mjs";
 import { hehkuTicket } from "./fi-hehku-ticket.mjs";
@@ -87,7 +87,7 @@ const tampere2027Ids=new Set(tampere2027IndoorTickets.map(item=>item.section));
 // The previous tariffs were current until the new edition was actually
 // reviewed; preserve all historical object identities and slots.
 const tamperePredecessors=new Set(finnishTicketTables.filter(item=>tampere2027Ids.has(item.section)));
-const reviews = [...winterCurrentTickets, stallorenCurrentTicket, kiperiWinterTicket, ...saloWinterTickets, ...vitorenFreeTickets, ...espooLakeWaterTickets, mustikkamaaCurrentTicket, ...finnishTicketReviews, ...finnishTicketTables, stansvikWinterTicket(), ...ronolaYogaTickets, ...pirttikylaFreeTickets, vammalaSpring153Ticket, narvijokiVoluntaryTicket, niskalampiJan2EventTicket, ...scandicPublicVouchers, ...liveChecks];
+const reviews = [...winterCurrentTickets, stallorenCurrentTicket, kiperiWinterTicket, ...saloWinterTickets, ...vitorenFreeTickets, ...espooLakeWaterTickets, mustikkamaaCurrentTicket, ...finnishTicketReviews, ...finnishTicketTables, stansvikWinterTicket(), ...ronolaYogaTickets, ...pirttikylaFreeTickets, vammalaSpring153Ticket, narvijokiVoluntaryTicket, niskalampiJan2EventTicket, ...scandicPublicVouchers, ...liveChecks, ...tampere155AdditionalProducts];
 export function finnishTicketRuleOfferSchemaFailures() {
   const failures = [];
   for (const item of reviews) {

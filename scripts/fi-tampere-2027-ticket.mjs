@@ -128,3 +128,26 @@ export const tampere2027OutdoorTicket = {
     combined,
   ],
 };
+
+// The 2 January native article recheck (SHA256
+// 13cb19968a5e41908302dcb33cdb003f788d7c294d8d687da6eadccdf9aa2e06)
+// verifies that two separate products in the same tariff apply to these
+// exact halls only, not the other Tampere facilities.
+const product155At="2027-01-02T11:51:22.442Z";
+const product155={
+  "fi-hervannan-uimahalli":{
+    evidence:"Hervannan uimahallissa voi vuokrata uima-asun tai pyyhkeen: Uima-asun vuokra 4,95 € Pyyhkeen vuokra 4,95 €",
+    row:{title:"Uima-asun ja pyyhkeen vuokrat",scope:"Hervannan uimahalli, erilliset välinevuokrat",prices:["Uima-asun vuokra 4,95 €","Pyyhkeen vuokra 4,95 €"],terms:[]}
+  },
+  "fi-tampereen-uintikeskus":{
+    evidence:"Tampereen uintikeskuksen kuntosali Kertalippu ennakkoon 3,00 € Kertalippu kassalta 6,00 € 10 kerran sarjalippu 30,05 € 10 kerran sarjalippu ja uusi ranneke 41,40 €",
+    row:{title:"Tampereen uintikeskuksen kuntosaliliput",scope:"Erilliset kuntosaliliput, eivät uintilippuja",prices:["Kertalippu ennakkoon 3 €","Kertalippu kassalta 6 €","10 kerran sarjalippu 30,05 €","10 kerran sarjalippu uudella rannekkeella 41,40 €"],terms:[]}
+  }
+};
+export const tampere155AdditionalProducts=tampere2027IndoorTickets.filter(item=>product155[item.section]).map(item=>{
+  item.retiredAt=product155At;
+  const {correctAdmission:_correct,retiredAt:_retired,...identity}=item;
+  const product=product155[item.section];
+  return {...identity,checkedAt:product155At,evidence:[...identity.evidence,product.evidence],
+    offers:item.updated,updated:[...item.updated,product.row]};
+});

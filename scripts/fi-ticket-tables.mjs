@@ -6952,3 +6952,17 @@ finnishTicketTables.push({section:"fi-bodom-bar-sauna",owner:"Bodom Bar & Sauna"
   evidence:["Walk ins are welcome at all times 12€ (towel rent 4€). Kids coming with an adult are free.","Backstage lounge and the Relentless sauna will be reserved for your party exclusively, up to 20 people.","Pricing for Fridays and Saturdays: 300€ per 2 hrs 400€ per 3 hrs 500€ per 4 hrs"],
   offers:[bodom155Public],updated:[bodom155Public,{title:"Backstage & Relentless -saunan yksityisvuokra",scope:"Enintään 20 henkilön yksityinen tila ja sauna; ei yleinen saunalippu.",
     prices:["Pe–la 300 € / 2 h","Pe–la 400 € / 3 h","Pe–la 500 € / 4 h"],terms:["Sisältää Backstage-oleskelutilan, Relentless-saunan, erillisen äänentoiston, TV:n, dartsin ja seurueen pyyhkeet.","Muiden viikonpäivien varaukset ja hinnat operaattorilta."]}]});
+
+// Current exact spa price read 2027-01-02T11:51:22.671Z, SHA256
+// 079a151597c62b009ade0d714a33d9f8e233de475dfb89ad3cec86cf82475732.
+// The distinct operator holiday notice explicitly confirms 27 Dec to
+// 3 Jan current public access and 4–10 January closure; native
+// 11:46:33.491Z SHA256 3d7920d409a93c3427304486b1dada5496b336f2ada809255c5a5521183cfbc9.
+// https://www.kruunupuisto.fi/poikkeavat-aukioloaikamme-4/
+const kruunu155Url="https://www.kruunupuisto.fi/kruunupuisto-spa/";
+const kruunu155Offer={title:"Kylpylän pääsyliput",prices:["Aikuinen 19 €","Eläkeläinen tai opiskelija 15 €","Lapsi 4–12 v. 10 €","Perhe (2 aikuista ja kaksi 4–12-vuotiasta) 50 €"],terms:["Alle 4-vuotias pääsee maksutta aikuisen seurassa."]};
+finnishTicketTables.push({section:"fi-kruunupuiston-kylpyla",owner:"Kruunupuiston kylpylä",operator:"Kruunupuisto Oy",code:"740",name:"Kruunupuiston kylpylä",
+  website:kruunu155Url,address:"Vaahersalontie 44, 58450 PUNKAHARJU",environment:"indoor",url:kruunu155Url,
+  checkedAt:"2027-01-02T11:51:22.671Z",digest:"149cec50f295a2a5461545635f8090a0b4e53f4f37d0cb582f09188381813c56",
+  evidence:["Kylpylässä on huoltotauko 4. - 10.1.2027. Kylpylä on tällöin kokonaan suljettu!","Pääsyliput Aikuinen 19 € Eläkeläinen/opiskelija 15 € Lapsi 4-12v 10 € Perhelippu (2 aik. + 2 lasta (4-12v)) 50 € alle 4 v. veloituksetta aikuisen seurassa"],
+  offers:[kruunu155Offer],updated:[kruunu155Offer]});
