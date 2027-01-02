@@ -1,3 +1,4 @@
+import {readErritsoePool135} from "./danish-erritsoe-pool135.mjs";
 import {readFaxePool135} from "./danish-faxe-pool135.mjs";
 import {readBaerumDiving134} from "./norwegian-baerum-diving134.mjs";
 import {readRandabergPool133} from "./norwegian-randaberg-pool133.mjs";
@@ -224,6 +225,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.danishScopedPhysical129ValidTo!==undefined&&danishScopedPhysical129Readers.has(rule.sectionId))page.readDocument=danishScopedPhysical129Readers.get(rule.sectionId);
     if(rule.norwegianNewVenue129ValidTo!==undefined&&norwegianNewVenue129Readers.has(rule.sectionId))page.readDocument=norwegianNewVenue129Readers.get(rule.sectionId);
     if(rule.norwegianNewVenue130ValidTo!==undefined&&norwegianNewVenue130Readers.has(rule.sectionId))page.readDocument=norwegianNewVenue130Readers.get(rule.sectionId);
+    if(rule.erritsoePool135===true)page.readDocument=readErritsoePool135;
     if(rule.faxePool135===true)page.readDocument=readFaxePool135;
     if(rule.baerumDiving134===true)page.readDocument=readBaerumDiving134;
     if(rule.randabergPool133===true)page.readDocument=readRandabergPool133;

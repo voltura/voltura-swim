@@ -610,6 +610,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.validTo,"2027-06-30");
           assert.equal(review.until,"2027-06-30T22:00:00Z");
         }
+        if(review.erritsoePool135===true){
+          assert.equal(name,"dk-erritsoe-idraetscenter.hotTub");
+          assert.ok(review.absent.includes(key));
+          assert.equal(review.validTo,"2027-06-30");
+          assert.equal(review.until,"2027-06-30T22:00:00Z");
+        }
         if(review.faxePool135===true){
           assert.equal(name,"dk-faxe-svoemmehal.hotTub");
           assert.ok(review.absent.includes(key));
@@ -924,6 +930,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(review.danishScopedPhysical127ValidTo&&{validTo:review.danishScopedPhysical127ValidTo}),
           ...(review.danishScopedPhysical128ValidTo&&{validTo:review.danishScopedPhysical128ValidTo}),
           ...(review.danishScopedPhysical129ValidTo&&{validTo:review.danishScopedPhysical129ValidTo}),
+          ...(review.erritsoePool135===true&&{validTo:review.validTo}),
           ...(review.faxePool135===true&&{validTo:review.validTo}),
           ...(review.baerumDiving134===true&&{validTo:review.validTo}),
           ...(review.randabergPool133===true&&{validTo:review.validTo}),
