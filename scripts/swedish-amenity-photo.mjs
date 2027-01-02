@@ -169,7 +169,45 @@ export async function readVitaSandarRelax(url,fetchOfficial,fetchImpl=fetch){
  if(bytes.byteLength!==159369||digest!==vitaSandarRelaxDigest)throw Error("Vita Sandar photograph changed");
  return {digest,text};
 }
-const photoReviews=[helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview];
+
+export const molleRelaxArticle="https://firstcamp.se/destinationer/molle-hoganas/aktiviteter";
+export const molleRelaxIndependent="https://www.hoganas.se/boende-trafik--miljo/trafik/parkering/parkering-och-stallplats-for-husbilar/first-camp-molle.html";
+const mollePhotoPath="/_next/image?url=https%3A%2F%2Ffirstcamp.fra1.digitaloceanspaces.com%2Fcms-public%2F2022%2F06%2FMolle-Hoganas-2026-2-1024x683.jpg&w=640&q=75";
+export const molleRelaxPhoto="https://firstcamp.se"+mollePhotoPath;
+export const molleRelaxDigest="a4d23d5b139364c615d7dde14bd1808a3d6d6ff6fff2d50d742c65faa64c1571";
+// Exact owner-linked 2026 pool photograph visibly shows reclining blue
+// loungers in a dedicated deck row. The municipality's July 2026
+// site record independently confirms the same camp and pool identity.
+export const molleRelaxReview={
+ market:"se",facilityId:"first-camp-molle-utebad",sectionId:"first-camp-molle-utebad",key:"relaxArea",available:true,
+ destination:["First Camp Mölle utebad","First Camp","1284","First Camp Mölle utebad","Kullabergsvägen 286","outdoor",false],
+ website:molleRelaxArticle,url:molleRelaxArticle,checkedAt:"2027-01-02T08:07:00.000Z",validTo:"2027-05-31",
+ digest:molleRelaxDigest,proof:"föräldrar kan sola och njuta av värmen precis bredvid poolkanten.",
+ guidance:"First Camp Mölles aktuella poolsida beskriver solbad vid bassängkanten och visar en separat rad liggstolar på pooldäcket. Höganäs kommun bekräftar samma camping och poolområde vid Kullabergsvägen 286. Uppgiften avser utemiljön vid poolen, inte en inomhusrelax eller annan campinganläggning. Kontrollera årets badsäsong och tillgång; ledig stol eller öppettider garanteras inte."
+};
+export function verifyMolleRelaxPages(operator,independent){
+ const $=load(operator),photo=$("img[src]").filter((_,n)=>$(n).attr("src")===mollePhotoPath);
+ const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike";
+ if($("base,head meta[http-equiv=refresh i]").length||photo.length!==1||
+    photo.attr("alt")!=="Barn som badar i poolen på Mölle - Haganäs camping"||photo.closest(hidden).length||
+    photo.parents().addBack().toArray().some(n=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)/iu.test($(n).attr("style")??"")))throw Error("Mölle pool photo attribution changed");
+ const a=nordicPageFingerprint(operator,molleRelaxArticle),d=nordicPageFingerprint(independent,molleRelaxIndependent);
+ if(a.title!=="First Camp Mölle – Höganäs - Aktiviteter"||!a.text.includes(molleRelaxReview.proof)||
+    d.title!=="First Camp Mölle – Höganäs kommun"||!d.text.includes("Kullabergsvägen 286, 263 77 Mölle.")||!d.text.includes("Det finns pool, minigolf, lekplats"))throw Error("Mölle pool identity changed");
+ return a.text;
+}
+export async function readMolleRelax(url,fetchOfficial,fetchImpl=fetch){
+ if(url!==molleRelaxArticle)throw Error("Wrong Mölle photo publisher");
+ const [operator,independent]=await Promise.all([fetchOfficial(url),fetchOfficial(molleRelaxIndependent)]);
+ const text=verifyMolleRelaxPages(operator,independent);
+ const r=await fetchSourceResponse(molleRelaxPhoto,{redirect:"error",headers:{accept:"image/jpeg"},signal:AbortSignal.timeout(12000)},fetchImpl);
+ if(r.status!==200||r.redirected||r.url!==molleRelaxPhoto||r.headers.has("refresh")||!/^image\/jpeg(?:;|$)/iu.test(r.headers.get("content-type")??"")||
+    (r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==47126)){await r.body?.cancel();throw Error("Mölle photograph unavailable or changed");}
+ const bytes=await readSourceResponse(r,"bytes"),digest=createHash("sha256").update(bytes).digest("hex");
+ if(bytes.byteLength!==47126||digest!==molleRelaxDigest)throw Error("Mölle photograph changed");
+ return {digest,text};
+}
+const photoReviews=[helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview];
 const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
  const review=photoReviews.find(r=>r.url===url);
  if(!review||article?.digest!==review.digest||typeof article.text!=="string")throw Error("Unverified Swedish photo review");
@@ -177,5 +215,5 @@ const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
 },"swedishAmenities");
 export const swedishPhotoAmenityPages=amenities.pages;
 export function refreshSwedishPhotoAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
- return amenities.refreshSweden(facilities,previousSections,url=>url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
+ return amenities.refreshSweden(facilities,previousSections,url=>url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
 }
