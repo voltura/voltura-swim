@@ -6,7 +6,7 @@ import {norwegianRegistryUrl,norwegianRegistryPins,registeredPoolProjection,regi
 const at="2026-12-31T16:17:20.000Z";
 const ids=["no-kragero-svommehall","no-stryn-symjehall","no-undarheim-svommehall"];
 const txt=([id,_name,municipality,owner,coordinates,drifter=owner])=>["Anleggsnummer",id,"Kommune",municipality,"Anleggskategori","Svømme- og stupeanlegg","Anleggstype","Trenings-/konkurransebasseng (inne)","Eier",owner,"Drifter",drifter,"Mål","Lengde: 25 m","Bredde: 12 m","Takhøyde: 1 m","Tilskudd","Kartkoordinater",coordinates,"Status","Eksisterende"].join("\n");
-const rows=()=>norwegianRegistryPins.map(pin=>registeredPoolProjection(pin,pin[1],txt(pin)));
+const rows=()=>norwegianRegistryPins.filter(pin=>pin[6]===undefined).map(pin=>registeredPoolProjection(pin,pin[1],txt(pin)));
 const encode=rows=>new TextEncoder().encode(JSON.stringify(rows));
 function fixture(id){
  const f=structuredClone(seed.facilities.find(f=>f.id===id)),s=f.sections[0],page=nordicReviewedArticles("no",f,at,true).find(p=>p.url===norwegianRegistryUrl);return {f,s,page};

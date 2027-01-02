@@ -453,9 +453,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     }
     const ullensvang = ullensvangVenue(snapshot.market,facility,section);
     if (ullensvang) {
-      // Odda independently owns a verified national-registry 25m basin.
-      // Keep that source's normal weekly slot separate from public hours.
-      if(section.id==="no-odda-folkebad"&&checkedAt>="2027-01-01T22:06:51.892Z"&&!await refreshFilters(facility,index,true))break;
+      // Exact independent national-register basin observations do not
+      // replace the shared municipal public hours or begin reading before
+      // their respective verified observations.
+      const registeredFrom={"no-odda-folkebad":"2027-01-01T22:06:51.892Z","no-jondal-symjehall":"2027-01-02T00:09:38.803Z","no-kinsarvik-folkebading":"2027-01-02T00:09:38.777Z"}[section.id];
+      if(registeredFrom&&checkedAt>=registeredFrom&&!await refreshFilters(facility,index,true))break;
       // The exact six public panels share one current municipal page; no generic
       // whole-page amenity parsing or cross-venue transfer is allowed.
       if (!ullensvangInEdition(checkedAt)) continue;

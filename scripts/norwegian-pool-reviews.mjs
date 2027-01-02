@@ -1,8 +1,10 @@
+import {norwegianRegisteredNominal129} from "./norwegian-registered-pools.mjs";
 import {solabadetGeometry129} from "./norwegian-solabadet-panels129.mjs";
 import { hitraNamedGeometry121, romskogNamedPartial121 } from "./norwegian-hitra-romskog-physical121.mjs";
 import {kvinnheradPhysicalReviews} from "./norwegian-kvinnherad-pool-inventory.mjs";
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  ...norwegianRegisteredNominal129,
   solabadetGeometry129,
   ...kvinnheradPhysicalReviews, hitraNamedGeometry121, romskogNamedPartial121,
   // The regional federation's invitation for 25–26 April 2026 generally
