@@ -56,11 +56,48 @@ export async function readHelsingborgTower(url,fetchOfficial,fetchImpl=fetch) {
   return {digest,text};
 }
 
-const amenities=reviewedFilterArticles([helsingborgTowerReview],(article,url)=>{
-  if(url!==helsingborgTowerArticle||article?.digest!==helsingborgTowerDigest||typeof article.text!=="string")throw Error("Unverified Helsingborg photo review");
-  return article;
+export const kramforsRelaxArticle="https://kramforsviken.se/";
+export const kramforsRelaxActivity="https://kramforsviken.se/aktiviteter/";
+export const kramforsRelaxIndependent="https://saunatime.se/bastu/kramforsviken/";
+export const kramforsRelaxPhoto="https://kramforsviken.se/wp-content/uploads/2022/08/bastu1.jpg";
+export const kramforsRelaxDigest="b7d156f63a3aa9c196ebcec5d3285df0024d8b6a1aec837af73edad5d8632acf";
+export const kramforsRelaxReview={
+ market:"se",facilityId:"kramforsviken-bastu",sectionId:"kramforsviken-bastu",key:"relaxArea",available:true,
+ destination:["Kramforsviken","Kramforsviken Camping & Båthamn","2282","Kramforsviken","Kajvägen, Kramforsviken Camping & Båthamn","indoor",true],
+ website:kramforsRelaxActivity,url:kramforsRelaxArticle,checkedAt:"2027-01-02T00:22:53.941Z",validTo:"2027-06-30",
+ digest:kramforsRelaxDigest,proof:"Bastu - Hyr året runt",
+ guidance:"I den bokade bastustugan finns enligt anläggningens officiella bild en sittplats med bord och bänkar utanför det uppvärmda basturummet. En separat bastuguide beskriver även relax med stolar i samma stuga. Det är en möblerad sittyta, inte en bekräftad separat spaavdelning."
+};
+export function verifyKramforsRelaxPages(operator,activity,independent){
+ const $=load(operator),h=$("h1,h2,h3,h4,h5,h6").filter((_,n)=>$(n).text().replace(/\s+/gu," ").trim()===kramforsRelaxReview.proof),photo=$("img[src]").filter((_,n)=>$(n).attr("src")===kramforsRelaxPhoto);
+ const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike";
+ const invisible=node=>node.closest(hidden).length||node.parents().addBack().toArray().some(n=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)/iu.test($(n).attr("style")??""));
+ if($("base,head meta[http-equiv=refresh i]").length||h.length!==1||photo.length!==1||invisible(h)||invisible(photo)||!h.parent().parent().find("img[src]").is(photo))throw Error("Kramforsviken photo binding changed");
+ const own=nordicPageFingerprint(operator,kramforsRelaxArticle).text;
+ const hiring=nordicPageFingerprint(activity,kramforsRelaxActivity);
+ const other=nordicPageFingerprint(independent,kramforsRelaxIndependent);
+ if(!own.includes(kramforsRelaxReview.proof)||hiring.canonical!==kramforsRelaxActivity||!hiring.text.includes("Bastun är lämplig för upp till 8 personer.")||!hiring.text.includes("Vedeldad bastu, 3 timmar")||
+ !["Kramforsvikens bastu","Platser 8","Extra rum Relax med stolar"].every(x=>other.text.includes(x)))throw Error("Kramforsviken named private sauna corroboration changed");
+ return own;
+}
+export async function readKramforsRelax(url,fetchOfficial,fetchImpl=fetch){
+ if(url!==kramforsRelaxArticle)throw Error("Wrong Kramforsviken photo publisher");
+ const [operator,activity,independent]=await Promise.all([fetchOfficial(url),fetchOfficial(kramforsRelaxActivity),fetchOfficial(kramforsRelaxIndependent)]);
+ const text=verifyKramforsRelaxPages(operator,activity,independent);
+ const r=await fetchSourceResponse(kramforsRelaxPhoto,{redirect:"error",headers:{accept:"image/jpeg"},signal:AbortSignal.timeout(12000)},fetchImpl);
+ if(r.status!==200||r.redirected||r.url!==kramforsRelaxPhoto||r.headers.has("refresh")||!/^image\/jpeg(?:;|$)/iu.test(r.headers.get("content-type")??"")||
+ (r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==87747)){await r.body?.cancel();throw Error("Kramforsviken photograph unavailable or changed");}
+ const bytes=await readSourceResponse(r,"bytes");
+ const digest=createHash("sha256").update(bytes).digest("hex");
+ if(bytes.byteLength!==87747||digest!==kramforsRelaxDigest)throw Error("Kramforsviken photograph changed");
+ return {digest,text};
+}
+const amenities=reviewedFilterArticles([helsingborgTowerReview,kramforsRelaxReview],(article,url)=>{
+ const review=[helsingborgTowerReview,kramforsRelaxReview].find(r=>r.url===url);
+ if(!review||article?.digest!==review.digest||typeof article.text!=="string")throw Error("Unverified Swedish photo review");
+ return article;
 },"swedishAmenities");
 export const swedishPhotoAmenityPages=amenities.pages;
 export function refreshSwedishPhotoAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
-  return amenities.refreshSweden(facilities,previousSections,url=>readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
+ return amenities.refreshSweden(facilities,previousSections,url=>url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
 }
