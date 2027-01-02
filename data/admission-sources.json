@@ -15351,5 +15351,18 @@
       "skistarVenue": "frost-spa-hundfjallet",
       "requiredPriceRows": 2
     }
+  ],
+  "tjornbro-arena-pool": [
+    {
+      "url": "https://tjornbroarena.se/aktiviteter/pool-och-bastu/",
+      "title": "Senast publicerade badentré – säsongsbad",
+      "format": "tjornbroStanding143",
+      "heading": "Badbiljett och motionssimkort",
+      "prices": true,
+      "requiredPriceRows": 3,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
+    }
   ]
 }
