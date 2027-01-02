@@ -1254,6 +1254,28 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{sauna:"Í endurbyggðum Earth Lagoon Mývatn við Jarðbaðshóla er náttúrulegt gufubað og gufuhellir sem gengið er í úr vatninu; rakinn er uppgefinn 100%. Í auglýstri baðaðstöðu er ekki sérstök þurr- eða innrauð sauna. Þetta segir ekkert um hitastig laugarinnar, framboð einstakra þjónustuþátta eða aðra baðstaði."},
   },
 
+  // 147 Salla: current municipal contract venue and complete four-basin
+  // inventory https://www.salla.fi/palvelut/liikunta-ja-nuorisopalvelut/kylpyla/
+  // 2027-01-02T07:57:37.757Z SHA7090f23de9e2461dcd395e56803a1d8941e58e5454585fd74bb6775cfc77e78a.
+  // Current DMO dedicated spa page
+  // https://www.visitsalla.fi/en/tekeminen/spa-holiday-club-salla/
+  // 07:57:39.219Z SHA8d78a9f474b1992e74c047e2268304139bda85a9c5ff2f3a2cdfd459fb210649.
+  // The exact DMO accommodation card renders its "Spa" image:
+  // https://www.visitsalla.fi/wp-content/plugins/iggo-visitsalla//tmp/iggo_visitsalla_img/07f3bdb8-155a-4f2a-a949-f3d1d1b395e0/0/9f244020-d73e-11ec-948c-7f4254888366-1024x1024.jpeg
+  // native 07:58:12.412Z SHA1a3c677668f964b6459b963404d1f4a223b68bc974fdfa4a44a678f4293441fd
+  // depicts two dedicated wooden reclining loungers on the indoor pool deck.
+  // Existing current operator exact physical facts are preserved; the new
+  // direct owner request timed out and is not represented as a success.
+  {
+    sectionId:"fi-holiday-club-salla",
+    destination:["Holiday Club Salla","","732","Holiday Club Salla","Revontulentie 2, 98900 Salla","indoor",false],
+    website:"https://www.holidayclubresorts.com/fi/loma-asunnot/salla/kylpyla/",url:"https://www.visitsalla.fi/majoitusdh/holiday-club-salla",
+    checkedAt:"2027-01-02T07:57:38.691Z",digest:"488e317cf094a3fe8df8a87e2fd46ff132aafe4b2bea689a141a8733ecdf41f5",
+    poolNames:["Kuntoallas","Lastenallas","Poreallas"],scopedPhysical118:true,validTo,until,
+    prior:{relaxArea:undefined},amenities:{relaxArea:"Holiday Club Sallaan kuuluvan rauhallisen kylpylän suurista ikkunoista"},
+    amenityGuidance:{relaxArea:"Visit Sallan Holiday Club Sallaa esittelevällä sivulla on kuva sisäallasalueen erillisistä puisista lepotuoleista. Kyse on kylpylän allastasanteen lepoalueesta, ei erillisestä hotellin oleskeluhuoneesta. Lepotuolien saatavuutta yksittäisellä käynnillä ei ole varmistettu."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
