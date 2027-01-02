@@ -54,6 +54,7 @@ import {applyComparativePools152} from "./norwegian-comparative-pools152.mjs";
 import {applyAccessScope154} from "./norwegian-access-scope154.mjs";
 import {applyBookUpPool154} from "./norwegian-bookup-pools154.mjs";
 import {applyInfant154} from "./norwegian-infant-programmes154.mjs";
+import {applyBookUpAccess154} from "./norwegian-bookup-access154.mjs";
 import {applyKyrksaeter153} from "./norwegian-kyrksaeter153.mjs";
 import {applyGymScope153} from "./norwegian-gym-scope153.mjs";
 import {applyTafjordKjenn153} from "./norwegian-tafjord-kjenn153.mjs";
@@ -339,6 +340,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyAccessScope154(market,facility,section,entry,checkedAt))changed=true;
   if(applyBookUpPool154(market,facility,section,entry,checkedAt))changed=true;
   if(applyInfant154(market,facility,section,entry,checkedAt))changed=true;
+  if(applyBookUpAccess154(market,facility,section,entry,checkedAt))changed=true;
   if(applyStandaloneTower147(market,facility,section,entry,checkedAt))changed=true;
   if(applyValerPhysical143(market,facility,section,entry,checkedAt))changed=true;
   if(applyRoykenEvidence142(market,facility,section,entry,checkedAt))changed=true;
