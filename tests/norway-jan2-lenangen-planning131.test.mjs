@@ -1,0 +1,21 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {applyLenangenPlanning131,lenangenPlanning131} from "../scripts/norwegian-lenangen-planning131.mjs";
+const seed=JSON.parse(fs.readFileSync(new URL("../public/pilots/no/catalog.v1.json",import.meta.url)));
+const original=seed.facilities.find(f=>f.id==="no-lenangen-svommehall");
+const entry={facility:original,section:original.sections[0]};
+test("Lenangen adopted 2028 budget assumption informs visitors without claiming an actual closure or modifying current evidence",()=>{
+ const f=structuredClone(original),s=f.sections[0],before=structuredClone(s);
+ assert.equal(applyLenangenPlanning131("no",f,s,entry,"2027-01-02T01:00:00Z"),false);
+ assert.equal(applyLenangenPlanning131("no",f,s,entry,"2027-01-02T04:00:00Z"),true);
+ assert.match(s.visit.notes.at(-1),/budsjettforutsetning fra 2028/);
+ assert.match(s.visit.notes.at(-1),/ikke en bekreftet stengedato/);
+ assert.equal(s.visit.links.at(-1).url,lenangenPlanning131.url);
+ assert.deepEqual({...s,visit:before.visit},before);
+ assert.equal(applyLenangenPlanning131("no",f,s,entry,"2027-01-02T04:00:00Z"),false);
+ assert.equal(applyLenangenPlanning131("no",f,s,entry,"2027-07-01T04:00:00Z"),true);
+ assert.deepEqual(s,before);
+ f.name="Other";
+ assert.equal(applyLenangenPlanning131("no",f,s,entry,"2027-01-02T04:00:00Z"),false);
+});

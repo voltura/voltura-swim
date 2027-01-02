@@ -1,4 +1,5 @@
 import {recordNordnesGym131} from "./norwegian-nordnes-gym131.mjs";
+import {applyLenangenPlanning131} from "./norwegian-lenangen-planning131.mjs";
 import {applyNorwegianOrdinaryAbsence131} from "./norwegian-ordinary-pool-absence131.mjs";
 import {applyLavikGeometry131} from "./norwegian-lavik-geometry131.mjs";
 import {recordNorwegianBreivikRental130} from "./norwegian-breivikbotn-rental130.mjs";
@@ -116,6 +117,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   let changed = applyNordicPoolReview(market, facility, section, entry, checkedAt);
   if(applyAskoyTerapibad130(market,facility,section,entry,checkedAt))changed=true;
   if(applyLavikGeometry131(market,facility,section,entry,checkedAt))changed=true;
+  if(applyLenangenPlanning131(market,facility,section,entry,checkedAt))changed=true;
   if(applyNorwegianOrdinaryAbsence131(market,facility,section,entry,checkedAt))changed=true;
   if(market==="is"&&applyForestBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applySuldalBookingObservation(facility,section,entry,checkedAt))changed=true;
