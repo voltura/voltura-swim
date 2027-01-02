@@ -1316,6 +1316,9 @@ const reviewedVisitorFacts = [
         checkedAt:"2027-01-01T11:53:57.111Z",digest:"3c8d35aad595517081020b059e5b92db7653e80d1c4f3efb2d892bce9238ee7a",
         scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{cafe:false},
         amenityNotes:{cafe:"FitPitin ennakkoon varattava Kilon uimahalli (Kutojantie 2E) käsittää yhden uima-altaan ja kaksi saunallista pukuhuonetta; omaa kahvilaa tai kioskia ei ole tässä allastilapalvelussa. Spondan kiinteistön ja sen vuokrausedustajan 2.1.2027 tarkistetut tiedot erottavat toimistorakennuksen Compass Groupin henkilöstöravintolan viereisestä harrastetalosta, jossa on lisäksi kuntosali ja kerhotiloja. Näiden palvelujen käyttöoikeutta ei ole vahvistettu uimavaraukselle."}},
+      // Current exact owner whole four-lane basin, active LIPAS529056 one basin (SHA256 441ab226b22b83cb5f6cb01827843db0a7423fe4ca7a04f3514bb4f4a1d1b974); two complementary current owner wet hall photographs reviewed visually, SHA256 356fc78effdaecbf2a675961673013fbf124d650e1a334fc90854d4d5d3dbb84 and 787503da17dd6df3ab818ce26ac68dcbd1c9c002ccdfae7e50519f6875cfce77.
+      // No fixed tower in the complete single wet hall; adjacent property gym access remains unverified.
+      {url:"https://www.fitpit.fi/fi/kilon-uimahalli",sectionId:"fi-kilon-uimahalli",checkedAt:"2027-01-02T08:18:00.000Z",digest:"27781087d3a08e47df552765aa83d973072622afff91881324fa2286938d61a6",scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{divingTower:false},amenityNotes:{divingTower:"Kilon ennakkoon varattavassa nelirataisessa uimahallissa ei ole erillistä kiinteää uimahyppytornia. Tieto koskee altaan fyysistä varustusta, ei hyppäämisen sallittavuutta."}},
     ]},
   {section:"fi-imatran-uimahalli",name:"Imatran uimahalli",address:"Kotipolku 2, 55120 IMATRA",code:"153",
     environment:"indoor",website:"https://www.imatra.fi/kulttuuri-ja-liikunta/liikunta/sisaliikuntapaikat/uimahalli-ja-urheilutalo",
@@ -4705,6 +4708,8 @@ const reviewedVisitorFacts = [
         digest: "9b063b936594531ab3cba0d33ec10ab4640f75331e4969c256aa1ca299e008e7",
         classGuidance: "Valitse näytöltä vesijumppaohjelma ja harjoittele itsenäisesti. Ohjattuja vesijumpparyhmiä ei tällä hetkellä järjestetä.",
         amenities: { classes: true } },
+      // Current owner single 15 m basin and explicit pool rules, complete current operator image reviewed visually (SHA256 effd93706f8caa5bae7d9badabbf3dc2a419847d4ddbc7f5a93c2fde5f975903); active LIPAS505934 verifies exact one pool (SHA256 2ad88e4e6e3182def8a674724d3866d62c49a2b4569c6b334469c0531364c0a3).
+      {url:"https://luumaki.fi/fi/palvelut/palvelukeskus/allasosasto",sectionId:"fi-luumaen-palvelukeskuksen-allasosasto",checkedAt:"2027-01-02T08:18:00.000Z",digest:"0cdaee2cbfb60941c05a835bedff6030c32df1bea225e4d4eacc0e032f79efc8",scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{divingTower:false},amenityNotes:{divingTower:"Mäntykodin nykyisessä 15 × 5 metrin allastilassa ei ole erillistä kiinteää uimahyppytornia. Tämä tieto koskee allastilan fyysistä varustusta."}},
     ] },
   { section: "fi-malmin-uimahalli", name: "Malmin uimahalli",
     code: "091", environment: "indoor", address: "Pekanraitti 14, 00700 Helsinki",

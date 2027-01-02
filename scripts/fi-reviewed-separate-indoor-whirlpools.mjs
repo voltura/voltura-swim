@@ -5,6 +5,10 @@
 import {isDeepStrictEqual} from "node:util";
 
 const inventory = [
+  // Current municipal single adjustable 6 × 3.5 m pool; active LIPAS517272 reviewed, exactly one 21 m² basin, SHA256 329a0b380020628d47baa5e7bbeaf52eec963efd0f8d9f3b8168aee8366e0885.
+  {section:"fi-konneveden-terapia-allas",website:"https://konnevesi.fi/vapaa-aika-ja-kulttuuri/vapaa-aika/sisaliikuntapaikat/terapia-allas/",address:"Maijankuja 2, 44300 Konnevesi",reservationOnly:true,poolCount:undefined,shapes:[[["Pääallas",6,null]]],
+    url:"https://konnevesi.fi/vapaa-aika-ja-kulttuuri/vapaa-aika/sisaliikuntapaikat/terapia-allas/",checkedAt:"2027-01-02T08:18:00.000Z",digest:"ec10660038e241b62d3ab15a7f5a3f61d5cd810f1a94012e7c3c9ce15baf574c",
+    note:"Konneveden kunnan allaskuvauksen ja aktiivisen LIPAS-rekisterin 517272 mukaan tässä ryhmille varattavassa allastilassa on yksi 6 × 3,5 metrin säädettävä terapia-allas. Erillistä lämmintä poreallasta ei ole. Tieto ei koske altaan mahdollisia hierontatoimintoja."},
   // Current active typed four exact, area256 matches independently documented completed engineering four incl 2018 renovation; exact native technical c36608ea… same named inventory.
   {"section":"fi-kiuruveden-uimahalli","website":"https://api.lipas.fi/v1/sports-places/505850","address":"Kuorevirrankatu 10, 74700 KIURUVESI","poolCount":undefined,"shapes":[[["Pääallas",25,"lap"],["Allas 2",8,null]]],"url":"https://api.lipas.fi/v2/sports-sites/505850","checkedAt":"2027-01-02T08:18:00.000Z","digest":"f8feb17629683eef626cf0f815856c600da65de2032fbae8e1268fb3f3c3c7ca","note":"Kiuruveden aktiivinen LIPAS 505850 kuvaa pää-, lasten-, kylmä- ja terapia-altaan, yhteensä 256 m². Uimahallin teknisessä inventaariossa on sama neljän altaan kokonaisuus ja vesihierontapisteet. Erillistä lämmintä poreallasta ei ole. Tieto ei kiistä altaiden hierontatoimintoja eikä muuta altaiden mittoja."},
   // Current municipality full three pools, repair primary explicitly therapy bubble points, DMO same three, active exact registry v2 a4e38c58… three typed.
