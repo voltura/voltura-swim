@@ -20,11 +20,8 @@ const pages = [
     title: "Allaktivitetshuset i Mariehamn", heading: "Folkhälsans allaktivitetshus i Mariehamn",
     proof: { cafe: "Lunchrestaurang Vreten är öppen för allmänheten.", gym: "en terapibassäng och ett gym, dels för husets invånare, dels för att kunna utnyttjas av utomstående" },
   }],
-  ["is-bylta", {
-    url: "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
-    title: "Bylta – Vesturbyggð", heading: "Bylta",
-    proof: { sauna: "þreksalur, heitur pottur og gufubað" },
-  }],
+  // Byltu wet steam is visitor guidance, not a separate dry sauna.
+  // Exact current scoped evidence: nordic-scoped-physical118.mjs.
   ["no-bolgen-badebyen-drobak", {
     url: bolgen, title: "Bølgen bad & aktivitetssenter Drøbak • Helse og glede for alle | Badeland, svømmehall og trening",
     proof: { gym: "Treningssenteret er stort, lyst og luftig!", divingTower: "8 baner og stupetårn", cafe: "Åpningstider Bølgen kafé" },

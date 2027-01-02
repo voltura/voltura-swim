@@ -35,7 +35,7 @@ const seed=r=>{const f=structuredClone(catalogue(r).facilities.find(f=>f.id===(r
 const source=r=>({url:r.url,checkedAt:r.checkedAt});
 for(const r of rules){
   const keys=Object.keys(r.amenities),late=r.until;
-  const now=(r.sectionId==="is-sundlaug-budardals"&&keys.includes("divingTower")||r.sectionId==="is-stapalaug"&&keys.includes("relaxArea"))?"2027-01-02T04:00:00Z":["is-dalslaug","is-vatnaverold-reykjanesbae"].includes(r.sectionId)&&keys.includes("sauna")?"2027-01-02T03:30:00Z":(["fi-hyvinvointikeskus-onnin-uima-allas","fi-monitoimikeskus-virtaalan-uima-allas"].includes(r.sectionId)||["is-secret-lagoon","is-geosea","is-sundlaugin-hofsosi","is-gudlaug"].includes(r.sectionId)&&keys.includes("sauna"))?"2027-01-02T03:00:00Z":["is-sundlaugin-hlodum","is-sundlaugin-faskrudsfirdi","ax-lappo-gasthamn-hamnbastu","ax-grona-udden-strandbastu","ax-hotell-adlon","ax-hotell-savoy","ax-alands-idrottscenter","ax-folkhalsans-allaktivitetshus","fi-majvik-pools-sauna","fi-pohjanrannan-kylpyla"].includes(r.sectionId)?"2027-01-02T02:30:00Z":["is-sundholl-isafjardar","is-sundlaugin-hofsosi","is-gvendarlaug","is-heydalur","is-hraunsnef-natturubod","is-grettislaug-reykjastrond","is-illugastadir"].includes(r.sectionId)?"2027-01-02T02:00:00Z":["is-sjalfsbjorg-sundlaug","is-landmannalaugar","is-laugarfell","is-pollurinn","is-sundlaugin-i-grimsey"].includes(r.sectionId)?"2027-01-02T01:00:00Z":r.sectionId==="ax-saunax"&&keys.length===1&&keys[0]==="cafe"?"2027-01-02T00:30:00Z":historicalNow;
+  const now=(r.sectionId==="is-laugafell"&&keys.includes("cafe")||r.sectionId==="is-bylta"||r.sectionId==="is-sundlaug-budardals"&&keys.includes("divingTower")||r.sectionId==="is-stapalaug"&&keys.includes("relaxArea"))?"2027-01-02T04:00:00Z":["is-dalslaug","is-vatnaverold-reykjanesbae"].includes(r.sectionId)&&keys.includes("sauna")?"2027-01-02T03:30:00Z":(["fi-hyvinvointikeskus-onnin-uima-allas","fi-monitoimikeskus-virtaalan-uima-allas"].includes(r.sectionId)||["is-secret-lagoon","is-geosea","is-sundlaugin-hofsosi","is-gudlaug"].includes(r.sectionId)&&keys.includes("sauna"))?"2027-01-02T03:00:00Z":["is-sundlaugin-hlodum","is-sundlaugin-faskrudsfirdi","ax-lappo-gasthamn-hamnbastu","ax-grona-udden-strandbastu","ax-hotell-adlon","ax-hotell-savoy","ax-alands-idrottscenter","ax-folkhalsans-allaktivitetshus","fi-majvik-pools-sauna","fi-pohjanrannan-kylpyla"].includes(r.sectionId)?"2027-01-02T02:30:00Z":["is-sundholl-isafjardar","is-sundlaugin-hofsosi","is-gvendarlaug","is-heydalur","is-hraunsnef-natturubod","is-grettislaug-reykjastrond","is-illugastadir"].includes(r.sectionId)?"2027-01-02T02:00:00Z":["is-sjalfsbjorg-sundlaug","is-landmannalaugar","is-laugarfell","is-pollurinn","is-sundlaugin-i-grimsey"].includes(r.sectionId)?"2027-01-02T01:00:00Z":r.sectionId==="ax-saunax"&&keys.length===1&&keys[0]==="cafe"?"2027-01-02T00:30:00Z":historicalNow;
   test(r.sectionId+" scoped physical "+keys.join(", "),async()=>{
     const f=seed(r),s=f.sections[0],before=structuredClone(s),cat={...catalogue(r),facilities:[f]};
     const pre=await collectionHealth(cat,new Date(now));
@@ -108,4 +108,16 @@ test("128 Lappo exact private hamnbastu cannot alter adjacent public strandbastu
   const articles=nordicReviewedArticles("ax",f,"2027-01-02T02:30:00Z",true);
   assert.ok(articles.some(p=>p.sectionId===harbor.id&&p.rules.includes(r)));
   assert.ok(!articles.some(p=>p.sectionId===shore.id&&p.rules.includes(r)));
+});
+
+test("131 Byltu exact old steam receipt is corrected without overwriting independent sauna evidence",()=>{
+  const r=rules.find(r=>r.sectionId==="is-bylta"),f=seed(r),s=f.sections[0];
+  s.amenities.sauna={available:true,source:{url:r.website,checkedAt:"2026-12-12T09:00:10.145Z"}};
+  assert.ok(applyNordicVisitorReview("is",f,s,{facility:f,section:s},"2027-01-02T04:00:00Z"));
+  assert.equal(s.amenities.sauna.available,false);
+  assert.match(s.amenities.sauna.guidance,/rakt eimbað/);
+  const independent=seed(r),i=independent.sections[0],proof={available:true,source:{url:r.website,checkedAt:"2027-01-02T03:00:00Z"}};
+  i.amenities.sauna=structuredClone(proof);
+  applyNordicVisitorReview("is",independent,i,{facility:independent,section:i},"2027-01-02T04:00:00Z");
+  assert.deepEqual(i.amenities.sauna,proof);
 });

@@ -824,6 +824,47 @@ export const nordicScopedPhysical118Reviews=[
   },
 
 
+  // 131 precise bath footprint: municipal current inventory is a hot pot
+  // plus wet steam, with independent on-site audit explicitly no pool.
+  // https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/
+  // 2027-01-02T00:58:34.051Z SHA3b2ed357c461d3632846efb4c1587247fdd7ec707e5ca4c12f81174bfd11703b.
+  // Independent current aquatic directory https://laug.is/laug/bylta
+  // 00:58:34.346Z SHA77624cfc80058219a4b2e0a0fb975e8c6b5c7451f647203d9f57fd15f46df172
+  // and current municipal-linked product scope https://vesturkort.is/
+  // 00:58:35.362Z SHA547767b9ba8569ab87935a81e157a0aec3ae33d3e8352a691a6218dc52fbeb21.
+  {
+    sectionId:"is-bylta",
+    destination:["Bylta Bíldudal","","4604","Bylta Bíldudal","Hafnarbraut 15, 465 Bíldudal","indoor",false],
+    website:"https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+    url:"https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+    checkedAt:"2027-01-02T00:58:31.131Z",digest:"4faa07d936f0d9e032cb8f021265b6cf17ff96c208b25d976a5a1a061e23f27d",
+    poolNames:[],scopedPhysical118:true,validTo,until,
+    prior:{divingTower:undefined,sauna:{available:null,source:{url:"https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",checkedAt:"2026-12-10T21:30:00.000Z"}}},absent:["divingTower","sauna"],
+    amenities:{divingTower:"íþróttasalur, þreksalur, heitur pottur og gufubað",sauna:"íþróttasalur, þreksalur, heitur pottur og gufubað"},
+    amenityGuidance:{divingTower:"Í afmarkaðri baðaðstöðu Byltu á Bíldudal er heitur pottur en engin sundlaug. Lýsing sveitarfélags og sjálfstæðar staðarlýsingar staðfesta að enginn sérstakur fastur stökkturn er hluti af þessari baðaðstöðu. Þetta á ekki við aðra íþróttaaðstöðu og er ekki öryggisleiðbeining.",sauna:"Í þessari afmörkuðu baðaðstöðu Byltu er gufubað (rakt eimbað) en engin sérstök þurr- eða innrauð sauna, samkvæmt nákvæmri núverandi lýsingu rekstraraðila og sjálfstæðum staðarlýsingum. Þetta útilokar ekki gufubaðið, heita pottinn eða aðra starfsemi; staðfestið framboð við heimsókn."},
+  },
+
+  // 131 precise Laugafell pool/sanitary house only: previously pinned
+  // current owner https://www.ffa.is/en-gb/all-cabins/laugafell
+  // 2027-01-01T21:08:35.367Z SHA284903d9dc4d4b8978a0273bae550328179bf110d5fd79f9789ad7de87f78d7c.
+  // Independent 20 August 2026 municipal existing parcel/building inventory
+  // https://www.esveit.is/eyjafjardarsveit/stjornsysla/skjol-og-utgefid-efni/fundargerdir/sveitarstjorn/3074
+  // 21:08:39.979Z SHAc1007d6e44ca7a78195fc0a8f15250ed269d7af24760c2dfe4243afa55187fc6.
+  // Current independent explicit bring all food/no shop confirms the
+  // dedicated bathing scope contains no staffed cafe. Preserve huts and
+  // self-catering, all separate services, and historical price edition.
+  {
+    sectionId:"is-laugafell",
+    destination:["Laugin í Laugafelli","Ferðafélag Akureyrar","6513","Laugin í Laugafelli","Laugafell, Eyjafjarðarsveit","outdoor",false],
+    website:"https://www.ffa.is/skalar/allir-skalar/laugafell",
+    url:"https://www.fartravel.is/iceland/attractions/laugafell-hot-spring",
+    checkedAt:"2027-01-02T01:03:24.923Z",digest:"b108e4cf1bd4e4ee4b5b33bacdc618939cfcfba42f200eb303351f2c3c34a070",
+    poolNames:["Jarðhitalaug"],scopedPhysical118:true,validTo,until,
+    prior:{cafe:undefined},absent:["cafe"],
+    amenities:{cafe:"Bring all food and supplies, since there is no shop or fuel at Laugafell."},
+    amenityGuidance:{cafe:"Við sjálfa jarðhitalaugina í Laugafelli er sér snyrtihús með salerni og búningsklefum, ekki sérstakt kaffihús. Núverandi sjálfstæð ferðalýsing ráðleggur gestum að taka allan mat og vistir með sér. Þetta á aðeins við afmarkaða baðaðstöðu og útilokar ekki eldunaraðstöðu í skálum; opnun skála, aðgengi og verð eru óstaðfest hér."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
@@ -836,7 +877,11 @@ export function recordNordicScopedPhysical118(section,review,source){
       !(Date.parse(source.checkedAt)<Date.parse(pin.until)))return false;
   let changed=false;
   for(const field of Object.keys(pin.amenities)){
-    if(!isDeepStrictEqual(section.amenities[field],pin.prior[field]))continue;
+    // Only this exact mistaken legacy steam-as-dry-sauna receipt may be
+    // replaced; newer or independent proof must remain untouched.
+    const byltaLegacySteam=pin.sectionId==="is-bylta"&&field==="sauna"&&
+      isDeepStrictEqual(section.amenities.sauna,{available:true,source:{url:pin.website,checkedAt:"2026-12-12T09:00:10.145Z"}});
+    if(!byltaLegacySteam&&!isDeepStrictEqual(section.amenities[field],pin.prior[field]))continue;
     section.amenities[field]={available:!pin.absent?.includes(field),source:{url:pin.url,checkedAt:pin.checkedAt},
       validTo:pin.validTo,guidance:pin.amenityGuidance[field]};
     changed=true;
