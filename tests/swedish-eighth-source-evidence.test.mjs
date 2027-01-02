@@ -47,9 +47,17 @@ test("reviewed new visitor amenities have unique destination keys and preserve p
   }
   assert.ok(rules.find(r=>r.sectionId==="vimmerby-stadshotell-spa").guidance.includes("150 meter"));
   for(const [id,key] of [
-    ["dufweholms-herrgard-rosenbadet","cafe"],
     ["marstrands-havshotell-kontrasternas-spa","accessible"],["farna-herrgard-spa","accessible"],
   ])assert.ok(!swedishAmenityReviews.some(r=>r.sectionId===id&&r.key===key&&r.checkedAt>="2027-01-01T02:58:00Z"));
+  // Earlier Dufweholm sources did not establish service within the spa.
+  const rosen=swedishAmenityReviews.filter(r=>r.sectionId==="dufweholms-herrgard-rosenbadet"&&r.key==="cafe");
+  assert.equal(rosen.length,1);
+  assert.equal(rosen[0].checkedAt,"2027-01-02T10:53:53.311Z");
+  assert.equal(rosen[0].url,"https://www.dufweholm.se/spa/");
+  assert.equal(rosen[0].available,true);
+  assert.equal(rosen[0].proof,"njuta av dryck, tilltugg och den vackra utsikten");
+  assert.match(rosen[0].guidance,/kan beställas i Rosenbadet/u);
+  assert.ok(!rosen.some(r=>r.checkedAt>="2027-01-01T02:58:00Z"&&r.checkedAt<"2027-01-02T10:53:53.311Z"));
   // The earlier evidence did not establish a café. Later municipal text
   // explicitly excludes fika sales while retaining coffee, tea and seating.
   for(const id of ["myrvikens-simhall","svenstaviks-simhall"]){
@@ -74,7 +82,7 @@ test("reviewed new visitor amenities have unique destination keys and preserve p
 
 });
 
-test("Scoped visit warnings preserve independent evidence and never claim accessible pools or ordinary café",async()=>{
+test("Scoped visit warnings preserve independent evidence and never imply accessible pools or ordinary café without a later exact source",async()=>{
   const oldNotes=swedishPartialAccessNotes.filter(r=>r.sectionId!=="kaitumbadet");
   const kaitum=swedishPartialAccessNotes.filter(r=>r.sectionId==="kaitumbadet");
   assert.deepEqual(oldNotes.filter(r=>r.sectionId!=="skrea-camping-pool").map(r=>r.sectionId).sort(), ["arbra-simhall","blommenhof-skogens-ro","brosarps-gastgifveri-spa","farna-herrgard-spa","folkbastu-castor-pollux","folkbastu-eldhasten","gustavsvik-sommarbadet","jarvsobaden-spa","kramforsviken-bastu","lilla-sauna-sodermalm","lillhagsbadet","marstrands-havshotell-kontrasternas-spa","skonhetsfabriken-the-treat","the-nest-downtown-camper"]);
@@ -87,7 +95,29 @@ test("Scoped visit warnings preserve independent evidence and never claim access
   assert.equal(skrea[0].proof,"Pool & poolbar 6–8 maj: kl. 10.45–16.00 9 maj: kl. 09.00–12.00");
   assert.match(skrea[0].guidance,/pool och poolbar tillsammans 6–8 maj. Den ordinarie tidtabellen för själva poolen anger kl. 11.00–16.00/u);
 
-  for(const id of ["blommenhof-skogens-ro","skonhetsfabriken-the-treat","the-nest-downtown-camper"])assert.ok(!swedishAmenityReviews.some(r=>r.sectionId===id&&r.key==="cafe"));
+  // A package-branded snack or tea and fruit is not ordinary café service.
+  for(const id of ["blommenhof-skogens-ro","skonhetsfabriken-the-treat"])assert.ok(!swedishAmenityReviews.some(r=>r.sectionId===id&&r.key==="cafe"));
+  const nestCafe=swedishAmenityReviews.filter(r=>r.sectionId==="the-nest-downtown-camper"&&r.key==="cafe");
+  assert.equal(nestCafe.length,1);
+  assert.equal(nestCafe[0].checkedAt,"2027-01-02T10:50:54.283Z");
+  assert.equal(nestCafe[0].url,"https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic/the-nest-cocktail-lounge");
+  assert.equal(nestCafe[0].available,true);
+  assert.match(nestCafe[0].guidance,/takvåningen intill wellness/u);
+  assert.ok(!nestCafe.some(r=>r.checkedAt>="2027-01-01T07:29:00Z"&&r.checkedAt<"2027-01-02T10:50:54.283Z"));
+  // The former notes independently retain their scope; the two later positive
+  // observations apply only after their actual observed timestamps.
+  for(const row of [nestCafe[0],swedishAmenityReviews.find(r=>r.sectionId==="dufweholms-herrgard-rosenbadet"&&r.key==="cafe")]){
+    const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=row.destination;
+    const section={id:row.sectionId,name:sName,address,environment,reservationOnly,website:row.website,amenities:{cafe:{available:null}}};
+    const facility={id:row.facilityId,name,operator,municipalityCode,sections:[section]};
+    const adapter=reviewedFilterArticles([row],html=>html,"swedishAmenities");
+    const before=new Date(Date.parse(row.checkedAt)-1000).toISOString();
+    await adapter.refreshSweden([facility],new Map(),assert.fail,async()=>false,before,before.slice(0,10));
+    assert.deepEqual(section.amenities,{cafe:{available:null}});
+    await adapter.refreshSweden([facility],new Map(),assert.fail,async()=>false,row.checkedAt,row.checkedAt.slice(0,10));
+    assert.equal(section.amenities.cafe.available,true);
+    assert.equal(section.amenities.cafe.source.url,row.url);
+  }
   const {refreshSweden,pages}=reviewedFilterArticles(oldNotes,html=>html,"swedishAmenities");
   for(const row of oldNotes){
     const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=row.destination;
