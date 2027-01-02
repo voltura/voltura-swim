@@ -1,3 +1,4 @@
+import {recordForestStanding145} from "./forest-lagoon-booking-ticket.mjs";
 import {recordNordnesOwnerTariff131,recordNordnesRetainedAutumn131,isNordnesTariff131Split,supersededNordnesTariff131} from "./norwegian-nordnes-owner-tariff131.mjs";
 import {recordSagenePass123} from "./norwegian-sagene-pass123.mjs";
 import {matchesHellulaugAccessSection} from "./iceland-hellulaug-access.mjs";
@@ -31,6 +32,7 @@ export function isSupersededNordicTicket(section, entry) {
 // Do not replace an independent tariff, add a second interpretation of a
 // ticket, or recheck a price outside the years covered by the tariff table.
 export function recordNordicTicket(section, review, source, rechecked = false) {
+  if(review.forestStanding145===true)return recordForestStanding145(section,review,source,rechecked);
   if(review.sagenePass123===true)return recordSagenePass123(section,review,source,rechecked);
   if(review.nordnesOwnerTariff131===true)return recordNordnesOwnerTariff131(section,review,source,(nordicTicketReviews.get(section.id)??[]).find(r=>r.nordnes2027Tariff===true),rechecked);
   if(review.nordnes2027Tariff===true&&isNordnesTariff131Split(section,review))return recordNordnesRetainedAutumn131(section,review,source,rechecked);

@@ -8,6 +8,18 @@ import { icelandRenewableTickets } from "./iceland-renewable-tickets.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const icelandTicketReviews = [
   klausturTicketReview,dalvikWalletTicketReview,seljavallalaugTicketReview,hellulaugTicketReview,
+  // 145: the current explicitly labelled 2027 directory prices agree with
+  // the exact Jan 2 one-adult direct booking receipt preserved separately.
+  // Operator homepage still publishes the old 2026 amounts while announcing
+  // the New Year price adjustment (native 07:16:02.263Z SHA75108a104911a20415b2d9d030207bdb1b788a28f786367778d42d4dcaef276e).
+  // The directory also shows an unspecified generic from-price; do not map it
+  // to the named packages or infer a child age band.
+  {sectionId:"is-skogarbod",destination:["Skógarböðin","","6513","Skógarböðin","Skógarböðum, 605 Akureyri (dreifbýli)","mixed",false],
+    website:"https://www.forestlagoon.is/",url:"https://sundlaugar.is/en/sundlaugasafn/skogarbodin/",
+    checkedAt:"2027-01-02T07:16:02.785Z",digest:"6d28c3197bb342d702a85a25ab042718f33469576c3b2ab86dec3a5cf2c65d35",
+    forestStanding145:true,until:"2027-12-31T23:59:59Z",proofs:["Prices 2027","Warm package","7,790","10,950","11,950","3,890","Vaðlaskógur"],
+    previous:{url:"https://www.forestlagoon.is/is",checkedAt:"2026-12-11T11:56:00.575Z",title:"Aðgangur í Skógarböðin",scope:"Warm – stakur almennur aðgangur",prices:["Warm 7.490 ISK","Handklæðaleiga 1.400 ISK","Börn 6–15 ára 3.790 ISK","Börn 5 ára og yngri ókeypis"],terms:["Calm og Delight eru aðrir pakkar. Tímabókaður miði tryggir aðeins aðgang á tilteknum tíma.","Síðasti bókunartími 18:30 fyrir börn 12 ára og yngri samkvæmt verðskrá."]},
+    offer:{title:"Birt pakkaverð Skógarbaðanna 2027",scope:"Nafngreindir aðgangspakkar 2027 (ekki tiltekin tímasetning)",prices:["Hlýja (fullorðnir) 7.790 ISK","Ró (fullorðnir, drykkur og handklæði) 10.950 ISK","Unun (fullorðnir, tveir drykkir og handklæði) 11.950 ISK","Hlýja (börn, aldursbil ekki birt í þessari töflu) 3.890 ISK"],terms:["Nafngreind pakkaverð í birtri 2027 töflu sundlaugar.is; fullorðinsverðin samræmast athugaðri bókun fyrir 2. janúar 2027 kl. 10:00.","Sérstakt almennt frá-verð í töflunni er ekki staðfest verð þessara pakka. Aldurskjör barna eru ekki tilgreind í 2027 töflunni; staðfestið endanlegt verð, aldurskjör og lausan tíma við bókun."]}},
   // Exact current bilingual Grandi Spa tariff, independent native current
   // review. Historical renewable article remains unchanged; no generic
   // seed freshness is inferred. English owner page checked 18:00:57.303Z

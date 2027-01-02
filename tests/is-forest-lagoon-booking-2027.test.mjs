@@ -68,3 +68,22 @@ test("Forest Lagoon official public booking directly confirms an actual future a
   const at=new Date().toISOString();
   assert.deepEqual(await renderForestBookingPrice(at),forestBookingOffer(at));
 });
+
+import {icelandTicketReviews} from "../scripts/iceland-ticket-reviews.mjs";
+import {recordNordicTicket,isSupersededNordicTicket,applyNordicTicketReview} from "../scripts/nordic-reviewed-tickets.mjs";
+test("Forest Lagoon current named 2027 standing packages retain exact dated booking example and do not infer child age",()=>{
+  const rule=icelandTicketReviews.find(v=>v.forestStanding145),source={url:rule.url,checkedAt:rule.checkedAt};
+  const f=structuredClone(owner),s=f.sections[0],quote=forestBookingOffer(forestBookingObserved);s.admission=[quote,structuredClone(rule.previous)];
+  const prior=structuredClone(s);
+  assert.ok(!applyNordicTicketReview("is",f,s,entry,"2027-01-02T07:16:02.700Z"));
+  assert.ok(applyNordicTicketReview("is",f,s,entry,"2027-01-02T11:00:00Z"));
+  assert.deepEqual(s.admission,[quote,{...rule.offer,...source}]);
+  assert.deepEqual({...s,admission:prior.admission},prior);
+  assert.ok(admissionVisible(s.admission[1],new Date("2027-01-02T11:00:00Z")));
+  assert.ok(!admissionVisible(s.admission[0],new Date("2027-01-02T11:00:00Z")));
+  assert.ok(isSupersededNordicTicket(s,rule.previous));
+  assert.equal(recordNordicTicket(s,rule,source),false);
+  const unchanged=structuredClone(s);s.admission.push({...quote,prices:["independent current offer"]});
+  const other=structuredClone(s);assert.equal(recordNordicTicket(s,rule,{...source,checkedAt:"2027-01-02T08:00:00Z"},true),false);assert.deepEqual(s,other);
+  s.admission=unchanged.admission;s.address+=" Elsewhere";assert.equal(recordNordicTicket(s,rule,{...source,checkedAt:"2027-01-02T08:00:00Z"},true),false);
+});

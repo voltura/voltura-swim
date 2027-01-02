@@ -48,6 +48,25 @@ export function applyForestBookingObservation(f,s,entry,checkedAt){
   s.admission=[forestBookingOffer(forestBookingObserved)];
   return true;
 }
+// 145 named standing package prices are independent of the exact dated
+// booking example. Preserve that receipt byte-for-byte, and never replace
+// unrecognised or unrelated admission products.
+export function recordForestStanding145(section,review,source,rechecked=false){
+  if(review.forestStanding145!==true||section.id!==id||section.website!==website||section.address!==pin[4]||
+    section.name!==pin[3]||section.environment!==pin[5]||section.reservationOnly||source.url!==review.url||
+    !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(review.until)))return false;
+  const a=section.admission??[],next={...structuredClone(review.offer),...source};
+  const current=x=>x.url===review.url&&Number.isFinite(Date.parse(x.checkedAt))&&Date.parse(x.checkedAt)>=Date.parse(review.checkedAt)&&same(x,{...review.offer,url:review.url,checkedAt:x.checkedAt});
+  const quote=x=>x.url===forestBookingUrl&&Number.isFinite(Date.parse(x.checkedAt))&&Date.parse(x.checkedAt)<=Date.parse(source.checkedAt)&&same(x,forestBookingOffer(x.checkedAt));
+  const previous=x=>same(x,review.previous);
+  if(a.length<1||a.length>2||a.filter(quote).length>1||a.filter(x=>previous(x)||current(x)).length>1||a.some(x=>!quote(x)&&!previous(x)&&!current(x)))return false;
+  const existing=a.find(current);
+  if(existing&&(!rechecked||Date.parse(existing.checkedAt)>=Date.parse(source.checkedAt)))return false;
+  if(!existing&&!a.some(previous)&&!a.some(quote))return false;
+  const replace=a.findIndex(x=>previous(x)||current(x));
+  section.admission=replace>=0?a.map((x,i)=>i===replace?next:x):[...a,next];
+  return true;
+}
 export function applyForestBookingTariff(section,offer){
   if(!due(offer?.checkedAt??"")||!owns(section,offer.checkedAt)||!same(offer,forestBookingOffer(offer.checkedAt)))return false;
   section.admission=[structuredClone(offer)];return true;
