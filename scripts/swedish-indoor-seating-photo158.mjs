@@ -438,6 +438,287 @@ const dossiers = [
     {
       "checkedAt": "2027-01-02T13:03:00Z"
     }
+  ],
+  [
+    "ranea-badhus",
+    [
+      "Råneå badhus",
+      "Luleå kommun",
+      "2580",
+      "Råneå badhus",
+      "Klapphällsstigen 9",
+      "indoor",
+      false
+    ],
+    "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/ranea-badhus.html",
+    "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/ranea-badhus.html",
+    "Råneå badhus - Luleå kommun",
+    "Råneå badhus ligger i centrala Råneå och erbjuder en större bassäng och en mindre bassäng för de minsta.",
+    "https://www.lulea.se/images/18.70acc4a71932eb01fe8af54/1732529687020/Ra%CC%8Anea%CC%8A-web--12.jpg",
+    "",
+    770826,
+    "1fc88dd75bcbd763235a9f6aab626b8b94dca8b7c337dd9659da7494702fe30c",
+    "image/jpeg",
+    [
+      "https://visitlulea.se/destinationer/ranea-badhus/",
+      "Råneå Badhus",
+      false,
+      "Besöksadress Klapphällsstigen 9 95531 Luleå Sverige"
+    ],
+    "Luleå kommuns officiella bassängbild visar en rad vita sitt- och vilstolar vid den stora bassängen. Visit Luleå anger samma adress. Uppgiften avser vanlig sittyta vid inomhusbadet, inte Rånepoolen eller en separat spaavdelning.",
+    null,
+    {
+      "checkedAt": "2027-01-02T13:10:00Z"
+    }
+  ],
+  [
+    "piggelins-ronnen",
+    [
+      "Rönnens varmbassäng – Piggelins barnsim",
+      "Piggelins barnsim",
+      "1280",
+      "Rönnens varmbassäng – Piggelins barnsim",
+      "Rönnbladsgatan 6",
+      "indoor",
+      true
+    ],
+    "https://www.piggelins.se/uthyrning-malmo/",
+    "https://www.piggelins.se/uthyrning-malmo/",
+    "Hyra bassäng i Malmö - Piggelins barnsim",
+    "Vår sköna varmvattenbassäng på Rönnen i Malmö går att hyra för t ex ett mysigt badkalas eller vattengympa.",
+    "https://www.piggelins.se/wp-content/uploads/ronnen-interior-1024x628.jpg",
+    "",
+    94454,
+    "6e29cba66e8f1b1eee9b924408aaeaba2a033cd50dc701d01e6c5dac40bb6a9b",
+    "image/jpeg",
+    [
+      "https://www.kalastorget.se/barnkalas/malmo/piggelins-barnsim-ronnen/",
+      "Barnkalas Piggelins Barnsim – Rönnen: pris 2 500 kr fast pris | Kalastorget",
+      true,
+      "AdressRönnbladsgatan 6"
+    ],
+    "Piggelins egna bilder på uthyrningssidan för Rönnen visar en möblerad sittyta med soffa och fåtöljer. Uppgiften avser den bokningsbara anläggningen på Rönnbladsgatan, inte tillgång till separat spa eller allmänt drop-in-bad.",
+    [
+      "https://www.piggelins.se/simskola-i-malmo/",
+      "Simskola i Malmö - Piggelins barnsim - Letar du efter simskola i Malmö?",
+      true,
+      "I vår sköna varmvattenbassäng på Rönnen i Malmö erbjuder vi simskola för barn från 2 år och uppåt."
+    ],
+    {
+      "checkedAt": "2027-01-02T13:10:00Z"
+    }
+  ],
+  [
+    "medley-solna-simhall",
+    [
+      "Solna Simhall",
+      "Medley",
+      "0184",
+      "Solna Simhall",
+      "Sportgatan 5",
+      "indoor",
+      false
+    ],
+    "https://www.medley.se/solna-simhall/",
+    "https://www.medley.se/solna-simhall/",
+    "Solna Simhall - Bad, gym & gruppträning – Medley",
+    "Från bassängområdet kan du handla från vårt Café",
+    "https://cdn.medley.se/uploads/faf2c009-d91a-4be2-9aac-0b5a87f1f4a2__36ff3d2ec6e42fc137394a0d206c6d1b807d36e7.jpeg",
+    "En liten inomhuspool med en röd rutschkana, bord och stolar i närheten samt en större simbassäng som syns i bakgrunden genom glasrutorna.",
+    486761,
+    "d96dcfbf899f6c32c49762b00a5baaa628a1c970de31505cf1622f41c375738d",
+    "image/jpeg",
+    [
+      "https://www.solna.se/uppleva--gora/idrott-och-anlaggningar/hallar-och-idrottsanlaggningar/solna-simhall",
+      "Solna Simhall - Solna stad",
+      true,
+      "I hjärtat av anläggningen, vid serveringen, finns en barnbassäng, för de allra minsta barnen."
+    ],
+    "Medleys aktuella bild på den egna Solna-sidan visar bord och stolar vid barnbassängen. Solna stad bekräftar att barnbassängen ligger vid serveringen; Medley anger att caféet kan nås från bassängområdet. Uppgiften avser vanlig möblerad sittyta, inte en separat spaavdelning.",
+    [
+      "https://www.medley.se/solna-simhall/tillganglighetsinformation-solna-simhall/",
+      "Tillgänglighetsinformation Solna simhall – Medley",
+      true,
+      "Från bassängområdet kan du handla från vårt Café"
+    ],
+    {
+      "ownerProof": "En plats för hela familjen",
+      "checkedAt": "2027-01-02T13:10:00Z"
+    }
+  ],
+  [
+    "stora-bla-tanumstrand",
+    [
+      "Stora Blå",
+      "TanumStrand SPA & Resort",
+      "1435",
+      "Stora Blå",
+      "TanumStrand hotellet",
+      "indoor",
+      false
+    ],
+    "https://tanumstrand.se/storabla/",
+    "https://tanumstrand.se/storabla/",
+    "TanumStrand SPA & Resort - Stora Blå - för hela familjen",
+    "Stora Blå är vårt familjebad med en inomhus simbassäng som är byggd i lutande plan, 25 meter rutschbana, bubbelpool och en grund del för de minsta.",
+    "https://tanumstrand.se/wp-content/uploads/elementor/thumbs/aventyrsbad-familjebad-vastkusten-tanumstrand-grebbestad-fjallbacka-10-lowres-qvkecp33tk34ridjpyowtsiy193wodpydx30ue4ykw.jpg",
+    "aventyrsbad-familjebad-vastkusten-tanumstrand-grebbestad-fjallbacka-10-lowres",
+    107880,
+    "82ce3573ea64bd91cc9d05e55a97969a1723fc1939d73bf6977094137531c70e",
+    "image/jpeg",
+    [
+      "https://kikaofika.se/aktiviteter/vastra-gotalands-lan/tanum/tanumstrand-stora-bla/",
+      "Besök TanumStrand - Stora Blå, ett famliljebad i Bohuslän",
+      true,
+      "TanumStrand – Stora Blå är ett inomhusbad med utomhuspool."
+    ],
+    "TanumStrands aktuella foto från det egna familjebadet Stora Blå visar två liggstolar och en separat stol på inomhusbadets bassängdäck. Uppgiften avser familjebadets vanliga sittyta, inte Spa Horisont eller Stora Blås separata utomhuspool.",
+    null,
+    {
+      "photoAttr": "data-breeze",
+      "checkedAt": "2027-01-02T13:10:00Z"
+    }
+  ],
+  [
+    "storumans-simhall",
+    [
+      "Storumans simhall",
+      "Storumans kommun",
+      "2421",
+      "Storumans simhall",
+      "Norrlandgatan 1",
+      "indoor",
+      false
+    ],
+    "https://www.storuman.se/kommun/kultur-fritid/idrott-friluftsliv-och-motion/simhallen-i-storuman/",
+    "https://www.storuman.se/kommun/kultur-fritid/idrott-friluftsliv-och-motion/simhallen-i-storuman/",
+    "Simhallen i Storuman - Storumans kommun",
+    "Du kan också ta med eget fika och använda de bord och stolar som finns i simhallen.",
+    "https://www.storuman.se/globalassets/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen/bilder-i-ratt-matt-462-262/motions.jpg?maxwidth=462",
+    "Simhallen",
+    32360,
+    "21491dccd8b06c87f59311eb090d3650b8c54f6d64bb94f91c35b4ee770c7066",
+    "image/jpeg",
+    [
+      "https://storuman.e-serve.se/facilities/storumanssimhall",
+      "Storumans simhall",
+      false,
+      "Här finns möjligheter att träna både i motionsbassängen eller i terapibassängen."
+    ],
+    "Kommunens aktuella bild visar bord och stolar längs motionsbassängen. Kommunen anger dessutom uttryckligen att besökare kan använda borden och stolarna för medhavd fika. Uppgiften avser vanlig sittyta vid badet, inte en separat spaavdelning.",
+    [
+      "https://www.storuman.se/kommun/kultur-fritid/Idrott-friluftsliv-och-motion/Simhallen-i-Storuman/Motionsbassangen/",
+      "Våra bassänger - Storumans kommun",
+      false,
+      "Du kan också ta med eget fika och använda de bord och stolar som finns i simhallen."
+    ],
+    {
+      "ownerCanonical": false,
+      "ownerProof": "Norrlandgatan 1 923 32 Storuman",
+      "checkedAt": "2027-01-02T13:10:00Z"
+    }
+  ],
+  [
+    "tibro-badhus",
+    [
+      "Tibro badhus",
+      "Tibro kommun",
+      "1472",
+      "Tibro badhus",
+      "Nybogatan 5",
+      "indoor",
+      true
+    ],
+    "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/badhuset/",
+    "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/badhuset/",
+    "Badhuset - Tibro kommun",
+    "Tibro badhus har en 16 meter lång bassäng.",
+    "https://www.tibro.se/contentassets/ecaa0417b4c648b9ae8f760a949aabfd/badhuset_240313_linneagardberg.jpg",
+    "Badhuset Tibro",
+    136317,
+    "eb01767be332dd4fcbb31e757207ea1d23cc1ab841f7be0aeacee541cdba0c36",
+    "image/jpeg",
+    [
+      "https://badplats.nu/tibro/tibro-badhus/",
+      "Tibro badhus i Tibro",
+      true,
+      "Tibro badhus Nybogatan 5 543 32 Tibro"
+    ],
+    "Tibro kommuns officiella bild visar bänkar på bassängdäcket i det bokningsbara badhuset på Nybogatan. Avser vanliga sittplatser i denna anläggning, inte varmbadhuset eller den separat bokningsbara samlingslokalen. Mat är inte tillåten i bassänghallen.",
+    null,
+    {
+      "ownerCanonical": false,
+      "checkedAt": "2027-01-02T13:10:00Z"
+    }
+  ],
+  [
+    "tensta-simhall",
+    [
+      "Tensta simhall",
+      "Stockholms stad",
+      "0180",
+      "Tensta simhall",
+      "Hagstråket 9",
+      "indoor",
+      false
+    ],
+    "https://motionera.stockholm/trana-gymma-simma/tensta-simhall/",
+    "https://motionera.stockholm/trana-gymma-simma/tensta-simhall/",
+    "Tensta simhall - Stockholms stad",
+    "Tenstabadet i Tensta Centrum är en anläggning med 25-metersbassäng, undervisningsbassäng, äventyrsdel för de små barnen, gruppträningsrum och fullt utrustat gym.",
+    "https://motionera.stockholm/optimized/c2x1_medium/siteassets/motionera-simma-och-trana/simhallar/tensta_simhall_2.jpg?format=jpeg",
+    "En simbassäng i Tensta simhall.",
+    166981,
+    "c03b5298f16465ebcd0a34a9ae79d29c17d920e506f22d1d4798c8963335ea1b",
+    "image/jpeg",
+    [
+      "https://www.vgbif.se/simning/",
+      "Simning – VGB IF",
+      true,
+      "Träningar i Tensta Simhall två gånger i veckan."
+    ],
+    "Stockholms stads officiella foto av Tensta simhall visar bänkar längs väggen på bassängdäcket. Den lokala simklubben bekräftar samma hall. Avser vanliga sittplatser vid badet, inte separat relaxavdelning.",
+    null,
+    {
+      "checkedAt": "2027-01-02T13:10:00Z"
+    }
+  ],
+  [
+    "trampoolin-parkmollan",
+    [
+      "Trampoolin Parkmöllan",
+      "Trampoolin",
+      "1280",
+      "Trampoolin Parkmöllan",
+      "Barkgatan 24",
+      "indoor",
+      true
+    ],
+    "https://trampoolin.com/malmo-friskis-svettis/",
+    "https://trampoolin.com/bassanger-skane/",
+    "Bassänger Skåne - Trampoolin Babysim och simskola",
+    "Friskis & Svettis Parkmöllan, har en härlig stor pool där vi har småbarnssim och simskolegrupper.",
+    "https://trampoolin.com/wp-content/uploads/2022/10/bassang-malmo-friskissvettis-720x201-1.jpg",
+    "Trampoolin Bassäng Malmö - Friskis Svettis",
+    38848,
+    "28dce9dd8a1bf09ccb7b41aca05b4db58d19d398c3540a00940bbb18ad2b6f21",
+    "image/jpeg",
+    [
+      "https://www.friskis.com/sv-se/malmo/friskis-parkmollan",
+      "Gym i Malmö – Friskis & Svettis Parkmöllan",
+      true,
+      "Barkgatan 24, 214 22 Malmö"
+    ],
+    "Trampoolins officiella foto av Parkmöllans bassäng visar bänkar vid bassängdäcket. På den aktuella kurssidan välkomnas medföljande vuxna att titta på lektionerna. Uppgiften avser den bokningsbara bassängens vanliga sittyta, inte gymmets separata lounge.",
+    [
+      "https://trampoolin.com/malmo-friskis-svettis/",
+      "Simskola i Malmö, Friskis & Svettis Parkmöllan - Trampoolin",
+      true,
+      "Fler vuxna är alltid välkomna att följa med och titta på lektionerna."
+    ],
+    {
+      "checkedAt": "2027-01-02T13:10:00Z"
+    }
   ]
 ];
 const checkedAt="2027-01-02T12:56:30Z";
@@ -457,9 +738,10 @@ export function verifyIndoorSeatingPages158(url,owner,other,service){
  if(!dossier)throw Error("Unknown indoor seating article");
  const [, , , , title,proof,photo,alt,,,,[otherUrl,otherTitle,otherCanonical,otherProof],,serviceProof,options]=dossier;
  const $=load(owner);
- const n=$("img[src],img[data-src]").filter((_,e)=>["src","data-src"].some(a=>$(e).attr(a)&&absolute($(e).attr(a),url)===photo));
+ const attrs=options?.photoAttr==="data-breeze"?["data-breeze"]:["src","data-src"];
+ const n=$("img").filter((_,e)=>attrs.some(a=>$(e).attr(a)&&absolute($(e).attr(a),url)===photo));
  if($("base,head meta[http-equiv=refresh i]").length||n.length!==1||(n.attr("alt")??"")!==alt||invisible($,n))throw Error("Changed indoor seating photograph binding");
- let text=verifyArticle(owner,url,title,options?.ownerCanonical!==false,proof);
+ let text=verifyArticle(owner,url,title,options?.ownerCanonical!==false,options?.ownerProof??proof);
  verifyArticle(other,otherUrl,otherTitle,otherCanonical,otherProof);
  if(serviceProof)text+=" "+verifyArticle(service,...serviceProof);
  return text;

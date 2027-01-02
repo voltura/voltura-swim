@@ -52,3 +52,22 @@ test("No-canonical exact Ljusne booking venue and PNG pool photo routes fail clo
  assert.match(ox.proof,/16 sittplatser/);assert.match(ox.guidance,/6 januari 2027/);
 });
 
+test("Exact lazy photo binding and stronger current visitor proof are mandatory",()=>{
+ const t=rows.find(x=>x.facilityId==="stora-bla-tanumstrand"),s=rows.find(x=>x.facilityId==="storumans-simhall"),m=rows.find(x=>x.facilityId==="medley-solna-simhall");
+ const own=html(t.url,"TanumStrand SPA & Resort - Stora Blå - för hela familjen",'<p>'+t.proof+'</p><img data-breeze="https://tanumstrand.se/wp-content/uploads/elementor/thumbs/aventyrsbad-familjebad-vastkusten-tanumstrand-grebbestad-fjallbacka-10-lowres-qvkecp33tk34ridjpyowtsiy193wodpydx30ue4ykw.jpg" alt="aventyrsbad-familjebad-vastkusten-tanumstrand-grebbestad-fjallbacka-10-lowres">');
+ const ind=html("https://kikaofika.se/aktiviteter/vastra-gotalands-lan/tanum/tanumstrand-stora-bla/","Besök TanumStrand - Stora Blå, ett famliljebad i Bohuslän",'<p>'+"TanumStrand – Stora Blå är ett inomhusbad med utomhuspool."+'</p>');
+ assert.ok(verify(t.url,own,ind).includes(t.proof));
+ assert.throws(()=>verify(t.url,own.replace("data-breeze","src"),ind));
+ assert.throws(()=>verify(t.url,own.replace("<img ","<img hidden "),ind));
+ const owner=html(s.url,"Simhallen i Storuman - Storumans kommun",'<p>Norrlandgatan 1 923 32 Storuman</p><img src="https://www.storuman.se/globalassets/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen/bilder-i-ratt-matt-462-262/motions.jpg?maxwidth=462" alt="Simhallen">').replace('<link rel="canonical" href="'+s.url+'">','');
+ const other=html("https://storuman.e-serve.se/facilities/storumanssimhall","Storumans simhall",'<p>'+"Här finns möjligheter att träna både i motionsbassängen eller i terapibassängen."+'</p>').replace('<link rel="canonical" href="https://storuman.e-serve.se/facilities/storumanssimhall">','');
+ const service=html("https://www.storuman.se/kommun/kultur-fritid/Idrott-friluftsliv-och-motion/Simhallen-i-Storuman/Motionsbassangen/","Våra bassänger - Storumans kommun",'<p>'+s.proof+'</p>').replace('<link rel="canonical" href="https://www.storuman.se/kommun/kultur-fritid/Idrott-friluftsliv-och-motion/Simhallen-i-Storuman/Motionsbassangen/">','');
+ assert.ok(verify(s.url,owner,other,service).includes(s.proof));
+ assert.throws(()=>verify(s.url,owner,other,service.replace(s.proof,"Other venue")));
+ const solnaOwner=html(m.url,"Solna Simhall - Bad, gym & gruppträning – Medley",'<p>En plats för hela familjen</p><img src="https://cdn.medley.se/uploads/faf2c009-d91a-4be2-9aac-0b5a87f1f4a2__36ff3d2ec6e42fc137394a0d206c6d1b807d36e7.jpeg" alt="En liten inomhuspool med en röd rutschkana, bord och stolar i närheten samt en större simbassäng som syns i bakgrunden genom glasrutorna.">');
+ const solnaInd=html("https://www.solna.se/uppleva--gora/idrott-och-anlaggningar/hallar-och-idrottsanlaggningar/solna-simhall","Solna Simhall - Solna stad",'<p>'+"I hjärtat av anläggningen, vid serveringen, finns en barnbassäng, för de allra minsta barnen."+'</p>');
+ const solnaService=html("https://www.medley.se/solna-simhall/tillganglighetsinformation-solna-simhall/","Tillgänglighetsinformation Solna simhall – Medley",'<p>'+m.proof+'</p>');
+ assert.ok(verify(m.url,solnaOwner,solnaInd,solnaService).includes(m.proof));
+ assert.throws(()=>verify(m.url,solnaOwner,solnaInd,solnaService.replace(m.proof,"Unrelated proof")));
+});
+
