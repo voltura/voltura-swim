@@ -17,6 +17,15 @@ const weeks=[
 const checkedAt="2027-01-01T07:43:30.000Z",through="2027-01-10";
 const prior="209f3b29cb29414fdaaa1912985eec48c97e607bcedc0bdca6ad60ca670686e9";
 const proofs={contact:"9fa0fd840a22b8ee5a5d6d7773e8b3a675d2bff396e4cfc63cd2b47716c1484a",product:"1bd21592f00f59ec3ae71127d1cd564516d3c3ad1c786791a410d5e3e9823bf1",weeks:weeks.map(w=>w.hash)};
+// Jan 2 operator contact and both dated calendar bytes are unchanged. The
+// identified tourism product now lists January–May; re-reviewed full visitor
+// terms preserve one-hour booking and capacity constraints. Do not extend
+// the two exact published calendar weeks using the product's broader season.
+const productEditionCheckedAt="2027-01-02T02:36:00.000Z";
+const currentProductProof="56dc69c763d90ae47f6e4eeba7812697156f9e8980d5056b85e2f433d8db7c62";
+export function roiskeReviewedProofs(at){
+  return Date.parse(at)>=Date.parse(productEditionCheckedAt)?{...proofs,product:currentProductProof}:proofs;
+}
 const active=at=>Number.isFinite(Date.parse(at))&&Date.parse(at)>=Date.parse(checkedAt)&&dateIn({checkedAt:at})<=through;
 const coords=[66.5201508,25.7435263];
 const label="Roiskeen sauna- ja avantokeskus";
@@ -71,7 +80,7 @@ function owns(s,at){
   return supp.url===product&&supp.checkedAt===old.checkedAt&&key===saunaTimetableKey(expected)&&
     s.hours.every(h=>h.source.checkedAt===old.checkedAt)&&s.exceptions.filter(e=>e.source).every(e=>e.source.checkedAt===old.checkedAt);
 }
-export function roiskeVisitorProgramme(facility,now,reviewed=proofs){
+export function roiskeVisitorProgramme(facility,now,reviewed=roiskeReviewedProofs(new Date(now).toISOString())){
   if(facility?.id!==id||!active(new Date(now).toISOString()))return undefined;
   return {id,url,through,reviewedFrom:"2027-01-01",matches:identity,
     async readPages({fetchImpl,canStartSource,priorPage}){

@@ -4,7 +4,7 @@ import {createHash} from "node:crypto";
 import catalogue from "../public/pilots/fi/catalog.v1.json" with {type:"json"};
 import {hoursFor} from "../src/availability.ts";
 import {winterDocument} from "../scripts/nordic-winter-document.mjs";
-import {roiskeVisitorProgramme,applyRoiskeVisitorProgramme,roiskeTourismProductDocument} from "../scripts/fi-roiske-visitor-programme.mjs";
+import {roiskeVisitorProgramme,applyRoiskeVisitorProgramme,roiskeTourismProductDocument,roiskeReviewedProofs} from "../scripts/fi-roiske-visitor-programme.mjs";
 import {nordicRoute} from "../scripts/nordic-routes.mjs";
 const id="fi-roiske-arctic-sauna-retreat-rovaniemi",date="2027-01-01T10:00:00Z",url="https://roiskeelle.fi/pages/contact";
 const product="https://www.visitrovaniemi.fi/activity-product/sauna-and-ice-swimming-comfort-level/";
@@ -55,4 +55,12 @@ test("Roiske frozen source proof publishes the new facility programme once and k
  assert.equal(applyRoiskeVisitorProgramme(wrap(f),date),false);
  assert.equal(applyRoiskeVisitorProgramme(wrap(fresh()),"2027-01-02T10:00:00Z"),false);
  assert.equal(typeof nordicRoute("fi",f,new Date(date),false).finnish.readPages,"function");
+});
+
+test("Roiske January product edition changes only the reviewed product proof, not either dated calendar or contact",()=>{
+ const before=roiskeReviewedProofs("2027-01-02T02:35:59Z"),after=roiskeReviewedProofs("2027-01-02T02:36:00Z");
+ assert.deepEqual({...before,product:after.product},after);
+ assert.notEqual(before.product,after.product);
+ assert.equal(after.product,"56dc69c763d90ae47f6e4eeba7812697156f9e8980d5056b85e2f433d8db7c62");
+ assert.equal(roiskeVisitorProgramme(fresh(),new Date("2027-01-11T00:00:00Z")),undefined);
 });
