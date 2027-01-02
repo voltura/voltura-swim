@@ -24,4 +24,3 @@ test("TD Rådahallen and Husby ordinary seating affect only exact destinations a
  const old={available:false,source:{url:"https://example.test/other",checkedAt:"2027-01-02T14:00:00Z"}};s.amenities.relaxArea=old;await a.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T14:00:00Z","2027-01-02");assert.deepEqual(s.amenities.relaxArea,old);
  }
 });
-

@@ -37,4 +37,3 @@ export const swedishTdSeatingPages159=(...args)=>adapter.pages(...args);
 export async function refreshSwedishTdSeating159(facilities,previousSections,fetchOfficial,trySource,stamp,today){
  return adapter.refreshSweden(facilities,previousSections,async url=>readSwedishTdSeating159(url,await fetchOfficial(url)),trySource,stamp,today);
 }
-
