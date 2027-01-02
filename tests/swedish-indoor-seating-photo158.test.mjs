@@ -20,7 +20,7 @@ test("Gimo private-hire furniture alone cannot establish ordinary public seating
  assert.ok(verify(gimo.url,gOwner,gOther,gService).includes("Förtäring intas endast sittande vid fikaborden."));
  assert.throws(()=>verify(gimo.url,gOwner,gOther,gService.replace("Förtäring intas endast sittande vid fikaborden.","Bord för privat bokning.")));
 });
-test("All five scoped seats reach only their named destination, preserve prior evidence and expire",async()=>{
+test("All exact scoped seats reach only their named destination, preserve prior evidence and expire",async()=>{
  const collector=reviewedFilterArticles(rows,x=>x,"swedishAmenities");
  for(const r of rows){
  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
@@ -37,5 +37,18 @@ test("All five scoped seats reach only their named destination, preserve prior e
 });
 test("Wrong or unavailable image never advances the current check",async()=>{
  await assert.rejects(read(first.url,async u=>u===first.url?owner:other,async()=>new Response(new Uint8Array([1,2]),{status:404})));
+});
+
+test("No-canonical exact Ljusne booking venue and PNG pool photo routes fail closed",()=>{
+ const l=rows.find(x=>x.facilityId==="ljusne-inomhusbad"),n=rows.find(x=>x.facilityId==="nybro-simhall");
+ const own=html(l.url,"Söderhamns Babysim",'<p>'+l.proof+'</p><img src="https://images.svenskalag.se/b7079d71-4fed-4d20-9188-e379b5d62a07/Ljusne%20simhall.jpg?0">').replace('<link rel="canonical" href="'+l.url+'">','');
+ const ind=html("https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/idrottsanlaggningar/ljusne-inomhusbad.html","Ljusne inomhusbad - Söderhamns kommun",'<p>'+"Förfrågan och tidsbokning sker via Rbok men hanteras av Söderhamns Babysim"+'</p>');
+ assert.ok(verify(l.url,own,ind).includes(l.proof));
+ assert.throws(()=>verify(l.url,own.replace("<head>",'<head><link rel="canonical" href="https://invalid.test/">'),ind));
+ assert.equal(l.destination[6],true);
+ assert.match(l.guidance,/bokningsbara/);
+ assert.throws(()=>bytes(n.url,new Uint8Array([137,80,78,71,13,10,26,10])));
+ const ox=rows.find(x=>x.facilityId==="oxievangsbadet");
+ assert.match(ox.proof,/16 sittplatser/);assert.match(ox.guidance,/6 januari 2027/);
 });
 

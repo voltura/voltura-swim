@@ -160,28 +160,306 @@ const dossiers = [
       "I Brohuset ligger våra två bassänger i Upplands Bro."
     ],
     "Kommunens officiella bild visar flera fristående bänkar längs bassängdäcket vid den stora bassängen i befintliga Bro simhall. Uppgiften avser vanliga sittplatser vid badet, inte en separat spaavdelning eller det planerade nya badhuset."
+  ],
+  [
+    "ljusne-inomhusbad",
+    [
+      "Ljusne inomhusbad",
+      "Söderhamns Babysim",
+      "2182",
+      "Ljusne inomhusbad",
+      "Hagavägen 1",
+      "indoor",
+      true
+    ],
+    "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/idrottsanlaggningar/ljusne-inomhusbad.html",
+    "https://www.svenskalag.se/soderhamnsbabysim",
+    "Söderhamns Babysim",
+    "Vår förening har från och med 241001- skött driften av Ljusne inomhusbad.",
+    "https://images.svenskalag.se/b7079d71-4fed-4d20-9188-e379b5d62a07/Ljusne%20simhall.jpg?0",
+    "",
+    116278,
+    "eb95d55a88fca9b1750e71f079f15fddda2e8297d604df07bf43a5aecfb51df2",
+    "image/jpeg",
+    [
+      "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/idrottsanlaggningar/ljusne-inomhusbad.html",
+      "Ljusne inomhusbad - Söderhamns kommun",
+      true,
+      "Förfrågan och tidsbokning sker via Rbok men hanteras av Söderhamns Babysim"
+    ],
+    "Driftföreningens officiella bild visar fåtöljer och soffmöbler på bassängdäcket i Ljusne inomhusbad. Uppgiften avser denna bokningsbara varmvattenbassäng, inte en separat spaavdelning eller fri drop-in.",
+    null,
+    {
+      "ownerCanonical": false,
+      "checkedAt": "2027-01-02T13:03:00Z"
+    }
+  ],
+  [
+    "langbrohallen",
+    [
+      "Långbrohallen",
+      "Långbrohallen AB",
+      "0180",
+      "Långbrohallen",
+      "Stora Kvinns väg 93",
+      "indoor",
+      false
+    ],
+    "https://www.langbrohallen.se/",
+    "https://monasimskola.com/platser/simskola-stockholm/langbrohallen/",
+    "Långbrohallen - Monas simskola",
+    "Med längd på 25 meter, bredd på 5,5 och djup på 90 cm är detta en av våra trevligaste bassänger.",
+    "https://monasimskola.com/wp-content/uploads/2024/06/langbrohallen.jpg",
+    "",
+    84224,
+    "14ef1c96cda4b1fad679ffb8df2dd763655a36b1107c58e21097bdb2d53165cc",
+    "image/jpeg",
+    [
+      "https://alvsjoaiksimning.se/langbrohallen",
+      "Långbrohallen – simskola och crawlkurs i Älvsjö | Älvsjö AIK Simning",
+      true,
+      "Hallen drivs av Långbrohallen AB."
+    ],
+    "Simskolans aktuella lokalsida visar en rad röda fristående bänkar längs bassängdäcket i Långbrohallen. Hallens eget besöksunderlag och den lokala simklubben bekräftar samma hall. Avser ordinarie sittplatser vid badet; kontrollera när allmänheten får tillgång till bassängen.",
+    [
+      "https://www.langbrohallen.se/",
+      "Långbrohallen.se | En sim- och idrottshall i Älvsjö",
+      true,
+      "ÖPPETTIDER SIMHALLEN ALLMÄNHETENS BAD:"
+    ],
+    {
+      "checkedAt": "2027-01-02T13:03:00Z"
+    }
+  ],
+  [
+    "lunnevibadet",
+    [
+      "Lunnevibadet",
+      "Grästorps kommun",
+      "1444",
+      "Lunnevibadet",
+      "Lunnevivägen 4",
+      "indoor",
+      false
+    ],
+    "https://www.grastorp.se/uppleva-och-gora/lunnevibadet.html",
+    "https://www.grastorp.se/uppleva-och-gora/lunnevibadet.html",
+    "Lunnevibadet - Startsida",
+    "Här finns bassänger för bad och lek, motionssim, bubbelpool, bastu och ett café - perfekt för hela familjen!",
+    "https://www.grastorp.se/images/18.7d6accc918fc2e13e599c29/1718024795475/Lunnevibadet%20rutschkana%20och%20bass%C3%A4nger.jpg",
+    "",
+    91503,
+    "9e2b39fde17ab084104f5302c0e914aafcd67b4c3e89270b3b711e6099102fd4",
+    "image/jpeg",
+    [
+      "https://www.vastsverige.com/grastorp/produkter/lunnevibadet/",
+      "Lunnevibadet Grästorp",
+      true,
+      "Lunnevibadet Lunnevivägen 4"
+    ],
+    "Grästorps kommuns officiella bassängbild visar fåtöljer på bassängdäcket. Den regionala besöksorganisationen bekräftar samma inomhusbad. Avser vanlig möblerad sittyta vid badet, inte en separat spaavdelning eller utebastun.",
+    null,
+    {
+      "checkedAt": "2027-01-02T13:03:00Z"
+    }
+  ],
+  [
+    "kustparksbadet",
+    [
+      "Kustparksbadet",
+      "Gotlands Idrottscenter",
+      "0980",
+      "Kustparksbadet",
+      "Kustparksvägen 10",
+      "indoor",
+      false
+    ],
+    "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321",
+    "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321",
+    "Simhallen | Gotlands IdrottsCenter",
+    "Välkommen till Kustparksbadet. Här kan du motionssimma, ta ett avslappnande bad eller utföra andra vattenaktiviteter.",
+    "https://dst15js82dk7j.cloudfront.net/174583/91491524-Ra742.jpg",
+    "",
+    29942,
+    "5f349ece2ebd8954af26cf92b1f0c36bc09da578d6da4b21ab70a8ffa8d2e9ca",
+    "image/jpeg",
+    [
+      "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/kustparksbadet",
+      "Kustparksbadet | Region Gotland",
+      true,
+      "Kustparksbadet drivs av Gotlands Idrottscenter. Här köper Region Gotland in tider för allmänhetens bad."
+    ],
+    "Gotlands Idrottscenters officiella bassängbild visar mörka sittmöbler längs pooldäcket, vid sidan av bassängen. Region Gotland bekräftar allmänbad på samma anläggning. Uppgiften avser ordinarie sittyta, inte en separat relaxavdelning.",
+    null,
+    {
+      "ownerCanonical": false,
+      "checkedAt": "2027-01-02T13:03:00Z"
+    }
+  ],
+  [
+    "nybro-simhall",
+    [
+      "Nybro simhall",
+      "Nybro kommun",
+      "0881",
+      "Nybro simhall",
+      "Storgatan 42",
+      "indoor",
+      false
+    ],
+    "https://nybrosimhall.se/",
+    "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/nybro-simhall/",
+    "Nybro kommun » Nybro simhall | Badanläggningar",
+    "I Nybro simhall kan du simma, hoppa, leka, basta, bada bubbelbad och mycket mer.",
+    "https://nybro.se/wp-content/uploads/2025/03/simhall2-615x461.png",
+    "Nybro simhall",
+    132584,
+    "9a237a777462b8d9312c3f919a266d90bbe86cedd90a1c1e90790d734b9471a4",
+    "image/png",
+    [
+      "https://glasriket.se/resa/nybro-simhall/",
+      "Nybro simhall - Glasriket",
+      true,
+      "Simhallen innehåller 25 metersbassäng med flera uppdelade banor."
+    ],
+    "Nybro kommuns officiella bassängbild visar bord, stolar och vilstolar på bassängdäcket. Den regionala besöksorganisationen bekräftar samma simhall. Uppgiften avser vanliga sitt- och vilplatser, inte en separat spaavdelning.",
+    null,
+    {
+      "checkedAt": "2027-01-02T13:03:00Z"
+    }
+  ],
+  [
+    "norsjo-simhall",
+    [
+      "Norsjö simhall",
+      "Norsjö kommun",
+      "2417",
+      "Norsjö simhall",
+      "Skolgatan 25",
+      "indoor",
+      false
+    ],
+    "https://norsjo.se/kultur-fritid/norsjoarena/simhall/",
+    "https://norsjo.se/kultur-fritid/norsjoarena/simhall/",
+    "Norsjö simhall - Norsjö kommun",
+    "Här kan du motionssimma, leka och plaska i stora bassängen och i barnpoolen.",
+    "https://norsjo.se/wp-content/uploads/2022/10/simhall-stora-480x270.png",
+    "Stora bassängen i simhallen, Norsjö.",
+    216603,
+    "17ebb69890d12632a60b9561341e15a6ed590ea15f4a64cefe5f39e3f7c25280",
+    "image/png",
+    [
+      "https://badplats.nu/norsjo/norsjo-simhall/",
+      "Norsjö simhall i Norsjö",
+      true,
+      "Norsjö simhall Skolgatan 25 935 32 Norsjö"
+    ],
+    "Norsjö kommuns officiella bassängbild visar stolar och bord på bassängdäcket vid stora bassängen, inklusive sittplatser för barn. Uppgiften gäller befintlig simhall på Skolgatan, inte planerad ny simhall eller separat relaxavdelning.",
+    [
+      "https://norsjo.e-serve.se/facilities/simhalleninorsjo",
+      "Norsjö simhall",
+      false,
+      "Om Norsjö simhall"
+    ],
+    {
+      "checkedAt": "2027-01-02T13:03:00Z"
+    }
+  ],
+  [
+    "malmabadet",
+    [
+      "Malmabadet",
+      "Köpings kommun",
+      "1983",
+      "Malmabadet",
+      "Parkvägen 3",
+      "indoor",
+      false
+    ],
+    "https://koping.se/kultur-fritid--natur/simma-och-bada/malmabadet.html",
+    "https://koping.se/kultur-fritid--natur/simma-och-bada/malmabadet/simma-och-lek-hos-oss/bassang-och-omkladning.html",
+    "Bassäng och omklädning - Köpings kommun",
+    "Bassängen är 25 x 8 meter. I ena änden sluttar botten och har en rutschbana för barnen.",
+    "https://koping.se/images/200.4c15c6b18f5376c03f65706/1715851272770/54144BCE-D21B-439E-A7C6-66A62C19545E.jpeg",
+    "",
+    152877,
+    "a72a8580604744212e0793b415742212beb11301dea6240804a9d7363ad7a9c1",
+    "image/jpeg",
+    [
+      "https://badplats.nu/koping/malmabadet/",
+      "Malmabadet i Kolsva",
+      true,
+      "Malmabadet Parkvägen 3 731 12 Kolsva"
+    ],
+    "Köpings kommuns officiella bild visar stolar vid den grunda delen av Malmabadets bassäng. Kommunens separata besöksinformation anger även matplatser för medhavd matsäck. Avser vanliga sittplatser vid badet; inte separat relaxavdelning.",
+    [
+      "https://koping.se/kultur-fritid--natur/simma-och-bada/malmabadet/simma-och-lek-hos-oss/fika-och-ata.html",
+      "Fika och äta - Köpings kommun",
+      true,
+      "Det finns matplatser där du kan äta din medhavda matsäck."
+    ],
+    {
+      "checkedAt": "2027-01-02T13:03:00Z"
+    }
+  ],
+  [
+    "oxievangsbadet",
+    [
+      "Oxievångsbadet",
+      "Malmö stad",
+      "1280",
+      "Oxievångsbadet",
+      "Keramikvägen 122",
+      "indoor",
+      false
+    ],
+    "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet.html",
+    "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Badets-olika-delar.html",
+    "Badets olika delar - Malmö stad",
+    "16 sittplatser vid bassängerna för mat och paus.",
+    "https://malmo.se/images/18.35f28b8a1706703719d4df6/1583142304218/Pool3.jpg",
+    "",
+    531022,
+    "fd09df05c1943d634510caadff73313c211f466288848970780468c3f30aa50a",
+    "image/jpeg",
+    [
+      "https://www.skran.se/start/?ID=281656",
+      "Simklubben Ran — Simskola",
+      true,
+      "Kurserna hålls på följande anläggningar: Simhallsbadet Oxievångsbadet Rosengårdsbadet"
+    ],
+    "Malmö stad anger 16 sittplatser vid bassängerna för mat och paus och visar dessutom vilstolar i den officiella bassängbilden. Avser inomhusbadets sittplatser. Vid kontrollen 2 januari var badet stängt för renovering med planerad återöppning 6 januari 2027.",
+    [
+      "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Kafe.html",
+      "Kafé - Malmö stad",
+      true,
+      "Oxievångsbadets kafé, med servering både i entrén och vid bassängerna, erbjuder drycker, mat, fika och glass."
+    ],
+    {
+      "checkedAt": "2027-01-02T13:03:00Z"
+    }
   ]
 ];
 const checkedAt="2027-01-02T12:56:30Z";
-export const indoorSeatingPhotoReviews158=dossiers.map(([id,destination,website,url,,proof,,,,digest,,,guidance])=>({
- market:"se",facilityId:id,sectionId:id,key:"relaxArea",available:true,destination,website,url,checkedAt,validTo:"2027-06-30",digest,proof,guidance
+export const indoorSeatingPhotoReviews158=dossiers.map(([id,destination,website,url,,proof,,,,digest,,,guidance,,options])=>({
+ market:"se",facilityId:id,sectionId:id,key:"relaxArea",available:true,destination,website,url,checkedAt:options?.checkedAt??checkedAt,validTo:"2027-06-30",digest,proof,guidance
 }));
 export const isIndoorSeatingPhoto158=url=>dossiers.some(d=>d[3]===url);
 const invisible=($,n)=>n.closest("[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike").length||n.parents().addBack().toArray().some(x=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)/iu.test($(x).attr("style")??""));
 const absolute=(src,url)=>{try{return new URL(src,url).href}catch{return ""}};
 function verifyArticle(html,url,title,canonical,proof){
  const page=nordicPageFingerprint(html,url);
- if(page.title!==title||(canonical&&page.canonical!==url)||!page.text.includes(proof))throw Error("Changed indoor seating venue identity or visible evidence");
+ if(page.title!==title||page.canonical!==(canonical?url:"")||!page.text.includes(proof))throw Error("Changed indoor seating venue identity or visible evidence");
  return page.text;
 }
 export function verifyIndoorSeatingPages158(url,owner,other,service){
  const dossier=dossiers.find(d=>d[3]===url);
  if(!dossier)throw Error("Unknown indoor seating article");
- const [, , , , title,proof,photo,alt,,,,[otherUrl,otherTitle,otherCanonical,otherProof],,serviceProof]=dossier;
+ const [, , , , title,proof,photo,alt,,,,[otherUrl,otherTitle,otherCanonical,otherProof],,serviceProof,options]=dossier;
  const $=load(owner);
  const n=$("img[src],img[data-src]").filter((_,e)=>["src","data-src"].some(a=>$(e).attr(a)&&absolute($(e).attr(a),url)===photo));
  if($("base,head meta[http-equiv=refresh i]").length||n.length!==1||(n.attr("alt")??"")!==alt||invisible($,n))throw Error("Changed indoor seating photograph binding");
- let text=verifyArticle(owner,url,title,true,proof);
+ let text=verifyArticle(owner,url,title,options?.ownerCanonical!==false,proof);
  verifyArticle(other,otherUrl,otherTitle,otherCanonical,otherProof);
  if(serviceProof)text+=" "+verifyArticle(service,...serviceProof);
  return text;
@@ -190,7 +468,7 @@ export function verifiedIndoorSeatingBytes158(url,bytes){
  const dossier=dossiers.find(d=>d[3]===url);
  if(!dossier||!(bytes instanceof Uint8Array))throw Error("Unknown indoor seating photograph");
  const expected=dossier[8],digest=dossier[9],type=dossier[10];
- const signature=type==="image/jpeg"?bytes.subarray(0,3).join(",")==="255,216,255":bytes.subarray(0,4).join(",")==="82,73,70,70"&&bytes.subarray(8,12).join(",")==="87,69,66,80";
+ const signature=type==="image/jpeg"?bytes.subarray(0,3).join(",")==="255,216,255":type==="image/png"?bytes.subarray(0,8).join(",")==="137,80,78,71,13,10,26,10":bytes.subarray(0,4).join(",")==="82,73,70,70"&&bytes.subarray(8,12).join(",")==="87,69,66,80";
  if(bytes.byteLength!==expected||!signature||createHash("sha256").update(bytes).digest("hex")!==digest)throw Error("Changed indoor seating photograph");
  return digest;
 }
