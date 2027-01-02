@@ -87,6 +87,10 @@ function stripBrammingCover(facility, section, photos) {
 // fi-kuusijarven-talviuimapaikka 1200x630 SHA256 a4ebf90ab7d05feaf02ed71bf9c60fd7824acc3e35e02c5729a58ecc036eccb1
 // Höyry operator homepage 800x600 SHA256 e16f7c1d203433967476a863d7751bf92294ec6fbcB301d780619398bd73b4eb; same exact sauna photo on Visit Uusikaupunki.
 const exactPoolPhotoDestinations = {
+  // The municipal article's exact lead photo, 1200x675 SHA256
+  // 4fb029bfe85c747cea618add0be84f750fd8f7c7c6deb513174717869b1bcee8.
+  // Distinctive wall lighting matches the municipality's safety booklet.
+  "no-kongsberg-svommehall":["Kongsberg svømmehall","Kongsberg kommune","3303","Kongsberg svømmehall","Glabak 14, 3611 Kongsberg","indoor",false,"https://kongsberg.kommune.no/artikkel/idretts--og-svoemmehall"],
   // Exact Visit Salo destination photos, native and visually reviewed Jan2:
   // Märynummi 1366x768 SHA256 6addd651cb68b6c77e24ff99df60cbaa5f5078f45cb45d2e5112e428308694f6
   // Naarjärvi 1024x768 SHA256 77d3a015cd4feb70560d5c014e9e98e363e6e10071797f6a71b526e5ba158956
