@@ -46,6 +46,14 @@ export const icelandRestaurantCafeCorrections115=[
     poolNames:["Sundlaug í gróðurhúsi","Galtarhryggslaug (náttúrulaug)"],
   },
 
+  // 131 standalone Kría: current exact operator confirms water and snacks
+  // on the outdoor area, not dedicated cafe service. Preserve refreshments,
+  // outdoor rest, exact standalone cabin and all independent future facts.
+  rule("is-kria-fargufa",["Kría fargufa","Kría fargufa","0000","Kría fargufa","Við bryggjuna í Gufunesi, 112 Reykjavík","mixed",true],
+    "https://www.kriafargufa.is/","https://www.kriafargufa.is/","2027-01-02T01:16:03.080Z","5354ba4094c4a6a6ce9e98c7b4f9dc65e6368e66fc3f4426c3bcc993db5a649d",
+    "2026-12-31T23:51:38.889Z","Vatn og snarl eru í boði fyrir gesti á útisvæði Kríu fargufu. Sérstakt kaffihús er ekki staðfest.",
+    "Á útisvæði Kríunnar eru útistólar og þar er vatn og snarl í boði fyrir gestina.","Upplýsingar Kríu fargufu um aðstöðu","Vatn og snarl eru í boði fyrir gesti á útisvæði Kríu fargufu samkvæmt rekstraraðila (2. janúar 2027). Sérstök kaffiaðstaða eða kaffisala er óstaðfest; þetta eru veitingar fyrir gufugesti, ekki staðfest kaffihús."),
+
 ];
 const byId=new Map(icelandRestaurantCafeCorrections115.map(r=>[r.sectionId,r]));
 export function recordIcelandRestaurantCafeCorrection115(section,review,source){
