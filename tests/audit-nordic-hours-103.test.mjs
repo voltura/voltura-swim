@@ -792,6 +792,19 @@ test("Hervanta January timetable keeps the restricted Monday session and its ear
   assert.equal(swim.week[5][0].start,720);
   assert.throws(() => parse(page.replace("ikäraja 17 v","ikäraja 18 v")));
   assert.throws(() => parse(page.replace("1.1.2027","2.1.2027")));
+  const januaryPage=page.replace("<p>uudenvuodenaatto 31.12.2026 6.00–18.00</p>","")
+    .replace("loppiainen 6.1.2027 10.00–18.00","loppiainen 6.1.2027 10.00–18.00</p><p>uudenvuodenaatto 31.12.2027 6.00–18.00");
+  const januarySource={url:tamperePoolUrl(id),checkedAt:"2027-01-02T01:28:00Z"};
+  const renewal=html=>parseTamperePool(html,januarySource,id);
+  const reopened=renewal(januaryPage);
+  assert.equal(reopened.hours[0].validFrom,"2027-01-01");
+  assert.deepEqual(reopened.hours.slice(2).map(h=>h.week),[swim.week,entry.week]);
+  assert.ok(reopened.exceptions.every(e=>e.from>="2027-01-01"&&e.from<="2027-01-31"));
+  assert.deepEqual(reopened.exceptions.find(e=>e.from==="2027-01-06"&&e.kind==="entry").intervals,[{start:600,end:1005}]);
+  assert.throws(()=>renewal(januaryPage.replace("6.1.2027 10.00–18.00","6.1.2027 10.00–17.00")));
+  assert.throws(()=>renewal(januaryPage.replace("1.1.2027 suljettu","2.1.2027 suljettu")));
+  assert.throws(()=>parseTamperePool(januaryPage,{...januarySource,checkedAt:"2026-12-31T12:00:00Z"},id));
+
 });
 
 test("Lappeenranta holiday rollover retains the January swimming competition closure", () => {
