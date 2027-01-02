@@ -8070,6 +8070,8 @@ const reviewedVisitorFacts = [
     ]},
 
   {"section":"fi-valasrannan-talviuintipaikka","name":"Valasrannan talviuintipaikka","code":"636","address":"Valasrannantie 363, 21900 Yläne","website":"https://www.poytya.fi/voi-hyvin/liikunta/talviuintipaikat/","environment":"outdoor",entries:[
+      // Current exact winter Sunday (no competing rental) corroborated owner home native 2027-01-02T07:40:00.112Z SHA adc75d5c96e1c68675d7dcb245c24bc7c43b05ce68ad04c79681147551e4fd47; regional primary tourism exact same winter sauna own covered terrace.
+      {"url":"https://www.valasranta.fi/tilavuokraus/","sectionId":"fi-valasrannan-talviuintipaikka","checkedAt":"2027-01-02T07:40:00.038Z","digest":"27115d3409b06d04d461915b0ad73eff29dadf29a6fc8c297e17244bf90d7917","scoped125Positive":true,"positiveProofThrough":"2027-04-30","amenities":{"relaxArea":true},"amenityNotes":{"relaxArea":"Valasrannan yleisen talviuintisaunan yhteydessä on operaattorin mukaan katettu ulkoterassi ja saunan vieressä erillinen takkatila. Takkatilaa ei oleteta yleiseen saunavuoroon kuuluvaksi. Tarkista terassin käyttö talvikaudella järjestäjältä."}},
       // Exact current actual full VPK sauna building rental inventory and current public winter season, same regional property/sauna and municipality official winter
       // identity and separate public sports facilities in adopted 2025–32 map. https://www.valasranta.fi/ SHA
       // f9d0b802cbfe0e6a5fff89e603ec3797236894f1074ef8b953f105cbd7366d50; https://www.visitpyhajarviseutu.fi/tilaussaunat/ SHA
