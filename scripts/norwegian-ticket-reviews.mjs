@@ -1,3 +1,4 @@
+import {jessheimCurrentTariff140,moldeCurrentTariff140,jessheimTariffObserved140,moldeTariffObserved140} from "./norwegian-urban-tariffs140.mjs";
 import {nordnesOwnerTariff131Review} from "./norwegian-nordnes-owner-tariff131.mjs";
 import {solabadetTicket129} from "./norwegian-solabadet-panels129.mjs";
 import {sagenePass123} from "./norwegian-sagene-pass123.mjs";
@@ -22,6 +23,7 @@ import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  jessheimCurrentTariff140,moldeCurrentTariff140,
   // Adopted by Ulstein council on 10 December 2026, PS112/26 point 4.
   // The actual public rendered 2027 Gebyrliste (30 venue-specific rows)
   // was verified before using the public static source reader. The
@@ -1342,7 +1344,7 @@ export const norwegianTicketReviews = [
     sectionId: "no-jessheimbadet",
     website: "https://www.jessheimbadet.no/",
     url: "https://www.jessheimbadet.no/priser/",
-    checkedAt: "2026-12-30T04:58:13.982Z",
+    checkedAt: "2026-12-30T04:58:13.982Z",until:jessheimTariffObserved140,
     proofs: ["Enkeltbilletter Hverdager Rimelig timen (man-fre)* Helg og helligdager Ledsager** Småbarn (0-2 år) Gratis Gratis 75 - Barn (3-17 år) 110 95 120 Gratis Honnør/Student - - - Gratis Voksen 155 130 185 Gratis","Rimelig timen er fra 10-14 på hverdager. (Unntatt ferie og helligdager)"],
     destination: ["Jessheimbadet","Jessheimbadet","3209","Jessheimbadet","Aktivitetsveien 11, 2050 Jessheim","indoor",false],
     digest: "3d17f88ec217a5b3474e981dce24d3e662a42042d0cf3e3a7022fa54991b9d9a",
@@ -1453,7 +1455,7 @@ export const norwegianTicketReviews = [
     sectionId: "no-moldebadet",
     website: "https://www.moldebadet.no/",
     url: "https://www.moldebadet.no/priser/",
-    checkedAt: "2026-12-30T04:22:20.895Z",
+    checkedAt: "2026-12-30T04:22:20.895Z",until:moldeTariffObserved140,
     proofs: ["En dagsbillett gir adgang til én inngang og én utgang i løpet av dagen.","Barn 0-2 år 93 Barn 3-9 år 180 Barn 10-17 år/ honnør / student 200 Voksen 227 Gjest som ikke bader 76 Morgensvømming 170 Ledsager 18+ 0 Familiebillett* 670 kr","1 eller 2 foresatte, og 2 eller 3 barn under 18 år","Barn under 10 år har kun adgang med svømmedyktig og badende voksen over 18 år.","Alle badende må være oppe av bassenget 30 minutter før stengetid."],
     previous: {"url":"https://www.moldebadet.no/priser/","checkedAt":"2026-12-17T03:16:10.306Z","title":"Priser og billetter","scope":"Dagsbillett · én inngang og én utgang","prices":["Voksen 227 kr · 10–17 år, honnør og student 200 kr","Barn 3–9 år 180 kr · 0–2 år 93 kr · morgensvømming 170 kr","Familie på fire med én eller to foresatte og barn under 18 år 670 kr"],"terms":["Barn under 10 år må ha med en svømmedyktig og badende voksen over 18 år. Alle skal opp av vannet 30 minutter før stenging."]},
     destination: ["Moldebadet","Moldebadet","1506","Moldebadet","Gideonvegen 1, 6412 Molde","indoor",false],

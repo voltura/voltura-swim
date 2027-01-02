@@ -1,3 +1,4 @@
+import {matchesJessheimVisitorEdition140} from "./norwegian-urban-tariffs140.mjs";
 import { matchesSecretLagoonCurrentEdition } from "./iceland-secret-lagoon-current-edition.mjs";
 import { matchesRoskilde2027Edition } from "./danish-roskilde-article-editions.mjs";
 
@@ -13,7 +14,7 @@ const alternatives = new Map([
 ]);
 
 export function matchesReviewedArticleDigest(rule, digest, checkedAt) {
-  return rule.digest === digest || matchesSecretLagoonCurrentEdition(rule,digest,checkedAt) || matchesRoskilde2027Edition(rule,digest,checkedAt) || rule.sectionId === "no-roros-hotell-badeanlegg" &&
+  return rule.digest === digest || matchesJessheimVisitorEdition140(rule,digest,checkedAt) || matchesSecretLagoonCurrentEdition(rule,digest,checkedAt) || matchesRoskilde2027Edition(rule,digest,checkedAt) || rule.sectionId === "no-roros-hotell-badeanlegg" &&
     rule.url === rorosUrl && rule.digest === original &&
     Date.parse(checkedAt) >= Date.parse(alternatives.get(digest));
 }
