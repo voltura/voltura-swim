@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { availability, hoursFor, plannedSwimWindows } from "../src/availability.ts";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
-import { vesihiisiId, vesihiisiUrl, vesihiisiEventUrl } from "../scripts/rovaniemi-vesihiisi-pool-hours.mjs";
+import { vesihiisiId, vesihiisiUrl, vesihiisiEventUrl, parseVesihiisiPool } from "../scripts/rovaniemi-vesihiisi-pool-hours.mjs";
 
 const hoursPage = `<h1>Uimahalli Vesihiisi</h1><ul><li>Ti 22.12. klo 6.30-10.00 &amp; klo 16.00-19.30</li></ul>
 <div><h2>Käyntitiedot</h2><h3>Aukioloajat</h3>
@@ -111,4 +111,19 @@ test("Finnish browser fallback only handles the reviewed URLs and failure modes"
   assert.equal(finnishBrowserFallback(petrelius, { name: "TimeoutError" }, read), petrelius);
   assert.equal(finnishBrowserFallback(petrelius, certificate, read), undefined);
   assert.equal(finnishBrowserFallback(petrelius + "/other", { name: "TimeoutError" }, read), undefined);
+});
+
+test("Vesihiisi ignores only the observed next-year placeholders, not actual January changes",()=>{
+  const page=`<meta property="og:url" content="${vesihiisiUrl}"><h1>Uimahalli Vesihiisi</h1><div><h3>Aukioloajat</h3>
+  <div><strong>Muina aikoina altaat avoinna:</strong></div>Ma - Pe: 06:30 - 19:30<br>La - Su: 11:00 - 16:30<br>
+  <div><strong>loppiainen (6.1.2027)</strong></div>10:00 - 16:30<br>
+  <div><strong>uudenvuoden aatto (31.12.2027)</strong></div>08:00 - 15:00<br>
+  <div><strong>uudenvuodenpäivä (suljettu) (1.1.2028)</strong></div></div>`;
+  const source={url:vesihiisiUrl,checkedAt:"2027-01-02T05:32:27Z"};
+  const result=parseVesihiisiPool(page,source,vesihiisiId);
+  assert.deepEqual(result.exceptions,[{from:"2027-01-06",to:"2027-01-06",kind:"swim",intervals:[{start:600,end:990}]}]);
+  assert.equal(result.hours[0].validTo,"2027-01-31");
+  assert.throws(()=>parseVesihiisiPool(page.replace("31.12.2027","4.1.2027"),source,vesihiisiId),/edition/u);
+  assert.throws(()=>parseVesihiisiPool(page.replace("08:00 - 15:00","08:00 - 16:00"),source,vesihiisiId),/future holiday/u);
+  assert.throws(()=>parseVesihiisiPool(page.replace("loppiainen (6.1.2027)","loppiainen (6.1.2028)"),source,vesihiisiId),/edition/u);
 });

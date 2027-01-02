@@ -64,6 +64,18 @@ export function parseVesihiisiPool(html, source, id, eventHtml) {
     if (!match) throw new Error("Unrecognized Vesihiisi holiday date");
     const date = [match[3], match[2].padStart(2, "0"), match[1].padStart(2, "0")].join("-");
     const closed = title.includes("(suljettu)");
+    // The municipal Suomi.fi service record now shows the two NEXT
+    // New Year placeholders (31 Dec 2027 and 1 Jan 2028) alongside the
+    // actual Jan 6 2027 exception. Accept only those independently
+    // observed future rows, validate their exact values, and never publish
+    // them as part of this bounded January 2027 timetable.
+    if (winter && localDay >= "2027-01-02" && ["2027-12-31","2028-01-01"].includes(date)) {
+      if (dated.has(date) || (date === "2027-12-31" ? closed||rows.length!==1||
+          window(rows[0]).start!==480||window(rows[0]).end!==900 : !closed||rows.length!==0))
+        throw new Error("Unexpected Vesihiisi future holiday row");
+      dated.set(date,{future:true});
+      continue;
+    }
     if (dated.has(date) || !required.includes(date) || rows.length !== (closed ? 0 : 1)) {
       throw new Error("Unexpected Vesihiisi holiday edition");
     }
@@ -92,7 +104,7 @@ export function parseVesihiisiPool(html, source, id, eventHtml) {
   return {
     hours: [{ label: "Altaat", kind: "swim", source, validFrom: first, validTo: winter ? januaryTo : "2027-01-06", notes: [],
       week: [...Array(5).fill(weekdays), weekend, weekend] }],
-    exceptions: [...dated].filter(([date]) => date >= first).sort(([a], [b]) => a.localeCompare(b))
+    exceptions: [...dated].filter(([date,value]) => date >= first && !value.future).sort(([a], [b]) => a.localeCompare(b))
       .map(([date, value]) => ({ from: date, to: date, kind: "swim", ...value })),
   };
 }
