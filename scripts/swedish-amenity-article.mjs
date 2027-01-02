@@ -16,6 +16,36 @@ import { swedishPhotoAmenityPages, refreshSwedishPhotoAmenities } from "./swedis
 import {swedishJobtechCafePages,refreshSwedishJobtechCafes} from "./swedish-jobtech-cafes.mjs";
 
 export function swedishAmenityArticle(html, url) {
+  if (url === "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/skonviks-varmbad/") {
+    const $ = load(html);
+    const canonical = $('head link[rel~="canonical" i]');
+    const main = $('main#main-content');
+    const names = ["Vattenträning", "Babybad", "Badkalas", "Trivsel- och säkerhetsreglar", "Hyra Skönviks varmbad"];
+    if ($("head > title").length !== 1 || $("head > title").text().trim() !== "Njut av Skönviks varmbad | Säters kommun" ||
+        canonical.length !== 1 || canonical.attr("href") !== url || main.length !== 1 ||
+        $("h1").length !== 1 || $("h1").text().trim() !== "Skönviks varmbad") throw Error("Unverified Skönviks varmbad article identity");
+    const groups = main.find(".modularity-mod-manualinput-102776 .sater-miaf-accordion");
+    if (groups.length !== 1) throw Error("Unverified Skönviks varmbad accordion");
+    const sections = groups.children(".sater-miaf-accordion__section.c-accordion__section");
+    const invisible = node => node.is("[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike") ||
+      /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse))\b/iu.test(node.attr("style") ?? "");
+    if (sections.length !== names.length) throw Error("Unverified Skönviks varmbad visitor panel list");
+    for (const [i,name] of names.entries()) {
+      const section = sections.eq(i);
+      const control = section.children("button.c-accordion__button");
+      const target = control.attr("aria-controls"), panel = section.children(".c-accordion__content");
+      if (control.length !== 1 || control.text().trim() !== name || control.attr("aria-expanded") !== "false" ||
+          !target || panel.length !== 1 || panel.attr("id") !== target || panel.attr("aria-hidden") !== "true" ||
+          $('[id]').filter((_,n)=>$(n).attr("id")===target).length !== 1 ||
+          control.add(control.parents()).toArray().some(n=>invisible($(n))) ||
+          panel.is("[hidden],[inert],template") || /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse))\b/iu.test(panel.attr("style") ?? ""))
+        throw Error("Unverified Skönviks varmbad public visitor panel");
+      // The exact same visible control expands its uniquely associated public
+      // content. Other hidden page content remains excluded.
+      panel.removeAttr("aria-hidden");
+    }
+    return nordicPageFingerprint($.html(), url);
+  }
   if (url === "https://leksandsommarland.se/attraktioner/djuppoolen/") {
     const $=load(html),canonical=$('head link[rel~="canonical" i]'),
       article=$("main article.post-480.attraction.attraction_category-i-vatten"),
