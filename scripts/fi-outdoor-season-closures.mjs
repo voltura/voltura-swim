@@ -36,6 +36,8 @@ export const outdoorClosureSpecs=[
   proof:"fd78f80083ce73099f705e68f23cab12e9e196725ef027951013a2bfd203f08d",evidence:"Maauimalan aukioloajat 12.8.–23.8.2026",through:"2027-01-31",
   extraUrl:"https://askola.fi/vapaa-aika-ja-kulttuuri/liikunta/",extraTitle:"Liikunta - Askolan kunta",
   extraProof:"2d0bc4968ba3ee09d77b26533622db1ed61d4d01883beb69153a15c4f590bae4",extraEvidence:"Maauimala on auki yleisölle koko kesän",
+  // Both current municipal pages still confirm only summer operation.
+  alternate:{checkedAt:"2027-01-02T06:04:48.791Z",main:"f6f466e06b48c5b6d86a0da13ab57ef3d258e91a4e462dd6ed1bc03d641e6d5a",extra:"2b552ddec1fc8165caf20df690749edfb43c67439e2f2dc37e6a425b2044abbe"},
   note:"Monninkylän maauimala palvelee kesäisin. Vuoden 2026 viimeinen julkaistu aukiolokausi päättyi 23.8.2026. Maauimala on talvikaudella suljettu; vuoden 2027 tarkkoja aukioloaikoja ei ole julkaistu."},
 
 ];
@@ -48,7 +50,15 @@ export function outdoorClosurePool(s,proofs={}){
   const primary=s.url;
   return {id:s.id,url:primary,extraUrl:s.extraUrl,through:s.through,
     matches(f,p){return f.id===s.id&&f.name===s.name&&f.operator===s.operator&&f.municipalityCode===s.code&&f.sections.length===1&&f.sections[0]===p&&p.id===s.id&&p.name===s.name&&p.website===website(s)&&p.address===s.address&&p.environment==="outdoor"&&p.sources?.facts?.url==="https://api.lipas.fi/v1/sports-places/"+s.lipas&&p.location?.length===2&&p.location.every((n,i)=>Number.isFinite(n)&&Math.abs(n-s.point[i])<0.0001)&&!f.upcoming&&!p.reservationOnly&&!p.memberSwimming&&!p.nonPublicAccess;},
-    parse(html,source,key,extra){if(key!==s.id||source.url!==primary||dateIn(source)<from||dateIn(source)>s.through||!proof(html,primary,s.title,proofs.main??s.proof,s.evidence)||s.extraUrl&&(!extra||!proof(extra,s.extraUrl,s.extraTitle,proofs.extra??s.extraProof,s.extraEvidence)))throw Error("Current outdoor pool closure needs review");return programme(s,source);},
+    parse(html,source,key,extra){
+      const pair=(mainDigest,extraDigest)=>proof(html,primary,s.title,mainDigest,s.evidence)&&
+        (!s.extraUrl||extra&&proof(extra,s.extraUrl,s.extraTitle,extraDigest,s.extraEvidence));
+      const alternate=s.alternate && Date.parse(source.checkedAt)>=Date.parse(s.alternate.checkedAt);
+      if(key!==s.id||source.url!==primary||dateIn(source)<from||dateIn(source)>s.through||
+        !(pair(proofs.main??s.proof,proofs.extra??s.extraProof)||alternate&&pair(s.alternate.main,s.alternate.extra)))
+        throw Error("Current outdoor pool closure needs review");
+      return programme(s,source);
+    },
     ownsPrevious(p,r,now){const h=p.sources?.hours,extra=p.sources?.hoursSupplement,status=p.sources?.status;if(p.holidays?.length||p.exceptions?.length||p.sources?.specialHours)return false;
       if(h?.url===website(s)&&!p.hours.length&&!status&&!extra&&(!h.checkedAt||checked(h,now))&&(!p.closure||s.old&&same(p.closure,s.old)))return true;
       return h?.url===primary&&checked(h,now)&&same(p.hours,programme(s,h).hours)&&same(p.closure,closure(s))&&status?.url===(s.extraUrl??primary)&&checked(status,now)&&same(r.exceptions,[])&&(!s.extraUrl?!extra:extra?.url===s.extraUrl&&checked(extra,now));},

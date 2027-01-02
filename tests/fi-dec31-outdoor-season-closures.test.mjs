@@ -29,3 +29,18 @@ for(const spec of outdoorClosureSpecs)test(`${spec.name}: winter closure is venu
   const wrong={...section,environment:"indoor"};
   assert.equal(pool.matches({...f,sections:[wrong]},wrong),false);
 });
+
+test("Monninkylä current winter closure uses an exact matched municipal pair",()=>{
+  const spec=outdoorClosureSpecs.find(r=>r.id==="fi-monninkylan-maauimala");
+  const old=html(spec.title,spec.url,spec.evidence),oldExtra=html(spec.extraTitle,spec.extraUrl,spec.extraEvidence);
+  const current=old+"<p>New reviewed article</p>", currentExtra=oldExtra+"<p>New reviewed municipal overview</p>";
+  const pool=outdoorClosurePool({...spec,proof:winterDocument(old).digest,extraProof:winterDocument(oldExtra).digest,
+    alternate:{...spec.alternate,main:winterDocument(current).digest,extra:winterDocument(currentExtra).digest}});
+  const source={url:pool.url,checkedAt:"2027-01-02T06:05:00Z"};
+  const result=pool.parse(current,source,pool.id,currentExtra);
+  assert.ok(result.hours[0].week.every(day=>day.length===0));
+  assert.equal(result.hours[0].validTo,"2027-01-31");
+  assert.throws(()=>pool.parse(current,{...source,checkedAt},pool.id,currentExtra));
+  assert.throws(()=>pool.parse(current,source,pool.id,oldExtra));
+  assert.throws(()=>pool.parse(old,source,pool.id,currentExtra));
+});
