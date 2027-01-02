@@ -22,11 +22,11 @@ test("Arena child pool expires before full renovation and guards siblings and pr
  const s={id:r.sectionId,name:sName,address,environment,reservationOnly,website:r.website,amenities:{},hours:[],pools:[{name:"Pool"}],visit:{notes:[],links:[]},sources:{}};
  const sibling={...structuredClone(s),id:"another-pool"};
  const f={id:r.facilityId,name,operator,municipalityCode,sections:[s,sibling]},prior=structuredClone(f);
- await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T14:10:00Z","2027-01-02");
+ await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T14:15:00Z","2027-01-02");
  assert.equal(s.amenities.relaxArea?.available,true);delete s.amenities.relaxArea;assert.deepEqual(f,prior);
- const old={available:false,source:{url:"https://example.test/other",checkedAt:"2027-01-02T14:10:00Z"}};
- s.amenities.relaxArea=old;await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T14:10:00Z","2027-01-02");assert.deepEqual(s.amenities.relaxArea,old);
- delete s.amenities.relaxArea;await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T14:10:00Z","2027-01-02");
+ const old={available:false,source:{url:"https://example.test/other",checkedAt:"2027-01-02T14:15:00Z"}};
+ s.amenities.relaxArea=old;await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T14:15:00Z","2027-01-02");assert.deepEqual(s.amenities.relaxArea,old);
+ delete s.amenities.relaxArea;await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T14:15:00Z","2027-01-02");
  const expiry=r.sectionId==="arena-skovde-barnbassang"?"2027-02-22":"2027-07-01";
  await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,expiry+"T14:00:00Z",expiry);assert.deepEqual(s.amenities.relaxArea,{available:null});
  }
@@ -52,4 +52,15 @@ test("Sala root-relative photo requires exact same-origin base, and WebP remains
  assert.throws(()=>verify(d.url,good.replace('href="https://www.sala.se/"','href="https://www.sala.se/other/"'),b));
  assert.throws(()=>verify(d.url,good.replace('src="/resources/files/','src="resources/files/'),b));
  for(const r of dossiers.filter(r=>r.mime==="image/webp"))assert.throws(()=>bytes(r.url,new Uint8Array([82,73,70,70,0,0,0,0,87,69,66,80])));
+});
+test("Vårby uses exact absolute photo despite the root base; private Vattenhuset scope remains booked",()=>{
+ const d=dossiers.find(r=>r.sectionId==="varby-simhall"),b=others(d);
+ const good=own(d).replace("<head>",'<head><base href="/">');
+ assert.ok(verify(d.url,good,b).includes(d.proof));
+ assert.throws(()=>verify(d.url,good.replace('href="/"','href="https://invalid.test/"'),b));
+ for(const r of dossiers.filter(r=>r.sectionId.startsWith("vattenhuset-"))){
+  assert.equal(r.destination[6],true);
+  assert.match(r.guidance,/bokade/);
+  assert.doesNotMatch(r.guidance,/fri tillgång/);
+ }
 });

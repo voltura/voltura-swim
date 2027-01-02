@@ -830,6 +830,217 @@ export const currentPhotoSeatingDossiers160=[
     "guidance": "Säters kommuns aktuella namngivna bild av Skönviks varmbad visar möblerade bord och stolar samt en bänk vid varmvattenbassängen. Uppgiften gäller varmbadets ordinarie besökssittyta, inte den separata Skönvikshallen eller en separat spaavdelning.",
     "checkedAt": "2027-01-02T14:07:00Z",
     "validTo": "2027-06-30"
+  },
+
+  {
+    "facilityId": "akersbadet",
+    "sectionId": "akersbadet",
+    "destination": [
+      "Åkersbadet",
+      "Strängnäs kommun",
+      "0486",
+      "Åkersbadet",
+      "Skolvägen 1",
+      "indoor",
+      false
+    ],
+    "website": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/akersbadet",
+    "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/akersbadet",
+    "title": "Åkersbadet - Strängnäs kommun",
+    "canonical": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/akersbadet",
+    "proof": "Åkersbadet i Åkers Styckebruk ligger vid Åkerskolan och är en mindre anläggning med en 16 meters bassäng, bastu och en cafeteria.",
+    "photo": "https://www.strangnas.se/images/18.63c2878d19c47c88a144a9e6/1771405528961/akersbadet_ny_balja2.jpg",
+    "alt": "Renoverade bassängen i Åkersbadet",
+    "bytes": 66569,
+    "digest": "8ee9bc203fa7f21006926dd5b486c6f9b6ab3d48a8c59f7d5db2f323754e43c5",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar",
+        "Simhallar - Strängnäs kommun",
+        "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar",
+        "I Strängnäs kommun finns det två simhallar. Ett på Larslunda i Strängnäs och ett i Åkers styckebruk."
+      ]
+    ],
+    "guidance": "Strängnäs kommuns aktuella bild av den renoverade bassängen i Åkersbadet visar bord och stolar vid fönstren och en lång bänk vid bassängdäcket. Uppgiften avser vanlig sittyta vid inomhusbadet, inte separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:11:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "ostra-simhall-jokkmokk",
+    "sectionId": "ostra-simhall-jokkmokk",
+    "destination": [
+      "Östra simhall",
+      "Jokkmokks kommun",
+      "2510",
+      "Östra simhall",
+      "Kyrkogatan 4",
+      "indoor",
+      false
+    ],
+    "website": "https://www.jokkmokk.se/kultur-och-fritid/allmaent-bad-oestra-simhall/",
+    "url": "https://www.jokkmokk.se/kultur-och-fritid/allmaent-bad-oestra-simhall/",
+    "title": "Allmänt bad Östra Simhall",
+    "canonical": "https://www.jokkmokk.se/kultur-och-fritid/allmaent-bad-oestra-simhall/",
+    "proof": "Östra simhall har öppet för allmänheten måndagar och torsdagar kl. 17.00-19.30.",
+    "photo": "https://www.jokkmokk.se/media/qkth41q4/oestra-simhall3.jpg?width=1920&format=webp&v=1dd5d5f6fe974f0",
+    "alt": "Simhallen Östra skolan Jokkmokk",
+    "bytes": 157166,
+    "digest": "78803415a7c52ef884addf2a7f35050fbbe4ff1df5c1d55548ccb07cc25a1ec1",
+    "mime": "image/webp",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/",
+        "Boka idrotts- och fritidsanläggningar",
+        "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/",
+        "Östra skolans simhall samt sporthall."
+      ]
+    ],
+    "guidance": "Jokkmokks kommuns aktuella namngivna bild av Östra skolans simhall visar fasta sittplatser i flera rader längs bassängens ena långsida. Uppgiften gäller vanlig sittyta vid det allmänna badet, inte separat spaavdelning eller sporthallen.",
+    "checkedAt": "2027-01-02T14:11:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "tillbergabadet",
+    "sectionId": "tillbergabadet",
+    "destination": [
+      "Tillbergabadet",
+      "Tillberga Grannskap",
+      "1980",
+      "Tillbergabadet",
+      "Norra Klintvägen 15",
+      "indoor",
+      false
+    ],
+    "website": "https://tillberga.se/verksamhet/tillbergabadet/",
+    "url": "https://tillberga.se/verksamhet/tillbergabadet/",
+    "title": "Tillbergabadet - Tillberga Grannskap",
+    "canonical": "https://tillberga.se/verksamhet/tillbergabadet/",
+    "proof": "Välkommen till Tillbergabadet och vår 16-metersbassäng med simning och bastubad under våra öppettider.",
+    "photo": "https://tillberga.se/wp-content/uploads/2026/10/tillbergabadet-1024x683.jpg",
+    "alt": "",
+    "bytes": 133482,
+    "digest": "7c84c852ccca5b382daeffecffb06a74635f10b1f5ce15202b7aa101fd530890",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/tillbergabadet.html",
+        "Tillbergabadet - Västerås",
+        "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/tillbergabadet.html",
+        "Tillbergabadet är ett familjebad som erbjuder bad och simning i en 16 meter lång bassäng."
+      ]
+    ],
+    "guidance": "Tillberga Grannskaps aktuella bild visar flera möblerade bord och stolar samt liggstolar vid bassängen. Uppgiften avser vanlig besökssittyta i simhallen, inte bokat kalasutrymme eller separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:11:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "varby-simhall",
+    "sectionId": "varby-simhall",
+    "destination": [
+      "Vårby simhall",
+      "Södertörns Simsällskap",
+      "0126",
+      "Vårby simhall",
+      "Vårby Allé 30 A",
+      "indoor",
+      false
+    ],
+    "website": "https://www.sodertornsim.se/sida/?ID=91165",
+    "url": "https://www.sodertornsim.se/sida/?ID=91165",
+    "title": "Hem — Södertörns Simsällskap",
+    "canonical": "https://www.sodertornsim.se/sida/?ID=91165",
+    "proof": "Simhallen har en 25-metersbassäng med fyra banor samt en mindre undervisningsbassäng.",
+    "photo": "https://cdn.sportadmin.se/845/289735fea3f6c2e1feb40efd847d2922bd52350bac34f0ea3eae6bcb950971ce_L.webp",
+    "alt": "",
+    "bytes": 152274,
+    "digest": "d4eff5dd90e5c0f75a15799b6d7564144d7bb0526ce8b85936a32444725cc352",
+    "mime": "image/webp",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.huddinge.se/fritid-natur-och-kultur/motion-och-idrott/simhallar-huddinge/",
+        "Simhallar | Huddinge kommun",
+        "https://www.huddinge.se/fritid-natur-och-kultur/motion-och-idrott/simhallar-huddinge",
+        "Vårby simhall Adress: Vårby Allé 30, Vårby"
+      ]
+    ],
+    "guidance": "Södertörns Simsällskaps aktuella namngivna Vårby Simhall-sida visar flera fasta svarta bänkar längs bassängdäcket. Uppgiften avser vanlig sittyta i simhallen, inte separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:11:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "vattenhuset-sickla",
+    "sectionId": "vattenhuset-sickla",
+    "destination": [
+      "Vattenhuset Sickla",
+      "Vattenhuset",
+      "0182",
+      "Vattenhuset Sickla",
+      "Smedjegatan 18",
+      "indoor",
+      true
+    ],
+    "website": "https://vattenhuset.com/vara-anlaggningar/sickla-curanten",
+    "url": "https://vattenhuset.com/vara-anlaggningar/sickla-curanten",
+    "title": "Simskola & babysim i Sickla | Vattenhuset",
+    "canonical": "https://vattenhuset.com/vara-anlaggningar/sickla-curanten",
+    "proof": "Här har vi glädjen att kunna erbjuda en fin och fräsch badanläggning anpassad för vår verksamhet.",
+    "photo": "https://vattenhuset.com/sites/default/files/images/anlaggningar/studiobergliden.se-1-dsc_4856.jpg?1714980978",
+    "alt": "",
+    "bytes": 6288587,
+    "digest": "d01a553e48c2bc1cbd3919cd182fc92eda5f687e39c146e81f081c9d8b62d773",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.sicklakopkvarter.se/butiker/vattenhuset/",
+        "Vattenhuset - simskola och bad - Sickla köpkvarter",
+        "https://www.sicklakopkvarter.se/butiker/vattenhuset/",
+        "Vattenhuset erbjuder simskoleverksamhet för de allra minsta och finns i nya och fräscha lokaler i Curanten."
+      ]
+    ],
+    "guidance": "Vattenhusets aktuella fotografi från Sickla-Curanten visar flera möblerade stolar, en bänk och fåtöljer vid undervisningsbassängen. Uppgiften gäller ordinarie sittplatser för bokade kurs- eller hyresgäster, inte allmänt bad eller separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:11:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "vattenhuset-tyreso",
+    "sectionId": "vattenhuset-tyreso",
+    "destination": [
+      "Vattenhuset Tyresö",
+      "Vattenhuset",
+      "0138",
+      "Vattenhuset Tyresö",
+      "Industrivägen 24",
+      "indoor",
+      true
+    ],
+    "website": "https://vattenhuset.com/vara-anlaggningar/tyreso",
+    "url": "https://vattenhuset.com/vara-anlaggningar/tyreso",
+    "title": "Simskola & babysim i Tyresö | Vattenhuset",
+    "canonical": "https://vattenhuset.com/vara-anlaggningar/tyreso",
+    "proof": "Här har vi en stor fin terapibassäng som är 12,5 x 6,5 meter och 0,80-1,50 djup.",
+    "photo": "https://vattenhuset.com/sites/default/files/images/anlaggningar/studiobergliden.se-4-dsc_2078.jpg?1679477934",
+    "alt": "",
+    "bytes": 434275,
+    "digest": "3c3f6974a4febe8e82be87a654eac5fc173c458e89003928d4a4295f44e5d4b0",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.tyreso.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/simhallar.html",
+        "Simhallar - Tyresö kommun",
+        "https://www.tyreso.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/simhallar.html",
+        "I Tyresö finns två simhallar, Tyresö Aquarena samt Vattenhuset."
+      ]
+    ],
+    "guidance": "Vattenhusets aktuella fotografi av Tyresö visar soffor, fåtöljer och bord vid terapibassängen. Uppgiften avser vanliga sittplatser för bokade besökare, inte separat spaavdelning eller grannens Tyresö Aquarena.",
+    "checkedAt": "2027-01-02T14:11:00Z",
+    "validTo": "2027-06-30"
   }
 
 ];
@@ -850,7 +1061,7 @@ export function verifyCurrentPhotoSeating160(url,owner,others){
  const base=$("base");
  // Göteborg's portal includes its own same-origin per-page routing base. The
  // exact root-relative DOM image must resolve to the pinned absolute image under it.
- const safeBase=base.length===0||(d.sectionId==="larkans-familjebad"&&base.length===1&&base.attr("href")==="https://www.sala.se/"&&String(n.attr("src")).startsWith("/resources/files/")&&absolute(n.attr("src"),base.attr("href"))===d.photo)||(["askims-simhall","hammarbadet","karra-simhall"].includes(d.sectionId)&&base.length===1&&String(base.attr("href")).startsWith(d.url+"/!ut/p/")&&/^https:\/\/goteborg\.se\/wps\/portal\/enheter\/[a-z-]+\/!ut\/p\/z[01]\/[A-Za-z0-9_-]+\/$/u.test(base.attr("href")??"")&&String(n.attr("src")).startsWith("/dx/")&&absolute(n.attr("src"),base.attr("href"))===d.photo);
+ const safeBase=base.length===0||(d.sectionId==="varby-simhall"&&base.length===1&&base.attr("href")==="/"&&n.attr("src")===d.photo)||(d.sectionId==="larkans-familjebad"&&base.length===1&&base.attr("href")==="https://www.sala.se/"&&String(n.attr("src")).startsWith("/resources/files/")&&absolute(n.attr("src"),base.attr("href"))===d.photo)||(["askims-simhall","hammarbadet","karra-simhall"].includes(d.sectionId)&&base.length===1&&String(base.attr("href")).startsWith(d.url+"/!ut/p/")&&/^https:\/\/goteborg\.se\/wps\/portal\/enheter\/[a-z-]+\/!ut\/p\/z[01]\/[A-Za-z0-9_-]+\/$/u.test(base.attr("href")??"")&&String(n.attr("src")).startsWith("/dx/")&&absolute(n.attr("src"),base.attr("href"))===d.photo);
  if(!safeBase||$("meta[http-equiv=refresh i]").length||n.length!==1||(n.attr("alt")??"")!==d.alt||invisible($,n))throw Error("Changed current seating photo binding");
  const text=article(owner,url,d.title,d.canonical,d.proof);
  return [text,...d.other.map(([u,t,c,p],i)=>article(others[i],u,t,c,p))].join(" ");
