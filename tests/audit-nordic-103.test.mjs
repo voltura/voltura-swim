@@ -978,6 +978,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(review.danishSnejbjerg140ValidTo&&{validTo:review.danishSnejbjerg140ValidTo}),
           ...(review.danishStoevring140ValidTo&&{validTo:review.danishStoevring140ValidTo}),
           ...(review.danishStrib140ValidTo&&{validTo:review.danishStrib140ValidTo}),
+          ...(review.danishSydthy141ValidTo&&{validTo:review.danishSydthy141ValidTo}),
           ...(review.danishTerndrup140ValidTo&&{validTo:review.danishTerndrup140ValidTo}),
           ...(review.erritsoePool135===true&&{validTo:review.validTo}),
           ...(review.faxePool135===true&&{validTo:review.validTo}),
