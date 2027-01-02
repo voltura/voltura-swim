@@ -131,7 +131,45 @@ export async function readSiljansnasRelax(url,fetchOfficial,fetchImpl=fetch){
  if(bytes.byteLength!==27922||digest!==siljansnasRelaxDigest)throw Error("Siljansnas photograph changed");
  return {digest,text};
 }
-const photoReviews=[helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview];
+export const vitaSandarRelaxArticle="https://vitasandarscamping.se/aktiviteter/poolomrade/";
+export const vitaSandarRelaxIndependent="https://www.vastsverige.com/mellerud/produkter/swecamp-vita-sandar/";
+export const vitaSandarRelaxPhoto="https://vitasandarscamping.se/wp-content/uploads/2020/03/MG_1057-1024x622.jpg";
+export const vitaSandarRelaxDigest="6f60171460d72b04576a2d303780388f7db175b1080645031155b1419c411d7a";
+// Operator's exact current pool page explicitly invites poolside sun rest.
+// Its visible linked image shows rows of actual reclining sun loungers
+// and parasols along the pool boundary; not adjacent beach or restaurant.
+// Regional exact facility independently confirms the pool area.
+export const vitaSandarRelaxReview={
+ market:"se",facilityId:"vita-sandars-poolbad",sectionId:"vita-sandars-poolbad",
+ key:"relaxArea",available:true,
+ destination:["Vita Sandars poolbad","Vita Sandars Camping AB","1461","Vita Sandars poolbad","Vita Sannar Campingen 1","outdoor",false],
+ website:vitaSandarRelaxArticle,url:vitaSandarRelaxArticle,checkedAt:"2027-01-02T03:02:26.498Z",validTo:"2027-05-31",
+ digest:vitaSandarRelaxDigest,proof:"bada, leka eller koppla av i solen.",
+ guidance:"Vita Sandars Campings aktuella poolsida beskriver avkoppling i solen och visar särskilda solstolar med parasoller vid bassängen. Västsveriges besöksinformation bekräftar samma poolområde. Uppgiften avser utemiljön vid poolbadet, inte sandstranden eller restaurangens uteservering. Kontrollera årets säsong, villkor och tillgång; ledig solstol eller öppettider garanteras inte."
+};
+export function verifyVitaSandarRelaxPages(operator,independent){
+ const $=load(operator),photo=$("img[src]").filter((_,n)=>$(n).attr("src")===vitaSandarRelaxPhoto);
+ const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike";
+ if($("base,head meta[http-equiv=refresh i]").length||photo.length!==1||
+    photo.attr("alt")!=="Camping med pool - vita sandars"||photo.closest(hidden).length||
+    photo.parents().addBack().toArray().some(n=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)/iu.test($(n).attr("style")??"")))throw Error("Vita Sandar pool photo attribution changed");
+ const a=nordicPageFingerprint(operator,vitaSandarRelaxArticle),d=nordicPageFingerprint(independent,vitaSandarRelaxIndependent);
+ if(a.canonical!==vitaSandarRelaxArticle||!a.text.includes("På Vita Sandars Camping finns ett poolområde")||!a.text.includes(vitaSandarRelaxReview.proof)||
+    d.canonical!==vitaSandarRelaxIndependent||!d.text.includes("besöka campingens poolområde?")||!d.text.includes("Vita Sannar 46493 Mellerud"))throw Error("Vita Sandar pool identity changed");
+ return a.text;
+}
+export async function readVitaSandarRelax(url,fetchOfficial,fetchImpl=fetch){
+ if(url!==vitaSandarRelaxArticle)throw Error("Wrong Vita Sandar photo publisher");
+ const [operator,independent]=await Promise.all([fetchOfficial(url),fetchOfficial(vitaSandarRelaxIndependent)]);
+ const text=verifyVitaSandarRelaxPages(operator,independent);
+ const r=await fetchSourceResponse(vitaSandarRelaxPhoto,{redirect:"error",headers:{accept:"image/jpeg"},signal:AbortSignal.timeout(12000)},fetchImpl);
+ if(r.status!==200||r.redirected||r.url!==vitaSandarRelaxPhoto||r.headers.has("refresh")||!/^image\/jpeg(?:;|$)/iu.test(r.headers.get("content-type")??"")||
+    (r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==159369)){await r.body?.cancel();throw Error("Vita Sandar photograph unavailable or changed");}
+ const bytes=await readSourceResponse(r,"bytes"),digest=createHash("sha256").update(bytes).digest("hex");
+ if(bytes.byteLength!==159369||digest!==vitaSandarRelaxDigest)throw Error("Vita Sandar photograph changed");
+ return {digest,text};
+}
+const photoReviews=[helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview];
 const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
  const review=photoReviews.find(r=>r.url===url);
  if(!review||article?.digest!==review.digest||typeof article.text!=="string")throw Error("Unverified Swedish photo review");
@@ -139,5 +177,5 @@ const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
 },"swedishAmenities");
 export const swedishPhotoAmenityPages=amenities.pages;
 export function refreshSwedishPhotoAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
- return amenities.refreshSweden(facilities,previousSections,url=>url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
+ return amenities.refreshSweden(facilities,previousSections,url=>url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
 }
