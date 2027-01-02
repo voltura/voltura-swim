@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
+import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
+import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
+const now="2027-01-02T12:30:00Z";
+const cases=[["ingmarso-bastubad","gym",false],["ingmarso-bastubad","hotTub",false],["ingmarso-bastubad","cafe",false],["nattaro-stugby-bastu","gym",false],["nattaro-stugby-bastu","hotTub",false],["nattaro-stugby-bastu","divingTower",false],["nattaro-stugby-bastu","cafe",false]];
+for(const [id,key,expected] of cases)test(id+" "+key+" exact separately bookable sauna scope",async()=>{
+ const r=swedishAmenityReviews.find(row=>row.sectionId===id&&row.key===key),[name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
+ assert.equal(r.available,expected);
+ const s={id,name:sName,address,environment,reservationOnly,website:r.website,amenities:{accessible:{available:true}},hours:[],pools:[{name:"Ordinarie bassäng"}],visit:{notes:[],links:[]},sources:{}},f={id,name,operator,municipalityCode,sections:[s]},before=structuredClone(f);
+ const a=reviewedFilterArticles([r],swedishAmenityArticle,"swedishAmenities"),safe=async(_,fn)=>fn();
+ await a.refreshSweden([f],new Map(),assert.fail,safe,now,"2027-01-02");
+ assert.equal(s.amenities[key].available,expected);assert.equal(s.amenities[key].validTo,"2027-05-31");
+ delete s.amenities[key];assert.deepEqual(f,before);
+ await a.refreshSweden([f],new Map(),assert.fail,safe,"2027-06-01T04:30:00Z","2027-06-01");assert.deepEqual(f,before);
+ const independent={available:!expected,source:{url:"https://example.test/independent",checkedAt:now}};
+ s.amenities[key]=independent;await a.refreshSweden([f],new Map(),assert.fail,safe,now,"2027-01-02");assert.deepEqual(s.amenities[key],independent);
+ const wrong=structuredClone(before);wrong.sections[0].address="Annan anläggning";
+ await a.refreshSweden([wrong],new Map(),assert.fail,safe,now,"2027-01-02");assert.ok(!(key in wrong.sections[0].amenities));
+});
