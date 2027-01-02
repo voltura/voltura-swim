@@ -473,6 +473,24 @@ export const nordicScopedPhysical118Reviews=[
     amenities:{gym:"two saunas and lounge area",hotTub:"swimming in the pool"},
     amenityGuidance:{gym:"Hotell Adlons avgränsade bastu- och poolavdelning har två bastur, en inomhuspool och lounge, inte ett särskilt gym inom denna avdelning. Detta gäller inte hotellets övriga lokaler eller aktiviteter.",hotTub:"Bastu- och poolavdelningen på Hotell Adlon har två bastur, en ordinarie inomhuspool och lounge, ingen separat uppvärmd badtunna. Dagsbesök ska bokas; uppgiften är inte en garanti om tillgång eller öppettider."},
   },
+  // 130 Adlon: preserve the original 128 independent current complete
+  // room inventory and receipt. Operator's own exact public photograph
+  // ("Adlons pool", filename b_89I1529.jpg on Swedish owner page above)
+  // was actually decoded and visually inspected at 2027-01-02T00:31:17.772Z
+  // (640 x 400): one rectangular pool, low ceiling, principal walls
+  // and ordinary entry steps/handrails; no fixed diving structure.
+  // This is the named wet department only, not a safety assertion.
+  {
+    sectionId:"ax-hotell-adlon",
+    destination:["Hotell Adlon – bastu och pool","Ålandhotels","478","Hotell Adlon – bastu och pool","Hamngatan 11, 22100 Mariehamn","indoor",true],
+    website:"https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
+    url:"https://www.alandhotels.fi/en/hotel-adlon/sauna-pool",
+    checkedAt:"2027-01-01T23:28:24.046Z",digest:"72cfceffca69be4f6d28a104cb41739479d1b274bbc9720b6e85e825d589c041",
+    poolNames:["Inomhuspool"],scopedPhysical118:true,validTo,until,
+    prior:{divingTower:undefined},absent:["divingTower"],
+    amenities:{divingTower:"swimming in the pool"},
+    amenityGuidance:{divingTower:"Den avgränsade bastu- och poolavdelningen på Hotell Adlon har en inomhuspool. Operatörens bild av den aktuella bassänghallen och oberoende fullständig lokalinventering visar ingen fast hopplattform eller särskilt hopptorn i denna bassänghall. Detta är inte ett besked om bad- eller dyksäkerhet, andra anläggningar eller tillgång vid ett visst besök."},
+  },
   // 128 Savoy: operator dedicated pool/sauna/Gillestugan, independently
   // Viking Line current exact whole named wet department:
   // https://www.vikingline.se/destinationer/aland/hotell/hotell-savoy/
