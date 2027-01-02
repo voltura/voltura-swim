@@ -166,6 +166,21 @@ const rows=[
 
 
 
+  // Current exact own standalone cabin, complete ordinary product:
+  // native https://www.oppkokbadstue.no/badstuer/drammen Jan2
+  // 04:43:41.289Z digest d13390a3b3362bff249deb93640f6c6e16d93c272005616239faa92cc7672ec8
+  // named six-person sauna, small change room, river ladder, cold water,
+  // parking. Independent actual Drammen Padel host page linked directly
+  // from its homepage, same Tangen external structure and separate sports
+  // hall/warmer shower; independent Oct2 2026 local article native
+  // 04:44:13.981Z c1db055331848c8ae94d0cfe5e091d017e49324f59d2b779e53c63d7cf70b9cb.
+  {sectionId:"no-oppkok-drammen",website:"https://www.oppkokbadstue.no/badstuer/drammen",
+    destination:["OPPKOK Drammen","OPPKOK","3301","OPPKOK Drammen",null,"indoor",true],
+    url:"https://drammenpadel.no/Badstue/",checkedAt:"2027-01-02T04:46:02.715Z",digest:"9d612b0ed9a8758321896c0651d396f766f336118aa8fe09d502c86364d878b9",
+    location:[59.7305044,10.2347305],proof:"OPPKOK Badstue er plassert på parkeringsplassen ved avd. Tangen – med trapp helt ned til vannet.",
+    place:"OPPKOK ved Tangenkaia i Drammen",booking:"separat booket badstue med fellesøkter og privat leie",gymBooking:"frittstående badstue med eget skifteareal",scope:"Drammen Padels separat tilbudte idretts- og garderobefasiliteter",
+    water:"Avkjøling skjer ved elva; eget varmt boblekar inngår ikke i dokumentert badstuetilbud."},
+
 ];
 export const norwegianStandaloneSaunaReviews=rows.map(({proof,place,water,onlyHotTub=false,scope="hotellets øvrige tilbud",booking="frittstående, separat booket badstue",gymBooking="separat booket badstue med enkel garderobe",...row})=>({
   ...row,until,norwegianStandaloneSaunaValidTo:validTo,absent:onlyHotTub?["hotTub"]:["hotTub","gym"],amenities:{hotTub:proof,...(!onlyHotTub?{gym:proof}:{})},
@@ -178,7 +193,7 @@ export function recordNorwegianStandaloneSaunaAbsence(section,review,source){
   const pin=norwegianStandaloneSaunaReviews.find(r=>r.sectionId===section.id);
   if(!pin||!isDeepStrictEqual(pin,review)||section.website!==pin.website||section.name!==pin.destination[3]||
       (section.address??null)!==pin.destination[4]||section.environment!=="indoor"||section.reservationOnly!==true||
-      section.poolCount!=null||!Array.isArray(section.pools)||section.pools.length!==0||
+      (pin.location&&!isDeepStrictEqual(section.location,pin.location))||section.poolCount!=null||!Array.isArray(section.pools)||section.pools.length!==0||
       section.amenities.sauna?.available!==true||section.amenities.sauna.source?.url!==pin.website||
       source.url!==pin.url||!(Date.parse(source.checkedAt)>=Date.parse(pin.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(until)))return false;
   let changed=false;
