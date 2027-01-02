@@ -188,6 +188,16 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         assert.equal(recordNordicVisitorFacts(section,review,source),false);
         continue;
       }
+      if(review.haraldslundAccess136===true){
+        const source={url:review.url,checkedAt:review.checkedAt},before=structuredClone(section);
+        assert.equal(section.id,"dk-haraldslund-vand-og-kulturhus");
+        assert.ok(isNordicReviewDestination(seed.market,draft,section,entry,review,observed));
+        assert.equal(recordNordicVisitorFacts(section,review,source),true);
+        before.visit.notes.push(review.note);before.visit.links.push(...review.visitLinks);
+        assert.deepEqual(section,before);
+        assert.equal(recordNordicVisitorFacts(section,review,source),false);
+        continue;
+      }
       if(review.sydthyYoga136===true){
         const source={url:review.url,checkedAt:review.checkedAt};
         assert.equal(section.id,"dk-sydthy");
