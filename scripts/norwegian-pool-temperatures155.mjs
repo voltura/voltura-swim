@@ -50,7 +50,8 @@ export const poolTemperature155=[
  witnesses:[
  {url:kongs,checkedAt:"2027-01-02T11:39:27.550Z",digest:"7537d2a9d6f4b35c5c40d8da14dafbbcf11b673702e5128b38658bee2bedcc46",proof:"Current municipal 25 x 12.5m pool at Glabak 14."},
  {url:med+"2026/Oktober/20261010BergkamerateneBergmannsvOmI.pdf",checkedAt:"2027-01-02T11:41:11.855Z",digest:"ec8dc118082878c89bc6bc2ce5b9dea92398c52694efcba90977f87bdb5c8235",proof:"Exact October 2026 NSF-approved Bergmannsvøm invitation, Glabak 14, 25m six lanes, water approximately 27°C."},
- {url:med+"2026/Januar/20260117BergkamerateneBergkameratenerekruttstevneI.pdf",checkedAt:"2027-01-02T11:41:12.076Z",digest:"a46cdce9834fcd35ead8e661612ce0b086ce12248c5685bde45043c31449c3bd",proof:"Same Kongsberg exact pool January 2026 event, approximately 28°C."}
+ {url:med+"2026/Januar/20260117BergkamerateneBergkameratenerekruttstevneI.pdf",checkedAt:"2027-01-02T11:41:12.076Z",digest:"a46cdce9834fcd35ead8e661612ce0b086ce12248c5685bde45043c31449c3bd",proof:"Same Kongsberg exact pool January 2026 event, approximately 28°C."},
+ {url:med+"2027/Januar/20270116BergkamerateneBKRekruttstevneI.pdf",checkedAt:"2027-01-02T11:43:53.933Z",digest:"13af049b82307885275d9f2ba64dcd324ec559eb27fcf977f01a3b3c3d9b9b6f",proof:"Exact forthcoming January 2027 organizer event confirms same 25m six-lane Kongsberg pool and approximately 28°C."}
  ],
  temps:[["temperatureRangeApproximate",[27,28],med+"2026/Oktober/20261010BergkamerateneBergmannsvOmI.pdf"]],note:"BK-Svømming beskriver 25-metersbassenget med ca. 27 °C ved oktoberstevnet 2026 og ca. 28 °C ved januarstevnet 2026. Dette er publiserte stevneverdier, ikke garanti for temperatur ved dagens folkebad."}
 ];
