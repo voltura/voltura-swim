@@ -7,6 +7,111 @@ import {fetchSourceResponse,readSourceResponse} from "./source-response.mjs";
 // digests are retained. The photographs establish ordinary seating, not separate spa lounges.
 export const currentPhotoSeatingDossiers160=[
   {
+    "facilityId": "medley-fjaras-simhall",
+    "sectionId": "medley-fjaras-simhall",
+    "destination": [
+      "Fjärås Simhall",
+      "Medley",
+      "1384",
+      "Fjärås Simhall",
+      "Klövervägen 1",
+      "indoor",
+      false
+    ],
+    "website": "https://www.medley.se/fjaras-simhall/",
+    "url": "https://www.medley.se/fjaras-simhall/bad/",
+    "title": "Badupplevelser & vattenattraktioner i Fjärås – Medley",
+    "canonical": "https://www.medley.se/fjaras-simhall/bad/",
+    "proof": "Välkommen att bada och simma hos oss i Fjärås Simhall & Gym.",
+    "photo": "https://cdn.medley.se/uploads/470fc9ae-1e24-43a3-97c2-bc19f5b60ff4__81a73f975d6671f76f8289edeef71503baded9a3.jpeg",
+    "alt": "Bild på en stor bassäng, tagen från långsidan så man ser avskiljarna i vatten",
+    "bytes": 115544,
+    "digest": "38b17fd0080c95411a0cf7d9a996d1785f998020af5ddb795bc89e6c13e75964",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://kungsbacka.se/uppleva-och-gora/motion-och-friluftsliv/simhallar-och-badhus",
+        "Simhallar och badhus | Kungsbacka kommun",
+        "https://kungsbacka.se/uppleva-och-gora/motion-och-friluftsliv/simhallar-och-badhus",
+        "Både Kungsbacka badhus och Fjärås simhall drivs av den privata entreprenören Medley AB."
+      ]
+    ],
+    "guidance": "Medleys aktuella bild visar bord och stolar bakom motionsbassängen. Uppgiften avser vanlig möblerad sittyta vid inomhusbadet, inte en separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:31:45Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "medley-lidingo-simhall",
+    "sectionId": "medley-lidingo-simhall",
+    "destination": [
+      "Lidingö Simhall",
+      "Medley",
+      "0186",
+      "Lidingö Simhall",
+      "Brostugevägen 4",
+      "indoor",
+      false
+    ],
+    "website": "https://www.medley.se/lidingo-simhall/",
+    "url": "https://k-m.se/2025/09/01/lidingo-simhall/",
+    "title": "Lidingö simhall har invigts! - Kåver & Mellin",
+    "canonical": "https://k-m.se/2025/09/01/lidingo-simhall/",
+    "proof": "I lördags den 30 augusti invigdes Lidingö simhall.",
+    "photo": "https://k-m.se/wp-content/uploads/2025/09/1756104659789-1009x1024.jpg",
+    "alt": "",
+    "bytes": 211578,
+    "digest": "353415e83eec390cf8e26023ad2e1af8c80b16141e5bb392f14be092d38077b9",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.medley.se/lidingo-simhall/bad/",
+        "Badupplevelser & vattenattraktioner på Lidingö – Medley",
+        "https://www.medley.se/lidingo-simhall/bad/",
+        "när du behöver en paus från vattenlek finns det café för att stilla hungern och bastu för att koppla av och njuta av värme."
+      ]
+    ],
+    "guidance": "Huvudkonstruktörens färdigställda anläggningsbild från invigningen visar bord och stolar vid kafé och reception; Medley bekräftar aktuellt kafé för paus från badet. Uppgiften avser kaféets sittyta, inte bassängkanten eller en separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:31:45Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "medley-tyreso-aquarena",
+    "sectionId": "medley-tyreso-aquarena",
+    "destination": [
+      "Tyresö Aquarena",
+      "Medley",
+      "0138",
+      "Tyresö Aquarena",
+      "Simgatan 2",
+      "indoor",
+      false
+    ],
+    "website": "https://www.medley.se/tyreso-aquarena/",
+    "url": "https://www.hemso.se/projekt/tyreso-aquarena/",
+    "title": "Tyresö Aquarena - Hemsö",
+    "canonical": "https://www.hemso.se/projekt/tyreso-aquarena/",
+    "proof": "Badhuset i Tyresö är utvecklat och ägs av Hemsös samarbetspartner Tagebad.",
+    "photo": "https://www.hemso.se/content/uploads/2023/07/Tyreso-Aquarena-1.webp",
+    "alt": "",
+    "bytes": 178796,
+    "digest": "641e9dd75f0d563d5384cfd3db00fc60ea9d4ee4438bb7652127c5271c597142",
+    "mime": "image/webp",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.medley.se/tyreso-aquarena/bad/",
+        "Badupplevelser & vattenattraktioner i Tyresö – Medley",
+        "https://www.medley.se/tyreso-aquarena/bad/",
+        "Välkommen att bada och simma hos oss i Tyresö Aquarena."
+      ]
+    ],
+    "guidance": "Fastighetsaktörens anläggningsfoto visar flera bord och stolar utmed fönstren vid inomhusbadet; nuvarande operatör bekräftar samma namngivna familjebad. Uppgiften avser vanlig möblerad sittyta, inte en separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:31:45Z",
+    "validTo": "2027-06-30"
+  },
+  {
     "facilityId": "actic-uppsala-centralbadet",
     "sectionId": "actic-uppsala-centralbadet",
     "destination": [
@@ -1325,7 +1430,10 @@ export async function readCurrentPhotoSeating160(url,fetchOfficial,fetchImpl=fet
  const [own,...others]=await Promise.all([fetchOfficial(url),...d.other.map(([u])=>fetchOfficial(u))]);
  const text=verifyCurrentPhotoSeating160(url,own,others);
  const r=await fetchSourceResponse(d.photo,{redirect:"error",headers:{accept:d.mime},signal:AbortSignal.timeout(12000)},fetchImpl);
- if(r.status!==200||r.redirected||r.url!==d.photo||r.headers.has("refresh")||(r.headers.get("content-type")??"").split(";")[0]!==d.mime||(r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==d.bytes)){
+ // This exact Hemsö photograph is gzip transport-encoded by its CDN. HTTP
+ // Content-Length is encoded size; the decoded WebP remains length/hash pinned.
+ const exactTransportEncoding=d.sectionId==="medley-tyreso-aquarena"&&r.headers.get("content-encoding")==="gzip";
+ if(r.status!==200||r.redirected||r.url!==d.photo||r.headers.has("refresh")||(r.headers.get("content-type")??"").split(";")[0]!==d.mime||(!exactTransportEncoding&&r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==d.bytes)){
   await r.body?.cancel();throw Error("Current seating photograph unavailable or changed");
  }
  return {digest:verifiedCurrentPhotoBytes160(url,await readSourceResponse(r,"bytes")),text};

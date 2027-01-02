@@ -64,3 +64,13 @@ test("Vårby uses exact absolute photo despite the root base; private Vattenhuse
   assert.doesNotMatch(r.guidance,/fri tillgång/);
  }
 });
+test("Tyresö gzip transport length never replaces the exact decoded byte digest",async()=>{
+ const d=dossiers.find(r=>r.sectionId==="medley-tyreso-aquarena");
+ const reply=encoding=>{
+  const r=new Response(new Uint8Array([82,73,70,70,0,0,0,0,87,69,66,80]),{status:200,headers:{"content-type":"image/webp","content-length":"123","content-encoding":encoding}});
+  Object.defineProperty(r,"url",{value:d.photo});return r;
+ };
+ const get=url=>url===d.url?own(d):others(d)[0];
+ await assert.rejects(read(d.url,get,async()=>reply("gzip")),/Changed current seating photo bytes/);
+ await assert.rejects(read(d.url,get,async()=>reply("br")),/unavailable or changed/);
+});
