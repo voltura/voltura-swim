@@ -64,7 +64,13 @@ export function naeroysundVenue(market,facility,section) {
   if((!oldIdentity&&!updatedRorvik)||(id==="r"&&oldIdentity&&section.sources.location!==undefined)) return undefined;
   if(id==="k"&&(!basePool(id,section.pools[0])||!(section.pools.length===1||
       section.pools.length===2&&same(section.pools[1],factsPool.k)))) return undefined;
-  if(id==="r"&&section.pools.length&&!same(section.pools,factsPool.r)) return undefined;
+  // The actual public catalogue can contain the post-reopening municipal
+  // BookUp temperature receipts. Permit only these exact enrichments to
+  // the existing pair, without adopting pool identity or geometry changes.
+  const reviewedRorvikPools=factsPool.r.map((pool,i)=>({...pool,
+    temperature:i===0?[26,26]:[33,33],
+    temperatureSource:{url:"https://www.bookup.no/utleie/Index/"+(i===0?2567:2568),checkedAt:"2027-01-02T11:28:12.000Z"}}));
+  if(id==="r"&&section.pools.length&&!same(section.pools,factsPool.r)&&!same(section.pools,reviewedRorvikPools)) return undefined;
   return id;
 }
 
