@@ -1,3 +1,4 @@
+import {readBaerumDiving134} from "./norwegian-baerum-diving134.mjs";
 import {readRandabergPool133} from "./norwegian-randaberg-pool133.mjs";
 import {readKlosterbakkenTower133} from "./danish-klosterbakken-tower133.mjs";
 import {readBrolokkeGym132} from "./danish-brolokke-gym132.mjs";
@@ -222,6 +223,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.danishScopedPhysical129ValidTo!==undefined&&danishScopedPhysical129Readers.has(rule.sectionId))page.readDocument=danishScopedPhysical129Readers.get(rule.sectionId);
     if(rule.norwegianNewVenue129ValidTo!==undefined&&norwegianNewVenue129Readers.has(rule.sectionId))page.readDocument=norwegianNewVenue129Readers.get(rule.sectionId);
     if(rule.norwegianNewVenue130ValidTo!==undefined&&norwegianNewVenue130Readers.has(rule.sectionId))page.readDocument=norwegianNewVenue130Readers.get(rule.sectionId);
+    if(rule.baerumDiving134===true)page.readDocument=readBaerumDiving134;
     if(rule.randabergPool133===true)page.readDocument=readRandabergPool133;
     if(rule.klosterbakkenTower133===true)page.readDocument=readKlosterbakkenTower133;
     if(rule.brolokkeGym132===true)page.readDocument=readBrolokkeGym132;

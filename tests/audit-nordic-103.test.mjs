@@ -603,6 +603,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.validTo,"2027-06-30");
           assert.equal(review.until,"2027-06-30T22:00:00Z");
         }
+        if(review.baerumDiving134===true){
+          assert.equal(name,"no-baerum-idrettspark-svommehall.divingTower");
+          assert.ok(review.absent.includes(key));
+          assert.equal(review.validTo,"2027-06-30");
+          assert.equal(review.until,"2027-06-30T22:00:00Z");
+        }
         if(review.randabergPool133===true){
           assert.equal(name,"no-randaberghallen.hotTub");
           assert.ok(review.absent.includes(key));
@@ -905,6 +911,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(review.danishScopedPhysical127ValidTo&&{validTo:review.danishScopedPhysical127ValidTo}),
           ...(review.danishScopedPhysical128ValidTo&&{validTo:review.danishScopedPhysical128ValidTo}),
           ...(review.danishScopedPhysical129ValidTo&&{validTo:review.danishScopedPhysical129ValidTo}),
+          ...(review.baerumDiving134===true&&{validTo:review.validTo}),
           ...(review.randabergPool133===true&&{validTo:review.validTo}),
           ...(review.klosterbakkenTower133===true&&{validTo:review.validTo}),
           ...(review.brolokkeGym132===true&&{validTo:review.validTo}),
