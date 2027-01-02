@@ -1106,6 +1106,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-saunaravintola-kaihu-mikkeli","Saunaravintola Kaihu","https://mikkelipuisto.fi/saunaravintola-kaihu/","Pursialankatu 5, 50100 Mikkeli","mixed",false,"https://saunailta.blogspot.com/2025/07/saunaravintola-kaihu-mikkeli.html","b3630a6f3077d1ddc1feb2c47ee678af84fbfc7f2f54653d445b17525ffeb60b","2027-06-30",["hotTub"],[["Vilvoitteluallas (ulkoallas)","leisure",1]]],
       ["fi-villa-vihta-ikaalinen","Villa Vihta","https://www.saunafestivaalit.fi/villa-vihta/yleiset-vuorot",null,"indoor",false,"https://aktiivinen.fi/blog/kohti-avantokautta/","13b28a4c7656ccfda7621e88b06cbcb06e2e4f08272bde50be53c4cd85753d51","2027-04-30",["divingTower"],[]],
       ["fi-villa-vihta-ikaalinen","Villa Vihta","https://www.saunafestivaalit.fi/villa-vihta/yleiset-vuorot",null,"indoor",false,"https://www.saunafestivaalit.fi/villa-vihta/villa-vihta-varustelu","5098c371056d424353bc84c040394f6b2fc0b774354bebd13c5cd1f022424aff","2027-06-30",["gym"],[]],
       ["fi-caf-laiturin-sauna-kotka","Café Laiturin sauna","https://marinacafelaituri.fi/kylmavesiuinti/",null,"indoor",false,"https://kotkanjulkisetkiinteistot.fi/kiinteistot/meriniemen-sauna/","29201d75d6209359b3a80eb5bebd52cb924fcef8b34f5e8ac2fa6e523b36021d","2027-05-01",["gym","hotTub"],[]],
@@ -1233,6 +1234,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped123Amenity&&(!scoped123Amenity||
+        section.id==="fi-saunaravintola-kaihu-mikkeli"&&key==="hotTub"&&(section.poolCount!==undefined||!isDeepStrictEqual(section.pools[0]?.temperature,[28,28])||section.pools[0]?.temperatureSource?.url!=="https://www.raflaamo.fi/fi/ravintola/mikkeli/saunaravintola-kaihu"||section.pools[0]?.temperatureSource?.checkedAt!=="2027-01-02T00:48:28.453Z")||
         section.id==="fi-villa-vihta-ikaalinen"&&(!isDeepStrictEqual(section.location,[61.77929,23.04471])||section.sources?.facts?.url!=="https://www.saunafestivaalit.fi/villa-vihta/yleiset-vuorot")||
         section.id==="fi-caf-laiturin-sauna-kotka"&&(!isDeepStrictEqual(section.location,[60.45859,26.95117])||section.sources?.facts?.url!=="https://marinacafelaituri.fi/kylmavesiuinti/")||
         section.id==="fi-stansvikin-kartanon-rantasauna-helsinki"&&(!isDeepStrictEqual(section.location,[60.16284,25.028986])||section.sources?.facts?.url!=="https://api.hel.fi/servicemap/v2/unit/79508/")||
