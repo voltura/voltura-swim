@@ -1,3 +1,4 @@
+import {applyGammelbro155} from "./danish-gammelbro155.mjs";
 import {applyValhal155} from "./danish-valhal155.mjs";
 import {applyIsPhysical155} from "./iceland-pool-physical155.mjs";
 import {applyDkAccess154} from "./danish-access154.mjs";
@@ -274,6 +275,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyIsPhysical154(market,facility,section,entry,checkedAt))changed=true;
   if(applyIsPhysical155(market,facility,section,entry,checkedAt))changed=true;
   if(applyValhal155(market,facility,section,entry,checkedAt))changed=true;
+  if(applyGammelbro155(market,facility,section,entry,checkedAt))changed=true;
   if(applyIsPhysical153(market,facility,section,entry,checkedAt))changed=true;
   if(applySpaPhysical152(market,facility,section,entry,checkedAt))changed=true;
   if(applyWesternPools152(market,facility,section,entry,checkedAt))changed=true;
