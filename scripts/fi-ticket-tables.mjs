@@ -7062,3 +7062,30 @@ finnishTicketTables.push({...roiske156Prior,retiredAt:undefined,checkedAt:roiske
       prices:["Alkaen 275 € / ryhmä, 1,5 h"],terms:["Sisältää oman puusaunan sekä yhteiset saunat ja avannon, pyyhkeet, tossut ja juomatarjoilun.",
         "Varaa viimeistään edellisenä päivänä, saavu 20 minuuttia ennen vuoroa. Alaikäiset vain aikuisen seurassa.",
         "Varauspalvelu: https://www.visitrovaniemi.fi/activity-product/private-wooden-saunahut-with-ice-swimming-possibility/"]}]});
+
+// Current standing separate private booking product, not the public
+// Tuesday event. Operator FI 2027-01-02T12:13:29.452Z byte SHA256
+// 23bbdb2e6bd4dc1370c3c1f9422e6ff83a89b8b5b91feee24679d657b64fa2ed;
+// EN 12:13:29.515Z SHA256 84e0a595306c8f333a7bf767d8d173d855c4c01f76750bec440bddbff4b4ed9c;
+// https://www.rauhalahti.fi/en/jatkankamppa/jatkankamppa-private-events/
+// National Visit Finland exact group product also confirms the tariff:
+// https://www.visitfinland.com/en/product/c5fe7f31-b8a1-4eca-b1be-8756c0cb6935/smoke-sauna-evening-for-groups-in-jatkankamppa-rauhalahti/
+// Native 12:13:29.872Z SHA256 1a4f9c300a9da907d59f13c10fabeae7e9201fdab43aa0d3ca3fc19c47aeb683.
+// Preserve the public January 19 event's exact independent tariff, clock
+// and scope; a private booking is only on request, never a public opening.
+finnishTicketTables.push({
+  section:"fi-jatkankampan-savusauna",owner:"Jätkänkämpän savusauna",operator:"",code:"297",name:"Jätkänkämpän savusauna",
+  website:"https://www.hellokuopio.fi/tapahtuma/perinne-ja-savusaunailta/2026-02-03/",address:"Katiskaniementie 8, 70700 Kuopio",environment:"indoor",
+  url:"https://www.rauhalahti.fi/jatkankamppa/yksityistilaisuudet/",checkedAt:"2027-01-02T12:13:29.452Z",
+  digest:"e65b5b96f7881280152d9cb9bcf9046cc25c171576a4bfdbae376e693266091e",
+  evidence:["Savusauna veloitetaan aina erikseen.","Peruspaketti: 20 hlö / 2 h → 490 € (lisähenkilöt 12 €/hlö)",
+    "Isommat ryhmät: sopimuksen mukaan. Hintaan sisältyy pyyhe."],
+  supplementalAdmission:{url:"https://www.hellokuopio.fi/tapahtuma/jatkankampan-perinne-ja-savusaunaillat-eli-tukkilaisperinneillat/",offers:[{
+    title:"Savusaunailta 19.1.2027 klo 16–21",
+    prices:["Savusauna 19.1.2027 17 €","Lapset 4–12 v 8,50 €","Eläkeläiset ja opiskelijat 12 €","Majoittuville 10 € / 5 € (lapset 4–12 v)"],
+    terms:["Pyyhkeen vuokraus 3 €, tossut 3 €.","Elämysiltapaketti (savusauna + buffetpäivällinen + ohjelma) 47 €/hlö.","Varaa päivällinen etukäteen."]}]},
+  offers:[{title:"Savusaunan yksityisvaraus",scope:"Erikseen varattava ryhmä, ei yleisövuoron sisäänpääsymaksu",
+    prices:["490 € / 2 h, enintään 20 henkilöä","Lisähenkilö 12 €"],
+    terms:["Pyyhe sisältyy hintaan. Isommat ryhmät sekä sunnuntait ja pyhät sopimuksen mukaan.","Savusauna voidaan varata erikseen Jätkänkämpän ravintolasta; tiedustele vapaita vuoroja etukäteen.",
+      "Yksityisryhmien tuotetiedot: https://www.visitfinland.com/en/product/c5fe7f31-b8a1-4eca-b1be-8756c0cb6935/smoke-sauna-evening-for-groups-in-jatkankamppa-rauhalahti/"]}],
+});
