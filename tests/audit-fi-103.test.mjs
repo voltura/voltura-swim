@@ -648,6 +648,28 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.deepEqual(modes[0].entries[2].amenities,{gym:false});
       reviewId += review.website===modes[0].website?":swedish-owner":":finnish-owner";
     }
+    if(section.id==="fi-savitaipaleen-uimahalli"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(new Set(modes.map(r=>new URL(r.website).pathname)),new Set(["/media/ajankohtaista/kuntatiedote-2-26.pdf","/uimahalli"]));
+      assert.ok(modes.every(r=>new URL(r.website).hostname.replace(/^www\./,"")==="savitaipale.fi"));
+      assert.equal(modes[0].address,modes[1].address);
+      const receipts=modes.map(r=>r.entries.find(e=>e.scoped159Source));
+      assert.ok(receipts.every(e=>e.checkedAt==="2027-01-02T13:26:51.813Z"));
+      assert.deepEqual(receipts.map(e=>e.amenities),[{divingTower:false},{divingTower:false}]);
+      assert.ok(modes.every(r=>r.entries.some(e=>e.amenities?.hotTub===false)));
+      reviewId += new URL(review.website).pathname.endsWith(".pdf")?":municipal-pdf":":municipal-page";
+    }
+    if(section.id==="fi-virkistyskylpyla-kiannon-kuohut"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(new Set(modes.map(r=>r.website)),new Set(["https://suomussalmi.fi:443/fi/kulttuuri-vapaa-aika-ja-nuoret/kylpyla-kiannon-kuohut","https://suomussalmi.fi/fi/kulttuuri-vapaa-aika-ja-nuoret/kylpyla-kiannon-kuohut/aukioloajat"]));
+      assert.equal(modes[0].address,modes[1].address);
+      const receipts=modes.map(r=>r.entries.find(e=>e.scoped159Source));
+      assert.ok(receipts.every(e=>e.checkedAt==="2027-01-02T13:24:22.025Z"));
+      assert.deepEqual(receipts.map(e=>e.amenities),[{divingTower:false},{divingTower:false}]);
+      reviewId += review.website.endsWith("/aukioloajat")?":hours":":municipal";
+    }
     assert.ok(!ids.has(reviewId), reviewId);
     ids.add(reviewId);
     const pierBefore = section.id === "fi-muukonsaaren-sauna-lappeenranta" && review.entries.some(e => e.correctMuukonsaariPierVisit) ? structuredClone(section) : null;
