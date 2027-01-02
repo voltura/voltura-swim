@@ -17302,6 +17302,26 @@
       "cover": true
     }
   ],
+  "no-hauso-folkebading": [
+    {
+      "url": "https://swim.voltura.se/photos/no-hauso-folkebading-school.jpg",
+      "preview": "https://swim.voltura.se/photos/no-hauso-folkebading-school-thumb.jpg",
+      "source": "https://ullensvang.kommune.no/AnsattOversikt.aspx?MId1=15&pkid=8",
+      "publisher": "Ullensvang kommune",
+      "caption": "Hauso skule og skuleplassen, der kommunen tilbyr folkebading. Utvendig skulefoto, ikkje basseng eller stadfesta bassenginngang.",
+      "cover": true
+    }
+  ],
+  "no-kinsarvik-folkebading": [
+    {
+      "url": "https://swim.voltura.se/photos/no-kinsarvik-folkebading-school.jpg",
+      "preview": "https://swim.voltura.se/photos/no-kinsarvik-folkebading-school-thumb.jpg",
+      "source": "https://ullensvang.kommune.no/AnsattOversikt.aspx?MId1=15&pkid=8",
+      "publisher": "Ullensvang kommune",
+      "caption": "Kinsarvik skule, der skulen har symjebasseng. Utvendig skulefoto, ikkje basseng eller stadfesta bassenginngang.",
+      "cover": true
+    }
+  ],
   "no-odda-folkebad": [
     {
       "url": "https://swim.voltura.se/photos/no-odda-folkebad-rules.jpg",
