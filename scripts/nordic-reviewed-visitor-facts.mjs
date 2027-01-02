@@ -1,3 +1,4 @@
+import {applyMeetWater143} from "./norwegian-meet-water143.mjs";
 import {applyTromsoObservedTariff143} from "./norwegian-tromso-observed-tariff143.mjs";
 import {applyAnkerskogenTower141,applyAnkerskogenTherapy141} from "./norwegian-ankerskogen-tower141.mjs";
 import {applyOrlandClasses142} from "./norwegian-orland-classes142.mjs";
@@ -185,6 +186,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyLenangenPlanning131(market,facility,section,entry,checkedAt))changed=true;
   if(applyNorwegianOrdinaryAbsence131(market,facility,section,entry,checkedAt))changed=true;
   if(applyTonsbergAbsence132(market,facility,section,entry,checkedAt))changed=true;
+  if(applyMeetWater143(market,facility,section,entry,checkedAt))changed=true;
   if(applyFinnsnesWater132(market,facility,section,entry,checkedAt))changed=true;
   if(applyFlaaSafety132(market,facility,section,entry,checkedAt))changed=true;
   if(applyGomaTower132(market,facility,section,entry,checkedAt))changed=true;
