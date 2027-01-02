@@ -1112,7 +1112,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         }
         const { hours, exceptions } = bergen ? parseBergenPool(html, source, facility.id)
           : aarhus ? parseAarhusPool(html, source, facility.id)
-          : { hours: parseStavangerPool(html, source, facility.id), exceptions: [] };
+          : { hours: parseStavangerPool(html, source, facility.id, section), exceptions: [] };
         Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source } });
       } else if (drammen) {
         const { hours, exceptions, posterSource } = await fetchDrammenProgramme(facility.id, checkedAt, fetchImpl);

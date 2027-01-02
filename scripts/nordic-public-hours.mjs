@@ -132,7 +132,7 @@ const stavangerPaths = {
 export const stavangerHoursUrl = id => Object.hasOwn(stavangerPaths, id)
   ? "https://www.stavanger.kommune.no" + stavangerPaths[id] : undefined;
 
-export function parseStavangerPool(html, source, id) {
+export function parseStavangerPool(html, source, id, previous) {
   const $ = load(html);
   const block = $(".openinghours").filter((_, node) => /^Åpningstider(?: for publikum)?:?$/u.test(text($(node).children("h2").text())));
   const weeks = block.children("dl.openinghours__list").toArray();
@@ -153,6 +153,18 @@ export function parseStavangerPool(html, source, id) {
     $(week).attr("id") === "openinghours-week-" + [53, 2, 3][index] &&
     $(week).attr("aria-label") === ["Denne uken", "Neste uke", "Om to uker"][index] &&
     $(week).hasClass("active") === (index === 0));
+  // Jan2/3 public pages label the active tab "Denne uken" but reset its
+  // ID to week 1 before the ISO-53 weekend is finished. We may renew only
+  // the remaining days independently corroborated by the already-published
+  // exact week-53 programme. Never assign the ambiguous future tabs.
+  const labelledWeekend = day>="2027-01-02"&&day<="2027-01-03"&&
+    source.url===stavangerHoursUrl(id) && weeks.every((week,index)=>
+      $(week).attr("id")==="openinghours-week-"+(index+1)&&
+      $(week).attr("aria-label")===["Denne uken","Neste uke","Om to uker"][index]&&
+      $(week).hasClass("active")===(index===0)) &&
+    JSON.stringify(block.find("button[aria-controls], a[aria-controls]").map((_,el)=>
+      [text($(el).text()),$(el).attr("aria-controls")]).get())===
+    JSON.stringify(["Denne uken","openinghours-week-1","Neste uke","openinghours-week-2","Om to uker","openinghours-week-3"]);
   const notes = [];
   if (/Billetten er gyldig i 1,5 time, og alle må ut av bassenget/u.test(mainText)) {
     notes.push("Billetten gjelder i 90 minutter.");
@@ -161,12 +173,12 @@ export function parseStavangerPool(html, source, id) {
     "På onsdager mellom klokken 17.00 - 20.00 og på torsdag morgen så er det organisert svømmetrening i deler av bassenget.")) {
     notes.push("Deler av bassenget brukes til svømmetrening onsdager kl. 17–20 og torsdag morgen.");
   }
-  return (rollover ? weeks.slice(0, 1) : weeks).flatMap((week, index) => {
+  const result=((rollover||labelledWeekend) ? weeks.slice(0, 1) : weeks).flatMap((week, index) => {
     const from = dateAt(monday, index * 7);
     const thursday = dateAt(from, 3);
     const weekYear = thursday.slice(0, 4);
     const number = 1 + Math.floor((Date.parse(thursday) - Date.parse(weekYear + "-01-01")) / (7 * dayMs));
-    if ($(week).attr("id") !== "openinghours-week-" + number) throw new Error("Stavanger calendar week is out of date");
+    if (!labelledWeekend && $(week).attr("id") !== "openinghours-week-" + number) throw new Error("Stavanger calendar week is out of date");
     const rows = $(week).children("dt,dd").toArray();
     if (rows.length !== 14) throw new Error("Incomplete Stavanger calendar");
     const regular = weekdays.map((name, dayIndex) => {
@@ -190,6 +202,22 @@ export function parseStavangerPool(html, source, id) {
           from, to, source, { poolLength: 25 })] : []),
     ];
   });
+  if(!labelledWeekend)return result;
+  const firstDay=weekday(day);
+  if(previous?.id!==id||previous.sources?.hours?.url!==source.url||
+    !Number.isFinite(Date.parse(previous.sources.hours.checkedAt))||
+    Date.parse(previous.sources.hours.checkedAt)>Date.parse(source.checkedAt)||
+    previous.exceptions?.length||previous.hours?.length!==result.length||
+    result.some(group=>{
+      const matches=previous.hours.filter(old=>old.label===group.label&&old.kind===group.kind&&
+        old.poolLength===group.poolLength&&old.source?.url===source.url&&
+        ["2026-12-28","2027-01-02","2027-01-03"].includes(old.validFrom)&&old.validFrom<=day&&old.validTo==="2027-01-03"&&
+        Number.isFinite(Date.parse(old.source.checkedAt))&&Date.parse(old.source.checkedAt)<=Date.parse(source.checkedAt)&&
+        JSON.stringify(old.notes??[])===JSON.stringify(group.notes??[])&&
+        JSON.stringify(old.week.slice(firstDay))===JSON.stringify(group.week.slice(firstDay)));
+      return matches.length!==1;
+    }))throw Error("Stavanger calendar week is out of date; published weekend does not corroborate prior exact dates");
+  return result.map(group=>({...group,validFrom:day,week:group.week.map((slots,index)=>index<firstDay?null:slots)}));
 }
 
 const aarhusSlugs = {
