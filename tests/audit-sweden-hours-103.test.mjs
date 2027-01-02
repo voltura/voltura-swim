@@ -992,6 +992,12 @@ test("Borgholm matches the widget's substituted weekday rows to dated holidays w
   assert.equal(on(current,"2027-01-07"),null);
   assert.throws(()=>parse(id,elapsed,{today:"2026-12-31"}),/Unmatched Borgholm/u);
   assert.throws(()=>parse(id,elapsed.replace("8:00 – 13:00","9:00 – 13:00"),{today:"2027-01-02"}),/Unmatched Borgholm/u);
+  const bothElapsed=elapsed.replaceAll(row("1 jan","Stängt"),"");
+  const afterBoth=parse(id,bothElapsed,{today:"2027-01-02",previous:section});
+  assert.deepEqual(spans(afterBoth,"2027-01-02"),[[600,960]]);
+  assert.equal(on(afterBoth,"2027-01-08",2),null);
+  assert.throws(()=>parse(id,bothElapsed,{today:"2027-01-02"}),/Unmatched Borgholm/u);
+  assert.throws(()=>parse(id,bothElapsed.replace("Stängt","9:00 – 13:00"),{today:"2027-01-02",previous:section}),/Unmatched Borgholm/u);
 
 });
 

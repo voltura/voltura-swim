@@ -3758,7 +3758,13 @@ function parseBorgholmHours($, venue, source, today, _support, previous) {
         // Leave the elapsed weekday unknown, never repeat it as normal.
         const removedElapsedNewYear=date==="2026-12-31"&&today>date&&today<="2027-01-03"&&
           rows.length===0&&JSON.stringify(windows)===JSON.stringify([{start:480,end:780}]);
-        if (!removedElapsedNewYear&&(!windows || !rows.some(item=>JSON.stringify(item.intervals)===JSON.stringify(windows)))) {
+        // The 2 January native widget also removed the elapsed New Year's
+        // Day row while retaining the marked Friday closed substitution.
+        // Match only the exact independently retained dated closure.
+        const removedElapsedNewYearDay=date==="2027-01-01"&&today>date&&today<="2027-01-03"&&rows.length===0&&
+          Array.isArray(windows)&&windows.length===0&&previous?.exceptions?.some(item=>item.from===date&&item.to===date&&
+            item.label===schedule.label&&item.kind===schedule.kind&&Array.isArray(item.intervals)&&item.intervals.length===0);
+        if (!removedElapsedNewYear&&!removedElapsedNewYearDay&&(!windows || !rows.some(item=>JSON.stringify(item.intervals)===JSON.stringify(windows)))) {
           throw Error("Unmatched Borgholm holiday weekday");
         }
       }
@@ -22427,7 +22433,9 @@ function vadstenaChristmas($, source, today, hours, prior) {
   }
   const head = $("h2").filter((_, node) => /^Avvikande öppettider 17\/12\s*[-–]\s*12\/1$/u.test(normal($(node).text())));
   const updated = $("time[datetime]").filter((_, el) => normal($(el).parent().text()).startsWith("Senast uppdaterad:")).attr("datetime");
-  if (head.length !== 1 || !/^2026-12-\d{2}T/u.test(updated ?? "")) {
+  const updateDay=updated?.slice(0,10);
+  const januaryEdition=/^2027-01-\d{2}T/u.test(updated??"")&&updateDay>="2027-01-02"&&updateDay<=end&&updateDay<=today;
+  if (head.length !== 1 || (!/^2026-12-\d{2}T/u.test(updated ?? "")&&!januaryEdition)) {
     if (previouslyReviewed) throw new Error("Missing previously verified Vadstena Christmas timetable");
     return {};
   }
@@ -22453,7 +22461,8 @@ function vadstenaChristmas($, source, today, hours, prior) {
   // The 28 December update removes the previous weeks while retaining
   // the original heading. Require every remaining non-Sunday in order.
   const first = days.keys().next().value;
-  const from = first === "2026-12-28" && updated.startsWith(first) && today >= first ? first : "2026-12-17";
+  const firstJanuary=januaryEdition&&weekday(updateDay)===6?addDays(updateDay,1):updateDay;
+  const from = first === "2026-12-28" && updated.startsWith(first) && today >= first || januaryEdition&&first===firstJanuary ? first : "2026-12-17";
   for (let d = from; d <= end; d = addDays(d, 1)) {
     if (weekday(d) !== 6 && !days.has(d)) throw new Error("Incomplete Vadstena Christmas timetable");
   }

@@ -46,3 +46,17 @@ test("Vadstena combines its unconditional 25 m lap-lane rule with dated holiday 
   assert.throws(()=>read(page(),"2026-12-20",section),/previously verified Vadstena holiday lap-lane policy/u);
   assert.throws(()=>read(html.replace(/<link[^>]+>/u,""),"2026-12-20",section),/previously verified Vadstena Christmas timetable/u);
 });
+
+
+test("Vadstena January 2 native edition retains every remaining published day",()=>{
+ const original=read(page(),date);
+ const january=page(exact.slice(14)).replace("2026-12-09T14:08:53","2027-01-02T10:53:34");
+ const section=read(january,"2027-01-02",original),group=section.hours.find(g=>g.label==="Jullovsbad");
+ assert.equal(group.validFrom,"2027-01-02");
+ assert.equal(group.validTo,"2027-01-12");
+ assert.deepEqual(hoursFor(section,group,"2027-01-05"),[{start:600,end:1035}]);
+ assert.deepEqual(publicHoursFor(section,group,"2027-01-05"),[{start:600,end:1020}]);
+ assert.equal(hoursFor(section,group,"2027-01-01"),null);
+ assert.throws(()=>read(january.replace(exact[15]+"<br>",""),"2027-01-02",original),/Incomplete/);
+ assert.throws(()=>read(january,"2027-01-01",original),/previously verified/);
+});
