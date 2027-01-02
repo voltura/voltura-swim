@@ -23432,6 +23432,11 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       ],
       links: [{ title: "Separat Pool & Relax", url: "https://www.hotelllappland.se/spa/pool-relax" }],
     };
+    // The verified operator states the aggregate exactly and a separate
+    // current resort-manager report corroborates it. A poolCount badge is
+    // not a fabricated list of unnamed or measured individual pools.
+    // https://skellefteamedia.se/sponsrat-reportage/har-hittar-du-norrlands-hetaste-spa/
+    section.poolCount=11;
     for (const key of ["sauna", "hotTub", "relaxArea"]) section.amenities[key] = { available: true, source };
   }
   if (venue.id === "sturebadet") Object.assign(section.amenities, timetable.sturebadetOffers);

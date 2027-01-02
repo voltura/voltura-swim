@@ -46,7 +46,7 @@ test("exact current Sele page reads weekly public hours, actual dates and scope;
     ["2027-01-01","2027-01-01",[{start:660,end:1410}]],["2027-01-02","2027-01-02",[{start:660,end:1410}]]]);
   assert.deepEqual(direct(html,"2027-01-03").sections[0].exceptions,[]);
   assert.deepEqual(direct(html,"2028-01-01").sections[0].exceptions,[]);
-  assert.equal(s.pools.length,0);assert.equal(s.poolCount,undefined);
+  assert.equal(s.pools.length,0);assert.equal(s.poolCount,11);
   for(const key of ["sauna","hotTub","relaxArea"])assert.deepEqual(s.amenities[key],{available:true,source:{url,checkedAt:stamp}});
   assert.equal(s.amenities.classes.available,null);assert.equal(s.amenities.gym.available,null);
   assert.match(s.visit.notes.join(" "),/11 pooler/);assert.match(s.visit.notes.join(" "),/Åldersgräns 13 år/);
