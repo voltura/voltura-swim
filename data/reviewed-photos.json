@@ -1,4 +1,36 @@
 {
+  "no-revetal-svommehall": [
+    {
+      "url": "https://www.tonsberg.kommune.no/handlers/bv.ashx/i8fe21628-3777-4865-abc3-8f40165ccc3e/w1200/q6796/k49e232b2cdb8/svommebasseng-revetal.jpg",
+      "source": "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+      "publisher": "Tønsberg kommune",
+      "caption": "Bassenget i Revetal svømmehall."
+    }
+  ],
+  "no-engerdal-svommehall": [
+    {
+      "url": "https://www.engerdal.kommune.no/handlers/bv.ashx/i5e02dd85-2a00-4385-9777-61717a5406fa/w1200/q162/kbab8605832a9/svommebassenget.jpg",
+      "source": "https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/",
+      "publisher": "Engerdal kommune",
+      "caption": "Bassenget i Engerdal svømmehall."
+    }
+  ],
+  "no-as-svommehall": [
+    {
+      "url": "https://www.as.kommune.no/images/200.74e1f3d119c988a1bd4aca4/1773406835118/%C3%85s%20sv%C3%B8mmehall%20basseng%20(12).jpg",
+      "source": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+      "publisher": "Ås kommune",
+      "caption": "Bassenget i Ås svømmehall."
+    }
+  ],
+  "no-haraldshallen-svommehall": [
+    {
+      "url": "https://www.haugesund.kommune.no/handlers/bv.ashx/i6f54db98-7d00-4fed-9923-416431a2cfb5/w1200/q2134/k3a3b11f49909/haraldshallen-bassenget.jpg",
+      "source": "https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",
+      "publisher": "Haugesund kommune",
+      "caption": "Det kommunale bassenget i Haraldshallen."
+    }
+  ],
   "dk-bramming-svoemmehal": [
     {
       "url": "https://files.guidedanmark.org/files/417/35552_Bramming_Svmmehal.jpg",

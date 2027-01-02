@@ -60,6 +60,63 @@ function stripBrammingCover(facility, section, photos) {
   return photos.some(rejected) ? photos.filter(photo => !rejected(photo)) : photos;
 }
 
+// Exact municipal source pages currently display these named pool photographs.
+// Native bytes visually reviewed Jan2 (no generic/advertising image).
+// no-revetal-svommehall 768x512 SHA256 864b4178ce3abf308b359ec42d5eaaeb61b9d3ae371ecc9a419dfa25c00de5ac
+// no-engerdal-svommehall 700x467 SHA256 24747fe3effd138da844c13f1329d194475d4c04b898c6f84ee90fd372ff492e
+// no-as-svommehall 1170x658 SHA256 1976ee4f816106099ff520783c4b240abb1df89c9e918c97f1ae6d404ed371bf
+// no-haraldshallen-svommehall 1200x900 SHA256 ea8d8628e652ca4165ab39c3e16cd81d33327cacf407f949c8d295039d50bf0e
+const municipalPoolPhotoDestinations = {
+  "no-revetal-svommehall": [
+    "Revetal svømmehall",
+    "Tønsberg kommune",
+    "3905",
+    "Revetal svømmehall",
+    "Kåpeveien 24, 3174 Revetal",
+    "indoor",
+    false,
+    "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/"
+  ],
+  "no-engerdal-svommehall": [
+    "Engerdal svømmehall",
+    "Engerdal kommune",
+    "3425",
+    "Engerdal svømmehall",
+    "Skoleveien 17, 2440 Engerdal",
+    "indoor",
+    false,
+    "https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/"
+  ],
+  "no-as-svommehall": [
+    "Ås svømmehall",
+    "Ås kommune",
+    "3218",
+    "Ås svømmehall",
+    "Langbakken 45, 1434 Ås",
+    "indoor",
+    false,
+    "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall"
+  ],
+  "no-haraldshallen-svommehall": [
+    "Haraldshallen svømmehall",
+    "Haugesund kommune",
+    "1106",
+    "Haraldshallen svømmehall",
+    "Hanne Hauglands veg 8, 5519 Haugesund",
+    "indoor",
+    false,
+    "https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/"
+  ]
+};
+function matchesMunicipalPoolPhoto(facility,section){
+  const destination=municipalPoolPhotoDestinations[section.id];
+  if(!destination)return true;
+  return facility.id===section.id&&facility.sections.length===1&&JSON.stringify([
+    facility.name,facility.operator,facility.municipalityCode,section.name,section.address,
+    section.environment,Boolean(section.reservationOnly),section.website
+  ])===JSON.stringify(destination);
+}
+
 function stripRejectedCover(section, photos) {
   const rejected = rejectedCoverUrls.get(section.id);
   if (!rejected || !photos.some(photo => photo.url === rejected)) return photos;
@@ -74,7 +131,8 @@ export function applyReviewedPhotos(facilities, sources = reviewedPhotos, destin
     if (stripped !== baselinePhotos) { section.photos = stripped; changed++; }
     const additions = sources[section.id];
     if (!Array.isArray(additions) || !additions.length ||
-        (section.id==="dk-bramming-svoemmehal"&&!matchesBrammingPhoto(facility,section))) continue;
+        (section.id==="dk-bramming-svoemmehal"&&!matchesBrammingPhoto(facility,section))||
+        !matchesMunicipalPoolPhoto(facility,section)) continue;
 
     const policy = destinationPolicy(facility,section);
     if (policy === "skip") continue;
