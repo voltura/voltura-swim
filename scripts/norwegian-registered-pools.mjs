@@ -17,6 +17,9 @@ export const norwegianRegistryPins=[
   ["7530","Kinsarvik skule symjebasseng","Ullensvang","ULLENSVANG KOMMUNE","60.373648, 6.718777",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:8,built:"1971",rebuilt:"2011"}],
   ["38036","Øyatun skule, symjehall","Kvinnherad","KVINNHERAD KOMMUNE","59.793305, 5.704491",undefined,{type:"Opplæringsbasseng (inne)",length:17,width:10,built:"1990",rebuilt:"1990"}],
   ["36290","Tingvoll barne-og ungdomsskole - svømmebasseng","Tingvoll","TINGVOLL KOMMUNE","62.914643, 8.197605",undefined,{type:"Opplæringsbasseng (inne)",length:17,width:8,built:"1971",rebuilt:"2000"}],
+  ["8865","Eide ungdomsskole - opplæringsbasseng","Hustadvika","HUSTADVIKA KOMMUNE","62.919022, 7.44772",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:10,built:"1970",rebuilt:"2001"}],
+  ["7751","Kirkelund skole - svømmebasseng","Skiptvet","SKIPTVET KOMMUNE","59.47063, 11.171058",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:10,built:"1975",rebuilt:"2002"}],
+  ["38506","Lenangen svømmehall","Lyngen","LYNGEN KOMMUNE IVGU SUOHKAN YYKEÄN KUNTA","69.81253, 20.024025",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:8,built:"1977",rebuilt:null,end:"Kartkoordinater"}],
 ];
 export function registeredPoolProjection(pin, name, text){
   const [id,expectedName,municipality,owner,coordinates,drifter=owner,nominal]=pin;
@@ -25,13 +28,13 @@ export function registeredPoolProjection(pin, name, text){
   for(const [key,value] of [["Anleggsnummer",id],["Kommune",municipality],["Anleggskategori","Svømme- og stupeanlegg"],["Anleggstype",nominal?.type??"Trenings-/konkurransebasseng (inne)"],["Eier",owner],["Drifter",drifter],["Kartkoordinater",coordinates],["Status","Eksisterende"]]){
     if(lines.filter(x=>x===key).length!==1||lines[lines.indexOf(key)+1]!==value)throw Error("Changed registered swimming venue: "+key);
   }
-  const i=lines.indexOf("Mål"),end=lines.indexOf("Tilskudd",i+1);
+  const i=lines.indexOf("Mål"),end=lines.indexOf(nominal?.end??"Tilskudd",i+1);
   if(nominal){
     const values=lines.slice(i+1,end);
     if(i<0||end<=i||values.filter(x=>x.startsWith("Lengde:")).length!==1||values.filter(x=>x.startsWith("Bredde:")).length!==1||
       !values.includes("Lengde: "+nominal.length+" m")||!values.includes("Bredde: "+nominal.width+" m"))throw Error("Changed registered nominal pool dimensions");
     for(const [key,value] of [["Byggeår",nominal.built],["Siste ombygging",nominal.rebuilt]]){
-      if(lines.filter(x=>x===key).length!==1||lines[lines.indexOf(key)+1]!==value)throw Error("Changed registered pool construction: "+key);
+      if(value===null?lines.includes(key):lines.filter(x=>x===key).length!==1||lines[lines.indexOf(key)+1]!==value)throw Error("Changed registered pool construction: "+key);
     }
     return {id,name,municipality,owner,coordinates,type:nominal.type,status:"Eksisterende",length:nominal.length,width:nominal.width,built:nominal.built,rebuilt:nominal.rebuilt};
   }
@@ -153,11 +156,37 @@ const existingNominalRows=[
  {id:"no-tingvoll-svommehall",name:"Tingvoll svømmehall",operator:"Tingvoll Røde Kors",code:"1560",address:"Skolevegen 28, Tingvoll",
   website:"https://www.tingvoll.kommune.no/tjenester/natur-kultur-og-fritid/idrettshaller-og-svommehall/tingvoll-svommehall/",
   pin:"36290",length:17,width:8,checkedAt:"2027-01-02T00:38:29.110Z",digest:"a0fc1c6767c9413acf2af5a61b15a201b4cb38b2b6db56f3c375e4f80c350f00",
-  priorPool:[],priorReceipt:undefined,location:undefined,civicPoint:[62.914508091083384,8.1975043801285]}
+  priorPool:[],priorReceipt:undefined,location:undefined,civicPoint:[62.914508091083384,8.1975043801285]},
+ // Eide current public programme names Eide ungdomsskole and Myravegen35
+ // (native 00:43:51.744Z c1ced3c07cf07a180fc681da3196008ad4b4159c71574020fa14be196cd98bfa).
+ // The civic point and registered pool are on parcel1579-164/131.
+ {id:"no-eide-svommehall",name:"Eide svømmehall",operator:"Eide Helselag",code:"1579",address:"Myravegen 35, 6490 Eide",
+  website:"https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",
+  pin:"8865",length:12,width:10,checkedAt:"2027-01-02T00:43:21.346Z",digest:"e0991fc3df7133ee29146d940b387c26d04dacbfc65026955a6154667f97473c",
+  priorPool:[],priorReceipt:undefined,location:undefined,civicPoint:[62.919062207737646,7.446258437533651]},
+ // Skiptvet current public folkebad address native00:43:51.578Z
+ // 0102072b529e697b6586b68a8c6f665772d35b8367186449bad5beafa3b65cd6;
+ // same Kirkelund school named swimming hall and address in current school
+ // page native00:44:23.068Z 4995a61130aab5253500486fa7ad258b41de3c9de5ccd0ffa8bf5b7e664a3d12.
+ // Both civic and registered pins on exact parcel3116-56/1/4.
+ {id:"no-skiptvet-folkebad",name:"Skiptvet folkebad",operator:"Skiptvet kommune",code:"3116",address:"Sundåsveien 9, 1816 Skiptvet",
+  website:"https://www.skiptvet.kommune.no/tjenester/kultur-fritid-og-folkehelse/folkebadet",
+  pin:"7751",length:12,width:10,checkedAt:"2027-01-02T00:43:21.399Z",digest:"a2fd032e55a70b17227cf92aaeb39daa20b20d4b5c152997936a14da276d5d34",
+  priorPool:[],priorReceipt:undefined,location:[59.47101696286118,11.171176248512097]},
+ // Lyngen current public Lenangen separate hall programme native
+ // 00:43:51.669Z 5a54d7b7d9296fa44b55026551c952037745c4a605bc46a686c3f8bddf82027a;
+ // current school address Erikaksla31 and existing pool native
+ // 00:43:51.548Z 641b2a60926840b3218703ac26ac884a038097f7f8f7a8bf66540c28f4f4f263.
+ // Civic and registered pins on exact parcel5536-112/156. No remodel
+ // or subsidy row is displayed; no building chronology inference.
+ {id:"no-lenangen-svommehall",name:"Lenangen svømmehall",operator:"Lyngen kommune",code:"5536",address:undefined,
+  website:"https://www.lyngen.kommune.no/tjenester/kultur-og-fritid/svommehaller",
+  pin:"38506",length:12,width:8,checkedAt:"2027-01-02T00:43:21.448Z",digest:"e7252226edbf5cece9bca063789c604307969463689d11714ea1d4c4f3679de0",
+  priorPool:[],priorReceipt:undefined,location:undefined,civicPoint:[69.81292509068132,20.025004883937637]}
 ];
 export const norwegianRegisteredNominal130=existingNominalRows.map(r=>({
  sectionId:r.id,website:r.website,url:norwegianRegistryUrl,registryId:r.pin,checkedAt:r.checkedAt,digest:r.digest,
- destination:[r.name,r.operator,r.code,r.name,r.address,"indoor",false],registryNominal130:true,inventory:[],
+ destination:[r.name,r.operator,r.code,r.name,r.address??null,"indoor",false],registryNominal130:true,inventory:[],
  pools:[{name:"Opplæringsbasseng",kind:"teaching",add:true,measuredLength:r.length,width:r.width,proof:"Anleggsregisteret – anleggsnr. "+r.pin+"; Lengde: "+r.length+" m; Bredde: "+r.width+" m"}],
  nominalNote:"Anleggsregisteret oppgir registrerte mål på "+r.length+" × "+r.width+" m for skulen sitt opplæringsbasseng (anleggsnr. "+r.pin+"). Måla er registrerte i heile meter, ikkje ein ny kontrollmåling. Djupn, banetal og vasstemperatur er ikkje oppgitt i registeret. Dette er ikkje stadfesting av dagens opning.",
  visitLinkTitle:"Anleggsregisteret – søk på anleggsnr. "+r.pin,visitProof:"Offentleg register, anleggsnr. "+r.pin

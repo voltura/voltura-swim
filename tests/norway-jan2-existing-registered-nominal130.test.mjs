@@ -8,7 +8,7 @@ import {refreshNordicCatalogue} from "../scripts/prepare-nordic-catalogue.mjs";
 const at="2027-01-02T03:30:00.000Z";
 const pins=norwegianRegistryPins.filter(p=>norwegianRegisteredNominal130.some(r=>r.registryId===p[0]));
 const texts=pin=>{const [id,_name,municipality,owner,coordinates,_drifter,n]=pin;
- return ["Anleggsnummer",id,"Kommune",municipality,"Anleggskategori","Svømme- og stupeanlegg","Anleggstype",n.type,"Eier",owner,"Drifter",owner,"Mål","Lengde: "+n.length+" m","Bredde: "+n.width+" m","Takhøyde: 1 m","Tilskudd","Kartkoordinater",coordinates,"Byggeår",n.built,"Siste ombygging",n.rebuilt,"Status","Eksisterende"].join("\n");};
+ return ["Anleggsnummer",id,"Kommune",municipality,"Anleggskategori","Svømme- og stupeanlegg","Anleggstype",n.type,"Eier",owner,"Drifter",owner,"Mål","Lengde: "+n.length+" m","Bredde: "+n.width+" m","Takhøyde: 1 m",...(n.end?[]:["Tilskudd"]),"Kartkoordinater",coordinates,"Byggeår",n.built,...(n.rebuilt===null?[]:["Siste ombygging",n.rebuilt]),"Status","Eksisterende"].join("\n");};
 const rows=pins.map(pin=>registeredPoolProjection(pin,pin[1],texts(pin))),data=new TextEncoder().encode(JSON.stringify(rows));
 function fixture(id){
  const original=seed.facilities.find(f=>f.id===id),f=structuredClone(original),s=f.sections[0],entry={facility:original,section:original.sections[0]};

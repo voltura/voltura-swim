@@ -7,7 +7,7 @@ import {refreshNordicCatalogue} from "../scripts/prepare-nordic-catalogue.mjs";
 const at="2027-01-02T03:00:00Z";
 const texts=pin=>{const [id,_name,municipality,owner,coordinates,_drifter,n]=pin;
  return ["Anleggsnummer",id,"Kommune",municipality,"Anleggskategori","Svømme- og stupeanlegg","Anleggstype",n.type,"Eier",owner,"Drifter",owner,"Mål","Lengde: "+n.length+" m","Bredde: "+n.width+" m","Takhøyde: 4 m","Tilskudd","Kartkoordinater",coordinates,"Byggeår",n.built,"Siste ombygging",n.rebuilt,"Status","Eksisterende"].join("\n");};
-const pins=norwegianRegistryPins.filter(p=>p[6]),rows=pins.map(pin=>registeredPoolProjection(pin,pin[1],texts(pin))),data=new TextEncoder().encode(JSON.stringify(rows));
+const pins=norwegianRegistryPins.filter(p=>norwegianRegisteredNominal129.some(r=>r.registryId===p[0])),rows=pins.map(pin=>registeredPoolProjection(pin,pin[1],texts(pin))),data=new TextEncoder().encode(JSON.stringify(rows));
 test("only exact active named Ullensvang teaching pool registered whole-metre dimensions and attributed note",()=>{
  for(const r of norwegianRegisteredNominal129){
   const f=structuredClone(seed.facilities.find(f=>f.id===r.sectionId)),s=f.sections[0],before=structuredClone(s),pin=pins.find(p=>p[0]===r.registryId);
