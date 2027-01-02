@@ -207,7 +207,48 @@ export async function readMolleRelax(url,fetchOfficial,fetchImpl=fetch){
  if(bytes.byteLength!==47126||digest!==molleRelaxDigest)throw Error("Mölle photograph changed");
  return {digest,text};
 }
-const photoReviews=[helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview];
+export const tosselillaMapArticle="https://tosselilla.se/infor-besoket/";
+export const tosselillaMapIndependent="https://www.visitystadosterlen.se/guide-familjens-aventyr";
+export const tosselillaMapGym="https://tomelilla.se/upplevaochgora/naturochfriluftsliv/naturreservatochnaturomraden/naturreservat/kronoskogen.1044.html";
+export const tosselillaMapPhoto="https://tosselilla.se/wp-content/uploads/2025/07/Tosselilla_Karta_2025.jpg";
+export const tosselillaMapDigest="da84015bf1888a0b5a6d8e06102970af54e6bee85f79fb416e7fac541bda4077";
+// Current official complete park map explicitly labels item 33 Bastu in
+// the waterpark and all ordinary physical attractions. Current regional
+// source confirms nine pools; the municipality puts outdoor exercise
+// equipment in the adjacent Kronoskogen reserve, outside the waterpark.
+const tosselillaMapCommon={
+ market:"se",facilityId:"tosselilla-vattenlandet",sectionId:"tosselilla-vattenlandet",
+ destination:["Tosselilla Vattenlandet","Tosselilla Sommarland","1270","Tosselilla Vattenlandet","Svampakorset","outdoor",false],
+ website:"https://tosselilla.se/vattenland/",url:tosselillaMapArticle,checkedAt:"2027-01-02T08:37:00.000Z",validTo:"2027-05-31",
+ digest:tosselillaMapDigest,proof:"På Tosselillakartan kan du se var de olika aktiviteterna ligger i förhållande till varandra"
+};
+export const tosselillaMapReviews=[
+ {...tosselillaMapCommon,key:"sauna",available:true,guidance:"Tosselillas aktuellt länkade officiella parkkarta från 2025 markerar bastu som nummer 33 i vattenlandet. Uppgiften avser den fysiska bastun, inte bekräftade öppettider, avgifter eller tillträde under årets badsäsong. Kontrollera med parken före besök."},
+ {...tosselillaMapCommon,key:"gym",available:false,guidance:"Den dokumenterade vattenparken vid Tosselilla har bassänger, vattenrutschbanor och badfaciliteter; inget separat gym med träningsutrustning ingår där enligt aktuell parkkarta. Tomelilla kommun beskriver ett utegym i det angränsande naturreservatet Kronoskogen; det är en separat plats. Lek- och klätterattraktioner i parken påverkas inte."},
+ {...tosselillaMapCommon,key:"hotTub",available:false,guidance:"Tosselillas aktuellt länkade fullständiga parkkarta och regional besöksinformation dokumenterar nio pooler samt vattenattraktioner i vattenlandet. Ingen separat varm bubbelbassäng är dokumenterad utöver de ordinarie bad- och lekbassängerna. Uppgiften gäller inte andra anläggningar eller eventuella integrerade vattenstrålar; kontrollera årets säsong."}
+];
+export function verifyTosselillaMapPages(operator,independent,gym){
+ const $=load(operator),map=$("main a[href]").filter((_,n)=>$(n).attr("href")===tosselillaMapPhoto);
+ const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike";
+ if($("base,head meta[http-equiv=refresh i]").length||map.length!==1||map.text().trim()!=="Se hela kartan"||map.closest(hidden).length||map.parents().addBack().toArray().some(n=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)/iu.test($(n).attr("style")??"")))throw Error("Tosselilla map binding changed");
+ const a=nordicPageFingerprint(operator,tosselillaMapArticle),d=nordicPageFingerprint(independent,tosselillaMapIndependent),m=nordicPageFingerprint(gym,tosselillaMapGym);
+ if(a.title!=="Inför besöket - Tosselilla"||!a.text.includes(tosselillaMapCommon.proof)||
+    !d.text.includes("Tosselilla Sommarland")||!d.text.includes("vattenrutschkanor och nio pooler.")||
+    !m.text.includes("ligger intill Tosselilla sommarland")||!m.text.includes("ett utegym med tio stationer."))throw Error("Tosselilla exact site scope changed");
+ return a.text;
+}
+export async function readTosselillaMap(url,fetchOfficial,fetchImpl=fetch){
+ if(url!==tosselillaMapArticle)throw Error("Wrong Tosselilla map publisher");
+ const [operator,independent,gym]=await Promise.all([fetchOfficial(url),fetchOfficial(tosselillaMapIndependent),fetchOfficial(tosselillaMapGym)]);
+ const text=verifyTosselillaMapPages(operator,independent,gym);
+ const r=await fetchSourceResponse(tosselillaMapPhoto,{redirect:"error",headers:{accept:"image/jpeg"},signal:AbortSignal.timeout(12000)},fetchImpl);
+ if(r.status!==200||r.redirected||r.url!==tosselillaMapPhoto||r.headers.has("refresh")||!/^image\/jpeg(?:;|$)/iu.test(r.headers.get("content-type")??"")||
+    (r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==1490347)){await r.body?.cancel();throw Error("Tosselilla map unavailable or changed");}
+ const bytes=await readSourceResponse(r,"bytes"),digest=createHash("sha256").update(bytes).digest("hex");
+ if(bytes.byteLength!==1490347||digest!==tosselillaMapDigest)throw Error("Tosselilla map changed");
+ return {digest,text};
+}
+const photoReviews=[helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews];
 const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
  const review=photoReviews.find(r=>r.url===url);
  if(!review||article?.digest!==review.digest||typeof article.text!=="string")throw Error("Unverified Swedish photo review");
@@ -215,5 +256,5 @@ const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
 },"swedishAmenities");
 export const swedishPhotoAmenityPages=amenities.pages;
 export function refreshSwedishPhotoAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
- return amenities.refreshSweden(facilities,previousSections,url=>url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
+ return amenities.refreshSweden(facilities,previousSections,url=>url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
 }
