@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {refreshAdmission} from "../scripts/admission.mjs";
 import rules from "../data/admission-sources.json" with {type:"json"};
-import {outdoorStandingRules153,outdoorStandingReceipts153,isOutdoorStandingRule153,inactiveLegacyOutdoor153,parseOutdoorStandingArticle153} from "../scripts/swedish-outdoor-standing-admission-153.mjs";
+import {outdoorStandingRules153,outdoorStandingReceipts153,isOutdoorStandingRule153,inactiveLegacyOutdoor153,parseOutdoorStandingArticle153,kostaStandingScopeDigest160} from "../scripts/swedish-outdoor-standing-admission-153.mjs";
 const today="2027-01-02",stamp="2027-01-02T12:30:00Z";
 const exact=id=>{const r=outdoorStandingReceipts153[id],rule=outdoorStandingRules153[id];return {canonical:r.canonical??rule.url,title:r.title,digest:r.digest,text:r.proofs.join(" ")};};
 for(const [id,rule] of Object.entries(outdoorStandingRules153)){
@@ -72,4 +72,16 @@ test("Parken, Lundegård and Saxnäs preserve exact scopes and no current histor
  const p=get("parkenbadet");assert.ok(p.prices[0].includes("när badet är öppet"));assert.ok(p.terms[2].includes("mot intyg"));
  const l=get("lundegards-beachpool");assert.deepEqual(l.prices,["Barn under 2 år: kostnadsfritt tillsammans med en vuxen"]);assert.ok(l.terms[2].includes("inte bekräftade för 2027"));
  const s=get("sydpoolen-saxnas");assert.ok(s.prices[0].includes("Campingbokning 7 nätter"));assert.ok(s.terms[1].includes("inte generellt"));assert.ok(s.terms[2].includes("märkt 2026"));
+});
+
+test("Kosta Lodge bounded normalized offer digest ignores the separate Safari footer but not changes inside the offered stay",()=>{
+ const a={headings:["Ställplatser","Kosta Safariparks ställplats"],text:"Ställplatser Ställ husbilen mitt i småländska glasriket! Verified pool rules. Kosta Safariparks ställplats Other property footer."};
+ const digest=kostaStandingScopeDigest160(a);assert.equal(digest.length,64);
+ assert.equal(kostaStandingScopeDigest160({...a,text:a.text.replace("Other property footer","Updated Safari unrelated info")}),digest);
+ assert.notEqual(kostaStandingScopeDigest160({...a,text:a.text.replace("Verified pool rules","Pool inclusion changed")}),digest);
+ assert.equal(kostaStandingScopeDigest160({...a,headings:["Ställplatser","Other destination"]}),undefined);
+ assert.equal(kostaStandingScopeDigest160({...a,text:a.text+" Kosta Safariparks ställplats"}),undefined);
+ assert.equal(kostaStandingScopeDigest160({...a,text:"Other offer "+a.text}),undefined);
+ const rule=outdoorStandingRules153["kosta-lodge-poolomrade"];
+ assert.throws(()=>parseOutdoorStandingArticle153({...exact("kosta-lodge-poolomrade"),...a,digest:"0".repeat(64)},rule,today),/Changed/);
 });

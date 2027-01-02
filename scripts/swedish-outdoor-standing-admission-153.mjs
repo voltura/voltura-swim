@@ -1,3 +1,4 @@
+import {createHash} from "node:crypto";
 import {swedishAmenityArticle} from "./swedish-amenity-article.mjs";
 import {sudersandVisibleArticle156,sudersandPoolUrl156} from "./swedish-sudersand-stream156.mjs";
 
@@ -546,11 +547,28 @@ export function inactiveLegacyOutdoor153(facility,section,rule,today){
  const title=section==="huarodsbadet"?"Priser och badentré":"Dagsentré (2026)";
  return rule.title===title&&rule.url===outdoorStandingRules153[section].url&&rule.validTo==="2026-12-31"&&today>rule.validTo;
 }
+// The operator's page contains two different properties. The complete visible
+// Kosta Lodge standing-offer block (before the separate Safaripark H1) was
+// re-reviewed 2027-01-02. Whole-page digest changed from cccc8a... to
+// 35f87d36058286817e72e75c449e7b7fcee5d56f35f32d3948dd697d822bf9f6; all
+// existing exact proofs, canonical and title remained. The owner activities
+// and destination pages still have the original verified complete digests.
+// Pin the entire relevant visible block, not just individual keywords, so
+// unrelated text after the distinct property cannot reopen this fact.
+const kostaStandingScope160="a6689ff268a7227c1fbf1c738851decc57546a4dc24f8a51a28f6a58dbddadab";
+export function kostaStandingScopeDigest160(article){
+ const text=article?.text,heading="Kosta Safariparks ställplats";
+ if(typeof text!=="string"||!Array.isArray(article.headings)||article.headings.join("|")!=="Ställplatser|"+heading||
+    !text.startsWith("Ställplatser Ställ husbilen mitt i småländska glasriket! ")||text.split(heading).length!==2)return undefined;
+ const end=text.indexOf(heading);
+ if(end<=0)return undefined;
+ return createHash("sha256").update(text.slice(0,end).trim()).digest("hex");
+}
 export function parseOutdoorStandingArticle153(article,rule,today){
  const section=Object.keys(outdoorStandingRules153).find(id=>isOutdoorStandingRule153(id,id,rule));
  if(!section||today<rule.validFrom||today>rule.validTo)throw Error("Unexpected outdoor seasonal admission period");
  const r=outdoorStandingReceipts153[section];
- if(article?.canonical!==(r.canonical??rule.url)||article.title!==r.title||article.digest!==r.digest||
+ if(article?.canonical!==(r.canonical??rule.url)||article.title!==r.title||(article.digest!==r.digest&&!(section==="kosta-lodge-poolomrade"&&kostaStandingScopeDigest160(article)===kostaStandingScope160))||
     typeof article.text!=="string"||!r.proofs.every(p=>article.text.includes(p)))throw Error("Changed outdoor seasonal admission or venue identity");
  return {prices:[...r.prices],terms:[...r.terms]};
 }
