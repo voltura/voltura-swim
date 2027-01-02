@@ -1174,6 +1174,29 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{cafe:"Ekki er sérstakt kaffihús í afmörkuðu almennu sundlaugarsvæði Barðslaugar á Sólgörðum. Matur og setustofa sem Sóti Lodge auglýsir eru í gistihúsinu við hlið laugarinnar, ekki sama baðrými. Ekki er verið að staðfesta aðgang að veitingum gistihússins eða opnun laugarinnar árið 2027; leitið staðfestingar hjá rekstraraðila."},
   },
 
+  // 140: adopted 2026 regional fire authority property-use inventory
+  // https://www.arborg.is/media/stefnur/Brunavarnaaaetlun-BA-samthykkt-2026.pdf
+  // p41 native 2027-01-02T05:05:22.229Z
+  // SHA8c9ce5ebec26819e61457bcf80f6c3d855705ab159049fd8c21b9dbff94ee5f0
+  // specifies Stjörnusteinar 1A, 825 as "Sundlaug búningsklefar Stokkseyri".
+  // Current municipal inventory confirms the ordinary outdoor bathing
+  // footprint below; the distinct sports hall is at Eyrarbraut 39
+  // https://www.arborg.is/ibuar/fristund-og-sundlaugar/ithrottamannvirki/
+  // native 2027-01-02T05:05:37.726Z
+  // SHA24fc2b3f4f59a8eb2af64c7e7db77677e817dbbbbdd4b3cd4ef05bf462f5a66e.
+  // This separately documented sports hall is not part of pool admission.
+  {
+    sectionId:"is-sundlaugin-stokkseyri",
+    destination:["Sundlaugin Stokkseyri","","8200","Sundlaugin Stokkseyri","Stjörnusteinum 1a, 825 Stokkseyri","outdoor",false],
+    website:"https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundlaug-stokkseyrar",
+    url:"https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundlaug-stokkseyrar",
+    checkedAt:"2027-01-02T05:05:37.640Z",digest:"e1a2d784d14ef298509a3979242b8030c95aa07167347f22fffe833345b444ab",
+    poolNames:["18 m útilaug","Vaðlaug"],scopedPhysical118:true,validTo,until,
+    prior:{gym:{available:null}},absent:["gym"],
+    amenities:{gym:"Rúmgóðir karla- og kvennabúningsklefar eru í sundlaugarbyggingunni."},
+    amenityGuidance:{gym:"Ekki er sérstakur líkamsræktarsalur innan afmarkaðs sundlaugarsvæðis Sundlaugar Stokkseyrar við Stjörnusteina 1A. Þar eru útilaug, vaðlaug, heitir pottar og búningsklefar; íþróttahúsið er sjálfstætt íþróttamannvirki að Eyrarbraut 39. Þetta segir ekkert um opnun, verð eða aðgang að annarri íþróttaaðstöðu."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
