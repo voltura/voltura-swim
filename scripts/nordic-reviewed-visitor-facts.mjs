@@ -40,6 +40,7 @@ import {applyThreePoolPhotos151} from "./norwegian-three-pool-photos151.mjs";
 import {applyLillestromTowers151} from "./norwegian-lillestrom-towers151.mjs";
 import {applyThreeCurrentFacts151} from "./norwegian-three-current-facts151.mjs";
 import {applyVenueAdaptations152} from "./norwegian-venue-adaptations152.mjs";
+import {applySpaStructures152} from "./norwegian-spa-structures152.mjs";
 import {applyStovnerTower147} from "./norwegian-stovner-tower147.mjs";
 import {applyAustevollTower147} from "./norwegian-austevoll-tower147.mjs";
 import {applyAustrattTower146} from "./norwegian-austratt-tower146.mjs";
@@ -301,6 +302,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyLillestromTowers151(market,facility,section,entry,checkedAt))changed=true;
   if(applyThreeCurrentFacts151(market,facility,section,entry,checkedAt))changed=true;
   if(applyVenueAdaptations152(market,facility,section,entry,checkedAt))changed=true;
+  if(applySpaStructures152(market,facility,section,entry,checkedAt))changed=true;
   if(applyStandaloneTower147(market,facility,section,entry,checkedAt))changed=true;
   if(applyValerPhysical143(market,facility,section,entry,checkedAt))changed=true;
   if(applyRoykenEvidence142(market,facility,section,entry,checkedAt))changed=true;
