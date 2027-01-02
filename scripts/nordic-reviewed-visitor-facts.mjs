@@ -46,6 +46,7 @@ import {applyVenueAdaptations152} from "./norwegian-venue-adaptations152.mjs";
 import {applySpaStructures152} from "./norwegian-spa-structures152.mjs";
 import {applyShallowPools152} from "./norwegian-shallow-pools152.mjs";
 import {applyComparativePools152} from "./norwegian-comparative-pools152.mjs";
+import {applyDesignatedPools153} from "./norwegian-designated-pools153.mjs";
 import {applyStovnerTower147} from "./norwegian-stovner-tower147.mjs";
 import {applyAustevollTower147} from "./norwegian-austevoll-tower147.mjs";
 import {applyAustrattTower146} from "./norwegian-austratt-tower146.mjs";
@@ -313,6 +314,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applySpaStructures152(market,facility,section,entry,checkedAt))changed=true;
   if(applyShallowPools152(market,facility,section,entry,checkedAt))changed=true;
   if(applyComparativePools152(market,facility,section,entry,checkedAt))changed=true;
+  if(applyDesignatedPools153(market,facility,section,entry,checkedAt))changed=true;
   if(applyStandaloneTower147(market,facility,section,entry,checkedAt))changed=true;
   if(applyValerPhysical143(market,facility,section,entry,checkedAt))changed=true;
   if(applyRoykenEvidence142(market,facility,section,entry,checkedAt))changed=true;
