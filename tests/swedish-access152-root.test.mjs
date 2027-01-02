@@ -3,7 +3,7 @@ import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
 import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
 import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
 const now="2027-01-02T13:00:00Z";
-const exact=[["korsavads-simhall","accessible",true],["korsavads-simhall","hotTub",false],["korsavads-simhall","divingTower",false],["boxholms-simhall","accessible",true],["borgholms-badhus","accessible",true]];
+const exact=[["korsavads-simhall","accessible",true],["korsavads-simhall","hotTub",false],["korsavads-simhall","divingTower",false],["boxholms-simhall","accessible",true],["borgholms-badhus","accessible",true],["bjuvs-friluftsbad","hotTub",false],["soderkopings-friluftsbad","gym",false],["soderkopings-friluftsbad","divingTower",false],["soderkopings-friluftsbad","relaxArea",true],["vinslovs-friluftsbad","gym",false],["vinslovs-friluftsbad","divingTower",false],["vinslovs-friluftsbad","relaxArea",true],["kvidinge-friluftsbad","relaxArea",true]];
 for(const [id,key,expected] of exact)test(id+" exact named access or physical scope "+key,async()=>{
 const r=swedishAmenityReviews.find(x=>x.sectionId===id&&x.key===key);assert.equal(r.available,expected);
 const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
