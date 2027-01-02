@@ -4,7 +4,7 @@ import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
 import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
 import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
 const now="2027-01-02T13:00:00Z";
-const exact=[["vana-spa-borlange","divingTower"],["vana-spa-eskilstuna","divingTower"],["vana-spa-eskilstuna","hotTub"],["vana-spa-karlstad","divingTower"],["vana-spa-kiruna","divingTower"],["hjortviken-pool-club","divingTower"],["hjortviken-pool-club","hotTub"],["hjortviken-pool-club-utomhus","divingTower"],["hjortviken-pool-club-utomhus","hotTub"],["akerblads-spa","divingTower"]];
+const exact=[["vana-spa-borlange","divingTower"],["vana-spa-eskilstuna","divingTower"],["vana-spa-eskilstuna","hotTub"],["vana-spa-karlstad","divingTower"],["vana-spa-kiruna","divingTower"],["hjortviken-pool-club","divingTower"],["hjortviken-pool-club","hotTub"],["hjortviken-pool-club-utomhus","divingTower"],["hjortviken-pool-club-utomhus","hotTub"],["akerblads-spa","divingTower"],["nynas-havsbad-spa","gym"],["nynas-havsbad-spa","divingTower"],["mora-hotell-spa","divingTower"],["sarohus-saro-kalla-spa","divingTower"],["lejondals-slott-spa","divingTower"],["elisefarm-spa","divingTower"],["stufvenas-gastgifveri-spa","divingTower"],["lannalodge-spa","divingTower"]];
 for(const [id,key] of exact)test(id+" exact named aquatic section "+key,async()=>{
  const r=swedishAmenityReviews.find(r=>r.sectionId===id&&r.key===key);
  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
