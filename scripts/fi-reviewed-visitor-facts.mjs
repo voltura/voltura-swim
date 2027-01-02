@@ -2792,6 +2792,23 @@ const reviewedVisitorFacts = [
       { url: "https://www.campcation.com/fi/campsite/hellnas-marina-bastu/",
         checkedAt: "2026-12-30T07:09:54.010Z",
         correctedAddress: "Hamnvägen 15, 66710 Kaitsor" },
+
+      // Current exact ordinary day sauna in completed 2026 harbour service
+      // building, with shower, dressing and sea-view cooling terrace;
+      // private Boathouse group sauna is explicitly separate. Native day sauna
+      // SHA 05b699089b4c7c322679124952ce04d68a43df4b46911221b77a239cb605584d.
+      // Current whole 2026–27 service building inventory includes sauna,
+      // WC/shower, shared kitchen/lounge and laundry:
+      // https://hellnasmarina.com/husbil-husvagn native 2027-01-02T06:11:04.126Z
+      // SHA cae4cdc5416aa67112deb8882e99ecde25543739e4bb72d558ec74c49a9f0609.
+      // Municipal exact day sauna identity and shower/changing support:
+      // https://www.vora.fi/visitvora/aktiviteter/bastur/ native 06:11:04.055Z
+      // SHA 2a46f0834a197457b390f98268a00001a69ea27087bb7a6731e0d6b570cd53e4.
+      // Independent Yle construction reporting identifies the same new
+      // municipal/operator servicehouse sauna/camping kitchen/laundry scope:
+      // https://yle.fi/a/7-10090141 native 06:11:04.021Z SHA
+      // 318ee0ebe3a46f53327018b5953431caf660c136d00263d77938ccab705d7f74.
+      {url:"https://hellnasmarina.com/bastu",sectionId:"fi-hellnas-marina-sauna-voyri",checkedAt:"2027-01-02T06:11:04.139Z",digest:"5d0d0cdc18880d4c40b1d33aeaf740744213e344759ba0cc00880d18ed17a991",scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{gym:false},amenityNotes:{gym:"Hellnäs Marinas ordinarie dagsbastu i det nya servicehuset har bastu, dusch, omklädningsrum och avsvalkningsterrass, men inget eget gym för självständig träning. Servicehusets campingkök, sällskapsrum och tvätt samt Boathouses separat bokade bastuavdelning och andra hamntjänster är skilda tjänster."}},
     ] },
   { section: "fi-helsingin-suomalaisen-yhteiskoulun-uimahalli", name: "Helsingin Suomalaisen Yhteiskoulun uimahalli",
     code: "091", environment: "indoor", address: "Isonnevantie 8, 00320 Helsinki",
