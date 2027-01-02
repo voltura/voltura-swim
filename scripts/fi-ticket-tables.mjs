@@ -7089,3 +7089,40 @@ finnishTicketTables.push({
     terms:["Pyyhe sisältyy hintaan. Isommat ryhmät sekä sunnuntait ja pyhät sopimuksen mukaan.","Savusauna voidaan varata erikseen Jätkänkämpän ravintolasta; tiedustele vapaita vuoroja etukäteen.",
       "Yksityisryhmien tuotetiedot: https://www.visitfinland.com/en/product/c5fe7f31-b8a1-4eca-b1be-8756c0cb6935/smoke-sauna-evening-for-groups-in-jatkankamppa-rauhalahti/"]}],
 });
+
+// Current complete Finnish standing-by-request tariff native
+// 2027-01-02T12:16:59.742Z SHA256
+// 5e5dca464334f5915838777bb3913acd277616841997b4d5bacbf30e6560d102.
+// Same operator current English 12:16:59.989Z SHA256
+// 88be2c7084dd217b7e3c596a83ffc30ae400c0ef366ca61a0af421bc86c4ae0f
+// confirms the individual rates, both combination prices, the year-round
+// five-sauna package and the seasonal steam barrel. The Finnish page
+// explicitly supplies the seven-sauna summer-only package. A standing
+// private rate is not a public ticket or a promise of availability.
+const urpola156Prior=finnishTicketTables.find(item=>item.section==="fi-urpolan-kartano-viikinkisauna-humppila");
+const urpola156At="2027-01-02T12:16:59.742Z";
+urpola156Prior.retiredAt=urpola156At;
+finnishTicketTables.push({...urpola156Prior,retiredAt:undefined,currentProof:undefined,
+  checkedAt:urpola156At,previousUrl:urpola156Prior.url,url:"https://www.urpolankartano.fi/saunat/",
+  digest:"45b37a042508322f42bd75d0927384fbfb2511a095a79e5eb996a04c9b46b53c",
+  evidence:["Viikinkisaunan saunamaailma kuumakylpyineen, pesu- ja pukeutumistilat, wc ja takkatupa ovat käytössä tilauksesta ympäri vuoden.",
+    "Savusaunan lämmitys 550€ Laivasaunan lämmitys 390€ Savu- ja Laivasaunan lämmitys samana iltana 900€",
+    "Laiva- ja jonkun muun pienemmistä saunoistamme lämmitys samana iltana 650€",
+    "Puumajasaunan lämmitys 300€ / Saatavilla vain toukokuusta syyskuuhun",
+    "Selkäsaunan lämmitys 300€ Maisemasaunan lämmitys 300€ Pellettisaunan lämmitys 300€",
+    "Keinusaunan lämmitys 300€ / Saatavilla vain toukokuusta syyskuuhun",
+    "Kuumakylpy Helka 240€ Höyrykylpytynnyri Obelix 150€ / Saatavilla vain toukokuusta syyskuuhun",
+    "Henkilömaksu 9€ / henkilö sis. pyyhe, shampoo ja saippua",
+    "Hinta: 1800€ + henkilömaksu 9€ / henkilö","7 saunaa ja 2 kylpyä Saatavilla vain toukokuusta syyskuuhun",
+    "Hinta: 2300€ + henkilömaksu 9€ / henkilö"],
+  offers:urpola156Prior.updated,seedOffers:urpola156Prior.offers,updated:[
+    {...urpola156Prior.updated[0],prices:[...urpola156Prior.updated[0].prices,
+      "Savu- ja laivasauna samana iltana 900 €","Laivasauna ja yksi pienemmistä saunoista samana iltana 650 €",
+      "Höyrykylpytynnyri Obelix 150 € (vain touko–syyskuu)"],
+      terms:[...urpola156Prior.updated[0].terms,
+        "Hintaan kuuluu uimalammen, grillikatoksen, takkatuvan, WC:n ja pesu- ja pukutilojen käyttö; mahdolliset ruokailut erikseen."]},
+    {title:"Saunamaraton, viisi saunaa ja kuumakylpy",scope:"Yksityisryhmän ennakkovaraus",prices:["1 800 € + 9 €/henkilö"],
+      terms:["Sisältää savu-, laiva-, selkä-, pelletti- ja maisemasaunat sekä kuumakylvyn. Henkilömaksuun sisältyvät pyyhe, shampoo ja saippua."]},
+    {title:"Saunamaraton, seitsemän saunaa ja kaksi kylpyä",scope:"Vain touko–syyskuu, yksityisryhmän ennakkovaraus",prices:["2 300 € + 9 €/henkilö"],
+      terms:["Viiden saunan paketin lisäksi puumaja- ja keinusauna sekä höyrykylpy; vain touko–syyskuussa. Tarkista vapaa aika operaattorilta."]}
+  ]});
