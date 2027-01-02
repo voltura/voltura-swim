@@ -4,7 +4,7 @@ import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
 import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
 import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
 const now="2027-01-02T13:00:00Z";
-const exact=[["bolidens-badhus","hotTub"],["bolidens-badhus","divingTower"],["bolidens-badhus","relaxArea"],["burea-badhus","divingTower"],["burea-badhus","relaxArea"],["burtrask-badhus","relaxArea"],["byske-badhus","relaxArea"],["jorns-badhus","hotTub"],["jorns-badhus","divingTower"],["lovangers-badhus","relaxArea"]];
+const exact=[["bolidens-badhus","hotTub"],["bolidens-badhus","divingTower"],["bolidens-badhus","relaxArea"],["burea-badhus","divingTower"],["burea-badhus","relaxArea"],["burtrask-badhus","relaxArea"],["byske-badhus","relaxArea"],["jorns-badhus","hotTub"],["jorns-badhus","divingTower"],["lovangers-badhus","relaxArea"],["sense-spa-lulea","cafe"],["carlia-spa-club-lagoon","cafe"],["carlia-spa-club-lagoon","divingTower"],["scandic-sodra-kajen-wellness","cafe"],["scandic-sodra-kajen-wellness","divingTower"],["santai-spa-skogshojd","divingTower"],["bohusgarden-spa","divingTower"],["clarion-grand-ostersund-relax","divingTower"]];
 for(const [id,key] of exact)test(id+" exact named aquatic section "+key,async()=>{
  const r=swedishAmenityReviews.find(r=>r.sectionId===id&&r.key===key);
  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
