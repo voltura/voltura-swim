@@ -301,6 +301,13 @@ function exactOutdoorNegative(section,entry,key,negativeEnd){
 
 function sameAddress(section, review) {
   if ((section.address ?? null) === review.address) return true;
+  // Actual retained Kaupinoja listing has no street address; the original
+  // same-site seed includes its verified address. Exact point and owner.
+  if(review.section==="fi-kaupinojan-sauna-tampere"&&review.address===null&&
+      review.website==="https://talviuimarit.fi/"&&section.website===review.website&&
+      section.address==="Kaupinpuistonkatu 1A, 33500 Tampere"&&isDeepStrictEqual(section.location,[61.51525,23.80443])&&
+      section.sources?.facts?.url===review.website&&review.entries.some(e=>e.url==="https://talviuimarit.fi/palvelut-2/"&&
+        e.digest==="6a2050de8d7ecaaa5d21f47a5ec3cae8820e19cc3e046ce9f7e9157861fd2292"))return true;
   // Exact reviewed Ankkalampi delegated building address; retained actual
   // section may lack address while the existing seed has this spelling.
   // Neither variant changes address or pin, and unrelated addresses fail.
@@ -1135,6 +1142,8 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-kaupinojan-sauna-tampere","Kaupinojan sauna","https://talviuimarit.fi/","Kaupinpuistonkatu 1A, 33500 Tampere","indoor",false,"https://talviuimarit.fi/palvelut-2/","6a2050de8d7ecaaa5d21f47a5ec3cae8820e19cc3e046ce9f7e9157861fd2292","2027-06-30",["gym"],[]],
+      ["fi-kaupinojan-sauna-tampere","Kaupinojan sauna","https://talviuimarit.fi/",null,"indoor",false,"https://talviuimarit.fi/palvelut-2/","6a2050de8d7ecaaa5d21f47a5ec3cae8820e19cc3e046ce9f7e9157861fd2292","2027-06-30",["gym"],[]],
       ["fi-vetokannaksen-talviuimapaikka","Vetokannaksen talviuimapaikka","https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/vetokannaksen-talviuimapaikka","Vantaanlaaksontie 3, 01610 Vantaa","outdoor",false,"https://www.vantaa.fi/fi/ajankohtaista/uutinen/vetokannaksen-talviuimarit-voivat-ostaa-kulkuoikeuden-pukutiloihin-tammikuuksi","47242a7dbaac254b6b199756077450f185bbc1b3e969d06f40226465b832b294","2027-01-31",["hotTub"],[]],
       ["fi-aisti-sauna-spa","AISTI Sauna & Spa","https://lehmonkarkiresort.fi/aisti-sauna-spa/","Lehmonkärjentie 180, 17320 Asikkala","mixed",true,"https://lehmonkarkiresort.fi/aisti-sauna-spa/","31f9c0003b83b295922b669e292ef2e95f3d3d9e6c98f5b3ca5fd7a0f64967df","2027-06-30",["gym"],[["Lämmitetty ulkoallas","leisure",1]]],
       ["fi-metsakylpyla-lahde-tahko","Metsäkylpylä Lähde","https://www.panoramahotel.fi/metsakylpyla/","Tahkomäentie 335, 73310 Nilsiä","outdoor",true,"https://ri-eg.com/Panorama-Landscape-Hotel","7dd900d080cfa6ede27a86734bff6dde311e0f621f3c1b7356427b77f4d8383f","2027-06-30",["divingTower"],[["Lämminvesiallas (ulkoallas)","leisure",1],["Lähdevesiallas (ulkoallas)","leisure",1],["Allaspaviljongin lämpimät altaat","leisure",3]]],
@@ -1267,6 +1276,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped123Amenity&&(!scoped123Amenity||
+        section.id==="fi-kaupinojan-sauna-tampere"&&(!isDeepStrictEqual(section.location,[61.51525,23.80443])||section.sources?.facts?.url!=="https://talviuimarit.fi/")||
         section.id==="fi-vetokannaksen-talviuimapaikka"&&key==="hotTub"&&(!isDeepStrictEqual(section.location,[60.27001,24.881071])||section.sources?.facts?.url!=="https://api.hel.fi/servicemap/v2/unit/56455/")||
         section.id==="fi-saunaravintola-kaihu-mikkeli"&&key==="hotTub"&&(section.poolCount!==undefined||!isDeepStrictEqual(section.pools[0]?.temperature,[28,28])||section.pools[0]?.temperatureSource?.url!=="https://www.raflaamo.fi/fi/ravintola/mikkeli/saunaravintola-kaihu"||section.pools[0]?.temperatureSource?.checkedAt!=="2027-01-02T00:48:28.453Z")||
         section.id==="fi-villa-vihta-ikaalinen"&&(!isDeepStrictEqual(section.location,[61.77929,23.04471])||section.sources?.facts?.url!=="https://www.saunafestivaalit.fi/villa-vihta/yleiset-vuorot")||
