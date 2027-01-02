@@ -71,6 +71,7 @@ import {recordDanishScopedBosei137} from "./danish-bosei-physical137.mjs";
 import {recordDanishScopedAeroe138} from "./danish-aeroe-physical138.mjs";
 import {recordDanishScopedVorbasse138} from "./danish-vorbasse-physical138.mjs";
 import {recordDanishScopedMaribo138} from "./danish-maribo-physical138.mjs";
+import {recordDanishScopedHumlehoej139} from "./danish-humlehoej-physical139.mjs";
 import {recordDanishScopedPhysical110} from "./danish-scoped-physical110.mjs";
 import {recordSofiebadetScope} from "./danish-sofiebadet-scope.mjs";
 import {naestvedPublicGymUrl,naestvedPublicGymDigest,naestvedPublicGymProof} from "./danish-naestved-public-gym.mjs";
@@ -226,6 +227,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.danishAeroe138ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishVorbasse138ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishMaribo138ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
+    if(review.danishHumlehoej139ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.norwegianNewVenue129ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.nordnesGym131===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.arndalBookedGroup131===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
@@ -287,6 +289,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   if(review.danishAeroe138ValidTo!==undefined)return recordDanishScopedAeroe138(section,review,source);
   if(review.danishVorbasse138ValidTo!==undefined)return recordDanishScopedVorbasse138(section,review,source);
   if(review.danishMaribo138ValidTo!==undefined)return recordDanishScopedMaribo138(section,review,source);
+  if(review.danishHumlehoej139ValidTo!==undefined)return recordDanishScopedHumlehoej139(section,review,source);
   if(review.norwegianNewVenue129ValidTo!==undefined)return recordNorwegianNewVenue129(section,review,source,evaluatedAt);
   if(review.oebroKurbadGym132===true)return recordOebroKurbadGym132(section,review,source,evaluatedAt);
   if(review.haraldslundAccess136===true)return recordHaraldslundAccess136(section,review,source,evaluatedAt);

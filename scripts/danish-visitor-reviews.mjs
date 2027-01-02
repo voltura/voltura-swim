@@ -30,6 +30,7 @@ import {danishBosei137Reviews} from "./danish-bosei-physical137.mjs";
 import {danishAeroe138Reviews} from "./danish-aeroe-physical138.mjs";
 import {danishVorbasse138Reviews} from "./danish-vorbasse-physical138.mjs";
 import {danishMaribo138Reviews} from "./danish-maribo-physical138.mjs";
+import {danishHumlehoej139Reviews} from "./danish-humlehoej-physical139.mjs";
 import {danishScopedPhysical110Reviews} from "./danish-scoped-physical110.mjs";
 import {sofiebadetScopeReview} from "./danish-sofiebadet-scope.mjs";
 import {naestvedPublicGymUrl,naestvedPublicGymDigest,naestvedPublicGymProof} from "./danish-naestved-public-gym.mjs";
@@ -86,6 +87,7 @@ export const danishVisitorReviews = [
   ...danishAeroe138Reviews,
   ...danishVorbasse138Reviews,
   ...danishMaribo138Reviews,
+  ...danishHumlehoej139Reviews,
   danishValhalBridge121Review,
   ...danishScopedPhysical110Reviews,
   sofiebadetScopeReview,
