@@ -6877,3 +6877,20 @@ finnishTicketTables.push({...virkkuPrior142,retiredAt:undefined,checkedAt:virkku
       terms:["Sarjakortit voimassa 2 vuotta ostopäivästä. Kuukausi-, puolivuosi- ja vuosikortit voimassa 1, 6 ja 12 kuukautta ostopäivästä; vuosikortin 11 kk / huoltokuukausi huomioitu. Vuosi- ja sarjakortin ladattavan kortin panttimaksu 4 €; pantti hyvitetään korttia palautettaessa, ellei kortille ladata lisää käyttökertoja."]},
   ],
 });
+
+// Municipality continues to publish the named outdoor prices effective
+// from 1.6.2026 without an end date. Native observations 2027-01-02T05:52:09.230Z
+// and 05:52:16.515Z agree on the exact article digest; second byte SHA
+// a2c81286cb666842cac824758774b825d92c4b9d9bc273cd0d3873380ab77efa.
+// This is the standing published tariff, not an announcement of the 2027 opening
+// or a promise that summer prices will remain unchanged.
+const monninkylaPrior142={title:"Päivälippu (asiakashinnat 1.6.2026 alkaen)",
+  prices:["Aikuinen 6 €","Lapsi 3 €","Eläkeläiset, työttömät, varushenkilöt, opiskelijat ja erityisryhmäläiset 4 €","Perhepäivälippu (2 aikuista ja 2 lasta) 12 €"],
+  terms:["Hinnasto 1.6.2026 alkaen; tarkista ennen kesäkautta 2027."]};
+finnishTicketTables.push({section:"fi-monninkylan-maauimala",facility:"fi-monninkylan-maauimala",owner:"Monninkylän maauimala",operator:"Askola",code:"018",
+  name:"Monninkylän maauimala",website:"https://askola.fi/vapaa-aika-ja-kulttuuri/liikunta/maauimala/",address:"Helkamäentie 32, 07230 Monninkylä",environment:"outdoor",
+  url:"https://askola.fi/vapaa-aika-ja-kulttuuri/liikunta/maauimala/",checkedAt:"2027-01-02T05:52:16.515Z",digest:"fafbcabdab1ae15f95199491a7457b477f87921c0f4390b75c27585d03fcb3bb",
+  evidence:["Monninkylän maauimala Helkamäentie 32, Askola","Asiakashinnat 1.6.2026 alkaen","Päivälippu Lapsi 3 € Eläkeläiset, työttömät, varushenkilöt, opiskelijat ja erityisryhmäläiset 4 € Aikuinen 6 € Perhepäivälippu 12 € (2 aikuista ja 2 lasta)",
+    "Kausikortit Perhekausikortti 120 € Lapsi 45 € Eläkeläiset, työttömät, varushenkilöt, opiskelijat ja erityisryhmäläiset (henkilökohtainen) 50 € Aikuinen 85 €"],
+  offers:[monninkylaPrior142],updated:[{...monninkylaPrior142,terms:["Kunnan sivun 2.1.2027 tarkistettu julkaistu hinnasto 1.6.2026 alkaen. Kesäkauden 2027 aukioloa tai lopullisia hintoja ei ole vahvistettu; tarkista ennen käyntiä.","Maksutavat: kortti, käteinen, Smartum ja Epassi; korttimaksua suositellaan."]},
+    {title:"Maauimalan kausikortit (julkaistu hinnasto 1.6.2026 alkaen)",prices:["Aikuinen 85 €","Lapsi 45 €","Eläkeläiset, työttömät, varushenkilöt, opiskelijat ja erityisryhmäläiset (henkilökohtainen) 50 €","Perhekausikortti 120 €"],terms:["Kesäkauden 2027 korttimyyntiä tai lopullisia hintoja ei ole vahvistettu."]}],through:"2027-03-31"});
