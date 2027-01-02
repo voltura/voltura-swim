@@ -1,3 +1,4 @@
+import {applyKleppTickets158Receipt} from "./norwegian-klepp-tickets158.mjs";
 import {applyBookvisit158Receipt} from "./norwegian-bookvisit-slots158.mjs";
 import {applyDaySpa157Receipt} from "./norwegian-day-spa157.mjs";
 import {applyReviewedGrimseyProgramme} from "./iceland-grimsey-current-hours.mjs";
@@ -1529,6 +1530,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (applyDecemberReview(candidate, reviewedSeed, checkedAt)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyDaySpa157Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyBookvisit158Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
+  if (reviewedSeed && applyKleppTickets158Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyNorefjellBooking157Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedGrimseyProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedOrimattilaProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
