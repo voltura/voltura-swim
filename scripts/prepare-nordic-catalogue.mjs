@@ -350,6 +350,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     }
     const northSchool=northernSchoolVenue(snapshot.market,facility);
     if(northSchool){
+      if(!await refreshFilters(facility,index,true))break;
       // The Elvetun and Breivikbotn dated group/reopening attestations
       // are not current recurring clocks and are not renewed by rereading
       // an unchanged historical article. Only Skjervøy has a standing

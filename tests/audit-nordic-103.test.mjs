@@ -157,6 +157,23 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         assert.ok(applyJessheimLocation(draft,section,entry,observed));
         assert.equal(section.address,"Kanalvegen 100, 2069 Jessheim");
       }
+      if(review.norwegianNewVenue130ValidTo){
+        const source={url:review.url,checkedAt:review.checkedAt}, key=Object.keys(review.amenities)[0], at=review.from??observed;
+        assert.ok(["no-breivikbotn-folkebad","no-kyrksaeterora-svommehall","no-skuret-sauna"].includes(section.id));
+        assert.ok(isNordicReviewDestination(seed.market,draft,section,entry,review,at));
+        section.amenities[key]={available:null};
+        const before=structuredClone(section);
+        if(review.from)assert.equal(recordNordicVisitorFacts(section,review,source,false,observed),false);
+        assert.equal(recordNordicVisitorFacts(section,review,source,false,at),true);
+        before.amenities[key]={available:true,source,validTo:review.norwegianNewVenue130ValidTo,guidance:review.amenityGuidance[key]};
+        if(section.id==="no-breivikbotn-folkebad"&&!before.sources.poolMeasurements){
+          before.pools=[{name:"Basseng",kind:"leisure",length:12.5,width:8.5},{name:"Boblebasseng",kind:"leisure"}];
+          before.sources.poolMeasurements=source;
+        }
+        assert.deepEqual(section,before);
+        assert.equal(recordNordicVisitorFacts(section,review,source,false,at),false);
+        continue;
+      }
       if(review.norwegianNewVenue129ValidTo){
         const source={url:review.url,checkedAt:review.checkedAt}, key=Object.keys(review.amenities)[0];
         assert.ok(["no-sandviken-sjobad","no-halsa-svommehall"].includes(section.id));

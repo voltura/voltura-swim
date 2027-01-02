@@ -1,3 +1,4 @@
+import {norwegianNewVenue130Readers} from "./norwegian-new-venue-physical130.mjs";
 import {solabadetPublicPanelDigest} from "./norwegian-solabadet-panels129.mjs";
 import {norwegianNewVenue129Readers} from "./norwegian-new-venue-physical129.mjs";
 import {isEknesTariff123} from "./norwegian-eknes-tariff123.mjs";
@@ -212,6 +213,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.danishScopedPhysical128ValidTo!==undefined&&danishScopedPhysical128Readers.has(rule.sectionId))page.readDocument=danishScopedPhysical128Readers.get(rule.sectionId);
     if(rule.danishScopedPhysical129ValidTo!==undefined&&danishScopedPhysical129Readers.has(rule.sectionId))page.readDocument=danishScopedPhysical129Readers.get(rule.sectionId);
     if(rule.norwegianNewVenue129ValidTo!==undefined&&norwegianNewVenue129Readers.has(rule.sectionId))page.readDocument=norwegianNewVenue129Readers.get(rule.sectionId);
+    if(rule.norwegianNewVenue130ValidTo!==undefined&&norwegianNewVenue130Readers.has(rule.sectionId))page.readDocument=norwegianNewVenue130Readers.get(rule.sectionId);
     if(rule.danishScopedPhysical110ValidTo!==undefined&&danishScopedPhysical110Readers.has(rule.url))page.readDocument=danishScopedPhysical110Readers.get(rule.url);
     if(rule.oebroKurbadMap===true&&rule.url===oebroKurbadMap)page.readDocument=readOebroKurbadMap;
     if(rule.url===hvidovreTariffUrl&&rule.pdfPage===9)page.readDocument=readHvidovreTariff;
