@@ -9772,6 +9772,19 @@
       "retainLastGoodOnFailure": true
     }
   ],
+  "ratansbadet": [
+    {
+      "url": "https://ratanscamping.se/",
+      "title": "Poolentré – ingår för camping- och stuggäster",
+      "format": "outdoorStanding153",
+      "heading": "Boendevillkor för Rätansbadet",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
+    }
+  ],
   "ribersborgs-kallbadhus": [
     {
       "url": "https://www.ribersborgskallbadhus.se/bad",
@@ -12050,6 +12063,17 @@
       "heading": "Poolområdet",
       "match": "Entréavgiften för andra gäster",
       "terms": "Entréavgiften för andra gäster|Barn under 15"
+    },
+    {
+      "url": "https://www.toftagarden.se/vanliga-fr%C3%A5gor",
+      "title": "Poolentré – ingår för hotellgäster",
+      "format": "outdoorStanding153",
+      "heading": "Inkluderat för boende på Hotell Toftagården",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "tollarpsbadet": [

@@ -392,6 +392,69 @@ Object.assign(outdoorStandingReceipts153, {
     ]
   }
 });
+// Wave156 direct current Rätan and Tofta exact standing pool inclusion, observed 12:08 UTC.
+// Rätans pool article https://ratanscamping.se/kontakt normalized SHA256 44b8be5b7e66ffb058ea5d6672d3e6ebeb3de99516101b94736b9b853a0c01e3
+// confirms exact two outdoor pools. https://ratanscamping.se/priser normalized 84633cf54cc225e606a607431af3c17be4429154b197bcf888a09b36b26ab8d0 explicitly labels 2023 tariff; do not reproduce it as current.
+// Tofta exact public pool article https://www.toftagarden.se/pub-pool normalized 51a6273b4760051723be79e29eae7b67a4857065ba911429bc72474f9ff9ffb3 confirms separate other guests paid entry; prior link retained.
+Object.assign(outdoorStandingRules153, {
+  "ratansbadet": {
+    "url": "https://ratanscamping.se/",
+    "title": "Poolentré – ingår för camping- och stuggäster",
+    "format": "outdoorStanding153",
+    "heading": "Boendevillkor för Rätansbadet",
+    "prices": true,
+    "requiredPriceRows": 1,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  },
+  "toftagarden-pool": {
+    "url": "https://www.toftagarden.se/vanliga-fr%C3%A5gor",
+    "title": "Poolentré – ingår för hotellgäster",
+    "format": "outdoorStanding153",
+    "heading": "Inkluderat för boende på Hotell Toftagården",
+    "prices": true,
+    "requiredPriceRows": 1,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  }
+});
+Object.assign(outdoorStandingReceipts153, {
+  "ratansbadet": {
+    "title": "Rätans Camping",
+    "digest": "2019665d4630df3b38cc01f8758fcc03c849c0ae1e50b6c9fa52285a9d4fa2e5",
+    "proofs": [
+      "Alla som bor på campingen eller i stugorna, har fri entre till badet.",
+      "Campingen har öppet året runt, reception och bad håller öppet från juni fram till mitten av augusti.",
+      "Det finns två pooler, omklädningsrum med duschar och bastu."
+    ],
+    "prices": [
+      "Fri entré till Rätansbadet för camping- och stuggäster"
+    ],
+    "terms": [
+      "Stående villkor på campingens egen aktuella webbplats: inkluderad badentré för gäster som bor på campingen eller i stugorna. Kontrollera 2027 års öppning och tillgång.",
+      "Utomhusbadet är säsongsöppet; campingens öppethållande året runt innebär inte att poolerna är öppna året runt.",
+      "Den separat publicerade prislistan är daterad 1 juli 2023; aktuella dagsbesöks- och säsongskortsavgifter är inte bekräftade för 2027."
+    ]
+  },
+  "toftagarden-pool": {
+    "title": "Vanliga frågor - Tofta",
+    "digest": "677acee7a8a0c45719dc65aad96f0df27d19c0c0ecb0810f6270300ce2fef08f",
+    "proofs": [
+      "Vi har en säsongsöppen pool som är 1,30m djup och alla boende gäster på Hotell Toftagården har fri tillgång till poolen.",
+      "Adress Spireavägen 14, 622 66 Gotlands Tofta"
+    ],
+    "prices": [
+      "Fri tillgång till poolen för boende på Hotell Toftagården"
+    ],
+    "terms": [
+      "Hotellets ordinarie frågor och svar bekräftar inkluderad tillgång till den säsongsöppna poolen för hotellgäster. Kontrollera 2027 års öppning och tillgång.",
+      "Hotellets separata poolinformation anger entréavgift för andra gäster i receptionen eller puben när den är bemannad, men aktuellt belopp anges inte.",
+      "Villkoret gäller boende på Hotell Toftagården, inte generellt boende i privata bostadsrättslägenheter på samma område eller fri dagsentré."
+    ]
+  }
+});
 export function isOutdoorStandingRule153(facility,section,rule){
  const expected=outdoorStandingRules153[section];
  return facility===section&&Boolean(expected)&&Object.entries(expected).every(([key,v])=>rule?.[key]===v);
