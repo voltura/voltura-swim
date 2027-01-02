@@ -3685,6 +3685,22 @@ const reviewedVisitorFacts = [
     code: "091", environment: "indoor", address: "Ostostie 4, 00940 Helsinki",
     website: "https://www.urheiluhallit.fi/hallit/kontula/",
     entries: [
+      // Current exact Urheiluhallit full facility/other-services enumeration
+      // four pool functions, sauna, gym, guided exercise, outdoor sun area,
+      // business group activity services and solarium; independent physical
+      // record specifically "Kahvila Ei" (existing 1970 hall).
+      // https://uimahalliportaali.fi/SwimmingHalls/Details/48
+      // native 2027-01-02T06:48:21.559Z SHA 325afc19a6db4bf8eaa22052f6e544c32a60606360ca3a712772f000397ae038.
+      // Owner exact page native 06:48:21.487Z SHA a56a4a3197004e02cf6354ed12974c59fa155a051e3cdb7f866521376840d7af.
+      // Current separate municipal TPR exact own hall inventory/solarium
+      // https://tpr.hel.fi/TPRalusta/notification/info/3845/ native 06:48:21.747Z
+      // SHA 94d77730a80c72d79676997a46686d1e7e6271407280e5418e042a3d8c880451.
+      // Separate same-address shopping-centre R-kiosk legally distinct premises:
+      // https://paatokset.hel.fi/fi/asia/hel-2026-014020/d0d44da4-a5d5-c1c9-85e5-a06079000000
+      // native 06:48:22.295Z SHA 4a0cf80b6682004efd0bb2b33c762b48c757a7b6a59502113d69ad957707af4f.
+      // No whole shopping centre, vending, nearby café operation or pricing claim.
+      {url:"https://www.urheiluhallit.fi/hallit/kontula/",sectionId:"fi-kontulan-uimahalli",checkedAt:"2027-01-02T06:48:21.487Z",digest:"f151ecd2b5b52519e5ca95fc39c3d35484a981a633778bec014b28f5629fdc47",scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{cafe:false},amenityNotes:{cafe:"Urheiluhallit Kontulan omassa uimahalli- ja liikuntatilassa ei ole erillistä varsinaista asiakaskahviota. Hallin muut palvelut ovat muun muassa ulkoalue, yritysten liikuntapalvelut ja solarium. Kontulan ostoskeskuksen erilliset kahvilat ja kioskit, myös samalla katuosoitteella, eivät kuulu tähän uimahallin omaan palveluun. Mahdollisia juoma- tai välipala-automaatteja ei ole arvioitu."}},
+
       { url: "https://www.urheiluhallit.fi/hallit/kontula/",
         checkedAt: "2026-12-30T04:21:24.635Z",
         digest: "f151ecd2b5b52519e5ca95fc39c3d35484a981a633778bec014b28f5629fdc47",
