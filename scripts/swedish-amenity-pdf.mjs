@@ -159,6 +159,40 @@ const ostraJokkmokkPdfAmenities=reviewedFilterArticles([ostraJokkmokkClassesRevi
       typeof article.text !== "string") throw Error("Unverified Jokkmokk PDF review");
   return article;
 }, "swedishAmenities");
+// Municipal 2023 completed-season renovation description; independent local
+// reopening article https://ww2.smedstorp.se/index.php/arkiverat/2023-reportage/1516-invigning-av-friluftsbadet
+// normalized SHA256 a7bf74a00a095079e6519b16dd90032cc7d9ad78a5c1ab7702c322130cac39bd
+// verifies actual reopening after renovation. Current municipality named venue
+// verified 2 January 2027, same address and facilities. No water-transfer or
+// individual adaptation guarantee.
+export const smedstorpAccess153Review={
+  market:"se",facilityId:"smedstorpsbadet",sectionId:"smedstorpsbadet",key:"accessible",available:true,
+  destination:["Smedstorpsbadet","Tomelilla kommun","1270","Smedstorpsbadet","Kommunalgatan 6","outdoor",false],
+  website:"https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html#h-Smedstorpsbadet",
+  url:"https://tomelilla.se/download/18.6c8201a718b6a9b83ca15b6f/1698668187738/Gladan_vaar.pdf#page=4",
+  checkedAt:"2027-01-02T10:45:45.000Z",validTo:"2027-05-31",
+  digest:"4a9db1b866e1ec01a1e3323d27a6575c5475d96387c73f7ab38ba5a22bc4dacf",
+  proof:"Hela anläggningen blir nu tillgänglighetsanpassad vilket den inte var fullt ut tidigare.",
+  guidance:"Kommunen beskriver tillgänglighetsanpassningen vid den genomförda totalrenoveringen 2023, med nya omklädnings-, dusch- och toalettutrymmen. Återinvigningen genomfördes i juni 2023. Bassänglyft, rullstolsöverföring och individuella hjälpmedel är inte verifierade; kontakta badet före besök. Badet är säsongsstängt."
+};
+export function verifySmedstorpAccess153Text(pages){
+  if(!Array.isArray(pages)||pages.length!==11)throw Error("Changed Smedstorp municipal edition");
+  const text=normal(pages[3]);
+  if(!text.includes("Smedstorpsbadet har totalrenoverats")||!text.includes(smedstorpAccess153Review.proof)||
+     !text.includes("nya byggnader i modulform som även rymmer en offentlig toalett"))throw Error("Changed Smedstorp adaptation evidence");
+  return text;
+}
+async function readSmedstorpAccess153(bytes){
+  if(!(bytes instanceof Uint8Array)||bytes.byteLength>4_000_000||Buffer.from(bytes.subarray(0,5)).toString("ascii")!=="%PDF-")throw Error("Invalid Smedstorp municipal PDF");
+  const digest=createHash("sha256").update(bytes).digest("hex");
+  if(digest!==smedstorpAccess153Review.digest)throw Error("Changed Smedstorp municipal PDF");
+  const {text:pages}=await extractText(bytes.slice(),{mergePages:false});
+  return {digest,text:verifySmedstorpAccess153Text(pages)};
+}
+const smedstorpPdfAmenities=reviewedFilterArticles([smedstorpAccess153Review],(article,url)=>{
+  if(url!==smedstorpAccess153Review.url||article?.digest!==smedstorpAccess153Review.digest||typeof article.text!=="string")throw Error("Unverified Smedstorp PDF review");
+  return article;
+},"swedishAmenities");
 const conflictChecked="2027-01-01T15:17:42.900Z";
 const conflictNote="Bokningsreglerna från 2024 kallar den högre hoppanordningen ett hopptorn (3 m). Kommunens aktuella simhallssida anger i stället sviktar på 1 och 3 m. Fast hoppplattform är därför inte verifierad; kontrollera aktuell utrustning och tillgång med simhallen.";
 // Current named municipal page SHA256 21f29c47911fca0b6d0b16c9fdd729321cb520b222f9aefe31d67bdb427691e2.
@@ -190,11 +224,12 @@ function retireBollnasTower(facilities,previous,stamp) {
     ...[{title:"Bokningsregler 2024",url:r.url},{title:"Aktuell simhallssida",url:r.website}].filter(l=>!links.some(x=>x.url===l.url))]};
   return true;
 }
-export const swedishPdfAmenityPages=(...args)=>[...(args[2]<"2027-01-01"?pdfAmenities.pages(...args):[]),...storumanPdfAmenities.pages(...args),...overtorneaPdfAmenities.pages(...args),...ostraJokkmokkPdfAmenities.pages(...args)];
+export const swedishPdfAmenityPages=(...args)=>[...(args[2]<"2027-01-01"?pdfAmenities.pages(...args):[]),...storumanPdfAmenities.pages(...args),...overtorneaPdfAmenities.pages(...args),...ostraJokkmokkPdfAmenities.pages(...args),...smedstorpPdfAmenities.pages(...args)];
 export async function refreshSwedishPdfAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
   const b=Date.parse(stamp)<Date.parse(conflictChecked)?await pdfAmenities.refreshSweden(facilities,previousSections,async url => readBollnasPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today):retireBollnasTower(facilities,previousSections,stamp);
   const s=await storumanPdfAmenities.refreshSweden(facilities,previousSections,async url => readStorumanPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today);
   const o=await overtorneaPdfAmenities.refreshSweden(facilities,previousSections,async url => readOvertorneaPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today);
   const j=await ostraJokkmokkPdfAmenities.refreshSweden(facilities,previousSections,async url => readOstraJokkmokkPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today);
-  return b||s||o||j;
+  const sm=await smedstorpPdfAmenities.refreshSweden(facilities,previousSections,async url => readSmedstorpAccess153(await fetchOfficial(url,"bytes")),trySource,stamp,today);
+  return b||s||o||j||sm;
 }
