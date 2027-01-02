@@ -141,6 +141,42 @@ export function planReykjavikAdmission(candidate, seed, checkedAt, plan) {
   }
 }
 
+// The Icelandic reviewed-seed admission merge is keyed by URL + scope. At
+// the January boundary it can restore the historical 8 December scope
+// beside the already verified Jan 1 successor. Retire only that exact
+// pair, never a conflicting, independently scoped or future-dated offer.
+function exactOwnedEdition(item, successor, checkedAt) {
+  const stamp=Date.parse(item.checkedAt);
+  if(!Number.isFinite(stamp)||stamp>Date.parse(checkedAt)||
+      (successor ? stamp<newYear : stamp<Date.parse("2026-12-08T00:00:00Z")||stamp>=newYear))return false;
+  return same(item,{
+    url:reykjavikAdmissionUrl,checkedAt:item.checkedAt,title:"Gjaldskrá sundlauga",
+    scope:successor?scope2027:scope,
+    prices:["Fullorðnir 2.100 ISK","Börn 0–9 ára í fylgd fá frítt",successor?"Börn 10–17 ára 410 ISK":"Börn 10–17 ára 400 ISK"],
+    terms:["Ókeypis aðgangur fyrir börn og ungmenni með lögheimili í Reykjavík gegn framvísun aðgangskorts þar sem við á."],
+  });
+}
+function ownedEditionPair(items,checkedAt) {
+  if(!(Date.parse(checkedAt)>=newYear))return null;
+  const owned=items.flatMap((item,index)=>ownsScope(item)?[index]:[]);
+  if(owned.length!==2)return null;
+  const predecessor=owned.find(i=>exactOwnedEdition(items[i],false,checkedAt));
+  const successor=owned.find(i=>exactOwnedEdition(items[i],true,checkedAt));
+  return predecessor!==undefined&&successor!==undefined?{predecessor,successor}:null;
+}
+export function retireReykjavikPredecessor(candidate,seed,checkedAt) {
+  let changed=false;
+  for(const {sections:[section]} of participatingPools(candidate,seed)){
+    const items=section.admission??[],pair=ownedEditionPair(items,checkedAt);
+    if(!pair)continue;
+    // The verified successor already exists. No new proof or timestamp
+    // is manufactured during a transport failure or seed-only refresh.
+    section.admission=items.filter((_,index)=>index!==pair.predecessor);
+    changed=true;
+  }
+  return changed;
+}
+
 export async function refreshReykjavikAdmission(candidate, seed, checkedAt, download) {
   const pools = participatingPools(candidate, seed);
   if (!pools.length) return false;
@@ -150,7 +186,13 @@ export async function refreshReykjavikAdmission(candidate, seed, checkedAt, down
   for (const { sections: [section] } of pools) {
     const previous = section.admission ?? [];
     const matching = previous.flatMap((item, index) => ownsScope(item) ? [index] : []);
-    if (matching.length > 1) continue;
+    if (matching.length > 1) {
+      const pair=ownedEditionPair(previous,checkedAt);
+      if(!pair||!(Date.parse(previous[pair.successor].checkedAt)<Date.parse(tariff.checkedAt)))continue;
+      section.admission=previous.map((item,index)=>index===pair.successor?tariff:item).filter((_,index)=>index!==pair.predecessor);
+      changed=true;
+      continue;
+    }
     if (matching.length === 1 && !(Date.parse(previous[matching[0]].checkedAt) < Date.parse(tariff.checkedAt))) continue;
     section.admission = matching.length ? previous.map((item, index) => index === matching[0] ? tariff : item) : [...previous, tariff];
     changed = true;

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import {
-  parseReykjavikAdmission, refreshReykjavikAdmission, reykjavikAdmissionUrl, reykjavikTariffNotice,
+  parseReykjavikAdmission, refreshReykjavikAdmission, retireReykjavikPredecessor, reykjavikAdmissionUrl, reykjavikTariffNotice,
 } from "../scripts/reykjavik-admission.mjs";
 
 const stamp = "2026-12-11T14:37:00.000Z";
@@ -107,4 +107,33 @@ test("Reykjavík decision's empty Drupal wrapper ID can rotate without certifyin
   assert.throws(() => parseReykjavikAdmission(page, rotating, "2027-01-01T00:00:00Z"), /Changed Reykjavík tariff evidence/u);
   assert.throws(() => parseReykjavikAdmission(page, rotating.replace(/(<div class="js-view-dom-id-[a-f0-9]{64}">)/u, "$1<aside role='alert'>Nýtt gjald</aside>"), "2026-12-31T04:50:00Z"), /Changed Reykjavík tariff evidence/u);
   assert.throws(() => parseReykjavikAdmission(page, rotating.replace("hækkar úr 1.500 kr. í 2.100 kr.","hækkar úr 1.500 kr. í 2.200 kr."), "2026-12-31T04:50:00Z"), /Changed Reykjavík tariff evidence/u);
+});
+
+
+test("Reykjavík exact 2027 successor retires only the reasserted old owned receipt",()=>{
+  const baseline={...seed,facilities:[structuredClone(select(seed))]},section=baseline.facilities[0].sections[0];
+  const old=section.admission.find(a=>a.url===reykjavikAdmissionUrl&&a.scope==="Stakt gjald í sund frá 8. desember 2026");
+  assert.ok(old);
+  const successor={...old,checkedAt:"2027-01-01T00:15:15.132Z",scope:"Stakt gjald í sund frá 1. janúar 2027",
+    prices:["Fullorðnir 2.100 ISK","Börn 0–9 ára í fylgd fá frítt","Börn 10–17 ára 410 ISK"]};
+  const independent={...successor,scope:"Independent family offer",prices:["1000 ISK"]};
+  section.admission=[successor,independent,old];
+  const now="2027-01-02T03:30:00Z",expected=structuredClone(baseline);
+  expected.facilities[0].sections[0].admission=[successor,independent];
+  assert.equal(retireReykjavikPredecessor(baseline,seed,now),true);
+  assert.deepEqual(baseline,expected);
+  assert.equal(retireReykjavikPredecessor(baseline,seed,now),false);
+  for(const mutate of [
+    c=>c.facilities[0].sections[0].admission[0].prices=["2.200 ISK"],
+    c=>c.facilities[0].sections[0].admission[2].prices=["399 ISK"],
+    c=>c.facilities[0].sections[0].admission.unshift(structuredClone(successor)),
+    c=>c.facilities[0].sections[0].admission[0].checkedAt="2027-01-03T00:00:00Z",
+    c=>c.facilities[0].sections[0].address="Wrong site",
+  ]){
+    const c=structuredClone(baseline);c.facilities[0].sections[0].admission=[structuredClone(successor),structuredClone(independent),structuredClone(old)];
+    mutate(c);const before=structuredClone(c);assert.equal(retireReykjavikPredecessor(c,seed,now),false);assert.deepEqual(c,before);
+  }
+  const historical=structuredClone(baseline);
+  historical.facilities[0].sections[0].admission=[successor,old];
+  assert.equal(retireReykjavikPredecessor(historical,seed,"2026-12-31T23:59:59Z"),false);
 });

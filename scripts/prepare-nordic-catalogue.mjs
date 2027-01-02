@@ -82,7 +82,7 @@ import { fetchIcelandOfficialClosure } from "./iceland-official-closure-status.m
 import { fetchLaugardalslaugAmenityNotice, laugardalslaugId, replaceLaugardalslaugAmenityNotice } from "./reykjavik-amenity-notice.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { assertVisibleIcelandHoursDocument } from "./iceland-operating-notices.mjs";
-import { planReykjavikAdmission, refreshReykjavikAdmission, reykjavikAdmissionUrl } from "./reykjavik-admission.mjs";
+import { planReykjavikAdmission, refreshReykjavikAdmission, retireReykjavikPredecessor, reykjavikAdmissionUrl } from "./reykjavik-admission.mjs";
 import { applyCopenhagenLiftFacts } from "./copenhagen-lift-access.mjs";
 import { migrateAarsSuccessor } from "./aars-successor.mjs";
 import { adapterVenueIdentityMatches, assertPageVenueIdentity, exactReviewedDanish42Destination } from "./danish-42-identity.mjs";
@@ -1533,6 +1533,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (retirePublishedSaudaPriceNote(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (retirePublishedKongsbergPriceNote(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (retireIcelandAnnualAdmission(candidate,checkedAt)) candidate.generatedAt=checkedAt;
+  if (reviewedSeed && retireReykjavikPredecessor(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   validateMarketCatalogue(candidate.market, candidate);
   return candidate;
 }
