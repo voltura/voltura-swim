@@ -422,7 +422,8 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
       assert.equal(modes.length,2);
       assert.deepEqual(modes.map(r=>r.address),[historical,current]);
-      assert.equal(review.entries.length,!luoto&&review.address===current&&review.entries.some(e=>e.scoped150Source)?4:1);
+      assert.equal(review.entries.length,luoto&&review.address===current?2:!luoto&&review.address===current&&review.entries.some(e=>e.scoped150Source)?4:1);
+      if(luoto&&review.address===current)assert.deepEqual(review.entries[1].amenities,{accessible:true});
       const entry=review.entries[0];
       if(!luoto&&review.address===current&&review.entries.some(e=>e.scoped150Source)){
         assert.deepEqual(review.entries.slice(1).map(e=>e.amenities),[{divingTower:false},{cafe:false},{relaxArea:true}]);
@@ -796,6 +797,15 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
           assert.ok(expected.digest && expected.sectionId === section.id);
           continue;
         }
+        if(section.id==="fi-holiday-club-salla"&&key==="divingTower"&&expected.scoped154Source){
+          // This legacy audit rewrites the older inventory to one named
+          // basin before replay. The current four-/three-basin shapes
+          // are tested in the dedicated exact-scope regression.
+          assert.deepEqual(section.pools,[{name:"Kuntoallas",kind:"lap",length:16}]);
+          assert.equal(expected.amenities.divingTower,false);
+          assert.deepEqual(section.amenities.divingTower,{available:null});
+          continue;
+        }
         assert.equal(section.amenities[key].available, expected.amenities[key], section.id);
         assert.equal(section.amenities[key].note, expected.amenityNotes?.[key], section.id);
         assert.equal(section.amenities[key].guidance, key === "classes" ? expected.classGuidance : expected.amenityNotes?.[key], section.id);
@@ -939,6 +949,11 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         dest.amenities[field]={available:false,source:{url:later.url,checkedAt:later.checkedAt},validTo:"2027-06-30",
           note:later.amenityNotes[field],guidance:later.amenityNotes[field]};
       }
+      const access=finnishVisitorReviews.find(r=>r.section===section.id&&r.address==="Makasiininkatu 5, 70100 Kuopio").entries.find(e=>e.scoped154Source);
+      assert.equal(access.checkedAt,"2027-01-02T11:14:39.347Z");
+      assert.deepEqual(access.amenities,{accessible:true});
+      assert.equal(dest.amenities.accessible.available,null);
+      dest.amenities.accessible={available:true,source:{url:access.url,checkedAt:access.checkedAt},validTo:"2027-06-30",note:access.amenityNotes.accessible,guidance:access.amenityNotes.accessible};
       applyDecemberReview(catalogue,fi,"2027-01-02T18:00:00Z");
       assert.deepEqual(catalogue,expected,section.id);
     }
