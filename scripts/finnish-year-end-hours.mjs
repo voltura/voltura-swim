@@ -66,6 +66,13 @@ function project(spec, source) {
     if (rows.length !== 7 || start <= validTo || end < start || end > through) throw Error("Invalid morning programme");
     hours.push({ ...hoursEntry(label, "swim", rows.map(row => day(row)), start, end, source), notes });
   }
+  // An elapsed, independently verified holiday is not refreshed by an
+  // ordinary timetable that no longer includes it.
+  if(spec.historicalExceptions && Date.parse(source.checkedAt)>=Date.parse(spec.alternateFrom)){
+    for(const row of exceptions)
+      if(spec.historicalExceptions.days.includes(row.from)&&row.from===row.to&&!row.unconfirmed)
+        row.source={url:spec.url,checkedAt:spec.historicalExceptions.checkedAt};
+  }
   return { hours, exceptions, ...(spec.extraUrl && {
     hoursSupplement: { url: spec.extraUrl, checkedAt: source.checkedAt },
   }) };
@@ -1134,6 +1141,13 @@ export const finnishYearEndEditions = [
   { id: "fi-kylpyla-vesileppis", code: "420", name: "Kylpylä Vesileppis",
     url: "https://www.vesileppis.fi/palvelut/kylpyla/",
     proof: "f6c449cb25350bec72b7bd66bc9f915770ae45068924b4526b841c5e451146cc",
+    // Jan2 operator still publishes exact ordinary pool and sauna hours.
+    // The elapsed Dec31/Jan1 dates are retained with their actual prior
+    // normal receipt rather than assigned the date of the new observation.
+    alternate: "174eb214a458daaad1e41bf2cd5e221eca833df5974cfc4fe703fd1370311ab6",
+    alternateFrom: "2027-01-02T06:09:58.061Z",
+    currentPrevious: "ee19212a5e7d496bd6ae94b5e7f6c5b3312056b8811340e75b6ebd1b1c599950",
+    historicalExceptions: {days:["2026-12-31","2027-01-01"],checkedAt:"2027-01-01T21:46:38.637Z"},
     previous: "0469996d48021818e092b89f7497900c45557dbc898e8bf25d974b095657ad49",
     first: true, schedule: vesileppis },
   { id: "fi-nokian-kylpylahotelli-eden", code: "536", name: "Nokian kylpylähotelli Eden",

@@ -1435,6 +1435,20 @@ test("Seinäjoki current exact main and visitor instructions must remain a match
   assert.throws(()=>pool.parse(main2,current,pool.id,extra1));
   assert.throws(()=>pool.parse(winterFixture,current,pool.id,extra2));
 });
+test("Vesileppis new ordinary review preserves elapsed holiday source dates",()=>{
+  const spec=finnishYearEndEditions.find(r=>r.id==="fi-kylpyla-vesileppis");
+  const changed=winterFixture+"<p>New reviewed ordinary hours article</p>";
+  const pool=finnishYearEndPool({...spec,proof:winterDocument(winterFixture).digest,alternate:winterDocument(changed).digest});
+  const old={url:pool.url,checkedAt:"2027-01-01T21:46:38.637Z"},now={url:pool.url,checkedAt:"2027-01-02T06:10:30Z"};
+  const prior=pool.parse(winterFixture,old,pool.id),result=pool.parse(changed,now,pool.id);
+  const section={...prior,holidays:[],sources:{hours:old}};
+  assert.ok(pool.ownsPrevious(section,result,new Date(now.checkedAt)));
+  assert.ok(result.exceptions.filter(e=>spec.historicalExceptions.days.includes(e.from)).every(e=>e.source.checkedAt===old.checkedAt));
+  assert.deepEqual(result.exceptions.map(({source,...e})=>e),prior.exceptions);
+  const after={...section,...result,sources:{hours:now}};
+  assert.ok(pool.ownsPrevious(after,result,new Date(now.checkedAt)));
+  assert.throws(()=>pool.parse(changed,old,pool.id));
+});
 test("Finnish holiday changes require both the exact preceding programme and unchanged visible notices", () => {
   for (const spec of finnishYearEndEditions) {
     const { entry, result, source, other } = yearEndFinland(spec.id.slice(3));
