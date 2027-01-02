@@ -4,7 +4,7 @@ import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
 import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
 import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
 const now="2027-01-02T12:30:00Z";
-const cases=[["ansia-badpark","gym",false],["ansia-badpark","hotTub",false],["ansia-badpark","divingTower",false],["lundegards-beachpool","hotTub",false],["lundegards-beachpool","divingTower",false],["toreboda-camping-bad","divingTower",false],["skrea-camping-pool","hotTub",false],["skrea-camping-pool","divingTower",false],["hargebadets-utomhuspool","gym",false],["sonjas-camping-pool","divingTower",false],["tofta-beach-club","divingTower",false]];
+const cases=[["ansia-badpark","gym",false],["ansia-badpark","hotTub",false],["ansia-badpark","divingTower",false],["lundegards-beachpool","hotTub",false],["lundegards-beachpool","divingTower",false],["toreboda-camping-bad","divingTower",false],["skrea-camping-pool","hotTub",false],["skrea-camping-pool","divingTower",false],["hargebadets-utomhuspool","gym",false],["sonjas-camping-pool","divingTower",false],["tofta-beach-club","divingTower",false],["stromsunds-camping-friluftsbad","gym",false],["stromsunds-camping-friluftsbad","sauna",false],["overkalix-camping-utebad","divingTower",false],["leksand-sommarland","divingTower",true],["leksand-sommarland","relaxArea",true],["skara-sommarland-vattenpark","relaxArea",true],["sunne-sommarland","classes",true]];
 for(const [id,key,expected] of cases)test(id+" "+key+" exact waterpark scope",async()=>{
  const r=swedishAmenityReviews.find(row=>row.sectionId===id&&row.key===key),[name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
  assert.equal(r.available,expected);
@@ -18,4 +18,13 @@ for(const [id,key,expected] of cases)test(id+" "+key+" exact waterpark scope",as
  s.amenities[key]=independent;await a.refreshSweden([f],new Map(),assert.fail,safe,now,"2027-01-02");assert.deepEqual(s.amenities[key],independent);
  const wrong=structuredClone(before);wrong.sections[0].address="Annan anläggning";
  await a.refreshSweden([wrong],new Map(),assert.fail,safe,now,"2027-01-02");assert.ok(!(key in wrong.sections[0].amenities));
+});
+test("visible Leksand Djuppoolen article header excerpt is exact and excludes hidden content",()=>{
+ const url="https://leksandsommarland.se/attraktioner/djuppoolen/";
+ const page=(attrs="",canonical=url,heading="Djuppoolen",paragraphAttrs="")=>`<html><head><title>Djuppoolen - Leksand Sommarland</title><link rel="canonical" href="${canonical}"></head><body><main><h1>${heading}</h1><article class="post-480 attraction attraction_category-i-vatten"><header><h2>Djuppoolen</h2><div class="accommodation__excerpt" ${attrs}><p>Poolens djup 3,5 meter.</p><p ${paragraphAttrs}>Här kan du ta sats och hoppa från hopptornen.</p></div></header></article></main></body></html>`;
+ assert.match(swedishAmenityArticle(page(),url).text,/hopptornen/);
+ assert.throws(()=>swedishAmenityArticle(page("hidden"),url),/Unverified Leksand/);
+ assert.throws(()=>swedishAmenityArticle(page("",url+"other"),url),/Unverified Leksand/);
+ assert.throws(()=>swedishAmenityArticle(page("",url,"Wrong"),url),/Unverified Leksand/);
+ assert.doesNotMatch(swedishAmenityArticle(page("",url,"Djuppoolen",'aria-hidden="true"'),url).text,/hopptornen/);
 });

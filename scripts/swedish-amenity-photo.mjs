@@ -328,7 +328,60 @@ export async function readAnsiaRelax(url,fetchOfficial,fetchImpl=fetch){
  if(bytes.byteLength!==130372||digest!==ansiaRelaxDigest)throw Error("Ansia Badpark map changed");
  return {digest,text};
 }
-const photoReviews=[helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews,rorholmsRelaxReview,ansiaRelaxReview];
+export const ramselePhotoArticle="https://www.ramselecamping.net/";
+export const ramselePhotoIndependent="https://www.hogakusten.com/sv/ramsele-camping";
+export const ramselePoolPhoto="https://www.ramselecamping.net/images/gallery-pool.webp";
+export const ramselePoolAerial="https://www.ramselecamping.net/images/hero-river-camping.webp";
+export const ramseleAerialDigest="fe5bac7da684bac1ae124f077799825b13fa4a926916baaf41f6bae6e5a19169";
+export const ramselePhotoDigest="ae1d7b319ff7f23aad03c804fb01f974bc008b5a348aa5b4fa2f10bbc45cbb7d";
+const ramseleCommon={
+ market:"se",facilityId:"ramsele-tempererade-bad",sectionId:"ramsele-tempererade-bad",
+ destination:["Ramsele tempererade bad","Ramsele Camping","2283","Ramsele tempererade bad","Kyrkvägen 24","outdoor",false],
+ website:ramselePhotoArticle,url:ramselePhotoArticle,checkedAt:"2027-01-02T09:33:43.255Z",validTo:"2027-05-31",
+ digest:ramselePhotoDigest,proof:"två tempererade pooler och aktiviteter för hela familjen."
+};
+// Exact operator photography, not a generic illustration: front-on image
+// shows real reclining loungers and both pools, and the separately linked
+// whole venue aerial confirms the complete perimeter and only small slide.
+// A current regional DMO confirms both ordinary outdoor pools.
+export const ramselePhotoReviews=[
+ {...ramseleCommon,key:"relaxArea",available:true,guidance:"Ramsele Campings aktuella officiella fotografi från det avgränsade poolområdet visar särskilda solstolar intill utebassängen, skilda från vanliga bänkar och picknickbord. Höga Kusten bekräftar samma campingbad. Ingen garanti för ledig stol eller årets säsongsöppning."},
+ {...ramseleCommon,key:"divingTower",available:false,guidance:"Ramsele Campings aktuella officiella bilder visar de två ordinarie utomhusbassängerna och hela poolområdet med en liten vattenrutschbana men inget fast upphöjt hopptorn. Den separata vedeldade badtunnan och Faxälvens vattenmiljö omfattas inte. Kontrollera årets säsong och tillgång."}
+];
+export function verifyRamselePhotoPages(operator,independent){
+ const $=load(operator),path=new URL(ramselePoolPhoto).pathname,
+  photo=$("img[src]").filter((_,n)=>$(n).attr("src")===path),
+  aerial=$("img[src]").filter((_,n)=>$(n).attr("src")===new URL(ramselePoolAerial).pathname);
+ const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike";
+ const invisible=node=>node.closest(hidden).length||node.parents().addBack().toArray().some(n=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)/iu.test($(n).attr("style")??""));
+ if($("base,head meta[http-equiv=refresh i]").length||photo.length!==2||aerial.length!==2||
+  !["Ramsele Camping vid Faxälven","Flygvy över Ramsele Camping, poolerna och Faxälven"].every(alt=>aerial.filter((_,el)=>$(el).attr("alt")===alt&&!invisible($(el))).length===1)||
+  !["Poolområdet på Ramsele Camping","De två tempererade poolerna på Ramsele Camping"].every(alt=>photo.filter((_,el)=>$(el).attr("alt")===alt&&!invisible($(el))).length===1))throw Error("Ramsele pool photograph binding changed");
+ const a=nordicPageFingerprint(operator,ramselePhotoArticle),d=nordicPageFingerprint(independent,ramselePhotoIndependent);
+ if(a.title!=="Ramsele Camping | Stugor och camping vid Faxälven"||a.canonical!==ramselePhotoArticle||!a.text.includes(ramseleCommon.proof)||
+  d.title!=="Ramsele Camping | Höga Kusten"||d.canonical!==ramselePhotoIndependent||
+  !d.text.includes("Kyrkvägen, 880 40 Ramsele")||!d.text.includes("Vid utomhuspoolen finns en barnpool"))throw Error("Ramsele pool identity changed");
+ return a.text;
+}
+export async function readRamselePhoto(url,fetchOfficial,fetchImpl=fetch){
+ if(url!==ramselePhotoArticle)throw Error("Wrong Ramsele photograph publisher");
+ const [operator,independent]=await Promise.all([fetchOfficial(ramselePhotoArticle),fetchOfficial(ramselePhotoIndependent)]);
+ const text=verifyRamselePhotoPages(operator,independent);
+ const r=await fetchSourceResponse(ramselePoolPhoto,{redirect:"error",headers:{accept:"image/webp"},signal:AbortSignal.timeout(12000)},fetchImpl);
+ if(r.status!==200||r.redirected||r.url!==ramselePoolPhoto||r.headers.has("refresh")||!/^(?:image\/webp|application\/octet-stream)(?:;|$)/iu.test(r.headers.get("content-type")??"")||
+  (r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==523736)){await r.body?.cancel();throw Error("Ramsele pool photograph unavailable or changed");}
+ const bytes=await readSourceResponse(r,"bytes"),digest=createHash("sha256").update(bytes).digest("hex");
+ if(bytes.byteLength!==523736||digest!==ramselePhotoDigest||Buffer.from(bytes.subarray(0,4)).toString("ascii")!=="RIFF"||Buffer.from(bytes.subarray(8,12)).toString("ascii")!=="WEBP")throw Error("Ramsele pool photograph changed");
+ // The exact origin currently serves these WebP files as octet-stream.
+ // Require bytes, content type, magic and both reviewed hashes before reuse.
+ const ar=await fetchSourceResponse(ramselePoolAerial,{redirect:"error",headers:{accept:"image/webp"},signal:AbortSignal.timeout(12000)},fetchImpl);
+ if(ar.status!==200||ar.redirected||ar.url!==ramselePoolAerial||ar.headers.has("refresh")||!/^(?:image\/webp|application\/octet-stream)(?:;|$)/iu.test(ar.headers.get("content-type")??"")||
+  (ar.headers.has("content-length")&&Number(ar.headers.get("content-length"))!==1011296)){await ar.body?.cancel();throw Error("Ramsele pool aerial unavailable or changed");}
+ const aerialBytes=await readSourceResponse(ar,"bytes"),aerialDigest=createHash("sha256").update(aerialBytes).digest("hex");
+ if(aerialBytes.byteLength!==1011296||aerialDigest!==ramseleAerialDigest||Buffer.from(aerialBytes.subarray(0,4)).toString("ascii")!=="RIFF"||Buffer.from(aerialBytes.subarray(8,12)).toString("ascii")!=="WEBP")throw Error("Ramsele pool aerial changed");
+ return {digest,text};
+}
+const photoReviews=[helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews,rorholmsRelaxReview,ansiaRelaxReview,...ramselePhotoReviews];
 const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
  const review=photoReviews.find(r=>r.url===url);
  if(!review||article?.digest!==review.digest||typeof article.text!=="string")throw Error("Unverified Swedish photo review");
@@ -336,5 +389,5 @@ const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
 },"swedishAmenities");
 export const swedishPhotoAmenityPages=amenities.pages;
 export function refreshSwedishPhotoAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
- return amenities.refreshSweden(facilities,previousSections,url=>url===ansiaRelaxArticle?readAnsiaRelax(url,fetchOfficial):url===rorholmsRelaxArticle?readRorholmsRelax(url,fetchOfficial):url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
+ return amenities.refreshSweden(facilities,previousSections,url=>url===ramselePhotoArticle?readRamselePhoto(url,fetchOfficial):url===ansiaRelaxArticle?readAnsiaRelax(url,fetchOfficial):url===rorholmsRelaxArticle?readRorholmsRelax(url,fetchOfficial):url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
 }

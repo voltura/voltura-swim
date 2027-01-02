@@ -16,6 +16,26 @@ import { swedishPhotoAmenityPages, refreshSwedishPhotoAmenities } from "./swedis
 import {swedishJobtechCafePages,refreshSwedishJobtechCafes} from "./swedish-jobtech-cafes.mjs";
 
 export function swedishAmenityArticle(html, url) {
+  if (url === "https://leksandsommarland.se/attraktioner/djuppoolen/") {
+    const $=load(html),canonical=$('head link[rel~="canonical" i]'),
+      article=$("main article.post-480.attraction.attraction_category-i-vatten"),
+      excerpt=article.find("header .accommodation__excerpt");
+    const invisible=node=>node.is("[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike")||
+      /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse))\b/iu.test(node.attr("style")??"");
+    const visible=node=>!node.add(node.parents()).toArray().some(n=>invisible($(n)));
+    if($("head > title").length!==1||$("head > title").text()!=="Djuppoolen - Leksand Sommarland"||
+        canonical.length!==1||canonical.attr("href")!==url||$("main").length!==1||
+        $("h1").length!==1||$("h1").text().trim()!=="Djuppoolen"||!visible($("h1"))||
+        article.length!==1||article.find("header h2").filter((_,h)=>$(h).text().trim()==="Djuppoolen").length!==1||
+        excerpt.length!==1||!visible(excerpt)||excerpt.find("p").length!==2)throw Error("Unverified Leksand Djuppoolen attraction excerpt");
+    // The operator's visible attraction description is inside a semantic
+    // article header that the shared fingerprint intentionally removes.
+    // Move only that scoped excerpt outside the header, never other headers.
+    const copy=excerpt.clone();
+    copy.find("*").filter((_,n)=>invisible($(n))).remove();
+    article.append(copy);
+    return nordicPageFingerprint($.html(),url);
+  }
   if (url === "https://kneippbyn.se/attraktioner-vattenland/") {
     const $ = load(html);
     const canonical = $('head link[rel~="canonical" i]');
