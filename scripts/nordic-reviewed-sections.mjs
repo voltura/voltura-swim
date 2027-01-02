@@ -3,7 +3,7 @@ import {hiltonId,oldHiltonUrl,hiltonTransitionAt,hiltonCurrentUrl,matchesCurrent
 import { norefjellBathAddition } from "./norwegian-norefjell-boseter.mjs";
 import { reviewedPaanuAddition } from "./fi-paanu-section.mjs";
 import { migrateNordicSite } from "./nordic-site-moves.mjs";
-import { applyJessheimLocation, applyDalenLocation, applyOltedalContext, applyFyresdalLocation, correctedFyresdalDestination } from "./norwegian-reviewed-location.mjs";
+import { applyJessheimLocation, applyDalenLocation, applyOltedalContext, applyFyresdalLocation, correctedFyresdalDestination, applyGarnesLocation } from "./norwegian-reviewed-location.mjs";
 import { allowMariebadAmenityReview } from "./mariebad.mjs";
 import { isSupersededNordicTicket } from "./nordic-reviewed-tickets.mjs";
 import { applyNordicVisitorReview } from "./nordic-reviewed-visitor-facts.mjs";
@@ -300,6 +300,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         applyOltedalContext(facility, section, reviewedEntry, checkedAt)) changed = true;
     if (candidate.market === "no" && seed.market === "no" &&
         applyFyresdalLocation(facility, section, reviewedEntry, checkedAt)) changed = true;
+    if (candidate.market === "no" && seed.market === "no" &&
+        applyGarnesLocation(facility, section, reviewedEntry, checkedAt)) changed = true;
     // Some municipalities publish one price list for several venues. Match the
     // physical site before seeding Norwegian tariffs and their associated facts.
     if (candidate.market === "no" && reviewed?.admission?.length) {

@@ -127,3 +127,30 @@ export function applyFyresdalLocation(facility,section,entry,checkedAt) {
   section.location=[...fyresdalNewPoint];section.address=fyresdalNew;section.sources.location={...fyresdalProof};
   return true;
 }
+
+// Bergen's 29 Dec 2026 public-bathing page explicitly names Garnesstølen
+// 63, beside Garnes ungdomsskule. The municipality's completed-project
+// opening report confirms that the adjoining sports building was retained
+// and renovated for the new 25m swimming pool; see also:
+// https://www.bergen.kommune.no/hvaskjer/opningsfest-pa-nye-garnes-ungdomsskule
+// https://www.skanska.com/no/nb/ekspertiseogprosjekter/bygg/garnes-ungdomskule
+// GeoNorge returns the exact sole civic address, not a surveyed pool door.
+// The older sports registry point is deliberately not used.
+const garnesOld=[60.4271,5.4662],garnesNew=[60.44588940081247,5.465044591283907];
+const garnesWebsite="https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller";
+const garnesProof={url:"https://ws.geonorge.no/adresser/v1/sok?sok=Garnesst%C3%B8len%2063&kommunenummer=4601&treffPerSide=10",checkedAt:"2027-01-02T02:57:38.179Z"};
+const garnesNote="Kartnålen viser den offisielle besøksadressen Garnesstølen 63 ved Garnes ungdomsskule, ikke en kontrollmålt inngang til svømmehallen.";
+function garnesPlace(f,s) {
+  return f?.id==="no-garnes"&&f.name==="Garnes svømmehall"&&f.operator==="Bergen kommune"&&f.municipality==="Bergen"&&f.municipalityCode==="4601"&&f.sections.length===1&&s?.id===f.id&&s.name===f.name&&s.website===garnesWebsite&&s.address==="Garnesstølen 63"&&s.environment==="indoor"&&!s.reservationOnly;
+}
+function exactPoint(s,point){return s.location?.length===2&&point.every((v,i)=>s.location[i]===v);}
+export function applyGarnesLocation(f,s,entry,checkedAt) {
+  if(!(Date.parse(checkedAt)>=Date.parse(garnesProof.checkedAt))||!garnesPlace(f,s)||!garnesPlace(entry?.facility,entry?.section)||
+    !exactPoint(entry.section,garnesOld)||entry.section.sources.location||!s.visit?.notes||!s.visit?.links)return false;
+  if(exactPoint(s,garnesOld)&&!s.sources.location){
+    s.location=[...garnesNew];s.sources.location={...garnesProof};
+  }else if(!exactPoint(s,garnesNew)||s.sources.location?.url!==garnesProof.url||s.sources.location.checkedAt!==garnesProof.checkedAt)return false;
+  else if(s.visit.notes.includes(garnesNote))return false;
+  if(!s.visit.notes.includes(garnesNote))s.visit.notes.push(garnesNote);
+  return true;
+}
