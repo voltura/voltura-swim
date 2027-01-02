@@ -4,11 +4,11 @@ import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
 import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
 import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
 const now="2027-01-02T12:30:00Z";
-const cases=[["dafto-resort-poolomrade","divingTower",false],["hafstens-poolomrade","divingTower",false],["slite-strand-resort-pool","divingTower",false],["aminne-bassang","divingTower",false],["aminne-bassang","hotTub",false],["lillpitepoolen","gym",true],["tjornbro-arena-pool","divingTower",false]];
+const cases=[["dafto-resort-poolomrade","divingTower",false],["hafstens-poolomrade","divingTower",false],["slite-strand-resort-pool","divingTower",false],["aminne-bassang","divingTower",false],["aminne-bassang","hotTub",false],["lillpitepoolen","gym",true],["tjornbro-arena-pool","divingTower",false],["gustavsvik-sommarbadet","divingTower",false],["ursands-poolomrade","divingTower",false],["vita-sandars-poolbad","divingTower",false]];
 for(const [id,key,expected] of cases)test(id+" "+key+" exact waterpark scope",async()=>{
  const r=swedishAmenityReviews.find(row=>row.sectionId===id&&row.key===key),[name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
  assert.equal(r.available,expected);
- const s={id,name:sName,address,environment,reservationOnly,website:r.website,amenities:key==="cafe"?{accessible:{available:true}}:{cafe:{available:true},accessible:{available:true}},hours:[],pools:[{name:"Ordinarie bassäng"}],visit:{notes:[],links:[]},sources:{}},f={id,name,operator,municipalityCode,sections:[s]},before=structuredClone(f);
+ const s={id,name:sName,address,environment,reservationOnly,website:r.website,amenities:key==="cafe"?{accessible:{available:true}}:{cafe:{available:true},accessible:{available:true}},hours:[],pools:[{name:"Ordinarie bassäng"}],visit:{notes:[],links:[]},sources:{}},f={id:r.facilityId,name,operator,municipalityCode,sections:[s]},before=structuredClone(f);
  const a=reviewedFilterArticles([r],swedishAmenityArticle,"swedishAmenities"),safe=async(_,fn)=>fn();
  await a.refreshSweden([f],new Map(),assert.fail,safe,now,"2027-01-02");
  assert.equal(s.amenities[key].available,expected);assert.equal(s.amenities[key].validTo,"2027-05-31");
