@@ -13,7 +13,7 @@ test("only previously published active plain booking formats prefetch once",()=>
     {...rule,url:base+"/future",validFrom:"2027-02-01"},{...rule,url:base+"/past",validTo:"2026-12-31"},
     {...rule,url:base+"/advertised",advertisedAt:"https://example.test/"},{...rule,url:base+"/calendar",calendarYear:true},
     {...rule,format:"hjortvikenSession2027",url:base+"/other"},
-    {...rule,url:"https://example.test/"},{...rule,url:"http://boka.astadvingard.se/"}],
+    {...rule,url:"bad URL"},{...rule,url:"https://example.test/"},{...rule,url:"http://boka.astadvingard.se/"}],
     missing:[{...rule,url:base+"/missing"}]};
   assert.deepEqual(activeBookingPrefetchUrls(known,rules,"2027-01-02"),[base,base+"/link"]);
   const current=new Map(catalog.facilities.flatMap(f=>f.sections.map(s=>[s.id,s])));

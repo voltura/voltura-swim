@@ -80,7 +80,7 @@ const hostDownloads = new Map();
 const pendingDownloads = [];
 const pendingByCacheKey = new Map();
 const prefetched = new Map();
-let prefetchedConsumed = 0, prefetchedReady = 0;
+let prefetchedConsumed = 0, prefetchedSettled = 0;
 let activeDownloads = 0;
 const bookingPace = bookVisitPacing();
 const maxSourceRetryDelay = 15_000;
@@ -152,7 +152,7 @@ function fetchOfficial(url, format = "text", init = {}, background = false) {
     if (!background && prefetch && !prefetch.consumed) {
       prefetch.consumed = true;
       prefetchedConsumed++;
-      if (prefetch.complete) prefetchedReady++;
+      if (prefetch.complete) prefetchedSettled++;
     }
     if (!background && queued?.background) {
       queued.background = false;
@@ -457,7 +457,7 @@ await rename(temp, target);
 await monitorCandidate(catalogue, previous, new Date(stamp),
   [...sourceFailures].map(([source, reason]) => source + ": " + reason));
 sourceTiming.phase("validationWriteMonitor");
-console.log("Swim source timing " + JSON.stringify({...sourceTiming.summary(), bookingPrefetch: {queued:prefetched.size, consumed:prefetchedConsumed, readyAtFirstUse:prefetchedReady}}));
+console.log("Swim source timing " + JSON.stringify({...sourceTiming.summary(), bookingPrefetch: {queued:prefetched.size, consumed:prefetchedConsumed, settledAtFirstUse:prefetchedSettled}}));
 console.log("Published " + facilities.length + " facilities, " + freshHours + " with opening-hours sources checked this run, "
   + registered.length + " registered venues, " + sourceFailures.size + " source failures and "
   + facilities.filter(facility => facility.classes).length + " class timetables");

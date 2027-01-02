@@ -12,7 +12,8 @@ export function activeBookingPrefetchUrls(previousSections, rules, today) {
     for (const rule of sectionRules) {
       if (!plainBookingFormats.has(rule.format) || rule.advertisedAt || rule.calendarYear ||
           rule.validFrom && today < rule.validFrom || rule.validTo && today > rule.validTo) continue;
-      const source = new URL(rule.url);
+      let source;
+      try { source = new URL(rule.url); } catch { continue; }
       if (source.protocol !== "https:" || source.port || source.username || source.password ||
           sourceDownloadGroup(source) !== bookVisitHost) continue;
       source.hash = "";
