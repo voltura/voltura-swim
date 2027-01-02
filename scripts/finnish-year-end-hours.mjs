@@ -1200,6 +1200,9 @@ export const finnishYearEndEditions = [
     website: "https://kunnonpaikka.com/",
     url: "https://kunnonpaikka.com/info/aukioloajat/",
     proof: "ccf18fb4f9daba38b758603d261297a9b348cb497efb7f6d19ebe68e4b301156",
+    // Current exact full page keeps the same pool/holiday programme.
+    alternate: "a877ad6275dcaa0ecd7707141428d9fcb5628dd0376324da67b58be4415e9706",
+    alternateFrom: "2027-01-02T05:51:49.736Z",
     previous: "8c68ef4ac7e20934be575094a1ae728a85b8f31607354fd402f6ad1d4d2d590b",
     schedule: kunnonpaikka },
   { id: "fi-lylyn-pisara", code: "849", name: "Lylyn Pisara",

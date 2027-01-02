@@ -271,3 +271,16 @@ test("Satamakonttori January 2 edition retires only elapsed New Year appointment
   assert.throws(()=>r.parse(home.replace("17.01.2027 kello 16:00","17.01.2027 kello 15:00"),source,r.id,{candle,epiphany}));
   assert.throws(()=>r.parse(old,source,r.id,{candle,epiphany}));
 });
+
+test("Nummilammen current exact recheck preserves private hire and no ordinary shifts",()=>{
+  const review=saunaReviews.find(r=>r.id==="fi-nummilammen-sauna-rusko");
+  const next=doc("<p>Reviewed no public programme; private hire remains available</p>");
+  const pool=saunaHours({...review,proof:saunaDocument(main).digest,january2Proof:saunaDocument(next).digest});
+  const old=pool.parse(main,{url:pool.url,checkedAt:now},pool.id);
+  const source={url:pool.url,checkedAt:"2027-01-02T05:52:00Z"};
+  const result=pool.parse(next,source,pool.id);
+  assert.equal(saunaTimetableKey(old),saunaTimetableKey(result));
+  assert.ok(result.hours[0].week.every(day=>day.length===0));
+  assert.throws(()=>pool.parse(next,{...source,checkedAt:now},pool.id));
+  assert.throws(()=>pool.parse(next.replace("no public","daily public"),source,pool.id));
+});

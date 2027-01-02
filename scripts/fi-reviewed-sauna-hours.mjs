@@ -228,6 +228,9 @@ export const saunaReviews = [
     id:"fi-nummilammen-sauna-rusko",name:"Nummilammen sauna",code:"704",environment:"mixed",
     url:"https://rusko.fi/nummilammen-sauna-on-kaytettavissa-talviuinnin-jarjestamista-selvitetaan",
     proof:"cca66d07c1fca26961d818ca493182ce8e17c31cacdbfa4eb8977dbd8b1227b6",
+    // Reverified the same explicit no-public-shifts article and private hire.
+    january2Proof:"7ab9ea91b484b33b419985aa5e35e7a8ae51f295467dac52e83acef710e1620b",
+    january2Observed:"2027-01-02T05:51:49.736Z",
     prior:"f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895",
     through:"2027-01-31",booking:true,
     sessions:[{label:"Yleiset talviuintivuorot",times:"- - - - - - -",
