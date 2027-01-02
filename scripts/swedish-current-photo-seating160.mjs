@@ -1041,6 +1041,252 @@ export const currentPhotoSeatingDossiers160=[
     "guidance": "Vattenhusets aktuella fotografi av Tyresö visar soffor, fåtöljer och bord vid terapibassängen. Uppgiften avser vanliga sittplatser för bokade besökare, inte separat spaavdelning eller grannens Tyresö Aquarena.",
     "checkedAt": "2027-01-02T14:11:00Z",
     "validTo": "2027-06-30"
+  },
+
+  {
+    "facilityId": "vattenhuset-alvsjo",
+    "sectionId": "vattenhuset-alvsjo",
+    "destination": [
+      "Vattenhuset Älvsjö",
+      "Vattenhuset",
+      "0180",
+      "Vattenhuset Älvsjö",
+      "Varuvägen 9",
+      "indoor",
+      true
+    ],
+    "website": "https://vattenhuset.com/vara-anlaggningar/alvsjo",
+    "url": "https://vattenhuset.com/vara-anlaggningar/alvsjo",
+    "title": "Simskola & babysim i Älvsjö | Vattenhuset",
+    "canonical": "https://vattenhuset.com/vara-anlaggningar/alvsjo",
+    "proof": "Båda bassängerna är 10×10 meter med ett djup på 120-130 cm",
+    "photo": "https://vattenhuset.com/sites/default/files/images/anlaggningar/studiobergliden.se-2-dsc_2622.jpg?1679477827",
+    "alt": "",
+    "bytes": 497011,
+    "digest": "14e951fbbbf283a8087255443c08b24ded6d2f3a6e61dfa26bbd6f8eb932cd1e",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.dhb.se/dhb_ostra_blog/simskolor-2/",
+        "Simskolor i Älvsjö | DHB",
+        "https://www.dhb.se/dhb_ostra_blog/simskolor-2/",
+        "Vattenhuset i Älvsjö Varuvägen 9"
+      ]
+    ],
+    "guidance": "Vattenhusets aktuella namngivna bild av Älvsjöanläggningen visar en lång träbänk vid fönstren och fåtöljer samt bänkar vid bassängen. Uppgiften avser vanlig sittyta för bokade kurs- eller hyresgäster, inte allmänt bad eller separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:17:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "vattenhuset-hammarby-sjostad",
+    "sectionId": "vattenhuset-hammarby-sjostad",
+    "destination": [
+      "Vattenhuset Hammarby Sjöstad",
+      "Vattenhuset",
+      "0180",
+      "Vattenhuset Hammarby Sjöstad",
+      "Virkesvägen 6",
+      "indoor",
+      true
+    ],
+    "website": "https://vattenhuset.com/vara-anlaggningar/hammarby-sjostad",
+    "url": "https://vattenhuset.com/vara-anlaggningar/hammarby-sjostad",
+    "title": "Simskola och Babysim i Hammarby Sjöstad | Vattenhuset",
+    "canonical": "https://vattenhuset.com/vara-anlaggningar/hammarby-sjostad",
+    "proof": "Bassängen är 15×4 meter med ett djup på 130 cm.",
+    "photo": "https://vattenhuset.com/sites/default/files/images/anlaggningar/studiobergliden.se-7-dsc_4782.jpg?1714980312",
+    "alt": "",
+    "bytes": 6154429,
+    "digest": "8cb65bc4b7c343000340e3487289271d3836382db8c3e2d5ff98c57a2a757904",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://sjostadsguiden.se/foretag/vattenhuset-hammarby-sjostad",
+        "Vattenhuset – Träning i Hammarby Sjöstad",
+        "https://sjostadsguiden.se/foretag/vattenhuset-hammarby-sjostad",
+        "Bassängen på Virkesvägen 6 i Mårtensdal mäter 15 gånger 4 meter"
+      ]
+    ],
+    "guidance": "Vattenhusets aktuella bild av Hammarby Sjöstads bassäng visar sittmöbler och ett bord på bassängdäcket. Uppgiften avser vanlig sittyta för bokade gäster, inte allmänt bad eller separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:17:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "vattenhuset-ostermalm",
+    "sectionId": "vattenhuset-ostermalm",
+    "destination": [
+      "Vattenhuset Östermalm",
+      "Vattenhuset",
+      "0180",
+      "Vattenhuset Östermalm",
+      "Östermalmsgatan 65",
+      "indoor",
+      true
+    ],
+    "website": "https://vattenhuset.com/vara-anlaggningar/ostermalm",
+    "url": "https://vattenhuset.com/vara-anlaggningar/ostermalm",
+    "title": "Simskola & babysim på Östermalm | Vattenhuset",
+    "canonical": "https://vattenhuset.com/vara-anlaggningar/ostermalm",
+    "proof": "Här finns det ett mat och amningsrum med sköna soffor, gott om barnstolar och mikrovågsugn",
+    "photo": "https://vattenhuset.com/sites/default/files/images/anlaggningar/studiobergliden.se-1-dsc_2516.jpg?1714980440",
+    "alt": "",
+    "bytes": 6193668,
+    "digest": "fec30a545e8b1914668fc366a74612788468117f50397b39c928966f56760e0f",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.1177.se/hitta-vard/kontaktkort/Hela-Kroppen-Primarvardsrehab-Norrmalm-Vattenhuset-Ostermalm/",
+        "Hela Kroppen Primärvårdsrehab Norrmalm - Vattenhuset, Östermalm - 1177",
+        "https://www.1177.se/hitta-vard/kontaktkort/Hela-Kroppen-Primarvardsrehab-Norrmalm-Vattenhuset-Ostermalm/",
+        "Hitta på plats: Vattenhuset"
+      ]
+    ],
+    "guidance": "Vattenhuset Östermalm anger ett mat- och amningsrum med soffor och barnstolar. Aktuell bassängbild visar dessutom sittmöbler vid bassängen. Uppgiften gäller bokade besökare, inte allmänt bad eller separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:17:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "vattenhuset-vasastan",
+    "sectionId": "vattenhuset-vasastan",
+    "destination": [
+      "Vattenhuset Vasastan",
+      "Vattenhuset",
+      "0180",
+      "Vattenhuset Vasastan",
+      "Sveavägen 167",
+      "indoor",
+      true
+    ],
+    "website": "https://vattenhuset.com/vara-anlaggningar/vasastan",
+    "url": "https://vattenhuset.com/vara-anlaggningar/vasastan",
+    "title": "Simskola & Babysim Vasastan/Norrtull | Vattenhuset",
+    "canonical": "https://vattenhuset.com/vara-anlaggningar/vasastan",
+    "proof": "Bassängen är 15×5 meter med ett djup på 140 cm.",
+    "photo": "https://vattenhuset.com/sites/default/files/images/anlaggningar/studiobergliden.se-2-dsc_2010.jpg?1714980177",
+    "alt": "",
+    "bytes": 6350371,
+    "digest": "aeb3987cb53b88d8247943416b4c22aac50fd4b16b04b62d0da6cd788df42e04",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.foraldraledig.se/aktiviteter/vattenhuset-vasastannorrtull-babysim",
+        "Babysim i Vattenhuset Vasastan | Föräldraledig.se",
+        "https://www.foraldraledig.se/aktiviteter/vattenhuset-vasastannorrtull-babysim",
+        "Vattenhuset i Vasastan erbjuder babysim och varmvattensim i en skräddarsydd, barnvänlig lokal med en 15-metersbassäng"
+      ]
+    ],
+    "guidance": "Vattenhusets aktuella bild av Vasastans bassäng visar bekväma trästolar med dynor samt fåtöljer vid bassängen. Uppgiften gäller bokade besökare, inte allmänt bad eller separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:17:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "vattenhuset-bergshamra",
+    "sectionId": "vattenhuset-bergshamra",
+    "destination": [
+      "Vattenhuset Bergshamra",
+      "Vattenhuset",
+      "0184",
+      "Vattenhuset Bergshamra",
+      "Bockholmsvägen 1",
+      "indoor",
+      true
+    ],
+    "website": "https://vattenhuset.com/vara-anlaggningar/solnabergshamra",
+    "url": "https://vattenhuset.com/vara-anlaggningar/solnabergshamra",
+    "title": "Simskola & babysim i Solna | Vattenhuset",
+    "canonical": "https://vattenhuset.com/vara-anlaggningar/solnabergshamra",
+    "proof": "Bassängen är 12,5 x 5 m med sluttande botten 0,80-1,7 m djup",
+    "photo": "https://vattenhuset.com/sites/default/files/images/anlaggningar/studiobergliden.se-2-dsc_4800.jpg?1714980502",
+    "alt": "",
+    "bytes": 4875017,
+    "digest": "e6bb80333c55b351dd7e09f3be1fbb1819d97bab43f748e73638cfdc621ee37f",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://stockholmswimmingclub.se/our-pools/",
+        "Our pools – Stockholm International Swimming Club",
+        "https://stockholmswimmingclub.se/our-pools/",
+        "Vattenhuset in Bergshamra and Solna Simhall in Ritorp/Frösunda."
+      ]
+    ],
+    "guidance": "Vattenhusets aktuella bild av Bergshamras bassäng visar flera stolar och fåtöljer bredvid bassängen. Uppgiften avser vanlig sittyta för bokade besökare, inte allmänt bad, andra bassänger i byggnaden eller separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:17:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "trampoolin-kungsholmstorg",
+    "sectionId": "trampoolin-kungsholmstorg",
+    "destination": [
+      "Trampoolin Kungsholmstorg",
+      "Trampoolin",
+      "0180",
+      "Trampoolin Kungsholmstorg",
+      "Södra Agnegatan 20",
+      "indoor",
+      true
+    ],
+    "website": "https://trampoolin.com/kungsholmstorg-kungsholmen/",
+    "url": "https://trampoolin.com/kungsholmstorg-kungsholmen/",
+    "title": "Simskola på Kungsholmen, Kungsholmstorg - Trampoolin",
+    "canonical": "https://trampoolin.com/kungsholmstorg-kungsholmen/",
+    "proof": "Vi bjuder på kaffe till de vuxna och barnen kan leka i vårt lekrum.",
+    "photo": "https://trampoolin.com/wp-content/uploads/2026/01/Fotograf-Jenny-Thornberg-0965-scaled.jpg",
+    "alt": "",
+    "bytes": 418371,
+    "digest": "5f46fcb794bdecf9735381cec405faae3af5895542796fd61646b6ef32489b88",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.foraldraledig.se/aktiviteter/trampoolin-kungsholmen-babysim",
+        "Babysim & simskola på Trampoolin Kungsholmen | Föräldraledig.se",
+        "https://www.foraldraledig.se/aktiviteter/trampoolin-kungsholmen-babysim",
+        "På Trampoolin vid Kungsholmstorg får du och ditt barn plaska"
+      ]
+    ],
+    "guidance": "Trampoolins aktuella bild av Kungsholmstorg visar lekrum med lång soffa och flera små bord. Operatören anger att familjer kan stanna kvar före eller efter badet. Uppgiften gäller vanlig besökssittyta för bokade kurs- eller hyresgäster, inte bassängdäcket, allmänt bad eller separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:17:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "vattenhuset-saltskog",
+    "sectionId": "vattenhuset-saltskog",
+    "destination": [
+      "Vattenhuset Saltskog",
+      "Vattenhuset",
+      "0181",
+      "Vattenhuset Saltskog",
+      "Barrtorpsvägen 1",
+      "indoor",
+      true
+    ],
+    "website": "https://vattenhuset.com/vara-anlaggningar/saltskogsodertalje",
+    "url": "https://www.sodertalje.se/kultur-och-fritid/boka-idrottsanlaggning/anlaggningsregister/vattenhuset-i-saltskog/",
+    "title": "Vattenhuset i Saltskog - Södertälje kommun",
+    "canonical": "https://www.sodertalje.se/kultur-och-fritid/boka-idrottsanlaggning/anlaggningsregister/vattenhuset-i-saltskog/",
+    "proof": "Vattenhuset driver bassängen i Saltskogs allaktivitetshus och bedriver där all typ av verksamhet som är vattenrelaterade.",
+    "photo": "https://www.sodertalje.se/contentassets/7bfe516322ed4a44a1ad13aa5de9e80e/vattenhusetsaltskog.jpg?preset=width660",
+    "alt": "",
+    "bytes": 46332,
+    "digest": "fe71ff466b0f598ffb2ba51636cd6af171cca05355d565ebd5980052ffe550c0",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://vattenhuset.com/vara-anlaggningar/saltskogsodertalje",
+        "Simskola & babysim i Saltskog/Södertälje | Vattenhuset",
+        "https://vattenhuset.com/vara-anlaggningar/saltskogsodertalje",
+        "Bassängen är 10 x 10 m med sluttande botten"
+      ]
+    ],
+    "guidance": "Södertälje kommuns namngivna bild av Vattenhuset Saltskog visar en träsoffa, en fåtölj och bord vid bassängen. Operatören anger även mat- och amningsrum. Uppgiften gäller vanlig sittyta för bokade gäster, inte allmänt bad eller separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:17:00Z",
+    "validTo": "2027-06-30"
   }
 
 ];
