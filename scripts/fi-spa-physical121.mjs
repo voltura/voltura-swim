@@ -17,6 +17,21 @@ function venue(section,name,code,environment,address,website,entries){
 }
 const regattaEntry=entry("fi-regatta-spa","regatta",regattaUrl,"2027-01-01T20:27:09.142Z",
   "1f11f117c340f08b485e0b42d156c9fe23c1459a439b7165db111514303a7dce");
+// 143: current proprietor's whole 25 m / therapy basin and gallery
+// https://www.regattaresorts.fi/regatta-spa, native 2027-01-02T06:05:48.110Z
+// Current full operator basin list (121 receipt below) independently confirms
+// the third cold basin. The 2017 completed installed supplier project photo
+// https://www.rakennusfakta.fi/14/architectobjectfile/04/63/20/regattaspa_abl2.jpg
+// native 06:05:07.825Z SHA22a6e531e5368d56a8043b1954c11d60d68a440d6663ce61d71c3b95c998954b,
+// visually reviewed full main basin perimeter and low ceiling, plus current
+// operator's therapy and cold-basin views and independently verified
+// completed architect 121 receipt. No fixed dedicated diving tower in this
+// exact bathing department; no claim about safe diving or the adjacent sea.
+// Source project HTML native redirect was not followed or retained.
+const regattaTowerEntry=entry("fi-regatta-spa","regattaTower","https://www.regattaresorts.fi/regatta-spa",
+  "2027-01-02T06:05:48.110Z","0656dc7d6890a5d9010214ad16c084488887a4c01c8a809643f89287fb48d661",{
+    amenities:{divingTower:false},negativeProofThrough:"2027-06-30",
+    amenityNotes:{divingTower:"Regatta Span nykyiseen sisäallasosastoon (25 metrin uima-allas, terapia-allas ja kylmäallas) ei kuulu erillistä kiinteää hyppytornia tai hyppytasoa. Tieto koskee vain Merikadun kylpylää, ei ympäröivää merenrantaa; noudata kylpylän uinti- ja turvallisuusohjeita."}});
 const jarviEntry=entry("fi-jarvisydamen-jarvikylpyla","jarvi",jarviUrl,"2027-01-01T20:28:11.362Z",
   "cdd49124e52918208f37cf72e102ccd0106c68502a56f2a51adaac3b73d37af1");
 const kakolaEntry=entry("fi-kakola-spa","kakola","https://kakolaspa.fi/spa/","2027-01-01T20:35:17.404Z",
@@ -89,7 +104,7 @@ export function withFiSpaPhysical121(review){
   if(!r)return review;
   if(r.name!==review.name||r.code!==review.code||r.address!==review.address||r.environment!==review.environment||
       r.website!==review.website||Boolean(review.reservationOnly))throw new Error("Finnish spa physical review identity mismatch: "+r.section);
-  return {...review,entries:[...review.entries,...r.entries]};
+  return {...review,entries:[...review.entries,...r.entries,...(r.section==="fi-regatta-spa"?[regattaTowerEntry]:[])]};
 }
 export const fiSpaPhysical121AdditionalReviews=fiSpaPhysical121Reviews.filter(r=>r.section==="fi-xo-center-spa");
 const rules={
@@ -103,14 +118,16 @@ export function matchesRegattaPhysical121(section){
   return section.id==="fi-regatta-spa"&&isDeepStrictEqual(section.pools,regattaNew);
 }
 export function recordFiSpaPhysical121(section,e,checkedAt){
-  const review=reviewById.get(section.id),pin=review?.entries.find(x=>x.spaPhysical121===e.spaPhysical121);
+  const review=reviewById.get(section.id),pin=section.id==="fi-regatta-spa"&&e.spaPhysical121==="regattaTower"
+    ?regattaTowerEntry:review?.entries.find(x=>x.spaPhysical121===e.spaPhysical121);
   if(!pin||!isDeepStrictEqual(e,pin)||section.name!==review.name||section.environment!==review.environment||
       section.address!==review.address||section.website!==review.website||Boolean(section.reservationOnly)||
       section.poolCount!==undefined||!Array.isArray(section.pools)||!(Date.parse(checkedAt)>=Date.parse(pin.checkedAt))||
       dateIn({checkedAt})>"2027-06-30")return false;
   const source=ref(pin.url,pin.checkedAt);
-  if(e.spaPhysical121==="xoTower"){
-    if(!isDeepStrictEqual(section.pools,xoOld)||section.amenities?.divingTower!==undefined&&
+  if(e.spaPhysical121==="xoTower"||e.spaPhysical121==="regattaTower"){
+    const expectedPools=e.spaPhysical121==="regattaTower"?regattaNew:xoOld;
+    if(!isDeepStrictEqual(section.pools,expectedPools)||section.amenities?.divingTower!==undefined&&
         !isDeepStrictEqual(section.amenities.divingTower,{available:null}))return false;
     section.amenities.divingTower={available:false,source,validTo:pin.negativeProofThrough,note:pin.amenityNotes.divingTower};
     return true;
