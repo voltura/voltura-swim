@@ -40,7 +40,10 @@ function snapshot(review) {
   if (section.id === "fi-oulun-saunalautta-hehku") section.name = "Oulun Saunalautta Hehku";
   if (section.id === "fi-satamosaaren-sauna-lappeenranta") section.name = "Satamosaaren sauna";
   if (section.id === "fi-pielaveden-rantasauna-pielavesi") section.name = "Pielaveden rantasauna";
-  if (section.id === "fi-lainesauna") section.reservationOnly = false;
+  if (section.id === "fi-lainesauna") {
+    section.reservationOnly = false;
+    if(review.entries.some(e=>e.scoped151Source))section.address="Nissiläntie 21, 90650 Oulu";
+  }
   // The current BASE public bathhouse admission requires advance booking.
   // Its archived seed predates the exact current reservation-only rule.
   if (section.id === "fi-base-eat-heat-kuusamo") {
@@ -222,6 +225,11 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
     const links = structuredClone(section.visit.links);
     const notes = [...section.visit.notes];
     let reviewId=section.id;
+    if(section.id==="fi-lainesauna"){
+      const current=review.entries.some(e=>e.scoped151Source);
+      assert.equal(review.address,current?"Nissiläntie 21, 90650 Oulu":"Nissilänsilta 21, Oulu");
+      reviewId+=current?":exact-address":":historical-address";
+    }
     if(section.id==="fi-koivurannan-saunalautta-oulu"){
       if(review.reservationOnly){
         assert.equal(review.address,null);
@@ -805,6 +813,7 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       reviewId==="fi-aurajarvi-sastamala:historical"?"2027-01-01T14:04:39.879Z":
       reviewId==="fi-loyly-helsinki:historical"?"2027-01-01T15:55:29.288Z":
       reviewId==="fi-luoto-kuopio:historical"?"2027-01-01T16:12:15.999Z":
+      reviewId==="fi-lainesauna:historical-address"?"2027-01-02T09:44:00.000Z":
       reviewId==="fi-ouluntullin-avantosaunat:old-address"?"2027-01-02T02:30:05.445Z":
       reviewId==="fi-keitelen-avantouintipaikka:old-address"?"2027-01-02T03:08:26.053Z":
       ["fi-kotkan-uimala-katariina","fi-katariinan-maauimala"].includes(reviewId)?"2027-01-01T16:48:07.770Z":"2027-01-02T18:00:00Z");
