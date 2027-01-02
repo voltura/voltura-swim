@@ -1,3 +1,4 @@
+import {ametistiRegionalHours} from "./fi-ametisti-regional-hours132.mjs";
 import { helsinkiWinterWaterPools } from "./fi-helsinki-public-winter-venues.mjs";
 import { espooWinterWaterPools } from "./fi-espoo-winter-water-venues.mjs";
 import { vantaaWinterWaterPools } from "./fi-vantaa-winter-water-venues.mjs";
@@ -287,7 +288,7 @@ export const finnishPools = [
   skyPool,
   ...municipalRefreshPools,
   ...municipalWinterPools,
-  ...municipalAdditions, ...publicAdditions.map(route=>route.id==="fi-lainesauna"?lainePublicPool():route), ...spaAdditions.map(withSaunatPublic), ...puuharyhmaPools, serenaPool,
+  ...municipalAdditions, ...publicAdditions.map(route=>route.id==="fi-lainesauna"?lainePublicPool():route), ...spaAdditions.map(route=>route.id==="fi-ametistikylpyla"?ametistiRegionalHours():withSaunatPublic(route)), ...puuharyhmaPools, serenaPool,
   jokihelmiPool,
   ...joensuuPools,
   ...westernInteriorPools,

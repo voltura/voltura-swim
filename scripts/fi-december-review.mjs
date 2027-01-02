@@ -1,3 +1,4 @@
+import {isAmetistiRegionalProgramme} from "./fi-ametisti-regional-hours132.mjs";
 import { finnishPreviousProgramme } from "./finnish-year-end-hours.mjs";
 import { saunaReviews } from "./fi-reviewed-sauna-hours.mjs";
 import { applyFinnishVisitorFacts } from "./fi-visitor-facts.mjs";
@@ -147,6 +148,7 @@ export function applyDecemberReview(candidate, seed, checkedAt) {
         }
       }
       if (!holidays.has(s.id) || today > "2027-01-06") continue;
+      if(isAmetistiRegionalProgramme(s)&&Date.parse(s.sources.hours.checkedAt)<=Date.parse(checkedAt))continue;
       // Ametisti's current day-visitor source confirms ordinary daily hours,
       // not a holiday edition. Do not restore the old seed's inferred holiday
       // rows over the exact newly reviewed programme.
