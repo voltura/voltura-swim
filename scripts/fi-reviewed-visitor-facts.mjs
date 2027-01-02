@@ -5727,6 +5727,15 @@ const reviewedVisitorFacts = [
       // The exact current home page lists sauna, lounge, salt room and cold pool:
       // https://saunahuone.fi/ SHA 5eee3a7f033124408ca47168c8f16b998428968853b0724f03bc8956b28f0db7
       { url:"https://saunahuone.fi/aloitussivu/sauna-1",sectionId:"fi-sinetan-saunahuone-rovaniemi",checkedAt:"2027-01-01T18:24:00.000Z",digest:"d3b01420b4f4032ce0936104b723cdc029cfd21f48ad732f001a07318ec8f580",withdrawSinetaKioskCafe:true },
+      // Current exact owner home service inventory (06:19:26.296Z,
+      // 5eee3a7f033124408ca47168c8f16b998428968853b0724f03bc8956b28f0db7):
+      // sauna, lounge, salt room, cold plunge. Detailed sauna profile
+      // identifies the sole cold plunge and 1.5 m depth / seasonal 4–10 C.
+      // Complete current owner price table (06:19:26.308Z,
+      // c84bfe16144212f0c7cc5aacd3aeb06d4f3657fc8daac3e652b3ebd7612eb93e)
+      // separately lists salt room and e-fatbike hire, not a fitness room
+      // or warm spa basin. Do not infer a class or cafe absence.
+      {url:"https://saunahuone.fi/aloitussivu/sauna-1",sectionId:"fi-sinetan-saunahuone-rovaniemi",checkedAt:"2027-01-02T06:19:26.308Z",digest:"d3b01420b4f4032ce0936104b723cdc029cfd21f48ad732f001a07318ec8f580",scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{gym:false,hotTub:false},amenityNotes:{gym:"Saunahuoneen palvelutilat ovat sauna, oleskelutila ja suolahuone sekä kylmäallas. Hinnastossa erikseen vuokrattavat sähköfatbiket eivät ole kuntosalipalvelu. Erillistä omatoimikuntosalia ei kuulu tähän dokumentoituun kohteeseen.",hotTub:"Saunaosaston dokumentoitu ainoa allas on 150 cm syvä kylmäallas (pakkaskaudella noin 4–5 °C, lämpimällä kaudella enintään noin 10 °C). Erillistä lämmintä poreallasta ei kuulu saunahuoneen kuvattuun palvelutilaan."}},
     ] },
   { section: "fi-siuntion-uimahalli", name: "Siuntion uimahalli",
     code: "755", environment: "indoor", address: "Lepopirtintie 80, 02570 Siuntio kk",

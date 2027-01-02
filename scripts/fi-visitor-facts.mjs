@@ -1179,6 +1179,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-sinetan-saunahuone-rovaniemi","Sinetän Saunahuone","https://saunahuone.fi/aloitussivu/sauna-1","Jaarasenharjuntie 5, 97220 Sinettä","indoor",false,"https://saunahuone.fi/aloitussivu/sauna-1","d3b01420b4f4032ce0936104b723cdc029cfd21f48ad732f001a07318ec8f580","2027-06-30",["gym","hotTub"],[["Kylmäallas (lämpötila vaihtelee sään mukaan)","leisure",1]]],
       ["fi-hellnas-marina-sauna-voyri","Hellnäs Marina sauna","https://www.vora.fi/","Hamnvägen 15, 66710 Kaitsor","mixed",false,"https://hellnasmarina.com/bastu","5d0d0cdc18880d4c40b1d33aeaf740744213e344759ba0cc00880d18ed17a991","2027-06-30",["gym"],[]],
       ["fi-mallassauna-oulu","Mallassauna","https://mallassauna.fi/","Pikisaarentie 15, 90100 Oulu","mixed",false,"https://mallassauna.fi/","afde8928e2f30f320ccb53de1de193a247f58e0df4446ec1c9006acec7d7ee59","2027-06-30",["gym"],[]],
       ["fi-allas-pool","Allas Pool","https://allaspool.fi/","Katajanokanlaituri 2 A, 00160 Helsinki","outdoor",false,"https://www.allaspool.fi/studio/","2215b53d082033c9414acc956d7a34bf28fd6bd99e2ff7f340eda1870a69fe06","2027-06-30",["gym"],[["Lämminvesiallas","lap",1],["Merivesiallas","leisure",1],["Lastenallas","leisure",1]]],
@@ -1329,6 +1330,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped123Amenity&&(!scoped123Amenity||
+        section.id==="fi-sinetan-saunahuone-rovaniemi"&&(!isDeepStrictEqual(section.location,[66.64502,25.46281])||section.sources?.facts?.url!=="https://saunahuone.fi/aloitussivu/sauna-1"||!isDeepStrictEqual(section.pools[0]?.depth,[1.5,1.5])||!isDeepStrictEqual(section.pools[0]?.temperature,[4,10])||section.pools[0]?.temperatureSource?.url!=="https://saunahuone.fi/aloitussivu/sauna-1")||
         section.id==="fi-hellnas-marina-sauna-voyri"&&key==="gym"&&(section.location!==undefined||section.sources?.facts?.url!=="https://www.vora.fi/"||section.sources?.address?.url!=="https://www.campcation.com/fi/campsite/hellnas-marina-bastu/")||
         section.id==="fi-mallassauna-oulu"&&key==="gym"&&!isDeepStrictEqual(section.location,[65.0184392,25.4531237])||
         section.id==="fi-allas-pool"&&key==="gym"&&(!isDeepStrictEqual(section.location,[60.167085612138216,24.957441568098215])||section.sources?.facts?.url!=="https://www.allaspool.fi/en/pools/"||section.pools.find(p=>p.name==="Lämminvesiallas")?.length!==25||section.pools.find(p=>p.name==="Merivesiallas")?.length!==11||section.pools.find(p=>p.name==="Lastenallas")?.length!==17)||
