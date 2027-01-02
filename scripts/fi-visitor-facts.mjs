@@ -366,6 +366,22 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
   if(entry.spaPhysical121Extra)return recordFiSpaTowers121Extra(section,entry,checkedAt);
   if(entry.spaPhysical121)return recordFiSpaPhysical121(section,entry,checkedAt);
   if (!(Date.parse(entry.checkedAt) <= Date.parse(checkedAt))) return false;
+  // Reviewed current municipal ASIO product: exact group rental only, never
+  // a per-person price or an ordinary walk-in timetable. Never overwrite an
+  // independently published replacement, including a different current offer.
+  if(entry.retroRentalPrice133){
+    const original={"url":"https://verkkokauppa.uurainen.fi/tuote/retrosauna/","checkedAt":"2026-12-12T20:45:00.000Z","title":"Saunatilan vuokraus","prices":[],"terms":["Vuokraushintaa ei ole julkaistu verkkokaupassa — tarkista kunnalta.","Vuokrausaika klo 14.00–02.00, enintään 12 h; saunomaan mahtuu jopa 10 henkilöä."]};
+    const rental={"title":"RetroSaunan yksityinen tilavuokraus","scope":"Koko varattu sauna- ja oleskelutila, enintään 10 saunojaa – ei henkilökohtainen pääsylippu.","prices":["Kertavuokra 125,50 € / koko tila (100 € + alv)"],"terms":["Vain ennakkovarauksella. Vuokrauksen voi sijoittaa klo 14.00–02.00 välille, enintään 12 h; saunomaan mahtuu jopa 10 henkilöä. Tämä ei ole yleinen aukioloaika tai vahvistus vapaasta varausajasta.","Sovi avainten noudosta kunnanvirastolta tai Uuraspostista. Palauta avain vuokrauksen jälkeen kunnanviraston oven vieressä olevaan luukkuun. Ilta- tai viikonloppuvarauksen avainten noudosta ota yhteys päivystykseen.","Vuokralainen siivoaa saunatilat. Tarvittaessa ylimääräinen siivouskäynti 30 €/h."]};
+    const previous=section.admission?.[0];
+    const samePrevious=section.admission?.length===1&&(isDeepStrictEqual(previous,original)||
+      previous?.url===entry.url&&Date.parse(previous.checkedAt)>=Date.parse(entry.checkedAt)&&
+      isDeepStrictEqual(previous,{...rental,url:entry.url,checkedAt:previous.checkedAt}));
+    if(section.id!=="fi-retrosauna-uurainen"||section.name!=="RetroSauna"||section.website!=="https://uurainen.fi/wp-content/uploads/2025/04/Tilavarausten-OHJEET25.pdf"||
+       section.address!=null||section.environment!=="indoor"||section.reservationOnly!==true||
+       section.pools?.length!==0||entry.sectionId!==section.id||entry.url!=="https://varaus.asio.fi/onlinekalenteri/uurainen/guest.php?ctila=15&kt=tila&laji=Retro-Sauna"||entry.digest!=="3419e7cfff6febc8ab6a7c695fd95a5590564aa94549f5b4f89ea8cacce3c697"||
+       entry.checkedAt!=="2027-01-02T01:47:40.315Z"||!isDeepStrictEqual(entry.priorAdmission,original)||
+       !isDeepStrictEqual(entry.admission,rental)||!samePrevious)return false;
+  }
   const source = { url: entry.url, checkedAt: rechecked ? checkedAt : entry.checkedAt };
   const renewing = prior => rechecked && prior?.url === entry.url &&
     Date.parse(prior.checkedAt) >= Date.parse(entry.checkedAt) && Date.parse(prior.checkedAt) < Date.parse(checkedAt);
@@ -1082,7 +1098,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
-      ["fi-retrosauna-uurainen","RetroSauna","https://uurainen.fi/wp-content/uploads/2025/04/Tilavarausten-OHJEET25.pdf",null,"indoor",true,"https://varaus.asio.fi/onlinekalenteri/uurainen/guest.php?ctila=15&kt=tila&laji=Retro-Sauna","e18587a819264ae03973d442735ea7ab930491b3c8bf64ca4c9b55d029e418db","2027-06-30",["gym","hotTub","cafe","divingTower"],[]],
+      ["fi-retrosauna-uurainen","RetroSauna","https://uurainen.fi/wp-content/uploads/2025/04/Tilavarausten-OHJEET25.pdf",null,"indoor",true,"https://varaus.asio.fi/onlinekalenteri/uurainen/guest.php?ctila=15&kt=tila&laji=Retro-Sauna","3419e7cfff6febc8ab6a7c695fd95a5590564aa94549f5b4f89ea8cacce3c697","2027-06-30",["gym","hotTub","cafe","divingTower"],[]],
       ["fi-saariselan-sauna","Saariselän Sauna","https://www.saariselkavillas.fi/saariselansauna/","Koivupolku 1, 99830 Saariselkä","mixed",false,"https://www.saariselkavillas.fi/saariselansauna/","7a49af7378bda23622b08f468e4e59c5c7fb5423c727a14cb7403b510b86c774","2027-06-30",["divingTower"],[["Drop-poreallas","leisure",1],["Kylmäallas ulkona","leisure",1]]],
       ["fi-uusi-sauna-helsinki","Uusi Sauna","https://uusisauna.fi/","Välimerenkatu 10, Helsinki","indoor",false,"https://finlandnaturally.com/sauna/uusi-sauna-a-modern-neighborhood-sauna-in-helsinkis-jatkasaari/","444a0469399f820aa6763c4c278f15272300e1ba99b8a394624b33963ef0c346","2027-06-30",["divingTower"],[]],
       ["fi-rajaportin-sauna-tampere","Rajaportin sauna","https://www.rajaportinsauna.fi/sauna.html","Pispalan valtatie 9, 33250 Tampere","indoor",false,"https://hmk-henri.blogspot.com/2023/03/saunaharrastus.html","a16e5bdcd0046ab60ead28bfbcd3de10483c72c9882ff5a9c90912732537f923","2027-06-30",["divingTower"],[]],
