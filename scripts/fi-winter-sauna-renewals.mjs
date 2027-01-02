@@ -2,6 +2,7 @@ import {kuumaCurrentProgramme} from "./fi-kuuma-current-programme.mjs";
 import {teivaanHolidayRoute} from "./fi-teivaan-hehku-current-hours.mjs";
 import {tykkimakiJanuaryRoute} from "./fi-tykkimaki-january-programme.mjs";
 import { saunaHours, saunaTimetableKey } from "./fi-sauna-hours.mjs";
+import {saunaReviews} from "./fi-reviewed-sauna-hours.mjs";
 import { dateIn } from "./finnish-pool-hours-shared.mjs";
 
 // These operator pages publish public sessions separately from admission.
@@ -442,6 +443,25 @@ export function winterSaunaRenewal(review) {
 }
 
 export function finnishSaunaRoute(original, now) {
+  const day=dateIn({checkedAt:now});
+  if(original?.id==="fi-rantasauna-lohja" && day>="2027-01-02"){
+    // The operator's dedicated venue page and its current season-pass
+    // product independently publish the same exact weekly programme and
+    // conflicting March 28/31 end dates. The dedicated page avoids unrelated
+    // changing storefront inventory without weakening evidence boundaries.
+    const prior=saunaReviews.find(r=>r.id===original.id);
+    return saunaHours({...prior,website:prior.url,before:prior.url,
+      url:"https://www.kolmekampusta.fi/fi/meista/tilat/kisakallion-rantasauna",
+      proof:"3efb337e72667f9c161ecf433b8a4bd7112cb62f1ebd4bdda654bf310149a3fa",
+      additionalPrior:[...(prior.currentPrior??[]),"183d442a70bd848888f315be2a6d013cdc07869012a8d49c9d599f7e8f654d67"],currentPrior:[]});
+  }
+  if(original?.id==="fi-mukkulan-kartanon-rantasaunat" && day>="2027-01-02"){
+    // Current owner repeats the exact sauna closure until January 10 and
+    // still advertises rental only. Never infer reopening public sessions.
+    const prior=saunaReviews.find(r=>r.id===original.id);
+    return saunaHours({...prior,proof:"2e948f8fc3f09664baf878e929fe38af952306dd9716f3d6fc20c8cd9de7b087",
+      currentPrior:[...(prior.currentPrior??[]),"5798f5f3f5500353c7e1b5a2415354504ebf83cdb7c580bf9ec69a4adcbacf88"]});
+  }
   const review = original && saunaRenewals.find(r => r.id === original.id);
   if (!review || dateIn({checkedAt: now}) < "2026-12-30") return tykkimakiJanuaryRoute(original,now);
   return review.id==="fi-saunaravintola-kuuma-tampere" ? kuumaCurrentProgramme(review) : winterSaunaRenewal(review);

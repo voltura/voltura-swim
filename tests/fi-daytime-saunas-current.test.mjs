@@ -4,7 +4,7 @@ import {hoursFor} from "../src/availability.ts";
 import {saunaHours,saunaDocument,saunaTimetableKey} from "../scripts/fi-sauna-hours.mjs";
 import {saunaReviews} from "../scripts/fi-reviewed-sauna-hours.mjs";
 import {winterDocument} from "../scripts/nordic-winter-document.mjs";
-import {saunaRenewals} from "../scripts/fi-winter-sauna-renewals.mjs";
+import {saunaRenewals,finnishSaunaRoute} from "../scripts/fi-winter-sauna-renewals.mjs";
 
 const stamp="2026-12-31T12:00:00Z";
 const programmes=id=>[...saunaReviews,...saunaRenewals].find(r=>r.id===id);
@@ -103,4 +103,27 @@ test("Löyly exact seven-template edition uses independent weekly programme, not
   assert.throws(()=>pool.parse(primary,source,pool.id,changed),/review/u);
   assert.throws(()=>pool.parse(primary,{...source,checkedAt:stamp},pool.id,template));
   assert.throws(()=>pool.parse(primary.replace("Independent","Conflicting"),source,pool.id,template));
+});
+
+test("Kisakallio January hours prefer the exact dedicated venue source, not dynamic storefront content",()=>{
+  const legacy=programmes("fi-rantasauna-lohja");
+  const old=saunaHours(legacy);
+  const day=new Date("2027-01-02T05:15:00Z");
+  assert.equal(finnishSaunaRoute(old,new Date("2027-01-01T10:00:00Z")),old);
+  const current=finnishSaunaRoute(old,day);
+  assert.equal(current.url,"https://www.kolmekampusta.fi/fi/meista/tilat/kisakallion-rantasauna");
+  assert.equal(current.through,"2027-03-28");
+  const section={id:legacy.id,name:legacy.name,website:legacy.url,environment:legacy.environment,sources:{hours:{url:legacy.url}}};
+  const facility={id:legacy.id,municipalityCode:legacy.code,sections:[section]};
+  assert.ok(current.matches(facility,section));
+  assert.equal(current.matches(facility,{...section,website:"https://other.invalid"}),false);
+  assert.throws(()=>current.parse(main,{url:current.url,checkedAt:day.toISOString()},current.id),/review/u);
+});
+test("Mukkula current source remains rental-only after the separately reviewed closure",()=>{
+  const legacy=programmes("fi-mukkulan-kartanon-rantasaunat");
+  const old=saunaHours(legacy);
+  const current=finnishSaunaRoute(old,new Date("2027-01-02T05:15:00Z"));
+  assert.equal(current.url,legacy.url);
+  assert.equal(current.through,"2027-01-31");
+  assert.throws(()=>current.parse("<title>Mukkula</title><p>Open all days</p>",{url:current.url,checkedAt:"2027-01-02T05:15:00Z"},current.id),/review/u);
 });
