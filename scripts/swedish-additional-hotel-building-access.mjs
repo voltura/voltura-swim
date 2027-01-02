@@ -20,7 +20,11 @@ const raw=[
   contractId:"23.3-15032-2024-025",contractAddress:"Gröndalsgatan 35 572 35 Oskarshamn",contractHeading:"Kalmar län - Oskarshamn",category:5,contractPath:"hotelltjanster/kalmar-lan/oskarshamn2/oskarshamn---behovskategori-5/",printId:1073998,
   site:"https://www.hotelcorallen.se/relax-lk/hyra-relaxavdelningen",spaTitle:"Hyr relaxavdelning i Oskarshamn & Småland | Hotel Corallen",spaHeading:[],spaAllowAbsentCanonical:true,spaEvidence:["Bor du inte på hotellet? Då kan ni boka in några timmar i vår Pool Club."],
   hotelUrl:"https://www.bestwestern.se/hotell/best-western-hotel-corallen-88151",hotelTitle:"Best Western Hotel Corallen | Hotell Oskarshamn | Best Western",hotelHeading:"Best Western Hotel Corallen",hotelEvidence:["Gröndalsgatan 35 , 572 35 Oskarshamn","I hotellets varma inomhuspool kan gästerna koppla av"]},
- {id:"blommenhof-skogens-ro",name:"Skogens Ro – Blommenhof Hotell",operator:"Blommenhof Hotell",city:"Nyköping",municipalityCode:"0480",address:"Blommenhovsvägen",environment:"mixed",hotel:"Blommenhof Hotell",
+ // Current native review 2027-01-02T11:48:01Z confirms hotel-building declarations only.
+ // Declaration raw 388f52ad9d5c36b1322b3b09d4f16c6062cda986931e37b81c5cf36b11455fcc; normalized text 091c8da2b5920f3d73bca00afbbbcf33d24fd38100e05690065a00453b388058.
+ // Current owner building-info raw 823e9c134cffdfcab927217c858075948db954e171bf39287ed7671bac096b74; normalized text 8d96e3fcaa47eeb84aac947c83928feee40313a15eb96ebd096d6530bd1311ef.
+ // The hotel declares the same main building; the path into the spa, changing room and pool water entry lack specific proof.
+ {id:"blommenhof-skogens-ro",buildingAccessOnly:true,name:"Skogens Ro – Blommenhof Hotell",operator:"Blommenhof Hotell",city:"Nyköping",municipalityCode:"0480",address:"Blommenhovsvägen",environment:"mixed",hotel:"Blommenhof Hotell",
   contractId:"23.3-1644-2023-177",contractAddress:"Blommenhovsvägen 41 611 39 Nyköping",contractHeading:"Södermanlands län - Nyköping",conference:conference("5-60 deltagare","att person som använder rullstol har fri passage (mellan aktuella lokaler och utrymmen)?"),contractPath:"konferenser-och-moten/sodermanlands-lan/nykoping---helpension/sma-konferenser-5-60-deltagare2/?value=284152",printId:284180,
   site:"https://www.blommenhof.se/med-en-kansla-av-spa-430414-972518.html",spaTitle:"Med en känsla av SPA Blommenhof Hotell Nyköping - BLOMMENHOF HOTELL",spaHeading:'"Spa"paket',spaAllowAbsentCanonical:true,spaEvidence:["Dagspa -paket med en känsla av spa","Dagspa -2 timmar"],
   hotelUrl:"https://www.blommenhof.se/infordinviselse.html",hotelTitle:"INFORMATION INFÖR DIN VISTELSE - BLOMMENHOF HOTELL",hotelHeading:"Information inför din vistelse",hotelAllowAbsentCanonical:true,hotelEvidence:["Restaurang, reception, lobby och pool & relax finns däremot i huvudbyggnaden.","Bor du inte på hotellet? Hitta våra spapa"],
@@ -124,4 +128,21 @@ export const additionalHotelBuildingRules=raw.map(r=>({...r,regional:avropa+r.co
 const byId=new Map(additionalHotelBuildingRules.map(r=>[r.id,r]));
 export function collectAdditionalHotelBuildingAccess(f,previous,stamp,fetchOfficial,trySource){
  return collectDeclaredBuildingAccess(f,previous,stamp,fetchOfficial,trySource,byId.get(f?.id));
+}
+
+// Apply this evidence correction to a cached/previous catalogue too; a verified
+// general hotel document cannot be exposed as a verified spa-level filter.
+export function correctBlommenhofBuildingScope(facilities,stamp){
+ const r=byId.get("blommenhof-skogens-ro"),f=facilities.find(f=>f.id===r.id),s=f?.sections?.[0],a=s?.amenities?.accessible;
+ const at=Date.parse(a?.source?.checkedAt),now=Date.parse(stamp);
+ if(!f||f.name!==r.name||f.operator!==r.operator||f.municipalityCode!==r.municipalityCode||
+  !Array.isArray(f.sections)||f.sections.length!==1||s?.id!==r.id||s.name!==r.name||s.website!==r.site||s.address!==r.address||
+  s.environment!==r.environment||a?.available!==true||a.source?.url!==r.url||!Number.isFinite(at)||!Number.isFinite(now)||at>now||
+  !a.guidance?.includes("tillgänglig väg till spaet, hissens aktuella drift, omklädningsrum och bassängernas vatteninträde är inte verifierade."))return false;
+ const note=a.guidance;
+ s.amenities.accessible={...a,available:null};delete s.amenities.accessible.guidance;
+ const visit=s.visit??={notes:[],links:[]};if(!visit.notes.includes(note))visit.notes.push(note);
+ if(!visit.links.some(l=>l.url===r.url))visit.links.push({url:r.url,title:"Avropa – hotellets tillgänglighetsdeklaration"});
+ if(!visit.links.some(l=>l.url===r.regional))visit.links.push({url:r.regional,title:"Avropa – gällande konferensavtal i "+r.city});
+ return true;
 }

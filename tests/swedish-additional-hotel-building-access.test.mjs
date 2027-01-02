@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {verifyVanaBuildingContract,verifyVanaBuildingDeclaration,verifyVanaBuildingHotel,verifyVanaBuildingSpa} from "../scripts/swedish-vana-building-access.mjs";
-import {collectAdditionalHotelBuildingAccess,additionalHotelBuildingRules as rules} from "../scripts/swedish-additional-hotel-building-access.mjs";
+import {collectAdditionalHotelBuildingAccess,correctBlommenhofBuildingScope,additionalHotelBuildingRules as rules} from "../scripts/swedish-additional-hotel-building-access.mjs";
 const now="2027-01-01T14:00:00Z",later="2027-01-09T14:00:00Z";
 const page=(u,title,h,body,absent,duplicate)=>'<html><head><title>'+title+'</title>'+(!absent?'<link rel="canonical" href="'+u+'">':"")+(duplicate?'<link rel="canonical" href="'+u+'">':"")+'</head><body><main>'+(Array.isArray(h)?h:[h]).map(x=>'<h1>'+x+'</h1>').join('')+body+'</main></body></html>';
 const rows=[
@@ -48,10 +48,10 @@ test("duplicate canonical exception accepts only exact identical pair on opted-i
 test("building accessibility preserves existing data and explicit limitations; expires per exact contract",async()=>{
  for(const r of rules){
   const f=create(r),p=pages(r),read=async u=>p[u],out=await collectAdditionalHotelBuildingAccess(f,undefined,now,read,attempt),s=out.sections[0];
-  assert.equal(s.amenities.accessible.available,true,r.id);assert.equal(s.amenities.accessible.source.url,r.url);
-  assert.match(s.amenities.accessible.guidance,/byggnad.*entré[n]?; tillgänglig väg till spaet,.*inte verifierade/);
-  if(r.conference){assert.match(s.amenities.accessible.guidance,/statliga konferensavtal/);assert.doesNotMatch(s.amenities.accessible.guidance,/90 cm/);}
-  else assert.match(s.amenities.accessible.guidance,/90 cm/);
+  assert.equal(s.amenities.accessible.available,r.buildingAccessOnly?null:true,r.id);assert.equal(s.amenities.accessible.source.url,r.url);
+  const note=r.buildingAccessOnly?s.visit.notes.find(n=>n.includes("tillgänglig väg till spaet")):s.amenities.accessible.guidance;assert.match(note,/byggnad.*entré[n]?; tillgänglig väg till spaet,.*inte verifierade/);
+  if(r.conference){assert.match(note,/statliga konferensavtal/);assert.doesNotMatch(note,/90 cm/);}
+  else assert.match(note,/90 cm/);
   assert.equal(s.address,r.address);assert.deepEqual(s.amenities.gym,f.sections[0].amenities.gym);assert.deepEqual(s.pools,f.sections[0].pools);assert.deepEqual(s.hours,[]);assert.deepEqual(s.closure,f.sections[0].closure);assert.equal(s.visit.links.length,2+(r.extraLinks?.length??0));
   const changed=await collectAdditionalHotelBuildingAccess(out,out.sections[0],later,async u=>u===r.hotelUrl?p[u].replace(r.hotelEvidence[0],"Separat byggnad"):p[u],attempt);assert.equal(changed.sections[0].amenities.accessible.available,null);assert.deepEqual(changed.sections[0].visit.notes,f.sections[0].visit.notes);
   const expired=await collectAdditionalHotelBuildingAccess(out,out.sections[0],r.conference?"2028-01-01T00:00:00Z":"2030-07-01T00:00:00Z",read,attempt);assert.equal(expired.sections[0].amenities.accessible.available,null);
@@ -141,4 +141,30 @@ test("Upper House, Arken and Orbaden require exact current shared hotel building
    assert.equal(held.sections[0].amenities.accessible,undefined,id);
   }
  }
+});
+
+test("Blommenhof hotel-building declaration never becomes a spa accessibility claim",async()=>{
+ const r=rules.find(r=>r.id==="blommenhof-skogens-ro"),f=create(r),p=pages(r),read=async u=>p[u];
+ const out=await collectAdditionalHotelBuildingAccess(f,undefined,now,read,attempt),s=out.sections[0];
+ assert.equal(s.amenities.accessible.available,null);
+ assert.equal(s.amenities.accessible.source.url,r.url);
+ assert.equal(s.amenities.accessible.guidance,undefined);
+ const note=s.visit.notes.find(n=>n.includes("tillgänglig väg till spaet"));assert.match(note,/tillgänglig väg till spaet.*inte verifierade/);
+ assert.ok(s.visit.links.some(l=>l.url===r.url));
+ const old=structuredClone(out);old.sections[0].amenities.accessible.available=true;old.sections[0].amenities.accessible.guidance=note;
+ assert.equal(correctBlommenhofBuildingScope([old],later),true);
+ assert.deepEqual(old,out);
+ assert.equal(correctBlommenhofBuildingScope([old],later),false);
+ const stale=structuredClone(out);stale.sections[0].amenities.accessible.available=true;stale.sections[0].amenities.accessible.guidance=note;
+ const noFetch=async()=>{throw Error("transport")};
+ const carried=await collectAdditionalHotelBuildingAccess(stale,stale.sections[0],later,noFetch,attempt);
+ assert.deepEqual(carried,out);
+ const other=structuredClone(out);other.sections[0].amenities.accessible={available:true,source:{url:"https://example.test/spa-specific",checkedAt:now}};
+ assert.equal(correctBlommenhofBuildingScope([other],later),false);
+ assert.deepEqual(await collectAdditionalHotelBuildingAccess(other,undefined,later,read,attempt),other);
+ const wrong=structuredClone(stale);wrong.sections[0].name="Other spa";
+ assert.equal(correctBlommenhofBuildingScope([wrong],later),false);
+ const removed=await collectAdditionalHotelBuildingAccess(out,s,later,async u=>u===r.hotelUrl?p[u].replace(r.hotelEvidence[0],"Separat byggnad"):p[u],attempt);
+ assert.equal(removed.sections[0].amenities.accessible.available,null);
+ assert.deepEqual(removed.sections[0].visit.notes,f.sections[0].visit.notes);
 });

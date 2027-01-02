@@ -63,7 +63,7 @@ export function verifyVanaBuildingSpa(html,r){return exactPage(html,r.spaUrl??r.
 export function verifyVanaBuildingHotel(html,r){return exactPage(html,r.hotelUrl,r.hotelTitle,r.hotelHeading,r.hotelEvidence,r.hotelAllowAbsentCanonical===true,r.hotelAllowIdenticalDuplicateCanonical===true);}
 function fits(s,r){return s?.id===r.id&&s.name===r.name&&s.website===r.site&&s.address===r.address&&s.environment===r.environment;}
 function identity(f,s,r){return f?.id===r.id&&f.name===r.name&&f.operator===(r.operator??"Vana Spa by Elite Hotels")&&f.municipalityCode===r.municipalityCode&&f.sections.length===1&&fits(s,r);}
-function owned(s,r,now){const a=fits(s,r)?s.amenities?.accessible:undefined,t=Date.parse(a?.source?.checkedAt);return a?.available===true&&a.source?.url===r.url&&Number.isFinite(t)&&t<=now?a:undefined;}
+function owned(s,r,now){const a=fits(s,r)?s.amenities?.accessible:undefined,t=Date.parse(a?.source?.checkedAt);return (a?.available===true||r.buildingAccessOnly&&a?.available===null)&&a.source?.url===r.url&&Number.isFinite(t)&&t<=now?a:undefined;}
 function independent(s,r){const a=fits(s,r)?s.amenities?.accessible:undefined;return typeof a?.available==="boolean"&&a.source?.url&&a.source.url!==r.url&&Number.isFinite(Date.parse(a.source.checkedAt))?a:undefined;}
 const guidance=r=>r.conference?(r.guidanceSubject??r.hotel)+" har i sitt gällande statliga konferensavtal bekräftat tillgänglig väg från parkeringen till huvudentrén, automatisk entrédörr, fri passage med rullstol till restaurangen och personhiss för rullstol. Uppgifterna avser den gemensamma hotellbyggnaden och entrén; tillgänglig väg till spaet, hissens aktuella drift, omklädningsrum och bassängernas vatteninträde är inte verifierade. Kontakta spaet inför besök.":(r.guidanceSubject??r.hotel+", som rymmer "+r.name+",")+" har i sitt gällande statliga hotellavtal bekräftat tillgänglig väg från parkeringen till huvudentrén, automatisk entrédörr, passage med rullstol i allmänna hotellutrymmen och hiss med minst 90 cm dörrbredd. Uppgifterna avser hotellets byggnad och entré; tillgänglig väg till spaet, hissens aktuella drift, omklädningsrum och bassängernas vatteninträde är inte verifierade. Kontakta spaet inför besök.";
 export async function collectVanaBuildingAccess(f,previous,stamp,fetchOfficial,trySource){
@@ -84,7 +84,8 @@ export async function collectDeclaredBuildingAccess(f,previous,stamp,fetchOffici
     }
   }
   const note=r.declarationGuidance??guidance(r),links=[{title:"Avropa – hotellets tillgänglighetsdeklaration",url:r.url},{title:"Avropa – gällande "+(r.conference?"konferensavtal":"hotellavtal")+" i "+r.city,url:r.regional},...(r.extraLinks??[])];
-  const value=live===true?{available:true,source:{url:r.url,checkedAt:stamp},guidance:note}:live===undefined&&prior&&now-Date.parse(prior.source.checkedAt)<14*86400000?prior:undefined;
+  const value=live===true?{available:true,source:{url:r.url,checkedAt:stamp},guidance:note}:live===undefined&&prior&&now-Date.parse(prior.source.checkedAt)<14*86400000?{...prior}:undefined;
+  if(value&&r.buildingAccessOnly){value.available=null;delete value.guidance;}
   const visit=s.visit??{notes:[],links:[]},notes=visit.notes.filter(n=>n!==note),vlinks=visit.links.filter(l=>!links.some(x=>x.url===l.url&&x.title===l.title));
   if(value){notes.push(note);for(const l of links)if(!vlinks.some(v=>v.url===l.url))vlinks.push(l);}
   if(!value&&!owned(s,r,now)&&!visit.notes.includes(note))return f;
