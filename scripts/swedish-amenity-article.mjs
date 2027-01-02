@@ -1,3 +1,4 @@
+import {swedishTdSeatingPages159,refreshSwedishTdSeating159} from "./swedish-td-seating159.mjs";
 import {refreshArvidsjaurGeometry158} from "./swedish-arvidsjaur-pool-geometry158.mjs";
 import {correctScopedHotelBuildingAccess} from "./swedish-additional-hotel-building-access.mjs";
 import {refreshBillingehus155,refreshVadstenaEntrance155,refreshLillhardal155} from "./swedish-billingehus-vadstena-155.mjs";
@@ -248,7 +249,7 @@ export function swedishAmenityArticle(html, url) {
 const amenities = reviewedFilterArticles(swedishAmenityReviews, swedishAmenityArticle, "swedishAmenities");
 const visitorNotes = reviewedFilterArticles(swedishVisitorNotes, swedishAmenityArticle, "swedishAmenities");
 const partialAccess = reviewedFilterArticles(swedishPartialAccessNotes, swedishAmenityArticle, "swedishAmenities");
-export const swedishAmenityPages = (...args) => [...amenities.pages(...args),...partialAccess.pages(...args),...visitorNotes.pages(...args),...swedishPdfAmenityPages(...args),...swedishPhotoAmenityPages(...args),...swedishJobtechCafePages(...args),...swedishTdFoodPages(...args),...swedishOutdoorWater152Pages(...args),...firstCampMapPages154(...args),...campingMapPages155(...args)];
+export const swedishAmenityPages = (...args) => [...amenities.pages(...args),...partialAccess.pages(...args),...visitorNotes.pages(...args),...swedishPdfAmenityPages(...args),...swedishPhotoAmenityPages(...args),...swedishJobtechCafePages(...args),...swedishTdFoodPages(...args),...swedishTdSeatingPages159(...args),...swedishOutdoorWater152Pages(...args),...firstCampMapPages154(...args),...campingMapPages155(...args)];
 export async function refreshSwedishAmenities(...args) {
   const changed=await amenities.refreshSweden(...args);
   const noted=await partialAccess.refreshSweden(...args);
@@ -265,6 +266,7 @@ export async function refreshSwedishAmenities(...args) {
   const kosta=await refreshKostaTemperatureNotice(...args,swedishAmenityArticle);
   const jobtech=await refreshSwedishJobtechCafes(...args);
   const tdFood=await refreshSwedishTdFood(...args);
+  const tdSeating=await refreshSwedishTdSeating159(...args);
   const hofors=await refreshHoforsRehab(...args,swedishAmenityArticle);
   const lannalodge=await refreshLannalodge130Hours(...args);
   const outdoorWater=await refreshSwedishOutdoorWater152(...args);
@@ -276,5 +278,5 @@ export async function refreshSwedishAmenities(...args) {
   const scopedHotelAccess=correctScopedHotelBuildingAccess(args[0],args[4]);
   const firstCampMaps=await refreshFirstCampMap154(...args);
   const campingMaps=await refreshCampingMap155(...args);
-  return changed||noted||visitorNoted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||tdFood||hofors||lannalodge||outdoorWater||sliteGeometry||firstCampMaps||billingGeometry||vadstenaEntrance||lillhardal||scopedHotelAccess||campingMaps||arvidsjaurGeometry;
+  return changed||noted||visitorNoted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||tdFood||tdSeating||hofors||lannalodge||outdoorWater||sliteGeometry||firstCampMaps||billingGeometry||vadstenaEntrance||lillhardal||scopedHotelAccess||campingMaps||arvidsjaurGeometry;
 }
