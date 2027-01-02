@@ -1854,6 +1854,14 @@ const reviewedVisitorFacts = [
         sectionId:"fi-vasatokan-avantosauna-inari",positiveProofThrough:"2027-06-30",
         amenities:{accessible:true},
         amenityNotes:{accessible:"Rantasaunalla on sisäänkäyntiä helpottava luiska ja esteetön WC. Lauteille siirtymistä, avannon tai järven esteetöntä käyttöä eikä itsenäistä kulkua kaikkiin tiloihin ole vahvistettu; tarkista omat tarpeesi järjestäjältä."}},
+      // Current November 2026 owner full exact shoreline facility and separately located sports, food and centre services.
+      // Independent current owner-attributed booking facility listing https://saunatila.fi/tila/30295 SHA
+      // c80fa0871618dc79feb4c86abb681a50c15b2e50410ba0454afa63a06344467c at 2027-01-02T03:52:59.617Z
+      // names same two sauna sections and fireplace/kitchenette, shower/changing/WC, natural-water shore, separately preordered food from main kitchen.
+      // Current full property rooms https://vasatokka.fi/tilat/ SHAab33b795e1819e80109c3ef253ba571552a5303c927af3729a0cab73daa95eeb 03:53:01.402Z
+      // distinguishes sports hall/main services and own shoreline structure. Preserve existing accessible WC/ramp, lounge and prebooked access;
+      // seasonal public schedule verified above through March27 only. No campus-wide claims or other bookings included.
+      {"url":"https://vasatokka.fi/ajankohtaista/vasatokka-on-hyva-kohde-tyhypaivaan/","sectionId":"fi-vasatokan-avantosauna-inari","checkedAt":"2027-01-02T03:52:57.799Z","digest":"c404256a16c28876a8083b6cdf9ccc43a4cac02882512bf61328bad0499e34b7","scoped123Amenity":true,"negativeProofThrough":"2027-03-27","amenities":{"gym":false,"hotTub":false,"cafe":false},"amenityNotes":{"gym":"Vasatokan tavallisessa yleisessä rantasauna- ja avantopalvelussa on kaksi saunaosastoa ja niiden välissä takkatupa. Tässä rajatussa rantasaunapalvelussa ei ole erillistä kuntosalia. Nuoriso- ja luontomatkailukeskuksen liikuntasali, pelihuone sekä muut liikuntapalvelut ovat eri tiloja ja palveluja.","hotTub":"Vasatokan omassa rantasaunassa on kaksi saunaosastoa, yhteinen takkatupa ja luonnonvesiuinti Muddusjärvessä; tässä rajatussa yleisessä rantasauna- ja avantopalvelussa ei ole erillistä lämmintä poreallasta. Tieto ei koske muita kohteita tai erikseen varattavia palveluja.","cafe":"Vasatokan rantasaunan omassa yleisessä sauna- ja avantopalvelussa ei ole varsinaista kahvilaa. Takkatuvassa on omatoimiseen käyttöön pieni keittiövarustus; tilauksesta voi saada ruokailun Vasatokan keittiöstä. Vastaanoton kioski ja ruokasali ovat keskuksen erillisiä palveluja; niiden tämänhetkistä aukioloa tai sisältymistä saunalippuun ei vahvisteta."}},
     ] },
 
   { section: "fi-monninkylan-maauimala", name: "Monninkylän maauimala", code: "018",
