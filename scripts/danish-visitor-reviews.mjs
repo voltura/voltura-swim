@@ -1,3 +1,4 @@
+import {klosterbakkenTower133Review} from "./danish-klosterbakken-tower133.mjs";
 import {oebroKurbadGym132Review} from "./danish-oebro-kurbad-gym132.mjs";
 import {brolokkeGym132Review} from "./danish-brolokke-gym132.mjs";
 import {danishScopedPhysical111Reviews} from "./danish-scoped-physical111.mjs";
@@ -46,6 +47,7 @@ import {kokkedalRestUrl,kokkedalRestDigest,kokkedalRestProof} from "./danish-kok
 import {agerskovSupplierUrl,agerskovSupplierDigest,agerskovSupplierProof} from "./danish-agerskov-supplier.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
+  klosterbakkenTower133Review,
   brolokkeGym132Review,
   ...danishScopedPhysical111Reviews,
   ...danishScopedPhysical112Reviews,
