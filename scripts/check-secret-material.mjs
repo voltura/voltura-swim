@@ -35,6 +35,37 @@ function scan(refs) {
   const found=runGit(["grep","-a","-l","-z","-E",...patterns.flatMap(p=>["-e",p]),...refs,"--"]);
   return found.split("\0").filter(Boolean);
 }
+// Every outgoing tree remains covered, including a credential introduced
+// and removed by intermediate commits. Git blobs are immutable and content
+// addressed: scanning each distinct blob once with the exact same Git grep
+// flags and patterns is equivalent to repeating the content scan per commit.
+// Preserve all offending revision/path locations in the failure report.
+function treeBlobs(sha) {
+  const rows=runGit(["ls-tree","-r","--full-tree","-z",sha]).split("\0").filter(Boolean);
+  return rows.flatMap(row=>{
+    const tab=row.indexOf("\t"), meta=tab<0?[]:row.slice(0,tab).split(" ");
+    if(meta.length!==3||!meta[0].match(/^[0-7]{6}$/u)||!meta[2].match(/^[0-9a-f]{40,64}$/u)||
+       !["blob","commit"].includes(meta[1])||!row.slice(tab+1))throw Error("Invalid outgoing tree entry; refusing to continue.");
+    // Gitlinks contain a commit pointer, not a local tracked file blob.
+    return meta[1]==="blob"?[[meta[2],row.slice(tab+1)]]:[];
+  });
+}
+function scanOutgoingTrees(commits) {
+  const blobs=new Set();
+  for(const sha of commits)for(const [blob] of treeBlobs(sha))blobs.add(blob);
+  const list=[...blobs], matches=new Set(), batch=256;
+  for(let offset=0;offset<list.length;offset+=batch){
+    const refs=list.slice(offset,offset+batch), allowed=new Set(refs);
+    for(const found of scan(refs)){
+      if(!allowed.has(found))throw Error("Unexpected outgoing blob scan result; refusing to continue.");
+      matches.add(found);
+    }
+  }
+  if(!matches.size)return [];
+  const paths=new Set();
+  for(const sha of commits)for(const [blob,path] of treeBlobs(sha))if(matches.has(blob))paths.add(sha+":"+path);
+  return [...paths];
+}
 const [mode,tree]=process.argv.slice(2);
 try {
   if(mode==="--staged"&&!tree)report(scan(["--cached"]));
@@ -53,13 +84,13 @@ try {
         try{runGit(["cat-file","-e",old+"^{commit}"]);base=old;}catch{/* scan the complete history if base is unavailable */}
       }
       const result=runGit(["rev-list",tip,...(base?["^"+base]:[])]);
-      for(const sha of result.split(/\r?\n/u).filter(Boolean))commits.add(sha);
-      // A force-push to an unchanged/outgoing tree must still be safe.
-      if(!commits.size)commits.add(tip);
+      const outgoing=result.split(/\r?\n/u).filter(Boolean);
+      for(const sha of outgoing)commits.add(sha);
+      // Every unchanged/outgoing ref must still be safe, even alongside
+      // another ref that introduces commits.
+      if(!outgoing.length)commits.add(tip);
     }
-    const found=new Set();
-    for(const sha of commits)for(const path of scan([sha]))found.add(path);
-    report([...found]);
+    report(scanOutgoingTrees(commits));
   }else throw Error("Use --staged, --tree [revision], or --push.");
 }catch(error) {
   process.stderr.write(error.message+"\n");
