@@ -1,3 +1,4 @@
+import {applyVesterbro158} from "./danish-vesterbro158.mjs";
 import {applyHarbourAccess158} from "./danish-harbour-access158.mjs";
 import {applyKaringsund158} from "./aland-karingsund158.mjs";
 import {applyNibe158} from "./danish-nibe158.mjs";
@@ -306,6 +307,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyHeydalur156(market,facility,section,entry,checkedAt))changed=true;
   if(applyBakkaflot156(market,facility,section,entry,checkedAt))changed=true;
   if(applyGrettislaug156(market,facility,section,entry,checkedAt))changed=true;
+  if(applyVesterbro158(market,facility,section,entry,checkedAt))changed=true;
   if(applyHarbourAccess158(market,facility,section,entry,checkedAt))changed=true;
   if(applyKaringsund158(market,facility,section,entry,checkedAt))changed=true;
   if(applyNibe158(market,facility,section,entry,checkedAt))changed=true;
