@@ -35,10 +35,14 @@ test("completed supplier renovation measurements require exact named article and
   const trySource=async(_,fn)=>{try{return await fn();}catch{return undefined;}};
   return (async()=>{
     const result=await collectSwedishProjectGeometry(f,undefined,stamp,async()=>html,trySource);
-    assert.deepEqual(result.sections[0].pools,[pool("Inomhuspool"),{...pool("Infinitypool"),length:11,width:5},{...pool("Varma källan"),length:5,width:4},pool("Bubbelpool")]);
+    assert.deepEqual(result.sections[0].pools,[pool("Inomhuspool"),{...pool("Infinitypool"),length:11,width:5,depth:[1.25,1.25]},{...pool("Varma källan"),length:5,width:4},pool("Bubbelpool")]);
     let calls=0;
     assert.deepEqual(await collectSwedishProjectGeometry(f,result.sections[0],later,async()=>{calls++;throw Error("unexpected");},trySource),result);
     assert.equal(calls,0);
+    const existingDepth=structuredClone(f);existingDepth.sections[0].pools[1].depth=[1.1,1.2];
+    const exactIndependent=await collectSwedishProjectGeometry(existingDepth,undefined,stamp,async()=>html,trySource);
+    assert.deepEqual(exactIndependent.sections[0].pools[1].depth,[1.1,1.2]);
+    assert.equal(exactIndependent.sections[0].pools[2].depth,undefined);
     const independent=structuredClone(f);independent.sections[0].pools[1].length=10;
     assert.deepEqual(await collectSwedishProjectGeometry(independent,undefined,stamp,async()=>html,trySource),independent);
     assert.deepEqual(await collectSwedishProjectGeometry(f,result.sections[0],"2027-01-09T04:05:00Z",async()=>{throw Error("offline");},trySource),result);

@@ -96,6 +96,7 @@ const entries = [
       ["Infinitypool", "leisure", "large outdoor infinity", "11 x 5 m"],
       ["Varma källan", "leisure", "smaller outdoor pool", "4 x 5 m"],
     ],
+    depthByPool: {"Infinitypool": [1.25,1.25]},
   }],
   ["fagelbro-sateri", {
     website: "https://www.fagelbrosateri.se/spa/besok-oss-over-dagen/",
@@ -106,6 +107,7 @@ const entries = [
       "Den nya poolen har utförts i rostfritt stål med storleken 9 x 2,6 m (invändigt) och ett djup på 1,3 m.",
     ],
     pools: [["Uppvärmd utomhuspool", "leisure", "outdoor warm pool", "9 x 2,6 m"]],
+    depthByPool: {"Uppvärmd utomhuspool": [1.3,1.3]},
   }],
   ["badhotellet-tranas-spa", {
     website: "https://badhotellet.com/dagspapaket/",
@@ -126,6 +128,7 @@ const entries = [
       "Infinity-varmvattenpool på 38°C med helautomatisk vattenrening. Poolen 7,0x3,0m djup 1,4m levererades färdig från fabrik med kakel, överloppsrännor och lamellpooltäckning.",
     ],
     pools: [["Uppvärmd utomhuspool", "leisure", "outdoor infinity pool", "7,0 x 3,0 m"]],
+    depthByPool: {"Uppvärmd utomhuspool": [1.4,1.4]},
   }],
   ["aminne-bassang", {
     website: "https://www.aminnefritid.se/aktiviteter.html",
@@ -416,7 +419,8 @@ export async function collectSwedishProjectGeometry(facility, previous, stamp, f
   sizes??=expected;
   const pools=section.pools.map(p=>{
     const i=targets.indexOf(p);
-    return i<0?p:{...p,length:sizes[i].length,width:sizes[i].width,...(rule.depth&&!p.depth&&{depth:rule.depth})};
+    const depth=rule.depthByPool?.[p.name]??rule.depth;
+    return i<0?p:{...p,length:sizes[i].length,width:sizes[i].width,...(depth&&p.depth===undefined&&p.depthApproximate===undefined&&p.depthMaximum===undefined&&{depth})};
   });
   const visit=section.visit??{notes:[],links:[]};
   const link={title:rule.memberListing?"Campingföretagets beskrivning hos Svensk Camping":rule.documentSha?rule.title:"Bassängtillverkarens installation"+(rule.year?" ("+rule.year+")":""),url:rule.display??url};
