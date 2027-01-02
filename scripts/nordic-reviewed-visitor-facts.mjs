@@ -76,6 +76,7 @@ import {recordDanishScopedMaribo138} from "./danish-maribo-physical138.mjs";
 import {recordDanishScopedHumlehoej139} from "./danish-humlehoej-physical139.mjs";
 import {recordDanishScopedVirum139} from "./danish-virum-physical139.mjs";
 import {recordDanishScopedSnejbjerg140} from "./danish-snejbjerg-physical140.mjs";
+import {recordDanishScopedStoevring140} from "./danish-stoevring-physical140.mjs";
 import {recordDanishScopedEgelund139} from "./danish-egelund-physical139.mjs";
 import {recordDanishScopedNaeshoej139} from "./danish-naeshoej-physical139.mjs";
 import {recordDanishScopedSolbjerg139} from "./danish-solbjerg-physical139.mjs";
@@ -240,6 +241,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.danishHumlehoej139ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishVirum139ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishSnejbjerg140ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
+    if(review.danishStoevring140ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishEgelund139ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishNaeshoej139ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishSolbjerg139ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
@@ -307,6 +309,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   if(review.danishHumlehoej139ValidTo!==undefined)return recordDanishScopedHumlehoej139(section,review,source);
   if(review.danishVirum139ValidTo!==undefined)return recordDanishScopedVirum139(section,review,source);
   if(review.danishSnejbjerg140ValidTo!==undefined)return recordDanishScopedSnejbjerg140(section,review,source);
+  if(review.danishStoevring140ValidTo!==undefined)return recordDanishScopedStoevring140(section,review,source);
   if(review.danishEgelund139ValidTo!==undefined)return recordDanishScopedEgelund139(section,review,source);
   if(review.danishNaeshoej139ValidTo!==undefined)return recordDanishScopedNaeshoej139(section,review,source);
   if(review.danishSolbjerg139ValidTo!==undefined)return recordDanishScopedSolbjerg139(section,review,source);

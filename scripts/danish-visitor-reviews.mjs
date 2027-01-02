@@ -33,6 +33,7 @@ import {danishMaribo138Reviews} from "./danish-maribo-physical138.mjs";
 import {danishHumlehoej139Reviews} from "./danish-humlehoej-physical139.mjs";
 import {danishVirum139Reviews} from "./danish-virum-physical139.mjs";
 import {danishSnejbjerg140Reviews} from "./danish-snejbjerg-physical140.mjs";
+import {danishStoevring140Reviews} from "./danish-stoevring-physical140.mjs";
 import {danishEgelund139Reviews} from "./danish-egelund-physical139.mjs";
 import {danishNaeshoej139Reviews} from "./danish-naeshoej-physical139.mjs";
 import {danishSolbjerg139Reviews} from "./danish-solbjerg-physical139.mjs";
@@ -95,6 +96,7 @@ export const danishVisitorReviews = [
   ...danishHumlehoej139Reviews,
   ...danishVirum139Reviews,
   ...danishSnejbjerg140Reviews,
+  ...danishStoevring140Reviews,
   ...danishEgelund139Reviews,
   ...danishNaeshoej139Reviews,
   ...danishSolbjerg139Reviews,
