@@ -3,7 +3,7 @@ import {hiltonId,oldHiltonUrl,hiltonTransitionAt,hiltonCurrentUrl,matchesCurrent
 import { norefjellBathAddition } from "./norwegian-norefjell-boseter.mjs";
 import { reviewedPaanuAddition } from "./fi-paanu-section.mjs";
 import { migrateNordicSite } from "./nordic-site-moves.mjs";
-import { applyJessheimLocation, applyDalenLocation, applyOltedalContext, applyFyresdalLocation, correctedFyresdalDestination, applyGarnesLocation } from "./norwegian-reviewed-location.mjs";
+import { applyJessheimLocation, applyDalenLocation, applyOltedalContext, applyFyresdalLocation, correctedFyresdalDestination, applyGarnesLocation, correctedGaustadDestination, applyGaustadLocation139 } from "./norwegian-reviewed-location.mjs";
 import { allowMariebadAmenityReview } from "./mariebad.mjs";
 import { isSupersededNordicTicket } from "./nordic-reviewed-tickets.mjs";
 import { applyNordicVisitorReview } from "./nordic-reviewed-visitor-facts.mjs";
@@ -302,6 +302,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         applyFyresdalLocation(facility, section, reviewedEntry, checkedAt)) changed = true;
     if (candidate.market === "no" && seed.market === "no" &&
         applyGarnesLocation(facility, section, reviewedEntry, checkedAt)) changed = true;
+    if (candidate.market === "no" && seed.market === "no" &&
+        applyGaustadLocation139(facility, section, reviewedEntry, checkedAt)) changed = true;
     // Some municipalities publish one price list for several venues. Match the
     // physical site before seeding Norwegian tariffs and their associated facts.
     if (candidate.market === "no" && reviewed?.admission?.length) {
@@ -315,7 +317,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       if (seed.market !== "no" || facility.id !== owner.id || facility.name !== owner.name ||
           facility.municipalityCode !== owner.municipalityCode || facility.operator !== owner.operator ||
           section.name !== reviewed.name || section.environment !== reviewed.environment ||
-          (section.address !== reviewed.address && !correctedFyresdalDestination(facility,section,reviewed.address)) ||
+          (section.address !== reviewed.address && !correctedFyresdalDestination(facility,section,reviewed.address) && !correctedGaustadDestination(facility,section,reviewed.address)) ||
           (section.website !== reviewed.website && !langhusAlias)) continue;
       // Preserve live tariffs and original review times. Importing the seed
       // does not independently confirm the values for another 24 hours.

@@ -154,3 +154,38 @@ export function applyGarnesLocation(f,s,entry,checkedAt) {
   if(!s.visit.notes.includes(garnesNote))s.visit.notes.push(garnesNote);
   return true;
 }
+
+// Current Gaustadbadet municipal page explicitly names Lervikveien 9,
+// 1626 Fredrikstad. GeoNorge identifies the exact postal locality Manstad,
+// and both its civic point and national registered Gaustadhallen pool
+// (facility 5230) lie on same parcel3107-115/43. Native municipality body
+// Jan2 04:28:04.582Z e148cc20fe4cd4ef25ff9e56fd8d9729f1401e8218368a1cd83bd5e1c797e77c;
+// civic result 04:27:42.609Z aec7c2b6d0bef47f7997f54df51d906bd12a76168044f8ee326c61f0af619065;
+// Kartverket cadastral point checks 04:27:42.918Z and 04:28:04.773Z.
+// No inference of physical pool inventory or surveyed entrance.
+const gaustadOld="Lervikveien 9, 1626 Fredrikstad",gaustadNew="Lervikveien 9, 1626 Manstad";
+const gaustadOldPoint=[59.2229,10.9419],gaustadNewPoint=[59.26612205849393,10.773155623684769];
+const gaustadProof={url:"https://ws.geonorge.no/adresser/v1/sok?sok=Lervikveien%209&kommunenummer=3107&treffPerSide=3",checkedAt:"2027-01-02T04:27:42.609Z"};
+const gaustadWebsite="https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/gaustadbadet-svoemmehall/";
+const gaustadNote="Kartnålen viser Kartverkets offisielle besøksadresse Lervikveien 9, 1626 Manstad i Fredrikstad kommune, ikke en kontrollmålt inngang til svømmehallen.";
+function gaustadPlace(f,s,address,point){
+ return f?.id==="no-gaustadbadet"&&f.name==="Gaustadbadet"&&f.operator==="Fredrikstad kommune"&&f.municipality==="Fredrikstad"&&
+  f.municipalityCode==="3107"&&f.directory==="https://svom.no/svommehaller"&&f.sections.length===1&&s?.id===f.id&&s.name===f.name&&
+  s.website===gaustadWebsite&&s.address===address&&s.environment==="indoor"&&!s.reservationOnly&&exactPoint(s,point);
+}
+export function correctedGaustadDestination(f,s,priorAddress){
+ return priorAddress===gaustadOld&&gaustadPlace(f,s,gaustadNew,gaustadNewPoint)&&
+   s.sources.location?.url===gaustadProof.url&&s.sources.location.checkedAt===gaustadProof.checkedAt;
+}
+export function applyGaustadLocation139(f,s,entry,checkedAt){
+ if(!(Date.parse(checkedAt)>=Date.parse("2027-01-02T04:28:04.773Z"))||!s.visit?.notes||!s.visit?.links||
+  !(gaustadPlace(entry?.facility,entry?.section,gaustadOld,gaustadOldPoint)&&!entry.section.sources.location||
+    correctedGaustadDestination(entry?.facility,entry?.section,gaustadOld)))return false;
+ let changed=false;
+ if(gaustadPlace(f,s,gaustadOld,gaustadOldPoint)&&!s.sources.location){
+   s.address=gaustadNew;s.location=[...gaustadNewPoint];s.sources.location={...gaustadProof};changed=true;
+ }else if(!correctedGaustadDestination(f,s,gaustadOld))return false;
+ if(!s.visit.notes.includes(gaustadNote)){s.visit.notes.push(gaustadNote);changed=true;}
+ if(!s.visit.links.some(x=>x.url===gaustadProof.url)){s.visit.links.push({title:"Kartverket – offisiell besøksadresse",url:gaustadProof.url});changed=true;}
+ return changed;
+}
