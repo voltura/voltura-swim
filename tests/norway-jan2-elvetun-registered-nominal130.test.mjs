@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {norwegianRegistryUrl,norwegianRegistryPins,norwegianRegisteredNominal130 as r,registeredPoolProjection,registeredPoolDigest} from "../scripts/norwegian-registered-pools.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+const at="2027-01-02T03:30:00Z";
+const pin=norwegianRegistryPins.find(p=>p[0]===r.registryId);
+const text=["Anleggsnummer","24797","Kommune","Dyrøy","Anleggskategori","Svømme- og stupeanlegg","Anleggstype","Opplæringsbasseng (inne)","Eier","DYRØY KOMMUNE","Drifter","DYRØY KOMMUNE","Mål","Bredde: 8 m","Lengde: 12 m","Takhøyde: 1 m","Tilskudd","Kartkoordinater","69.088095, 17.698103","Byggeår","1969","Status","Eksisterende"].join("\n");
+test("Elvetun exact active registry replaces only unmeasured placeholder by labelled whole-metre nominal geometry",()=>{
+ const data=Buffer.from(JSON.stringify([registeredPoolProjection(pin,pin[1],text)]));
+ assert.equal(registeredPoolDigest(data,r.registryId),r.digest);
+ const f=structuredClone(seed.facilities.find(f=>f.id===r.sectionId)),s=f.sections[0],before=structuredClone(s);
+ const page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(r));assert.ok(page.keys.includes("dimensions"));
+ assert.ok(!nordicReviewedArticles("no",f,"2027-01-02T00:41:59Z",true).some(p=>p.rules.includes(r)));
+ applyNordicReviewedArticle(page,s,data,at);
+ before.pools=[{name:"Opplæringsbasseng",kind:"teaching",length:12,width:8}];
+ before.sources.poolMeasurements={url:norwegianRegistryUrl,checkedAt:at};before.visit.notes.push(r.nominalNote);
+ before.visit.links.push({title:r.visitLinkTitle,url:norwegianRegistryUrl});
+ assert.deepEqual(s,before);
+ assert.equal(s.pools[0].depth,undefined);assert.equal(s.pools[0].temperature,undefined);
+ for(const changed of [text.replace("Eksisterende","Planlagt"),text.replace(pin[4],"65.0, 7.0"),text.replace("Bredde: 8 m","Bredde: 9 m"),text.replace("Byggeår","Other"),text.replace("Status","Siste ombygging\n2025\nStatus")])assert.throws(()=>registeredPoolProjection(pin,pin[1],changed),/Changed/);
+ const independent=structuredClone(seed.facilities.find(f=>f.id===r.sectionId).sections[0]);independent.pools=[{name:"Independent",kind:"lap",length:25}];const saved=structuredClone(independent);
+ applyNordicReviewedArticle(page,independent,data,at);assert.deepEqual(independent,saved);
+});

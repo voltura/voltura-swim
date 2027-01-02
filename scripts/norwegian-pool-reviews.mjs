@@ -5,6 +5,7 @@ import {kvinnheradPhysicalReviews} from "./norwegian-kvinnherad-pool-inventory.m
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
   ...norwegianRegisteredNominal129,
+  norwegianRegisteredNominal130,
   solabadetGeometry129,
   ...kvinnheradPhysicalReviews, ...norwegianRegisteredNominal130, hitraNamedGeometry121, romskogNamedPartial121,
   // The regional federation's invitation for 25–26 April 2026 generally

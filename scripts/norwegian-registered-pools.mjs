@@ -20,6 +20,7 @@ export const norwegianRegistryPins=[
   ["8865","Eide ungdomsskole - opplæringsbasseng","Hustadvika","HUSTADVIKA KOMMUNE","62.919022, 7.44772",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:10,built:"1970",rebuilt:"2001"}],
   ["7751","Kirkelund skole - svømmebasseng","Skiptvet","SKIPTVET KOMMUNE","59.47063, 11.171058",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:10,built:"1975",rebuilt:"2002"}],
   ["38506","Lenangen svømmehall","Lyngen","LYNGEN KOMMUNE IVGU SUOHKAN YYKEÄN KUNTA","69.81253, 20.024025",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:8,built:"1977",rebuilt:null,end:"Kartkoordinater"}],
+  ["24797","Elvetun svømmebasseng","Dyrøy","DYRØY KOMMUNE","69.088095, 17.698103",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:8,built:"1969"}],
 ];
 export function registeredPoolProjection(pin, name, text){
   const [id,expectedName,municipality,owner,coordinates,drifter=owner,nominal]=pin;
@@ -34,6 +35,7 @@ export function registeredPoolProjection(pin, name, text){
     if(i<0||end<=i||values.filter(x=>x.startsWith("Lengde:")).length!==1||values.filter(x=>x.startsWith("Bredde:")).length!==1||
       !values.includes("Lengde: "+nominal.length+" m")||!values.includes("Bredde: "+nominal.width+" m"))throw Error("Changed registered nominal pool dimensions");
     for(const [key,value] of [["Byggeår",nominal.built],["Siste ombygging",nominal.rebuilt]]){
+      if(value===undefined&&id==="24797"){if(lines.includes(key))throw Error("Changed registered pool construction: "+key);continue;}
       if(value===null?lines.includes(key):lines.filter(x=>x===key).length!==1||lines[lines.indexOf(key)+1]!==value)throw Error("Changed registered pool construction: "+key);
     }
     return {id,name,municipality,owner,coordinates,type:nominal.type,status:"Eksisterende",length:nominal.length,width:nominal.width,built:nominal.built,rebuilt:nominal.rebuilt};
@@ -115,14 +117,30 @@ export const norwegianRegisteredNominal129=nominalRows.map(r=>({
   visitProof:"Offentleg register, anleggsnr. "+r.pin,
   nominalNote:"Anleggsregisteret oppgir registrerte mål på "+r.length+" × "+r.width+" m for skulen sitt opplæringsbasseng (anleggsnr. "+r.pin+"). Måla er registrerte i heile meter, ikkje ein ny kontrollmåling. Djupn, banetal og vasstemperatur er ikkje oppgitt i registeret."
 }));
+// Exact Elvetun school and December 2026 municipal exercise announcement
+// identify the same sole school teaching pool; registered whole-metre
+// values are not new physical measurements, and no depth is inferred from
+// the register's roof-height field. Native registry row observed Jan2 00:42.
+export const norwegianRegisteredNominal130={
+  sectionId:"no-elvetun-svommebasseng",
+  website:"https://www.dyroy.kommune.no/nyhetsarkiv/nyheter-forsiden/2026-11-30-bassengtrening",
+  url:norwegianRegistryUrl,registryId:"24797",checkedAt:"2027-01-02T00:42:00Z",
+  digest:"f6ff8d1e7c7af67d469bb35c951cae113b493edb6f3b35d6ed97f5de3af75ca2",
+  destination:["Elvetun svømmebasseng","Dyrøy kommune","5528","Elvetun svømmebasseng","Fossmoveien 1, 9311 Brøstadbotn","indoor",false],
+  registryNominal129:true,inventory:["Basseng"],unmeasuredPrior:[{name:"Basseng",kind:"leisure"}],
+  pools:[{name:"Opplæringsbasseng",kind:"teaching",add:true,measuredLength:12,width:8,proof:"Anleggsregisteret – anleggsnr. 24797; Lengde: 12 m; Bredde: 8 m"}],
+  visitLinkTitle:"Anleggsregisteret – søk på anleggsnr. 24797",
+  visitProof:"Offentlig eiers register, anleggsnr. 24797",
+  nominalNote:"Anleggsregisteret oppgir registrerte mål på 12 × 8 m for Elvetun skoles opplæringsbasseng (anleggsnr. 24797). Målene er registrert i hele meter, ikke en ny kontrollmåling. Dybde, banetall og vanntemperatur er ikke oppgitt."
+};
 export function recordRegisteredNominal129(section,review,source,rechecked){
-  const r=norwegianRegisteredNominal129.find(r=>r.sectionId===section.id);
+  const r=[...norwegianRegisteredNominal129,norwegianRegisteredNominal130].find(r=>r.sectionId===section.id);
   if(!r||!isDeepStrictEqual(r,review)||section.website!==r.website||section.name!==r.destination[3]||
     section.address!==r.destination[4]||section.environment!=="indoor"||section.reservationOnly||section.poolCount!==undefined||
     source.url!==r.url||!(Date.parse(source.checkedAt)>=Date.parse(r.checkedAt)))return false;
   const pool={name:r.pools[0].name,kind:"teaching",length:r.pools[0].measuredLength,width:r.pools[0].width};
   const prior=section.sources?.poolMeasurements;
-  if(!Array.isArray(section.pools)||!(section.pools.length===0&&!prior||rechecked&&isDeepStrictEqual(section.pools,[pool])&&
+  if(!Array.isArray(section.pools)||!(isDeepStrictEqual(section.pools,r.unmeasuredPrior??[])&&!prior||rechecked&&isDeepStrictEqual(section.pools,[pool])&&
     prior?.url===source.url&&Date.parse(prior.checkedAt)>=Date.parse(r.checkedAt)&&Date.parse(prior.checkedAt)<=Date.parse(source.checkedAt)))return false;
   section.pools=[pool];section.sources.poolMeasurements={...source};
   section.visit??={notes:[],links:[]};
