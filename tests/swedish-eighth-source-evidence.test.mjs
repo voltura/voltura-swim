@@ -77,7 +77,7 @@ test("reviewed new visitor amenities have unique destination keys and preserve p
 test("Scoped visit warnings preserve independent evidence and never claim accessible pools or ordinary café",async()=>{
   const oldNotes=swedishPartialAccessNotes.filter(r=>r.sectionId!=="kaitumbadet");
   const kaitum=swedishPartialAccessNotes.filter(r=>r.sectionId==="kaitumbadet");
-  assert.deepEqual(oldNotes.filter(r=>r.sectionId!=="skrea-camping-pool").map(r=>r.sectionId).sort(), ["arbra-simhall","blommenhof-skogens-ro","brosarps-gastgifveri-spa","farna-herrgard-spa","folkbastu-castor-pollux","folkbastu-eldhasten","jarvsobaden-spa","kramforsviken-bastu","lilla-sauna-sodermalm","marstrands-havshotell-kontrasternas-spa","skonhetsfabriken-the-treat","the-nest-downtown-camper"]);
+  assert.deepEqual(oldNotes.filter(r=>r.sectionId!=="skrea-camping-pool").map(r=>r.sectionId).sort(), ["arbra-simhall","blommenhof-skogens-ro","brosarps-gastgifveri-spa","farna-herrgard-spa","folkbastu-castor-pollux","folkbastu-eldhasten","gustavsvik-sommarbadet","jarvsobaden-spa","kramforsviken-bastu","lilla-sauna-sodermalm","lillhagsbadet","marstrands-havshotell-kontrasternas-spa","skonhetsfabriken-the-treat","the-nest-downtown-camper"]);
   const skrea=oldNotes.filter(r=>r.sectionId==="skrea-camping-pool");
   assert.equal(skrea.length,1);
   assert.equal(skrea[0].url,"https://www.skreacamping.se/Nyhet/poolpremi%C3%A4r_%E2%80%93_vi_smygstartar_sommaren");
