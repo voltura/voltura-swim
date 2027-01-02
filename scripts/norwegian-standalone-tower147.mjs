@@ -45,6 +45,16 @@ export const standaloneTower147=[
    {url:"https://images.squarespace-cdn.com/content/v1/67c45d84fdc6f827ed64fa1e/419104a4-5e44-4683-b269-cf7b0a4d81cd/IMG_8175.jpeg",bytes:725224,sha256:"7ea5e568e01436d67b5b5a74a8f28356c1b11cacc9370550e584b8d85f1c6c0e"},
    {url:"https://sagafjordhotel.no/wp-content/uploads/sites/12/2025/07/ROA-Badstue.jpg",bytes:169433,sha256:"d29ca0126a79a3ccd1403941961b0ab2e623d5115f66742d61886d8025630345"}],
   guidance:"OPPKOK Sagafjord er en egen separat booket badstue med avkjøling i fjorden. Operatøren og vertshotellet viser samme ferdige badstuebygning ved sjøen med tilhørende adkomst, uten eget fast hevet stupetårn i badstuetilbudet. Gjelder ikke hotellets øvrige områder, tillatelse, sikkerhet eller tilgjengelighet ved sjøbad. Ny kontroll senest 30. juni 2027."
+ },
+ {sectionId:"no-oppkok-molde-fjordhotell",location:[62.7338824,7.1515069],
+  operator:{checkedAt:"2027-01-02T08:18:12.646Z",digest:"6e22fe2ad9e5786095304b7c157d9bad056e42f0c8564aa2b3259583136a1d77",proof:"Kun privat booking: du/din gruppe har badstua alene; Garderobe; Dusj med varmt og kaldt vann; Kuldekulp"},
+  host:{checkedAt:"2027-01-02T08:17:47.000Z",digest:"18416271fa3a3d7919e42cbdf3446133129377ab66272383dd3c6b529cab2a1c"},
+  checkedAt:"2027-01-02T08:18:12.646Z",
+  gallery:[
+   {url:"https://moldefjordhotell.no/wp-content/uploads/sites/2/2024/06/ROA2.jpg",bytes:267602,sha256:"6dda0580b22c4eb5631c3f662dca9ef1a9ddbdbd39e0f97c324e44c8bac7f1f4"},
+   {url:"https://moldefjordhotell.no/wp-content/uploads/sites/2/2024/06/ROA3.jpg",bytes:186191,sha256:"f86927475ac073a47d31bb180f1776ef10a2cda71bf84672ba05afa14f8b1793"},
+   {url:"https://moldefjordhotell.no/wp-content/uploads/sites/2/2024/06/ROA1.jpg",bytes:186138,sha256:"13f7bc30a41cca30d4a8e7887c0ded0a0eacf47a79714925bfd2d65e49d1f771"}],
+  guidance:"OPPKOK ved Molde Fjordhotell er en separat booket badstue med garderobe, dusj og kaldvannstønner. Operatør og vertshotell dokumenterer samme ferdige enhet, og hotellets bilder viser badstueterrassen uten eget fast hevet stupetårn. Gjelder bare det separate badstuetilbudet, ikke hotellets øvrige tilbud, havneområdet, adgang, tillatelse eller sikkerhet ved sjøbad. Ny kontroll senest 30. juni 2027."
  }
 ].map(r=>{const pin=norwegianStandaloneSaunaReviews.find(v=>v.sectionId===r.sectionId);return {...r,website:pin.website,destination:pin.destination,url:pin.url,digest:r.host.digest};});
 export function applyStandaloneTower147(market,f,s,entry,time){
