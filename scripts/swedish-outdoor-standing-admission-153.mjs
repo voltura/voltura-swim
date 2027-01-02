@@ -94,6 +94,140 @@ export const outdoorStandingReceipts153={
   ]
  }
 };
+// Wave154 native normalized article receipts (2 January 2027, 11:06:49 UTC).
+// Current exact Slite 2027 season. Mölle primary standing operator pool
+// inventory (camping page https://firstcamp.se/destinationer/molle-hoganas
+// native SHA256 95619c3c79817b330903f79e94d9da1695d1d7f5704ac703c54e16089ca02500;
+// activity page SHA256 fa15643e7967cab34e5f7d4974a40a8eda50a236db93fc93ff9243e65f751223
+// explicitly labels 2026). Höganäs municipal identity SHA256
+// edaf2eaa8244293c5d0b8311eea54a043a67c0820fd8bde8acd23ef5f40b28e1.
+// Överkalix old operator URL redirects; local DMO exact pool/address remains
+// current and operator new Grand Arctic Resort page confirms campsite and
+// summer pool: https://explorethenorth.se/lodges/grand-arctic-resort SHA256
+// d4dabf217bd699f91373e6b3a10eaa056f0f061c5bfba631ff139c54f8e815e9.
+// Västervik current Jungfruskär detail confirms same family ticket term
+// (https://vastervikresort.se/bo/stugor-studiolagenheter-och-villavagnar/jungfruskar/
+// SHA256 ca9b14d27e51a297a7257165356e3d6de2878eb2493a729a2546f4337e2e1863).
+// Current bad page shows closed season, old crossed-out rate and 100 kr
+// end-season offer, normalized SHA256 c27899e3ef5e0f6f07bcb97eafc90b6004cf9c1da09c659db9421c4091a6512d.
+// Preserve price booking adapter and never infer or promise an external fee.
+Object.assign(outdoorStandingRules153, {
+  "slite-strand-resort-pool": {
+    "url": "https://www.slitestrand.se/aktiviteter/poolen-paa-strandbaren/",
+    "title": "Poolentré 2027 – boendegästers första timme",
+    "format": "outdoorStanding153",
+    "heading": "Solsängsbokning och särskilt boendevillkor",
+    "prices": true,
+    "requiredPriceRows": 1,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  },
+  "first-camp-molle-utebad": {
+    "url": "https://firstcamp.se/aktiviteter/pool",
+    "title": "Poolentré – ingår för boende",
+    "format": "outdoorStanding153",
+    "heading": "Mölle–Höganäs boendevillkor",
+    "prices": true,
+    "requiredPriceRows": 1,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  },
+  "overkalix-camping-utebad": {
+    "url": "https://www.visitoverkalix.se/se-och-goera/sommaraktiviteter/sommarpool/",
+    "title": "Poolentré – ingår för boende på campingen",
+    "format": "outdoorStanding153",
+    "heading": "Boende och separata dagskort",
+    "prices": true,
+    "requiredPriceRows": 1,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  },
+  "vastervik-resort-upplevelsebad": {
+    "url": "https://vastervikresort.se/bo/stugor-studiolagenheter-och-villavagnar/",
+    "title": "Poolentré – boendegästers familjebiljett",
+    "format": "outdoorStanding153",
+    "heading": "Längre stugvistelse och separat badentré",
+    "prices": true,
+    "requiredPriceRows": 1,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  }
+});
+Object.assign(outdoorStandingReceipts153, {
+  "slite-strand-resort-pool": {
+    "title": "Poolen på Strandbaren - Slite Strand Resort",
+    "digest": "d1de0862ec2a32d4937e51de58b07b15eb6905a91d3c9d283a79df3daae271cb",
+    "proofs": [
+      "Öppettider 2027 11.00-18.00 mellan 25:e Juni till 14:e Augusti.",
+      "För våra boendegäster ingår första timmen vid bokning samma dag i receptionen.",
+      "För att bada i poolen måste du boka och betala för en fast solsäng.",
+      "Barn under 18år endast i målsmans sällskap."
+    ],
+    "prices": [
+      "Boende: första timmen ingår vid bokning samma dag i receptionen"
+    ],
+    "terms": [
+      "Villkoren står på operatörens uttryckliga 2027-säsongssida för poolen på Strandbaren. Kontrollera tillgänglighet, pris och villkor vid bokning.",
+      "Dagsbesökare och ytterligare timmar: betald fast solsäng krävs. Beloppet framgår inte på anläggningens sida; se separat bokning.",
+      "En säng rymmer två vuxna och upp till två badande barn under 12 år; 13–18 år behöver egen solsäng. Under 18 år endast med målsman. Bad och handdukar ingår i solsängsbokningen."
+    ]
+  },
+  "first-camp-molle-utebad": {
+    "title": "Campingar med pool | Sverige, Norge och Danmark | First Camp",
+    "digest": "c2b42f69c5b087128109e8ae32db740cb81f40f231faa28781a04941184b8f84",
+    "proofs": [
+      "Mölle - Höganäs På mysiga Mölle väntar både pooläventyr, aktiviteter och roliga utflykter.",
+      "Två pooler Entré ingår för boende gäster Kombinera aktiviteter och utflykter Till destinationen Ansia"
+    ],
+    "prices": [
+      "Poolentré ingår för boende vid First Camp Mölle–Höganäs"
+    ],
+    "terms": [
+      "Stående boendevillkor på operatörens poolöversikt, även bekräftat på campingens egen destinationssida. Kontrollera årets öppettider och villkor.",
+      "Under 2026 var vecka 27–32 endast för campingens boende; motsvarande 2027-datum och tillgång för dagsbesökare är ännu inte uttryckligen bekräftade.",
+      "Inget aktuellt pris för externa dagsbesökare kan utläsas. Förväxla inte boendevillkoret med fri allmän entré."
+    ]
+  },
+  "overkalix-camping-utebad": {
+    "title": "Sommarpool - Visit Överkalix",
+    "digest": "2bd79f43f0774803cdbaeca6f1f9986ab46945aeee9188a93de9bffa0a42a3fe",
+    "proofs": [
+      "Den härliga poolen och barnpoolen på Överkalix Camping håller +27° och kan nyttjas gratis av alla boendegäster under vistelsen.",
+      "Dagskort finns att köpa för de som inte bor på campingen.",
+      "Adress Överkalix Camping Bulandsgatan 2, Överkalix"
+    ],
+    "prices": [
+      "Poolentré ingår för boende på Överkalix Camping"
+    ],
+    "terms": [
+      "Stående boendevillkor på lokal besöksorganisationens aktuella sida för sommarpoolen. Kontrollera 2027 års utbud, öppettider och villkor med campingen.",
+      "Det finns separata dagskort för övriga besökare; aktuella belopp framgår inte. Se inte boendevillkoret som fri allmän entré.",
+      "Anläggningens tidigare säsongspriser gäller inte som en bekräftad 2027-tariff; den gamla operatörssidan har ersatts."
+    ]
+  },
+  "vastervik-resort-upplevelsebad": {
+    "title": "Stuga i Västervik | Boka idag | Västervik Resort",
+    "digest": "5de013a0bf4117486c5e3d8cc47728461f24b3853610a6399d5c862d1bf785e9",
+    "proofs": [
+      "Upplevelsebadet ingår inte i priset förutom om du bor mer än 7 nätter.",
+      "Då ingår 1 familjebiljett/ 7 nätters period.",
+      "Som boende gäst hos oss kostar Upplevelsebadet 160kr/person.",
+      "Du kan också köpa en familjebiljett för 465kr (2 vuxna+3 barn)."
+    ],
+    "prices": [
+      "Stugboende längre än sju nätter: en inkluderad familjebiljett per sjunättersperiod"
+    ],
+    "terms": [
+      "Stående villkor på resortens egen boendesida. Kontrollera 2027 års villkor, när badet är öppet och vilka boenden erbjudandet gäller.",
+      "Badet ingår normalt inte i boendet. För kortare vistelser och externa dagsbesök betalas separat entré; resorten annonserar rabatter för boende.",
+      "Badets sida är fortfarande säsongsstängd och visar motstridiga tidigare entrépriser jämfört med boendesidan. Inget belopp presenteras som gällande 2027."
+    ]
+  }
+});
 export function isOutdoorStandingRule153(facility,section,rule){
  const expected=outdoorStandingRules153[section];
  return facility===section&&Boolean(expected)&&Object.entries(expected).every(([key,v])=>rule?.[key]===v);

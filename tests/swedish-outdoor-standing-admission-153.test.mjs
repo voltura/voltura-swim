@@ -48,3 +48,21 @@ test("Böda accommodation and Hassela age waiver never imply free public admissi
  const hassela=parseOutdoorStandingArticle153(exact("hassela-aventyrsland"),outdoorStandingRules153["hassela-aventyrsland"],today);
  assert.equal(hassela.prices.length,2);assert.ok(!hassela.prices.some(p=>/620|450/.test(p)));assert.ok(hassela.terms[0].includes("ännu inte bekräftade"));
 });
+test("2027 Slite booking and standing lodging terms never claim free admission for day visitors",()=>{
+ const slite=parseOutdoorStandingArticle153(exact("slite-strand-resort-pool"),outdoorStandingRules153["slite-strand-resort-pool"],today);
+ assert.ok(slite.prices[0].includes("första timmen"));
+ assert.ok(slite.terms[1].includes("betald fast solsäng"));
+ assert.equal(rules["slite-strand-resort-pool"][0].url,"https://booking-legacy.caspeco.net/public/webBooking?system=se_sligot3&unitId=13&v=1");
+ const molle=parseOutdoorStandingArticle153(exact("first-camp-molle-utebad"),outdoorStandingRules153["first-camp-molle-utebad"],today);
+ assert.ok(molle.terms[1].includes("Under 2026"));
+ assert.ok(molle.terms[1].includes("inte uttryckligen bekräftade"));
+ assert.ok(molle.terms[2].includes("Inget aktuellt pris"));
+ const overkalix=parseOutdoorStandingArticle153(exact("overkalix-camping-utebad"),outdoorStandingRules153["overkalix-camping-utebad"],today);
+ assert.ok(overkalix.terms[1].includes("separata dagskort"));
+ assert.ok(overkalix.terms[1].includes("belopp framgår inte"));
+ const vastervik=parseOutdoorStandingArticle153(exact("vastervik-resort-upplevelsebad"),outdoorStandingRules153["vastervik-resort-upplevelsebad"],today);
+ assert.ok(vastervik.prices[0].includes("längre än sju nätter"));
+ assert.ok(vastervik.terms[1].includes("separat entré"));
+ assert.ok(vastervik.terms[2].includes("Inget belopp"));
+ assert.ok(!vastervik.prices.some(p=>/100|160|465|410/u.test(p)));
+});

@@ -194,6 +194,19 @@
       "requiredPriceRows": 2
     }
   ],
+  "overkalix-camping-utebad": [
+    {
+      "url": "https://www.visitoverkalix.se/se-och-goera/sommaraktiviteter/sommarpool/",
+      "title": "Poolentré – ingår för boende på campingen",
+      "format": "outdoorStanding153",
+      "heading": "Boende och separata dagskort",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
+    }
+  ],
   "selma-city-spa-stockholm": [
     {
       "url": "https://stockholm.selmacityspa.se/dagspa",
@@ -240,6 +253,19 @@
       "requiredPriceRows": 9,
       "validFrom": "2027-01-01",
       "validTo": "2027-12-31"
+    }
+  ],
+  "vastervik-resort-upplevelsebad": [
+    {
+      "url": "https://vastervikresort.se/bo/stugor-studiolagenheter-och-villavagnar/",
+      "title": "Poolentré – boendegästers familjebiljett",
+      "format": "outdoorStanding153",
+      "heading": "Längre stugvistelse och separat badentré",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "villa-foresta-acqua-di-foresta": [
@@ -3246,6 +3272,17 @@
     {
       "url": "https://firstcamp.se/destinationer/molle-hoganas/aktiviteter",
       "title": "Poolens besöksvillkor"
+    },
+    {
+      "url": "https://firstcamp.se/aktiviteter/pool",
+      "title": "Poolentré – ingår för boende",
+      "format": "outdoorStanding153",
+      "heading": "Mölle–Höganäs boendevillkor",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "first-camp-orsa-utomhusbad": [
@@ -10573,6 +10610,17 @@
       "title": "Priser i bokningen för solsäng och bad",
       "prices": true,
       "advertisedAt": "https://www.slitestrand.se/aktiviteter/poolen-paa-strandbaren/"
+    },
+    {
+      "url": "https://www.slitestrand.se/aktiviteter/poolen-paa-strandbaren/",
+      "title": "Poolentré 2027 – boendegästers första timme",
+      "format": "outdoorStanding153",
+      "heading": "Solsängsbokning och särskilt boendevillkor",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "smadalaro-gard-spa": [
