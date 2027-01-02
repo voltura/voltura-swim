@@ -1,4 +1,5 @@
 import {refreshBillingehus155,refreshVadstenaEntrance155} from "./swedish-billingehus-vadstena-155.mjs";
+import {campingMapPages155,refreshCampingMap155} from "./swedish-camping-map155.mjs";
 import {firstCampMapPages154,refreshFirstCampMap154} from "./swedish-firstcamp-map154.mjs";
 import {refreshSliteGeometry154} from "./swedish-slite-pool-geometry-154.mjs";
 import {swedishOutdoorWater152Pages,refreshSwedishOutdoorWater152} from "./swedish-private-outdoor-water-152.mjs";
@@ -208,7 +209,7 @@ export function swedishAmenityArticle(html, url) {
 
 const amenities = reviewedFilterArticles(swedishAmenityReviews, swedishAmenityArticle, "swedishAmenities");
 const partialAccess = reviewedFilterArticles(swedishPartialAccessNotes, swedishAmenityArticle, "swedishAmenities");
-export const swedishAmenityPages = (...args) => [...amenities.pages(...args),...partialAccess.pages(...args),...swedishPdfAmenityPages(...args),...swedishPhotoAmenityPages(...args),...swedishJobtechCafePages(...args),...swedishTdFoodPages(...args),...swedishOutdoorWater152Pages(...args),...firstCampMapPages154(...args)];
+export const swedishAmenityPages = (...args) => [...amenities.pages(...args),...partialAccess.pages(...args),...swedishPdfAmenityPages(...args),...swedishPhotoAmenityPages(...args),...swedishJobtechCafePages(...args),...swedishTdFoodPages(...args),...swedishOutdoorWater152Pages(...args),...firstCampMapPages154(...args),...campingMapPages155(...args)];
 export async function refreshSwedishAmenities(...args) {
   const changed=await amenities.refreshSweden(...args);
   const noted=await partialAccess.refreshSweden(...args);
@@ -231,5 +232,6 @@ export async function refreshSwedishAmenities(...args) {
   const billingGeometry=await refreshBillingehus155(...args);
   const vadstenaEntrance=await refreshVadstenaEntrance155(...args);
   const firstCampMaps=await refreshFirstCampMap154(...args);
-  return changed||noted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||tdFood||hofors||lannalodge||outdoorWater||sliteGeometry||firstCampMaps||billingGeometry||vadstenaEntrance;
+  const campingMaps=await refreshCampingMap155(...args);
+  return changed||noted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||tdFood||hofors||lannalodge||outdoorWater||sliteGeometry||firstCampMaps||billingGeometry||vadstenaEntrance||campingMaps;
 }
