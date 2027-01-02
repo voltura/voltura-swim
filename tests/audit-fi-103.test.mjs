@@ -460,6 +460,22 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.equal(review.entries[0].url,"https://ikikiuas.fi/portfolio/kiulu-otalammen-rantasauna/");
       reviewId+=review.reservationOnly?":reserved":":public";
     }
+    if(section.id==="fi-sinetan-saunahuone-rovaniemi"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      const old=modes.find(r=>r.address===null),current=modes.find(r=>r.address==="Jaarasenharjuntie 5, 97220 Sinettä");
+      assert.ok(old.entries.some(e=>e.withdrawSinetaKioskCafe));
+      assert.deepEqual(current.entries[0].amenities,{divingTower:false});
+      reviewId+=review.address===null?":addressless":":addressed";
+    }
+    if(section.id==="fi-kairosmaja-sauna-pelkosenniemi"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      const old=modes.find(r=>r.address===null),current=modes.find(r=>r.address==="Kappelitie 2, 98530 Pyhätunturi");
+      assert.deepEqual(old.entries.find(e=>e.scoped152Source),current.entries[0]);
+      assert.deepEqual(current.entries[0].amenities,{divingTower:false});
+      reviewId+=review.address===null?":addressless":":addressed";
+    }
     if(section.id==="fi-kokemaen-uimahalli"){
       const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
       assert.equal(modes.length,2);
@@ -853,6 +869,7 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       reviewId==="fi-luoto-kuopio:historical"?"2027-01-01T16:12:15.999Z":
       reviewId==="fi-teivaan-hehku-lahti:historical-addressless"?"2027-01-02T10:09:22.070Z":
       reviewId==="fi-lainesauna:historical-address"?"2027-01-02T09:44:00.000Z":
+      reviewId==="fi-sinetan-saunahuone-rovaniemi:addressless"?"2027-01-02T10:31:48.522Z":
       reviewId==="fi-kokemaen-uimahalli:old-address"?"2027-01-02T10:28:00.532Z":
       reviewId==="fi-ouluntullin-avantosaunat:old-address"?"2027-01-02T02:30:05.445Z":
       reviewId==="fi-keitelen-avantouintipaikka:old-address"?"2027-01-02T03:08:26.053Z":
