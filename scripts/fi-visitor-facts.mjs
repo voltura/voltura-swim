@@ -399,6 +399,18 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
   // Current ordinary Kaihu floating facility: one independently confirmed
   // constructed heated outdoor basin. Its nominal owner-published 28 C
   // is not the temperature of the adjacent natural lake or avanto.
+  // Exact complete owner physical inventory; retain any independently recorded
+  // geometry/temperature, and never invent individual pavilion names.
+  if(entry.tahkoFiveBasins139){
+    if(entry.tahkoFiveBasins139!==true||entry.sectionId!=="fi-metsakylpyla-lahde-tahko"||
+        section.id!==entry.sectionId||section.name!=="Metsäkylpylä Lähde"||
+        section.website!=="https://www.panoramahotel.fi/metsakylpyla/"||
+        section.address!=="Tahkomäentie 335, 73310 Nilsiä"||section.environment!=="outdoor"||
+        section.reservationOnly!==true||section.poolCount!==undefined||section.pools?.length!==0||section.sources.poolMeasurements||
+        entry.url!=="https://www.panoramahotel.fi/metsakylpyla/"||entry.checkedAt!=="2027-01-01T18:35:00.000Z"||
+        entry.digest!=="1d69601806061196bf76e9090e7076b53770794694317937475c205176f1c630"||dateIn({checkedAt})>"2027-06-30")return false;
+    section.pools.push({"name":"Lämminvesiallas (ulkoallas)","kind":"leisure"},{"name":"Lähdevesiallas (ulkoallas)","kind":"leisure"},{"name":"Allaspaviljongin lämpimät altaat","kind":"leisure","quantity":3});return true;
+  }
   if(entry.kaihuPool131){
     if(entry.kaihuPool131!==true||entry.sectionId!=="fi-saunaravintola-kaihu-mikkeli"||
         section.id!==entry.sectionId||section.name!=="Saunaravintola Kaihu"||
@@ -967,6 +979,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     // Exact public self-service/non-gym scopes, separate neighbouring facilities.
     const scoped114Amenity=entry.scoped114Amenity===true && [
       ["fi-metsakylpyla-lahde-tahko","Metsäkylpylä Lähde","https://www.panoramahotel.fi/metsakylpyla/","Tahkomäentie 335, 73310 Nilsiä","outdoor",true,"https://www.panoramahotel.fi/metsakylpyla/","1d69601806061196bf76e9090e7076b53770794694317937475c205176f1c630","2027-06-30",["gym"],[]],
+      ["fi-metsakylpyla-lahde-tahko","Metsäkylpylä Lähde","https://www.panoramahotel.fi/metsakylpyla/","Tahkomäentie 335, 73310 Nilsiä","outdoor",true,"https://www.panoramahotel.fi/metsakylpyla/","1d69601806061196bf76e9090e7076b53770794694317937475c205176f1c630","2027-06-30",["gym"],[["Lämminvesiallas (ulkoallas)","leisure",1],["Lähdevesiallas (ulkoallas)","leisure",1],["Allaspaviljongin lämpimät altaat","leisure",3]]],
       ["fi-hannukuru-sauna-enontekio","Hannukuru Sauna","https://www.eraluvat.fi/kohteet/hannukurun-saunamaksu-1219/tuotteet/sauna-61","Hannukuru, Pallas-Yllästunturin kansallispuisto, Enontekiö","indoor",false,"https://www.eraluvat.fi/kohteet/hannukurun-saunamaksu-1219/tuotteet/sauna-61","07a82d7eef829913d05376f902a7d2f17dd658df223b24b9100048bb59b8fc6f","2027-06-30",["cafe"],[]],
       ["fi-valvatin-sauna-perho","Valvatin sauna","https://www.eraluvat.fi/kohteet/valvatin-saunamaksu-1284/tuotteet/sauna-61","Valvatti, Hirvaan kierros (Peuranpolku), Perho","mixed",false,"https://www.eraluvat.fi/kohteet/valvatin-saunamaksu-1284/tuotteet/sauna-61","24c44bfa48718a4b25518160ded812ed20a23ed679325ba8cdf7d646ef3d61ba","2027-06-30",["cafe"],[]],
       ["fi-sauna-vitoren-parainen","Sauna Vitören","https://vitoren.com/","Vitören, Nåtö, Parainen","indoor",false,"https://vitoren.com/","abfa9cacdef927ef07197806eb8e108ace748b457363ddacbb9fdc9dd068efaf","2027-06-30",["cafe"],[]],
@@ -1106,6 +1119,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-metsakylpyla-lahde-tahko","Metsäkylpylä Lähde","https://www.panoramahotel.fi/metsakylpyla/","Tahkomäentie 335, 73310 Nilsiä","outdoor",true,"https://ri-eg.com/Panorama-Landscape-Hotel","7dd900d080cfa6ede27a86734bff6dde311e0f621f3c1b7356427b77f4d8383f","2027-06-30",["divingTower"],[["Lämminvesiallas (ulkoallas)","leisure",1],["Lähdevesiallas (ulkoallas)","leisure",1],["Allaspaviljongin lämpimät altaat","leisure",3]]],
       ["fi-kumpulan-talviuintipaikka","Kumpulan rantasauna ja talviuintipaikka","https://pihtipudas.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/avantouinti/","Mummolantie 3, 44800 Pihtipudas","outdoor",false,"https://pihtipudas.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/avantouinti/","a9ec0efcdfd33b46e53537c7815255f6fa8102fd68057ab4e9862604272e1b3c","2027-04-30",["gym"],[]],
       ["fi-saunaravintola-kaihu-mikkeli","Saunaravintola Kaihu","https://mikkelipuisto.fi/saunaravintola-kaihu/","Pursialankatu 5, 50100 Mikkeli","mixed",false,"https://saunailta.blogspot.com/2025/07/saunaravintola-kaihu-mikkeli.html","b3630a6f3077d1ddc1feb2c47ee678af84fbfc7f2f54653d445b17525ffeb60b","2027-06-30",["hotTub"],[["Vilvoitteluallas (ulkoallas)","leisure",1]]],
       ["fi-villa-vihta-ikaalinen","Villa Vihta","https://www.saunafestivaalit.fi/villa-vihta/yleiset-vuorot",null,"indoor",false,"https://aktiivinen.fi/blog/kohti-avantokautta/","13b28a4c7656ccfda7621e88b06cbcb06e2e4f08272bde50be53c4cd85753d51","2027-04-30",["divingTower"],[]],
