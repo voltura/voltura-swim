@@ -1,3 +1,4 @@
+import {refreshSmygehusGeometry162} from "./swedish-smygehus-geometry162.mjs";
 import {refreshTanumAccess162} from "./swedish-tanumstrand-access162.mjs";
 import {refreshHammarGeometry162} from "./swedish-hammar-pool-geometry162.mjs";
 import {hudikBabyPages161,refreshHudikBaby161} from "./swedish-hudik-baby161.mjs";
@@ -317,6 +318,7 @@ export async function refreshSwedishAmenities(...args) {
   const billingGeometry=await refreshBillingehus155(...args);
   const vadstenaEntrance=await refreshVadstenaEntrance155(...args);
   const lillhardal=await refreshLillhardal155(...args);
+  const smygehusGeometry=await refreshSmygehusGeometry162(...args);
   const tanumAccess=await refreshTanumAccess162(...args);
   const hammarGeometry=await refreshHammarGeometry162(...args);
   const vittangiGeometry=await refreshVittangiGeometry161(...args);
@@ -327,5 +329,5 @@ export async function refreshSwedishAmenities(...args) {
   const scopedHotelAccess=correctScopedHotelBuildingAccess(args[0],args[4]);
   const firstCampMaps=await refreshFirstCampMap154(...args);
   const campingMaps=await refreshCampingMap155(...args);
-  return hudikBaby||carliaAge||sundsta||changed||noted||visitorNoted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||tdFood||tdSeating||hofors||lannalodge||outdoorWater||sliteGeometry||firstCampMaps||billingGeometry||vadstenaEntrance||lillhardal||scopedHotelAccess||campingMaps||arvidsjaurGeometry||ramseleGeometry||parkenGeometry||strandangsGeometry||vittangiGeometry||hammarGeometry||tanumAccess||tjarnhedenPlan;
+  return hudikBaby||carliaAge||sundsta||changed||noted||visitorNoted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||tdFood||tdSeating||hofors||lannalodge||outdoorWater||sliteGeometry||firstCampMaps||billingGeometry||vadstenaEntrance||lillhardal||scopedHotelAccess||campingMaps||arvidsjaurGeometry||ramseleGeometry||parkenGeometry||strandangsGeometry||vittangiGeometry||hammarGeometry||tanumAccess||smygehusGeometry||tjarnhedenPlan;
 }

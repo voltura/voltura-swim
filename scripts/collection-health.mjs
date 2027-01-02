@@ -1,3 +1,4 @@
+import {smygehusGeometryRoute162} from "./swedish-smygehus-geometry162.mjs";
 import {tanumAccessRoute162} from "./swedish-tanumstrand-access162.mjs";
 import {hammarGeometryRoute162} from "./swedish-hammar-pool-geometry162.mjs";
 import {vittangiGeometryRoute161} from "./swedish-vittangi-pool-geometry161.mjs";
@@ -113,6 +114,8 @@ export async function collectionRoutes(catalogue, now, refresh) {
       if(sliteGeometry)plan(s.id,"dimensions","sliteOwnerQuestionnaireGeometry154",sliteGeometry,undefined,"2027-12-31");
       const billingGeometry=billingehusGeometryRoute155(f,s,today);
       if(billingGeometry)plan(s.id,"dimensions","billingehusCompletedOutdoorPair155",billingGeometry,undefined,"2027-12-31");
+      const smygehusGeometry=smygehusGeometryRoute162(f,s,today);
+      if(smygehusGeometry)plan(s.id,"dimensions","smygehusOriginalIndoorGeometry162",smygehusGeometry,undefined,"2027-12-31");
       const tanumAccess=tanumAccessRoute162(f,s,today);
       if(tanumAccess)plan(s.id,"filters","tanumDocumentedWarmPoolRamp162",tanumAccess,["accessible"],"2027-08-31");
       const hammarGeometry=hammarGeometryRoute162(f,s,today);
