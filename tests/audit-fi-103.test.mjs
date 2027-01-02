@@ -600,6 +600,33 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.ok(modes.every(r=>r.entries.some(e=>e.amenities?.hotTub===false&&e.checkedAt==="2027-01-01T15:38:06.648Z")));
       reviewId += review.address.startsWith("Mäkeläntie")?":historical-address":":current-address";
     }
+    if (["fi-lieksan-uimahalli","fi-vetelin-uimahalli","fi-saarijarven-uimahalli"].includes(section.id)) {
+      const expected={
+        "fi-lieksan-uimahalli":["https://api.lipas.fi/v1/sports-places/505890","https://lieksa.fi/uimahalli"],
+        "fi-vetelin-uimahalli":["https://api.lipas.fi/v1/sports-places/506006","https://veteli.fi/vapaa-aika-ja-matkailu/liikuntakeskus/"],
+        "fi-saarijarven-uimahalli":["https://api.lipas.fi/v1/sports-places/505960","https://saarijarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/aarresaari/"]
+      }[section.id];
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(new Set(modes.map(r=>r.website)),new Set(expected));
+      assert.equal(modes[0].address,modes[1].address);
+      const receipts=modes.map(r=>r.entries.find(e=>e.scoped158Source));
+      assert.deepEqual(receipts[0],receipts[1]);
+      assert.deepEqual(receipts[0].amenities,{divingTower:false});
+      if(section.id==="fi-lieksan-uimahalli")assert.deepEqual(modes[0].entries[0].amenities,{hotTub:true});
+      if(section.id==="fi-vetelin-uimahalli")assert.deepEqual(modes[0].entries[0].amenities,{hotTub:false});
+      reviewId += review.website===expected[0]?":lipas":":municipal";
+    }
+    if(section.id==="fi-alavuden-uimahalli"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(new Set(modes.map(r=>r.address)),new Set(["Kautunkuja 5, 63300 Alavus","Kirkkotie 12 B, 63300 Alavus"]));
+      assert.equal(modes[0].website,modes[1].website);
+      const old=modes.find(r=>r.address.startsWith("Kautunkuja")),current=modes.find(r=>r.address.startsWith("Kirkkotie"));
+      assert.equal(old.entries[0].checkedAt,"2026-12-30T04:23:28.020Z");
+      assert.deepEqual(current.entries.find(e=>e.scoped158Source).amenities,{divingTower:false});
+      reviewId += review.address===old.address?":historical-address":":current-address";
+    }
     assert.ok(!ids.has(reviewId), reviewId);
     ids.add(reviewId);
     const pierBefore = section.id === "fi-muukonsaaren-sauna-lappeenranta" && review.entries.some(e => e.correctMuukonsaariPierVisit) ? structuredClone(section) : null;
@@ -951,8 +978,22 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       reviewId==="fi-kokemaen-uimahalli:old-address"?"2027-01-02T10:28:00.532Z":
       reviewId==="fi-ouluntullin-avantosaunat:old-address"?"2027-01-02T02:30:05.445Z":
       reviewId==="fi-keitelen-avantouintipaikka:old-address"?"2027-01-02T03:08:26.053Z":
+      reviewId==="fi-alavuden-uimahalli:historical-address"?"2027-01-02T12:53:05.905Z":
       ["fi-kotkan-uimala-katariina","fi-katariinan-maauimala"].includes(reviewId)?"2027-01-01T16:48:07.770Z":"2027-01-02T18:00:00Z");
     assert.deepEqual(catalogue, applied, section.id);
+    if(reviewId==="fi-alavuden-uimahalli:historical-address"){
+      const successor=finnishVisitorReviews.find(r=>r.section===section.id&&r.address.startsWith("Kirkkotie")).entries.find(e=>e.scoped158Source);
+      assert.equal(section.address,"Kirkkotie 12 B, 63300 Alavus");
+      assert.deepEqual(section.amenities.divingTower,{available:null});
+      const expected=structuredClone(applied),dest=expected.facilities[0].sections.find(s=>s.id===section.id);
+      applyDecemberReview(catalogue,fi,"2027-01-02T18:00:00Z");
+      const actual=section.amenities.divingTower;
+      assert.equal(actual.available,false);
+      assert.deepEqual(actual.source,{url:successor.url,checkedAt:successor.checkedAt});
+      dest.amenities.divingTower=structuredClone(actual);
+      assert.deepEqual(catalogue,expected,section.id);
+    }
+
     if(["fi-kotkan-uimala-katariina","fi-katariinan-maauimala"].includes(reviewId)){
       // The independent typed LIPAS indoor/outdoor measurement was
       // verified after the original operator visitor entries. Preserve
