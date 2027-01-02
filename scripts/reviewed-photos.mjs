@@ -75,7 +75,107 @@ function stripBrammingCover(facility, section, photos) {
 // no-naerbo-symjehall 762x796 SHA256 38ad5d5871cb45f24f23a404f3931fbac3fb8fe2e14084ba5620d922b7103a06
 // no-stampen-terapibasseng 1200x800 SHA256 a72473becec0e604f2c472a0d0a3382be1e285f2077fd89e34facb35c7ecf835
 // no-lundamo-svommehall 1169x657 SHA256 798c4ace0cc5022a5453936a28f0d1d549043a1672ddcda71f70316118f0aa02
+// Nine native direct Finnish owner photos visually checked Jan2.
+// fi-santtion-talviuintipaikka-uusikaupunki 800x420 SHA256 5aab3b2dbc1776bb9147ce76814be311ab1324d2b191eb30142ce9fda290c3df
+// fi-vasatokan-avantosauna-inari 1600x600 SHA256 d9d1d63cae38a9555315975dfbf50dab4d8d08ee5f48e147d9bfd42e1686a47b
+// fi-zoolandian-savusauna-lieto 644x402 SHA256 9a9ac96820d80f218f7c3867a5f5221e0eb39e3c568bcbbb604933735ab488f1
+// fi-kallvikin-talviuintipaikka-espoo 4000x2966 SHA256 426cabeaa05fd589c10825b53c36b8896415dfdc47f39ffdc3363cb725d32acf
+// fi-haukilahden-talviuintipaikka-espoo 4000x3000 SHA256 9b1adde0b4946b8d392be6c65eb343ef84ec88068daa84e9832927862edef71b
+// fi-westendin-talviuintipaikka-espoo 4000x3000 SHA256 fcf78f762a8886cb934250959ea4a060cf92b125ca09edaddb25fb431fa71323
+// fi-oittaan-talviuintipaikka-espoo 2667x1620 SHA256 e210d725bc2ef69d42f6fd7a28529eb4fcde8225a79b74c92dccabf3f8eb36de
+// fi-matinkylan-talviuintipaikka-espoo 3000x1853 SHA256 1a42ebf175088ffafcae4ac002a99ef8f0e1e66d8813d5febcdbedfe3b347c83
+// fi-kuusijarven-talviuimapaikka 1200x630 SHA256 a4ebf90ab7d05feaf02ed71bf9c60fd7824acc3e35e02c5729a58ecc036eccb1
 const exactPoolPhotoDestinations = {
+  "fi-santtion-talviuintipaikka-uusikaupunki": [
+    "Santtion talviuintipaikka",
+    "Uudenkaupungin kaupunki",
+    "895",
+    "Santtion talviuintipaikka",
+    "Kalalokkikuja 14, 23500 Uusikaupunki",
+    "outdoor",
+    false,
+    "https://uudenkaupunginvesi.fi/fi/kohteet/santtion-laiturin-avanto"
+  ],
+  "fi-vasatokan-avantosauna-inari": [
+    "Vasatokan avantosauna",
+    "Nuoriso- ja luontomatkailukeskus Vasatokka",
+    "148",
+    "Vasatokan avantosauna",
+    "Angelintie 696, 99870 Inari",
+    "mixed",
+    true,
+    "https://vasatokka.fi/ajankohtaista/vasatokan-avanto-ja-sauna/"
+  ],
+  "fi-zoolandian-savusauna-lieto": [
+    "Zoolandian savusauna ja lankkusauna",
+    "Eläinmaa Zoolandia Oy",
+    "423",
+    "Zoolandian savusauna ja lankkusauna",
+    "Eläintarhantie 51, 21360 Lieto as.",
+    "mixed",
+    false,
+    "https://zoolandia.fi/savusauna/"
+  ],
+  "fi-kallvikin-talviuintipaikka-espoo": [
+    "Kallvikin talviuintipaikka",
+    "Espoon kaupunki",
+    "049",
+    "Kallvikin talviuintipaikka",
+    "Makasiinitie 25, 02780 Espoo",
+    "outdoor",
+    false,
+    "https://www.espoo.fi/fi/toimipisteet/44510"
+  ],
+  "fi-haukilahden-talviuintipaikka-espoo": [
+    "Haukilahden talviuintipaikka (Mellsten)",
+    "Espoon kaupunki",
+    "049",
+    "Haukilahden talviuintipaikka (Mellsten)",
+    "Mellstenintie 6, 02170 Espoo",
+    "outdoor",
+    false,
+    "https://www.espoo.fi/fi/toimipisteet/44522"
+  ],
+  "fi-westendin-talviuintipaikka-espoo": [
+    "Westendin talviuintipaikka",
+    "Espoon kaupunki",
+    "049",
+    "Westendin talviuintipaikka",
+    "Westendintie 4, 02160 Espoo",
+    "outdoor",
+    false,
+    "https://www.espoo.fi/fi/toimipisteet/67840"
+  ],
+  "fi-oittaan-talviuintipaikka-espoo": [
+    "Oittaan talviuintipaikka",
+    "Espoon kaupunki",
+    "049",
+    "Oittaan talviuintipaikka",
+    "Kunnarlantie 33-39, 02740 Espoo",
+    "outdoor",
+    false,
+    "https://www.espoo.fi/fi/toimipisteet/44524"
+  ],
+  "fi-matinkylan-talviuintipaikka-espoo": [
+    "Matinkylän talviuintipaikka",
+    "Espoon kaupunki",
+    "049",
+    "Matinkylän talviuintipaikka",
+    "Koukkuniementie 1, 02230 Espoo",
+    "outdoor",
+    false,
+    "https://www.espoo.fi/fi/toimipisteet/44523"
+  ],
+  "fi-kuusijarven-talviuimapaikka": [
+    "Kuusijärven talviuimapaikka",
+    "Vantaan kaupunki",
+    "092",
+    "Kuusijärven talviuimapaikka",
+    "Kuusijärventie 3, 01260 Vantaa",
+    "outdoor",
+    false,
+    "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/kuusijarven-talviuimapaikka"
+  ],
   "no-revetal-svommehall": [
     "Revetal svømmehall",
     "Tønsberg kommune",

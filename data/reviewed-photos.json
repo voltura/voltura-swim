@@ -1,4 +1,76 @@
 {
+  "fi-santtion-talviuintipaikka-uusikaupunki": [
+    {
+      "url": "https://uudenkaupunginvesi.fi/sites/default/files/styles/lift_medium/public/2022-09/Santtio%20talviuintilaituri.jpeg?h=a3133557&itok=NuBIjlvf",
+      "source": "https://uudenkaupunginvesi.fi/fi/kohteet/santtion-laiturin-avanto",
+      "publisher": "Uudenkaupungin kaupunki",
+      "caption": "Santtion talviuintilaituri ja avanto."
+    }
+  ],
+  "fi-vasatokan-avantosauna-inari": [
+    {
+      "url": "https://vasatokka.fi/wp-content/uploads/avanto-1600x600.jpg",
+      "source": "https://vasatokka.fi/ajankohtaista/vasatokan-avanto-ja-sauna/",
+      "publisher": "Vasatokka",
+      "caption": "Vasatokan avanto, laituri ja saunarakennus."
+    }
+  ],
+  "fi-zoolandian-savusauna-lieto": [
+    {
+      "url": "https://zoolandia.fi/wp-content/uploads/Savusaunan-lauteet.jpg",
+      "source": "https://zoolandia.fi/savusauna/",
+      "publisher": "Zoolandia",
+      "caption": "Zoolandian savusaunan lauteet."
+    }
+  ],
+  "fi-kallvikin-talviuintipaikka-espoo": [
+    {
+      "url": "https://static.espoo.fi/cdn/ff/w-bU_glMnL4mSkWerL0OTDJQojgUolWj1OLI3xWlV4w/1704195349/public/2024-01/Avanto_Kallvik.jpg",
+      "source": "https://www.espoo.fi/fi/toimipisteet/44510",
+      "publisher": "Espoon kaupunki",
+      "caption": "Kallvikin talviuintipaikan laituri."
+    }
+  ],
+  "fi-haukilahden-talviuintipaikka-espoo": [
+    {
+      "url": "https://static.espoo.fi/cdn/ff/w-7ja1x0xRRIAJuhM2V8lgZcdQ__0Y1CDgmY0Dw89kY/1703082737/public/2023-12/Avanto_Haukilahti.jpg",
+      "source": "https://www.espoo.fi/fi/toimipisteet/44522",
+      "publisher": "Espoon kaupunki",
+      "caption": "Haukilahden talviuintilaituri."
+    }
+  ],
+  "fi-westendin-talviuintipaikka-espoo": [
+    {
+      "url": "https://static.espoo.fi/cdn/ff/6ggmrczqtatiQVb-kcu8nN01gMJYNdVhj9xdi4oastA/1703082553/public/2023-12/Avanto_Westend.jpg",
+      "source": "https://www.espoo.fi/fi/toimipisteet/67840",
+      "publisher": "Espoon kaupunki",
+      "caption": "Westendin talviuintilaituri."
+    }
+  ],
+  "fi-oittaan-talviuintipaikka-espoo": [
+    {
+      "url": "https://admin.espoo.fi/sites/default/files/2024-12/Talviuinti%20Oittaa.jpg",
+      "source": "https://www.espoo.fi/fi/toimipisteet/44524",
+      "publisher": "Espoon kaupunki",
+      "caption": "Oittaan talviuintipaikka."
+    }
+  ],
+  "fi-matinkylan-talviuintipaikka-espoo": [
+    {
+      "url": "https://admin.espoo.fi/sites/default/files/2024-12/Talviuinti%20Matinkyl%C3%A4.jpg",
+      "source": "https://www.espoo.fi/fi/toimipisteet/44523",
+      "publisher": "Espoon kaupunki",
+      "caption": "Matinkylän talviuintipaikka."
+    }
+  ],
+  "fi-kuusijarven-talviuimapaikka": [
+    {
+      "url": "https://www.vantaa.fi/sites/default/files/styles/og_image/public/image/SMa_Kuusij%C3%A4rvi-1386%20%281%29.jpg?h=321cac3a&itok=_Ywp6urr",
+      "source": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/kuusijarven-talviuimapaikka",
+      "publisher": "Vantaan kaupunki",
+      "caption": "Kuusijärven talviuintilaituri ja järvi."
+    }
+  ],
   "no-nordby-svommehall": [
     {
       "url": "https://www.as.kommune.no/images/200.74e1f3d119c988a1bd4acaa/1773406891887/Nordby%20sv%C3%B8mmehall%20basseng%20(27).jpg",
