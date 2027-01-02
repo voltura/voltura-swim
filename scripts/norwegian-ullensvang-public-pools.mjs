@@ -1,4 +1,7 @@
 import { load } from "cheerio";
+import {createHash} from "node:crypto";
+import {isDeepStrictEqual as same} from "node:util";
+import {ullensvangTariffUrl144} from "./norwegian-framsikt-tariff-source.mjs";
 
 export const ullensvangUrl="https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/";
 export const ullensvangSchoolUrl="https://ullensvang.kommune.no/tenester/oppvekst-og-utdanning/skule/vare-skular/hauso-skule/skuleruta/";
@@ -83,6 +86,11 @@ Barn (1. klasse til fylte 16 år)|kr. 45,-|kr. 270,-|kr. 180,-
 Vaksen|kr. 90,-|kr. 540,-|kr. 360,-
 Honnør|kr. 65,-|kr. 390,-|kr. 260,-
 Familie (2 vaksne og 2 barn)|kr. 200,-|kr. 1 350,-|kr. 800,-`);
+export const ullensvangAdoptedRows144=rows(`Pris|Enkeltbillett|Årskort|Klippekort (10 klipp)
+Barn (1. klasse til fylte 16 år)|kr. 50,-|kr. 300,-|kr. 200,-
+Vaksen|kr. 100,-|kr. 600,-|kr. 400,-
+Honnør|kr. 70,-|kr. 420,-|kr. 280,-
+Familie (2 vaksne og 2 barn)|kr. 220,-|kr. 1 400,-|kr. 880,-`);
 export const ullensvangSchoolRows=rows(`Januar|Ty.|5. januar|Fyrste barnehage- og skuledag etter jul
 Mars|Veke 9|1. - 5. mars|Vinterferie for skulane
 Mars|Fr.|19. mars|Siste skuledag før påske
@@ -124,8 +132,10 @@ export function verifyUllensvangPublicPage(html,r){
  if(r.proof&&!text.includes(r.proof))return null;
  if(r.id==="no-jondal-symjehall"&&(!text.includes("Laurdagsbading Jondal IL")||!text.includes("Årskort, klippekort og bading tysdag og torsdag")))return null;
  if(r.id==="no-roldal-folkebading"&&(!text.includes("Born til og med 4. klasse må vera i følgje med ein vaksen.")||!text.includes("Born i 1. og 2. kan velga")))return null;
- const tariff=exactTable($,$("body"),ullensvangTariffRows)&&norm($("body").text()).includes("Årskort gjeld i 1 år frå den datoen du kjøper det og gir adgang til alle bassenga i kommunen.")&&
+ const terms=norm($("body").text()).includes("Årskort gjeld i 1 år frå den datoen du kjøper det og gir adgang til alle bassenga i kommunen.")&&
   norm($("body").text()).includes("Barn under skulealder har gratis inngang.")&&norm($("body").text()).includes("Det same har familiar i introduksjonsprogram.")&&norm($("body").text()).includes("Barn nr. 3 får halv pris.");
+ const tariff=terms&&exactTable($,$("body"),ullensvangTariffRows);
+ const adoptedTariff=terms&&exactTable($,$("body"),ullensvangAdoptedRows144);
  let holiday=false;
  if(r.id==="no-odda-folkebad"){
   const special=panelFor($,panel,"Opningstider Odda folkebad i julevekene (veke 52-53)");
@@ -133,7 +143,7 @@ export function verifyUllensvangPublicPage(html,r){
   holiday=special.length===1&&holidayProof.every(p=>t.includes(p));
  }
  // Verify the exact named public panel, not generic programme terms elsewhere.
- return {tariff,holiday,sauna:!r.sauna||r.sauna.split("|").every(phrase=>text.includes(phrase))||r.id==="no-odda-folkebad"&&r.rows.some(row=>row[2]?.startsWith(r.sauna))};
+ return {tariff,adoptedTariff,holiday,sauna:!r.sauna||r.sauna.split("|").every(phrase=>text.includes(phrase))||r.id==="no-odda-folkebad"&&r.rows.some(row=>row[2]?.startsWith(r.sauna))};
 }
 export function verifyUllensvangSchool(html){
  if(typeof html!=="string")return false;const $=load(html);
@@ -171,8 +181,61 @@ const admissionFor=r=>[
  {title:"Årskort",scope:r.id==="no-jondal-symjehall"?"Kommunal folkebading; ikkje stadfesta for Jondal IL sine eigne økter":"Kommunal folkebading i Ullensvang",prices:["Barn 270 kr","Vaksen 540 kr","Honnør 390 kr","Familie (2 vaksne og 2 barn) 1 350 kr"],terms:["Gjeld i eitt år frå kjøpsdato på alle kommunale basseng."]},
  {title:"Klippekort (10 klipp)",scope:r.id==="no-jondal-symjehall"?"Kommunal folkebading; ikkje stadfesta for Jondal IL sine eigne økter":"Kommunal folkebading i Ullensvang",prices:["Barn 180 kr","Vaksen 360 kr","Honnør 260 kr","Familie (2 vaksne og 2 barn) 800 kr"],terms:[]}
 ];
+export const ullensvangAdopted144={
+  url:ullensvangTariffUrl144,
+  checkedAt:"2027-01-02T06:43:15.755Z",
+  digest:"bf3588a9aa8cae49d05e7d115a7b85b109fef5e72ce5974b0708897af5e51319",
+  // The actual municipal source displayed the exact 2026 values on its
+  // ordinary folkebading page. The current adopted 2027 fee list supplies
+  // the revised figures; the named operator panels supply the scope only.
+  // Never apply course, Aquajog, vassgym or rental rates to unspecified
+  // venues. The finite collection review ends with the original season.
+  until:"2027-06-30T22:00:00Z",
+  budget:"https://pub.framsikt.net/2027/ullensvang/bm-2027-kommunestyret_sitt_vedtak_27-30#/generic/summary/budprp?scrollTo=BudPrp-BudgetProposalText&returnScrollId=%23frontPageCentralChap0",
+  mismatch:"Ved kontroll 2. januar 2027 viste kommunen si side for folkebading framleis dei tidlegare satsane. Dette er dei vedtekne 2027-satsane i gebyrlista; avklar ved betaling."
+};
+const adoptedOffers144=r=>{
+ const old=admissionFor(r),note=ullensvangAdopted144.mismatch;
+ return [
+  {...old[0],prices:["Barn frå 1. klasse til fylte 16 år 50 kr","Vaksen 100 kr","Honnør 70 kr","Familie (2 vaksne og 2 barn) 220 kr","Barn under skulealder gratis","Familiar i introduksjonsprogram gratis"],terms:[...old[0].terms,note]},
+  {...old[1],prices:["Barn 300 kr","Vaksen 600 kr","Honnør 420 kr","Familie (2 vaksne og 2 barn) 1 400 kr"],terms:[...old[1].terms,note]},
+  {...old[2],prices:["Barn 200 kr","Vaksen 400 kr","Honnør 280 kr","Familie (2 vaksne og 2 barn) 880 kr"],terms:[...old[2].terms,note]}
+ ];
+};
+const isAdoptedPhase144=stamp=>Number.isFinite(Date.parse(stamp))&&Date.parse(stamp)>=Date.parse(ullensvangAdopted144.checkedAt);
+function receiptRows144(rows,url,offers){
+ const relevant=rows.filter(a=>a.url===url&&offers.some(o=>o.title===a.title));
+ return relevant.length===3&&offers.every(o=>relevant.filter(a=>a.title===o.title&&same(a,{...o,url,checkedAt:a.checkedAt})&&Number.isFinite(Date.parse(a.checkedAt))&&Date.parse(a.checkedAt)>=Date.parse(url===ullensvangUrl?pageAt:ullensvangAdopted144.checkedAt)).length===1)?relevant:null;
+}
+export function applyUllensvangAdopted144(r,s,stamp,verifiedBytes){
+ const a=ullensvangAdopted144,at=Date.parse(stamp);
+ if(!ullensvangPools.includes(r)||s?.id!==r.id||s.name!==r.name||s.website!==ullensvangUrl||s.address!==r.address||
+    s.environment!=="indoor"||!same(s.location,r.pin)||!isAdoptedPhase144(stamp)||at>=Date.parse(a.until)||!Array.isArray(s.visit?.links))return false;
+ const old=s.admission??[],oldOffers=admissionFor(r),newOffers=adoptedOffers144(r);
+ const legacy=receiptRows144(old,ullensvangUrl,oldOffers),adopted=receiptRows144(old,a.url,newOffers);
+ if(!legacy&&!adopted)return false;
+ if(old.some(row=>[ullensvangUrl,a.url].includes(row.url)&&oldOffers.some(o=>o.title===row.title)&&!legacy?.includes(row)&&!adopted?.includes(row)))return false;
+ // Exact previous three rows only, preserving independently sourced offers
+ // and their source ownership. If the adopted table changes or fails to
+ // load, never re-stamp it or resurrect the old amounts.
+ const live=(typeof verifiedBytes==="string"||Buffer.isBuffer(verifiedBytes))&&createHash("sha256").update(verifiedBytes).digest("hex")===a.digest;
+ const prior=adopted?.map(row=>row.checkedAt).sort().at(-1);
+ const checkedAt=live?stamp:prior??a.checkedAt;
+ if(!legacy&&checkedAt===prior)return false;
+ const replacement=newOffers.map(o=>({...o,url:a.url,checkedAt}));
+ s.admission=[...old.filter(row=>!legacy?.includes(row)&&!adopted?.includes(row)),...replacement];
+ if(!s.sources.admission||[ullensvangUrl,a.url].includes(s.sources.admission.url))s.sources.admission={url:a.url,checkedAt};
+ for(const [title,url]of [["Kommunen si vedtekne gebyrliste 2027",a.url],["Kommunestyret sitt budsjettvedtak 2027",a.budget],["Kommunens folkebading",ullensvangUrl]])
+  if(!s.visit.links.some(x=>x.url===url))s.visit.links.push({title,url});
+ return true;
+}
+export function reviewUllensvangAdopted144(market,f,s,entry,stamp){
+ const r=ullensvangVenue(market,f,s);
+ if(!r||ullensvangVenue(market,entry?.facility,entry?.section)!==r)return false;
+ return applyUllensvangAdopted144(r,s,stamp);
+}
 const notesFor=r=>[r.school?"Folkebadinga følgjer skuleruta. Fyrste skuledag etter jul er 5. januar 2027; sjå publisert vekeplan og eventuelle avvik.":"Publisert ordinær vekeplan. Sjekk eventuelle endringar hos kommunen.",r.extra];
-function applyExact(r,s,stamp,{tariff,holiday,sauna},school){
+function applyExact(r,s,stamp,{tariff,adoptedTariff,holiday,sauna},school,adoptedBytes){
  const source={url:ullensvangUrl,checkedAt:stamp},canHours=!r.school||school;
  // Do not replace independent facts/operating notices.
  const ownGroup=h=>h.label==="Publikumsbading"&&h.kind==="swim";
@@ -187,7 +250,7 @@ function applyExact(r,s,stamp,{tariff,holiday,sauna},school){
   if(r.school&&(!s.sources.hoursSupplement||s.sources.hoursSupplement.url===ullensvangSchoolUrl))
    s.sources.hoursSupplement={url:ullensvangSchoolUrl,checkedAt:stamp};
  }
- if(tariff){
+ if(tariff&&!isAdoptedPhase144(stamp)){
   const offers=admissionFor(r),titles=new Set(offers.map(a=>a.title));
   s.admission=[...(s.admission??[]).filter(a=>a.url!==ullensvangUrl||!titles.has(a.title)),...offers.map(a=>({...a,...source}))];
   if(!s.sources.admission||s.sources.admission.url===ullensvangUrl)s.sources.admission=source;
@@ -203,15 +266,16 @@ function applyExact(r,s,stamp,{tariff,holiday,sauna},school){
   if(!s.visit.links.some(x=>x.url===link.url))s.visit.links.push(link);
  }
  if((!r.school||school)&&(!s.sources.visit||s.sources.visit.url===ullensvangUrl))s.sources.visit=source;
+ if(isAdoptedPhase144(stamp)&&(tariff||adoptedTariff))applyUllensvangAdopted144(r,s,stamp,adoptedBytes);
  return true;
 }
-export function applyUllensvang(r,s,stamp,html,schoolHtml){
+export function applyUllensvang(r,s,stamp,html,schoolHtml,adoptedBytes){
  if(!r||s.id!==r.id||s.name!==r.name||s.website!==ullensvangUrl||s.address!==r.address||s.environment!=="indoor"||
    s.location?.[0]!==r.pin[0]||s.location?.[1]!==r.pin[1]||!ullensvangInEdition(stamp))return false;
  const verified=verifyUllensvangPublicPage(html,r);if(!verified)return false;
  // Odda's exact 2026/27 holiday panel is required while January 1–2 are relevant.
  if(r.id==="no-odda-folkebad"&&stamp.slice(0,10)<="2027-01-02"&&!verified.holiday)return false;
- return applyExact(r,s,stamp,verified,!r.school||verifyUllensvangSchool(schoolHtml));
+ return applyExact(r,s,stamp,verified,!r.school||verifyUllensvangSchool(schoolHtml),adoptedBytes);
 }
 export function ullensvangReviewedSeed(){
  return ullensvangPools.map(r=>{

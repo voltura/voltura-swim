@@ -47,7 +47,8 @@ import {lavikOrdinaryUrl,lavikOrdinaryDue130,applyLavikOrdinary130} from "./norw
 import {lavikVenue,lavikDue,lavikSources,applyLavikReceipt} from "./norwegian-lavik-inventory127.mjs";
 import {heimVenue,heimDue,heimReviewSources,applyHeimHours} from "./norwegian-heim-inventory125.mjs";
 import { sandvikenVenue, sandvikenSources, sandvikenDue, applySandvikenReceipt, skuretId } from "./norwegian-sandviken-sjobad124.mjs";
-import { applyUllensvang, ullensvangVenue, ullensvangInEdition, ullensvangUrl, ullensvangSchoolUrl } from "./norwegian-ullensvang-public-pools.mjs";
+import {applyUllensvang,ullensvangVenue,ullensvangInEdition,ullensvangUrl,ullensvangSchoolUrl,ullensvangAdopted144} from "./norwegian-ullensvang-public-pools.mjs";
+import {readFramsiktTariff} from "./norwegian-framsikt-tariff-source.mjs";
 import { applyNaeroysund, naeroysundSources, naeroysundInEdition, naeroysundVenue, naeroysundClosureUrl, naeroysundClosureRequired } from "./norwegian-naeroysund-pair.mjs";
 import { applyHustadvika, fetchHustadvikaExact, hustadvikaSources, hustadvikaVenue } from "./norwegian-hustadvika-pool-hours.mjs";
 import { applyLyngenEdition, collectLyngenEvidence, identifyLyngenVenue } from "./lyngen-pool-hours.mjs";
@@ -490,7 +491,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       if (!ullensvangInEdition(checkedAt)) continue;
       if (plan) {
         plan(section.id,"venue","ullensvang-public-pools",ullensvangUrl,undefined,ullensvang.school?"2027-06-23":"2027-06-30");
-        plan(section.id,"admission","ullensvang-public-pools",ullensvangUrl,undefined,"2027-06-30");
+        plan(section.id,"admission","ullensvang-public-pools",checkedAt>=ullensvangAdopted144.checkedAt?ullensvangAdopted144.url:ullensvangUrl,undefined,"2027-06-30");
         const keys=[...(ullensvang.sauna?["sauna"]:[]),...(ullensvang.classes?["classes"]:[])];
         if(keys.length)plan(section.id,"filters","ullensvang-public-pools",ullensvangUrl,keys,ullensvang.school?"2027-06-23":"2027-06-30");
         if (ullensvang.school) plan(section.id,"hoursSupplement","ullensvang-public-pools",ullensvangSchoolUrl,undefined,"2027-06-23");
@@ -502,7 +503,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           ? address=>fetchNordicSource(address,{fetchImpl,retries:0}) : requiredPage);
         const html=await read(ullensvangUrl);
         const school=ullensvang.school?await read(ullensvangSchoolUrl).catch(()=>undefined):undefined;
-        if (applyUllensvang(ullensvang,section,checkedAt,html,school)) {
+        const tariff=checkedAt>=ullensvangAdopted144.checkedAt
+          ? await sharedDownload(ullensvangAdopted144.url,url=>readFramsiktTariff(url,fetchImpl)).catch(()=>undefined):undefined;
+        if (applyUllensvang(ullensvang,section,checkedAt,html,school,tariff)) {
           validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
           candidate.facilities[index]=facility;candidate.generatedAt=checkedAt;
         }

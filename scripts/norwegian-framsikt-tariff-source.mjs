@@ -37,6 +37,9 @@ const fredrikstadPlan="https://pub.framsikt.net/2027/fredrikstad/bm-2027-budsjet
 export const kongstenAdultTariffUrl=fredrikstadPlan+"#/generic/summary/feesmanagemant?scrollTo=t-341";
 const ulsteinPlan="https://pub.framsikt.net/2027/ulstein/bm-2027-okonomiplan_2027_til_2030";
 export const ulsteinbadetTariffUrl=ulsteinPlan+"#/generic/summary/feesmanagemant";
+const ullensvangPlan144="https://pub.framsikt.net/2027/ullensvang/bm-2027-gebyrliste_2027";
+export const ullensvangTariffUrl144=ullensvangPlan144+"#/generic/summary/feesmanagemant?scrollTo=t-107";
+const ullensvangPublicLink144=ullensvangPlan144+"#/generic/summary/feesmanagemant?scrollTo=FeesManagemant-FeesSummary&returnScrollId=%23frontPageCentralChap0";
 const heimPlan="https://pub.framsikt.net/2027/heim/bm-2027-geb-27";
 const heimRoute=heimPlan+"#/generic/summary/feesmanagemant?scrollTo=";
 const heimReturn="&returnScrollId=%23frontPageCentralChap0";
@@ -51,7 +54,18 @@ const fordeProfile={
   columns:["Gebyr","Eining","Sats 2026","Sats 2027","Endring i kr","Endring i %"],
 };
 const fordeOnlineScope=[["t-177","Symjehall, nettkjøp"],["t-172","Symjehall"],["t-169","Ekstrautstyr"],["t-167","Idrettsdel - Førdehuset"]];
-const profiles=new Map([[ulsteinbadetTariffUrl,{
+const profiles=new Map([[ullensvangTariffUrl144,{
+  plan:ullensvangPlan144,planLink:ullensvangPublicLink144,
+  municipal:"https://ullensvang.kommune.no/tenester/politikk-administrasjon-og-okonomi/okonomi-prisar-og-avgifter/okonomiplanar-og-rapportar/",
+  heading:"Økonomiplanar og rapportar",adoption:"Budsjett 2027 og økonomiplan 2027-2030 (Kommunestyret sitt vedtak)",
+  linkText:"Gebyrliste 2027",title:"Gebyrliste 2027",subtitle:"Ullensvang kommune",section:"t-107",label:"Bading",
+  table:"feemangementcitylevel-8207--1",tableSection:"t-109",columns:["Gebyr","Eining","Sats 2026","Sats 2027","Endring i kr","Endring i %","Merknad"],expectedRows:18,
+  // Municipal index directly links the adopted budget and its fee list.
+  // Normal public Budgetvedtak chapter, read in the rendered interface:
+  adoptionObservation:{url:"https://pub.framsikt.net/2027/ullensvang/bm-2027-kommunestyret_sitt_vedtak_27-30#/generic/summary/budprp?scrollTo=BudPrp-BudgetProposalText&returnScrollId=%23frontPageCentralChap0",
+    checkedAt:"2027-01-02T06:41:41.040Z",digest:"5e6c01e6286de7276f6276cdc8c2922c7deb3c96bd9ae28fe5558c6c57ed94b8",
+    case:"Budsjettvedtak (Kommunestyret sitt vedtak)",proof:"Ullensvang kommunestyre vedtar avgifter og gebyr i samsvar med gebyrliste for Ullensvang kommune 2027."}
+}],[ulsteinbadetTariffUrl,{
   plan:ulsteinPlan,municipal:"https://www.ulstein.kommune.no/tenester/organisasjon-og-tilsette/innsyn-postlister-hoyringar-og-kunngjeringar/hoyringar-og-kunngjeringar/no-kan-du-seie-di-meining-om-budsjett-og-okonomiplan-2027-2030.206178.aspx",
   heading:"No kan du seie di meining om budsjett og økonomiplan 2027-2030",
   adoption:'Ulstein kommunestyre godkjenner sektorane sine nye betalingssatsar for år 2027 slik det går fram av menypunkt "Gebyrliste".',

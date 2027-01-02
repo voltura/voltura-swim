@@ -168,6 +168,7 @@ import {husavikSaunaCommissioning123,recordHusavikSaunaCommissioning123} from ".
 import {hladirCafeCorrection119,recordHladirCafeCorrection119} from "./iceland-hladir-cafe119.mjs";
 import {icelandScopedPhysical115Reviews,recordIcelandScopedPhysical115} from "./iceland-scoped-physical115.mjs";
 import {icelandScopedPhysical114Reviews,recordIcelandScopedPhysical114} from "./iceland-scoped-physical114.mjs";
+import {reviewUllensvangAdopted144} from "./norwegian-ullensvang-public-pools.mjs";
 import { applyNordicTicketReview } from "./nordic-reviewed-tickets.mjs";
 import { applyNordicPoolReview } from "./nordic-reviewed-pools.mjs";
 import { danishBoardReviews } from "./danish-diving-reviews.mjs";
@@ -235,6 +236,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if (recoverSkeidalaugTemperature(market, facility, section, entry, checkedAt)) changed = true;
   if (retireExpiredIcelandicPriceNotes(market, facility, section, entry, checkedAt)) changed = true;
   if (applyKlausturHotTubNotice(market, facility, section, entry, checkedAt)) changed = true;
+  if(reviewUllensvangAdopted144(market,facility,section,entry,checkedAt))changed=true;
   if(applyTromsoObservedTariff143(market,facility,section,entry,checkedAt))changed=true;
   if (applyNordicTicketReview(market, facility, section, entry, checkedAt)) changed = true;
   const board = danishBoardReviews[section.id];
