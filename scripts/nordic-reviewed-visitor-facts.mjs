@@ -1,3 +1,4 @@
+import {applyTonsbergAbsence132} from "./norwegian-tonsberg-absence132.mjs";
 import {recordNordnesGym131} from "./norwegian-nordnes-gym131.mjs";
 import {applyLenangenPlanning131} from "./norwegian-lenangen-planning131.mjs";
 import {applyNorwegianOrdinaryAbsence131} from "./norwegian-ordinary-pool-absence131.mjs";
@@ -119,6 +120,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyLavikGeometry131(market,facility,section,entry,checkedAt))changed=true;
   if(applyLenangenPlanning131(market,facility,section,entry,checkedAt))changed=true;
   if(applyNorwegianOrdinaryAbsence131(market,facility,section,entry,checkedAt))changed=true;
+  if(applyTonsbergAbsence132(market,facility,section,entry,checkedAt))changed=true;
   if(market==="is"&&applyForestBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applySuldalBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applyFlakeDatePrice123(facility,section,entry,checkedAt))changed=true;
