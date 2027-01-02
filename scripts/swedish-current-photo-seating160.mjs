@@ -7,6 +7,146 @@ import {fetchSourceResponse,readSourceResponse} from "./source-response.mjs";
 // digests are retained. The photographs establish ordinary seating, not separate spa lounges.
 export const currentPhotoSeatingDossiers160=[
   {
+    "facilityId": "hallefors-badhus",
+    "sectionId": "hallefors-badhus",
+    "destination": [
+      "Hällefors badhus",
+      "Hällefors kommun",
+      "1863",
+      "Hällefors badhus",
+      "Idrottsvägen 5",
+      "indoor",
+      false
+    ],
+    "website": "https://www.hellefors.se/badhuset.html",
+    "url": "https://www.sweco.se/projekt/hallefors-badhus/",
+    "title": "Hällefors badhus - Sweco Sverige",
+    "canonical": "https://www.sweco.se/projekt/hallefors-badhus/",
+    "proof": "Med ett gemensamt entrérum med inglasad kafeteria har det nya badhuset kopplats samman med den ishall som redan fanns på platsen.",
+    "photo": "https://www.sweco.se/wp-content/uploads/sites/3/2025/12/hallefors_badhus-3-800x564.jpg",
+    "alt": "Entréhall med ledstråk i golvet mot spärrar, träpaneler, bänk samt bord och stolar.",
+    "bytes": 82689,
+    "digest": "4be84ab88b005f5e544780078b27468ed1ce811f9ce253701485aca94bd859aa",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.hellefors.se/badhuset.html",
+        "Badhus - Hällefors kommun",
+        "https://www.hellefors.se/badhuset.html",
+        "I hallen mellan ishallen och badhuset finnas ett kafé för badhusets och ishallens besökare."
+      ]
+    ],
+    "guidance": "Arkitektens färdigställda bild visar bänk, bord och stolar i den gemensamma entrén. Kommunen bekräftar att kaféet här är till för badhusets och ishallens besökare. Uppgiften avser gemensam entré- och kafésittyta, inte bassängkanten eller separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:57:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "vallmobadet",
+    "sectionId": "vallmobadet",
+    "destination": [
+      "Vallmobadet",
+      "Hallstahammars kommun",
+      "1961",
+      "Vallmobadet",
+      "Vallmogatan 21",
+      "indoor",
+      false
+    ],
+    "website": "https://www.hallstahammar.se/kultur-och-fritid/bad/vallmobadet",
+    "url": "https://www.hallstahammar.se/kultur-och-fritid/bad/vallmobadet/cafe-och-badbutik",
+    "title": "Café och badbutik - Hallstahammars kommun",
+    "canonical": "https://www.hallstahammar.se/kultur-och-fritid/bad/vallmobadet/cafe-och-badbutik",
+    "proof": "Vallmobadets café och den lilla badbutiken har öppet när badet är öppet.",
+    "photo": "https://www.hallstahammar.se/images/18.779ed0b819c47b777a256d8c/1771352725084/IM1_5551_Foto_Henrik_Mill_WEBB.jpg",
+    "alt": "Fikastund",
+    "bytes": 37827,
+    "digest": "3d78e0de51bf2a0d72c409a07b50b007d9bb6fc3defee99db18f4b4244046f5e",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.hallstahammar.se/kultur-och-fritid/bad/vallmobadet",
+        "Vallmobadet - Hallstahammars kommun",
+        "https://www.hallstahammar.se/kultur-och-fritid/bad/vallmobadet",
+        "Vallmobadet är ett litet och familjärt badhus i Kolbäck."
+      ]
+    ],
+    "guidance": "Kommunens aktuella kafébild visar sittplatser vid ett bord och kafébeskrivningen anger att besökare kan ta en fikapaus. Uppgiften avser kaféets sittyta, inte bassängkanten eller en separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:57:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "ornahallens-halsocenter",
+    "sectionId": "ornahallens-halsocenter",
+    "destination": [
+      "Örnahallens Hälsocenter",
+      "Hylte kommun",
+      "1315",
+      "Örnahallens Hälsocenter",
+      "Dalgatan 1",
+      "indoor",
+      false
+    ],
+    "website": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/utbud/simhall",
+    "url": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/utbud/simhall",
+    "title": "Simhall | Hylte kommun",
+    "canonical": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/utbud/simhall",
+    "proof": "Den stora simbassängen har fyra banor fördelade på två banor för motionssim och två banor för lek.",
+    "photo": "https://www.hylte.se/images/18.5f86f1b518a179b74e911e0/1692705470869/ornahallens-halsocenter-2023-09.jpg",
+    "alt": "",
+    "bytes": 180479,
+    "digest": "9d49ea5068d1b41c7ef528c438a5ff2da6ed093d66a3686e6d818c56ca0e6235",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter",
+        "Örnahallens Hälsocenter | Hylte kommun",
+        "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter",
+        "Oavsett ålder, kön och träningsbakgrund är alla hjärtligt välkomna att besöka Örnahallens Hälsocenter!"
+      ]
+    ],
+    "guidance": "Kommunens aktuella bild av simhallens bassängkant visar träbänkar utmed fönstren. Uppgiften avser vanlig sittplats i inomhusbadet, inte separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:57:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "hagadal-simhall",
+    "sectionId": "hagadal-simhall",
+    "destination": [
+      "Hagadal sim- och sporthall",
+      "Hultsfreds kommun",
+      "0860",
+      "Hagadal sim- och sporthall",
+      "Sågdammsvägen 1",
+      "indoor",
+      false
+    ],
+    "website": "https://www.hultsfred.se/artikel/simhallens-oppettider/",
+    "url": "https://www.hultsfred.se/artikel/simhallens-oppettider/",
+    "title": "Simhallens öppettider | Hultsfreds kommun",
+    "canonical": "https://www.hultsfred.se/artikel/simhallens-oppettider/",
+    "proof": "Kontakt Hagadal sim- och sporthall",
+    "photo": "https://www.hultsfred.se/files/2022/12/Hagadal-605x353.jpg",
+    "alt": "Hagadal",
+    "bytes": 69799,
+    "digest": "dd903f348128af7cb856dad0d6677d1d76beb4edaaf44b025725a53a208db5b4",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.hultsfred.se/artikel/kontakt/hagadal/",
+        "Hagadal sim- och sporthall | Hultsfreds kommun",
+        "https://www.hultsfred.se/artikel/kontakt/hagadal/",
+        "Hagadals 25-meter bassäng Hagadal sim- och sporthall"
+      ]
+    ],
+    "guidance": "Kommunens aktuella öppettidssida visar namngiven bild med flera stolar och bord längs simbassängen. Uppgiften avser vanlig möblerad sittyta vid inomhusbadet, inte en separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:57:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
     "facilityId": "sparbanken-nord-sport-och-simhall",
     "sectionId": "sparbanken-nord-sport-och-simhall",
     "destination": [
