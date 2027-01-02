@@ -1,4 +1,5 @@
 import {applySolaOrdinary135} from "./norwegian-sola-ordinary135.mjs";
+import {recordFaxePool135} from "./danish-faxe-pool135.mjs";
 import {applyUndarheimGroups134} from "./norwegian-undarheim-groups134.mjs";
 import {applyFroyaAbsence134} from "./norwegian-froya-absence134.mjs";
 import {applyAdoPublicCanteen134} from "./norwegian-ado-public-canteen134.mjs";
@@ -198,6 +199,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.arndalBookedGroup131===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.norwegianBreivikRental130===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.oebroKurbadGym132===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
+    if(review.faxePool135===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.baerumDiving134===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.randabergPool133===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.klosterbakkenTower133===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
@@ -247,6 +249,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   if(review.danishScopedPhysical129ValidTo!==undefined)return recordDanishScopedPhysical129(section,review,source);
   if(review.norwegianNewVenue129ValidTo!==undefined)return recordNorwegianNewVenue129(section,review,source,evaluatedAt);
   if(review.oebroKurbadGym132===true)return recordOebroKurbadGym132(section,review,source,evaluatedAt);
+  if(review.faxePool135===true)return recordFaxePool135(section,review,source,evaluatedAt);
   if(review.baerumDiving134===true)return recordBaerumDiving134(section,review,source,evaluatedAt);
   if(review.randabergPool133===true)return recordRandabergPool133(section,review,source,evaluatedAt);
   if(review.klosterbakkenTower133===true)return recordKlosterbakkenTower133(section,review,source,evaluatedAt);
