@@ -5,7 +5,7 @@ import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
 import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
 import {arildPoolReviews153,arildPoolArticle153,arildPoolIndependent153,arildPoolPhoto153,readArildPhoto153,verifyArildPhotoPages153,verifiedArildPhotoBytes153} from "../scripts/swedish-amenity-photo.mjs";
 const now="2027-01-02T12:30:00Z";
-const cases=["astols-barnbad","sikfors-utomhuspool"];
+const cases=["astols-barnbad","sikfors-utomhuspool","camp-ripan-aurora-spa"];
 test("Arild image header and independent swimming school proof fail closed",async()=>{
  const goodShape=`<html><head><title>Bassängen – arild.se</title><link rel="canonical" href="${arildPoolArticle153}"><meta name="twitter:image" content="${arildPoolPhoto153}"><style id="bricks-dynamic-data-inline-css">#brxe-qxzzgg{background-image:url("${arildPoolPhoto153}")}</style></head><body><main><div id="brxe-qxzzgg"></div><p>Dagsbiljett kan också lösas i hamnkiosken. Badstigen till Klötet.</p></main></body></html>`;
  const independent=`<html><head><title>Helsingborgs Simsällskap — Sommarsimskola</title><link rel="canonical" href="${arildPoolIndependent153}"></head><body><main><p>Simskolan i Arild bedrivs i samarbete med Arilds byalag, i utomhusbassängen som ligger vid Klötet mellan Lockens grund och kommunala badplatsen "Badhuset". Bassängen är endast uppvärmd av solens strålar</p></main></body></html>`;
@@ -15,7 +15,7 @@ test("Arild image header and independent swimming school proof fail closed",asyn
  assert.throws(()=>verifiedArildPhotoBytes153(new Uint8Array(182977)),/photograph changed/);
  await assert.rejects(readArildPhoto153(arildPoolIndependent153,assert.fail),/Wrong Arild/);
 });
-for(const r of [...arildPoolReviews153,...swedishAmenityReviews.filter(x=>cases.includes(x.sectionId)&&["divingTower","sauna","gym"].includes(x.key)).filter((x,i,arr)=>arr.findIndex(y=>y.sectionId===x.sectionId&&y.key===x.key)===i)])test(r.sectionId+" "+r.key+" exact named area",async()=>{
+for(const r of [...arildPoolReviews153,...swedishAmenityReviews.filter(x=>cases.includes(x.sectionId)&&x.available===false&&["divingTower","sauna","gym"].includes(x.key)).filter((x,i,arr)=>arr.findIndex(y=>y.sectionId===x.sectionId&&y.key===x.key)===i)])test(r.sectionId+" "+r.key+" exact named area",async()=>{
  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
  const s={id:r.sectionId,name:sName,address,environment,reservationOnly,website:r.website,amenities:{accessible:{available:true}},hours:[],pools:[{name:"Ordinarie bassäng"}],visit:{notes:[],links:[]},sources:{}};
  const f={id:r.facilityId,name,operator,municipalityCode,sections:[s]},before=structuredClone(f);
