@@ -924,6 +924,44 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{relaxArea:"Á núverandi vef rekstraraðila Jónasarlaugar á Þelamörk er mynd af sérstöku svæði með sólbekkjum við útisundlaugina. Þetta er útiaðstaða til hvíldar, ekki sérstök staðfest inniseturstofa; framboð bekkja og opnun við tiltekna heimsókn eru óstaðfest."},
   },
 
+  // 133 current municipality explicitly describes summer rest/sunbathing.
+  // Independent current regional profile confirms the same facility:
+  // https://www.northiceland.is/is/upplifun/badstadir/sundlaugar/sundlaugin-dalvik
+  // native 2027-01-02T01:44:24.526Z SHA09f4a9bba854ae9060da306b97386de9c235d993dc7e822edf3978fbf30be8be.
+  // Exact independent aerial visibly shows white reclining poolside chairs,
+  // not merely the child/rest pool: https://cdn.prod.website-files.com/6438341837972ff656dd4ca2/667b7d507bd56067c29facfb_dalvik.pool2.webp
+  // native 01:44:24.931Z 3000×2251 SHAfb56f0628614718cc5370fb1e8ccbab265530a139181f4f4d61bcc6306e79b2b.
+  {
+    sectionId:"is-sundlaug-dalvikur",
+    destination:["Sundlaug Dalvíkur","","6400","Sundlaug Dalvíkur","Svarfaðarbraut 34, 620 Dalvík","outdoor",false],
+    website:"https://www.dalvikurbyggd.is/thjonusta/fjolskyldan/ithrottir-og-tomstundir/ithrottamannvirki/throttamidstod-sundlaug-dalvikur",
+    url:"https://www.dalvikurbyggd.is/thjonusta/fjolskyldan/ithrottir-og-tomstundir/ithrottamannvirki/throttamidstod-sundlaug-dalvikur",
+    checkedAt:"2027-01-02T01:44:24.242Z",digest:"216d511ee637e379c48b2bfb91910cf937f9b7e01c7a80b4512ad1fc8b443c51",
+    poolNames:["25 m laug","Barna- og hvíldarlaug"],scopedPhysical118:true,validTo,until,
+    prior:{relaxArea:undefined},amenities:{relaxArea:"Sundlaug Dalvíkur"},
+    amenityGuidance:{relaxArea:"Sveitarfélagið lýsir hvíld og sólbaði yfir sumarið við Sundlaug Dalvíkur og á loftmynd af nákvæmlega sama stað sjást sólbekkir við útisundlaugina. Aðstaðan til hvíldar er utandyra; inniseturstofa, framboð bekkja og opnun við tiltekna heimsókn eru óstaðfest."},
+  },
+  // 133 current regional public photo depicts white reclining chairs next
+  // to the outdoor pool, independently corroborated by the same-site photo
+  // https://static.wixstatic.com/media/d477b9_683e88031a3b49afa5ca00cfcf58f780~mv2.jpg/v1/fill/w_980%2Ch_654%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/d477b9_683e88031a3b49afa5ca00cfcf58f780~mv2.jpg
+  // native 2027-01-02T01:44:56.011Z 980×654 SHAa15d6d535ac4af0e66a9cbc46912bbe4ce045ab5f282799a712b6c0a03874da4.
+  // Municipal 2026 completed heating repair/reopening confirms same exact
+  // pool and hot tubs, https://www.strandabyggd.is/frettir/sundlaug-og-heitu-pottarnir-opnir
+  // native 01:45:09.983Z SHA88d3478b229bbea0059ecd7f8a6d6e28d462a8680a0d258718e65d9868fe3ca1;
+  // independent current https://laug.is/laug/sundlaugin-holmavik native
+  // 01:45:10.136Z SHA164535a53e874d1f34c032892f0ae702ebd52b3a91da228992f808eb52c543bc.
+  {
+    sectionId:"is-sundlaugin-holmavik",
+    destination:["Sundlaugin Hólmavík","","4911","Sundlaugin Hólmavík","Jakobinutúni 3, 510 Hólmavík","outdoor",false],
+    website:"https://www.strandabyggd.is/thjonusta/ithrottamidstodin-a-holmavik",
+    url:"https://www.westfjords.is/en/service/holmavik-swimming-pool",
+    checkedAt:"2027-01-02T01:44:55.196Z",digest:"070d4e41313e72f9c1f2fbcd6d7a0bf00e5eaf130c18099ef97c3702449335f5",
+    poolNames:["25 m laug"],scopedPhysical118:true,validTo,until,
+    prior:{relaxArea:undefined},amenities:{relaxArea:"Hólmavík Swimming pool"},
+    amenityGuidance:{relaxArea:"Á myndum af sundlauginni á Hólmavík sjást sérstakir sólbekkir til hvíldar við útisundlaugina. Þetta er útiaðstaða til hvíldar, ekki staðfest sérstök inniseturstofa; framboð bekkja og opnun við tiltekna heimsókn eru óstaðfest."},
+  },
+
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
