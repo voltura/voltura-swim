@@ -5008,6 +5008,18 @@ const reviewedVisitorFacts = [
       // 79e73c29de253abbcfabf6282b7923fdeeb6b76e205a56d34bb593e54233f6cc; https://juliusvaraus.fi/julius/faces/public/calendar.jspx?targetId=5657 SHA
       // fd103a8233c585e3ec5bb1327a0986fac6cdc60387cac5fcb5c34dc76ad66aff
       {"url":"https://pielavesi.fi/vapaa-aika-ja-matkailu/rantasauna/","sectionId":"fi-pielaveden-rantasauna-pielavesi","checkedAt":"2027-01-01T18:50:00.000Z","digest":"c20ae4c8f66209ab60b273015e9f405ebecc0c86a0d42f62b2d241b697e81854","scoped115Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false,"hotTub":false,"cafe":false},"amenityNotes":{"gym":"Pielaveden Pappilansaunan kesäkaudella erikseen varattavassa omatoimisessa saunarakennuksessa ja tuvassa ei ole omatoimikuntosalia. Talvitauko on voimassa, eikä vuoden 2027 varauskalenterin tarkkaa avaamispäivää ole vahvistettu.","hotTub":"Pappilansaunan erikseen varattavassa puulämmitteisessä saunarakennuksessa ja sen omalla terassilla ei ole erillistä lämmintä poreallasta. Uinti tapahtuu luonnonvedessä; saunalla ei ole juoksevaa vettä ja rakennus on talvitauolla.","cafe":"Pappilansaunan omatoimisessa kesäkaudella varattavassa saunarakennuksessa ei ole kahvilapalvelua. Varaaja lämmittää saunan ja tuo omat tarvikkeensa ja juomaveden. Sauna on talvitauolla, eikä varauskalenterin tarkkaa avaamispäivää vahvisteta."}},
+      // 133 exact municipal rental product explicitly states the sauna
+      // and other yard buildings are not accessible. Direct municipality
+      // exact owner page native 2027-01-02T01:46:24.640Z
+      // c20ae4c8f66209ab60b273015e9f405ebecc0c86a0d42f62b2d241b697e81854;
+      // current completed renovation/seasonal closure notice
+      // https://pielavesi.fi/pappilansauna-on-siirtynyt-talvitauolle/
+      // 01:46:24.835Z 79e73c29de253abbcfabf6282b7923fdeeb6b76e205a56d34bb593e54233f6cc.
+      // No shoreline, water or other municipal sauna inference.
+      {url:"https://juliusvaraus.fi/julius/faces/public/calendar.jspx?targetId=5657",sectionId:"fi-pielaveden-rantasauna-pielavesi",
+        checkedAt:"2027-01-02T01:46:25.179Z",digest:"fd103a8233c585e3ec5bb1327a0986fac6cdc60387cac5fcb5c34dc76ad66aff",
+        scoped115Amenity:true,negativeProofThrough:"2027-06-30",amenities:{accessible:false},
+        amenityNotes:{accessible:"Pielaveden kunnan Pappilansaunan varausehdoissa sanotaan, että sauna ja muut pihapiirin rakennukset eivät ole esteettömiä. Tieto koskee näitä rakennuksia, ei rannan tai veden saavutettavuutta. Sauna on talvitauolla; kevään 2027 tarkkaa avaamispäivää ei ole vahvistettu."}},
     ] },
   { section: "fi-pietarsaaren-uimahalli", name: "Pietarsaaren Uimahalli",
     code: "598", environment: "indoor", address: "Pietarinpuistikko 8, 68620 Pietarsaari",
