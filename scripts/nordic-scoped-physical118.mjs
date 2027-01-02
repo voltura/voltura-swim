@@ -1045,6 +1045,27 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{cafe:"Ekki er sérstakt kaffihús í almennu sundlaugarhúsnæðinu við Vallargötu. Í þjónustuyfirliti sveitarfélagsins er kaffihúsið Gallerí Sól sérstaklega staðsett í Sólbergi við höfnina, þar sem sjálfstæður rekstraraðili rekur það. Þetta segir ekkert um opnun Gallerís Sól eða aðrar veitingar á eynni."},
   },
 
+
+  // 134 the exact current owner's published image of the indoor Hátún 12
+  // rehabilitation pool shows the entire low-ceiling single basin hall:
+  // https://sjalfsbjorg.is/wp-content/uploads/2025/10/imgi_212_sundlaug.max-888x540-1.jpg
+  // native 2027-01-02T02:29:45.450Z 640×480 SHA6a165b4e936ea506f8b1fa648d8b14f6bf51ae6201214ee5a688cb19b642d117.
+  // Independent rehabilitation provider's published 2025 annual report p12
+  // confirms actual 2025 operation of this same adapted Hátún 12 pool by
+  // Sjálfsbjörg, not separate ÍFR or contracted services:
+  // https://kjarkurendurhaefing.is/wp-content/uploads/Kjarkur_endurhaefing_arsskyrsla_2025.pdf
+  // native 02:29:45.845Z SHA929f74e2e61d3a0869e290d9350f2cc2d3787c7334521f81eef0812e19aec7a0.
+  // Native same owner article rechecked after exact photo and report review.
+  {
+    sectionId:"is-sjalfsbjorg-sundlaug",
+    destination:["Sundlaug Sjálfsbjargar","Sjálfsbjörg landssamband hreyfihamlaðra","0000","Sundlaug Sjálfsbjargar","Hátún 12, Reykjavík","indoor",false],
+    website:"https://sjalfsbjorg.is/starfsemin/sundlaugin/",url:"https://sjalfsbjorg.is/starfsemin/sundlaugin/",
+    checkedAt:"2027-01-02T02:30:36.226Z",digest:"fe7344e8855239a2a77ab0aa1fa95b55e567cf42101fe8c3c4a3a47ca2760b2e",
+    poolNames:["Innilaug"],scopedPhysical118:true,validTo,until,
+    prior:{divingTower:undefined},absent:["divingTower"],amenities:{divingTower:"Sundlaug Sjálfsbjargar í Hátúni 12"},
+    amenityGuidance:{divingTower:"Enginn sérstakur fastur dýfingapallur eða stökkturn er við þessa innisundlaug Sjálfsbjargar í Hátúni 12. Heildarmynd sundlaugarsalarins og lýsing á þessari sérhæfðu endurhæfingarlaug staðfesta afmörkunina. Þetta á ekki við um aðrar íþrótta- eða endurhæfingarstöðvar og segir ekkert um öryggi við dýfingar."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
