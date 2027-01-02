@@ -49,3 +49,9 @@ test("Louhi confirms remaining ordinary/holiday scope only, not elapsed December
   assert.equal(route.ownsPrevious(prior,result,new Date(now)),false);
   assert.notEqual(finnishPreviousProgramme(prior),finnishPreviousProgramme(result));
 });
+
+test("Louhi January 2 exact native source digest supersedes January 1 without widening reviewed programme",async()=>{
+ const {louhiReviewedArticleAt}=await import("../scripts/finnish-year-end-hours.mjs");
+ assert.equal(louhiReviewedArticleAt("2027-01-02T03:50:30.524Z"),"4426eaf87675925ecf406d939a85ce6981b6760492ca5f005b0cbc5e6ca3036d");
+ assert.equal(louhiReviewedArticleAt("2027-01-02T03:50:30.525Z"),"7e9074f5a8c53fb0b11969615ea4d27a0fe01cbfe660d064c47756672c791fa0");
+});
