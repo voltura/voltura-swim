@@ -1446,6 +1446,20 @@ const reviewedVisitorFacts = [
     environment:"indoor",address:"Luukkaankatu 51, 53300 Lappeenranta",
     website:"https://www.lappeenranta.fi/fi/palvelupaikat/lauritsalan-uimahalli",
     entries:[
+      // Current municipal comparative hall service expressly distinguishes
+      // central hall's diving basin/platforms from Lauritsala's two pools.
+      // Native 2027-01-02T06:44:22.988Z SHA fc3189f86957b4c0707161fa3eeb2a584a35eeb565379159a853207c1d3d675f.
+      // Current municipal DMO native 06:44:23.475Z SHA b7a058c0dd9a6219169ea5fa40ea42f98b5501e50bef57ae912d4379b147da52
+      // https://visitlappeenranta.fi/fi/Nae-ja-koe/Liikkujan-loma/Uimarannat-ja--hallit
+      // exact central hall has climbing wall and diving pool; Lauritsala lists
+      // 25m and child pool, current small slide and pool lift. Independent
+      // completed-renovation onsite interview with city facility foreman
+      // 15.7.2013 explicitly no diving towers or springboards
+      // https://www.esaimaalehtiartikkelit.fi/2013/07/lauritsalan-hallissa-paasee-taas-uimaan/
+      // native 06:44:22.729Z SHA 2ead687fda7d510c412464ccd15418ad64622696928e3de273c3dd747b3bef4a.
+      // Current exact owner and active LIPAS505885 corroborate two basins,
+      // not transfer central hall apparatus or obsolete slide/other details.
+      {url:"https://www.lappeenranta.fi/fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahallit",sectionId:"fi-lauritsalan-uimahalli",checkedAt:"2027-01-02T06:44:22.988Z",digest:"c1c1003161374a99d83b152c3f2a4aefa1c6790e445a4a5372d8513947cd813d",scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{divingTower:false},amenityNotes:{divingTower:"Lauritsalan vuonna 2013 peruskorjatussa uimahallissa on edelleen 25 m uima-allas ja lastenallas. Hallissa ei ole kiinteää kerroshyppytornia. Lappeenrannan keskustan uimahallin hyppyallas ja hyppytasot ovat erillisessä toimipisteessä. Lauritsalan lastenaltaan pieni liukumäki ja allashissi ovat erillisiä varusteita. Noudata henkilökunnan ohjeita."}},
       // Current exact owner ordinary facility services list main and children;
       // municipal new-resident comparative guide p19 lists the same two.
       // Active LIPAS v2 505885 event2024-09-11 total370=315+55 m²,
