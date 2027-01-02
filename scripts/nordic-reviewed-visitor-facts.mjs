@@ -61,6 +61,7 @@ import {recordDanishScopedPhysical126} from "./danish-scoped-physical126.mjs";
 import {recordDanishScopedPhysical127} from "./danish-scoped-physical127.mjs";
 import {recordDanishScopedPhysical128} from "./danish-scoped-physical128.mjs";
 import {recordDanishScopedPhysical129} from "./danish-scoped-physical129.mjs";
+import {recordDanishScopedPhysical137} from "./danish-scoped-physical137.mjs";
 import {recordDanishScopedPhysical110} from "./danish-scoped-physical110.mjs";
 import {recordSofiebadetScope} from "./danish-sofiebadet-scope.mjs";
 import {naestvedPublicGymUrl,naestvedPublicGymDigest,naestvedPublicGymProof} from "./danish-naestved-public-gym.mjs";
@@ -206,6 +207,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.danishScopedPhysical127ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishScopedPhysical128ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishScopedPhysical129ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
+    if(review.danishScopedPhysical137ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.norwegianNewVenue129ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.nordnesGym131===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.arndalBookedGroup131===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
@@ -262,6 +264,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   if(review.danishScopedPhysical127ValidTo!==undefined)return recordDanishScopedPhysical127(section,review,source);
   if(review.danishScopedPhysical128ValidTo!==undefined)return recordDanishScopedPhysical128(section,review,source);
   if(review.danishScopedPhysical129ValidTo!==undefined)return recordDanishScopedPhysical129(section,review,source);
+  if(review.danishScopedPhysical137ValidTo!==undefined)return recordDanishScopedPhysical137(section,review,source);
   if(review.norwegianNewVenue129ValidTo!==undefined)return recordNorwegianNewVenue129(section,review,source,evaluatedAt);
   if(review.oebroKurbadGym132===true)return recordOebroKurbadGym132(section,review,source,evaluatedAt);
   if(review.haraldslundAccess136===true)return recordHaraldslundAccess136(section,review,source,evaluatedAt);
