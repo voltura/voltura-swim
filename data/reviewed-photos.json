@@ -1,4 +1,68 @@
 {
+  "no-nordby-svommehall": [
+    {
+      "url": "https://www.as.kommune.no/images/200.74e1f3d119c988a1bd4acaa/1773406891887/Nordby%20sv%C3%B8mmehall%20basseng%20(27).jpg",
+      "source": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+      "publisher": "Ås kommune",
+      "caption": "Bassenget i Nordby svømmehall."
+    }
+  ],
+  "no-smola-svommehall": [
+    {
+      "url": "https://www.smola.kommune.no/handlers/bv.ashx/i9adcc1b1-5816-419e-9e98-178b42de5ccb/w1227/h1520/q1893/k73fde2769280/basseng.jpg",
+      "source": "https://www.smola.kommune.no/tjenester/kultur-natur-og-fritid/idrett/idrettsanlegg/svommehallen-informasjon-og-apningstider/",
+      "publisher": "Smøla kommune",
+      "caption": "Bassenget i Smøla svømmehall."
+    }
+  ],
+  "no-borkenes-svommehall": [
+    {
+      "url": "https://www.kvafjord.kommune.no/images/200.5e8d6f3c19e636a85e9320f/1780486884637/Borkenes%20Sv%C3%B8mmehall.JPG",
+      "source": "https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall",
+      "publisher": "Kvæfjord kommune",
+      "caption": "Bassenget og bassengområdet i Borkenes svømmehall."
+    }
+  ],
+  "no-lillesand-svommehall": [
+    {
+      "url": "https://www.lillesand.kommune.no/images/18.11ee2ea11994d369909e137/1758008309759/Sv%C3%B8mmehallen%202%20Vidar%20Westergren.jpg",
+      "source": "https://www.lillesand.kommune.no/svommehall.html",
+      "publisher": "Lillesand kommune",
+      "caption": "Bassenget i Møglestu svømmehall, Lillesand."
+    }
+  ],
+  "no-bokemoa-svommehall": [
+    {
+      "url": "https://stokkeil.no/wp-content/uploads/2022/09/basseng2.jpg",
+      "source": "https://stokkeil.no/bokemoa-svommehall",
+      "publisher": "Stokke IL",
+      "caption": "Bassenget i Bokemoa svømmehall."
+    }
+  ],
+  "no-naerbo-symjehall": [
+    {
+      "url": "https://www.ha.no/handlers/bv.ashx/i5aa43d8f-3446-44fe-9b91-7234786660e4/w1200/q36260/k2bc76a836d3b/img_34741.jpg",
+      "source": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/",
+      "publisher": "Hå kommune",
+      "caption": "Bassenget i Nærbø symjehall."
+    }
+  ],
+  "no-stampen-terapibasseng": [
+    {
+      "url": "https://www.ha.no/handlers/bv.ashx/i534f26e9-0bd5-46f9-a0b1-26949b4f79b8/w1200/q4962/k89e4fb6ec387/netthakommune-2-of-20-1.jpg",
+      "source": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+      "publisher": "Hå kommune",
+      "caption": "Bassenget i Stampen terapibasseng."
+    }
+  ],
+  "no-lundamo-svommehall": [
+    {
+      "url": "https://www.melhus.kommune.no/images/200.4ff8dba919a0f52c8559a98/1761737227288/melhus-kommune-bilder-alle-tettsteder-dronebilder-2023-88-24065327.jpg",
+      "source": "https://www.melhus.kommune.no/tjenester/kultur-og-fritidsaktiviteter/haller-og-samfunnshus/svommehaller/lundamo-svommehall",
+      "publisher": "Melhus kommune",
+      "caption": "Utvendig inngang til Lundamo ungdomsskole og svømmehall."
+    }
+  ],
   "no-revetal-svommehall": [
     {
       "url": "https://www.tonsberg.kommune.no/handlers/bv.ashx/i8fe21628-3777-4865-abc3-8f40165ccc3e/w1200/q6796/k49e232b2cdb8/svommebasseng-revetal.jpg",

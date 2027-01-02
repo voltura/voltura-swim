@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
 import photos from "../data/reviewed-photos.json" with {type:"json"};
 import {applyReviewedPhotos} from "../scripts/reviewed-photos.mjs";
-const ids=["no-revetal-svommehall","no-engerdal-svommehall","no-as-svommehall","no-haraldshallen-svommehall"];
-test("four exact municipality photographs fill missing pool covers and preserve any independent existing covers",()=>{
+const ids=["no-revetal-svommehall","no-engerdal-svommehall","no-as-svommehall","no-haraldshallen-svommehall","no-nordby-svommehall","no-smola-svommehall","no-borkenes-svommehall","no-lillesand-svommehall","no-bokemoa-svommehall","no-naerbo-symjehall","no-stampen-terapibasseng","no-lundamo-svommehall"];
+test("twelve exact municipality and operator photographs fill missing pool covers and preserve any independent existing covers",()=>{
  for(const id of ids){
   const f=structuredClone(catalogue.facilities.find(f=>f.id===id)),s=f.sections[0];s.photos=[];
   const old=structuredClone(f);

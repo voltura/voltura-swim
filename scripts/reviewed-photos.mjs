@@ -66,7 +66,16 @@ function stripBrammingCover(facility, section, photos) {
 // no-engerdal-svommehall 700x467 SHA256 24747fe3effd138da844c13f1329d194475d4c04b898c6f84ee90fd372ff492e
 // no-as-svommehall 1170x658 SHA256 1976ee4f816106099ff520783c4b240abb1df89c9e918c97f1ae6d404ed371bf
 // no-haraldshallen-svommehall 1200x900 SHA256 ea8d8628e652ca4165ab39c3e16cd81d33327cacf407f949c8d295039d50bf0e
-const municipalPoolPhotoDestinations = {
+// Additional native direct source images visually reviewed Jan2; school exterior explicitly labelled for Lundamo.
+// no-nordby-svommehall 1170x658 SHA256 63b553e26ba3aa038b344695472f4d480950cb0496163937ffebf20d47d88353
+// no-smola-svommehall 1227x1520 SHA256 ed1f6990a0fc91355eb1963b247f42007337a53feb3acfe446f97414bf9bbf3a
+// no-borkenes-svommehall 1170x783 SHA256 820896d171e7c38df597e190bf59492c17e40ec28b702ca92997177b8f5d00a2
+// no-lillesand-svommehall 1024x651 SHA256 5516fd3da9e577689f555d3d0e6a479d41acabf4fba4743970e4136bcb80c6ce
+// no-bokemoa-svommehall 1500x998 SHA256 ef680d52293e80468dfd272faad733022d7cf64995f1e653313a5aa6762a2ab3
+// no-naerbo-symjehall 762x796 SHA256 38ad5d5871cb45f24f23a404f3931fbac3fb8fe2e14084ba5620d922b7103a06
+// no-stampen-terapibasseng 1200x800 SHA256 a72473becec0e604f2c472a0d0a3382be1e285f2077fd89e34facb35c7ecf835
+// no-lundamo-svommehall 1169x657 SHA256 798c4ace0cc5022a5453936a28f0d1d549043a1672ddcda71f70316118f0aa02
+const exactPoolPhotoDestinations = {
   "no-revetal-svommehall": [
     "Revetal svømmehall",
     "Tønsberg kommune",
@@ -106,10 +115,90 @@ const municipalPoolPhotoDestinations = {
     "indoor",
     false,
     "https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/"
+  ],
+  "no-nordby-svommehall": [
+    "Nordby svømmehall",
+    "Ås kommune",
+    "3218",
+    "Nordby svømmehall",
+    "Emily Kirkeruds vei 6, 1407 Vinterbro",
+    "indoor",
+    false,
+    "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall"
+  ],
+  "no-smola-svommehall": [
+    "Smøla svømmehall",
+    "Smøla kommune",
+    "1573",
+    "Smøla svømmehall",
+    "Vestsideveien 2565, 6570 Smøla",
+    "indoor",
+    false,
+    "https://www.smola.kommune.no/tjenester/kultur-natur-og-fritid/idrett/idrettsanlegg/svommehallen-informasjon-og-apningstider/"
+  ],
+  "no-borkenes-svommehall": [
+    "Borkenes svømmehall",
+    "Kvæfjord kommune",
+    "5510",
+    "Borkenes svømmehall",
+    "Husbyveien 3, 9475 Borkenes",
+    "indoor",
+    false,
+    "https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall"
+  ],
+  "no-lillesand-svommehall": [
+    "Lillesand svømmehall",
+    "Lillesand kommune",
+    "4215",
+    "Lillesand svømmehall",
+    "Prestholt 30, 4790 Lillesand",
+    "indoor",
+    false,
+    "https://www.lillesand.kommune.no/svommehall.html"
+  ],
+  "no-bokemoa-svommehall": [
+    "Bokemoa svømmehall",
+    "Stokke IL",
+    "3907",
+    "Bokemoa svømmehall",
+    "Frydenbergveien 14, 3160 Stokke",
+    "indoor",
+    false,
+    "https://stokkeil.no/bokemoa-svommehall"
+  ],
+  "no-naerbo-symjehall": [
+    "Nærbø symjehall",
+    "Hå kommune",
+    "1119",
+    "Nærbø symjehall",
+    "Torlandsvegen 2, 4365 Nærbø",
+    "indoor",
+    false,
+    "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/"
+  ],
+  "no-stampen-terapibasseng": [
+    "Stampen terapibasseng",
+    "Hå kommune",
+    "1119",
+    "Stampen terapibasseng",
+    "Lyngvegen 14, 4365 Nærbø",
+    "indoor",
+    true,
+    "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/"
+  ],
+  "no-lundamo-svommehall": [
+    "Lundamo svømmehall",
+    "Melhus kommune",
+    "5028",
+    "Lundamo svømmehall",
+    "Horghallvegen 10, 7232 Lundamo",
+    "indoor",
+    false,
+    "https://www.melhus.kommune.no/tjenester/kultur-og-fritidsaktiviteter/haller-og-samfunnshus/svommehaller/lundamo-svommehall"
   ]
 };
-function matchesMunicipalPoolPhoto(facility,section){
-  const destination=municipalPoolPhotoDestinations[section.id];
+function matchesExactPoolPhoto(facility,section){
+  const destination=exactPoolPhotoDestinations[section.id];
   if(!destination)return true;
   return facility.id===section.id&&facility.sections.length===1&&JSON.stringify([
     facility.name,facility.operator,facility.municipalityCode,section.name,section.address,
@@ -132,7 +221,7 @@ export function applyReviewedPhotos(facilities, sources = reviewedPhotos, destin
     const additions = sources[section.id];
     if (!Array.isArray(additions) || !additions.length ||
         (section.id==="dk-bramming-svoemmehal"&&!matchesBrammingPhoto(facility,section))||
-        !matchesMunicipalPoolPhoto(facility,section)) continue;
+        !matchesExactPoolPhoto(facility,section)) continue;
 
     const policy = destinationPolicy(facility,section);
     if (policy === "skip") continue;
