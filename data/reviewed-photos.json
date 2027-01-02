@@ -17322,6 +17322,26 @@
       "cover": true
     }
   ],
+  "no-elvetun-svommebasseng": [
+    {
+      "url": "https://swim.voltura.se/photos/no-elvetun-svommebasseng-school.jpg",
+      "preview": "https://swim.voltura.se/photos/no-elvetun-svommebasseng-school-thumb.jpg",
+      "source": "https://www.dyroy.kommune.no/selvbetjening/tjenester/barn-familie-og-skole/skole",
+      "publisher": "Dyrøy kommune",
+      "caption": "Elvetun skole, der svømmebassenget ligger, sett utenfra. Kommunens foto med skolens eget navneemblem; ikke basseng eller bekreftet bassenginngang.",
+      "cover": true
+    }
+  ],
+  "no-breivikbotn-folkebad": [
+    {
+      "url": "https://swim.voltura.se/photos/no-breivikbotn-folkebad-school.jpg",
+      "preview": "https://swim.voltura.se/photos/no-breivikbotn-folkebad-school-thumb.jpg",
+      "source": "https://www.sb2.no/prosjekter/hasvik-kommune",
+      "publisher": "SB2",
+      "caption": "Breivikbotn skolekompleks, der folkebadet ligger, fra entreprenørens rehabiliteringsprosjekt 2022–2023. Flyfoto fra prosjektperioden; viser ikke basseng, bekreftet inngang eller dagens tilstand.",
+      "cover": true
+    }
+  ],
   "no-odda-folkebad": [
     {
       "url": "https://swim.voltura.se/photos/no-odda-folkebad-rules.jpg",
