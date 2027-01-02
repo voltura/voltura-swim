@@ -1,3 +1,4 @@
+import {applySolroed159} from "./danish-solroed-temperature159.mjs";
 import {applySlagelse159} from "./danish-slagelse-inventory159.mjs";
 import {applyVidebaek158} from "./danish-videbaek158.mjs";
 import {applyVesterbro158} from "./danish-vesterbro158.mjs";
@@ -309,6 +310,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyHeydalur156(market,facility,section,entry,checkedAt))changed=true;
   if(applyBakkaflot156(market,facility,section,entry,checkedAt))changed=true;
   if(applyGrettislaug156(market,facility,section,entry,checkedAt))changed=true;
+  if(applySolroed159(market,facility,section,entry,checkedAt))changed=true;
   if(applySlagelse159(market,facility,section,entry,checkedAt))changed=true;
   if(applyVidebaek158(market,facility,section,entry,checkedAt))changed=true;
   if(applyVesterbro158(market,facility,section,entry,checkedAt))changed=true;
