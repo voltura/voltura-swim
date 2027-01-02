@@ -1,3 +1,4 @@
+import {recordNordnesOwnerTariff131,recordNordnesRetainedAutumn131,isNordnesTariff131Split,supersededNordnesTariff131} from "./norwegian-nordnes-owner-tariff131.mjs";
 import {recordSagenePass123} from "./norwegian-sagene-pass123.mjs";
 import {matchesHellulaugAccessSection} from "./iceland-hellulaug-access.mjs";
 import {matchesSeljavallalaugAccessSection} from "./iceland-seljavallalaug-access.mjs";
@@ -21,6 +22,7 @@ function sameOffer(active, review) {
 // A later seed merge can otherwise append the original price list again
 // if the operator changed its URL, ticket title or conditions.
 export function isSupersededNordicTicket(section, entry) {
+  if(section.id==="no-nordnes-sjobad"&&supersededNordnesTariff131(section,entry,(nordicTicketReviews.get(section.id)??[]).find(r=>r.nordnes2027Tariff===true)))return true;
   return (nordicTicketReviews.get(section.id) ?? []).some(review =>
     [review.previous, ...(review.previousAlternatives ?? [])].some(prior => prior && isDeepStrictEqual(entry, prior)) &&
     section.admission?.some(offer => sameOffer(offer, review)));
@@ -30,6 +32,8 @@ export function isSupersededNordicTicket(section, entry) {
 // ticket, or recheck a price outside the years covered by the tariff table.
 export function recordNordicTicket(section, review, source, rechecked = false) {
   if(review.sagenePass123===true)return recordSagenePass123(section,review,source,rechecked);
+  if(review.nordnesOwnerTariff131===true)return recordNordnesOwnerTariff131(section,review,source,(nordicTicketReviews.get(section.id)??[]).find(r=>r.nordnes2027Tariff===true),rechecked);
+  if(review.nordnes2027Tariff===true&&isNordnesTariff131Split(section,review))return recordNordnesRetainedAutumn131(section,review,source,rechecked);
   if (!review.proofs?.length || !review.offer.prices?.length || section.id !== review.sectionId ||
       review.seljavallalaugAccess && !matchesSeljavallalaugAccessSection(section) ||
       review.hellulaugAccess && !matchesHellulaugAccessSection(section) ||

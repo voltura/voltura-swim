@@ -1,3 +1,4 @@
+import {readNordnesOwnerTariff131,nordnesOwnerTariff131Url} from "./norwegian-nordnes-owner-tariff131.mjs";
 import {readNordnesGym131} from "./norwegian-nordnes-gym131.mjs";
 import {readNorwegianBreivikRental130} from "./norwegian-breivikbotn-rental130.mjs";
 import {norwegianNewVenue130Readers} from "./norwegian-new-venue-physical130.mjs";
@@ -154,6 +155,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.lillesandBookup===true&&rule.url===lillesandBookupUrl)page.readDocument=readLillesandBookup;
     if(rule.ado2027Tariff===true&&rule.url===ado2027TariffUrl)page.readDocument=readAdo2027Tariff;
     if(rule.nordnes2027Tariff===true&&rule.url===nordnes2027TariffUrl)page.readDocument=readNordnes2027Tariff;
+    if(rule.nordnesOwnerTariff131===true&&rule.url===nordnesOwnerTariff131Url)page.readDocument=readNordnesOwnerTariff131;
     if(rule.ostfoldbadet2027Tariff===true&&rule.url===ostfoldbadet2027TariffUrl)page.readDocument=readOstfoldbadet2027Tariff;
     if(rule.bolgenPeriodCards===true&&rule.url===bolgenPeriodCardsUrl)page.readDocument=readBolgenPeriodCards;
     if(rule.sommarland2027Cards===true&&rule.url===sommarland2027CardsUrl)page.readDocument=readSommarland2027Cards;

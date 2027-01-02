@@ -1,4 +1,5 @@
 import {registeredThermalPrior131} from "../scripts/norwegian-registered-pools.mjs";
+import {nordnesAdoptedAutumnOffer} from "../scripts/norwegian-nordnes-owner-tariff131.mjs";
 import {breivikRental130Links} from "../scripts/norwegian-breivikbotn-rental130.mjs";
 import {migrateNordicSite} from "../scripts/nordic-site-moves.mjs";
 import { isDeepStrictEqual } from "node:util";
@@ -1558,6 +1559,7 @@ for (const seed of [denmark, norway, iceland]) {
       // the same tariff. Check every edition independently.
       const ordered = [...rules].sort((a,b)=>Date.parse(a.from ?? a.checkedAt)-Date.parse(b.from ?? b.checkedAt));
       for (let i=1;i<ordered.length;i++) {
+        if(id==="no-nordnes-sjobad"&&ordered[i-1].nordnes2027Tariff===true&&ordered[i].nordnesOwnerTariff131===true)continue;
         assert.ok(ordered[i-1].until && Date.parse(ordered[i-1].until) <= Date.parse(ordered[i].from ?? ordered[i].checkedAt),id);
       }
       for (const rule of ordered) {
@@ -1570,6 +1572,19 @@ for (const seed of [denmark, norway, iceland]) {
         const draft = structuredClone(owner);
         const section = draft.sections.find(s => s.id === id);
         publicDaySpaAccess(section);
+        if(rule.nordnesOwnerTariff131===true){
+          assert.equal(id,"no-nordnes-sjobad");
+          const adopted=ordered.find(x=>x.nordnes2027Tariff===true),prior={...adopted.offer,url:adopted.url,checkedAt:adopted.checkedAt};
+          section.admission=[structuredClone(prior)];const before=structuredClone(section),source={url:rule.url,checkedAt:rule.checkedAt};
+          assert.equal(recordNordicTicket(section,rule,source),true);
+          const autumn={...nordnesAdoptedAutumnOffer,url:adopted.url,checkedAt:prior.checkedAt};
+          before.admission=[{...source,...rule.offer},autumn];assert.deepEqual(section,before);
+          assert.equal(recordNordicTicket(section,rule,source),false);
+          assert.equal(recordNordicTicket(section,adopted,{url:adopted.url,checkedAt:rule.checkedAt},false),false);
+          assert.equal(recordNordicTicket(section,adopted,{url:adopted.url,checkedAt:rule.checkedAt},true),true);
+          before.admission[1].checkedAt=rule.checkedAt;assert.deepEqual(section,before);
+          continue;
+        }
         if(rule.sagenePass123===true){
           assert.equal(seed.market,"no");assert.equal(id,"no-sagene-folkebad");
           const historical=ordered.find(candidate=>candidate!==rule);

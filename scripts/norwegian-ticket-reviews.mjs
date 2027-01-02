@@ -1,3 +1,4 @@
+import {nordnesOwnerTariff131Review} from "./norwegian-nordnes-owner-tariff131.mjs";
 import {solabadetTicket129} from "./norwegian-solabadet-panels129.mjs";
 import {sagenePass123} from "./norwegian-sagene-pass123.mjs";
 import {eknesTariff123} from "./norwegian-eknes-tariff123.mjs";
@@ -205,6 +206,8 @@ export const norwegianTicketReviews = [
         "Sommer – sesongkort: voksen 1 750 kr, ungdom/honnør 880 kr, barn 600 kr"],
       terms:["Bergen bystyre vedtok satsene 16. desember 2026, oppdatert vedtatt plan. Badets egen prisside er fortsatt merket 2026; avklar gjeldende billettvilkår og eventuelle særpriser med badet.",
         "Vinter- og sommersatsene gjelder forskjellige sesonger. Eksakte sesongdatoer og eventuell sommerpris for småbarn eller andre tjenester er ikke bekreftet. Ingen garanti for åpent eller ledig plass i dag."]}},
+
+  nordnesOwnerTariff131Review,
 
   // Current published period-pass table only. Ordinary single admission
   // requires choosing a specific booking time and is not published here.
