@@ -6,6 +6,41 @@ import {fetchSourceResponse,readSourceResponse} from "./source-response.mjs";
 // Current venue-bound source images visually inspected in memory; only immutable source
 // digests are retained. The photographs establish ordinary seating, not separate spa lounges.
 export const currentPhotoSeatingDossiers160=[
+  {
+    "facilityId": "sparbanken-nord-sport-och-simhall",
+    "sectionId": "sparbanken-nord-sport-och-simhall",
+    "destination": [
+      "Sparbanken Nord sport- och simhall",
+      "Arvidsjaurs kommun",
+      "2505",
+      "Sparbanken Nord sport- och simhall",
+      "Stationsgatan 42",
+      "indoor",
+      false
+    ],
+    "website": "https://arvidsjaur.se/kulturfritid/anlaggningarochsporthallar/sparbankennordsportochsimhall.916.html",
+    "url": "https://www.ncc.se/vara-projekt/ncc-bygger-arvidsjaur-nya-sport--och-simhall/",
+    "title": "Nytt landmärke med ny sport- och simhall i Arvidsjaur | NCC",
+    "canonical": "https://www.ncc.se/vara-projekt/ncc-bygger-arvidsjaur-nya-sport--och-simhall/",
+    "proof": "bygget av den nya sport- och simhallen som invigdes lördag 6 december 2025",
+    "photo": "https://res.cloudinary.com/adaptiveimages-ncc/image/upload/f_auto,dpr_auto,q_auto,fl_progressive/w_384,h_512,c_auto/optimizely/000160db-b892-431a-bedf-7226e2ceddcb/90331-en-arvidsjaurs-badhus-2-december-2025-37-90314.jpg",
+    "alt": "En ny gemensam entré ramar in sport- och simhallen i Arvidsjaur.",
+    "bytes": 32779,
+    "digest": "5d76fec6e65a751bdfd732e6b60836d0b044216a22d85f64d45162c2a7d31d90",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://arvidsjaur.se/kulturfritid/anlaggningarochsporthallar/sparbankennordsportochsimhall.916.html",
+        "Sparbanken Nord sport- och simhall - Arvidsjaurs Kommun",
+        "https://arvidsjaur.se/kulturfritid/anlaggningarochsporthallar/sparbankennordsportochsimhall.916.html",
+        "Arvidsjaurs mötesplats för bad, träning och avkoppling!"
+      ]
+    ],
+    "guidance": "Entreprenörens färdigställda entrébild från december 2025 visar sittbänkar intill kassa och kafé med utsikt mot bassängen. Kommunen bekräftar aktuell verksamhet i samma anläggning. Uppgiften avser vanliga sittytor i gemensamma entrén, inte bassängkanten eller separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:53:00Z",
+    "validTo": "2027-06-30"
+  },
   // Hertsö completed seating independently specified in Boverket 2026 case-study PDF
   // https://www.boverket.se/globalassets/publikationer/dokument/2026/att-planera-och-gestalta-lokaler-och-anlaggningar-for-idrott---exempelsamling#page=124
   // Native bytes SHA dcf10a2fdf49143d0f18dc2fb2e561a25ca148022298677cd58520de7f20ab56, extracted p124 explicitly identifies Hertsö and approx. 25 cafe seats.
