@@ -627,6 +627,18 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.deepEqual(current.entries.find(e=>e.scoped158Source).amenities,{divingTower:false});
       reviewId += review.address===old.address?":historical-address":":current-address";
     }
+    if(section.id==="fi-mustasaaren-uimahalli"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(new Set(modes.map(r=>r.website)),new Set(["https://korsholm.fi/valfard/simhall","https://mustasaari.fi/hyvinvointi/uimahalli"]));
+      assert.equal(modes[0].address,modes[1].address);
+      const receipts=modes.map(r=>r.entries.find(e=>e.scoped158Source));
+      assert.ok(receipts.every(e=>e.checkedAt==="2027-01-02T13:12:20.743Z"));
+      assert.deepEqual(receipts.map(e=>e.amenities),[{divingTower:false},{divingTower:false}]);
+      assert.deepEqual(modes[0].entries[1].amenities,{classes:true});
+      assert.deepEqual(modes[0].entries[2].amenities,{gym:false});
+      reviewId += review.website===modes[0].website?":swedish-owner":":finnish-owner";
+    }
     assert.ok(!ids.has(reviewId), reviewId);
     ids.add(reviewId);
     const pierBefore = section.id === "fi-muukonsaaren-sauna-lappeenranta" && review.entries.some(e => e.correctMuukonsaariPierVisit) ? structuredClone(section) : null;
