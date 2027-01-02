@@ -697,7 +697,7 @@ const eura = programme("fi-euran-uimahalli",
 // verified 2026-12-12); Mon/Wed evenings org shifts, Fri/Sat rental.
 const paimioSauna = programme("fi-maauimalan-sauna-paimio",
   "https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/ulkoliikunta/uimarannat/maauimalan-sauna/",
-  "Maauimalan sauna - Paimio", "2027-01-06", ({text, verify, group}) => {
+  "Maauimalan sauna - Paimio", "2027-01-06", ({text, verify, group, source}) => {
     verify(text.includes("Kaupungin avoimet saunavuorot Maanantai klo 14.00-16.00 Tiistai klo 16.00-21.30 Keskiviikko klo 9.00-13.00 Torstai klo 16.00-21.30 Sunnuntai klo 9.00-13.00 ja klo 16.00-21.30") &&
       text.includes("ke 23. 12. kaupungin avoin saunavuoro klo 9.00-13.00, ei järjestöjen vuoroja") &&
       text.includes("to 24.- la 26.12. sauna suljettu jouluna") &&
@@ -708,7 +708,7 @@ const paimioSauna = programme("fi-maauimalan-sauna-paimio",
       text.includes("Perjantaisin ja lauantaisin sauna-, pukuhuone- ja takkahuonetiloja voi varata"));
     return {hours:[{...group(["14-16","16-21.30","9-13","16-21.30","","","9-13,16-21.30"],
         "Kaupungin avoin saunavuoro","entry"),
-        notes:["Kertamaksu aikuinen 3 €, eläkeläiset/opiskelijat/työttömät 1,50 €, alle 15-vuotiaat 0 €. Pe–la vain vuokraus."]}],
+        notes:[dateIn(source)>="2027-01-01" ? "Pe–la vain vuokraus." : "Kertamaksu aikuinen 3 €, eläkeläiset/opiskelijat/työttömät 1,50 €, alle 15-vuotiaat 0 €. Pe–la vain vuokraus."]}],
       exceptions:exceptionListForKind(new Map([
         ["2026-12-23",day("9-13")],["2026-12-24",[]],["2026-12-25",[]],
         ["2026-12-26",[]],["2026-12-31",[]],["2027-01-01",[]],["2027-01-02",[]],
@@ -718,7 +718,7 @@ const paimioSauna = programme("fi-maauimalan-sauna-paimio",
         // the 2026 week; 6.1. confirmed normal Wednesday 9-13.
         .concat(["2027-01-04","2027-01-05"].map(from=>({from,to:from,kind:"entry",unconfirmed:true})))
         .sort((a,b)=>a.from.localeCompare(b.from))};
-  });
+  }, {previousNotes:[["Kertamaksu aikuinen 3 €, eläkeläiset/opiskelijat/työttömät 1,50 €, alle 15-vuotiaat 0 €. Pe–la vain vuokraus."]]});
 
 // Pappilanniemi (Hattula) Wed/Sun sauna, raw-verified 2026-12-12; no
 // season dates or holiday programme, edition caps 2027-02-28.

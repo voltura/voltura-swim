@@ -1,3 +1,4 @@
+import {isDeepStrictEqual} from "node:util";
 import {isAmetistiRegionalProgramme} from "./fi-ametisti-regional-hours132.mjs";
 import { finnishPreviousProgramme } from "./finnish-year-end-hours.mjs";
 import { saunaReviews } from "./fi-reviewed-sauna-hours.mjs";
@@ -146,6 +147,27 @@ export function applyDecemberReview(candidate, seed, checkedAt) {
           s.visit.notes=s.visit.notes.map(n=>n===oldVisit?caution+" Esteettömyys vaihtelee: avustaja maksutta; porealtaat ja saunamaailman kylmäallas eivät ole esteettömiä, tiloissa on tasoja ja portaita.":n);
           changed=true;
         }
+      }
+      // Paimio's exact historical timetable note duplicated prices that
+      // changed on 1 January. Verify the separately owned actual §79 price
+      // proof, exact schedule identity and original note; remove only the
+      // stale duplicate, retain rental days, date gates and all proof dates.
+      const paimioUrl="https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/ulkoliikunta/uimarannat/maauimalan-sauna/";
+      const paimioTariffUrl="https://julkaisu.paimio.fi/dynasty10/cgi/DREQUEST.PHP?id=87243A7BX653CX44EBX9D1BX49BB976949E1-8&page=meetingitem";
+      const oldPaimioNote="Kertamaksu aikuinen 3 €, eläkeläiset/opiskelijat/työttömät 1,50 €, alle 15-vuotiaat 0 €. Pe–la vain vuokraus.";
+      const tariff=s.admission?.[0];
+      if(today>="2027-01-01"&&today<="2027-01-31"&&f.id==="fi-maauimalan-sauna-paimio"&&f.name==="Maauimalan sauna"&&f.municipalityCode==="577"&&f.operator===""&&
+          s.id===f.id&&s.name===f.name&&s.website===paimioUrl&&(s.address??null)===null&&s.environment==="indoor"&&!s.reservationOnly&&s.pools?.length===0&&
+          s.admission?.length===1&&tariff?.url===paimioTariffUrl&&Date.parse(tariff.checkedAt)>=Date.parse("2026-12-31T10:50:28.596Z")&&Date.parse(tariff.checkedAt)<=Date.parse(checkedAt)&&
+          tariff.title==="Ankkalammen saunan käyttövuorohinnat 1.1.2027 alkaen"&&
+          isDeepStrictEqual(tariff.prices,["Kertamaksu aikuinen 5 €","Kertamaksu eläkeläiset, opiskelijat ja työttömät 2,50 €","Kertamaksu alle 15-vuotiaat 0 €","Kausikortti (6 kk) 40 €","Vuosikortti (kalenterivuosi) 80 €"])&&
+          isDeepStrictEqual(tariff.terms,["Hyvinvointilautakunnan hyväksymä hinnasto 3.12.2026 § 79. Tarkista kausi- ja maksuehdot Paimion kaupungilta."])&&
+          s.sources.hours?.url===paimioUrl&&Date.parse(s.sources.hours.checkedAt)<=Date.parse(checkedAt)&&s.hours?.length===1){
+        const h=s.hours[0];
+        if(h.kind==="entry"&&h.label==="Kaupungin avoin saunavuoro"&&h.validFrom==="2026-12-11"&&h.validTo==="2027-01-06"&&
+            h.source?.url===paimioUrl&&h.source.checkedAt===s.sources.hours.checkedAt&&
+            isDeepStrictEqual(h.week,[[{start:840,end:960}],[{start:960,end:1290}],[{start:540,end:780}],[{start:960,end:1290}],[],[],[{start:540,end:780},{start:960,end:1290}]])&&
+            isDeepStrictEqual(h.notes,[oldPaimioNote])){h.notes=["Pe–la vain vuokraus."];changed=true;}
       }
       if (!holidays.has(s.id) || today > "2027-01-06") continue;
       if(isAmetistiRegionalProgramme(s)&&Date.parse(s.sources.hours.checkedAt)<=Date.parse(checkedAt))continue;
