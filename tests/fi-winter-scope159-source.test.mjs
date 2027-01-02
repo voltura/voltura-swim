@@ -28,6 +28,10 @@ for(const id of ids){
  test("159 preserves current and historical venue identities without repeating an exact destination",()=>{
  const exact=[["fi-savitaipaleen-uimahalli",2],["fi-virkistyskylpyla-kiannon-kuohut",2],["fi-saaristokylpyla-kasnas",1],["fi-kunnonlahde-uimahalli",1],["fi-kyron-maauimala",1],["fi-viihdeuimala-rantakeidas",2],["fi-lohja-spa",2],["fi-kruunupuiston-kylpyla",1]];
  for(const [id,count] of exact){const records=finnishVisitorReviews.filter(r=>r.section===id);assert.equal(records.length,count,id);assert.equal(new Set(records.map(r=>JSON.stringify([r.name,r.website]))).size,count,id);for(const r of records){const own=r.entries.filter(e=>e.scoped159Source);assert.equal(own.length,1,id);assert.deepEqual(own[0].amenities,{divingTower:false});}}
+ const nivala=finnishVisitorReviews.filter(r=>r.section==="fi-nivalan-uimahalli-uikko");assert.equal(nivala.length,2);
+ const oldNivala=nivala.find(r=>r.address==="Kalliotie 59, 85500 Nivala"),newNivala=nivala.find(r=>r.address==="Kalliontie 59, 85500 Nivala");
+ assert.ok(oldNivala.entries.some(e=>e.correctedAddress===newNivala.address));assert.ok(!oldNivala.entries.some(e=>e.scoped159Source));assert.equal(newNivala.entries.find(e=>e.scoped159Source).amenities.divingTower,false);
+ for(const row of nivala)assert.ok(row.entries.some(e=>e.amenities?.hotTub===false));
  const savitaipale=finnishVisitorReviews.filter(r=>r.section==="fi-savitaipaleen-uimahalli");for(const r of savitaipale)assert.ok(r.entries.some(e=>e.amenities?.hotTub===false));
  const kasnas=finnishVisitorReviews.find(r=>r.section==="fi-saaristokylpyla-kasnas");assert.ok(kasnas.entries.some(e=>e.amenities?.accessible===true));
  });
