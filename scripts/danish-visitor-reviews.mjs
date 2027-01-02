@@ -3639,6 +3639,18 @@ export const danishVisitorReviews = [
     amenityGuidance:{classes:"Fjordgaardens næste SøndagsRO-arrangement annonceres til søndag 17. januar 2027: to timers yoga fra kl. 10, frokost, saunagus og kurbad indtil kl. 17. Særskilt booking; yoga på land, ikke almindelig vandgymnastik eller en daglig klasse."},
     visitProof:"NÆSTE SØNDAGSRO: Søndag d. 17. januar 2027",visitLinkTitle:"Fjordgaarden – SøndagsRO 17. januar med yoga og kurbad",
   },
+  // Current separately purchasable 50+ programme in the same Arndal
+  // fitness facility, not the membership-only classes already documented.
+  // Active operator catalogue: https://arndalspa.dk/fitness/kategori/body-boot-camp/
+  {
+    sectionId:"dk-arndal-spa",website:"https://arndalspa.dk/",
+    destination:["Arndal Spa","Arndal","101","Arndal Spa","Store Kongensgade 21, 1264 København K","indoor",true],
+    url:"https://arndalspa.dk/fitness/body-boot-camp-50/",checkedAt:"2027-01-02T01:15:00Z",
+    digest:"cccdadb9c55de7762af51db23ea2fc5e9eaba31b63db5d2622763e2ba47a2403",
+    courseValidTo:"2027-01-31",until:"2027-01-31T23:00:00Z",arndalBookedGroup131:true,
+    amenities:{classes:"8 timers fællestræning med Lotte Arndal, hvor du sammen med de andre på holdet får trænet kroppen igennem."},
+    amenityGuidance:{classes:"Arndal annoncerer et særskilt 12-ugers Body Boot Camp 50+ forløb med trænerledet fællestræning på land og individuel træning. Forespørg om tilmelding, aktuelle holdtider, vilkår og eventuelt medlemskab. Det er ikke vandgymnastik eller inkluderet i almindelig spaentré. Ny kontrol senest 31. januar 2027."},
+  },
   // End Denmark Jan 1 twelfth cohort.
   // Denmark Jan 1 fourteenth cohort: named currently offered group sessions.
   {

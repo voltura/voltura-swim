@@ -156,6 +156,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.danishScopedPhysical129ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.norwegianNewVenue129ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.nordnesGym131===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
+    if(review.arndalBookedGroup131===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.norwegianBreivikRental130===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.norwegianNewVenue130ValidTo!==undefined&&(!(Date.parse(checkedAt)<Date.parse(review.until))||review.from&&!(Date.parse(checkedAt)>=Date.parse(review.from))))continue;
     if(review.danishScopedPhysical110ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
@@ -341,12 +342,20 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         review.url==="https://www.comwell.com/hoteller/comwell-hotel-borupgaard/spa"&&
         review.digest==="554224512d87733ce6f526773586aa5fe69eb4ad21895170f5286f8f2ad9d81b"&&
         courseEnd==="2027-01-24"&&review.until==="2027-01-24T23:00:00Z"&&key==="classes";
+      const arndalGroupWitness=review.arndalBookedGroup131===true&&review.sectionId==="dk-arndal-spa"&&
+        section.name==="Arndal Spa"&&section.address==="Store Kongensgade 21, 1264 København K"&&
+        section.website==="https://arndalspa.dk/"&&section.environment==="indoor"&&section.reservationOnly===true&&
+        review.url==="https://arndalspa.dk/fitness/body-boot-camp-50/"&&
+        review.digest==="cccdadb9c55de7762af51db23ea2fc5e9eaba31b63db5d2622763e2ba47a2403"&&
+        proof==="8 timers fællestræning med Lotte Arndal, hvor du sammen med de andre på holdet får trænet kroppen igennem."&&
+        courseEnd==="2027-01-31"&&review.until==="2027-01-31T23:00:00Z"&&key==="classes"&&
+        Date.parse(evaluatedAt)<Date.parse(review.until);
       const oebroFofWitness=review.sectionId==="dk-oebro-hallen-kurbad"&&
         review.url==="https://aftenskole.nu/Koebenhavn/Hold/Varmtvandstraening"&&review.fofRelaxCourse===true&&
         review.digest==="3ffa984a14370a94e2a8d8d1fc041e9fed5d382b0d0a4668733e0f9efe08dac2"&&
         courseEnd==="2027-02-01"&&review.until==="2027-02-01T23:00:00Z"&&key==="classes";
       if(!available||!proof||!["classes","babysim"].includes(key)||review.sectionId!==section.id||
-          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness&&!frisinnWitness&&!rorvikWitness&&!haraldshallenWitness&&!hitraFroyaWitness&&!vossBabyWitness&&!borupgaardWitness&&!oebroFofWitness)||
+          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness&&!frisinnWitness&&!rorvikWitness&&!haraldshallenWitness&&!hitraFroyaWitness&&!vossBabyWitness&&!borupgaardWitness&&!oebroFofWitness&&!arndalGroupWitness)||
           !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd)||!Number.isFinite(Date.parse(courseEnd))||
           !Number.isFinite(timestamp)||timestamp<Date.parse(review.checkedAt)||
           new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(timestamp))>courseEnd||
