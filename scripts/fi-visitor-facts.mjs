@@ -1193,6 +1193,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-satamosaaren-laiturin-sauna-lappeenranta","Satamosaaren Laiturin sauna","https://ekvas.fi/saunat/","Satamosaari, Lappeenranta","indoor",false,"https://saimaageopark.fi/satamosaari-jaatikkojokikerrostuma/","c4892b1250ec919dcb993c0b11b51b3291eb6f0ddd0314aa655d142fa79a8a32","2027-03-31",["gym","hotTub","cafe"],[]],
       ...[null,"Palojärven ranta, Vihti"].map(address=>["fi-palojarven-sauna-vihti","Palojärven sauna","https://www.vihti.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilatjapaikat/talviliikunta-alueet/talviuinti/",address,"indoor",false,"https://maaseutuverkosto.fi/projects/palojarven-talviuintipaikan-turvallisuuden-parantaminen/","81f7516e075ca8d9e9d4e777612b68581a18b9d97fba912c995c49104a09cff2","2027-04-30",["gym","hotTub"],[]]),
       ["fi-savusauna-alavieska","Savusauna","https://linnakallio.fi/saunat/","Taluskyläntie 660, 85230 Talus","indoor",false,"https://linnakallio.fi/matkaparkkitoiminta-loppuu/","69cd77b4e344cbeff414ce0b125ff19db129ab4125693921eb0b00557f7cfb96","2027-06-30",["cafe"],[]],
       ["fi-savusauna-alavieska","Savusauna","https://linnakallio.fi/saunat/","Taluskyläntie 660, 85230 Talus","indoor",false,"https://linnakallio.fi/savusaunan-yleisovuorot/","bc615d55c3033d7f3f8e0e9ae2a566232d72b9d69bd2ba0ad97178097b63005e","2027-06-30",["gym"],[]],
@@ -1384,6 +1385,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped123Amenity&&(!scoped123Amenity||
+        section.id==="fi-satamosaaren-laiturin-sauna-lappeenranta"&&(!isDeepStrictEqual(section.location,[61.19469,28.55672])||section.sources?.facts?.url!=="https://ekvas.fi/saunat/")||
         section.id==="fi-palojarven-sauna-vihti"&&(!isDeepStrictEqual(section.location,[60.29109,24.39287])||section.sources?.facts?.url!=="https://www.vihti.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilatjapaikat/talviliikunta-alueet/talviuinti/")||
         section.id==="fi-savusauna-alavieska"&&(!isDeepStrictEqual(section.location,[64.22552,24.27514])||section.sources?.facts?.url!=="https://linnakallio.fi/saunat/")||
         section.id==="fi-lamminjarven-talviuintipaikka-kirkkonummi"&&key==="hotTub"&&(!isDeepStrictEqual(section.location,[60.2751528,24.4271674])||section.sources?.facts?.url!=="https://www.suomi.fi/palvelut/avantouintipaikat-kirkkonummen-kunta/98bf6bd8-3ef4-4334-9789-4e35d36ca1c7")||
