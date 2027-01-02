@@ -8,6 +8,7 @@ const specs=[
   {id:"31a846894d6195e4408094366e6e3158bf55b116",headline:"Bad- och idrottshallsarbetare till Heby Arena, vikariat 75%",employer:"Heby kommun",organization:"2120002049",published:"2026-09-17T11:23:27",deadline:"2026-09-25T23:59:59",proof:"vilket innefattar kassa/kiosk, gym och simhall.",required:["perioden 1 oktober 2026 till 26 februari 2027","Här finns simhall, ett välutrustat gym och sporthallar som allmänheten kan hyra."]},
   {id:"352412ba1a7cc8a63ac736447e70ef4f6e4d3a19",headline:"Badmästare till Råneå badhus",employer:"Luleå kommun",organization:"2120002742",published:"2026-11-19T10:15:24",deadline:"2026-12-06T23:59:59",proof:"Café och försäljning: I arbetet ingår även att arbeta i vår caféverksamhet",required:["Råneå badhus bemannas av en medarbetare i taget","Tjänsten är en tillsvidare anställning"]},
   {id:"dcddf7d053f154b436edf816c55c8b13f602856d",headline:"Handledare/servicemedarbetare Kågebadet",employer:"Kågebadets Vänner",organization:"8024533369",published:"2026-02-21T08:51:50",deadline:"2026-05-24T23:59:59",proof:"försäljning av glass, dryck, godis och enklare mat såsom korv och Panpizza.",required:["Kågebadets vänner kommer att driva badet även under 2026.","I kiosken jobbar vi med Paypal till försäljning"]},
+  {id:"6f1d22c983b900e09a1d70188fb93ec8075855db",headline:"Trivselvärdar utomhusbad",employer:"ÖSTRA GÖINGE KOMMUN",organization:"2120000860",published:"2026-01-14T16:15:34",deadline:"2026-02-15T23:59:59",proof:"ansvara för entré, kiosk och kassatjänst.",required:["Utomhusbaden ligger i orterna Glimåkra (Trollabadet) samt Hanaskog (Hanskogsbadet).","Du kommer att arbeta med många förekommande arbetsuppgifter i kommunens utomhusbad"]},
 ];
 const byUrl=new Map(specs.map(s=>[origin+s.id,s]));
 export function jobtechCafeArticle(payload,url){
@@ -73,6 +74,16 @@ export const swedishJobtechCafeReviews=[
     url:origin+specs[2].id,checkedAt:"2027-01-02T00:45:42.759Z",validTo:"2027-05-31",
     digest:"ba4ffa496eff3745bf3d85222793d60188033c7bf6ebadb098fa81d5ca1cdffa",proof:specs[2].proof,
     guidance:"Kågebadets vänner beskrev badets kiosk för glass, dryck, godis och enklare mat i sina bemanningsannonser för 2025 och 2026. Skellefteå kommun anger föreningen som operatör för det separata utomhusbadet i Kåge. Kontrollera säsong, bemanning och aktuellt sortiment; kioskens öppning sommaren 2027 är inte bekräftad."},
+  // The same two outdoor sites and kiosk role appear in the 2025
+  // official archive (459e463c592d305ee7460a02df08d20c8d9153ac).
+  // Municipal summer 2026 news names actual Hanaskogsbadet staff, and
+  // the current youth recreation page names the same seasonal site.
+  {market:"se",sectionId:"hanaskogsbadet",facilityId:"hanaskogsbadet",key:"cafe",available:true,
+    destination:["Hanaskogsbadet","Östra Göinge kommun","1256","Hanaskogsbadet","Cederborgs väg 12","outdoor",false],
+    website:"https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad",
+    url:origin+specs[3].id,checkedAt:"2027-01-02T00:47:56.047Z",validTo:"2027-05-31",
+    digest:"42ccbfc531237acc8c7767a5d0b94b3c64dddeb1f278ff54fced090f6d46fa65",proof:specs[3].proof,
+    guidance:"Östra Göinge kommuns säsongsannonser 2025 och 2026 anger kiosk och kassatjänst i de två namngivna friluftsbaden, däribland Hanaskogsbadet. Kommunens nyhet 3 juni 2026 bekräftar faktiska trivselvärdar på Hanaskogsbadet och den aktuella besöksinformationen anger badet som ett säsongsöppet friluftsbad. Kioskens sortiment, bemanning och öppning sommaren 2027 är inte bekräftade."},
 ];
 const projected=(a,url)=>{
   if(a?.url!==url||typeof a.digest!=="string"||typeof a.text!=="string")throw Error("Missing verified job advertisement projection");
