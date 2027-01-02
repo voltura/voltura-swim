@@ -962,6 +962,29 @@ export const nordicScopedPhysical118Reviews=[
   },
 
 
+  // 133 exact original independent public photo provenance verified via
+  // ordinary rendered public https://www.sundlaugar.com/sundlaugar/sundlaug-olafsfjardar
+  // exact H1 and img alt, loaded 1080×721 and currentSrc maps to its
+  // published original: https://rmokgvgqmoojxviqpoly.supabase.co/storage/v1/object/public/pool-images/sundlaug-olafsfjardar.jpeg
+  // native 4444×2967 SHA9f824445ecafacb3c0f3f83b85c3c1bda5a5debefaefa5280fc3bc62b0348e06 at 2027-01-02T01:45:46.403Z.
+  // Normal rendered exact source/image projection 01:51:24.112Z
+  // SHAde945043f306e57264f0427f85524c21319e76dfb8db4232fef399a2445623b5.
+  // Exact photographed deck and reclining chairs beside the distinctive
+  // yellow and blue slides, current municipal facility and independent
+  // current https://laug.is/laug/sundlaug-olafsfjardar native
+  // 01:45:44.568Z SHAaf1a4591f3339f90606bd2041e95ed20dc96acd995111008fd50d8d835707696.
+  {
+    sectionId:"is-sundlaug-olafsfjardar",
+    destination:["Sundlaug Ólafsfjarðar","","6250","Sundlaug Ólafsfjarðar","Tjarnarstíg 1, 625 Ólafsfirði","outdoor",false],
+    website:"https://www.fjallabyggd.is/is/thjonusta/ithrottir-og-tomstundastarf/ithrottamidstod-fjallabyggdar",
+    url:"https://www.fjallabyggd.is/is/thjonusta/ithrottir-og-tomstundastarf/ithrottamidstod-fjallabyggdar",
+    checkedAt:"2027-01-02T01:45:44.446Z",digest:"7ab645f574740c69a82a8db7e7c151b5af46efa39dec458e5d12e650bc0dc5ca",
+    poolNames:["25 m útilaug","Fosslaug","Barnalaug","Heitur pottur 38 °C","Heitur pottur 40 °C"],scopedPhysical118:true,validTo,until,
+    prior:{relaxArea:undefined},amenities:{relaxArea:"Sundlaug Ólafsfjarðar"},
+    amenityGuidance:{relaxArea:"Á birtum myndum af sundlauginni í Ólafsfirði sjást sólbekkir á palli við útisundlaugina og rennibrautirnar. Þetta er sérstök útiaðstaða til hvíldar, ekki staðfest sérstök inniseturstofa; framboð bekkja og opnun við tiltekna heimsókn eru óstaðfest."},
+  },
+
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
