@@ -24,6 +24,18 @@ function snapshot(review) {
     facility.operator="Kannonkoski";
   }
   section.website = review.website;
+  // The actual current listing is the narrow public sauna itself, not the
+  // historical Marina Cafe Laituri whole-business label.
+  if(section.id==="fi-caf-laiturin-sauna-kotka"){
+    assert.equal(section.name,"Marina Cafe Laituri");
+    assert.equal(section.address,"Meriniementie 1, 48100 Kotka");
+    assert.equal(review.name,"Café Laiturin sauna");
+    assert.equal(review.address,null);
+    assert.deepEqual(section.location,[60.45859,26.95117]);
+    section.name=review.name;
+    delete section.address;
+  }
+
   if (section.id === "fi-lohja-spa") section.name = "Lohja Spa";
   if (section.id === "fi-oulun-saunalautta-hehku") section.name = "Oulun Saunalautta Hehku";
   if (section.id === "fi-satamosaaren-sauna-lappeenranta") section.name = "Satamosaaren sauna";
