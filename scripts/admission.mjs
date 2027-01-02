@@ -1,3 +1,4 @@
+import {isTorebodaAnnualRule,parseTorebodaAnnual} from "./swedish-toreboda-admission-138.mjs";
 import {isSiljansnasCombinedRule,parseSiljansnasCombined} from "./swedish-siljansnas-admission-137.mjs";
 import {collectSonjasCamping2027,isSonjasCampingRule,isSonjasPreviousRule} from "./swedish-sonjas-admission-135.mjs";
 import {isVocoPartialRule,parseVocoPartialSpa} from "./swedish-voco-partial-admission-131.mjs";
@@ -390,6 +391,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if (active) values=bohusgardenAdmission(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "venjanSpring2027") {
     if(active) values=parseVenjanSpringAdmission(await fetchOfficial(rule.url),rule,today);
+  } else if (rule.format === "torebodaAnnual138") {
+    if(active) values=parseTorebodaAnnual(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "siljansnasCombined137") {
     if(active) values=parseSiljansnasCombined(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "sonjasCamping2027") {
@@ -630,6 +633,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         }
       } : fetchOfficial;
       const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => {
+        if(rule.format==="torebodaAnnual138"&&!isTorebodaAnnualRule(facility.id,section.id,rule))throw Error("Incorrect Töreboda annual tariff attachment");
         if(rule.format==="siljansnasCombined137"&&!isSiljansnasCombinedRule(facility.id,section.id,rule))throw Error("Incorrect Siljansnäs combined pool/gym attachment");
         if(rule.format==="sonjasCamping2027"&&!isSonjasCampingRule(facility.id,section.id,rule))throw Error("Incorrect Sonjas Camping pool admission attachment");
         if(rule.format==="vocoPartialSpa131"&&!isVocoPartialRule(facility.id,section.id,rule))throw Error("Incorrect Voco partial spa admission attachment");

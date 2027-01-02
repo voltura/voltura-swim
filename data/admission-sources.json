@@ -11842,13 +11842,13 @@
   "toreboda-simhall": [
     {
       "url": "https://toreboda.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-toreboda-kommun/simhallen/oppettider-och-priser-simhallen",
-      "title": "Öppettider och priser för bad",
-      "prices": true,
-      "heading": "Priser bad höstterminen 2026",
-      "validTo": "2026-12-31",
-      "rows": "li,p",
-      "priceRows": "^(?:Barn|Vuxen|Pensionär):|^Barn \\d",
-      "terms": "Betala med kort eller Swish\\. Entrébiljett gäller"
+      "title": "Senast publicerade badpriser – augustitaxan 2026",
+      "format": "torebodaAnnual138",
+      "heading": "Töreboda simhall – publicerad taxa hösten 2026, årlig uppdatering i augusti",
+      "validFrom": "2027-01-02",
+      "validTo": "2027-03-31",
+      "requiredPriceRows": 11,
+      "requiredTermRows": 3
     }
   ],
   "torsbybadet": [
