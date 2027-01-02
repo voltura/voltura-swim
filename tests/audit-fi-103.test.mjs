@@ -670,6 +670,17 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.deepEqual(receipts.map(e=>e.amenities),[{divingTower:false},{divingTower:false}]);
       reviewId += review.website.endsWith("/aukioloajat")?":hours":":municipal";
     }
+    if(section.id==="fi-viihdeuimala-rantakeidas"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(new Set(modes.map(r=>r.website)),new Set(["https://rantakeidas.fi/","https://mikkeli.fi/kulttuuri-ja-vapaa-aika/liikunta-2/sisaliikunta/viihdeuimala-rantakeidas/"]));
+      assert.equal(modes[0].address,modes[1].address);
+      const receipts=modes.map(r=>r.entries.find(e=>e.scoped159Source));
+      assert.ok(receipts.every(e=>e.checkedAt==="2027-01-02T13:29:31.658Z"));
+      assert.deepEqual(receipts.map(e=>e.amenities),[{divingTower:false},{divingTower:false}]);
+      assert.deepEqual(modes[0].entries[0].amenities,{classes:true});
+      reviewId += review.website===modes[0].website?":original-owner":":municipal-owner";
+    }
     assert.ok(!ids.has(reviewId), reviewId);
     ids.add(reviewId);
     const pierBefore = section.id === "fi-muukonsaaren-sauna-lappeenranta" && review.entries.some(e => e.correctMuukonsaariPierVisit) ? structuredClone(section) : null;
