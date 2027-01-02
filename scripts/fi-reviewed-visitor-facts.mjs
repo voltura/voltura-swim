@@ -8133,6 +8133,9 @@ const reviewedVisitorFacts = [
 // its own composite collector. The pre-existing venue/date proofs remain
 // independently owned and keep their original ordering and timestamps.
 const adaptedBySection=new Map(adaptedAccessReviews.map(r=>[r.section,r]));
+// Current municipal exact two-pool inventory and Sept2026 uploaded photo https://kurikka.fi/wp-content/uploads/2026/09/Sarvijoen-maauimala-1384x460.jpg shows both fenced low pool footprints. Independent regional association current site identity/whole large basin photo https://visitsuupohja.fi/kohteet/sarvijoen-maauimala-jurva/ reviewed2027-01-02T05:24:25.153Z SHA9bd4836c10b88ca0161f402517183d85d62d8da09cdb9a31b88b755e73f4498e profile updated June28 2024, opposite view exact photo https://visitsuupohja.fi/wp-content/uploads/IMG_20230615_172131-1200x900.jpg covers full large basin deck. Current municipal both exact geometry and Aug2026 water samples confirm same current two basins. No jump/safety inference or future operation.
+const sarvijokiTower141={"url":"https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/sarvijoen-maauimala/","sectionId":"fi-sarvijoen-maauimala","checkedAt":"2027-01-02T05:24:23.337Z","digest":"56aebed754708dfa20e9da3a2f2219943e21d1036c6252b0169adc9c6c779003","scoped123Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"divingTower":false},"amenityNotes":{"divingTower":"Sarvijoen maauimalassa on erilliset iso ja pieni ulkoallas, joita ympäröivät matalat terassit ja aidat. Tässä rajatussa kesäuintialueessa ei ole erillistä kiinteää hyppytornia. Tieto ei koske hyppäämisen sallittavuutta, turvallisuutta tai vuoden 2027 käyttöaikoja."}};
+
 export const finnishVisitorReviews=[
   ...reviewedVisitorFacts.map(r=>{
     const a=adaptedBySection.get(r.section);
@@ -8157,4 +8160,7 @@ export const finnishVisitorReviews=[
   }),
   ...adaptedBySection.values(),
   ...reviewedSeparateIndoorWhirlpoolAdditionalReviews,
-].map(withReviewedSeparateIndoorWhirlpool).map(withKatariinaPoolScope).map(withMatinkylaPoolScope139).map(withFiSpaPhysical121).concat(fiSpaPhysical121AdditionalReviews).map(withFiSpaTowers121Extra);
+].map(withReviewedSeparateIndoorWhirlpool).map(withKatariinaPoolScope).map(withMatinkylaPoolScope139).map(withFiSpaPhysical121).concat(fiSpaPhysical121AdditionalReviews).map(withFiSpaTowers121Extra).map(r=>r.section==="fi-sarvijoen-maauimala"&&r.code==="301"&&r.address==="Eemelintie 1, 66340 Sarvijoki"&&r.environment==="outdoor"&&[
+  "https://api.lipas.fi/v1/sports-places/98166",
+  "https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/sarvijoen-maauimala/"
+].includes(r.website)&&r.entries.some(e=>e.amenities?.hotTub===false&&e.checkedAt==="2027-01-01T16:39:00.946Z")?{...r,entries:[...r.entries,sarvijokiTower141]}:r);

@@ -239,7 +239,10 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       const variants=finnishVisitorReviews.filter(r=>r.section===section.id);
       assert.deepEqual(variants.map(r=>r.website),["https://api.lipas.fi/v1/sports-places/98166","https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/sarvijoen-maauimala/"]);
       assert.deepEqual(variants[0].entries,variants[1].entries);
-      assert.equal(review.entries.length,1);
+      assert.equal(review.entries.length,2);
+      assert.deepEqual(review.entries[1].amenities,{divingTower:false});
+      assert.equal(review.entries[1].negativeProofThrough,"2027-06-30");
+      assert.equal(review.entries[1].checkedAt,"2027-01-02T05:24:23.337Z");
       assert.deepEqual(review.entries[0].amenities,{hotTub:false});
       assert.equal(review.entries[0].checkedAt,"2027-01-01T16:39:00.946Z");
       assert.equal(review.entries[0].negativeProofThrough,"2027-06-30");
