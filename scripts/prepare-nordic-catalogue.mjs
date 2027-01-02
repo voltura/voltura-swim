@@ -1,3 +1,4 @@
+import {applyBookvisit158Receipt} from "./norwegian-bookvisit-slots158.mjs";
 import {applyDaySpa157Receipt} from "./norwegian-day-spa157.mjs";
 import {applyReviewedGrimseyProgramme} from "./iceland-grimsey-current-hours.mjs";
 import {applyOlosaunaJanuaryHours} from "./fi-olosauna-january-hours.mjs";
@@ -1147,7 +1148,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // per-venue isolation as any other failure.
         let hallPage;
         const parsed = await tryNordicSource(sourceName, async () => {
-          if (norwegian.collectTimetable) return norwegian.collectTimetable(source, fetchImpl);
+          if (norwegian.collectTimetable) return norwegian.collectTimetable(source, fetchImpl,{norwegianBrowser,canStartSource,sourceDeadline});
           const extraHtml = norwegian.sharedSupplement
             ? await sharedDownload(norwegian.extraUrl, address => fetchNordicSource(address, { fetchImpl }))
             : norwegian.extraUrl ? await priorPage(norwegian.extraUrl) ?? await fetchNordicSource(norwegian.extraUrl, { fetchImpl }) : undefined;
@@ -1527,6 +1528,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   })) candidate.generatedAt = checkedAt;
   if (applyDecemberReview(candidate, reviewedSeed, checkedAt)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyDaySpa157Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
+  if (reviewedSeed && applyBookvisit158Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyNorefjellBooking157Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedGrimseyProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedOrimattilaProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;

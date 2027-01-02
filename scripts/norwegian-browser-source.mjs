@@ -1,3 +1,4 @@
+import {bookvisit158Urls,readBookvisit158} from "./norwegian-bookvisit-browser158.mjs";
 // Norwegian JS-rendered pool pages — Playwright browser source.
 //
 // The original five Norwegian venues publish their hours only after JavaScript runs, so
@@ -70,6 +71,7 @@ export function isBrowserFallbackError(error, url) {
 }
 
 export function norwegianBrowserSource(url, format, method, read = readNorwegianPage) {
+  if(format==="bookvisit"&&method==="GET"&&bookvisit158Urls.includes(url))return readBookvisit158(url,read);
   if (!norwegianBrowserPages.has(url) || format !== "text" || (method && method !== "GET")) return;
   return read(url);
 }
