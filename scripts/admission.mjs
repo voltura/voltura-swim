@@ -1,3 +1,4 @@
+import {spaTransportVenue158,retainedSpaTransport158,currentSpaAuthority158} from "./swedish-spa-transport158.mjs";
 import {isClarionGrandRule158,collectClarionGrand158} from "./swedish-clarion-grand-admission158.mjs";
 import {isRiksgransenRule157,collectRiksgransen157} from "./swedish-riksgransen-admission157.mjs";
 import {isNattaroRule157,collectNattaro157,cachedNattaro157} from "./swedish-nattaro-bookvisit157.mjs";
@@ -685,6 +686,8 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       if(rule.format==="outdoorStanding153"&&(today<rule.validFrom||today>rule.validTo||!isOutdoorStandingRule153(facility.id,section.id,rule)))return undefined;
       if(inactiveLegacyOutdoor153(facility.id,section.id,rule,today))return undefined;
       if(inactivePublicDayEdition(facility,section,rule,today))return undefined;
+      const scopedSpa=spaTransportVenue158(facility.id,section.id,rule);
+      let scopedSpaTransient=false,scopedSpaAmount;
       let firstReadFailed = false, reads = 0;
       const read = rule.transportLastGood ? async (...args) => {
         // Exact primary source only, before receiving any other current evidence.
@@ -694,6 +697,11 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
           if (reads === 1 && args[0] === (rule.advertisedAt ?? rule.url) && isTransientSourceError(error)) firstReadFailed = true;
           throw error;
         }
+      } : scopedSpa ? async (...args)=>{
+        const raw=await fetchOfficial(...args);
+        const amount=currentSpaAuthority158(scopedSpa,args[0],raw);
+        if(amount!==undefined)scopedSpaAmount=amount;
+        return raw;
       } : fetchOfficial;
       const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => {
         if(rule.format==="nattaroBooking157"){
@@ -803,9 +811,17 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
           const cached = matching.length === 1 ? cachedBorasApprovedAdmission(section.id, rule, matching[0], stamp, today) : undefined;
           if (cached) return cached;
         }
+        if(scopedSpa)return verifiedAdmission(rule,read,stamp,today).catch(error=>{scopedSpaTransient=isTransientSourceError(error);throw error;});
         return verifiedAdmission(rule, read, stamp, today);
       });
       if (current !== undefined) return current;
+      if(scopedSpa&&scopedSpaTransient){
+        const matching=previousSections.get(section.id)?.admission?.filter(offer=>offer.url===rule.url&&offer.title===rule.title)??[];
+        if(matching.length===1&&sources.filter(other=>other.url===rule.url&&other.title===rule.title).length===1){
+          const retained=retainedSpaTransport158(scopedSpa,rule,matching[0],stamp,today,scopedSpaAmount);
+          if(retained)return retained;
+        }
+      }
       if(rule.format==="clarionGrandGuest158")return undefined;
       if(rule.format==="riksgransenPartial157")return undefined;
       if(rule.format==="nattaroBooking157")return undefined;

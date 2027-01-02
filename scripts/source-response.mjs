@@ -81,7 +81,7 @@ export function bookVisitPacing(now = Date.now, pause = delay) {
           const current = now();
           const extra = Math.max(0, retryAt - Math.max(current, nextStart));
           if (extra > extraPauseBudget || extra && retryAt > cutoff) {
-            throw Error("BookVisit requested a later retry for " + url);
+            throw sourceDownloadError({status:429},"BookVisit requested a later retry for " + url);
           }
           extraPauseBudget -= extra;
           await pause(Math.max(nextStart, retryAt) - current);

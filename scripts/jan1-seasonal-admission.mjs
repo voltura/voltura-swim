@@ -79,14 +79,14 @@ export async function collectSkepparholmenBreakfastOffer(rule, read, today) {
       !/^\d{4}-\d{2}-\d{2}$/.test(today) || today<rule.validFrom || today>rule.validTo) throw Error("Unexpected Skepparholmen public package");
   const listing=load(await read(skepparholmenOffers));
   const links=listing("a[href]").filter((_,node)=>{
-    try {return new URL(listing(node).attr("href"),skepparholmenOffers).href===rule.url && normal(listing(node).find("h2").text())===rule.heading;}
+    try {return new URL(listing(node).attr("href"),skepparholmenOffers).href===rule.url && normal(listing(node).find("h2").text())===rule.heading && !listing(node).closest("[hidden],[inert],[aria-hidden=true i]").length;}
     catch{return false;}
   });
+  if(normal(listing("title").text())!=="Dag- & Kvällsspa – Skepparholmen Nacka"||links.length!==1)throw Error("Missing currently listed Skepparholmen bookable package");
   const $=load(await read(rule.url));
   $("script,style,noscript").remove();
   const heading=$("h1").filter((_,node)=>normal($(node).text())===rule.heading);
-  if (normal(listing("title").text())!=="Dag- & Kvällsspa – Skepparholmen Nacka" || links.length!==1 ||
-      normal($("title").text())!=="Breakfast & spa – Skepparholmen Nacka" ||
+  if (normal($("title").text())!=="Breakfast & spa – Skepparholmen Nacka" ||
       $('link[rel="canonical"]').attr("href")!==rule.url || heading.length!==1 ||
       !$("p").toArray().some(node=>/^(?:januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december) 2027$/i.test(normal($(node).text()))) ||
       !normal($("body").text()).includes("Välj datum")) throw Error("Missing currently listed Skepparholmen bookable package");
