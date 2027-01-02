@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { load } from "cheerio";
 import { rudersdalPools } from "../scripts/rudersdal-pool-hours.mjs";
 import { danishPools } from "../scripts/danish-pool-hours-registry.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
@@ -59,6 +60,21 @@ test("Rudersdal Christmas only confirms the published ticket windows and explici
   assert.deepEqual(hoursFor(b, b.hours[0], "2026-12-29"), []);
   assert.equal(hoursFor(r, r.hours[0], "2026-12-29"), null);
   assert.deepEqual(hoursFor(r, r.hours[1], "2026-12-29"), range(480, 900));
+});
+
+test("Rudersdal Jan 2 ordinary edition removes only the elapsed holiday's unconfirmed weekend rows", () => {
+  for (const pool of rudersdalPools) {
+    const $ = load(fixture(pool));
+    $("h2").filter((_,h) => $(h).text().trim()==="Åbningstider i julen 2026").closest("article").remove();
+    const html=$.html(), source={url:pool.url,checkedAt:"2027-01-02T04:14:00Z"};
+    const before=parse(pool), after={...pool.parse(html,source,pool.id),holidays:[]};
+    assert.deepEqual(after.hours.map(h=>h.week),before.hours.map(h=>h.week));
+    assert.deepEqual(after.exceptions,before.exceptions.filter(e=>e.from<"2027-01-02"));
+    assert.deepEqual(hoursFor(after,after.hours[0],"2027-01-02"),pool===birk?[]:range(480,945));
+    assert.deepEqual(hoursFor(after,after.hours[0],"2027-01-03"),pool===birk?[{start:420,end:630},{start:900,end:1050}]:range(480,945));
+    assert.throws(()=>pool.parse(html,{...source,checkedAt:"2027-01-01T04:14:00Z"},pool.id),/changed/u);
+    assert.throws(()=>pool.parse(html.replace("</main>","<aside><h3>Lørdag 2. januar</h3><p>Ingen offentlig svømning.</p></aside></main>"),source,pool.id),/changed/u);
+  }
 });
 
 test("Rudersdal fails closed when displayed evidence changes, duplicates, disappears or expires", () => {

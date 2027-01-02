@@ -98,19 +98,26 @@ function verifyPage(html, source, config) {
   if (canonical.length !== 1 || canonical.attr("href") !== source.url || main.length !== 1) fail("identity");
   one($, main, "h1", config.name);
   one($, main, "header p", config.address);
-  const xmas = one($, main, "h2", xmasHeading).closest("article");
+  const xmasHeadingMatches = main.find("h2").filter((_, node) => tidy($(node).text()) === xmasHeading);
+  // Both municipal sites removed the completed December holiday notice on
+  // January 2. Accept only the explicit ordinary current edition from that
+  // date, with unchanged table, identity, cutoffs and operational safeguards.
+  const ordinaryOnly = checked >= "2027-01-02" && xmasHeadingMatches.length === 0;
+  const xmas = ordinaryOnly ? xmasHeadingMatches : one($, main, "h2", xmasHeading).closest("article");
   const regular = one($, main, "h2", "Åbningstider").closest("article");
-  if (regular.length !== 1 || xmas.length !== 1 || regular.get(0) === xmas.get(0)) fail("timetable blocks");
-  const first = xmas.parent().children("article").slice(0, config.repairNotice ? 3 : 2);
-  if (first.first().get(0) !== xmas.get(0) || first.last().get(0) !== regular.get(0)) fail("adjacent timetable notice");
-  if (main.find("h2, h3").filter((_, node) => /åbningstider|juletider|juleferie/iu.test(tidy($(node).text()))).length !== 2) {
+  if (regular.length !== 1 || (!ordinaryOnly && (xmas.length !== 1 || regular.get(0) === xmas.get(0)))) fail("timetable blocks");
+  const first = (ordinaryOnly ? regular : xmas).parent().children("article").slice(0,
+    (ordinaryOnly ? 1 : 2) + (config.repairNotice ? 1 : 0));
+  if ((!ordinaryOnly && first.first().get(0) !== xmas.get(0)) || first.last().get(0) !== regular.get(0)) fail("adjacent timetable notice");
+  if (main.find("h2, h3").filter((_, node) => /åbningstider|juletider|juleferie/iu.test(tidy($(node).text()))).length !== (ordinaryOnly ? 1 : 2)) {
     fail("competing timetable heading");
   }
-
-  const expectedHoliday = [xmasHeading, config.holidayClosed, config.holidayClosedLines.join(" "),
-    "Svømmehallen har dog åbent:", config.holidayOpenLines.join(" "), config.holidayTicket].join(" ");
-  const lists = xmas.find("ul").toArray().map(node => $(node).children("li").toArray().map(li => tidy($(li).text())));
-  if (tidy(xmas.text()) !== expectedHoliday || !same(lists, [config.holidayClosedLines, config.holidayOpenLines])) fail("dated holiday notice");
+  if (!ordinaryOnly) {
+    const expectedHoliday = [xmasHeading, config.holidayClosed, config.holidayClosedLines.join(" "),
+      "Svømmehallen har dog åbent:", config.holidayOpenLines.join(" "), config.holidayTicket].join(" ");
+    const lists = xmas.find("ul").toArray().map(node => $(node).children("li").toArray().map(li => tidy($(li).text())));
+    if (tidy(xmas.text()) !== expectedHoliday || !same(lists, [config.holidayClosedLines, config.holidayOpenLines])) fail("dated holiday notice");
+  }
 
   const cols = ["Ugedag", "Svømmehal", ...config.extraHead];
   const expectedRows = [cols, ...days.map((day, i) => [day, config.rows[i], ...config.extra[i]])];
@@ -118,10 +125,12 @@ function verifyPage(html, source, config) {
   const rows = table.find("tr").toArray().map(node => $(node).children("th, td").toArray().map(cell => tidy($(cell).text())));
   if (table.length !== 1 || !same(rows, expectedRows) ||
       tidy(regular.text()) !== ["Åbningstider", policy(config.waterBefore), ...expectedRows.flat()].join(" ")) fail("ordinary timetable and cutoffs");
-  if (config.repairNotice && one($, main, "p", config.repairNotice).closest("article").get(0) !== first.eq(1).get(0)) {
+  const repair = config.repairNotice ? first.eq(ordinaryOnly ? 0 : 1).get(0) : undefined;
+  if (config.repairNotice && one($, main, "p", config.repairNotice).closest("article").get(0) !== repair) {
     fail("repair notice");
   }
-  verifyNoCompetingNotice($, main, xmas, regular, config.repairNotice ? first.eq(1).get(0) : undefined, config);
+  verifyNoCompetingNotice($, main, xmas, regular, repair, config);
+  return ordinaryOnly;
 }
 
 const minute = value => {
@@ -140,7 +149,7 @@ const override = (group, date, intervals) => ({ kind: group.kind, label: group.l
 export function parseRudersdalPool(html, source, id) {
   const config = cases[id];
   if (!Object.hasOwn(cases, id)) fail("venue");
-  verifyPage(html, source, config);
+  const ordinaryOnly = verifyPage(html, source, config);
   const group = (kind, label, before, notes) => ({
     kind, label, source, validFrom: from, validTo: until, week: week(config, before), notes,
     ...(kind === "swim" && { facilityOnly: true }),
@@ -148,7 +157,7 @@ export function parseRudersdalPool(html, source, id) {
   const swim = group("swim", "Offentlig svømning", config.waterBefore, [config.extraNote,
     "I julen viser kommunen hallens og billetsalgets tider, men ikke et særskilt sluttidspunkt i vandet. Se hallens side før besøget."]);
   const entry = group("entry", "Indgang og billetsalg", 60, []);
-  return { hours: [swim, entry], exceptions: holidayDates.flatMap(date => {
+  return { hours: [swim, entry], exceptions: holidayDates.filter(date => !ordinaryOnly || date < "2027-01-02").flatMap(date => {
     // The operator does not say the ordinary pool-evacuation rule applies in
     // the holiday edition. Do not copy regular hours, hall close or last entry
     // into the positive swim group. Jan 2–3 are not in the dated public rows.
