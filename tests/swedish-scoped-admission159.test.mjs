@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {parseActicFriskvagen159,parseSundinskaRbu159,scopedAdmissionRules159,scopedAdmissionVenue159,collectScopedAdmission159} from "../scripts/swedish-scoped-admission159.mjs";
+import {parseActicFriskvagen159,parseSundinskaRbu159,parseObbolaBuddy159,scopedAdmissionRules159,scopedAdmissionVenue159,collectScopedAdmission159} from "../scripts/swedish-scoped-admission159.mjs";
 const actic="actic-friskvagen-varberg",rbu="sundinska-vreten",city="https://www.actic.se/hitta-gym/gym-i-varberg/",local=city+"varberg-friskvagen/",bath=local+"bad/";
 const html=(title,heading,body,canonical="")=>"<html><head><title>"+title+"</title>"+(canonical?"<link rel='canonical' href='"+canonical+"'>":"")+"</head><body><main><h1>"+heading+"</h1>"+body+"</main></body></html>";
 const cityHtml=amount=>html("Gym i Varberg - Träna på Actic gym i Varberg - Actic","Träna i hela Varberg","<a href='"+local+"'>Varberg Friskvågen</a><p>Fri tillgång till simning och bad på Friskvågen</p><div class='col-md-10'><h2>Träna i hela Varberg med Plus-medlemskapet</h2><p>1 Bad &amp; simhall</p><a href='https://www.actic.se/bli-medlem/'>"+amount+" kr/mån</a></div>");
@@ -35,4 +35,20 @@ test("official fetch and active period required",async()=>{
   assert.ok((await collectScopedAdmission159(scopedAdmissionRules159[id],async u=>pages.get(u),"2027-01-02")).prices.length);
   await assert.rejects(collectScopedAdmission159(scopedAdmissionRules159[id],async u=>pages.get(u),"2027-06-01"));
  }
+});
+
+const buddyId="obbolabadet",buddy="https://www.umea.se/omsorgochstod/funktionsnedsattning/fritidsaktiviteterochmotesplatser/kompiskortet.4.1c16b00a1742340e02e2446.html";
+const faq=buddy.replace("kompiskortet.4.1c16b00a1742340e02e2446.html","kompiskortet/fragorochsvaromkompiskortet.4.4ff54ec174f999469cd2b.html");
+const obbola="https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/obbolabadet.4.27a2de8b172da059ace1c50.html";
+const buddyHtml=html("Kompiskortet - Umeå kommun","Kompiskortet","<p>två personer till priset av en. En vän kan följa med helt gratis. Du som bor i Umeå kommun och har ett LSS-beslut. Det finns ingen åldersgräns för medföljande kompis.</p><ul><li>Baden, på de kommunala baden i Umeå gäller Kompiskortet på inträde:<ul><li><a href='"+obbola+"'>Obbolabadet</a></li></ul></li></ul>",buddy);
+const faqHtml=html("Frågor och svar om Kompiskortet - Umeå kommun","Frågor och svar om Kompiskortet","<p>Innehavare kan bjuda med en kompis gratis. Inget ändrat avtal om ledsagare/assistent utan extra kostnad.</p>",faq);
+const obbolaHtml=html("Obbolabadet - Umeå kommun","Obbolabadet","<p>Obbolabadet är ett tempererat utebad. Linjevägen 96.</p>",obbola);
+test("Kompiskort benefit only applies to exact named listed Obbolabadet and paid cardholder, not a universal fee waiver",async()=>{
+ const rule=scopedAdmissionRules159[buddyId];assert.equal(scopedAdmissionVenue159(buddyId,buddyId,rule),buddyId);assert.equal(scopedAdmissionVenue159(buddyId,"wrong",rule),undefined);
+ const result=parseObbolaBuddy159(buddyHtml,faqHtml,obbolaHtml);assert.match(result.prices[0],/när kortinnehavaren betalar entrén/);
+ assert.match(result.terms[0],/inte gratis allmän badentré/);assert.match(result.terms[1],/LSS-beslut/);assert.match(result.terms[2],/ändrar inte.*avtal om ledsagare/);
+ for(const changed of [buddyHtml.replace("Obbolabadet</a>","Vallabadet</a>"),buddyHtml.replace(obbola,"https://www.umea.se/other"),buddyHtml.replace("gäller Kompiskortet på inträde","gäller inte badet"),buddyHtml.replace("<a href=","<a hidden href="),buddyHtml.replace("två personer till priset av en","alla badar gratis")])assert.throws(()=>parseObbolaBuddy159(changed,faqHtml,obbolaHtml));
+ assert.throws(()=>parseObbolaBuddy159(buddyHtml,faqHtml.replace("kompis gratis","kompis mot avgift"),obbolaHtml));
+ assert.throws(()=>parseObbolaBuddy159(buddyHtml,faqHtml,obbolaHtml.replace("Linjevägen 96","Other road")));
+ await assert.rejects(collectScopedAdmission159(rule,async()=>buddyHtml,"2027-07-01"));
 });

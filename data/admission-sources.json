@@ -9126,6 +9126,17 @@
   "obbolabadet": [
     {
       "url": "https://www.umea.se/omsorgochstod/funktionsnedsattning/fritidsaktiviteterochmotesplatser/kompiskortet.4.1c16b00a1742340e02e2446.html",
+      "title": "Kompiskortet – medföljande kompis utan extra entréavgift",
+      "format": "swedishScopedAdmission159",
+      "heading": "Giltigt Kompiskort på Obbolabadet",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-06-30"
+    },
+    {
+      "url": "https://www.umea.se/omsorgochstod/funktionsnedsattning/fritidsaktiviteterochmotesplatser/kompiskortet.4.1c16b00a1742340e02e2446.html",
       "title": "Villkor för badentré med Kompiskortet"
     }
   ],

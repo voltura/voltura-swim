@@ -1,8 +1,11 @@
 import {load} from "cheerio";
 import {nordicPageFingerprint} from "./nordic-page-fingerprint.mjs";
-const acticId="actic-friskvagen-varberg",rbuId="sundinska-vreten";
+const acticId="actic-friskvagen-varberg",rbuId="sundinska-vreten",obbolaId="obbolabadet";
 const city="https://www.actic.se/hitta-gym/gym-i-varberg/",venue=city+"varberg-friskvagen/",bath=venue+"bad/";
 const rbu="https://vastmanland.rbu.se/bad/",rbuAbout="https://vastmanland.rbu.se/om-oss/";
+const buddy="https://www.umea.se/omsorgochstod/funktionsnedsattning/fritidsaktiviteterochmotesplatser/kompiskortet.4.1c16b00a1742340e02e2446.html";
+const buddyFaq="https://www.umea.se/omsorgochstod/funktionsnedsattning/fritidsaktiviteterochmotesplatser/kompiskortet/fragorochsvaromkompiskortet.4.4ff54ec174f999469cd2b.html";
+const obbola="https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/obbolabadet.4.27a2de8b172da059ace1c50.html";
 const norm=s=>String(s??"").normalize("NFC").replace(/\s+/gu," ").trim();
 const hidden='[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike,[style*="display:none" i],[style*="display: none" i],[style*="visibility:hidden" i]';
 const visible=n=>!n.closest(hidden).length;
@@ -10,7 +13,8 @@ const shownText=n=>norm(n.clone().find(hidden).remove().end().text());
 const exact=($,sel,v)=>$(sel).filter((_,e)=>shownText($(e))===v&&visible($(e)));
 export const scopedAdmissionRules159={
  [acticId]:{url:city,title:"Plus-medlemskap – gym och bad i Varberg",format:"swedishScopedAdmission159",heading:"Actic Varberg Plus – bad på Friskvågen",prices:true,requiredPriceRows:1,requiredTermRows:2,validFrom:"2027-01-02",validTo:"2027-05-31"},
- [rbuId]:{url:rbu,title:"RBU:s familjebad – två kostnadsfria provtillfällen",format:"swedishScopedAdmission159",heading:"Föranmälda provbad med RBU Västerås",prices:true,requiredPriceRows:1,requiredTermRows:3,validFrom:"2027-01-02",validTo:"2027-05-31"}
+ [rbuId]:{url:rbu,title:"RBU:s familjebad – två kostnadsfria provtillfällen",format:"swedishScopedAdmission159",heading:"Föranmälda provbad med RBU Västerås",prices:true,requiredPriceRows:1,requiredTermRows:3,validFrom:"2027-01-02",validTo:"2027-05-31"},
+ [obbolaId]:{url:buddy,title:"Kompiskortet – medföljande kompis utan extra entréavgift",format:"swedishScopedAdmission159",heading:"Giltigt Kompiskort på Obbolabadet",prices:true,requiredPriceRows:1,requiredTermRows:3,validFrom:"2027-01-02",validTo:"2027-06-30"}
 };
 export function scopedAdmissionVenue159(f,s,r){return f===s&&Object.hasOwn(scopedAdmissionRules159,f)&&Object.entries(scopedAdmissionRules159[f]).every(([k,v])=>r?.[k]===v)?f:undefined;}
 function page(html,url,title,heading,canonical){
@@ -66,9 +70,30 @@ export function parseSundinskaRbu159(activityHtml,aboutHtml){
    "Aktuell medlemsavgift, tillgängliga tider och platser behöver kontrolleras med föreningen. Inget belopp för ett vanligt badbesök är bekräftat."
  ]};
 }
+export function parseObbolaBuddy159(cardHtml,faqHtml,venueHtml){
+ // Current municipal Kompiskortet page last updated 2026-11-11:
+ // normalized 16532347edd13972e8aaf66d0a1081ecab8f978d79b266508ec6153ca1e666a5.
+ // FAQ normalized 512e8f6fce9df3c21b01a2a3cced1a21147d930a9cce168094a4fff74cc0e44e,
+ // destination aa24f037c4065cba834c3c722586110f1567a3fc46eebd95c7728d4330296740.
+ const {$,a}=page(cardHtml,buddy,"Kompiskortet - Umeå kommun","Kompiskortet",true);
+ const {a:q}=page(faqHtml,buddyFaq,"Frågor och svar om Kompiskortet - Umeå kommun","Frågor och svar om Kompiskortet",true);
+ const {a:v}=page(venueHtml,obbola,"Obbolabadet - Umeå kommun","Obbolabadet",true);
+ const links=$("a[href]").filter((_,e)=>{const a=$(e),h=a.attr("href");return visible(a)&&shownText(a)==="Obbolabadet"&&URL.canParse(h,buddy)&&new URL(h,buddy).href===obbola;});
+ const listed=links.closest("li").parent("ul").parent("li");
+ if(links.length!==1||listed.length!==1||!visible(listed)||!shownText(listed).startsWith("Baden, på de kommunala baden i Umeå gäller Kompiskortet på inträde:")||
+    !a.text.includes("två personer till priset av en")||!a.text.includes("vän kan följa med helt gratis")||!a.text.includes("bor i Umeå kommun och har ett LSS-beslut")||
+    !a.text.includes("Det finns ingen åldersgräns för medföljande kompis.")||!q.text.includes("kompis gratis")||!q.text.includes("ledsagare/assistent utan extra kostnad")||
+    !v.text.includes("Obbolabadet är ett tempererat utebad")||!v.text.includes("Linjevägen 96"))throw Error("Changed exact Obbolabadet eligible companion admission");
+ return {prices:["Giltigt Kompiskort: en medföljande kompis går in gratis när kortinnehavaren betalar entrén"],terms:[
+   "Umeå kommun anger att Kompiskortet gäller vid entré på det namngivna Obbolabadet. Två personer går till priset av en; inte gratis allmän badentré.",
+   "Kortet kan sökas av personer som bor i Umeå kommun och har ett LSS-beslut. Kommunen anger åldersvillkor vid ansökan. Ingen egen åldersgräns för kompisen, men badets ordinarie ålders- och säkerhetsregler gäller.",
+   "Förmånen ändrar inte eventuella befintliga avtal om ledsagare eller assistans. Aktuellt ordinarie entrépris och säsongens öppettider behöver kontrolleras med badet."
+ ]};
+}
 export async function collectScopedAdmission159(rule,fetchOfficial,today){
  const id=Object.keys(scopedAdmissionRules159).find(id=>scopedAdmissionVenue159(id,id,rule));
  if(!id||today<rule.validFrom||today>rule.validTo)throw Error("Unexpected scoped admission period");
  if(id===acticId)return parseActicFriskvagen159(...await Promise.all([city,venue,bath].map(u=>fetchOfficial(u))));
+ if(id===obbolaId)return parseObbolaBuddy159(...await Promise.all([buddy,buddyFaq,obbola].map(u=>fetchOfficial(u))));
  return parseSundinskaRbu159(...await Promise.all([rbu,rbuAbout].map(u=>fetchOfficial(u))));
 }
