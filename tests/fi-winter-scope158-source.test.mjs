@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import catalogue from "../public/pilots/fi/catalog.v1.json" with {type:"json"};
 import {fi158SourceReviews} from "../scripts/fi-winter-scope158-source.mjs";
+import {finnishVisitorReviews} from "../scripts/fi-reviewed-visitor-facts.mjs";
 import {recordFinnishVisitorFacts,applyFinnishVisitorFacts} from "../scripts/fi-visitor-facts.mjs";
 import {collectionHealth} from "../scripts/collection-health.mjs";
 import {isCatalogue} from "../src/catalogue-schema.mjs";
@@ -23,3 +24,16 @@ for(const id of ids){
   const replay=structuredClone(f);for(const k of keys){if(before.amenities[k]===undefined)delete replay.sections.find(s=>s.id===id).amenities[k];else replay.sections.find(s=>s.id===id).amenities[k]=structuredClone(before.amenities[k]);}const fresh={...catalogue,facilities:[replay]};applyFinnishVisitorFacts(fresh,at);for(const k of keys)assert.equal(replay.sections.find(s=>s.id===id).amenities[k].available,fields[k],k);
  });
 }
+
+test("158 merges only identical existing destination reviews and retains exact historical aliases",()=>{
+ const exact=[["fi-narpion-uimahalli",1,"classes"],["fi-otanmaen-maauimala",1,"hotTub"],["fi-lieksan-uimahalli",2,"hotTub"],["fi-vetelin-uimahalli",2,"hotTub"]];
+ for(const [id,count,historical] of exact){
+  const rows=finnishVisitorReviews.filter(r=>r.section===id);assert.equal(rows.length,count,id);
+  const combined=rows.find(r=>r.entries.some(e=>historical in (e.amenities??{})));assert.ok(combined,id);
+  assert.ok(combined.entries[0].amenities[historical]!==undefined,id);assert.deepEqual(combined.entries.find(e=>e.scoped158Source).amenities,{divingTower:false});
+  assert.equal(new Set(rows.map(r=>r.website)).size,count,id);
+ }
+ const alavus=finnishVisitorReviews.filter(r=>r.section==="fi-alavuden-uimahalli");assert.deepEqual(alavus.map(r=>r.address),["Kautunkuja 5, 63300 Alavus","Kirkkotie 12 B, 63300 Alavus"]);
+ assert.ok(!alavus[0].entries.some(e=>e.scoped158Source));assert.equal(alavus[1].entries[0].amenities.divingTower,false);
+ const saarijarvi=finnishVisitorReviews.filter(r=>r.section==="fi-saarijarven-uimahalli");assert.equal(saarijarvi.length,2);assert.deepEqual(saarijarvi[0].entries,saarijarvi[1].entries);
+});

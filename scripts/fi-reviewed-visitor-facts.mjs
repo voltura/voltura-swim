@@ -8504,7 +8504,7 @@ function consolidateBatch149ExactReviews(reviews){
   // The next isolated source module uses the same canonical destination
   // rule automatically, but only where its explicit reviewed entry exists.
   const destinations=new Set(batch149ExactDestinationIds);
-  for(const r of reviews)if(r.entries.some(e=>e.scoped150Source||e.scoped151Source||e.scoped152Source||e.scoped153Source||e.scoped154Source||e.scoped157Source))destinations.add(r.section);
+  for(const r of reviews)if(r.entries.some(e=>e.scoped150Source||e.scoped151Source||e.scoped152Source||e.scoped153Source||e.scoped154Source||e.scoped157Source||e.scoped158Source))destinations.add(r.section);
   const found=new Map(),out=[];
   for(const r of reviews){
     if(!destinations.has(r.section)){out.push(r);continue;}
