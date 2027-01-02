@@ -1444,7 +1444,7 @@ test("Vesileppis new ordinary review preserves elapsed holiday source dates",()=
   const section={...prior,holidays:[],sources:{hours:old}};
   assert.ok(pool.ownsPrevious(section,result,new Date(now.checkedAt)));
   assert.ok(result.exceptions.filter(e=>spec.historicalExceptions.days.includes(e.from)).every(e=>e.source.checkedAt===old.checkedAt));
-  assert.deepEqual(result.exceptions.map(({source,...e})=>e),prior.exceptions);
+  assert.deepEqual(result.exceptions.map(({source:_source,...e})=>e),prior.exceptions);
   const after={...section,...result,sources:{hours:now}};
   assert.ok(pool.ownsPrevious(after,result,new Date(now.checkedAt)));
   assert.throws(()=>pool.parse(changed,old,pool.id));
