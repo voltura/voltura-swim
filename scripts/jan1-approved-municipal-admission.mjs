@@ -146,7 +146,86 @@ const lundHogevallProducts=[
     terms:["Röd avgång gäller endast vid speciella tider, inte under skollov eller röda dagar. Kontrollera tid och eventuell separat bokningsavgift med Högevall.",lundHogevallDiscrepancy]},
 ];
 
+// Current official municipal tariff index publishes the final 2027 edition, exact page 11. Keep separately published 2026 operator single-entry rows and flag the edition difference.
+const arvika2027Products=[
+  {
+    "url": "https://www.arvika.se/download/18.8c0e0ea1a086721e2a23a9/1789032211627/Taxor%20och%20avgifter%20%C3%A5r%202027.pdf#page=11",
+    "catalogue": "https://www.arvika.se/kommunochpolitik/planerochstyrandedokument/forfattningssamling/taxor.532.html",
+    "catalogueTitle": "Taxor och avgifter 2027 pdf, 1.1 MB, öppnas i nytt fönster.",
+    "docs": [
+      [
+        "https://www.arvika.se/download/18.8c0e0ea1a086721e2a23a9/1789032211627/Taxor%20och%20avgifter%20%C3%A5r%202027.pdf",
+        "f29025d3bd431b2b21258006054075f1a8079bf474b97b2d3b4b082dc417ac18"
+      ]
+    ],
+    "title": "Beslutad entrétaxa 2027",
+    "scope": "Arvika simhall – enkel- och gruppentré",
+    "prices": [
+      "Vuxna (>20 år enligt taxan) – 80 kr",
+      "Pensionär – 60 kr",
+      "Barn och ungdom 0–19 år – 40 kr",
+      "Grupp: 1 vuxen och högst 3 barn under 20 år – 120 kr",
+      "Grupp: 2 vuxna och högst 3 barn under 20 år – 180 kr"
+    ],
+    "terms": [
+      "Beslutad taxa för 2027. Kommunens besökssida visar fortfarande prislistan från januari 2026; kontrollera aktuell avgift i receptionen. Taxan anger vuxna >20 år och barn 0–19 år; priset för exakt 20 års ålder behöver kontrolleras.",
+      "Pensionär visar legitimation som styrker 65 års ålder; sjuk- eller förtidspensionär visar intyg om förmånstagare från Försäkringskassan. Barn under 10 år måste bada med vuxen."
+    ]
+  },
+  {
+    "url": "https://www.arvika.se/download/18.8c0e0ea1a086721e2a23a9/1789032211627/Taxor%20och%20avgifter%20%C3%A5r%202027.pdf#page=11",
+    "catalogue": "https://www.arvika.se/kommunochpolitik/planerochstyrandedokument/forfattningssamling/taxor.532.html",
+    "catalogueTitle": "Taxor och avgifter 2027 pdf, 1.1 MB, öppnas i nytt fönster.",
+    "docs": [
+      [
+        "https://www.arvika.se/download/18.8c0e0ea1a086721e2a23a9/1789032211627/Taxor%20och%20avgifter%20%C3%A5r%202027.pdf",
+        "f29025d3bd431b2b21258006054075f1a8079bf474b97b2d3b4b082dc417ac18"
+      ]
+    ],
+    "title": "Beslutade badkort 2027",
+    "scope": "Arvika simhall – månads-, halvårs- och helårskort",
+    "prices": [
+      "Månadskort – 250 kr",
+      "Halvårskort vuxna (>20 år enligt taxan) – 1 200 kr",
+      "Halvårskort pensionär – 900 kr",
+      "Halvårskort ungdom 10–19 år – 600 kr",
+      "Halvårskort barn under 10 år – 300 kr",
+      "Helårskort vuxna (>20 år enligt taxan) – 1 800 kr",
+      "Helårskort pensionär – 1 400 kr",
+      "Helårskort ungdom 10–19 år – 900 kr",
+      "Helårskort barn under 10 år – 450 kr"
+    ],
+    "terms": [
+      "Beslutad taxa för 2027, inte pris per badtillfälle. Besökssidan visade fortfarande 2026 års kortpriser vid granskningen; kontrollera köp och giltighetsvillkor. Taxan anger inte kortkategori för exakt 20 års ålder.",
+      "Pensionär visar legitimation för 65+ eller intyg om förmånstagare från Försäkringskassan vid sjuk- eller förtidspension."
+    ]
+  },
+  {
+    "url": "https://www.arvika.se/download/18.8c0e0ea1a086721e2a23a9/1789032211627/Taxor%20och%20avgifter%20%C3%A5r%202027.pdf#page=11",
+    "catalogue": "https://www.arvika.se/kommunochpolitik/planerochstyrandedokument/forfattningssamling/taxor.532.html",
+    "catalogueTitle": "Taxor och avgifter 2027 pdf, 1.1 MB, öppnas i nytt fönster.",
+    "docs": [
+      [
+        "https://www.arvika.se/download/18.8c0e0ea1a086721e2a23a9/1789032211627/Taxor%20och%20avgifter%20%C3%A5r%202027.pdf",
+        "f29025d3bd431b2b21258006054075f1a8079bf474b97b2d3b4b082dc417ac18"
+      ]
+    ],
+    "title": "Beslutade simkursavgifter 2027",
+    "scope": "Arvika simhall – simkurser, inte badentré",
+    "prices": [
+      "Simskola – 950 kr",
+      "Simskola, intensiv – 500 kr",
+      "Plask & lek (4–5 år) – 950 kr",
+      "Babysim (0–2 år) – 1 250 kr"
+    ],
+    "terms": [
+      "Beslutade kursavgifter för 2027, inte ordinär badentré eller en bekräftad bokning. Kontrollera aktuellt kursutbud, datum, platstillgång och deltagarvillkor med simhallen."
+    ]
+  }
+];
+
 const owned = new Map([
+  ["arvika-simhall",arvika2027Products],
   ["dalbybadet",lundOutdoorProducts],["genarpsbadet",lundOutdoorProducts],["kallbybadet",lundOutdoorProducts],
   ["sandbybadet",lundOutdoorProducts],["veberodsbadet",lundOutdoorProducts],["hogevall",lundHogevallProducts],
   ["duveholmshallens-simhall",{url:katrineholm2027Tariff+"#page=4",scope:"Duveholmshallen, entré simhallen",

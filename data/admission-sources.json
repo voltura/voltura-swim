@@ -1269,6 +1269,36 @@
       "lineBreakRows": true,
       "priceRows": "^(?:Vuxen|Pensionär|Ungdom|Barn)\\b",
       "transportLastGood": { "prices": 4, "terms": 0 }
+    },
+    {
+      "url": "https://www.arvika.se/download/18.8c0e0ea1a086721e2a23a9/1789032211627/Taxor%20och%20avgifter%20%C3%A5r%202027.pdf#page=11",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "arvika-simhall",
+      "heading": "Arvika simhall – enkel- och gruppentré",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 5
+    },
+    {
+      "url": "https://www.arvika.se/download/18.8c0e0ea1a086721e2a23a9/1789032211627/Taxor%20och%20avgifter%20%C3%A5r%202027.pdf#page=11",
+      "title": "Beslutade badkort 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "arvika-simhall",
+      "heading": "Arvika simhall – månads-, halvårs- och helårskort",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 9
+    },
+    {
+      "url": "https://www.arvika.se/download/18.8c0e0ea1a086721e2a23a9/1789032211627/Taxor%20och%20avgifter%20%C3%A5r%202027.pdf#page=11",
+      "title": "Beslutade simkursavgifter 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "arvika-simhall",
+      "heading": "Arvika simhall – simkurser, inte badentré",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
     }
   ],
   "asele-simhall": [
