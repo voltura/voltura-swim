@@ -17302,6 +17302,26 @@
       "cover": true
     }
   ],
+  "no-odda-folkebad": [
+    {
+      "url": "https://swim.voltura.se/photos/no-odda-folkebad-rules.jpg",
+      "preview": "https://swim.voltura.se/photos/no-odda-folkebad-rules-thumb.jpg",
+      "source": "https://ullensvang.kommune.no/_f/p1/i91cb55be-9042-4b04-91ff-a9dea75a4509/plakat-9.pdf",
+      "publisher": "Ullensvang kommune",
+      "caption": "Symjebassenget på Odda Folkebad, foto i kommunens publiserte badereglar.",
+      "cover": true
+    }
+  ],
+  "no-jondal-symjehall": [
+    {
+      "url": "https://swim.voltura.se/photos/no-jondal-symjehall-school.jpg",
+      "preview": "https://swim.voltura.se/photos/no-jondal-symjehall-school-thumb.jpg",
+      "source": "https://roynstrand.no/prosjekter/jondal-kommune",
+      "publisher": "Røynstrand Entreprenør AS",
+      "caption": "Jondal skule, der symjehallen ligg, sett utanfrå. Norsk entreprenør sitt prosjektfoto; viser ikkje basseng eller stadfesta bassenginngang.",
+      "cover": true
+    }
+  ],
   "no-oltedal-svommehall": [
     {
       "url": "https://res.cloudinary.com/ssp/image/fetch/w_1250,h_610,c_fill/https://prokomsaas.blob.core.windows.net/bookup/Private/qlelwfgzxu/Oltedal-skole-svmmehall-x_a76101.jpg",
