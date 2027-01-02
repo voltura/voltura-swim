@@ -409,6 +409,27 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     Date.parse(prior.checkedAt) >= Date.parse(entry.checkedAt) && Date.parse(prior.checkedAt) < Date.parse(checkedAt);
   let changed = false;
 
+  // Correct only the owned old seed note after the exact current municipal
+  // ticket and sauna proofs both exist. Keep the actual hours unknown and
+  // do not restamp ticket, sauna or visit sources, nor remove other notes.
+  if(entry.vaalaObsoleteVisit140){
+    const venue="https://www.suomi.fi/palvelut/palvelupiste/saraisniemen-avantouintipaikka-vaalan-kunta/16943a01-3412-4636-8b46-3892f346bdb2";
+    const old="Kunnan avantouintipaikka pukuhuoneineen; käyttöoikeus ostetaan kunnan sähköisestä tilanvarauspalvelusta ja kulku Bitwards-sovelluksella. Saunaa, aukioloaikoja tai hintaa ei ole julkaistu.";
+    const replacement="Kunnan avantouintipaikka pukuhuoneineen; käyttöoikeus ostetaan kunnan sähköisestä tilanvarauspalvelusta ja kulku Bitwards-sovelluksella. Aukioloaikaa ei ole julkaistu.";
+    const ticket=section.admission?.[0],sauna=section.amenities.sauna;
+    if(entry.vaalaObsoleteVisit140!==true||entry.sectionId!=="fi-saraisniemen-avantouintipaikka-vaala"||section.id!==entry.sectionId||
+       section.name!=="Säräisniemen avantouintipaikka"||section.website!==venue||section.address!=="Ruunutörmäntie 1, 91760 Säräisniemi"||
+       section.environment!=="outdoor"||Boolean(section.reservationOnly)||!isDeepStrictEqual(section.location,[64.4555751,26.8080816])||
+       section.pools?.length!==0||section.poolCount!==undefined||section.sources?.facts?.url!==venue||entry.url!==venue||
+       entry.digest!=="872de798229c9857e0c758e8f0676a56bf52586137a5de14bad3b31922601427"||entry.checkedAt!=="2027-01-01T23:46:04.256Z"||
+       dateIn({checkedAt})>"2027-04-30"||section.hours?.length!==0||section.admission?.length!==1||
+       ticket.title!=="Avantouinnin kausimaksu"||ticket.url!==venue||!(Date.parse(ticket.checkedAt)>=Date.parse("2027-01-02T00:00:00Z"))||
+       !(Date.parse(ticket.checkedAt)<=Date.parse(checkedAt))||!isDeepStrictEqual(ticket.prices,["Kausimaksu 30 € (voimassa 12 kk ostohetkestä)"])||
+       !isDeepStrictEqual(ticket.terms,["Osta käyttöoikeus Vaalan kunnan tilavarauspalvelusta. Pukuhuoneisiin kuljetaan Bitwards-sovelluksella; rekisteröidy samalla sähköpostiosoitteella.","Kausimaksu on sitova eikä maksua palauteta."])||
+       sauna?.available!==false||sauna.source?.url!==venue||sauna.source?.checkedAt!=="2027-01-01T23:46:04.256Z"||sauna.validTo!=="2027-04-30"||
+       section.visit?.notes?.filter(n=>n===old).length!==1)return false;
+    section.visit.notes=section.visit.notes.map(n=>n===old?replacement:n);return true;
+  }
   if(entry.katariinaPoolScope&&recordKatariinaPoolScope(section,entry,checkedAt))changed=true;
   if(entry.matinkylaPoolScope139&&recordMatinkylaPoolScope139(section,entry,checkedAt))changed=true;
 
