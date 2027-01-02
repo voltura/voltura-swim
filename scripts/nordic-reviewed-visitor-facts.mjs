@@ -1,3 +1,4 @@
+import {applyGudskov160} from "./danish-gudskov160.mjs";
 import {applyRundforbi160} from "./danish-rundforbi160.mjs";
 import {applySudur160} from "./iceland-sudur160.mjs";
 import {applyBoerkop160} from "./danish-boerkop160.mjs";
@@ -315,6 +316,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyHeydalur156(market,facility,section,entry,checkedAt))changed=true;
   if(applyBakkaflot156(market,facility,section,entry,checkedAt))changed=true;
   if(applyGrettislaug156(market,facility,section,entry,checkedAt))changed=true;
+  if(applyGudskov160(market,facility,section,entry,checkedAt))changed=true;
   if(applyRundforbi160(market,facility,section,entry,checkedAt))changed=true;
   if(applySudur160(market,facility,section,entry,checkedAt))changed=true;
   if(applyBoerkop160(market,facility,section,entry,checkedAt))changed=true;

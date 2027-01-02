@@ -1,0 +1,8 @@
+import test from "node:test";import assert from "node:assert/strict";
+import seed from "../public/pilots/dk/catalog.v1.json" with {type:"json"};
+import {isCatalogue} from "../src/catalogue-schema.mjs";
+import {applyGudskov160 as apply,gudskov160 as r} from "../scripts/danish-gudskov160.mjs";
+const now="2027-01-02T14:04:00Z",f=seed.facilities.find(f=>f.id===r.sectionId),entry={facility:f,section:f.sections[0]};
+function draft(){const v=structuredClone(f);Object.assign(v.sections[0].pools[0],{length:20,lanes:4,lanesSource:{url:r.url,checkedAt:"2026-12-31T03:34:00.000Z"}});return v;}
+test("Gudskov exact one springboard and separately booked outdoor cooling tank; no fixed tower",()=>{const v=draft(),s=v.sections[0],before=structuredClone(s);assert.equal(apply("dk",v,s,entry,now),true);assert.equal(apply("dk",v,s,entry,now),false);assert.deepEqual(s.pools,before.pools);assert.equal(s.amenities.divingTower.available,false);assert.deepEqual(s.amenities.cafe,before.amenities.cafe);assert.deepEqual(s.amenities.hotTub,before.amenities.hotTub);assert.deepEqual(s.hours,before.hours);assert.equal(isCatalogue({...seed,facilities:[v]}),true);
+for(const [mut,time] of [[v=>{v.name="Wrong"},now],[v=>{v.sections[0].location=[1,2]},now],[v=>{v.sections[0].pools[0].length=25},now],[()=>{},"2027-01-02T14:00:00Z"],[()=>{},"2027-07-01T00:00:00Z"]]){const n=draft();mut(n);const original=structuredClone(n);assert.equal(apply("dk",n,n.sections[0],entry,time),false);assert.deepEqual(n,original);}const n=draft();n.sections[0].amenities.divingTower={available:true,source:{url:r.website,checkedAt:now}};assert.equal(apply("dk",n,n.sections[0],entry,now),true);assert.equal(n.sections[0].amenities.divingTower.available,true);});
