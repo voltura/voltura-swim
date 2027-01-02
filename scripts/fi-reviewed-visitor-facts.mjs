@@ -5146,6 +5146,18 @@ const reviewedVisitorFacts = [
       // same sauna25+cafe/lounge/meeting https://www.poppankki.fi/blogi/kelluva-kylasauna-rakentui-yhteistyolla digest
       // bb17863db76ba2a06b95aca45408bd5248ad2324c4a96d23648b9a8a99fa7d15. Preserve yoga/lounge/cafe and outdoor cold dip.
       {"url":"https://www.olosauna.fi/palvelut/tilavuokra/","sectionId":"fi-olosauna","checkedAt":"2027-01-01T17:14:00.000Z","digest":"db6fddc972e4899b07cc1d5923d29e016b0395215acbb22708f611665637c9d7","scoped109Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Olosaunan nykyisessä kelluvassa yleisessä saunarakennuksessa ei ole itsenäistä sisäkuntosalia. Oleskelu-, jooga-, kokous- ja kahvilatilojen käyttö määräytyy erikseen.","hotTub":"Olosaunan nykyisessä kelluvassa yleisessä saunapalvelussa ei ole erillistä lämmintä poreallasta. Vilvoitteluun on laiturin vesiyhteys."}},
+      // Current exact public sauna visitor rules identify its own pontoon
+      // stairs to natural water. Independent completed Asuntomessut exhibit
+      // 25 identifies the whole 540m² pontoon, one sauna and other rooms.
+      // https://www.asuntomessut.fi/oulu-2025/kohteet/25-olosauna/
+      // reviewed 2027-01-02T07:35:15.160Z SHA256 96f92b9c605994bb7f385ab21defb60a21d948978213f1d151e9c4797fde6fa3.
+      // Current independent Joo article names same floating sauna:
+      // https://www.joo-kodit.fi/en/joomag/toppilansalmi-nice-area
+      // reviewed 07:35:14.791Z SHA256 6e9ea94d9f74074b5ffe8fa11540ac4a6e069b20546e7e7217330e95ef85c8a4,
+      // actual full winter pontoon photo with ordinary water stairs and
+      // low roof: https://images.ctfassets.net/ig11o1cdf11q/63Iis5ZHA93HI2n1wjkZ0O/141bbe09411dd35666f48e775f29ef79/Toppilansalmi_Oulu_Joo_Kodit_05.jpg?fm=webp&q=90&w=1536
+      // native 07:35:33.594Z SHA256 1032f0aa758db94f3f3943c32c95e376afbb8b4181a7e49220aa26396057a5da.
+      {url:"https://www.olosauna.fi/saunaetiketti/",sectionId:"fi-olosauna",checkedAt:"2027-01-02T07:35:14.846Z",digest:"797349d6398407913460f559a614e279fb9b01d54e72190b3a648009a6494699",scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{divingTower:false},amenityNotes:{divingTower:"Olosaunan nykyisissä omissa uintiohjeissa laiturilta luonnonveteen kuljetaan kaiteellisilla uimaportailla. Asuntomessujen toteutunutta kelluvaa kohdetta ja samaa lauttaa esittävä riippumaton talvikuva vahvistavat, ettei Olosaunan omalla laiturilla ole erillistä kiinteää hyppytornia. Tieto ei koske muita rantoja eikä hyppäämisen sallittavuutta tai uintiturvallisuutta."}},
     ] },
   { section: "fi-orimattilan-uimahalli", name: "Orimattilan uimahalli",
     code: "560", environment: "indoor", address: "Opintie 7b, 16300 Orimattila",
