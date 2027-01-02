@@ -4530,6 +4530,16 @@
     {
       "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad#svid12_3712e684197a1f99fdd14859",
       "title": "Badentré och säsongsstatus"
+    },
+    {
+      "url": "https://www.simrishamn.se/om-kommunen/ekonomi/taxor",
+      "title": "Beslutad högsta entrétaxa 2027",
+      "heading": "Friluftsbad (utomhussäsong)",
+      "format": "simrishamn2027",
+      "simrishamnVenue": "hammenhogsbadet",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-05-31",
+      "requiredPriceRows": 7
     }
   ],
   "hammerdals-simhall": [
@@ -11811,6 +11821,16 @@
     {
       "url": "https://www.simrishamn.se/om-kommunen/ekonomi/taxor#h-Friluftsbadutomhussasong",
       "title": "Kommunal taxa för friluftsbad"
+    },
+    {
+      "url": "https://www.simrishamn.se/om-kommunen/ekonomi/taxor",
+      "title": "Beslutad högsta entrétaxa 2027",
+      "heading": "Friluftsbad (utomhussäsong)",
+      "format": "simrishamn2027",
+      "simrishamnVenue": "tobisviksbadet",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-05-31",
+      "requiredPriceRows": 7
     }
   ],
   "tofta-beach-club": [

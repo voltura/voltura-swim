@@ -86,10 +86,21 @@ test("Simrishamn's officially adopted 2027 tariff is scoped to the current accor
  const a=await collectSimrishamn2027Admission(indoor,read(),today);
  assert.equal(a.prices[0],"Vuxen över 19 år – 80 kr");
  assert.equal(rules["korsavads-simhall"][0].validTo,"2026-12-31");
- for(const venue of ["tobisviksbadet","hammenhogsbadet","sankt-olofsbadet"]) {
-   assert.ok(!(rules[venue]??[]).some(r=>r.format==="simrishamn2027"));
-   await assert.rejects(collectSimrishamn2027Admission({...indoor,simrishamnVenue:venue},read(),today),/Unexpected/);
+ const site="https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad";
+ const venues=page(site,"Friluftsbad",'<main><h1>Friluftsbad</h1><p>Tobisviksbadet är öppet under sommarsäsongen. Tobisvägen 1, Simrishamn.</p><p>Hammenhögsbadet är vanligtvis öppet under sommarsäsongen. Flisens väg 9, 276 50 Hammenhög.</p><p>Sankt Olofs IF sköter Sankt Olofsbadet.</p></main>');
+ const outdoorRead=(html=doc,where=venues)=>async u=>{assert.ok([indoor.url,site].includes(u));return u===site?where:html;};
+ for(const venue of ["tobisviksbadet","hammenhogsbadet"]){
+   const rule=rules[venue].at(-1);
+   const v=await collectSimrishamn2027Admission(rule,outdoorRead(),today);
+   assert.deepEqual(v.prices,["Vuxen över 19 år – högst 70 kr","Barn/ungdom 4–18 år – högst 50 kr","Barn 0–3 år – högst 0 kr","Senior (från 65 år) – högst 60 kr","Familj (3 personer, högst 1 vuxen) – högst 150 kr","Familj (4 personer, högst 2 vuxna) – högst 200 kr","Familj (5 personer, högst 2 vuxna) – högst 230 kr"]);
+   assert.match(v.terms.join(" "),/inte bekräftade kassapriser/);
+   if(venue==="hammenhogsbadet")assert.match(v.terms.join(" "),/inte att öppning 2027 har bekräftats/);
+   assert.deepEqual(await collectSimrishamn2027Admission(rule,()=>assert.fail("outdoor review expired"),"2027-06-01"),{prices:[],terms:[]});
+   await assert.rejects(collectSimrishamn2027Admission(rule,outdoorRead(doc,venues.replace("Tobisvägen 1","Tobisvägen 2")),today),/scope/);
+   await assert.rejects(collectSimrishamn2027Admission(rule,outdoorRead(doc.replace("Föreningsdriven verksamhet genom avtal beslutar själv om avgiftsuttag under förutsättning at angivet maxbelopp ej överskrids.","")),today),/scope/);
  }
+ assert.ok(!(rules["sankt-olofsbadet"]??[]).some(r=>r.format==="simrishamn2027"));
+ await assert.rejects(collectSimrishamn2027Admission({...rules["tobisviksbadet"].at(-1),simrishamnVenue:"sankt-olofsbadet"},outdoorRead(),today),/Unexpected/);
  await assert.rejects(collectSimrishamn2027Admission(indoor,read(doc.replace(" kommunfullmäktige 2026-11-30."," kommunfullmäktige 2025-11-30.")),today),/edition/);
  await assert.rejects(collectSimrishamn2027Admission(indoor,read(doc.replace("Entré uttages vid ett tillfälle per dag","Maximalt belopp på engångsbesök")),today),/table/);
 });
