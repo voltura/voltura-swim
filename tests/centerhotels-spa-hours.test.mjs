@@ -46,7 +46,7 @@ test("Center Hotels live official hub and details yield facility-only daily 07â€
     assert.ok(parsed.hours[1].week.every(day=>day===null));
     assert.ok(parsed.exceptions.every(x=>x.unconfirmed));
     assert.deepEqual(plannedSwimWindows(p,parsed.hours[0],new Date(sourceAt),{date:"2027-01-03",minute:800,duration:20}),[]);
-    assert.ok(a.owns(p,{url:a.url,checkedAt:"2027-01-02T00:00:00Z"}));
+    assert.ok(a.owns(p,{url:a.url,checkedAt:new Date(Date.parse(sourceAt)+1).toISOString()}));
     assert.throws(()=>a.parse(html,source,a.slug,extra.replace("07:00 - 22:00","08:00 - 22:00")),/changed/);
     assert.throws(()=>a.parse(html,source,a.slug,extra.replace("Heilsulindirnar okkar","Other")),/changed/);
     assert.throws(()=>a.parse(html,{url:a.url,checkedAt:"2027-02-01T10:00:00Z"},a.slug,extra),/destination/);

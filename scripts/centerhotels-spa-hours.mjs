@@ -32,6 +32,13 @@ const records=[
     details:["Lágmarksaldur í heilsulindina er 18 ára.","Frá 08:00 - 11:00 eru börn 12 ára og eldri velkomin í fylgd með fullorðnum."],
     note:"Yfirlit rekstraraðila birtir almennan opnunartíma; staðfestið lausan tíma fyrirfram. Aldursskilyrði eru sérstök."},
 ];
+// Current direct operator detail editions independently re-reviewed January 2;
+// the exact common hub and both 07–22 / 24-hour booking statements agree.
+// Miðgarður's conflicting family times still require confirmation.
+const januaryDetailEditions=new Map([
+  ["grandi-spa",["ebf95574f51887915585c74f0268a05b188c1045928cea8511034fa888ef173b","2027-01-02T04:38:38.092Z"]],
+  ["midgardur-spa",["ec8e7c775b7a1655dc66618185e13a7e0ce80bd5eabc38c702658a5148c1c8bb","2027-01-02T04:38:36.128Z"]],
+]);
 const week=()=>Array.from({length:7},()=>[{start:420,end:1320}]);
 const unknownDates=["2026-12-31","2027-01-01"];
 const exceptions=()=>unknownDates.flatMap(date=>["swim","entry"].map(kind=>({from:date,to:date,kind,unconfirmed:true})));
@@ -52,7 +59,10 @@ export function parseCenterHotelsSpaHours(html,source,slug,extra) {
   if(!r||source.url!==r.url||day<from||day>through)throw Error("Wrong Center Hotels Spa timetable destination");
   const detail=reviewedArticleFingerprint(assertVisibleIcelandHoursDocument(html),r.url);
   const hub=reviewedArticleFingerprint(assertVisibleIcelandHoursDocument(extra),centerHotelsSpaHub);
-  if(detail.digest!==r.digest||!r.details.every(proof=>detail.text.includes(proof))||
+  const current=januaryDetailEditions.get(slug);
+  const reviewedDetail=detail.digest===r.digest||
+    (current&&detail.digest===current[0]&&Date.parse(source.checkedAt)>=Date.parse(current[1]));
+  if(!reviewedDetail||!r.details.every(proof=>detail.text.includes(proof))||
     hub.digest!==hubDigest) throw Error("Center Hotels spa hours or access terms changed");
   // The repeated 07–22 words are scoped to each named venue's own block,
   // not inferred from a sibling facility or the fitness centre.
