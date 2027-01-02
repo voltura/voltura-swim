@@ -1,4 +1,5 @@
 import {applyAnkerskogenTower141,applyAnkerskogenTherapy141} from "./norwegian-ankerskogen-tower141.mjs";
+import {applyOrlandClasses142} from "./norwegian-orland-classes142.mjs";
 import {applyRoykenEvidence142} from "./norwegian-royken-evidence142.mjs";
 import {applyBritanniaAccess141} from "./norwegian-britannia-access141.mjs";
 import {applyStemmemyrenVanngym141} from "./norwegian-stemmemyren-programme141.mjs";
@@ -209,6 +210,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyVelledalenStatus137(market,facility,section,entry,checkedAt))changed=true;
   if(applyBrattvagStatus141(market,facility,section,entry,checkedAt))changed=true;
   if(applyStemmemyrenVanngym141(market,facility,section,entry,checkedAt))changed=true;
+  if(applyOrlandClasses142(market,facility,section,entry,checkedAt))changed=true;
   if(applyRoykenEvidence142(market,facility,section,entry,checkedAt))changed=true;
   if(applyBritanniaAccess141(market,facility,section,entry,checkedAt))changed=true;
   if(applyAnkerskogenTower141(market,facility,section,entry,checkedAt))changed=true;
