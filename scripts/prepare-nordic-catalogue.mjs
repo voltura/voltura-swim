@@ -1,3 +1,4 @@
+import {ankerskogen162Route,refreshAnkerskogen162,applyAnkerskogen162Receipt} from "./norwegian-ankerskogen-hours162.mjs";
 import {applyFarris161Receipt} from "./norwegian-farris-tariff161.mjs";
 import {applyVestkant160Receipt} from "./norwegian-vestkant160.mjs";
 import {applyOutdoor160Receipt} from "./norwegian-outdoor160.mjs";
@@ -367,6 +368,17 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           candidate.facilities[index] = structuredClone(facility);
           candidate.generatedAt = checkedAt;
         }
+      }
+    }
+    if(snapshot.market==="no"&&ankerskogen162Route(facility,checkedAt,plan)){
+      if(!plan&&reviewedSeed&&download===sourceHtml&&canStartSource()){
+        try{
+          if(await refreshAnkerskogen162(facility,checkedAt,{fetchImpl,canStartSource})){
+            validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+            candidate.facilities[index]=structuredClone(facility);
+            candidate.generatedAt=checkedAt;
+          }
+        }catch(error){report(facility.id+" · dated pool hours · "+sourceDiagnostic(error.message));}
       }
     }
     const northSchool=northernSchoolVenue(snapshot.market,facility);
@@ -1542,6 +1554,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       ? "append-only" : "skip";
   })) candidate.generatedAt = checkedAt;
   if (applyDecemberReview(candidate, reviewedSeed, checkedAt)) candidate.generatedAt = checkedAt;
+  if(reviewedSeed&&applyAnkerskogen162Receipt(candidate,reviewedSeed,checkedAt))candidate.generatedAt=checkedAt;
   if(reviewedSeed&&applyFarris161Receipt(candidate,reviewedSeed,checkedAt))candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyDaySpa157Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyBookvisit158Receipt(candidate,reviewedSeed,checkedAt)) candidate.generatedAt=checkedAt;
