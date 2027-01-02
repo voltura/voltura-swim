@@ -1,3 +1,4 @@
+import {isFalsterboStandingRule,parseFalsterboStanding} from "./swedish-falsterbo-admission-142.mjs";
 import {collectPiggelinsContinuing140} from "./piggelins-continuing-140.mjs";
 import {collectCapeEastPriorSeason139} from "./cape-east-prior-season-139.mjs";
 import {isTorebodaAnnualRule,parseTorebodaAnnual} from "./swedish-toreboda-admission-138.mjs";
@@ -393,6 +394,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if (active) values=bohusgardenAdmission(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "venjanSpring2027") {
     if(active) values=parseVenjanSpringAdmission(await fetchOfficial(rule.url),rule,today);
+  } else if (rule.format === "falsterboStanding142") {
+    if(active)values=parseFalsterboStanding(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "torebodaAnnual138") {
     if(active) values=parseTorebodaAnnual(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "siljansnasCombined137") {
@@ -601,6 +604,8 @@ function inactivePublicDayEdition(facility,section,rule,today) {
   if(section.id==="cape-east-utomhuspool"&&rule.format==="capeEastPriorSeason139"&&
       rule.url==="https://capeeast.se/sv/activities/"&&rule.title==="Senast publicerade sommarpriser – ej bekräftade 2027"&&
       rule.validFrom==="2027-01-01"&&rule.validTo==="2027-05-31")return today<rule.validFrom||today>rule.validTo;
+  if(facility.id==="falsterbo-utomhuspool"&&section.id===facility.id&&rule.url==="https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/falsterbo-utomhuspool"&&rule.title==="Badentré"&&rule.validTo==="2026-12-31")return today>rule.validTo;
+  if(isFalsterboStandingRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isSonjasPreviousRule(facility.id,section.id,rule)||isSonjasCampingRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isVenjanSpringRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isHoganasFamilyLoanRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
@@ -644,6 +649,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         }
       } : fetchOfficial;
       const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => {
+        if(rule.format==="falsterboStanding142"&&!isFalsterboStandingRule(facility.id,section.id,rule))throw Error("Incorrect Falsterbo seasonal tariff attachment");
         if(rule.format==="torebodaAnnual138"&&!isTorebodaAnnualRule(facility.id,section.id,rule))throw Error("Incorrect Töreboda annual tariff attachment");
         if(rule.format==="siljansnasCombined137"&&!isSiljansnasCombinedRule(facility.id,section.id,rule))throw Error("Incorrect Siljansnäs combined pool/gym attachment");
         if(rule.format==="sonjasCamping2027"&&!isSonjasCampingRule(facility.id,section.id,rule))throw Error("Incorrect Sonjas Camping pool admission attachment");
@@ -738,6 +744,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         return verifiedAdmission(rule, read, stamp, today);
       });
       if (current !== undefined) return current;
+      if(rule.format==="falsterboStanding142")return undefined;
       if(rule.format==="laholmAnniversary2027"||rule.format==="hudikRelaxEvent2027"||rule.format==="hoganasFamilyLoan2027"||rule.format==="gavleLibraryLoan")return undefined;
       const matching = previousSections.get(section.id)?.admission?.filter(source => source.url === rule.url) ?? [];
       const previous = matching.find(source => source.title === rule.title)

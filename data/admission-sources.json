@@ -14479,6 +14479,16 @@
       "prices": true,
       "requiredPriceRows": 3,
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/falsterbo-utomhuspool",
+      "title": "Senast publicerade badentré – Falsterbo utomhuspool",
+      "format": "falsterboStanding142",
+      "heading": "Publicerad prislista; badet är stängt för säsongen",
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31",
+      "requiredPriceRows": 5,
+      "requiredTermRows": 2
     }
   ],
   "vita-sandars-poolbad": [
