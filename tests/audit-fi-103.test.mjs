@@ -571,6 +571,35 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.deepEqual(current.entries.map(e=>e.amenities),[{cafe:false},{gym:false}]);
       reviewId+=review.address===null?":historical-addressless":":exact-address";
     }
+    if (["fi-suolahden-uimahalli","fi-aanekosken-uimahalli-vesivelho","fi-valkeakosken-uimahalli","fi-paimion-uimahalli-solina"].includes(section.id)) {
+      const expected = {
+        "fi-suolahden-uimahalli": ["https://api.lipas.fi/v1/sports-places/505968","https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/uimahalli-suolahti"],
+        "fi-aanekosken-uimahalli-vesivelho": ["https://api.lipas.fi/v1/sports-places/506032","https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/uimahalli-vesivelho-aanekoski"],
+        "fi-valkeakosken-uimahalli": ["https://api.lipas.fi/v1/sports-places/505994","https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/"],
+        "fi-paimion-uimahalli-solina": ["https://api.lipas.fi/v1/sports-places/505932","https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/uimahalli-solina/"],
+      }[section.id];
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(new Set(modes.map(r=>r.website)),new Set(expected));
+      assert.equal(modes[0].address,modes[1].address);
+      const receipts=modes.map(r=>r.entries.find(e=>e.scoped157Source));
+      assert.deepEqual(receipts[0],receipts[1]);
+      assert.deepEqual(receipts[0].amenities,{divingTower:false});
+      if(section.id==="fi-suolahden-uimahalli")assert.deepEqual(modes[0].entries[0].amenities,{classes:true});
+      if(section.id==="fi-aanekosken-uimahalli-vesivelho")assert.deepEqual(modes[0].entries[0].amenities,{hotTub:true,classes:true});
+      reviewId += review.website===expected[0]?":lipas":":municipal";
+    }
+    if(section.id==="fi-muuramen-uimahalli"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(new Set(modes.map(r=>r.address)),new Set(["Mäkeläntie 10, 40950 Muurame","Nisulantie 5, 40950 Muurame"]));
+      assert.equal(modes[0].website,modes[1].website);
+      const receipts=modes.map(r=>r.entries.find(e=>e.scoped157Source));
+      assert.deepEqual(receipts[0],receipts[1]);
+      assert.deepEqual(receipts[0].amenities,{divingTower:false});
+      assert.ok(modes.every(r=>r.entries.some(e=>e.amenities?.hotTub===false&&e.checkedAt==="2027-01-01T15:38:06.648Z")));
+      reviewId += review.address.startsWith("Mäkeläntie")?":historical-address":":current-address";
+    }
     assert.ok(!ids.has(reviewId), reviewId);
     ids.add(reviewId);
     const pierBefore = section.id === "fi-muukonsaaren-sauna-lappeenranta" && review.entries.some(e => e.correctMuukonsaariPierVisit) ? structuredClone(section) : null;
