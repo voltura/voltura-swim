@@ -14,6 +14,7 @@ import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import { swedishPdfAmenityPages, refreshSwedishPdfAmenities } from "./swedish-amenity-pdf.mjs";
 import { swedishPhotoAmenityPages, refreshSwedishPhotoAmenities } from "./swedish-amenity-photo.mjs";
 import {swedishJobtechCafePages,refreshSwedishJobtechCafes} from "./swedish-jobtech-cafes.mjs";
+import {swedishTdFoodPages,refreshSwedishTdFood} from "./swedish-td-food-amenities.mjs";
 
 export function swedishAmenityArticle(html, url) {
   if (url === "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/skonviks-varmbad/") {
@@ -185,7 +186,7 @@ export function swedishAmenityArticle(html, url) {
 
 const amenities = reviewedFilterArticles(swedishAmenityReviews, swedishAmenityArticle, "swedishAmenities");
 const partialAccess = reviewedFilterArticles(swedishPartialAccessNotes, swedishAmenityArticle, "swedishAmenities");
-export const swedishAmenityPages = (...args) => [...amenities.pages(...args),...partialAccess.pages(...args),...swedishPdfAmenityPages(...args),...swedishPhotoAmenityPages(...args),...swedishJobtechCafePages(...args)];
+export const swedishAmenityPages = (...args) => [...amenities.pages(...args),...partialAccess.pages(...args),...swedishPdfAmenityPages(...args),...swedishPhotoAmenityPages(...args),...swedishJobtechCafePages(...args),...swedishTdFoodPages(...args)];
 export async function refreshSwedishAmenities(...args) {
   const changed=await amenities.refreshSweden(...args);
   const noted=await partialAccess.refreshSweden(...args);
@@ -200,7 +201,8 @@ export async function refreshSwedishAmenities(...args) {
   const farna=await refreshFarnaJanuaryClosure(...args,swedishAmenityArticle);
   const kosta=await refreshKostaTemperatureNotice(...args,swedishAmenityArticle);
   const jobtech=await refreshSwedishJobtechCafes(...args);
+  const tdFood=await refreshSwedishTdFood(...args);
   const hofors=await refreshHoforsRehab(...args,swedishAmenityArticle);
   const lannalodge=await refreshLannalodge130Hours(...args);
-  return changed||noted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||hofors||lannalodge;
+  return changed||noted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||tdFood||hofors||lannalodge;
 }

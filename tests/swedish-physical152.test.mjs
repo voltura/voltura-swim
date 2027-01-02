@@ -4,7 +4,7 @@ import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
 import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
 import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
 const now="2027-01-02T13:00:00Z";
-const exact=[["gaddede-simhall","sauna"],["hammerdals-simhall","sauna"],["hotings-simhall","sauna"],["skonviks-varmbad","hotTub"],["skonviks-varmbad","gym"],["skonviks-varmbad","divingTower"],["skonviks-varmbad","cafe"],["skonviks-varmbad","babysim"],["skonvikshallen","babysim"]];
+const exact=[["gaddede-simhall","sauna"],["hammerdals-simhall","sauna"],["hotings-simhall","sauna"],["skonviks-varmbad","hotTub"],["skonviks-varmbad","gym"],["skonviks-varmbad","divingTower"],["skonviks-varmbad","cafe"],["skonviks-varmbad","babysim"],["skonvikshallen","babysim"],["bjurholms-simhall","gym"],["bjurholms-simhall","divingTower"],["bergsjo-simhall","divingTower"],["bergsjo-simhall","gym"],["bergsjo-simhall","cafe"],["bergsjo-simhall","relaxArea"],["hortlax-simhall","divingTower"],["hortlax-simhall","relaxArea"]];
 for(const [id,key] of exact)test(id+" exact named aquatic section "+key,async()=>{
  const r=swedishAmenityReviews.find(r=>r.sectionId===id&&r.key===key);
  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
@@ -32,4 +32,26 @@ test("Säter expands only exact public accordion sections with verified article 
  const page=`<!DOCTYPE html><html><head><title>Njut av Skönviks varmbad | Säters kommun</title><link rel="canonical" href="${url}"></head><body><main id="main-content"><h1>Skönviks varmbad</h1><div class="modularity-mod-manualinput-102776"><div class="sater-miaf-accordion">${sections}</div><p aria-hidden="true">UNRELATED SECRET PLACEHOLDER</p></div></main></body></html>`;
  const a=swedishAmenityArticle(page,url);assert.ok(a.text.includes(proof));assert.ok(!a.text.includes("UNRELATED SECRET PLACEHOLDER"));assert.notEqual(swedishAmenityArticle(page.replace("ingen instruktör","en instruktör"),url).digest,a.digest);
  for(const html of [page.replace('aria-controls="p1"','aria-controls="p2"'),page.replace('id="p2"','id="p1"'),page.replace('<h1>Skönviks varmbad</h1>','<h1>Other</h1>'),page.replace('>Babybad</button>','>Other</button>'),page.replace('aria-controls="p1"','hidden aria-controls="p1"')])assert.throws(()=>swedishAmenityArticle(html,url),/Unverified Skönviks/);
+});
+
+
+test("TD food service review verifies exact public inventory panels and rejects changed or unrelated reports", async()=>{
+ const {swedishTdFoodReviews,readSwedishTdFoodArticle,refreshSwedishTdFood}=await import("../scripts/swedish-td-food-amenities.mjs");
+ const panels=[
+ ["Personlig service\nPersonlig service:\nja\nMöjlighet att möblera om:\nja\nMeny\nBild eller utställning av mat:\nnej\nInnehållsförteckning mat:\nav personal","Flyttbar kortläsare\nKännbar punkt på kortläsarens 5-knapp:\nja\nAnnat betalsätt\nAlternativt sätt att betala:\nmobil-app\nBildgalleri"],
+ ["Personlig service\nPersonlig service:\nja\nMöjlighet att möblera om:\nja\nMeny\nBild eller utställning av mat:\nja\nInnehållsförteckning mat:\nav personal","Självserveringsdisk\nHöjd självserveringsdisk:\n93 cm\nBildgalleri"]];
+ for(const [i,r] of swedishTdFoodReviews.entries()){
+   const article=await readSwedishTdFoodArticle(r.url,"synthetic shell",async(url,html,paths)=>{assert.equal(url,r.url);assert.equal(html,"synthetic shell");assert.deepEqual(paths[0],["Servering","Personlig service och meny"]);assert.equal(paths[1][0],"Servering");return panels[i]});
+   assert.equal(article.digest,r.digest);assert.ok(article.text.includes(r.proof));
+   await assert.rejects(readSwedishTdFoodArticle(r.url,"",async()=>panels[1-i]),/Changed food service/);
+   await assert.rejects(readSwedishTdFoodArticle(r.url,"",async()=>[""]),/Unexpected food service/);
+   const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
+   const s={id:r.sectionId,name:sName,address,environment,reservationOnly,website:r.website,amenities:{gym:{available:true}},hours:[],pools:[],visit:{notes:[],links:[]},sources:{}};
+   const f={id:r.facilityId,name,operator,municipalityCode,sections:[s]},before=structuredClone(f);
+   await refreshSwedishTdFood([f],new Map(),assert.fail,async()=>undefined,now,"2027-01-02");
+   assert.equal(s.amenities.cafe.available,true);assert.equal(s.amenities.cafe.validTo,"2027-03-31");
+   delete s.amenities.cafe;assert.deepEqual(f,before);
+   const altered={...structuredClone(s),address:"other"};await refreshSwedishTdFood([{...f,sections:[altered]}],new Map(),assert.fail,async()=>undefined,now,"2027-01-02");assert.equal(altered.amenities.cafe,undefined);
+ }
+ await assert.rejects(readSwedishTdFoodArticle("https://www.t-d.se/other","",async()=>panels[0]),/Unreviewed food service/);
 });
