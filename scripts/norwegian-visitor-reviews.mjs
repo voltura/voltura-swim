@@ -1,3 +1,4 @@
+import {nordnesGym131Review} from "./norwegian-nordnes-gym131.mjs";
 import {norwegianBreivikRental130Review} from "./norwegian-breivikbotn-rental130.mjs";
 import {norwegianNewVenue130Reviews} from "./norwegian-new-venue-physical130.mjs";
 import {norwegianNewVenue129Reviews} from "./norwegian-new-venue-physical129.mjs";
@@ -21,6 +22,7 @@ import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 export const norwegianVisitorReviews = [
   ...norwegianNewVenue130Reviews,
   norwegianBreivikRental130Review,
+  nordnesGym131Review,
   ...norwegianNewVenue129Reviews,
   ...norwegianCafeScope125Reviews,
   ...norwegianScoped118Reviews,

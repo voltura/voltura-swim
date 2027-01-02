@@ -1,3 +1,4 @@
+import {recordNordnesGym131} from "./norwegian-nordnes-gym131.mjs";
 import {recordNorwegianBreivikRental130} from "./norwegian-breivikbotn-rental130.mjs";
 import {recordNorwegianNewVenue130} from "./norwegian-new-venue-physical130.mjs";
 import {applyAskoyTerapibad130} from "./norwegian-askoy-terapibad130.mjs";
@@ -150,6 +151,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.danishScopedPhysical128ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishScopedPhysical129ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.norwegianNewVenue129ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
+    if(review.nordnesGym131===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.norwegianBreivikRental130===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.norwegianNewVenue130ValidTo!==undefined&&(!(Date.parse(checkedAt)<Date.parse(review.until))||review.from&&!(Date.parse(checkedAt)>=Date.parse(review.from))))continue;
     if(review.danishScopedPhysical110ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
@@ -196,6 +198,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   if(review.norwegianNewVenue129ValidTo!==undefined)return recordNorwegianNewVenue129(section,review,source,evaluatedAt);
   if(review.norwegianNewVenue130ValidTo!==undefined)return recordNorwegianNewVenue130(section,review,source,evaluatedAt);
   if(review.norwegianBreivikRental130===true)return recordNorwegianBreivikRental130(section,review,source,evaluatedAt);
+  if(review.nordnesGym131===true)return recordNordnesGym131(section,review,source,evaluatedAt);
   if(review.danishScopedPhysical110ValidTo!==undefined)return recordDanishScopedPhysical110(section,review,source);
   if(review.sofiebadetScopeValidTo!==undefined)return recordSofiebadetScope(section,review,source);
   if(review.norwegianCoolPoolValidTo!==undefined)return recordNorwegianCoolPoolAbsence(section,review,source);

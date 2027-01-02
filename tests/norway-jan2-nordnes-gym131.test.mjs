@@ -1,0 +1,22 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {nordnesGym131Review as r,nordnesGym131Tuple,readNordnesGym131} from "../scripts/norwegian-nordnes-gym131.mjs";
+import {recordNordicVisitorFacts} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {documentedAmenity} from "../src/model.ts";
+test("Nordnes exact outdoor equipment only, no ticket inclusion or other venue transfer",async()=>{
+ const at="2027-01-02T04:00:00Z",f=structuredClone(seed.facilities.find(f=>f.id===r.sectionId)),s=f.sections[0],source={url:r.url,checkedAt:r.checkedAt};
+ s.amenities.gym={available:null};const before=structuredClone(s),page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(r));
+ assert.equal(page.readDocument,readNordnesGym131);
+ await assert.rejects(readNordnesGym131("https://wrong.invalid",()=>assert.fail("wrong route")));
+ await assert.rejects(readNordnesGym131(r.url,async()=>new Response("<main>Changed</main>")));
+ assert.equal(recordNordicVisitorFacts({...s,address:"wrong"},r,source),false);
+ assert.equal(recordNordicVisitorFacts(s,r,source,false,r.until),false);
+ assert.throws(()=>applyNordicReviewedArticle(page,s,Buffer.from("changed"),at));
+ applyNordicReviewedArticle(page,s,Buffer.from(JSON.stringify(nordnesGym131Tuple)),at);
+ before.amenities.gym={available:true,source,validTo:r.validTo,guidance:r.amenityGuidance.gym};
+ assert.deepEqual(s,before);
+ assert.equal(documentedAmenity(s,"gym","2027-07-01").available,null);
+ assert.equal(recordNordicVisitorFacts(s,r,source),false);
+});

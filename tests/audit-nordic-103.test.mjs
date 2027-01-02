@@ -158,6 +158,17 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         assert.ok(applyJessheimLocation(draft,section,entry,observed));
         assert.equal(section.address,"Kanalvegen 100, 2069 Jessheim");
       }
+      if(review.nordnesGym131===true){
+        const source={url:review.url,checkedAt:review.checkedAt};
+        assert.equal(section.id,"no-nordnes-sjobad");
+        assert.ok(isNordicReviewDestination(seed.market,draft,section,entry,review,observed));
+        section.amenities.gym={available:null};const before=structuredClone(section);
+        assert.equal(recordNordicVisitorFacts(section,review,source),true);
+        before.amenities.gym={available:true,source,validTo:review.validTo,guidance:review.amenityGuidance.gym};
+        assert.deepEqual(section,before);
+        assert.equal(recordNordicVisitorFacts(section,review,source),false);
+        continue;
+      }
       if(review.norwegianBreivikRental130===true){
         const source={url:review.url,checkedAt:review.checkedAt},before=structuredClone(section);
         assert.equal(section.id,"no-breivikbotn-folkebad");
