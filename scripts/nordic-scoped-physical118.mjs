@@ -642,6 +642,65 @@ export const nordicScopedPhysical118Reviews=[
   },
 
 
+  // 129: same current 114 completed three-pool / service-house footprint.
+  // Native current owner FAQ Jan2 00:02:32.040Z identical receipt.
+  // Two independent exact current explicit no-sauna descriptions:
+  // https://guidetoiceland.is/best-of-iceland/the-top-7-geothermal-spas-in-iceland
+  // @00:02:33.488Z SHA8aa07ded1bcff3505adfcb22b2b0bfecd0528854ae97047f028048b19c535e84
+  // https://icelandin8days.com/secret-lagoon-iceland/
+  // @00:02:34.331Z SHA8169f4aa58029be0e4fcfdeca052893ed4cbf07b9fe8168b436909679771ce2f.
+  // Current owner home SHA d83a3f447e1613ffb00eb3e67e41b73026145afaf9cb3afa615cccd3bbe88b93,
+  // other tour terms not relied upon. Natural geothermal vapour retained.
+  {
+    sectionId:"is-secret-lagoon",
+    destination:["Secret Lagoon","","8710","Secret Lagoon","Hvammsvegi, 845 Flúðum","outdoor",false],
+    website:"https://secretlagoon.is/",url:"https://secretlagoon.is/contact-us/",
+    checkedAt:"2027-01-02T00:02:32.040Z",digest:"e6e456212efcc0f4e7de72601a109c5bcf88c5578dba14f144c84e128307ea69",
+    poolNames:["Main pool (Gamla Laugin, 1891, 38-40 °C)","Warm paddling pool","Cold pool"],
+    scopedPhysical118:true,validTo,until,
+    prior:{sauna:{available:null,source:{url:"https://secretlagoon.is/",checkedAt:"2026-12-10T22:30:00.000Z"}}},absent:["sauna"],
+    amenities:{sauna:"Secret Lagoon provides indoor changing rooms with lockers and keys."},
+    amenityGuidance:{sauna:"Í núverandi afmörkuðu almennu baðaðstöðunni við Gamla laugina eru jarðhitalaug, heit vaðlaug, köld laug og þjónustuhús með sturtum og skápum. Samkvæmt núverandi lýsingum er engin sérstök þurr- eða innrauð sauna í þessum baðstað. Náttúruleg gufa frá jarðhitanum er áfram hluti upplifunarinnar; þetta á ekki við nálæga gistingu eða aðra starfsemi."},
+  },
+  // 129: same actual 114 built 600 m² service building and 500 m²
+  // bath footprint (Basalt and Verkís native receipts retained). Owner
+  // currently and explicitly offers a steam room, not dry-sauna proof.
+  // Separate exact explicit not-dry: https://icelandspalagoon.com/geosea-husavik/
+  // @2027-01-02T00:03:12.550Z SHAb2b7b5a851dc9158e1b1914eb2ac480b6340bbd9bc496b86a3c011cfd48f3713;
+  // independently firsthand https://travelynnfamily.com/geosea-husavik/
+  // @00:03:13.144Z SHA8b72e02387c5973081be4f657a7bbe76c84696d3b0b52b795e13913481248550
+  // confirms actual steam. The older steam-only true was retired Dec31;
+  // this narrowly fills the dry/infrared filter without losing real steam.
+  {
+    sectionId:"is-geosea",
+    destination:["GeoSea Sjóböð","","6100","GeoSea Sjóböð","Vitaslóð 1, 640 Húsavík","indoor",false],
+    website:"https://www.geosea.is/",url:"https://www.geosea.is/en",
+    checkedAt:"2027-01-02T00:03:12.403Z",digest:"479ad3c07da43217f199bc9abe6a82993172eb232b6b7e35ea1f6c6729ba8283",
+    poolNames:["Sjóböð"],scopedPhysical118:true,validTo,until,
+    prior:{sauna:{available:null,source:{url:"https://www.geosea.is/",checkedAt:"2026-12-31T11:53:05.181Z"}}},absent:["sauna"],
+    amenities:{sauna:"A visit to our steam room can also help alleviate stress and calm the senses."},
+    amenityGuidance:{sauna:"GeoSea býður sérstaklega gufubað (steam room). Núverandi lýsingar staðfesta að þetta er gufubað, ekki þurr sauna; engin sérstök þurr- eða innrauð sauna er hluti af þessari afmörkuðu sjóbaðsaðstöðu. Gufubaðið er áfram í boði samkvæmt rekstraraðila; þetta er ekki staðfesting á framboði við ákveðna heimsókn."},
+  },
+  // 129: same actual 127 completed architect and independent engineering
+  // footprint as above. Two new explicit current independent sources:
+  // https://www.iceland-dream.com/guide/north/hofsos-swimming-pool
+  // @2027-01-02T00:03:13.276Z SHA6efc58eb5a7f3b053cba04d953038161679c06b6b7d1a318050fd2ab56795580;
+  // https://www.fartravel.is/iceland/attractions/hofsos-swimming-pool
+  // @00:03:13.596Z SHAad0a8cdfbaa9aa3a4de47763ed57d31326f8629c84573ad1c9e747068f285428.
+  // Current Laug.is confirms traditional changing rooms (unchanged digest
+  // b94e70d1... @00:03:13.774Z). No unrelated price or hot-pot count use.
+  {
+    sectionId:"is-sundlaugin-hofsosi",
+    destination:["Sundlaugin Hofsósi","","5716","Sundlaugin Hofsósi","Suðurbraut, 565 Hofsósi","outdoor",false],
+    website:"https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
+    url:"https://www.iceland-dream.com/guide/north/hofsos-swimming-pool",
+    checkedAt:"2027-01-02T00:03:13.276Z",digest:"6efc58eb5a7f3b053cba04d953038161679c06b6b7d1a318050fd2ab56795580",
+    poolNames:["Útilaug"],scopedPhysical118:true,validTo,until,prior:{sauna:blank},absent:["sauna"],
+    amenities:{sauna:"There is no sauna, bar or spa treatment at Hofsós."},
+    amenityGuidance:{sauna:"Afmarkað sundlaugarmannvirki á Hofsósi er útilaug með heitri baðaðstöðu og hefðbundnum búningsklefum. Núverandi sjálfstæðar lýsingar staðfesta sérstaklega að engin sauna er í sundlauginni. Þetta á aðeins við sundlaugina sjálfa, ekki aðra aðstöðu í þorpinu."},
+  },
+
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
