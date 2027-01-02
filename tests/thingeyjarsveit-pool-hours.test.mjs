@@ -104,6 +104,19 @@ test("Changed primary or shared municipality keeps per-venue last-good hours and
         { name: "Heitur pottur 40 °C", kind: "leisure", temperature: [40, 40], temperatureSource },
         { name: "Annar heitur pottur", kind: "leisure", temperatureApproximate: 37, temperatureSource },
       );
+    } else {
+      // The fixed-tower assessment is independently dated after the
+      // initial transport test. Keep every other last-good field exact.
+      assert.equal(expected.sections[0].amenities.divingTower, undefined);
+      expected.sections[0].amenities.divingTower = {
+        available: false,
+        source: {
+          url: "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus",
+          checkedAt: "2027-01-02T10:34:25.277Z",
+        },
+        validTo: "2027-06-30",
+        guidance: "Þingeyjarsveit lýsir lítilli sundlaug og einum heitum potti við Stórutjarnaskóla. Mynd sveitarfélagsins af sjálfri lauginni sýnir lága laugarbakka og ekkert fast stökkvirki. Uppgefið á við sundlaugina, ekki íþrótta- eða skólastarfsemi, og segir ekki til um hvort leyfilegt sé að stökkva.",
+      };
     }
     assert.deepEqual(get(expired, id), expected);
     assert.equal(water(get(expired, id).sections[0], "2027-02-01"), null);
