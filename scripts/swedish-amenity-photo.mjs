@@ -421,7 +421,63 @@ export async function readGrodisPhoto(url,fetchOfficial,fetchImpl=fetch){
  if(bytes.byteLength!==164214||digest!==grodisPhotoDigest||Buffer.from(bytes.subarray(0,4)).toString("ascii")!=="RIFF"||Buffer.from(bytes.subarray(8,12)).toString("ascii")!=="WEBP")throw Error("Grodis photograph changed");
  return {digest,text};
 }
-const photoReviews=[...grodisPhotoReviews,helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews,rorholmsRelaxReview,ansiaRelaxReview,...ramselePhotoReviews];
+export const solvikenPhotoArticle="https://www.hoganas.se/besok--upplev/badplatser-och-strander/har-kan-du-bada.html#SolvikeniMolle";
+export const solvikenPhotoIndependent="https://www.naturkartan.se/en/skane-lan/solviken-i-molle";
+export const solvikenAerial="https://uploads.naturkartan-cdn.se/cb060a90550f05f6324f000a54c948bc.jpg";
+export const solvikenPhotoDigest="e79c1579b8632075195a0ddf567fefd6c0fb01f41d29283d2215872bc6bc69fb";
+const solvikenCommon={
+ market:"se",facilityId:"solvikens-barnbassang",sectionId:"solvikens-barnbassang",
+ destination:["Solvikens barnbassäng","Mölle By- och Kulturförening","1284","Solvikens barnbassäng","Norra Strandvägen","outdoor",false],
+ website:solvikenPhotoArticle,url:solvikenPhotoArticle,checkedAt:"2027-01-02T10:36:29.909Z",validTo:"2027-05-31",
+ digest:solvikenPhotoDigest,proof:"Bassängen är endast 0,5 meter djup och är ej uppvärmd."
+};
+// Exact current local municipality describes one shallow unheated child-only
+// basin, and distinctly identifies the community operator and natural sea
+// bathing. Naturkartan's named, currently visible whole-bay aerial shows
+// the complete rectangular basin perimeter without a tower or second tub,
+// and no building/gym/sauna at the bare pool site. Reviewed through the
+// current public image search; bytes pinned below. Independent exact
+// firsthand https://beachkind.se/en/blogs/beachkind-stories/strander
+// 2027-01-02T10:35:55.034Z normalized SHA256
+// 458a06680f2e23073317f4c986eeca5c3523af43b877cf755c705f21ff6f5b70
+// corroborates separate kiddie pool, cold outdoor shower and playground.
+export const solvikenPhotoReviews=[
+ {...solvikenCommon,key:"divingTower",available:false,guidance:"Höganäs kommun beskriver Solvikens barnbassäng som en ouppvärmd utomhusbassäng, endast för barn och 0,5 meter djup. Den publicerade översiktsbilden av hela badområdet visar en enda grund barnbassäng utan fast hopptorn. Uppgiften avser inte den separata havsbadplatsens brygga eller klippor."},
+ {...solvikenCommon,key:"hotTub",available:false,guidance:"Den dokumenterade Solvikens barnbassäng är en vanlig grund ouppvärmd bassäng för barn. Kommunens beskrivning och Naturkartans översiktsbild anger inte någon separat bubbelpool inom själva barnbassängens badområde. Andra anläggningar i Mölle omfattas inte."},
+ {...solvikenCommon,key:"gym",available:false,guidance:"Solvikens barnbassäng är en liten separat grund utomhusbassäng vid stranden. Kommunens aktuella anläggningsbeskrivning och hela områdets översiktsbild visar ingen egen utrustad träningslokal eller gym inom själva barnbassängens badområde. Uppgiften avser inte Mölles övriga träningsanläggningar."},
+ {...solvikenCommon,key:"sauna",available:false,guidance:"Kommunens aktuella beskrivning av Solvikens barnbassäng och Naturkartans kompletta översiktsbild visar en grund ouppvärmd utomhusbassäng direkt vid strand och lekplats, utan en egen bastuanläggning i poolområdet. Uppgiften avser inte separata bastur i Mölle eller resten av Kullaberg."}
+];
+export function verifySolvikenPhotoPages(operator,independent){
+ const $=load(independent),path=new URL(solvikenAerial).pathname;
+ const images=$(".slideshow:not(.is-in-modal) .slideshow--media img[src]").filter((_,n)=>{try{return new URL($(n).attr("src"),solvikenPhotoIndependent).pathname===path&&new URL($(n).attr("src"),solvikenPhotoIndependent).origin===new URL(solvikenAerial).origin;}catch{return false;}});
+ const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike";
+ if($("base,head meta[http-equiv=refresh i]").length||images.length!==1||images.closest(hidden).length||
+  images.parents().addBack().toArray().some(n=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)/iu.test($(n).attr("style")??"")))throw Error("Solviken aerial attribution changed");
+ const a=nordicPageFingerprint(operator,solvikenPhotoArticle),d=nordicPageFingerprint(independent,solvikenPhotoIndependent),q=load(operator);
+ const title=q('[id="SolvikeniMolle"]');
+ if(title.length!==1||a.canonical!==solvikenPhotoArticle.split("#")[0]||a.title!=="Här kan du bada – Höganäs kommun"||
+    a.digest!=="eae783418e415a656ebf8daffc2887f7b3eaa18f0ee0cdb0cb851351b000b84c"||
+    !["Solvikens badplats sköts av Höganäs kommun, och bassängen sköts av Mölle Byaförening som också har en daglig tillsyn av den.","Bassängen som enbart är för barn",solvikenCommon.proof].every(p=>a.text.includes(p))||
+    d.title!=="Solviken — Naturkartan"||d.canonical!==""||
+    !["Solviken beach is a lovely rocky beach right at the foot of Kullaberg","for the little ones there is an outdoor pool (open 10-20) to play in","Address Norra Strandvägen"].every(p=>d.text.includes(p)))throw Error("Solviken exact child basin identity changed");
+ return a.text;
+}
+export async function readSolvikenPhoto(url,fetchOfficial,fetchImpl=fetch){
+ if(url!==solvikenPhotoArticle)throw Error("Wrong Solviken photograph publisher");
+ const [operator,independent]=await Promise.all([fetchOfficial(solvikenPhotoArticle),fetchOfficial(solvikenPhotoIndependent)]);
+ const text=verifySolvikenPhotoPages(operator,independent);
+ const r=await fetchSourceResponse(solvikenAerial,{redirect:"error",headers:{accept:"image/jpeg"},signal:AbortSignal.timeout(12000)},fetchImpl);
+ if(r.status!==200||r.redirected||r.url!==solvikenAerial||r.headers.has("refresh")||!/^image\/jpeg(?:;|$)/iu.test(r.headers.get("content-type")??"")||
+  (r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==2282062)){await r.body?.cancel();throw Error("Solviken aerial unavailable or changed");}
+ const bytes=await readSourceResponse(r,"bytes"),digest=verifiedSolvikenAerialBytes(bytes);
+ return {digest,text};
+}
+export function verifiedSolvikenAerialBytes(bytes){
+ const digest=createHash("sha256").update(bytes).digest("hex");
+ if(bytes.byteLength!==2282062||digest!==solvikenPhotoDigest||bytes[0]!==0xff||bytes[1]!==0xd8||bytes[2]!==0xff)throw Error("Solviken aerial changed");
+ return digest;
+}
+const photoReviews=[...solvikenPhotoReviews,...grodisPhotoReviews,helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews,rorholmsRelaxReview,ansiaRelaxReview,...ramselePhotoReviews];
 const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
  const review=photoReviews.find(r=>r.url===url);
  if(!review||article?.digest!==review.digest||typeof article.text!=="string")throw Error("Unverified Swedish photo review");
@@ -429,5 +485,5 @@ const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
 },"swedishAmenities");
 export const swedishPhotoAmenityPages=amenities.pages;
 export function refreshSwedishPhotoAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
- return amenities.refreshSweden(facilities,previousSections,url=>url===grodisPhotoArticle?readGrodisPhoto(url,fetchOfficial):url===ramselePhotoArticle?readRamselePhoto(url,fetchOfficial):url===ansiaRelaxArticle?readAnsiaRelax(url,fetchOfficial):url===rorholmsRelaxArticle?readRorholmsRelax(url,fetchOfficial):url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
+ return amenities.refreshSweden(facilities,previousSections,url=>url===solvikenPhotoArticle?readSolvikenPhoto(url,fetchOfficial):url===grodisPhotoArticle?readGrodisPhoto(url,fetchOfficial):url===ramselePhotoArticle?readRamselePhoto(url,fetchOfficial):url===ansiaRelaxArticle?readAnsiaRelax(url,fetchOfficial):url===rorholmsRelaxArticle?readRorholmsRelax(url,fetchOfficial):url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
 }
