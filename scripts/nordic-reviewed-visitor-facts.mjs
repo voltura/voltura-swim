@@ -27,6 +27,7 @@ import {applyTwoSaunaScope150} from "./norwegian-two-sauna-scope150.mjs";
 import {applySykkylvenTower150} from "./norwegian-sykkylven-tower150.mjs";
 import {applyFourSaunaScope150} from "./norwegian-four-sauna-scope150.mjs";
 import {applyThreePoolPhotos150} from "./norwegian-three-pool-photos150.mjs";
+import {applyThreePoolStructures151} from "./norwegian-three-pool-structures151.mjs";
 import {applyStovnerTower147} from "./norwegian-stovner-tower147.mjs";
 import {applyAustevollTower147} from "./norwegian-austevoll-tower147.mjs";
 import {applyAustrattTower146} from "./norwegian-austratt-tower146.mjs";
@@ -275,6 +276,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applySykkylvenTower150(market,facility,section,entry,checkedAt))changed=true;
   if(applyFourSaunaScope150(market,facility,section,entry,checkedAt))changed=true;
   if(applyThreePoolPhotos150(market,facility,section,entry,checkedAt))changed=true;
+  if(applyThreePoolStructures151(market,facility,section,entry,checkedAt))changed=true;
   if(applyStandaloneTower147(market,facility,section,entry,checkedAt))changed=true;
   if(applyValerPhysical143(market,facility,section,entry,checkedAt))changed=true;
   if(applyRoykenEvidence142(market,facility,section,entry,checkedAt))changed=true;
