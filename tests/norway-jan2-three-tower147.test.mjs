@@ -17,12 +17,12 @@ for(const r of threeTower147){
  assert.equal(applyThreeTower147("no",v,s,entry,at),false);
  });
  test(r.sectionId+" reject independent evidence, wrong geometry, source, site and review dates",()=>{
- for(const [mut,time] of [[(v,s)=>s.address="Other address",at],[(v,s)=>s.location=[0,0],at],[(v,s)=>s.pools[0].length=12.5,at],[(v,s)=>s.pools.push({name:"New basin"}),at],[(v,s)=>{s.sources.poolMeasurements={url:"https://example.org/",checkedAt:at};},at],[(v,s)=>{s.amenities.divingTower={available:true,source:{url:r.website,checkedAt:at}};},at],[(v,s)=>{s.amenities.divingTower={available:null,source:{url:r.website,checkedAt:at}};},at],[()=>{},"2027-01-02T08:00:00Z"],[()=>{},"2027-07-01T12:00:00Z"]]){
+ for(const [mut,time] of [[(v,s)=>s.address="Other address",at],[(v,s)=>s.location=[0,0],at],[(v,s)=>s.pools[0].length+=1,at],[(v,s)=>s.pools.push({name:"New basin"}),at],[(v,s)=>{s.sources.poolMeasurements={url:"https://example.org/",checkedAt:at};},at],[(v,s)=>{s.amenities.divingTower={available:true,source:{url:r.website,checkedAt:at}};},at],[(v,s)=>{s.amenities.divingTower={available:null,source:{url:r.website,checkedAt:at}};},at],[()=>{},"2027-01-02T08:00:00Z"],[()=>{},"2027-07-01T12:00:00Z"]]){
  const {v,s,entry}=draft(r);mut(v,s);const before=structuredClone(s);assert.equal(applyThreeTower147("no",v,s,entry,time),false);assert.deepEqual(s,before);
  }
  });
 }
-test("whole static review applies all nine exact sites only",async()=>{
+test("whole static review applies all ten exact sites only",async()=>{
  const actual=await refreshNordicCatalogue(structuredClone(seed),{now:new Date(at),reviewedSeed:seed,report:()=>{},canStartSource:()=>false,fetchImpl:()=>{throw Error("unexpected fetch")},download:()=>{throw Error("unexpected download")}});
  validateMarketCatalogue("no",actual,true);
  for(const r of threeTower147){const s=actual.facilities.find(x=>x.id===r.sectionId).sections[0];assert.equal(s.amenities.divingTower.available,false,r.sectionId);assert.equal(s.amenities.divingTower.validTo,"2027-06-30");assert.deepEqual(s.pools,draft(r).s.pools);}

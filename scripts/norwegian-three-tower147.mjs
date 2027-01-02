@@ -142,10 +142,23 @@ export const threeTower147=[
    {url:"https://kolbotnil.no/storage/media/241/conversions/Langhusbadet_SEPT2024-main.webp?v=1791395678",bytes:58858,sha256:"120140989b0967e758b98fcaeea48f11c1e6f4cbe1e890c8ee21398c0da7be7d"}],
   pools:[["Konkurransebasseng","lap",25]],basinSource:"https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/",
   guidance:"Kommunen og arkitekten dokumenterer ett fysisk konkurransebasseng i ferdige Langhusbadet, med tre baner med hev-/senkebunn. Kommunens og svømmeklubbens bilder av den ferdige hallen fra motsatte ender viser ikke eget fast hevet stupetårn. Lave startpaller er ikke stupetårn. Gjelder ikke Sofiemyr, regler, tillatelse eller sikkerhet ved stuping og hopping, eller dagens drift. Ny kontroll senest 30. juni 2027."
+ },
+ {sectionId:"no-eidebakken-svommehall",website:"https://www.lyngen.kommune.no/tjenester/kultur-og-fritid/svommehaller",
+  directory:"https://www.lyngen.kommune.no/tjenester/kultur-og-fritid/svommehaller",
+  destination:["Eidebakken svømmehall","Lyngen kommune","5536","Eidebakken svømmehall",null,"indoor",false],
+  url:"https://public.steelpool.se/projects/1/",checkedAt:"2027-01-02T08:33:21.469Z",articleCheckedAt:"2027-01-02T08:32:48.614Z",digest:"afa2b022b4a7df165b0ae00cce0f0861ae42e46701fb0ea39ec51781d4709034",
+  proof:"En ny simtränings- och terapibassäng installerades vid Eidebakken skole där befintlig bassäng revs. Mått: 12,5 x 8,5 x 1,1–2,1 m. Tillbehör: Banmarkeringar, startpallar, undervattensbelysning samt ramp för bättre tillgänglighet med dubbla ledstänger på varje sida.",
+  current:{checkedAt:"2027-01-02T08:33:02.522Z",digest:"5a54d7b7d9296fa44b55026551c952037745c4a605bc46a686c3f8bddf82027a",proof:"Eidebakken svømmehall Svømming for alle: fra 9.11.26"},
+  gallery:[
+   {url:"https://public.steelpool.se/_astro/05_Eidebakken_747x485.CemfxQHs_wdlLc.webp",bytes:78128,sha256:"9c42f9ef5af6cf65304c9b2c01207117d48165ffd3db8039be150484c0a3424d"},
+   {url:"https://img6.custompublish.com/getfile.php/4545598.2546.uqwusbbniwmpww/Regionale%2Binformasjonsm%C3%B8ter%2Bspillemidler%2Btil%2Banlegg%2Bog%2Bomr%C3%A5der%2Baugust-sept.2019.pdf?return=www.kafjord.kommune.no",bytes:3984061,sha256:"f30de9f7cbb5c01d731efa78a0bc42376f306c765f530898812d4929a6272875",page:3,proof:"Nyrenovert basseng ved Eidebakken skole, Lyngseidet"}],
+  pools:[["Svømmebasseng","teaching",12.5]],basinSource:"https://public.steelpool.se/projects/1/",emptyReviewedPool:true,receiptAt:"2027-01-01T11:46:36.232Z",seedReceiptAt:"2027-01-01T06:52:36.351Z",
+  guidance:"Kommunen stadfestar at Eidebakken svømmehall har publikumsbading. Bassengleverandøren dokumenterer eitt ferdig rehabilitert symje- og terapibasseng og komplett bassengutstyr; leverandøren og fylkeskommunen viser det same ferdige bassenget frå motsette endar utan eige fast heva stupetårn. Låge startpallar er ikkje stupetårn. Gjelder ikkje Lenangen, løyve, reglar eller tryggleik ved hopping og stup, eller dagens drift. Ny kontroll seinast 30. juni 2027."
  }
 ];
 function exactPools(s,r){
  if(s.poolCount!==undefined||s.pools?.length!==r.pools.length||!r.pools.every(([name,kind,length])=>s.pools.some(p=>p.name===name&&p.kind===kind&&p.length===length)))return false;
+ if(r.sectionId==="no-eidebakken-svommehall")return s.pools[0].width===8.5&&same(s.pools[0].depth,[1.1,2.1]);
  if(r.sectionId==="no-dalebadet")return s.pools[0].width===8.5&&same(s.pools[0].depth,[0.9,1.6]);
  if(r.sectionId==="no-kjolnesbadet")return s.pools[0].width===25&&s.pools[0].lanes===10&&same(s.pools[0].lanesSource,{url:r.basinSource,checkedAt:r.receiptAt});
  return true;
