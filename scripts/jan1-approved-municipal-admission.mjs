@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { normal } from "./stockholm.mjs";
+import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 
 // Exact adopted municipal documents, read in full with the normal bounded
 // official-source PDF reader. Page numbers are visitor-facing source anchors;
@@ -224,7 +225,68 @@ const arvika2027Products=[
   }
 ];
 
+// Signed council §158 p42 adopted the final 2027 fee table effective Jan 1. Moga remains closed for refurbishment; disclose statutory rates only, not current purchase availability.
+const moga2027Products=[
+  {
+    "docs": [
+      [
+        "https://www.svenljunga.se/download/18.7f89aca61a217036bd17e1/1796141507545/Kommunfullm%C3%A4ktiges%20protokoll%202026-11-23%2C%20%C2%A7%20141-163.pdf",
+        "6a6113decd5100d233ca31c58f62ba24f55c457039e8fcdfe0f0e3c0103b99d7"
+      ],
+      [
+        "https://www.svenljunga.se/download/18.db3ae06193aeb4017eb9c5/1798464473141/Taxor%20och%20avgifter%20inom%20samh%C3%A4llsbyggnadsn%C3%A4mndens%20verksamhetsomr%C3%A5de%202027.pdf",
+        "0e27da306049cbe81d0f96d57d0522c5cd3e662765184be942a626ccbe83cb5a"
+      ]
+    ],
+    "mogaClosure": "https://www.svenljunga.se/uppleva--gora/idrott-motion-och-friluftsliv/friskvardsanlaggning-moga-fritid",
+    "url": "https://www.svenljunga.se/download/18.db3ae06193aeb4017eb9c5/1798464473141/Taxor%20och%20avgifter%20inom%20samh%C3%A4llsbyggnadsn%C3%A4mndens%20verksamhetsomr%C3%A5de%202027.pdf#page=4",
+    "title": "Beslutad entrétaxa 2027 – simhallen stängd",
+    "scope": "Moga Fritid – INFORMATION: stängd för renovering, ej köpbar badentré",
+    "prices": [
+      "Barn och unga 2–19 år – 40 kr",
+      "Vuxen – 65 kr",
+      "Pensionär – 55 kr",
+      "Familj (2 vuxna och 2 barn) – 170 kr"
+    ],
+    "terms": [
+      "Simhallen är stängd för omfattande renovering från sommaren 2026 och cirka ett och ett halvt år framåt. Uppgifterna är kommunfullmäktiges beslutade taxa från 1 januari 2027, inte ett köp- eller öppningserbjudande medan anläggningen är stängd.",
+      "Inget exakt återöppningsdatum eller pris för 2028 är bekräftat. Kontrollera aktuella villkor och avgift när kommunen meddelar att simhallen öppnar igen.",
+      "Taxans ordinarie badavgifter fortsätter på sida 5."
+    ]
+  },
+  {
+    "docs": [
+      [
+        "https://www.svenljunga.se/download/18.7f89aca61a217036bd17e1/1796141507545/Kommunfullm%C3%A4ktiges%20protokoll%202026-11-23%2C%20%C2%A7%20141-163.pdf",
+        "6a6113decd5100d233ca31c58f62ba24f55c457039e8fcdfe0f0e3c0103b99d7"
+      ],
+      [
+        "https://www.svenljunga.se/download/18.db3ae06193aeb4017eb9c5/1798464473141/Taxor%20och%20avgifter%20inom%20samh%C3%A4llsbyggnadsn%C3%A4mndens%20verksamhetsomr%C3%A5de%202027.pdf",
+        "0e27da306049cbe81d0f96d57d0522c5cd3e662765184be942a626ccbe83cb5a"
+      ]
+    ],
+    "mogaClosure": "https://www.svenljunga.se/uppleva--gora/idrott-motion-och-friluftsliv/friskvardsanlaggning-moga-fritid",
+    "url": "https://www.svenljunga.se/download/18.db3ae06193aeb4017eb9c5/1798464473141/Taxor%20och%20avgifter%20inom%20samh%C3%A4llsbyggnadsn%C3%A4mndens%20verksamhetsomr%C3%A5de%202027.pdf#page=5",
+    "title": "Beslutade badkort 2027 – simhallen stängd",
+    "scope": "Moga Fritid – INFORMATION: badkort under stängning, ej köpbara",
+    "prices": [
+      "Rabattkort 10 bad, barn och unga 2–19 år – 350 kr",
+      "Rabattkort 10 bad, vuxen – 580 kr",
+      "Rabattkort 10 bad, pensionär – 495 kr",
+      "Årskort, barn och unga 2–19 år – 800 kr",
+      "Årskort, vuxen – 1 600 kr",
+      "Årskort, pensionär – 1 300 kr",
+      "Passerbricka vid rabatt- eller årskort, engångskostnad – 55 kr"
+    ],
+    "terms": [
+      "Simhallen är stängd för omfattande renovering från sommaren 2026 och cirka ett och ett halvt år framåt. Uppgifterna är kommunfullmäktiges beslutade taxa från 1 januari 2027, inte ett köp- eller öppningserbjudande medan anläggningen är stängd.",
+      "Inget exakt återöppningsdatum eller pris för 2028 är bekräftat. Kontrollera aktuella villkor och avgift när kommunen meddelar att simhallen öppnar igen."
+    ]
+  }
+];
+
 const owned = new Map([
+  ["moga-fritid-simhall",moga2027Products],
   ["arvika-simhall",arvika2027Products],
   ["dalbybadet",lundOutdoorProducts],["genarpsbadet",lundOutdoorProducts],["kallbybadet",lundOutdoorProducts],
   ["sandbybadet",lundOutdoorProducts],["veberodsbadet",lundOutdoorProducts],["hogevall",lundHogevallProducts],
@@ -357,9 +419,15 @@ export function cachedJan1ApprovedMunicipalAdmission(id, rule, previous, stamp, 
       JSON.stringify(previous.terms) !== JSON.stringify(product.terms)) return;
   return previous;
 }
-export async function collectJan1ApprovedMunicipalAdmission(rule, fetchOfficial, today, fingerprint = digest) {
+export async function collectJan1ApprovedMunicipalAdmission(rule, fetchOfficial, today, fingerprint = digest, article = nordicPageFingerprint) {
   const product = exact(rule);
   if (!period(today, product)) return { prices: [], terms: [] };
+  if (product.mogaClosure) {
+    const page=article(await fetchOfficial(product.mogaClosure),product.mogaClosure);
+    if(page.canonical!==product.mogaClosure || page.title!=="Friskvårdsanläggning Moga Fritid - Svenljunga.se" ||
+      page.digest!=="a78ce050f99d0b5741d0f14f1faba42fc043211cc16bdee0f6e9e2a3a35a27b7" ||
+      !page.text.includes("Simhallen Moga Fritid har stängt på grund av omfattande renovering från sommaren 2026 och cirka ett och ett halvt år framåt.")) throw Error("Moga renovation/visitor context changed");
+  }
   if (product.catalogue) {
     const $ = load(await fetchOfficial(product.catalogue));
     if ($("a[href]").filter((_, node) => {

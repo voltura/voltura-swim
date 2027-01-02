@@ -8142,6 +8142,26 @@
     {
       "url": "https://www.svenljunga.se/uppleva--gora/idrott-motion-och-friluftsliv/simhall-badhus",
       "title": "Information om renovering och entré"
+    },
+    {
+      "url": "https://www.svenljunga.se/download/18.db3ae06193aeb4017eb9c5/1798464473141/Taxor%20och%20avgifter%20inom%20samh%C3%A4llsbyggnadsn%C3%A4mndens%20verksamhetsomr%C3%A5de%202027.pdf#page=4",
+      "title": "Beslutad entrétaxa 2027 – simhallen stängd",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "moga-fritid-simhall",
+      "heading": "Moga Fritid – INFORMATION: stängd för renovering, ej köpbar badentré",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
+    },
+    {
+      "url": "https://www.svenljunga.se/download/18.db3ae06193aeb4017eb9c5/1798464473141/Taxor%20och%20avgifter%20inom%20samh%C3%A4llsbyggnadsn%C3%A4mndens%20verksamhetsomr%C3%A5de%202027.pdf#page=5",
+      "title": "Beslutade badkort 2027 – simhallen stängd",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "moga-fritid-simhall",
+      "heading": "Moga Fritid – INFORMATION: badkort under stängning, ej köpbara",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 7
     }
   ],
   "mossbylund-spa": [
