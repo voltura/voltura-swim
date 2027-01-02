@@ -1744,7 +1744,7 @@ test("Finnish entry-only sauna renewals require the unchanged operator and suppl
 test("Kulttuurisauna allows walk-in mornings only and changes sessions and entry gates on January 13", () => {
   const id = "fi-kulttuurisauna-helsinki";
   const old = {hours:[],exceptions:[]};
-  const {pool,review,source,result} = saunaRenewalSample(id,old);
+  const {pool,review,source,result,primary,second} = saunaRenewalSample(id,old);
   const section = { ...old, id, name:review.name, website:source.url, environment:review.environment,
     reservationOnly:true, notices:[], holidays:[], sources:{hours:source} };
   const facility = { id, name:review.name, municipalityCode:review.code, sections:[section] };
@@ -1756,7 +1756,10 @@ test("Kulttuurisauna allows walk-in mornings only and changes sessions and entry
   pool.applyDetails(facility,section);
   assert.equal(section.reservationOnly,false);
   assert.ok(pool.matches(facility,section));
-  assert.ok(result.exceptions.some(e=>e.from==="2027-01-06"&&e.to==="2027-01-06"&&e.kind==="entry"&&e.unconfirmed===true));
+  const current=pool.parse(primary,{...source,checkedAt:"2027-01-02T05:30:00Z"},id,second);
+  const entryUnknown=e=>e.from==="2027-01-06"&&e.to==="2027-01-06"&&e.kind==="entry"&&e.unconfirmed===true;
+  assert.equal(result.exceptions.filter(entryUnknown).length,0);
+  assert.equal(current.exceptions.filter(entryUnknown).length,1);
   assert.ok(pool.ownsPrevious(section,result,new Date(checkedAt)));
   const independent=structuredClone(section);
   independent.exceptions.push({from:"2027-01-05",to:"2027-01-05",kind:"entry",unconfirmed:true});
