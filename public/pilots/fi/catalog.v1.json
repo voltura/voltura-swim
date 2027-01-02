@@ -74481,36 +74481,7 @@
       ]
      },
      "address":"Rönöläntie 2, 95980 Ylläsjärvi",
-     "photos":[
-      {
-       "url":"https://www.ronola.fi/wp-content/uploads/2024/12/Ronolan-savottasauna-talvi-scaled.jpg",
-       "source":"https://www.ronola.fi/",
-       "publisher":"Rönölä",
-       "caption":"Bastu",
-       "cover":true
-      },
-      {
-       "url":"https://www.ronola.fi/wp-content/uploads/2024/10/Ronola_savottasauna_lauteet-scaled.jpg",
-       "source":"https://www.ronola.fi/",
-       "publisher":"Rönölä",
-       "caption":"Rönölän savusaunan lauteet ja kiuas, Kolari",
-       "cover":false
-      },
-      {
-       "url":"https://www.ronola.fi/wp-content/uploads/2025/06/Ronola_savottasauna_kesa_ranta-scaled.jpg",
-       "source":"https://www.ronola.fi/",
-       "publisher":"Rönölä",
-       "caption":"Rönölän savottasauna ja ranta kesällä, Kolari",
-       "cover":false
-      },
-      {
-       "url":"https://www.ronola.fi/wp-content/uploads/2024/12/Ronolan-savottasauna-avanto-revontulet-scaled.jpg",
-       "source":"https://www.ronola.fi/",
-       "publisher":"Rönölä",
-       "caption":"Rönölän savusaunan avanto revontulten alla, Kolari",
-       "cover":false
-      }
-     ],
+     "photos":[],
      "reservationOnly":false,
      "contact":{
       "email":"info@ronola.fi"

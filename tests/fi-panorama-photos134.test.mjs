@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { retireMisidentifiedPanoramaPhotos,retiredPanoramaPhotos } from "../scripts/fi-panorama-photos134.mjs";
+const seed=JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url),"utf8"));
+const at="2027-01-02T05:30:00Z";
+const id="fi-panoraamasauna-kolari";
+test("Remove only exact mislabeled Savotta photos from Panorama, not independent images or other destinations",()=>{
+  const f=structuredClone(seed.facilities.find(x=>x.id===id)),s=f.sections[0],cat={market:"fi",facilities:[f]};
+  assert.deepEqual(s.photos,[]);
+  const independent={url:"https://example.org/panorama.jpg",source:"https://example.org/",publisher:"Owner",caption:"Panorama",cover:true};
+  s.photos=[...structuredClone(retiredPanoramaPhotos),independent];
+  assert.equal(retireMisidentifiedPanoramaPhotos(cat,"2027-01-02T02:20:07.502Z"),false);
+  assert.equal(retireMisidentifiedPanoramaPhotos(cat,at),true);
+  assert.deepEqual(s.photos,[independent]);
+  assert.equal(retireMisidentifiedPanoramaPhotos(cat,at),false);
+  s.photos=structuredClone(retiredPanoramaPhotos);
+  s.location=[67,24];
+  assert.equal(retireMisidentifiedPanoramaPhotos(cat,at),false);
+  assert.equal(s.photos.length,4);
+});
