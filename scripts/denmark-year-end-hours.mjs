@@ -207,6 +207,11 @@ export const reviewedYearEnd = [
     proof: "09e5a9cea33cd513a250a0ad9ac17f4010d551cc469e8b9975ec5bf7ce8590b6",
     extraUrl: "https://ni-f.dk/",
     extraProof: "512df63a279b8507e920dace5829a42f087f373b85dc8bb5881f8aeb63c79d76",
+    // Both current operator pages still show the exact remaining holiday
+    // dates. The changed ordinary Wednesday/Friday table is not reviewed
+    // as a new standing schedule: Friday includes an undated meet notice.
+    successor: { from: saturday, proof: "4319343453d863cbc37ffd2b8d23b8cefe8c2abe7cbb2c616c0684f34d340d5e",
+      extraProof: "9d870fb467e491def97f5c78f0df6166d1f76839c410758c885f46c8510375e2" },
     last: sunday,
     schedule: nyborg },
   { id: "dk-nord-als-idraetscenter", name: "Nord-Als Idrætscenter", code: "540",
@@ -297,6 +302,7 @@ export function yearEndPool(legacy, project, verifyPoster, spec = reviewedYearEn
   const selected = source => source?.checkedAt && copenhagen.format(new Date(source.checkedAt)) >= from &&
     (!spec.reviewedAt || Date.parse(source.checkedAt) >= Date.parse(spec.reviewedAt));
   const ownProof = Symbol(spec.id);
+  const edition = source => spec.successor && copenhagen.format(new Date(source.checkedAt)) >= spec.successor.from ? spec.successor : spec;
   const draft = source => ({
     ...spec.schedule(project(source), source),
     ...(supplement && { hoursSupplement: { ...source, url: supplement } }),
@@ -316,7 +322,7 @@ export function yearEndPool(legacy, project, verifyPoster, spec = reviewedYearEn
             name => section.pools.some(p => p.name === name))) throw Error("Danish swimming destination changed");
       if (spec.extraUrl) {
         const extra = await fetchNordicSource(spec.extraUrl, { fetchImpl });
-        if (winterDocument(extra).digest !== spec.extraProof) throw Error(spec.extraUrl + " supplementary hours need review");
+        if (winterDocument(extra).digest !== edition(source).extraProof) throw Error(spec.extraUrl + " supplementary hours need review");
       }
       for (const poster of spec.posters ?? []) await verifyPoster(html, poster, fetchImpl);
       return ownProof;
@@ -328,7 +334,7 @@ export function yearEndPool(legacy, project, verifyPoster, spec = reviewedYearEn
       }
       const today = copenhagen.format(new Date(source.checkedAt));
       if (source.url !== url || id !== spec.id || proof !== ownProof || today > (spec.last ?? through) ||
-          winterDocument(html).digest !== spec.proof) throw Error(spec.id + " public winter timetable needs review");
+          winterDocument(html).digest !== edition(source).proof) throw Error(spec.id + " public winter timetable needs review");
       return draft(source);
     },
     retainRegular(section, next) {

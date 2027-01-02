@@ -2148,3 +2148,28 @@ test("Räyskälä New Year's Eve is a named gender-specific extra shift, not mix
   assert.ok(!winter.exceptions.some(row => row.from === "2026-12-31" && row.intervals?.length));
   assert.ok(large.exceptions.some(row => row.from === "2027-01-01" && row.unconfirmed));
 });
+
+test("Nyborg January 2 exact successor retains the dated weekend and historical regular proof", async()=>{
+  const spec = reviewedYearEnd.find(x=>x.id==="dk-nyborg-svoemme-og-badeland");
+  const source={url:"https://ni-f.dk/aabningstider/",checkedAt:"2027-01-02T04:58:30.663Z"};
+  const old={...source,checkedAt:"2026-12-14T12:15:18.798Z"};
+  const current=winterFixture+"<p>New ordinary Friday note</p>";
+  const currentExtra=supplement+"<p>New ordinary Friday note</p>";
+  const prior=stamp=>({hours:[{label:"Offentlig svømning",kind:"swim",facilityOnly:true,source:stamp,
+    week:Array.from({length:7},()=>[{start:540,end:840}]),notes:[]}],exceptions:[]});
+  const section={id:spec.id,name:spec.name,website:spec.website,environment:"indoor",holidays:[],...prior(old),sources:{hours:old}};
+  const facility={id:spec.id,name:spec.name,municipalityCode:spec.code,sections:[section]};
+  const wrapper=yearEndPool({id:spec.id,url:source.url},prior,()=>{},{
+    ...spec,proof:winterDocument(winterFixture).digest,extraProof:winterDocument(supplement).digest,
+    successor:{from:"2027-01-02",proof:winterDocument(current).digest,extraProof:winterDocument(currentExtra).digest}});
+  const ctx={facility,section,source,html:current,fetchImpl:async()=>new Response(currentExtra,{headers:{"content-type":"text/html"}})};
+  const receipt=await wrapper.extra(ctx);
+  const next=wrapper.retainRegular(section,wrapper.parse(current,source,spec.id,receipt));
+  assert.deepEqual(next.hours[1].source,old);
+  assert.equal(next.hours[0].validTo,"2027-01-03");
+  assert.deepEqual(next.exceptions.at(-2).intervals,[{start:600,end:930}]);
+  assert.deepEqual(next.exceptions.at(-1).intervals,[{start:480,end:810}]);
+  assert.throws(()=>wrapper.parse(winterFixture,source,spec.id,receipt),/review/u);
+  await assert.rejects(wrapper.extra({...ctx,fetchImpl:async()=>new Response(supplement,{headers:{"content-type":"text/html"}})}),/review/u);
+  assert.throws(()=>wrapper.parse(current,{...source,checkedAt:"2027-01-04T00:00:00Z"},spec.id,receipt),/review/u);
+});
