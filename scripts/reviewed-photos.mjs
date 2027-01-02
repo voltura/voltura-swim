@@ -85,7 +85,18 @@ function stripBrammingCover(facility, section, photos) {
 // fi-oittaan-talviuintipaikka-espoo 2667x1620 SHA256 e210d725bc2ef69d42f6fd7a28529eb4fcde8225a79b74c92dccabf3f8eb36de
 // fi-matinkylan-talviuintipaikka-espoo 3000x1853 SHA256 1a42ebf175088ffafcae4ac002a99ef8f0e1e66d8813d5febcdbedfe3b347c83
 // fi-kuusijarven-talviuimapaikka 1200x630 SHA256 a4ebf90ab7d05feaf02ed71bf9c60fd7824acc3e35e02c5729a58ecc036eccb1
+// Höyry operator homepage 800x600 SHA256 e16f7c1d203433967476a863d7751bf92294ec6fbcB301d780619398bd73b4eb; same exact sauna photo on Visit Uusikaupunki.
 const exactPoolPhotoDestinations = {
+  "fi-saunalaituri-hoyry-uusikaupunki": [
+    "Saunalaituri Höyry",
+    "Saunalaituri Höyry",
+    "895",
+    "Saunalaituri Höyry",
+    "Pilssitie 23, 23500 Uusikaupunki",
+    "mixed",
+    true,
+    "https://saunalaiturihoyry.fi/hinnasto/"
+  ],
   "fi-santtion-talviuintipaikka-uusikaupunki": [
     "Santtion talviuintipaikka",
     "Uudenkaupungin kaupunki",
