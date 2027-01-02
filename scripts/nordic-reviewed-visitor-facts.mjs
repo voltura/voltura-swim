@@ -1,3 +1,4 @@
+import {applyNarvikGroups135} from "./norwegian-narvik-groups135.mjs";
 import {applySolaOrdinary135} from "./norwegian-sola-ordinary135.mjs";
 import {recordFaxePool135} from "./danish-faxe-pool135.mjs";
 import {applyUndarheimGroups134} from "./norwegian-undarheim-groups134.mjs";
@@ -157,6 +158,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyFroyaAbsence134(market,facility,section,entry,checkedAt))changed=true;
   if(applyUndarheimGroups134(market,facility,section,entry,checkedAt))changed=true;
   if(applySolaOrdinary135(market,facility,section,entry,checkedAt))changed=true;
+  if(applyNarvikGroups135(market,facility,section,entry,checkedAt))changed=true;
   if(market==="is"&&applyForestBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applySuldalBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applyFlakeDatePrice123(facility,section,entry,checkedAt))changed=true;
