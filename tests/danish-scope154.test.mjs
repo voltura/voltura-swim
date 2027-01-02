@@ -1,0 +1,9 @@
+import test from "node:test";import assert from "node:assert/strict";
+import seed from "../public/pilots/dk/catalog.v1.json" with {type:"json"};
+import {applyDkScope154 as apply,dkScope154 as rows} from "../scripts/danish-scope154.mjs";
+import {applyNordicVisitorReview} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+const time="2027-01-02T11:24:00Z";
+function draft(r){const f=seed.facilities.find(f=>f.id===r.sectionId),v=structuredClone(f),s=v.sections[0];return {v,s,entry:{facility:f,section:f.sections[0]}};}
+test("exact current scoped reviews change only the reviewed field including sources",()=>{for(const r of rows){const {v,s,entry}=draft(r),before=structuredClone(v);assert.equal(apply("dk",v,s,entry,time),true);assert.deepEqual(s.amenities[r.field],{available:r.available,source:{url:r.url,checkedAt:r.checkedAt},validTo:r.validTo,guidance:r.guidance});before.sections[0].amenities[r.field]=s.amenities[r.field];assert.deepEqual(before,v);assert.equal(apply("dk",v,s,entry,time),false);}});
+test("rejects foreign destination, new basin, changed structure and expired date",()=>{for(const r of rows)for(const [mut,at,m] of [[(v,s)=>s.pools.push({kind:"leisure"}),time,"dk"],[(v,s)=>s.address="Other",time,"dk"],[(v,_s)=>v.sections.push({id:"unrelated"}),time,"dk"],[()=>{},"2027-01-02T09:30:00Z","dk"],[()=>{},"2028-01-01T00:00:00Z","dk"],[()=>{},time,"is"]]){const {v,s,entry}=draft(r);mut(v,s);const before=structuredClone(v);assert.equal(apply(m,v,s,entry,at),false);assert.deepEqual(before,v);}});
+test("preserves known live facts and visitor review entrypoint",()=>{for(const r of rows){const {v,s,entry}=draft(r),known={available:!r.available,source:{url:r.website,checkedAt:time}};s.amenities[r.field]=known;assert.equal(apply("dk",v,s,entry,time),false);assert.deepEqual(s.amenities[r.field],known);const a=draft(r);applyNordicVisitorReview("dk",a.v,a.s,a.entry,time);assert.equal(a.s.amenities[r.field].available,r.available);}});
