@@ -1,3 +1,4 @@
+import {billingehusGeometryRoute155,vadstenaEntranceRoute155} from "./swedish-billingehus-vadstena-155.mjs";
 import {sliteGeometryRoute154} from "./swedish-slite-pool-geometry-154.mjs";
 import { satraBrunnRoutes } from "./swedish-satra-brunn-pool-access.mjs";
 import { vastervikClubRoutes } from "./swedish-vastervik-club-amenities.mjs";
@@ -103,6 +104,10 @@ export async function collectionRoutes(catalogue, now, refresh) {
       if(mossebergWater)plan(s.id,"temperature","mossebergPublicPoolWater",mossebergWater);
       const sliteGeometry=sliteGeometryRoute154(f,s,today);
       if(sliteGeometry)plan(s.id,"dimensions","sliteOwnerQuestionnaireGeometry154",sliteGeometry,undefined,"2027-12-31");
+      const billingGeometry=billingehusGeometryRoute155(f,s,today);
+      if(billingGeometry)plan(s.id,"dimensions","billingehusCompletedOutdoorPair155",billingGeometry,undefined,"2027-12-31");
+      const vadstenaEntrance=vadstenaEntranceRoute155(f,s,today);
+      if(vadstenaEntrance)plan(s.id,"visitor","vadstenaExactSpaEntrance155",vadstenaEntrance,undefined,"2027-12-31");
       const campingPool=campingMemberPoolRoute(f,s);
       if(campingPool)plan(s.id,"dimensions","campingMemberPool",campingPool);
       const programme = ornskoldsvikProgrammeRoute(f,s);
