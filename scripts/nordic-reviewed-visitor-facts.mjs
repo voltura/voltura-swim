@@ -1,3 +1,4 @@
+import {applyAxFloat156} from "./aland-float156.mjs";
 import {applyGrettislaug156} from "./iceland-grettislaug156.mjs";
 import {applyBakkaflot156} from "./iceland-bakkaflot156.mjs";
 import {applyHeydalur156} from "./iceland-heydalur156.mjs";
@@ -277,6 +278,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyRuralPools151(market,facility,section,entry,checkedAt))changed=true;
   if(applyAxPhysical152(market,facility,section,entry,checkedAt))changed=true;
   if(applyAxPhysical153(market,facility,section,entry,checkedAt))changed=true;
+  if(applyAxFloat156(market,facility,section,entry,checkedAt))changed=true;
   if(applyDkCampingPhysical153(market,facility,section,entry,checkedAt))changed=true;
   if(applyDkScope154(market,facility,section,entry,checkedAt))changed=true;
   if(applyDkAccess154(market,facility,section,entry,checkedAt))changed=true;
