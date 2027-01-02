@@ -1,0 +1,22 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {nordicTicketReviews,recordNordicTicket} from "../scripts/nordic-reviewed-tickets.mjs";
+import {matchesReviewedArticleDigest} from "../scripts/norwegian-roros-article-editions.mjs";
+import {naestvedCurrentDigest144,naestvedCurrentObserved144} from "../scripts/danish-naestved-article-editions144.mjs";
+test("reviewed Næstved successor edition refreshes only the original 2027 tariff after exact current observation",()=>{
+ const [old,next]=nordicTicketReviews.get("dk-naestved-svoemmehal").toSorted((a,b)=>Date.parse(a.from??a.checkedAt)-Date.parse(b.from??b.checkedAt));
+ assert.equal(matchesReviewedArticleDigest(old,naestvedCurrentDigest144,naestvedCurrentObserved144),false);
+ assert.equal(matchesReviewedArticleDigest(next,naestvedCurrentDigest144,"2027-01-02T06:27:59Z"),false);
+ assert.equal(matchesReviewedArticleDigest(next,naestvedCurrentDigest144,naestvedCurrentObserved144),true);
+ assert.equal(matchesReviewedArticleDigest(next,naestvedCurrentDigest144,"2028-01-01T00:00:00Z"),false);
+ assert.equal(matchesReviewedArticleDigest({...next,sectionId:"dk-fladsaa-svoemmehal"},naestvedCurrentDigest144,naestvedCurrentObserved144),false);
+ assert.equal(matchesReviewedArticleDigest({...next,url:"https://example.invalid"},naestvedCurrentDigest144,naestvedCurrentObserved144),false);
+ assert.equal(matchesReviewedArticleDigest({...next,offer:{scope:"different"}},naestvedCurrentDigest144,naestvedCurrentObserved144),false);
+ assert.equal(matchesReviewedArticleDigest(next,"0".repeat(64),naestvedCurrentObserved144),false);
+ const s={id:next.sectionId,admission:[]};
+ assert.equal(recordNordicTicket(s,next,{url:next.url,checkedAt:naestvedCurrentObserved144},true),true);
+ assert.deepEqual(s.admission[0].prices,next.offer.prices);
+ assert.equal(s.admission[0].checkedAt,naestvedCurrentObserved144);
+ const unrelated={id:s.id,admission:[{title:"Independent ticket",prices:["90 kr."],url:next.url,checkedAt:naestvedCurrentObserved144}]};
+ assert.equal(recordNordicTicket(unrelated,next,{url:next.url,checkedAt:naestvedCurrentObserved144},true),false);
+});
