@@ -1,3 +1,4 @@
+import {applyHotelNorgeOrdinary134} from "./norwegian-hotel-norge-ordinary134.mjs";
 import {applyNannestadAbsence133} from "./norwegian-nannestad-absence133.mjs";
 import {applySortlandAbsence133} from "./norwegian-sortland-absence133.mjs";
 import {applyAskoyGroup133} from "./norwegian-askoy-group133.mjs";
@@ -145,6 +146,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyAskoyGroup133(market,facility,section,entry,checkedAt))changed=true;
   if(applySortlandAbsence133(market,facility,section,entry,checkedAt))changed=true;
   if(applyNannestadAbsence133(market,facility,section,entry,checkedAt))changed=true;
+  if(applyHotelNorgeOrdinary134(market,facility,section,entry,checkedAt))changed=true;
   if(market==="is"&&applyForestBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applySuldalBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applyFlakeDatePrice123(facility,section,entry,checkedAt))changed=true;
