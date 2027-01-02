@@ -381,7 +381,47 @@ export async function readRamselePhoto(url,fetchOfficial,fetchImpl=fetch){
  if(aerialBytes.byteLength!==1011296||aerialDigest!==ramseleAerialDigest||Buffer.from(aerialBytes.subarray(0,4)).toString("ascii")!=="RIFF"||Buffer.from(aerialBytes.subarray(8,12)).toString("ascii")!=="WEBP")throw Error("Ramsele pool aerial changed");
  return {digest,text};
 }
-const photoReviews=[helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews,rorholmsRelaxReview,ansiaRelaxReview,...ramselePhotoReviews];
+export const grodisPhotoArticle="https://www.bjorkbacken.se/sv/vattenlekpark-grodis-i-vimmerby";
+export const grodisPhotoIndependent="https://www.vimmerby.com/se-gora/bjorkbackens-aventyrsgolf-och-vattenlekplats/";
+export const grodisAerial="https://www.bjorkbacken.se/sites/cb_bjorkbacken/files/styles/slide_large/public/Bj%C3%B6rkbacken%20Dr%C3%B6nare%20%281%20av%206%292.jpg.webp";
+export const grodisPhotoDigest="300b47159bf98bdd1c1e6af651d6512458c170441f5553d1be152a52047001bd";
+const grodisCommon={
+ market:"se",facilityId:"vattenlekpark-grodis",sectionId:"vattenlekpark-grodis",
+ destination:["Vattenlekpark Grodis","Björkbacken","0884","Vattenlekpark Grodis","Traktorgatan 3","outdoor",false],
+ website:grodisPhotoArticle,url:grodisPhotoArticle,checkedAt:"2027-01-02T10:05:00.000Z",validTo:"2027-05-31",
+ digest:grodisPhotoDigest,proof:"fyra tempererade pooler med ett djup mellan 30 cm och 1 meter"
+};
+// Owner's linked aerial shows all four shallow basins, their waterplay
+// fixtures and dozens of dedicated reclining loungers across the grass.
+// Separate current independent DMO corroborates all four small basins.
+// The coffee-cup waterplay is not a classified spa/hot tub.
+export const grodisPhotoReviews=[
+ {...grodisCommon,key:"divingTower",available:false,guidance:"Grodis fyra dokumenterade pooler är 0,30–1 meter djupa. Operatörens flygbild visar alla fyra och lekutrustningen utan fast upphöjt hopptorn. Vattenlekställningar och rutschkanor är inte hopptorn. Kontrollera årets säsong och badregler."},
+ {...grodisCommon,key:"relaxArea",available:true,guidance:"Björkbackens aktuella flygbild av Vattenlekpark Grodis visar en stor gräsyta med särskilda solstolar runt de fyra utomhuspoolerna. Detta avser en anordnad yta för vila i solen inne på vattenlekparkens område, inte hotellets separata spa eller restaurang. Ingen garanti för ledig stol eller öppettider."}
+];
+export function verifyGrodisPhotoPages(operator,independent){
+ const $=load(operator),path=new URL(grodisAerial).pathname;
+ const photo=$("main img[src]").filter((_,n)=>{try{return new URL($(n).attr("src"),grodisPhotoArticle).pathname===path;}catch{return false;}});
+ const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike";
+ if($("base,head meta[http-equiv=refresh i]").length||photo.length!==1||photo.attr("alt")!=="Drönarbild av poolområdet på Björkbacken"||photo.closest(hidden).length||
+  photo.parents().addBack().toArray().some(n=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)/iu.test($(n).attr("style")??"")))throw Error("Grodis photo binding changed");
+ const a=nordicPageFingerprint(operator,grodisPhotoArticle),d=nordicPageFingerprint(independent,grodisPhotoIndependent);
+ if(a.title!=="Vattenlekpark Grodis i Vimmerby | Lek & bad för hela familjen | Björkbacken"||a.canonical!==grodisPhotoArticle||!a.text.includes(grodisCommon.proof)||
+  d.canonical!==grodisPhotoIndependent||d.title!=="Björkbackens Äventyrsgolf och Vattenlekplats - Vimmerby Turistbyrå"||!d.text.includes("fyra mindre tempererade bassänger."))throw Error("Grodis exact site identity changed");
+ return a.text;
+}
+export async function readGrodisPhoto(url,fetchOfficial,fetchImpl=fetch){
+ if(url!==grodisPhotoArticle)throw Error("Wrong Grodis photograph publisher");
+ const [operator,independent]=await Promise.all([fetchOfficial(grodisPhotoArticle),fetchOfficial(grodisPhotoIndependent)]);
+ const text=verifyGrodisPhotoPages(operator,independent);
+ const r=await fetchSourceResponse(grodisAerial,{redirect:"error",headers:{accept:"image/webp"},signal:AbortSignal.timeout(12000)},fetchImpl);
+ if(r.status!==200||r.redirected||r.url!==grodisAerial||r.headers.has("refresh")||!/^(?:image\/webp|application\/octet-stream)(?:;|$)/iu.test(r.headers.get("content-type")??"")||
+  (r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==164214)){await r.body?.cancel();throw Error("Grodis aerial unavailable or changed");}
+ const bytes=await readSourceResponse(r,"bytes"),digest=createHash("sha256").update(bytes).digest("hex");
+ if(bytes.byteLength!==164214||digest!==grodisPhotoDigest||Buffer.from(bytes.subarray(0,4)).toString("ascii")!=="RIFF"||Buffer.from(bytes.subarray(8,12)).toString("ascii")!=="WEBP")throw Error("Grodis photograph changed");
+ return {digest,text};
+}
+const photoReviews=[...grodisPhotoReviews,helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews,rorholmsRelaxReview,ansiaRelaxReview,...ramselePhotoReviews];
 const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
  const review=photoReviews.find(r=>r.url===url);
  if(!review||article?.digest!==review.digest||typeof article.text!=="string")throw Error("Unverified Swedish photo review");
@@ -389,5 +429,5 @@ const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
 },"swedishAmenities");
 export const swedishPhotoAmenityPages=amenities.pages;
 export function refreshSwedishPhotoAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
- return amenities.refreshSweden(facilities,previousSections,url=>url===ramselePhotoArticle?readRamselePhoto(url,fetchOfficial):url===ansiaRelaxArticle?readAnsiaRelax(url,fetchOfficial):url===rorholmsRelaxArticle?readRorholmsRelax(url,fetchOfficial):url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
+ return amenities.refreshSweden(facilities,previousSections,url=>url===grodisPhotoArticle?readGrodisPhoto(url,fetchOfficial):url===ramselePhotoArticle?readRamselePhoto(url,fetchOfficial):url===ansiaRelaxArticle?readAnsiaRelax(url,fetchOfficial):url===rorholmsRelaxArticle?readRorholmsRelax(url,fetchOfficial):url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
 }
