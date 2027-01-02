@@ -392,6 +392,33 @@ function matchesExactPoolPhoto(facility,section){
   ])===JSON.stringify(destination);
 }
 
+// The named gallery changed its pool image in December 2026. Preserve the
+// existing thumbnail cache key while exposing the new live gallery preview.
+// Native current publisher photo reviewed January 2, SHA256
+// 8d0972cc324ae17ef282784e0ccec4b78fc38f98c80735e02a2159ec6f667308.
+const seydisOldPhoto="https://sundlaugar.is/wp-content/uploads/2016/11/Seydisfjordur-2021.jpg";
+const seydisCurrentPhoto="https://sundlaugar.is/wp-content/uploads/2026/12/Seydisfjordur-Custom.jpg";
+const seydisPhotoSource="https://sundlaugar.is/sundlaugasafn/sundholl-seydisfjardar-2/";
+function matchesSeydisPhoto(facility,section){
+  return facility.id==="is-sundholl-seydisfjardar" && facility.sections.length===1 &&
+    facility.name==="Sundhöll Seyðisfjarðar" && facility.operator==="" && facility.municipalityCode==="7400" &&
+    section.id===facility.id && section.name===facility.name &&
+    section.address==="Suðurgötu 5, 710 Seyðisfjörður" && section.environment==="mixed" &&
+    !section.reservationOnly && section.website==="https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod/crc32";
+}
+function repairSeydisPhoto(photos, additions){
+  if (!additions.some(p=>p.url===seydisOldPhoto && p.preview===seydisCurrentPhoto && p.source===seydisPhotoSource && p.publisher==="sundlaugar.is")) return photos;
+  if (photos.some(p=>p.url===seydisCurrentPhoto)) return photos;
+  let changed=false;
+  const repaired=photos.map(p=>{
+    if(p.url!==seydisOldPhoto || p.source!==seydisPhotoSource || p.publisher!=="sundlaugar.is" ||
+       (p.preview && p.preview!==seydisOldPhoto)) return p;
+    changed=true;
+    return {...p, preview:seydisCurrentPhoto};
+  });
+  return changed?repaired:photos;
+}
+
 function stripRejectedCover(section, photos) {
   const rejected = rejectedCoverUrls.get(section.id);
   if (!rejected || !photos.some(photo => photo.url === rejected)) return photos;
@@ -407,11 +434,16 @@ export function applyReviewedPhotos(facilities, sources = reviewedPhotos, destin
     const additions = sources[section.id];
     if (!Array.isArray(additions) || !additions.length ||
         (section.id==="dk-bramming-svoemmehal"&&!matchesBrammingPhoto(facility,section))||
-        !matchesExactPoolPhoto(facility,section)) continue;
+        !matchesExactPoolPhoto(facility,section) ||
+        (section.id==="is-sundholl-seydisfjardar" && !matchesSeydisPhoto(facility,section))) continue;
 
     const policy = destinationPolicy(facility,section);
     if (policy === "skip") continue;
-    const baseline = section.photos ?? [];
+    let baseline = section.photos ?? [];
+    if (section.id==="is-sundholl-seydisfjardar") {
+      const repaired=repairSeydisPhoto(baseline,additions);
+      if(repaired!==baseline){ section.photos=repaired; baseline=repaired; changed++; }
+    }
     if (policy === "append-only") {
       const known = new Set(baseline.flatMap(photo => [photo.url,photo.preview].filter(Boolean)));
       const newPhotos = [];
