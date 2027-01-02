@@ -6,6 +6,42 @@ import {fetchSourceResponse,readSourceResponse} from "./source-response.mjs";
 // Current venue-bound source images visually inspected in memory; only immutable source
 // digests are retained. The photographs establish ordinary seating, not separate spa lounges.
 export const currentPhotoSeatingDossiers160=[
+  // Current municipal pool photo corroborates the exact completed seating, image digest 3710c2691c3f5bbaeb8498360bc50d5bff6ac7fce21f1537305ec4596312b917. Architect's detail photograph of wood bench digest 5e3f6b4446e89f984c0aa5a732c740e29305a35f0da1dae42e3c5f4b53fad09f.
+  {
+    "facilityId": "forsgrenska-badet",
+    "sectionId": "forsgrenska-badet",
+    "destination": [
+      "Forsgrénska badet",
+      "Stockholms stad",
+      "0180",
+      "Forsgrénska badet",
+      "Medborgarplatsen 6",
+      "indoor",
+      false
+    ],
+    "website": "https://motionera.stockholm/trana-gymma-simma/forsgrenska-badet/",
+    "url": "https://www.filterstudio.se/forsgrenska-badet",
+    "title": "FORSGRENSKA | FILTER STUDIO",
+    "canonical": "https://www.filterstudio.se/forsgrenska-badet",
+    "proof": "Badet behöver inte längre uppfylla tävlingskrav utan bara tjäna för rekreation.",
+    "photo": "https://static.wixstatic.com/media/88de92_172e172c566748e6adc0972580f4143d~mv2.jpg/v1/crop/x_0,y_0,w_2378,h_1588/fill/w_980,h_654,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Forsgrenska_Badet_EF-09.jpg",
+    "alt": "Forsgrenska_Badet_EF-09.jpg",
+    "bytes": 261253,
+    "digest": "36c4ee164044c5d9a3d214f332fb0518d56d7cbfd4681b690aff9e547c93711c",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://motionera.stockholm/trana-gymma-simma/forsgrenska-badet/",
+        "Forsgrénska badet - Stockholms stad",
+        "https://motionera.stockholm/trana-gymma-simma/forsgrenska-badet/",
+        "Forsgrénska badet ligger mitt på Södermalm i Medborgarhuset."
+      ]
+    ],
+    "guidance": "Inredningsarkitektens färdigställda bild från renoveringen 2020 visar fasta träbänkar i nischer längs bassängens väggar. Stadens nuvarande bild av simbassängen visar samma bänkar. Uppgiften avser vanlig sittyta vid inomhusbadet, inte separat spaavdelning.",
+    "checkedAt": "2027-01-02T15:19:00Z",
+    "validTo": "2027-06-30"
+  },
   {
     "facilityId": "delphinenbadet",
     "sectionId": "delphinenbadet",
