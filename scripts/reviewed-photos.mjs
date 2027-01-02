@@ -87,6 +87,10 @@ function stripBrammingCover(facility, section, photos) {
 // fi-kuusijarven-talviuimapaikka 1200x630 SHA256 a4ebf90ab7d05feaf02ed71bf9c60fd7824acc3e35e02c5729a58ecc036eccb1
 // Höyry operator homepage 800x600 SHA256 e16f7c1d203433967476a863d7751bf92294ec6fbcB301d780619398bd73b4eb; same exact sauna photo on Visit Uusikaupunki.
 const exactPoolPhotoDestinations = {
+  // Exact municipal article photo showing the light adjustable-floor
+  // section in the new Våler hall. Native 586x330 SHA256
+  // 0ab9ffc872429421f001120631b428d00b567e068050dec7a384d1a8914b4038.
+  "no-valer-ostfold-svommehall":["Våler svømmehall","Vansjø/Svinndal IL","3114","Våler svømmehall","Skoleveien 1, 1592 Våler i Østfold","indoor",false,"https://www.valer.kommune.no/aktuelt/na-apnes-svommehallen-pa-valer-ungdomsskole"],
   // Current municipal Service Map exact named unit photos, Jan2 visual review:
   // Hanikka 4000x3000 SHA256 eb2cd62c2847b4749848d36b4541e3760999e4b091c2c473642feca6f22b5cb5
   // Kivenlahti 4000x3012 SHA256 cdd8efb68f4e7695ccba86f45a04c5306fd9b14a20d5a2b1eb2c65907c8d28cb

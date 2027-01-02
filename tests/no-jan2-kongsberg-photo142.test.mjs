@@ -3,8 +3,7 @@ import assert from "node:assert/strict";
 import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
 import photos from "../data/reviewed-photos.json" with {type:"json"};
 import {applyReviewedPhotos} from "../scripts/reviewed-photos.mjs";
-const id="no-kongsberg-svommehall";
-test("Kongsberg exact municipal pool photo preserves existing cover and all unrelated facts",()=>{
+for(const id of ["no-kongsberg-svommehall","no-valer-ostfold-svommehall"])test(id+" exact municipal pool photo preserves existing cover and all unrelated facts",()=>{
   const f=structuredClone(catalogue.facilities.find(f=>f.id===id)),s=f.sections[0];
   const prior=structuredClone(f);
   assert.equal(applyReviewedPhotos([f]),1);
