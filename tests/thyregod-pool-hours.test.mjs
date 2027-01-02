@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { load } from "cheerio";
 import { thyregodId, thyregodUrl, parseThyregodHours, ownsThyregodPrevious } from "../scripts/thyregod-pool-hours.mjs";
-import { thyregodPosterUrl } from "../scripts/thyregod-holiday-poster.mjs";
+import { thyregodPosterUrl, fetchThyregodHolidayPosters } from "../scripts/thyregod-holiday-poster.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { availability, hoursFor, plannedSwimWindows } from "../src/availability.ts";
 
@@ -97,6 +97,17 @@ test("Thyregod current last-good holiday programme ownership survives only exact
   s.exceptions.push({from:"2027-01-05",to:"2027-01-05",intervals:[]});
   assert.equal(ownsThyregodPrevious(s,fixture,source,approvedDigests),false);
 });
+test("Thyregod preserves strict identity after independently reviewed second basin enrichment", async () => {
+  const facility=JSON.parse(await readFile(new URL("./fixtures/thyregod-current-2026-12-31/facility.json",import.meta.url),"utf8"));
+  const section=facility.sections[0],source={url:thyregodUrl,checkedAt:"2027-01-02T04:12:00.000Z"};
+  section.pools.push({name:"Badelandets tropiske bassin",kind:"leisure",temperature:[33,33],
+    temperatureSource:{url:"https://www.thyregodvester.dk/foreninger/fritidscenter-badeland/",checkedAt:"2027-01-01T02:11:11.796Z"}});
+  const run=()=>fetchThyregodHolidayPosters({html:fixture,source,facility,section,fetchImpl:()=>assert.fail("Unexpected poster fetch")});
+  await assert.rejects(run,/canonical page identity/u);
+  section.pools[1].temperature=[34,34];
+  await assert.rejects(run,/catalogue identity/u);
+});
+
 test("Thyregod unknown page evidence is not published or downloaded", async () => {
   const d = JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
   const prior = { ...d, facilities: [find(d)] }, called = [];

@@ -18,7 +18,10 @@ function assertReviewedFacility(facility, section) {
       section.location?.length !== 2 || section.location[0] !== 55.9056877 || section.location[1] !== 9.2611736 ||
       section.reservationOnly || section.memberSwimming || section.statusRequired || section.outdoorStatusRequired ||
       section.closure || section.poolCount !== undefined ||
-      !(same(section.pools,[])||same(section.pools,[{name:"25 m bassin",length:25,kind:"leisure"}])) ||
+      !(same(section.pools,[])||same(section.pools,[{name:"25 m bassin",length:25,kind:"leisure"}])||
+        same(section.pools,[{name:"25 m bassin",length:25,kind:"leisure"},
+          {name:"Badelandets tropiske bassin",kind:"leisure",temperature:[33,33],
+            temperatureSource:{url:"https://www.thyregodvester.dk/foreninger/fritidscenter-badeland/",checkedAt:"2027-01-01T02:11:11.796Z"}}])) ||
       section.hours.some(group => group.kind === "entry")) throw Error("Thyregod catalogue identity needs review");
 }
 const posterRoot = "https://centerthyregod.dk/templates/yootheme/cache/Juleaabningstider_2026-";
