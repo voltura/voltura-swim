@@ -1,4 +1,4 @@
-import {applyAnkerskogenTower141} from "./norwegian-ankerskogen-tower141.mjs";
+import {applyAnkerskogenTower141,applyAnkerskogenTherapy141} from "./norwegian-ankerskogen-tower141.mjs";
 import {applyBritanniaAccess141} from "./norwegian-britannia-access141.mjs";
 import {applyStemmemyrenVanngym141} from "./norwegian-stemmemyren-programme141.mjs";
 import {applyBrattvagStatus141} from "./norwegian-brattvag-status141.mjs";
@@ -209,6 +209,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyStemmemyrenVanngym141(market,facility,section,entry,checkedAt))changed=true;
   if(applyBritanniaAccess141(market,facility,section,entry,checkedAt))changed=true;
   if(applyAnkerskogenTower141(market,facility,section,entry,checkedAt))changed=true;
+  if(applyAnkerskogenTherapy141(market,facility,section,entry,checkedAt))changed=true;
   if(applyStavangerSaunaNotice137(market,facility,section,entry,checkedAt))changed=true;
   if(applyDrammenKiosk137(market,facility,section,entry,checkedAt))changed=true;
   if(applyStrynInventory138(market,facility,section,entry,checkedAt))changed=true;
