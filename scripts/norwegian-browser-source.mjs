@@ -1,3 +1,4 @@
+import {oppkokShared158Urls,readOppkokShared158} from "./oppkok-shared-slots158.mjs";
 import {readSkuret158} from "./norwegian-skuret-hours158.mjs";
 import {bookvisit158Urls,readBookvisit158} from "./norwegian-bookvisit-browser158.mjs";
 // Norwegian JS-rendered pool pages — Playwright browser source.
@@ -73,6 +74,7 @@ export function isBrowserFallbackError(error, url) {
 
 export function norwegianBrowserSource(url, format, method, read = readNorwegianPage) {
   if(format==="bookvisit"&&method==="GET"&&bookvisit158Urls.includes(url))return readBookvisit158(url,read);
+  if(format==="oppkok-shared"&&method==="GET"&&oppkokShared158Urls.includes(url))return readOppkokShared158(url,read);
   if(format==="skuret"&&method==="GET"&&url==="https://adoarena.no/kurs-aktiviteter/sandviken-sjobad/skuret-sauna-felles-booking/")return readSkuret158(read.entries,read);
   if (!norwegianBrowserPages.has(url) || format !== "text" || (method && method !== "GET")) return;
   return read(url);

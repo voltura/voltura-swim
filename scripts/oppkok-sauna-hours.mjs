@@ -155,3 +155,6 @@ export function oppkokRoute(facility,section,now) {
     applyAccess(target) { target.nonPublicAccess = access; },
   };
 }
+
+// Same public shared programme retained beneath independently dated inventory.
+export const oppkokSharedProgramme158=source=>programme(source,true);
