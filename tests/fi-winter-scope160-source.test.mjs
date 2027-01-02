@@ -52,3 +52,7 @@ test("Tahko Spa and Rauhalahti retain existing source evidence",()=>{
   assert.ok(rows[0].entries.some(e=>!e.scoped160Source),id);
  }
 });
+
+test("Runni preserves its previous exact visitor evidence",()=>{
+ const id="fi-runnin-kylpyla",rows=finnishVisitorReviews.filter(r=>r.section===id);assert.equal(rows.length,1);assert.equal(rows[0].entries.filter(e=>e.scoped160Source).length,1);assert.ok(rows[0].entries.some(e=>e.checkedAt==="2026-12-30T04:25:27.345Z"));
+});
