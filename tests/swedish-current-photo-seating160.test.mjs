@@ -5,11 +5,11 @@ import {currentPhotoSeatingDossiers160 as dossiers,currentPhotoSeatingReviews160
 const html=(title,canonical,proof,tail="")=>'<html><head><title>'+title+'</title>'+(canonical?'<link rel="canonical" href="'+canonical+'">':'')+'</head><body><main><h1>'+title+'</h1><p>'+proof+'</p>'+tail+'</main></body></html>';
 const own=d=>html(d.title,d.canonical,d.proof,'<img '+d.photoAttr+'="'+d.photo+'" alt="'+d.alt+'">');
 const others=d=>d.other.map(([,t,c,p])=>html(t,c,p));
-test("Five exact photograph records fail closed on changed bindings or identity",()=>{
+test("Current exact photograph records fail closed on changed bindings or identity",()=>{
  for(const d of dossiers){
   const a=own(d),b=others(d);
   assert.ok(verify(d.url,a,b).includes(d.proof));
-  for(const [i,wrong] of [a.replace(d.photo,d.photo+"?different"),a.replace("<img ","<img hidden "),a.replace("<img ",'<img style="display:none" '),a.replace("<img ",'<img aria-hidden="true" '),a.replace(d.alt,'Other photo'),a.replace(d.proof,"Other venue"),a.replace("</main>",'<img '+d.photoAttr+'="'+d.photo+'" alt="'+d.alt+'"></main>'),a.replace("<head>",'<head><base href="https://invalid.test/">')].entries())assert.throws(()=>verify(d.url,wrong,b),d.sectionId+" case "+i);
+  for(const [i,wrong] of [a.replace(d.photo,d.photo+"?different"),a.replace("<img ","<img hidden "),a.replace("<img ",'<img style="display:none" '),a.replace("<img ",'<img aria-hidden="true" '),a.replace('alt="'+d.alt+'"','alt="Other photo"'),a.replace(d.proof,"Other venue"),a.replace("</main>",'<img '+d.photoAttr+'="'+d.photo+'" alt="'+d.alt+'"></main>'),a.replace("<head>",'<head><base href="https://invalid.test/">')].entries())assert.throws(()=>verify(d.url,wrong,b),d.sectionId+" case "+i);
   assert.throws(()=>verify(d.url,a,b.slice(1)));
   assert.throws(()=>verify(d.url,a,b.map((v,i)=>i===0?v.replace(d.other[0][3],"Other venue"):v)));
   assert.throws(()=>bytes(d.url,new Uint8Array([255,216,255])));
@@ -22,15 +22,25 @@ test("Arena child pool expires before full renovation and guards siblings and pr
  const s={id:r.sectionId,name:sName,address,environment,reservationOnly,website:r.website,amenities:{},hours:[],pools:[{name:"Pool"}],visit:{notes:[],links:[]},sources:{}};
  const sibling={...structuredClone(s),id:"another-pool"};
  const f={id:r.facilityId,name,operator,municipalityCode,sections:[s,sibling]},prior=structuredClone(f);
- await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T14:00:00Z","2027-01-02");
+ await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T14:10:00Z","2027-01-02");
  assert.equal(s.amenities.relaxArea?.available,true);delete s.amenities.relaxArea;assert.deepEqual(f,prior);
- const old={available:false,source:{url:"https://example.test/other",checkedAt:"2027-01-02T14:00:00Z"}};
- s.amenities.relaxArea=old;await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T14:00:00Z","2027-01-02");assert.deepEqual(s.amenities.relaxArea,old);
- delete s.amenities.relaxArea;await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T14:00:00Z","2027-01-02");
+ const old={available:false,source:{url:"https://example.test/other",checkedAt:"2027-01-02T14:10:00Z"}};
+ s.amenities.relaxArea=old;await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T14:10:00Z","2027-01-02");assert.deepEqual(s.amenities.relaxArea,old);
+ delete s.amenities.relaxArea;await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T14:10:00Z","2027-01-02");
  const expiry=r.sectionId==="arena-skovde-barnbassang"?"2027-02-22":"2027-07-01";
  await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,expiry+"T14:00:00Z",expiry);assert.deepEqual(s.amenities.relaxArea,{available:null});
  }
 });
 test("Failed image fetch does not refresh review evidence",async()=>{
  const d=dossiers[0];await assert.rejects(read(d.url,async u=>u===d.url?own(d):others(d)[d.other.findIndex(x=>x[0]===u)],async()=>new Response(new Uint8Array([255,216,255]),{status:404})));
+});
+test("Göteborg routing bases are accepted only for the named exact root-relative venue photos",()=>{
+ for(const id of ["askims-simhall","hammarbadet","karra-simhall"]){
+  const d=dossiers.find(r=>r.sectionId===id),b=others(d);
+  const a=own(d).replace(d.photo,new URL(d.photo).pathname+new URL(d.photo).search);
+  const good=a.replace("<head>",'<head><base href="'+d.url+'/!ut/p/z1/abc123/">');
+  assert.ok(verify(d.url,good,b).includes(d.proof));
+  assert.throws(()=>verify(d.url,good.replace(d.url+"/!ut/p/z1/abc123/","https://goteborg.se/wps/portal/enheter/other-pool/!ut/p/z1/abc123/"),b));
+  assert.throws(()=>verify(d.url,good.replace('src="/dx/','src="dx/'),b));
+ }
 });
