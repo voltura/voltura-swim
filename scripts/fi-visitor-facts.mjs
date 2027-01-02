@@ -1081,6 +1081,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-uusi-sauna-helsinki","Uusi Sauna","https://uusisauna.fi/","Välimerenkatu 10, Helsinki","indoor",false,"https://finlandnaturally.com/sauna/uusi-sauna-a-modern-neighborhood-sauna-in-helsinkis-jatkasaari/","444a0469399f820aa6763c4c278f15272300e1ba99b8a394624b33963ef0c346","2027-06-30",["divingTower"],[]],
       ["fi-rajaportin-sauna-tampere","Rajaportin sauna","https://www.rajaportinsauna.fi/sauna.html","Pispalan valtatie 9, 33250 Tampere","indoor",false,"https://hmk-henri.blogspot.com/2023/03/saunaharrastus.html","a16e5bdcd0046ab60ead28bfbcd3de10483c72c9882ff5a9c90912732537f923","2027-06-30",["divingTower"],[]],
       ["fi-sauna-hermanni-helsinki","Sauna Hermanni","https://www.saunahermanni.fi/","Hämeentie 63, 00550 Helsinki","indoor",false,"https://kellysamantha.com/travel/the-great-helsinki-sauna-crawl","7833ca93e78bfb7f398d35d60a23917537422f67a6362feda5d3b2aa08e4ec0e","2027-06-30",["divingTower"],[]],
       ["fi-kotiharjun-sauna-helsinki","Kotiharjun sauna","https://www.kotiharjunsauna.fi/","Harjutorinkatu 1, 00500 Helsinki","indoor",false,"https://www.tango.fi/en/event-details/hmw-goes-queer","16fac1791bc0180f58e38bd31acc189ef471c3c81f06ea8df7be50efd34ad4b1","2027-06-30",["divingTower"],[]],
