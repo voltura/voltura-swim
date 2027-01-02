@@ -40,16 +40,21 @@ const rejectedCoverUrls = new Map([
   ["fi-ojutjarven-avantouintipaikka", "https://kauhava.fi/wp-content/uploads/2025/08/Ojutjarvi_juhannus2023.jpg"],
 ]);
 
-// The operator's shared price-page social image depicts the tropical
-// waterpark in Esbjerg, not Bramming. The current Destination Vadehavskysten
-// photograph confirms the distinct Bramming hall, but reuse permission for
-// that alternative is unverified, so do not add it.
+// The shared operator price-page social image depicts Esbjerg, not
+// Bramming. The current Destination Vadehavskysten exact venue article
+// credits and explicitly labels the verified replacement "Vippe i Bramming
+// Svømmehal". Native image read Jan2 reviewed 1024x576, SHA256
+// ff4277689c9a999f4a7403571fd48d513ea00c70f068982f44a53853fafa75d4.
+// The new sourced image does not replace an independent existing cover.
+function matchesBrammingPhoto(facility, section){
+  return facility.id === "dk-bramming-svoemmehal" && facility.municipalityCode === "561" &&
+      facility.name === "Bramming Svømmehal" && facility.operator === "Svømmestadion Danmark" &&
+      section.id === facility.id && section.name === facility.name &&
+      section.address === "Idræts Allé 10, 6740 Bramming" &&
+      section.website === "https://svdk.dk/priser-bramming/";
+}
 function stripBrammingCover(facility, section, photos) {
-  if (facility.id !== "dk-bramming-svoemmehal" || facility.municipalityCode !== "561" ||
-      facility.name !== "Bramming Svømmehal" || facility.operator !== "Svømmestadion Danmark" ||
-      section.id !== facility.id || section.name !== facility.name ||
-      section.address !== "Idræts Allé 10, 6740 Bramming" ||
-      section.website !== "https://svdk.dk/priser-bramming/") return photos;
+  if (!matchesBrammingPhoto(facility,section)) return photos;
   const rejected = photo => photo.url === "https://svdk.dk/wp-content/uploads/2026/02/486748164_28944603351821424_2974522925731005710_n.jpg" &&
     photo.source === "https://svdk.dk/priser-bramming/";
   return photos.some(rejected) ? photos.filter(photo => !rejected(photo)) : photos;
@@ -68,7 +73,8 @@ export function applyReviewedPhotos(facilities, sources = reviewedPhotos, destin
     const stripped = stripBrammingCover(facility, section, stripRejectedCover(section, baselinePhotos));
     if (stripped !== baselinePhotos) { section.photos = stripped; changed++; }
     const additions = sources[section.id];
-    if (!Array.isArray(additions) || !additions.length) continue;
+    if (!Array.isArray(additions) || !additions.length ||
+        (section.id==="dk-bramming-svoemmehal"&&!matchesBrammingPhoto(facility,section))) continue;
 
     const policy = destinationPolicy(facility,section);
     if (policy === "skip") continue;

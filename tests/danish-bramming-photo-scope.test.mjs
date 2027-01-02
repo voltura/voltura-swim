@@ -15,7 +15,9 @@ test("Bramming removes only the exact wrong shared-site photograph from old publ
  const exact=structuredClone(venue),section=exact.sections[0];
  section.photos=[rejected,other];
  assert.ok(applyReviewedPhotos([exact]));
- assert.deepEqual(section.photos,[other]);
+ const replacement=reviewed[venue.id].find(p=>p.url==="https://files.guidedanmark.org/files/417/35552_Bramming_Svmmehal.jpg");
+ assert.ok(replacement);
+ assert.deepEqual(section.photos,[other,{...replacement,cover:false}]);
  assert.equal(applyReviewedPhotos([exact]),0);
  for(const changed of [
    f=>f.municipalityCode="999",f=>f.id="other",f=>f.sections[0].address="Different venue",
@@ -29,5 +31,7 @@ test("Bramming removes only the exact wrong shared-site photograph from old publ
  }
  const only=structuredClone(venue);only.sections[0].photos=[rejected];
  assert.ok(applyReviewedPhotos([only]));
- assert.deepEqual(only.sections[0].photos,[]);
+ assert.deepEqual(only.sections[0].photos,[{...replacement,cover:true}]);
+ const wrong=structuredClone(venue);wrong.sections[0].website="https://example.invalid/";
+ assert.equal(applyReviewedPhotos([wrong]),0);assert.deepEqual(wrong.sections[0].photos,venue.sections[0].photos);
 });
