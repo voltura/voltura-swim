@@ -6,6 +6,9 @@ export const yrjonkatuPtvId="fi-yrjonkatu";
 export const yrjonkatuPtvUrl="https://www.suomi.fi/palvelut/palvelupiste/yrjonkadun-uimahalli-helsingin-kaupunki-kulttuurin-ja-vapaa-ajan-toimiala/090dcc93-c0e7-4ecb-a838-a079e7f3657f";
 export const yrjonkatuPtvReviewed="2027-01-01T21:42:38.916Z";
 const proof="daf0e9198959b983a61f58ec16f01eb6b9e5881562bf10afa498025aa1d60311";
+// The current city-authored service point removes only the elapsed Jan 1 notice.
+const currentProof="78adef1c3376fea7fd14d20d256e9135780d1469a1c66f3e3bf72d81eb9af539";
+const currentProofAt="2027-01-02T04:46:33.001Z";
 const website="https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall";
 const previous=website+"/opening-hours-and-contact-info";
 const through="2027-01-31";
@@ -33,8 +36,10 @@ export function yrjonkatuPtvRoute(facility,now,reviewedProof=proof){
     matches(f,s){return f.id===yrjonkatuPtvId&&f.name==="Yrjönkadun uimahalli"&&f.operator==="Helsingin kaupunki"&&f.municipalityCode==="091"&&
       f.sections.length===1&&sectionIdentity(s)&&[previous,yrjonkatuPtvUrl].includes(s.sources?.hours?.url);},
     parse(html,source,venue){
-      if(venue!==yrjonkatuPtvId||source.url!==yrjonkatuPtvUrl||!active(source.checkedAt)||
-        nordicPageFingerprint(html,yrjonkatuPtvUrl).digest!==reviewedProof)
+      const digest=nordicPageFingerprint(html,yrjonkatuPtvUrl).digest;
+      const reviewed=digest===reviewedProof||(reviewedProof===proof&&digest===currentProof&&
+        Date.parse(source.checkedAt)>=Date.parse(currentProofAt));
+      if(venue!==yrjonkatuPtvId||source.url!==yrjonkatuPtvUrl||!active(source.checkedAt)||!reviewed)
         throw Error("Yrjönkatu first-floor city service-point proof changed");
       return yrjonkatuPtvProgramme(source);
     },
