@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import norway from "../public/pilots/no/catalog.v1.json" with { type: "json" };
-import { applyOppkokTicket, oppkokPriceArticle, oppkokTicketPages } from "../scripts/oppkok-tickets.mjs";
+import { applyOppkokTicket, oppkokPriceArticle, oppkokTicketPages, isReviewedOppkokShellDigest } from "../scripts/oppkok-tickets.mjs";
 
 const at = "2026-12-30T10:15:00.000Z";
 const nausta = () => structuredClone(norway.facilities.find(f => f.id === "no-oppkok-nausta"));
@@ -99,4 +99,12 @@ test("OPPKOK rejects another venue, service, tariff, destination or booking resp
     }), status === 200 ? /needs review/ : /Unexpected OPPKOK page response/);
     assert.equal(calls, 1);
   }
+});
+
+
+test("only the two independently reviewed exact Periode shell hashes are accepted", () => {
+  assert.equal(isReviewedOppkokShellDigest("7d8447482216fbe24a601ce67fd34a88e1a502c9497d26b73f32e099f0418c6b"),true);
+  assert.equal(isReviewedOppkokShellDigest("e0b3d20784df140932893ccc7fdd460d145fc1de86d08b77743ec0ed9c813d62"),true);
+  for(const changed of ["", "e0b3d20784df140932893ccc7fdd460d145fc1de86d08b77743ec0ed9c813d63", undefined])
+    assert.equal(isReviewedOppkokShellDigest(changed),false);
 });

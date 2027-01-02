@@ -96,7 +96,19 @@ const slots = ticketReviewSlots(reviews.map(item => item.url));
 const sha256 = value => createHash("sha256").update(value).digest("hex");
 // Lenovo, 30 Dec 2026. All six normal HTTPS downloads returned this
 // identical empty Periode shell. Chromium rendered the individual tariffs.
-const shell = "7d8447482216fbe24a601ce67fd34a88e1a502c9497d26b73f32e099f0418c6b";
+// Periode rolled out an updated 884-byte public application shell on
+// 2 Jan 2027. Native HTTPS and normal Chromium returned the same digest
+// at Elnesvågen 07:12:36.763Z / 07:12:27.188Z, Villsaugården
+// 07:13:08.337Z, Goma 07:13:11.017Z and Kviltorp camping
+// 07:13:13.385Z. All four visible, venue-specific tariff digests matched
+// their existing independently reviewed articles; the existing named
+// operator link guards also matched where required. No new trusted host,
+// resource, redirect, tariff, or booking interaction is introduced.
+const reviewedShellDigests = new Set([
+  "7d8447482216fbe24a601ce67fd34a88e1a502c9497d26b73f32e099f0418c6b",
+  "e0b3d20784df140932893ccc7fdd460d145fc1de86d08b77743ec0ed9c813d62"
+]);
+export const isReviewedOppkokShellDigest = digest => reviewedShellDigests.has(digest);
 const calendar = / (?:Januar|Februar|Mars|April|Mai|Juni|Juli|August|September|Oktober|November|Desember) man tir ons tor fre lør søn /u;
 const time = /^(?:[01]\d|2[0-3]):[0-5]\d - (?:[01]\d|2[0-3]):[0-5]\d(?: (?:\(\d{1,2}\)|\d{1,2} (?:Drop-in plass(?:er)?|privat booking|Ledige bookinger)|1 Ledig booking))?(?: |$)/u;
 
@@ -173,7 +185,7 @@ async function renderTicket(item) {
     const response = await page.goto(item.url, { waitUntil: "domcontentloaded", timeout: 16000 });
     if (response?.status() !== 200 || response.url() !== item.url || response.request().redirectedFrom() ||
         response.headers().refresh !== undefined || !/^text\/html\b/iu.test(response.headers()["content-type"] ?? "") ||
-        sha256(await response.body()) !== shell) throw Error("Unexpected OPPKOK booking response");
+        !isReviewedOppkokShellDigest(sha256(await response.body()))) throw Error("Unexpected OPPKOK booking response");
     // Wait for the booking application's visible prices, calendar and any
     // extra booking conditions that arrive after the initial render.
     await page.waitForFunction(() => {
@@ -203,7 +215,7 @@ async function readTicket(item, url, fetchImpl, canStartSource) {
     await result.body?.cancel();
     throw Error("Unexpected OPPKOK page response (HTTP " + result.status + ")");
   } });
-  if (sha256(html) !== shell || fetchImpl !== globalThis.fetch || !canStartSource()) {
+  if (!isReviewedOppkokShellDigest(sha256(html)) || fetchImpl !== globalThis.fetch || !canStartSource()) {
     throw Error("OPPKOK ticket page needs review");
   }
   if (item.operatorPage) {
