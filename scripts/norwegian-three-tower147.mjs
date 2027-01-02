@@ -154,10 +154,25 @@ export const threeTower147=[
    {url:"https://img6.custompublish.com/getfile.php/4545598.2546.uqwusbbniwmpww/Regionale%2Binformasjonsm%C3%B8ter%2Bspillemidler%2Btil%2Banlegg%2Bog%2Bomr%C3%A5der%2Baugust-sept.2019.pdf?return=www.kafjord.kommune.no",bytes:3984061,sha256:"f30de9f7cbb5c01d731efa78a0bc42376f306c765f530898812d4929a6272875",page:3,proof:"Nyrenovert basseng ved Eidebakken skole, Lyngseidet"}],
   pools:[["Svømmebasseng","teaching",12.5]],basinSource:"https://public.steelpool.se/projects/1/",emptyReviewedPool:true,receiptAt:"2027-01-01T11:46:36.232Z",seedReceiptAt:"2027-01-01T06:52:36.351Z",
   guidance:"Kommunen stadfestar at Eidebakken svømmehall har publikumsbading. Bassengleverandøren dokumenterer eitt ferdig rehabilitert symje- og terapibasseng og komplett bassengutstyr; leverandøren og fylkeskommunen viser det same ferdige bassenget frå motsette endar utan eige fast heva stupetårn. Låge startpallar er ikkje stupetårn. Gjelder ikkje Lenangen, løyve, reglar eller tryggleik ved hopping og stup, eller dagens drift. Ny kontroll seinast 30. juni 2027."
+ },
+ {sectionId:"no-sarpsborg-svommehall",website:"https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/",
+  directory:"https://svom.no/svommehaller",
+  destination:["Sarpsborg svømmehall","Sarpsborg svømmehall","3105","Sarpsborg svømmehall","Dronningens gate 53, 1723 Sarpsborg","indoor",false],
+  location:[59.2800311,11.1033364],
+  url:"https://public.steelpool.se/projects/1/",checkedAt:"2027-01-02T08:36:21.462Z",articleCheckedAt:"2027-01-02T08:32:48.729Z",digest:"510cc15557edd322b5a29188ffbbf6f33be063bc6c9e810b4be569c2760ef813",
+  proof:"Sarpsborgs kommun rustade upp sin befintliga simhall med tre stålrenoverade bassänger. Typ av bassäng: Simtävlingsbassäng; Terapibassäng; Barnbassäng. Byggår: 2021.",
+  current:{checkedAt:"2027-01-02T08:36:07.312Z",digest:"cc7e08ae3d68b119d6be457e38d660df0e388ad2ad46400ce12ec82eff1070c5",proof:"Svømmehallen har tre basseng. Hovedbassenget er på 12x25 meter med største dybde på 3,5 meter. I tillegg er det et plaskebasseng med dybde på 0,3 meter, et opplæringsbasseng med dybde på 0,7 meter."},
+  gallery:[
+   {url:"https://res.cloudinary.com/ssp/image/fetch/w_833/http://www.sarpsborg.com/globalassets/bilder/bygninger-og-anlegg/idrettsanlegg/svommehall1-foto-oc-foss.jpg",bytes:159045,sha256:"fec0eb6704c130625c3575da7030cb3594929b2b43dcf6fe05abff87365ef8cb"},
+   {url:"https://res.cloudinary.com/ssp/image/fetch/w_833/http://www.sarpsborg.com/globalassets/bilder/bygninger-og-anlegg/idrettsanlegg/svommehall2-foto-oc-foss.jpg",bytes:161094,sha256:"30ed2629d451ff20484960716d5515dc3eff70edf3eac6485cee3461eb402c42"},
+   {url:"https://res.cloudinary.com/ssp/image/fetch/w_833/http://www.sarpsborg.com/globalassets/bilder/bygninger-og-anlegg/idrettsanlegg/svommehall3-foto-oc-foss.jpg",bytes:147683,sha256:"8c8363bc45c5676939567cdc119f9257abb03ae0ab7864ddb283cd43135a377f"},
+   {url:"https://public.steelpool.se/_astro/05_Sarpsborg_485x485.Cixt3W3O_2mNbz6.webp",bytes:37740,sha256:"6df27e7774fedae22aaa7a530f83e92e360703b1e32b0e9e6a6dc34ed96e746f"}],
+  pools:[["Hovedbasseng","lap",25],["Opplæringsbasseng","teaching",9],["Plaskebasseng","leisure",4]],poolCount:3,basinSource:"https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/",
+  guidance:"Kommunen og leverandøren av de tre rehabiliterte stålbassengene dokumenterer samme komplette svømmehall. Kommunens og leverandørens bilder av anlegget viser de tre bassengene og motsatte ender av hovedbassenget, uten eget fast hevet stupetårn. Lave startpaller er ikke stupetårn. Gjelder ikke andre bad, regler, tillatelse eller sikkerhet ved hopping og stup, eller dagens drift. Ny kontroll senest 30. juni 2027."
  }
 ];
 function exactPools(s,r){
- if(s.poolCount!==undefined||s.pools?.length!==r.pools.length||!r.pools.every(([name,kind,length])=>s.pools.some(p=>p.name===name&&p.kind===kind&&p.length===length)))return false;
+ if(s.poolCount!==r.poolCount||s.pools?.length!==r.pools.length||!r.pools.every(([name,kind,length])=>s.pools.some(p=>p.name===name&&p.kind===kind&&p.length===length)))return false;
  if(r.sectionId==="no-eidebakken-svommehall")return s.pools[0].width===8.5&&same(s.pools[0].depth,[1.1,2.1]);
  if(r.sectionId==="no-dalebadet")return s.pools[0].width===8.5&&same(s.pools[0].depth,[0.9,1.6]);
  if(r.sectionId==="no-kjolnesbadet")return s.pools[0].width===25&&s.pools[0].lanes===10&&same(s.pools[0].lanesSource,{url:r.basinSource,checkedAt:r.receiptAt});
