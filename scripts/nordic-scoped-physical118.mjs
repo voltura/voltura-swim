@@ -1197,6 +1197,33 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{gym:"Ekki er sérstakur líkamsræktarsalur innan afmarkaðs sundlaugarsvæðis Sundlaugar Stokkseyrar við Stjörnusteina 1A. Þar eru útilaug, vaðlaug, heitir pottar og búningsklefar; íþróttahúsið er sjálfstætt íþróttamannvirki að Eyrarbraut 39. Þetta segir ekkert um opnun, verð eða aðgang að annarri íþróttaaðstöðu."},
   },
 
+
+  // 143 exact Ylströnd bathing premises, not nearby sports facilities.
+  // SJÓR public meeting archive records that the proposed dry sauna was
+  // cancelled in favour of a steam room (ordinary 2011 club minutes):
+  // https://sjor.is/fundargerdir/ native 2027-01-02T06:11:12.730Z
+  // SHA2a1b0737c41b633b5ee4936a983372d09166c16c8d35cd57e0b45ff0f55af983
+  // normalized ordinary body projection, exact "Sauna hefur verið slegið
+  // af í Nauthólsvík en í staðin kemur gufubað". No drawings or raw archive.
+  // City's completed installation announcement 24 August 2012:
+  // https://reykjavik.is/frettir/2012/nytt-gufubad-i-nautholsvik
+  // native 06:10:59.774Z SHA67522c080c7b0a5ab8dbf126dcd918731325ae94c386060613c85d8182118388.
+  // Current independently authored full regional facility description
+  // https://utumallt.is/en/outdoor-area/nautholsvik native 06:11:02.535Z
+  // SHA6236920e77b516ed95d167418c711e1ec50ce696679d531d10d41c12239b35ac,
+  // plus current city complete same-site inventory below. Retain the
+  // separately documented wet steam bath and existing accessibility notes.
+  {
+    sectionId:"is-nautholsvik",
+    destination:["Ylströndin í Nauthólsvík","","0000","Ylströndin í Nauthólsvík","Nauthólsvegi 102, 102 Reykjavík","outdoor",false],
+    website:"https://reykjavik.is/ylstrondin",url:"https://www.reykjavik.is/en/citylife/outdoor-activities",
+    checkedAt:"2027-01-02T06:11:02.367Z",digest:"f8148ad084b19c9630e3fe5f2f13c118161046de2309cd2af322380bca291e6e",
+    poolNames:["Heitur pottur við hús"],scopedPhysical118:true,validTo,until,
+    prior:{sauna:{available:null,source:{url:"https://visitreykjavik.is/service/nautholsvik-geothermal-beach",checkedAt:"2026-12-31T11:48:14.423Z"}}},absent:["sauna"],
+    amenities:{sauna:"hot tubs, a steam bath, and changing rooms"},
+    amenityGuidance:{sauna:"Við Ylströndina í Nauthólsvík er gufubað, ekki sérstök þurr- eða innrauð sauna. Fyrirhuguð sauna var felld niður í þágu gufubaðs, sem var tekið í notkun 2012. Núverandi lýsing borgarinnar staðfestir gufubaðið. Gufubaðið er áfram sérstök baðaðstaða; sjá skráð aðgengisskilyrði. Þetta á aðeins við þjónustusvæði Ylstrandarinnar, ekki nálæga starfsemi."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
