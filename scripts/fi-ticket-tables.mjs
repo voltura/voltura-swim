@@ -6772,3 +6772,24 @@ finnishTicketTables.push({...kauhtuaPrior141,retiredAt:undefined,checkedAt:kauht
     {title:"Savusaunailta ja takkatuvan vuokraus",scope:"Erilliset tilavuokrat, eivät yleisen saunavuoron kertalippuja.",prices:["Savusaunailta 400 €","Takkatupa 20 €/tunti, yli kolmen tunnin vuokra 100 €"],terms:[]},
   ],
 });
+
+// Current Mustan Sauna exact full published price table, identical
+// native public homepage reads 2027-01-02T05:34:17.312Z and 05:34:42.936Z,
+// SHA3bc51f6430c89e35eaf8d14fc99e964fba333345e4e73c6fdb18a1e0eaf07b25.
+// Annual combined ticket now 220 euros; other exact prices unchanged.
+// Keep the older 1.5h duration clearly dated rather than reverify from
+// the inaccessible separate dynamic webshop product page.
+const mustanObserved142="2027-01-02T05:34:42.936Z";
+const mustanPrior142=finnishTicketTables.find(item=>item.section==="fi-mustan-sauna-raahe");
+mustanPrior142.retiredAt=mustanObserved142;
+finnishTicketTables.push({...mustanPrior142,retiredAt:undefined,checkedAt:mustanObserved142,
+  digest:"dca201cbf0c3a2a0059a860f45062aec2a50287dbbabe4c75aef4513a596e5fa",
+  evidence:["Sauna & uinti -kertalippu 10€ (sarjaliput määräalennuksella) Sauna & uinti -vuosilippu 220€/vuosi Avantouinti 26€/4kk Alle 12-vuotiaat ilmaiseksi huoltajan kanssa Yksityistilaisuudet 100€/tunti"],
+  offers:mustanPrior142.updated,
+  updated:[
+    {title:"Sauna & uinti",prices:["Kertalippu 10 €","Alle 12-vuotiaat ilmaiseksi huoltajan kanssa","Vuosilippu 220 €/vuosi"],
+      terms:["Aiemmin 1.1.2027 tarkistetussa kertalipussa saunomisaika 1,5 h; varmista kesto varatessa."]},
+    {title:"Pelkkä avantouinti",scope:"Erillinen uintituote, ei saunalippu.",prices:["26 €/4 kk"],terms:[]},
+    {title:"Yksityistilaisuudet",scope:"Erillinen tilavuokra, ei yleisövuoron kertalippu.",prices:["100 €/tunti"],terms:[]},
+  ],
+});
