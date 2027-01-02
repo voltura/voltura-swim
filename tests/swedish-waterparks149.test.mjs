@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
+import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
+import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
+const now="2027-01-02T12:30:00Z";
+const cases=[["kneippbyn-vattenland","sauna",true],["kneippbyn-vattenland","gym",false],["furuviks-aventyrspool","gym",false],["furuviks-aventyrspool","sauna",false],["furuviks-aventyrspool","hotTub",false],["furuviks-aventyrspool","divingTower",false],["sunne-sommarland","gym",false]];
+for(const [id,key,expected] of cases)test(id+" "+key+" exact waterpark scope",async()=>{
+ const r=swedishAmenityReviews.find(row=>row.sectionId===id&&row.key===key),[name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
+ assert.equal(r.available,expected);
+ const s={id,name:sName,address,environment,reservationOnly,website:r.website,amenities:{cafe:{available:true},accessible:{available:true}},hours:[],pools:[{name:"Ordinarie bassäng"}],visit:{notes:[],links:[]},sources:{}},f={id,name,operator,municipalityCode,sections:[s]},before=structuredClone(f);
+ const a=reviewedFilterArticles([r],swedishAmenityArticle,"swedishAmenities"),safe=async(_,fn)=>fn();
+ await a.refreshSweden([f],new Map(),assert.fail,safe,now,"2027-01-02");
+ assert.equal(s.amenities[key].available,expected);assert.equal(s.amenities[key].validTo,"2027-05-31");
+ delete s.amenities[key];assert.deepEqual(f,before);
+ await a.refreshSweden([f],new Map(),assert.fail,safe,"2027-06-01T04:30:00Z","2027-06-01");assert.deepEqual(f,before);
+ const independent={available:!expected,source:{url:"https://example.test/independent",checkedAt:now}};
+ s.amenities[key]=independent;await a.refreshSweden([f],new Map(),assert.fail,safe,now,"2027-01-02");assert.deepEqual(s.amenities[key],independent);
+ const wrong=structuredClone(before);wrong.sections[0].address="Annan anläggning";
+ await a.refreshSweden([wrong],new Map(),assert.fail,safe,now,"2027-01-02");assert.ok(!(key in wrong.sections[0].amenities));
+});
+test("Kneippbyn visible public service is in exact theme sibling; hidden and wrong identity fail closed",()=>{
+ const url="https://kneippbyn.se/attraktioner-vattenland/";
+ const doc=(attr="",canonical=url,heading="Bra att veta på Vattenland",articleAttribute="")=>`<html><head><title>Attraktioner | Kneippbyn Vattenland | Köp biljetter online</title><link rel="canonical" href="${canonical}"></head><body><main><h1>Attraktioner på Vattenland</h1></main><main><p>Pooler</p></main><div id="av_section_3" ${attr}><div class="entry-content-wrapper"><h2>${heading}</h2><article ${articleAttribute}><header><h3>Bekvämligheter &amp; service</h3></header><p>En bastu med panoramafönster.</p></article></div></div></body></html>`;
+ const a=swedishAmenityArticle(doc(),url);assert.match(a.text,/bastu med panoramafönster/);
+ assert.throws(()=>swedishAmenityArticle(doc('hidden'),url),/Unverified Kneippbyn/);
+ assert.throws(()=>swedishAmenityArticle(doc('style="display:none"'),url),/Unverified Kneippbyn/);
+ assert.throws(()=>swedishAmenityArticle(doc("",url+"other"),url),/Unverified Kneippbyn/);
+ assert.throws(()=>swedishAmenityArticle(doc("",url,"Wrong"),url),/Unverified Kneippbyn/);
+ assert.doesNotMatch(swedishAmenityArticle(doc("",url,"Bra att veta på Vattenland",'aria-hidden="true"'),url).text,/bastu med panoramafönster/);
+});

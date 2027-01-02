@@ -16,6 +16,28 @@ import { swedishPhotoAmenityPages, refreshSwedishPhotoAmenities } from "./swedis
 import {swedishJobtechCafePages,refreshSwedishJobtechCafes} from "./swedish-jobtech-cafes.mjs";
 
 export function swedishAmenityArticle(html, url) {
+  if (url === "https://kneippbyn.se/attraktioner-vattenland/") {
+    const $ = load(html);
+    const canonical = $('head link[rel~="canonical" i]');
+    const pageTitle = "Attraktioner | Kneippbyn Vattenland | Köp biljetter online";
+    const mains = $("main");
+    const sections = $("#av_section_3 .entry-content-wrapper").filter((_, node) =>
+      $(node).find("h2").filter((_, h) => $(h).text().trim() === "Bra att veta på Vattenland").length === 1);
+    const section = sections.first();
+    if ($("head > title").length !== 1 || $("head > title").text() !== pageTitle ||
+        canonical.length !== 1 || canonical.attr("href") !== url || mains.length !== 2 ||
+        sections.length !== 1 || section.closest("main").length !== 0 ||
+        section.find("article").filter((_, node) => $(node).find("h3").text().trim() === "Bekvämligheter & service").length !== 1 ||
+        section.add(section.parents()).toArray().some(node =>
+          $(node).is("[hidden],[inert],[aria-hidden=true i]") ||
+          /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(node).attr("style") ?? ""))) {
+      throw new Error("Unverified Kneippbyn public waterpark service section");
+    }
+    // This visible public sibling is outside main in the operator's theme.
+    // Include its entire service context without broadening the shared reader.
+    mains.first().append(section.clone());
+    return nordicPageFingerprint($.html(), url);
+  }
   if (url === "https://staffanstorp.se/kommun-och-politik/kontakt/faq-kommun/faq-kultur-och-fritid/") {
     const $ = load(html);
     const question = "Jag skulle vilja anmäla mina barn till simskola hos er. Men även jag som förälder skulle vilja gå en simkurs. Hur många lektionstillfälle är era simkurser? Hur går jag tillväga?";
