@@ -1,6 +1,9 @@
 import {load} from "cheerio";
 import {nordicPageFingerprint} from "./nordic-page-fingerprint.mjs";
 const acticId="actic-friskvagen-varberg",rbuId="sundinska-vreten",obbolaId="obbolabadet";
+const oresundId="quality-hotel-oresund-rooftop-spa",varbergId="varbergs-kallbadhus";
+const oresund="https://www.strawberry.se/spa/sverige/landskrona/rooftop-spa/",gold="https://www.strawberry.se/medlemskap/formaner/gold/spa-gold/",goldTerms="https://www.strawberry.se/om/villkor/medlemsvillkor/";
+const kallbadhus="https://varbergsfastighets.se/fastigheter/fastighetsbestand/kallbadhuset",renovation="https://varbergsfastighets.se/byggprojekt/pagaende-byggprojekt/renovering-och-underhall---kallbadhuset",renovationNews="https://varbergsfastighets.se/nyheter/nyheter/2026-10-08-kallbadhuset-stangs-for-renovering";
 const saroId="sarohus-saro-kalla-spa",palomaId="paloma-pool-club-spa";
 const saro="https://sarohus.se/saro-kalla-spa/",saroPackages="https://sarohus.se/spapaket/",saroDay="https://sarohus.se/dagspa/";
 const paloma="https://www.thedockhotel.se/spa",palomaDay="https://www.thedockhotel.se/paket/day-spa",palomaBook="https://book.thedockhotel.se/?wid=f6aee12c-7782-4441-afab-4a21d947a71f";
@@ -17,6 +20,8 @@ const exact=($,sel,v)=>$(sel).filter((_,e)=>shownText($(e))===v&&visible($(e)));
 export const scopedAdmissionRules159={
  [acticId]:{url:city,title:"Plus-medlemskap – gym och bad i Varberg",format:"swedishScopedAdmission159",heading:"Actic Varberg Plus – bad på Friskvågen",prices:true,requiredPriceRows:1,requiredTermRows:2,validFrom:"2027-01-02",validTo:"2027-05-31"},
  [rbuId]:{url:rbu,title:"RBU:s familjebad – två kostnadsfria provtillfällen",format:"swedishScopedAdmission159",heading:"Föranmälda provbad med RBU Västerås",prices:true,requiredPriceRows:1,requiredTermRows:3,validFrom:"2027-01-02",validTo:"2027-05-31"},
+ [oresundId]:{url:gold,title:"Strawberry Gold / Platinum – 2 för 1 på spaentré",format:"swedishScopedAdmission159",heading:"Medlemsförmån på Quality Hotel Öresunds Rooftop Spa",prices:true,requiredPriceRows:1,requiredTermRows:3,validFrom:"2027-01-02",validTo:"2027-05-31"},
+ [varbergId]:{url:renovation,title:"Kallbadhuset – förlängning av kort vid renovering",format:"swedishScopedAdmission159",heading:"Betalda kort under renoveringsstängning 2027",requiredTermRows:3,validFrom:"2027-01-02",validTo:"2027-03-31"},
  [saroId]:{url:saro,title:"Särö Källa – spaentré för hotellgäster",format:"swedishScopedAdmission159",heading:"Säröhus hotellgästers spaentré",prices:true,requiredPriceRows:1,requiredTermRows:3,validFrom:"2027-01-02",validTo:"2027-06-30"},
  [palomaId]:{url:palomaDay,title:"Paloma Day Spa – aktuellt annonserat erbjudande",format:"swedishScopedAdmission159",heading:"Paloma Pool Club & Spa – utvald dagspa",prices:true,requiredPriceRows:2,requiredTermRows:2,validFrom:"2027-01-02",validTo:"2027-01-31"},
  [obbolaId]:{url:buddy,title:"Kompiskortet – medföljande kompis utan extra entréavgift",format:"swedishScopedAdmission159",heading:"Giltigt Kompiskort på Obbolabadet",prices:true,requiredPriceRows:1,requiredTermRows:3,validFrom:"2027-01-02",validTo:"2027-06-30"}
@@ -126,9 +131,50 @@ export function parsePalomaOffer159(spaHtml,dayHtml){
    "Ingen ordinarie spaentréavgift eller kombination av erbjudandena är bekräftad. Hotellpaketens priser är separata."
  ]};
 }
+export function parseOresundMembers159(spaHtml,goldHtml,termsHtml){
+ // Native normalized 2027-01-02: named spa 66cc06a5f154d89d4ddd4f2ed71ae683d5ac69c7a815dadf32110c775e565990;
+ // Gold benefit 57a5932de12d427515a1159a2b55e99e1975be26c39b2b438ea28a5ce1e5585f;
+ // contractual terms 11c2f2308bbab2a537a29c98680bfe0386bd3892298879a3ff4fcdbad466ce48.
+ const {$,a}=page(spaHtml,oresund,"Rooftop Spa i Landskrona | Strawberry","Koppla av på Rooftop Spa i Landskrona",true);
+ const {$:g}=page(goldHtml,gold,"2 till priset av 1 på spaentré | Strawberry","Spaentré 2 för 1",true);
+ const {$:q}=page(termsHtml,goldTerms,"Medlemsvillkor för Strawberry | Strawberry","Fullständiga medlemsvillkor",true);
+ if($("p").filter((_,e)=>visible($(e))&&shownText($(e)).includes("På fjärde våningen av Quality Hotel™ Öresund väntar en spamiljö")).length!==1||
+    !a.text.includes("kontakta hotellet direkt för aktuella öppettider och priser")||
+    /(?:gold|platinum|medlemsförmån).{0,80}(?:gäller inte|gäller ej|undantag)/iu.test(a.text)||
+    g("p").filter((_,e)=>visible(g(e))&&shownText(g(e)).startsWith("Du som är GOLD-medlem får 2 för priset av 1 på spaentré hos oss!")).length!==1||
+    g("p").filter((_,e)=>visible(g(e))&&shownText(g(e)).includes("Du behöver inte bo på hotellet")&&shownText(g(e)).includes("i mån av plats")&&shownText(g(e)).includes("kontakta hotellet på förhand och meddela att du tänker utnyttja din förmån")).length!==1||
+    exact(q,"p","7.7 2 för 1 på SPA entré – förmånen gäller på våra hotell i mån av tillgänglighet och måste anges vid bokning i de fall förbokning är möjligt.").length!==1||
+    exact(q,"p","8.1 Alla förmåner som gäller för Blue, Silver och Gold.").length!==1)throw Error("Changed exact Strawberry member benefit or hotel spa identity");
+ return {prices:["Strawberry Gold/Platinum: två spaentréer till priset av en, i mån av plats"],terms:[
+   "Strawberrys aktuella medlemsvillkor omfattar kedjans hotell; medlemsförmånen kräver inte hotellövernattning.",
+   "Kontakta Quality Hotel Öresunds Rooftop Spa i förväg där förbokning är möjlig och ange medlemsförmånen vid bokningen. Tillgänglighet avgör.",
+   "Hotellet hänvisar till direkt kontakt för aktuella öppettider och ordinarie spaentrépris; det är inte bekräftat här."
+ ]};
+}
+export function parseVarbergCard159(projectHtml,newsHtml,venueHtml){
+ // Native normalized 2027-01-02: project 67fd894014ff2ed1586e167de7377dc7caf4a148473c9633e5b66510d66d908a;
+ // news 5a03ba6aed14e4f779911b15a9de2d34be796a08a5174e04dfbdb171c3197fde;
+ // venue f85a4de55cf9a43562ed209c91f7caba7fd67ae25c6922069a793cfcd95ca5d1.
+ const {$,a}=page(projectHtml,renovation,"Renovering och underhåll - Kallbadhuset | Varbergs Fastighets AB","Renovering och underhåll - Kallbadhuset",true);
+ const {a:n}=page(newsHtml,renovationNews,"Kallbadhuset stängs för renovering | Varbergs Fastighets AB","Kallbadhuset stängs för renovering",true);
+ const {a:v}=page(venueHtml,kallbadhus,"Kallbadhuset | Varbergs Fastighets AB","Kallbadhuset",true);
+ if(!a.text.includes("kommer badhuset att hålla stängt under perioden 1 januari–31 mars.")||
+    !a.text.includes("Vi planerar att öppna igen 1 april med den nya operatören.")||
+    exact($,"p","Vi förlänger också alla årskort och klippkort som är giltiga under renoveringen, så att de kan utnyttjas fullt ut.").length!==1||
+    !a.text.includes("Ditt årskort förlängs hos vår nya operatör med samma tid som Kallbadhuset varit stängt.")||
+    !a.text.includes("Information om priser och eventuella förändringar av abonnemang, årskort och klippkort kommer att publiceras av den nya operatören inför återöppnandet.")||
+    !n.text.includes("Renoveringen gör att Kallbadhuset håller stängt från nyår och fram till 31 mars.")||!v.text.includes("Kallbadhuset i Varberg är ett nakenbad"))throw Error("Changed exact Kallbadhuset closure and prepaid card treatment");
+ return {prices:[],terms:[
+   "Kallbadhuset är stängt 1 januari–31 mars 2027 för renovering. Återöppning planeras till 1 april med ny operatör; ytterligare underhållsstängning kan behövas.",
+   "Års- och klippkort som är giltiga under renoveringen förlängs. Fastighetsägaren uppger att betald badtid inte ska gå förlorad.",
+   "Nya priser och eventuella förändringar av kort och abonnemang kommer att publiceras av den nya operatören inför återöppnandet."
+ ]};
+}
 export async function collectScopedAdmission159(rule,fetchOfficial,today){
  const id=Object.keys(scopedAdmissionRules159).find(id=>scopedAdmissionVenue159(id,id,rule));
  if(!id||today<rule.validFrom||today>rule.validTo)throw Error("Unexpected scoped admission period");
+ if(id===oresundId)return parseOresundMembers159(...await Promise.all([oresund,gold,goldTerms].map(u=>fetchOfficial(u))));
+ if(id===varbergId)return parseVarbergCard159(...await Promise.all([renovation,renovationNews,kallbadhus].map(u=>fetchOfficial(u))));
  if(id===saroId)return parseSaroStay159(...await Promise.all([saro,saroPackages,saroDay].map(u=>fetchOfficial(u))));
  if(id===palomaId)return parsePalomaOffer159(...await Promise.all([paloma,palomaDay].map(u=>fetchOfficial(u))));
  if(id===acticId)return parseActicFriskvagen159(...await Promise.all([city,venue,bath].map(u=>fetchOfficial(u))));

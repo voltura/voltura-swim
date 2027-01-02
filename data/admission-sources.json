@@ -9756,6 +9756,17 @@
   ],
   "quality-hotel-oresund-rooftop-spa": [
     {
+      "url": "https://www.strawberry.se/medlemskap/formaner/gold/spa-gold/",
+      "title": "Strawberry Gold / Platinum – 2 för 1 på spaentré",
+      "format": "swedishScopedAdmission159",
+      "heading": "Medlemsförmån på Quality Hotel Öresunds Rooftop Spa",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
+    },
+    {
       "url": "https://www.strawberry.se/spa/sverige/landskrona/rooftop-spa/",
       "title": "Kontakta hotellet om spaentré och pris"
     }
@@ -15802,6 +15813,17 @@
       "requiredTermRows": 2,
       "validFrom": "2027-01-02",
       "validTo": "2027-01-31"
+    }
+  ],
+  "varbergs-kallbadhus": [
+    {
+      "url": "https://varbergsfastighets.se/byggprojekt/pagaende-byggprojekt/renovering-och-underhall---kallbadhuset",
+      "title": "Kallbadhuset – förlängning av kort vid renovering",
+      "format": "swedishScopedAdmission159",
+      "heading": "Betalda kort under renoveringsstängning 2027",
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-03-31"
     }
   ]
 }

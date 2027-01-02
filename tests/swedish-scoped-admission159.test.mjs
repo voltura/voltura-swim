@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {parseActicFriskvagen159,parseSundinskaRbu159,parseObbolaBuddy159,parseSaroStay159,parsePalomaOffer159,scopedAdmissionRules159,scopedAdmissionVenue159,collectScopedAdmission159} from "../scripts/swedish-scoped-admission159.mjs";
+import {parseActicFriskvagen159,parseSundinskaRbu159,parseObbolaBuddy159,parseSaroStay159,parsePalomaOffer159,parseOresundMembers159,parseVarbergCard159,scopedAdmissionRules159,scopedAdmissionVenue159,collectScopedAdmission159} from "../scripts/swedish-scoped-admission159.mjs";
 const actic="actic-friskvagen-varberg",rbu="sundinska-vreten",city="https://www.actic.se/hitta-gym/gym-i-varberg/",local=city+"varberg-friskvagen/",bath=local+"bad/";
 const html=(title,heading,body,canonical="")=>"<html><head><title>"+title+"</title>"+(canonical?"<link rel='canonical' href='"+canonical+"'>":"")+"</head><body><main><h1>"+heading+"</h1>"+body+"</main></body></html>";
 const cityHtml=amount=>html("Gym i Varberg - Träna på Actic gym i Varberg - Actic","Träna i hela Varberg","<a href='"+local+"'>Varberg Friskvågen</a><p>Fri tillgång till simning och bad på Friskvågen</p><div class='col-md-10'><h2>Träna i hela Varberg med Plus-medlemskapet</h2><p>1 Bad &amp; simhall</p><a href='https://www.actic.se/bli-medlem/'>"+amount+" kr/mån</a></div>");
@@ -72,4 +72,26 @@ test("Paloma selected spa discounts require exact named venue, day, time, offer 
  for(const changed of [palomaHtml.replace("spaentré 2 för 1","spaentré 3 för 2"),palomaHtml.replace("<a href=","<a hidden href="),palomaHtml.replace(palomaBook,"https://www.thedockhotel.se/other")])assert.throws(()=>parsePalomaOffer159(changed,palomaDayHtml));
  assert.throws(()=>parsePalomaOffer159(palomaHtml,palomaDayHtml.replace("50 %","25 %")));
  await assert.rejects(collectScopedAdmission159(scopedAdmissionRules159["paloma-pool-club-spa"],async()=>palomaHtml,"2027-02-01"));
+});
+
+const oresund="https://www.strawberry.se/spa/sverige/landskrona/rooftop-spa/",gold="https://www.strawberry.se/medlemskap/formaner/gold/spa-gold/",goldTerms="https://www.strawberry.se/om/villkor/medlemsvillkor/";
+const oresundHtml=html("Rooftop Spa i Landskrona | Strawberry","Koppla av på Rooftop Spa i Landskrona","<p>På fjärde våningen av Quality Hotel™ Öresund väntar en spamiljö.</p><p>Vänligen kontakta hotellet direkt för aktuella öppettider och priser under din vistelse.</p>",oresund);
+const goldHtml=html("2 till priset av 1 på spaentré | Strawberry","Spaentré 2 för 1","<p>Du som är GOLD-medlem får 2 för priset av 1 på spaentré hos oss!</p><p>Du behöver inte bo på hotellet. Det gäller alltså i mån av plats. I de fall där det går att förboka spaentré behöver du kontakta hotellet på förhand och meddela att du tänker utnyttja din förmån.</p>",gold);
+const goldTermsHtml=html("Medlemsvillkor för Strawberry | Strawberry","Fullständiga medlemsvillkor","<p>7.7 2 för 1 på SPA entré – förmånen gäller på våra hotell i mån av tillgänglighet och måste anges vid bokning i de fall förbokning är möjligt.</p><p>8.1 Alla förmåner som gäller för Blue, Silver och Gold.</p>",goldTerms);
+test("Quality Öresund chain spa exact standing Gold and Platinum benefit excludes ordinary prices",()=>{
+ const r=parseOresundMembers159(oresundHtml,goldHtml,goldTermsHtml);assert.match(r.prices[0],/Gold\/Platinum: två spaentréer till priset av en, i mån av plats/);assert.match(r.terms[0],/kräver inte hotellövernattning/);assert.match(r.terms[2],/ordinarie spaentrépris.*inte bekräftat/);
+ assert.throws(()=>parseOresundMembers159(oresundHtml.replace("Quality Hotel™ Öresund","Other Hotel"),goldHtml,goldTermsHtml));
+ assert.throws(()=>parseOresundMembers159(oresundHtml.replace("</main>","<p>Gold medlemsförmån gäller inte här.</p></main>"),goldHtml,goldTermsHtml));
+ assert.throws(()=>parseOresundMembers159(oresundHtml,goldHtml.replace("Du behöver inte bo","Du måste bo"),goldTermsHtml));
+ assert.throws(()=>parseOresundMembers159(oresundHtml,goldHtml,goldTermsHtml.replace("våra hotell","utvalda hotell")));
+});
+const kallbadhus="https://varbergsfastighets.se/fastigheter/fastighetsbestand/kallbadhuset",renovation="https://varbergsfastighets.se/byggprojekt/pagaende-byggprojekt/renovering-och-underhall---kallbadhuset",renovationNews="https://varbergsfastighets.se/nyheter/nyheter/2026-10-08-kallbadhuset-stangs-for-renovering";
+const renovationHtml=html("Renovering och underhåll - Kallbadhuset | Varbergs Fastighets AB","Renovering och underhåll - Kallbadhuset","<p>Nu kommer badhuset att hålla stängt under perioden 1 januari–31 mars. Vi planerar att öppna igen 1 april med den nya operatören.</p><p>Vi förlänger också alla årskort och klippkort som är giltiga under renoveringen, så att de kan utnyttjas fullt ut.</p><p>Ditt årskort förlängs hos vår nya operatör med samma tid som Kallbadhuset varit stängt.</p><p>Information om priser och eventuella förändringar av abonnemang, årskort och klippkort kommer att publiceras av den nya operatören inför återöppnandet.</p>",renovation);
+const newsHtml=html("Kallbadhuset stängs för renovering | Varbergs Fastighets AB","Kallbadhuset stängs för renovering","<p>Renoveringen gör att Kallbadhuset håller stängt från nyår och fram till 31 mars.</p>",renovationNews);
+const venueHtml159=html("Kallbadhuset | Varbergs Fastighets AB","Kallbadhuset","<p>Kallbadhuset i Varberg är ett nakenbad.</p>",kallbadhus);
+test("Varberg prepaid cards extend during confirmed closure without invented public rate",async()=>{
+ const r=parseVarbergCard159(renovationHtml,newsHtml,venueHtml159);assert.deepEqual(r.prices,[]);assert.match(r.terms[0],/1 januari–31 mars 2027/);assert.match(r.terms[1],/Års- och klippkort.*förlängs/);
+ assert.throws(()=>parseVarbergCard159(renovationHtml.replace("Vi förlänger","Vi avslutar"),newsHtml,venueHtml159));
+ assert.throws(()=>parseVarbergCard159(renovationHtml,newsHtml.replace("31 mars","31 maj"),venueHtml159));
+ await assert.rejects(collectScopedAdmission159(scopedAdmissionRules159["varbergs-kallbadhus"],async()=>renovationHtml,"2027-04-01"));
 });
