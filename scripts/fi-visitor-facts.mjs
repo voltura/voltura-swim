@@ -1179,6 +1179,8 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-narvijoen-maauimala","Närvijoen maauimala","https://api.lipas.fi/v1/sports-places/98169","Mäntylänkuja 36, 66370 Närvijoki","outdoor",false,"https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/narvijoen-maauimala/","856b150e5d7dd71c157991d30b5b1681f36d22565c8b8b58c3517796700997ef","2027-06-30",["divingTower"],[["Uima-allas","leisure",1]]],
+      ["fi-narvijoen-maauimala","Närvijoen maauimala","https://www.narvijoki.com/vapaa-ajanalue/","Mäntylänkuja 36, 66370 Närvijoki","outdoor",false,"https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/narvijoen-maauimala/","856b150e5d7dd71c157991d30b5b1681f36d22565c8b8b58c3517796700997ef","2027-06-30",["divingTower"],[["Uima-allas","leisure",1]]],
       ["fi-lykynlammen-saunamaailma-kontiolahti","Lykynlammen saunamaailma","https://www.lykynlampi.fi/","Onttolantie 94, 80510 Onttola","mixed",false,"https://www.lykynlampi.fi/saunamaailma","a88affa14a58e6d3068a2dc57bd11c5879c49b0f93efabaf3a918899f31504b8","2027-04-30",["gym"],[]],
       ["fi-ukonlinnan-saunakyla-imatra","Ukonlinnan saunakylä","https://metsaterapiakeskus.fi/ukonlinna/ukonlinnan-saunakyla/","Ukonlinnanpolku 7, 55420 Imatra","mixed",false,"https://metsaterapiakeskus.fi/ukonlinna/ukonlinnan-saunakyla/","32f299374136e93180bfcdfb7d92e2f411eeb5df8fec26b4f3eb6653f4c09138","2027-06-30",["gym"],[]],
       ["fi-rukatonttu-kuusamo","Rukatonttu","https://rukatonttu.fi/sauna/","Hiihtostadionintie 1, 93825 Rukatunturi","indoor",false,"https://rukatonttu.fi/sauna/","c85ab774f9770ede31f6abc05bd06879690309cbc4c236eb2da55af2103a58db","2027-06-30",["gym"],[]],
@@ -1322,6 +1324,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped123Amenity&&(!scoped123Amenity||
+        section.id==="fi-narvijoen-maauimala"&&key==="divingTower"&&(!isDeepStrictEqual(section.location,[62.6589960373949,21.7546541534468])||section.pools[0]?.length!==19)||
         section.id==="fi-olkkolan-rantasauna-savitaipale"&&(!isDeepStrictEqual(section.location,[61.20284,27.67208])||section.sources?.facts?.url!=="https://olkkolanhovi.fi/")||
         section.id==="fi-kaupinojan-sauna-tampere"&&(!isDeepStrictEqual(section.location,[61.51525,23.80443])||section.sources?.facts?.url!=="https://talviuimarit.fi/")||
         section.id==="fi-vetokannaksen-talviuimapaikka"&&key==="hotTub"&&(!isDeepStrictEqual(section.location,[60.27001,24.881071])||section.sources?.facts?.url!=="https://api.hel.fi/servicemap/v2/unit/56455/")||

@@ -65,6 +65,9 @@ const lahtiExistingInventory = [
     // Own hall only, no vending or nearby retail denial.
     ...(section==="fi-saksalan-uimahalli"?[{"url":"https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/saksalan-uimahalli/","sectionId":"fi-saksalan-uimahalli","checkedAt":"2027-01-01T21:35:49.844Z","digest":"791766b94aacb72a0588fccb8276482a69a4d485b499e19664e6ed02775e6881","scoped123Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Saksalan uimahallissa ei ole omaa varsinaista kahvilaa. Hallin nykyiseen palvelutarjontaan kuuluu altaiden ja sauna- ja pesutilojen lisäksi erillismaksullinen kuntosali; Kivimaan, Lahden ja Nastolan hallien kahviot ovat erillisiä kohteita. Viereinen K-Market Saksala on oma liiketilansa."}}]:[])]}));
 
+// Current municipality complete single outdoor pool footprint and Sept2026 published exact site photo: https://kurikka.fi/wp-content/uploads/2026/09/Narvijoen-maauimala-1384x460.jpg visually confirms low partition; independent actual operator gallery https://www.narvijoki.com/en/kuvagalleria/ reviewed2027-01-02T05:21:43.290Z SHAa00c91f965d009a85dd3cc4e2bad5707cfbb43aa838cb60ef73e077b55ffb7f7 opposite views of same pool, 2023 image source. Independent current firsthand Yle Aug7 2026 https://yle.fi/a/74-20239128 at05:21:44.818Z SHA6f3ba6a6c0b87a00e9d7584ec403a7c5eb638a44fd3ee65e23683e305780d87b confirms same complete pool and separately scoped smoke sauna works, no new pool changes inferred. No jump prohibition or 2027 dates.
+const narvijokiTower141={"url":"https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/narvijoen-maauimala/","sectionId":"fi-narvijoen-maauimala","checkedAt":"2027-01-02T05:21:41.608Z","digest":"856b150e5d7dd71c157991d30b5b1681f36d22565c8b8b58c3517796700997ef","scoped123Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"divingTower":false},"amenityNotes":{"divingTower":"Närvijoen maauimalan nykyisessä 7 × 19 metrin ulkoaltaassa on matalamman osan rajaus. Altaalla ei ole erillistä kiinteää hyppytornia. Tieto koskee tavallista kesäajan allasaluetta, ei muuta vapaa-ajan aluetta, hyppäämisen sallittavuutta tai tulevia käyttöaikoja."}};
+
 const reviewedVisitorFacts = [
   // Current owner explicitly names two ordinary public cabins Kelo/Valo and Jan7 programme. Independent current municipal https://www.visitkontiolahti.fi/lykynlammen-saunamaailma/ reviewed2027-01-02T05:18:15.433Z SHA50d43c8f2d44e1eb4ba307295065c8d9cceeed38ca7d44e70a33d35174e5d045 same two sauna cabins, separate changing/wash, cold basin and lake, outdoor trails. Municipal property press release https://www.epressi.com/tiedotteet/kaupungit-ja-kunnat/lykynlammen-hiihtomajalle-ostaja.html at05:18:17.224Z SHA74605e51715b1215edfacd0f9a86a575b794bbd74783a9cb53610f85e773fd61 independently confirms exact property and separate outdoor development. Earlier plans for more saunas are not proof of actual new build, no whole-site or hotTub inference; scope only currently advertised own named two public saunas.
   {"section":"fi-lykynlammen-saunamaailma-kontiolahti","name":"Lykynlammen saunamaailma","code":"276","address":"Onttolantie 94, 80510 Onttola","environment":"mixed","website":"https://www.lykynlampi.fi/","entries":[{"url":"https://www.lykynlampi.fi/saunamaailma","sectionId":"fi-lykynlammen-saunamaailma-kontiolahti","checkedAt":"2027-01-02T05:18:12.390Z","digest":"a88affa14a58e6d3068a2dc57bd11c5879c49b0f93efabaf3a918899f31504b8","scoped123Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"gym":false},"amenityNotes":{"gym":"Nykyisillä Lykynlammen yleisösaunavuoroilla käytetään Kelo- ja Valo-hirsisaunoja, niiden puku- ja pesutiloja sekä kylmäallasta ja luonnonvettä. Tässä rajatussa kahden yleisösaunan palvelussa ei ole erillistä kuntosalia. Kahvila, ulkoilureitit ja muut alueen palvelut ovat erillisiä."}}]},
@@ -4821,6 +4824,7 @@ const reviewedVisitorFacts = [
     website:"https://api.lipas.fi/v1/sports-places/98169",
     entries:[
       narvijokiSchoolHistory,
+      narvijokiTower141,
       // Current exact association full compound inventory and independently complete same Leader property; new public project is specifically additional showers and
       // kitchen upgrades, not completed gym. Current city lists separate all municipal indoor and outdoor gyms. https://www.narvijoki.com/vapaa-ajanalue/ SHA
       // 99542dd511b0de1c2a9f0e8d309050765c7006255e5b0681a2f55457565bc6b9; https://leadersuupohja.fi/kylille/juhlatalot/kurikka/narvijoen-kylatalo/ SHA
@@ -4841,7 +4845,7 @@ const reviewedVisitorFacts = [
   {section:"fi-narvijoen-maauimala",name:"Närvijoen maauimala",code:"301",
     environment:"outdoor",address:"Mäntylänkuja 36, 66370 Närvijoki",
     website:"https://www.narvijoki.com/vapaa-ajanalue/",
-    entries:[narvijokiSchoolHistory]},
+    entries:[narvijokiSchoolHistory,narvijokiTower141]},
   { section: "fi-niihaman-sauna-tampere", name: "Niihaman sauna",
     code: "837", environment: "indoor", address: null,
     website: "https://www.niihamanulkoilumaja.fi/sauna/",
