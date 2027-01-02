@@ -40,6 +40,7 @@ import {danishScopedPhysical137Readers} from "./danish-scoped-physical137.mjs";
 import {danishBosei137Readers} from "./danish-bosei-physical137.mjs";
 import {danishAeroe138Readers} from "./danish-aeroe-physical138.mjs";
 import {danishVorbasse138Readers} from "./danish-vorbasse-physical138.mjs";
+import {danishMaribo138Readers} from "./danish-maribo-physical138.mjs";
 import {danishScopedPhysical110Readers} from "./danish-scoped-physical110.mjs";
 import {sofiebadetScopeUrl,readSofiebadetScope} from "./danish-sofiebadet-scope.mjs";
 import {naestvedPublicGymUrl,readNaestvedPublicGym} from "./danish-naestved-public-gym.mjs";
@@ -232,6 +233,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.danishBosei137ValidTo!==undefined&&danishBosei137Readers.has(rule.sectionId))page.readDocument=danishBosei137Readers.get(rule.sectionId);
     if(rule.danishAeroe138ValidTo!==undefined&&danishAeroe138Readers.has(rule.sectionId))page.readDocument=danishAeroe138Readers.get(rule.sectionId);
     if(rule.danishVorbasse138ValidTo!==undefined&&danishVorbasse138Readers.has(rule.sectionId))page.readDocument=danishVorbasse138Readers.get(rule.sectionId);
+    if(rule.danishMaribo138ValidTo!==undefined&&danishMaribo138Readers.has(rule.sectionId))page.readDocument=danishMaribo138Readers.get(rule.sectionId);
     if(rule.norwegianNewVenue129ValidTo!==undefined&&norwegianNewVenue129Readers.has(rule.sectionId))page.readDocument=norwegianNewVenue129Readers.get(rule.sectionId);
     if(rule.norwegianNewVenue130ValidTo!==undefined&&norwegianNewVenue130Readers.has(rule.sectionId))page.readDocument=norwegianNewVenue130Readers.get(rule.sectionId);
     if(rule.haraldslundAccess136===true)page.readDocument=readHaraldslundAccess136;
