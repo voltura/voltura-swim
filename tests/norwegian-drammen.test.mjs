@@ -66,3 +66,27 @@ test("source failure, changed cutoff, changed poster and expired edition are rej
     fetchImpl: async () => new Response(null, { status: 404 }) });
   assert.deepEqual(updated, catalogue);
 });
+
+test("Jan2 exact future-date rows do not override the verified holiday poster or January ordinary week",async()=>{
+  const jan=drHtml.replace("</tbody>",[
+    row("17 feb, 19 feb, 24 feb, 26 feb","10:00 - 20:00"),
+    row("1 mai, 2 mai, 3 mai, 17 mai, 10 aug, 11 aug, 12 aug","Lukket"),
+    row("14 mai, 25 mai","9:00 - 16:00"),"</tbody>"].join(""));
+  const url=drammenPools.get(dr).url;
+  const old=prepared(dr,drHtml);
+  const x=view(parseDrammenProgramme(dr,jan,{url,checkedAt:"2027-01-02T03:42:00Z"}));
+  assert.deepEqual(hoursFor(x,x.hours[0],"2027-01-02"),[{start:540,end:960}]);
+  assert.deepEqual(hoursFor(x,x.hours[1],"2027-01-02"),[{start:540,end:930}]);
+  assert.deepEqual(x.exceptions,old.exceptions);
+  let reads=0;
+  const jan4=await fetchDrammenProgramme(dr,"2027-01-04T03:42:00Z",async u=>{
+    assert.equal(u,url);reads++;return new Response(jan);
+  });
+  assert.equal(reads,1);
+  assert.equal(jan4.hours[0].validFrom,"2027-01-04");
+  assert.equal(jan4.hours[0].validTo,"2027-01-10");
+  assert.deepEqual(jan4.exceptions,[]);
+  assert.throws(()=>parseDrammenProgramme(dr,jan.replace("17 feb, 19 feb","3 jan, 19 feb"),{url,checkedAt:"2027-01-02T03:42:00Z"}),/future/);
+  assert.throws(()=>parseDrammenProgramme(dr,drHtml,{url,checkedAt:"2027-01-04T03:42:00Z"}),/future notices/);
+  await assert.rejects(()=>fetchDrammenProgramme(dr,"2027-02-01T03:42:00Z",()=>assert.fail("fetched outside edition")),/No reviewed/);
+});

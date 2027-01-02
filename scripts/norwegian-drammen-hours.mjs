@@ -20,6 +20,14 @@ export const drammenPools = new Map([
 ]);
 
 const seasonEnd = "2027-01-03";
+const januaryOrdinaryThrough="2027-01-31";
+// Jan2 public Badehallen table retains exact weekday rows, then appends
+// the following dated future exceptions. They cannot change January hours.
+const januaryFutureRows=[
+  ["17 feb, 19 feb, 24 feb, 26 feb","10:00 - 20:00"],
+  ["1 mai, 2 mai, 3 mai, 17 mai, 10 aug, 11 aug, 12 aug","Lukket"],
+  ["14 mai, 25 mai","9:00 - 16:00"],
+];
 const plain = text => text.replace(/\s+/gu, " ").trim();
 const dayLocal = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" });
 const days = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"];
@@ -46,16 +54,24 @@ function ordinaryDrammen(html, today) {
       !plain($("body").text()).includes("Innslipp stenger 30 minutter før badehallen stenger.")) {
     throw new Error("Drammensbadet swim table or admission rule changed");
   }
-  const week = Array(7).fill(null);
+  const week = Array(7).fill(null),future=[];
+  const januaryEdition=today>="2027-01-02"&&today<=januaryOrdinaryThrough;
   for (const row of table.find("tbody > tr").toArray()) {
     const cells = $(row).children("td");
     if (cells.length !== 2) throw new Error("Unexpected Drammensbadet swim row");
     const day = plain(cells.first().text());
     const indices = day === "lørdag - søndag" ? [5, 6] : [days.indexOf(day)];
+    if(januaryEdition&&indices[0]<0){
+      const exception=[day,plain(cells.last().text())];
+      if(!januaryFutureRows.some(r=>JSON.stringify(r)===JSON.stringify(exception)))throw new Error("Unexpected Drammensbadet future swim day");
+      future.push(exception);continue;
+    }
     if (indices.some(i => i < 0 || week[i])) throw new Error("Unexpected Drammensbadet swim day");
     for (const i of indices) week[i] = [times(cells.last().text())];
   }
   if (week.includes(null)) throw new Error("Incomplete Drammensbadet swim week");
+  if((future.length||today>seasonEnd)&&JSON.stringify(future)!==JSON.stringify(januaryFutureRows))
+    throw new Error("Incomplete or changed Drammensbadet January future notices");
   const offset = (new Date(midnight(today)).getUTCDay() + 6) % 7;
   return { week, from: shift(today, -offset), to: shift(today, 6 - offset) };
 }
@@ -100,17 +116,18 @@ const lastEntry = interval => ({ ...interval, end: interval.end - 30 });
 
 export function parseDrammenProgramme(id, html, source) {
   const today = dayLocal.format(new Date(source.checkedAt));
-  if (today < "2026-12-10" || today > seasonEnd || !drammenPools.has(id)) {
+  const main = id === "no-drammensbadet";
+  const ordinaryJanuary=main&&today>seasonEnd&&today<=januaryOrdinaryThrough&&source.url===drammenPools.get(id)?.url;
+  if (today < "2026-12-10" || today > seasonEnd&&!ordinaryJanuary || !drammenPools.has(id)) {
     throw new Error("No reviewed Drammen winter timetable edition for today");
   }
-  const main = id === "no-drammensbadet";
   const { week, from, to } = main ? ordinaryDrammen(html, today) : ordinaryEknes(html);
   const hours = [
     { kind: "swim", label: "Publikumsbading", week, validFrom: from, validTo: to, notes: [], source },
     { kind: "entry", label: "Siste innslipp", week: week.map(day => day.map(lastEntry)),
       validFrom: from, validTo: to, notes: [], source },
   ];
-  const exceptions = (main ? drDays : ekDays).flatMap(([mmdd, start, end, uncertain]) => {
+  const exceptions = (ordinaryJanuary?[]:main ? drDays : ekDays).flatMap(([mmdd, start, end, uncertain]) => {
     const date = (mmdd.startsWith("01") ? "2027-" : "2026-") + mmdd;
     const slot = start ? times(start + "-" + end) : null;
     return ["swim", "entry"].map(kind => ({
@@ -123,10 +140,13 @@ export function parseDrammenProgramme(id, html, source) {
 
 export async function fetchDrammenProgramme(id, checkedAt, fetchImpl = globalThis.fetch) {
   const config = drammenPools.get(id);
-  if (!config || dayLocal.format(new Date(checkedAt)) > seasonEnd) {
+  const today=dayLocal.format(new Date(checkedAt));
+  const ordinaryJanuary=id==="no-drammensbadet"&&today>seasonEnd&&today<=januaryOrdinaryThrough;
+  if (!config || today>seasonEnd&&!ordinaryJanuary) {
     throw new Error("No reviewed Drammen winter timetable edition for today");
   }
   const html = await fetchNordicSource(config.url, { fetchImpl });
+  if(ordinaryJanuary)return parseDrammenProgramme(id,html,{url:config.url,checkedAt});
   const holiday = config.holiday === config.url ? html : await fetchNordicSource(config.holiday, { fetchImpl });
   const $ = load(holiday);
   const matchingImage = $("img").filter((_, el) => ($(el).attr("srcset") ?? "").split(",")
