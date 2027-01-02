@@ -12714,6 +12714,17 @@
   ],
   "valabadet": [
     {
+      "url": "https://tomelillacamping.se/",
+      "title": "Tomelilla Camping – Välabadets entré ingår för boende gäster",
+      "format": "swedishScopedAdmission159",
+      "heading": "Välabadet – campinggäster",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 2,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-09-30"
+    },
+    {
       "url": "https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html",
       "title": "Priser och badentré"
     }

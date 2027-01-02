@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {parseValaCamping160,collectScopedAdmission159,scopedAdmissionVenue159,scopedAdmissionRules159} from "../scripts/swedish-scoped-admission159.mjs";
+const camp='<html><head><title>Tomelilla Camping</title></head><body><div class="title">Välkommen till Tomelilla Camping</div><div class="bread">Tomelilla Camping ligger lummigt belägen alldeles intill Välabadet och Folkets Park mitt i centrala Tomelilla. Vi håller öppet 1 maj - 30 september.</div><div class="medsub">Campinggäster har fritt inträde till Välabadet under öppettiderna.</div><div class="bread">Campingen är en lämplig utgångspunkt för att besöka turistmål på Österlen. I anslutning till Campingen ligger Välabadet, när du bor hos oss ingår även entrén till Välabadet under badets öppettider.</div><div class="bread">Tomelilla Camping drivs av Tomelilla IF.</div></body></html>';
+const muni='<html><head><title>Friluftsbad | Tomelilla kommun</title><link rel="canonical" href="https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html"></head><body><main><h1>Friluftsbad</h1><h3>Välabadet</h3><p>Välabadet är ett vackert friluftsbad mitt i centrala Tomelilla. Intill badet finns en säsongsöppen campingplats.</p><p>Välabadet drivs av Tomelilla kommun och Tomelilla Idrottsförening.</p></main></body></html>';
+test("Välabadet admission is included only for staying campers, and requires exact current public operator and municipal identities",async()=>{
+ const r=parseValaCamping160(camp,muni);assert.match(r.prices[0],/Boende gäster.*entré till Välabadet ingår/);assert.match(r.terms[1],/Ordinarie entrépris.*inte bekräftat/);
+ for(const changed of [camp.replace("fritt inträde","rabatterat inträde"),camp.replace("när du bor hos oss","för alla besökare"),camp.replace('class="medsub"','class="medsub" hidden'),camp.replace("Tomelilla Camping drivs av Tomelilla IF.","Camping drivs av annan aktör.")])assert.throws(()=>parseValaCamping160(changed,muni));
+ for(const changed of [muni.replace("<h3>Välabadet","<h3>Annat bad"),muni.replace("Intill badet finns en säsongsöppen campingplats.","Intill badet finns en parkeringsplats.")])assert.throws(()=>parseValaCamping160(camp,changed));
+ const rule=scopedAdmissionRules159.valabadet;assert.equal(scopedAdmissionVenue159("other","valabadet",rule),undefined);
+ await assert.rejects(collectScopedAdmission159(rule,async()=>camp,"2027-10-01"));
+});

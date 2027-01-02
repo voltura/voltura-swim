@@ -1,5 +1,6 @@
 import {load} from "cheerio";
 import {nordicPageFingerprint} from "./nordic-page-fingerprint.mjs";
+const valaId="valabadet",valaCamp="https://tomelillacamping.se/",valaMunicipal="https://tomelilla.se/upplevaochgora/badochsimskola/friluftsbad.1154.html";
 const acticId="actic-friskvagen-varberg",rbuId="sundinska-vreten",obbolaId="obbolabadet";
 const oresundId="quality-hotel-oresund-rooftop-spa",varbergId="varbergs-kallbadhus";
 const oresund="https://www.strawberry.se/spa/sverige/landskrona/rooftop-spa/",gold="https://www.strawberry.se/medlemskap/formaner/gold/spa-gold/",goldTerms="https://www.strawberry.se/om/villkor/medlemsvillkor/";
@@ -18,6 +19,7 @@ const visible=n=>!n.closest(hidden).length;
 const shownText=n=>norm(n.clone().find(hidden).remove().end().text());
 const exact=($,sel,v)=>$(sel).filter((_,e)=>shownText($(e))===v&&visible($(e)));
 export const scopedAdmissionRules159={
+ [valaId]:{url:valaCamp,title:"Tomelilla Camping – Välabadets entré ingår för boende gäster",format:"swedishScopedAdmission159",heading:"Välabadet – campinggäster",prices:true,requiredPriceRows:1,requiredTermRows:2,validFrom:"2027-01-02",validTo:"2027-09-30"},
  [acticId]:{url:city,title:"Plus-medlemskap – gym och bad i Varberg",format:"swedishScopedAdmission159",heading:"Actic Varberg Plus – bad på Friskvågen",prices:true,requiredPriceRows:1,requiredTermRows:2,validFrom:"2027-01-02",validTo:"2027-05-31"},
  [rbuId]:{url:rbu,title:"RBU:s familjebad – två kostnadsfria provtillfällen",format:"swedishScopedAdmission159",heading:"Föranmälda provbad med RBU Västerås",prices:true,requiredPriceRows:1,requiredTermRows:3,validFrom:"2027-01-02",validTo:"2027-05-31"},
  [oresundId]:{url:gold,title:"Strawberry Gold / Platinum – 2 för 1 på spaentré",format:"swedishScopedAdmission159",heading:"Medlemsförmån på Quality Hotel Öresunds Rooftop Spa",prices:true,requiredPriceRows:1,requiredTermRows:3,validFrom:"2027-01-02",validTo:"2027-05-31"},
@@ -173,6 +175,7 @@ export function parseVarbergCard159(projectHtml,newsHtml,venueHtml){
 export async function collectScopedAdmission159(rule,fetchOfficial,today){
  const id=Object.keys(scopedAdmissionRules159).find(id=>scopedAdmissionVenue159(id,id,rule));
  if(!id||today<rule.validFrom||today>rule.validTo)throw Error("Unexpected scoped admission period");
+ if(id===valaId)return parseValaCamping160(...await Promise.all([valaCamp,valaMunicipal].map(u=>fetchOfficial(u))));
  if(id===oresundId)return parseOresundMembers159(...await Promise.all([oresund,gold,goldTerms].map(u=>fetchOfficial(u))));
  if(id===varbergId)return parseVarbergCard159(...await Promise.all([renovation,renovationNews,kallbadhus].map(u=>fetchOfficial(u))));
  if(id===saroId)return parseSaroStay159(...await Promise.all([saro,saroPackages,saroDay].map(u=>fetchOfficial(u))));
@@ -180,4 +183,24 @@ export async function collectScopedAdmission159(rule,fetchOfficial,today){
  if(id===acticId)return parseActicFriskvagen159(...await Promise.all([city,venue,bath].map(u=>fetchOfficial(u))));
  if(id===obbolaId)return parseObbolaBuddy159(...await Promise.all([buddy,buddyFaq,obbola].map(u=>fetchOfficial(u))));
  return parseSundinskaRbu159(...await Promise.all([rbu,rbuAbout].map(u=>fetchOfficial(u))));
+}
+export function parseValaCamping160(campHtml,municipalHtml){
+ // Native operator visible text observed 2027-01-02 (normalized body
+ // f8ec73f11608426e030c3299ca599a9b3fa631d04ecf88607b7784a1608866fd).
+ // Municipal normalized article f30a4b1c35551c56fd49b23990cd0179b84628d2b9e29545ea643dd5d8267f0e.
+ const $=load(campHtml),m=load(municipalHtml),a=nordicPageFingerprint(municipalHtml,valaMunicipal);
+ if($("title").text().trim()!=="Tomelilla Camping"||$("base,meta[http-equiv=refresh i]").length||a.title!=="Friluftsbad | Tomelilla kommun"||a.canonical!==valaMunicipal||
+ exact($,".title","Välkommen till Tomelilla Camping").length!==1||
+ exact($,".bread","Tomelilla Camping ligger lummigt belägen alldeles intill Välabadet och Folkets Park mitt i centrala Tomelilla. Vi håller öppet 1 maj - 30 september.").length!==1||
+ exact($,".medsub","Campinggäster har fritt inträde till Välabadet under öppettiderna.").length!==1||
+ exact($,".bread","Campingen är en lämplig utgångspunkt för att besöka turistmål på Österlen. I anslutning till Campingen ligger Välabadet, när du bor hos oss ingår även entrén till Välabadet under badets öppettider.").length!==1||
+ !shownText($(".bread")).includes("Tomelilla Camping drivs av Tomelilla IF.")||
+ exact(m,"h3","Välabadet").length!==1||
+ m("p").filter((_,e)=>visible(m(e))&&shownText(m(e)).includes("Välabadet är ett vackert friluftsbad mitt i centrala Tomelilla.")&&shownText(m(e)).includes("Intill badet finns en säsongsöppen campingplats.")).length!==1||
+ m("p").filter((_,e)=>visible(m(e))&&shownText(m(e)).includes("Välabadet drivs av Tomelilla kommun och Tomelilla Idrottsförening.")).length!==1)
+  throw Error("Changed exact Tomelilla camping lodging and adjacent Välabadet inclusion");
+ return {prices:["Boende gäster på Tomelilla Camping: entré till Välabadet ingår under badets öppettider"],terms:[
+   "Gäller endast boende gäster på Tomelilla Camping. Campingen har normalt öppet 1 maj–30 september; badets egna öppettider och eventuell säsongsstängning gäller.",
+   "Ordinarie entrépris för andra besökare är inte bekräftat här. Kontrollera aktuella öppettider hos badet och boendet hos campingen."
+ ]};
 }
