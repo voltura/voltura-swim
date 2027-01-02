@@ -542,6 +542,14 @@ export const finnishTicketReviews = [
     url: "https://pohjanranta.fi/palvelut/kylpyla/",
     checkedAt: "2026-12-31T05:40:03.971Z",
     digest: "9bc045e9386b00659317d02d9344b0f2c3409db6fbf2a7e9f35ec36844c3fd5d",
+    // Current owner price table independently re-read January 2. Standing
+    // public day rates and the accompanied-child conditions are unchanged.
+    currentProof: {
+      checkedAt: "2027-01-02T04:57:26.326Z",
+      digest: "229d9cecf34d3cf811001d0c3a304b33f5a085ac7fda2a5a207e3d11850ea7a4",
+      evidence: ["Aikuinen 7,00 € Eläkeläinen/opiskelija 5,50 € Lapset alle 12v (aikuisen valvonnassa) 3,50 € Lapset alle 7v (aikuisen valvonnassa) 2,00 €",
+        "Uima-asu 2,00€ / kpl Pyyhe 2,00€ / kpl"],
+    },
     evidence: ["Aikuinen 7,00 € Eläkeläinen/opiskelija 5,50 € Lapset alle 12v (aikuisen valvonnassa) 3,50 € Lapset alle 7v (aikuisen valvonnassa) 2,00 €"],
     offers: [{ title: "Kertakäynti", prices: ["Aikuinen 7 €", "Eläkeläinen tai opiskelija 5,50 €", "Alle 12-vuotias 3,50 €", "Alle 7-vuotias 2 €"], terms: [] }],
     updated: [{ title: "Kertakäynti", prices: ["Aikuinen 7 €", "Eläkeläinen tai opiskelija 5,50 €", "Alle 12-vuotias 3,50 €", "Alle 7-vuotias 2 €"], terms: ["Alle 12-vuotiaat aikuisen valvonnassa."] }],

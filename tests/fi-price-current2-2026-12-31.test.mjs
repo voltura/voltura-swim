@@ -43,3 +43,23 @@ for(const id of ["fi-linnanmaan-uimahalli","fi-orimattilan-uimahalli"]){
     assert.equal(next(after),undefined);
   });
 }
+
+test("Pohjanranta exact January 2 receipt revalidates the old owned rate only",()=>{
+  const id="fi-pohjanrannan-kylpyla",f=get(id),s=f.sections[0];
+  const old=now,proof="2027-01-02T04:57:26.326Z",at="2027-01-02T08:30:00Z";
+  const page=finnishTicketPages("fi",f,old,true).find(p=>p.sectionId===id);
+  assert.equal(applyFinnishTicketPage(page,s,fixture(id),old),true);
+  const oldRate={...structuredClone(s.admission[0]),checkedAt:"2027-01-01T00:15:26.196Z"};
+  const independent={title:"Separate independent booking",prices:["10 €"],terms:[],url:"https://example.invalid/independent",checkedAt:old};
+  s.admission=[oldRate,independent];
+  const before=structuredClone(s.admission);
+  assert.equal(applyReviewedFinnishTickets({market:"fi",facilities:[f]},"2027-01-02T04:57:26.325Z"),false);
+  assert.deepEqual(s.admission,before);
+  assert.throws(()=>applyFinnishTicketPage(page,s,fixture(id),at),/changed/u);
+  assert.deepEqual(s.admission,before);
+  const divergent=structuredClone(f);
+  divergent.sections[0].admission[0].terms.push("Different independent condition");
+  assert.equal(applyReviewedFinnishTickets({market:"fi",facilities:[divergent]},at),false);
+  assert.equal(applyReviewedFinnishTickets({market:"fi",facilities:[f]},at),true);
+  assert.deepEqual(s.admission,[{...oldRate,checkedAt:proof},independent]);
+});
