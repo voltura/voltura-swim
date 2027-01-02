@@ -12,7 +12,9 @@ const spec={
   before:"https://ukkohalla.fi/ohjelmapalvelut/",
   proof:"2d281ff1ba6ed9965bbb7788f03e57e3cb26a6fcbfc75bc2530dbd3c8518dce1",
   prior:"f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895",
-  supplement:{url:extraUrl,proof:"d97426836579c2d23994d77c048bab9c1e47a5cbca14f949bc6b5c2405bbeb7c"},
+  // Jan 2 native current shared services page confirms exactly the same
+  // separate sauna period; main sauna article and renovation PDF unchanged.
+  supplement:{url:extraUrl,proof:"00277e169115dc43506784b64aa5eab59f2466d254ac1cdc7adfd74514776ec0"},
   through:"2027-01-06",
   sessions:[{label:"Saunamaailma",times:"14-20 14-20 14-20 14-20 14-20 14-20 14-20",
     notes:["Sisäaltaat suljettu toistaiseksi uudistustöiden vuoksi. Maisemasaunan ulkoporeallas käytössä keskiviikkoisin ja lauantaisin. Saunat avoinna muutostöiden aikana.",
