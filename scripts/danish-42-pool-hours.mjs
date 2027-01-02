@@ -785,7 +785,8 @@ function projectEdition(entry, source) {
       ];
       schedule.splice(0, schedule.length,
         ...christmasRows.map(([date, times]) => ({
-          from: date, to: date, kind: "swim", intervals: times.map(([start, end]) => ({ start, end: end - 15 })),
+          from: date, to: date, kind: "swim", ...(times.length ? {label:publicProgramme} : {}),
+          intervals: times.map(([start, end]) => ({ start, end: end - 15 })),
         })),
         { from: "2026-12-22", to: "2027-01-03", kind: "swim", label: "Stillesvømning (+15 år)", intervals: [] });
       for (const group of groups) {

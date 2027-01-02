@@ -23,15 +23,15 @@ export const winterEditions = {
   "dk-sydthy-svoemmebad": [["5d310803302096a75f430f94360a864a48412c689bf97a3374049148ca95e44f", "b6c100f1540af40b602dbe85af08a4b25fe5c5f0ea75f01d35b5c2eef29722bd"]],
   // The two returned variants differ only in theme.min.css?timestamp.
   "dk-thyhallens-svoemmecenter": [["eee75659444fdcdcd8da15fa51f8859618a891cde08de6417b3858eb1fd4d484", "d807ccbb95f07ddf0c63db85f8685d9714c0bcb98514a97095d5c8ce722de906"]],
-  // December 31 edition agrees on both distinct swim and sauna columns.
-  "dk-bjerringbro-svoemmehal": [["0228eeff906182210eec6f3719c8d5529fc0728fcd16d06e8c12354fab79e82c", "a536878739a47375bfa7547d271d95530378e5a52e4e325e095d818e0a857fd4"]],
+  // December 31 and January 2 editions agree on distinct swim and sauna columns.
+  "dk-bjerringbro-svoemmehal": [["0228eeff906182210eec6f3719c8d5529fc0728fcd16d06e8c12354fab79e82c", "a536878739a47375bfa7547d271d95530378e5a52e4e325e095d818e0a857fd4", "a129b0009b2541a6c9b752854773a833eec47fff97d8a24d4b5c327c100f59be"]],
   "dk-lystrup-svoemmehal": ["13507e68e9c414976b284c458d3b0adce13f36ba703e3150796a5149207c05db"],
   "dk-braedstrup-svoemmehal": ["08c803b1c9afd81908e861f2ab601da3be1ae43f1392af6dffa8a073197c2e9c"],
   "dk-roedding-centret": [["61438269ed45e2328e20d830aef3cbc54d1b3d1ee0a402aa8ce3730eabbc85cc", "04c065f37573c8540a7efd7f9adbb6c7a8954dca58735b7b0a1411a4ac110531"]],
   "dk-sportscenter-danmark": ["2a1e690e631b43b7e0813ef5e891ba0a16780f566e2e67d0a13ef05a0d9ae2d7"],
   "dk-billund-bad": ["598ed37c8d927a2700a97dc441e55bd13dfb02786d2c428add5a35834dec0fea"],
   "dk-grindsted-svoemmehal": ["8ba0aae1efca61678cfcb82afc687f1597f6381140849280ae9b3f389329ff7c", "bc6626f330e5c8eea500c9f8aaaeaeb065b1cc788e4113963940ca5f841b9902"],
-  "dk-arrild-svoemmehal": ["e3a1951c2f6aa8e87e890438f0c66567306d668bd84741921c44c0f8a3fb908a"],
+  "dk-arrild-svoemmehal": [["e3a1951c2f6aa8e87e890438f0c66567306d668bd84741921c44c0f8a3fb908a", "f731835c62087c4d6a13087e2ac3cd5d445f3ebf543bb2ad20df616e36bf69ab"]],
   "dk-skaerbaekcentret-svoemmehal": ["2c193325bd81b1d898aea581bce311d7049d0ce56067345af821ef4743178012"],
   // December 31 evening: both direct requests confirmed the same complete
   // holiday and ordinary programme, including the separate Aqua Disko event.
