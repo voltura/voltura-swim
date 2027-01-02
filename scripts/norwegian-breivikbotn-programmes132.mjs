@@ -17,18 +17,25 @@ const rows=[
   guidance:"Kommunens frisklivstilbud annonserer badstue under svømmingen 11. januar 2027 kl. 16–17 (fra 16 år); avklar at økten går som planlagt. Badstuens ordinære åpningstid og inkludering i folkebad er ikke bekreftet."},
  {key:"babysim",url:root+"smaabarnstrim-i-bassenget-MjQwMzM0LDIwMjctMDEtMTEgMTU6MDA=",title:"SMÅBARNSTRIM I BASSENGET",date:"Mandag 11. januar 16:00 - 18:00",
   phrases:["Tilbudet er for foreldre og barn 0-3 år.","Gruppen starter kl 16:30.","Husk å ha med badebleie","sang og lek i vann"],
-  descriptionDigest:"43761746c7f3d0820e40bf4d6153dc9abce5f38182cea2b386d2f011d786f4e9",validTo:"2027-01-11",
-  evidence:"Frisklivssentralens arrangement ved Breivikbotn skole 11. januar 2027 er en foreldre- og barnegruppe for 0–3 år, med sang, lek og vanntilvenning.",
-  guidance:"Gratis gruppe for foreldre og barn 0–3 år ved Breivikbotn skole 11. januar 2027; gruppen starter kl. 16.30 og badebleie må tas med. Bekreft arrangement og deltakelse med arrangøren; ikke ordinær drop-in."},
+  descriptionDigest:"43761746c7f3d0820e40bf4d6153dc9abce5f38182cea2b386d2f011d786f4e9",validTo:"2027-01-31",checkedAt:"2027-01-02T01:29:00Z",
+  evidence:"Frisklivssentralen annonserer foreldre- og barnegruppen for 0–3 år ved Breivikbotn skole både 11. og 25. januar 2027, med sang, lek og vanntilvenning. Samme arrangør har også publisert en enkeltøkt 31. mai; ingen mellomliggende datoer er verifisert her.",
+  guidance:"Gratis gruppe for foreldre og barn 0–3 år ved Breivikbotn skole annonsert 11. og 25. januar 2027, gruppestart kl. 16.30, badebleie må tas med. Arrangøren har også publisert 31. mai. Bekreft neste arrangement og deltakelse; ikke daglig drop-in eller garantert gjennomføring."},
  {key:"classes",url:root+"styrke-og-balansetrening-i-bassenget-MjQ0MTgyLDIwMjctMDEtMTEgMTY6MDA=",title:"Styrke- og balansetrening i bassenget",date:"Mandag 11. januar 17:00 - 17:45",
   phrases:["Styrketrenings-gruppe blir holdt annenhver mandag (oddetallsuker).","styrke- og balanseøvelser i vannet","Bassengtrim er åpen for alle over 16 år."],
   descriptionDigest:"c039320a9ba0471556c245b632208073c0758c4dceb17f57c78f505057203990",validTo:"2027-01-11",
   evidence:"Frisklivssentralen annonserer en gratis organisert styrke- og balansegruppe i vann ved Breivikbotn skole 11. januar 2027, for alle over 16 år. Arrangøren beskriver gruppen som annenhver mandag i oddetallsuker.",
   guidance:"Gratis organisert styrke- og balansegruppe i vann 11. januar 2027 kl. 17–17.45 for deltakere over 16 år. Arrangøren beskriver gruppen som annenhver mandag i oddetallsuker; bekreft neste økt. Ikke ordinær folkebadbillett eller behandling."},
 ];
+const baby=rows.find(r=>r.key==="babysim");
+const babyOccurrences=[
+ {...baby,url:root+"smaabarnstrim-i-bassenget-MjQwMzM0LDIwMjctMDEtMjUgMTU6MDA=",date:"Mandag 25. januar 16:00 - 18:00"},
+ {...baby,url:root+"smaabarnstrim-i-bassenget-MjQwMzM0LDIwMjctMDUtMzEgMTQ6MDA=",date:"Mandag 31. mai 16:00 - 18:00"}
+];
+const observations=[...rows,...babyOccurrences];
+const proof=r=>[r.url,r.title,r.date,venue,organiser,r.descriptionDigest];
 
 export function breivikbotnProgramme132Evidence(requested,data){
- const row=rows.find(x=>x.url===requested);
+ const row=observations.find(x=>x.url===requested);
  const description=norm(data?.description);
  if(!row||data.canonical!==requested||data.title!=="Hva Skjer"||data.headingCount!==1||data.heading!==row.title||
     data.descriptionCount!==1||data.organiserCount!==1||data.organiser!==organiser||
@@ -40,11 +47,10 @@ export function breivikbotnProgramme132Evidence(requested,data){
  return Buffer.from(JSON.stringify([requested,row.title,row.date,venue,organiser,descriptionDigest]));
 }
 
-export async function readBreivikbotnProgramme132(requested,fetchImpl=globalThis.fetch){
- if(!rows.some(x=>x.url===requested)||fetchImpl!==globalThis.fetch)throw Error("Wrong Breivikbotn event route");
- const {chromium}=await import("playwright"),browser=await chromium.launch({headless:true,timeout:15000});
+async function readOccurrence(browser,requested){
+ if(!observations.some(x=>x.url===requested))throw Error("Wrong Breivikbotn event route");
+ const page=await browser.newPage({serviceWorkers:"block",locale:"nb-NO",timezoneId:"Europe/Oslo"});
  try{
-   const page=await browser.newPage({serviceWorkers:"block",locale:"nb-NO",timezoneId:"Europe/Oslo"});
    await page.route("**/*",route=>{
      const r=route.request(),u=new URL(r.url());
      const allowed=r.resourceType()==="document"?r.frame()===page.mainFrame()&&r.url()===requested:
@@ -63,7 +69,7 @@ export async function readBreivikbotnProgramme132(requested,fetchImpl=globalThis
      const organisers=[...document.querySelectorAll("h2")].filter(e=>visible(e)&&e.innerText.trim()==="Frisklivssentralen i Hasvik");
      const h=headings[0],d=desc[0]?.parentElement,article=h?.parentElement,outer=article?.parentElement?.parentElement;
      const lines=outer?.innerText.split("\n").map(x=>x.trim()).filter(Boolean)??[];
-     const dateLines=article?.innerText.split("\n").map(x=>x.trim()).filter(x=>/^Mandag 11\. januar \d{2}:\d{2} - \d{2}:\d{2}$/u.test(x))??[];
+     const dateLines=article?.innerText.split("\n").map(x=>x.trim()).filter(x=>/^Mandag (?:11|25|31)\. (?:januar|mai) \d{2}:\d{2} - \d{2}:\d{2}$/u.test(x))??[];
      return {title:document.title,canonical:document.querySelector("link[rel=canonical]")?.href,
        headingCount:headings.length,heading:h?.innerText.trim(),descriptionCount:desc.length,
        description:d?.innerText,organiserCount:organisers.length,organiser:organisers[0]?.innerText.trim(),
@@ -74,13 +80,25 @@ export async function readBreivikbotnProgramme132(requested,fetchImpl=globalThis
    });
    if(page.url()!==requested)throw Error("Changed Breivikbotn event route");
    return breivikbotnProgramme132Evidence(requested,data);
+ }finally{await page.close();}
+}
+
+export async function readBreivikbotnProgramme132(requested,fetchImpl=globalThis.fetch){
+ if(!rows.some(x=>x.url===requested)||fetchImpl!==globalThis.fetch)throw Error("Wrong Breivikbotn event route");
+ const {chromium}=await import("playwright"),browser=await chromium.launch({headless:true,timeout:15000});
+ try{
+   const first=await readOccurrence(browser,requested);
+   if(requested!==baby.url)return first;
+   const editions=[JSON.parse(first.toString())];
+   for(const occurrence of babyOccurrences)editions.push(JSON.parse((await readOccurrence(browser,occurrence.url)).toString()));
+   return Buffer.from(JSON.stringify(editions));
  }finally{await browser.close();}
 }
 
 const website="https://www.hasvik.kommune.no/nyheter/2026-12-11-bassenget-er-na-i-orden-og-har-apnet-igjen";
 const destination=["Breivikbotn folkebad","Hasvik kommune","5616","Breivikbotn folkebad","Fjellveien 6, 9593 Breivikbotn","indoor",false];
-export const breivikbotnProgramme132Proofs=Object.fromEntries(rows.map(r=>[r.url,[r.url,r.title,r.date,venue,organiser,r.descriptionDigest]]));
-export const breivikbotnProgramme132Reviews=rows.map(r=>({sectionId:"no-breivikbotn-folkebad",website,destination,url:r.url,checkedAt,from,until:r.validTo+"T23:00:00Z",digest:hash(JSON.stringify(breivikbotnProgramme132Proofs[r.url])),breivikbotnProgramme132ValidTo:r.validTo,amenities:{[r.key]:r.evidence},amenityGuidance:{[r.key]:r.guidance}}));
+export const breivikbotnProgramme132Proofs=Object.fromEntries(rows.map(r=>[r.url,r===baby?[proof(r),...babyOccurrences.map(proof)]:proof(r)]));
+export const breivikbotnProgramme132Reviews=rows.map(r=>({sectionId:"no-breivikbotn-folkebad",website,destination,url:r.url,checkedAt:r.checkedAt??checkedAt,from,until:r.validTo+"T23:00:00Z",digest:hash(JSON.stringify(breivikbotnProgramme132Proofs[r.url])),breivikbotnProgramme132ValidTo:r.validTo,amenities:{[r.key]:r.evidence},amenityGuidance:{[r.key]:r.guidance}}));
 export function recordBreivikbotnProgramme132(section,review,source,evaluatedAt=source.checkedAt){
  const r=breivikbotnProgramme132Reviews.find(x=>x.url===review.url&&x.sectionId===section.id);
  if(!r||!isDeepStrictEqual(r,review)||source.url!==r.url||section.website!==website||section.name!==destination[3]||

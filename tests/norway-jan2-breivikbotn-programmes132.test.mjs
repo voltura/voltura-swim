@@ -37,7 +37,8 @@ test("Breivikbotn source routes are three distinct upcoming municipal public eve
   assert.equal(recordNordicVisitorFacts(s,r,source,false,r.from),false);
   assert.equal(recordNordicVisitorFacts(s,r,source,false,r.until),false);
   assert.ok(!nordicReviewedArticles("no",venue,r.until,true).some(p=>p.rules.includes(r)));
-  assert.equal(documentedAmenity(s,key,"2027-01-12").available,null);
+  assert.equal(documentedAmenity(s,key,key==="babysim"?"2027-02-01":"2027-01-12").available,null);
+  if(key==="babysim"){assert.equal(documentedAmenity(s,key,"2027-01-12").available,true);assert.equal(proofs[r.url].length,3);}
   const independent=structuredClone(s);independent.amenities[key]={available:false,source:{url:"https://example.invalid",checkedAt:r.checkedAt}};
   const before=structuredClone(independent);
   assert.equal(recordNordicVisitorFacts(independent,r,source,false,r.from),false);assert.deepEqual(independent,before);
