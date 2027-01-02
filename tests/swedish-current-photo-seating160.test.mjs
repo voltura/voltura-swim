@@ -44,3 +44,12 @@ test("Göteborg routing bases are accepted only for the named exact root-relativ
   assert.throws(()=>verify(d.url,good.replace('src="/dx/','src="dx/'),b));
  }
 });
+test("Sala root-relative photo requires exact same-origin base, and WebP remains byte-pinned",()=>{
+ const d=dossiers.find(r=>r.sectionId==="larkans-familjebad"),b=others(d);
+ const a=own(d).replace(d.photo,new URL(d.photo).pathname);
+ const good=a.replace("<head>",'<head><base href="https://www.sala.se/">');
+ assert.ok(verify(d.url,good,b).includes(d.proof));
+ assert.throws(()=>verify(d.url,good.replace('href="https://www.sala.se/"','href="https://www.sala.se/other/"'),b));
+ assert.throws(()=>verify(d.url,good.replace('src="/resources/files/','src="resources/files/'),b));
+ for(const r of dossiers.filter(r=>r.mime==="image/webp"))assert.throws(()=>bytes(r.url,new Uint8Array([82,73,70,70,0,0,0,0,87,69,66,80])));
+});

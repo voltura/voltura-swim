@@ -514,6 +514,322 @@ export const currentPhotoSeatingDossiers160=[
     "guidance": "Göteborgs Stads aktuella bild av Kärra simhall visar fasta bänkar längs bassängdäckets vägg. Uppgiften avser vanlig sittyta vid badet, inte separat spaavdelning eller sporthallens läktare.",
     "checkedAt": "2027-01-02T14:04:30Z",
     "validTo": "2027-06-30"
+  },
+
+  {
+    "facilityId": "helsingborg-simhallsbadet",
+    "sectionId": "helsingborg-simhallsbadet",
+    "destination": [
+      "Simhallsbadet",
+      "Actic",
+      "1283",
+      "Simhallsbadet",
+      "Södergatan 60",
+      "indoor",
+      false
+    ],
+    "website": "https://www.actic.se/hitta-gym/gym-i-helsingborg/helsingborg-simhallsbadet/bad/",
+    "url": "https://www.actic.se/hitta-gym/gym-i-helsingborg/helsingborg-simhallsbadet/bad/",
+    "title": "Gym & Simhall | Actic Simhallsbadet Helsingborg",
+    "canonical": "",
+    "proof": "Centralt belagt i Helsingborg hittar ni Actic Simhallsbadet.",
+    "photo": "https://www.actic.se/wp-content/uploads/2020/12/simhallsbadet_helsingborg.jpg",
+    "alt": "Träna och simma på Actic Helsingborg Simhallsbadet",
+    "bytes": 1334883,
+    "digest": "2940fbea8e73ddd8607515e22bd35cb7ec5d6c20b06dd3abc8f279aebb1554be",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://helsingborg.se/uppleva-och-gora/anlaggningar-och-sporthallar/badhus-och-bassangbad/simhallsbadet/",
+        "Simhallsbadet | Helsingborg.se",
+        "https://helsingborg.se/uppleva-och-gora/anlaggningar-och-sporthallar/badhus-och-bassangbad/simhallsbadet/",
+        "Badet har en 25 meter lång bassäng, undervisningsbassäng samt barnbassäng."
+      ]
+    ],
+    "guidance": "Actics officiella fotografi av Simhallsbadet i Helsingborg visar fasta trappstegsformade sittplatser på båda långsidorna och bord och stolar vid bassängen. Uppgiften avser vanlig sittyta vid inomhusbadet, inte separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:07:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "larkans-familjebad",
+    "sectionId": "larkans-familjebad",
+    "destination": [
+      "Lärkans familjebad",
+      "Sala kommun",
+      "1981",
+      "Lärkans familjebad",
+      "Sportfältsgatan 4",
+      "indoor",
+      false
+    ],
+    "website": "https://www.sala.se/info/14135",
+    "url": "https://www.sala.se/info/14135",
+    "title": "Lärkans familjebad - Kultur och fritidskontoret - Sala kommun",
+    "canonical": "",
+    "proof": "I receptionen kan du köpa fika, glass och lättare förtäring.",
+    "photo": "https://www.sala.se/resources/files/9128_Actic_Larkan_Sala_14(1).JPG",
+    "alt": "",
+    "bytes": 324895,
+    "digest": "abdebc5cf5140e728798b01d19b0f1b31d426860aa77612d2a966d1934424823",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://hemtillsala.se/ContactOther?category=33889&id=34079",
+        "Lärkans familjebad - Välkommen hem till Sala",
+        "",
+        "Här finns en 25-metersbassäng med banor reserverade för motionssim."
+      ]
+    ],
+    "guidance": "Sala kommuns aktuella bild av Lärkans familjebad visar bänkar och stolar vid bassängdäcket. Uppgiften avser vanlig sittyta i simhallen; kommunen anger dessutom fika i receptionen. Separat spaavdelning är inte bekräftad.",
+    "checkedAt": "2027-01-02T14:07:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "lycksele-simhall",
+    "sectionId": "lycksele-simhall",
+    "destination": [
+      "Lycksele simhall",
+      "Lycksele kommun",
+      "2481",
+      "Lycksele simhall",
+      "Norra Torggatan 11",
+      "indoor",
+      false
+    ],
+    "website": "https://www.lyckselesimhall.se/",
+    "url": "https://www.lyckselesimhall.se/",
+    "title": "Start",
+    "canonical": "",
+    "proof": "På Lycksele Simhall finns något för alla.",
+    "photo": "https://www.lyckselesimhall.se/uploads/1/3/4/0/134092314/dsc-1564.jpg",
+    "alt": "",
+    "bytes": 91068,
+    "digest": "771ebd341fdda61052a8ccb8c38db1cd6493123c137643799b372dd8bf79d93b",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.lycksele.se/kommun/kultur-och-fritid/bad-och-simhall/lycksele-simhall/",
+        "Lycksele simhall",
+        "https://www.lycksele.se/kommun/kultur-och-fritid/bad-och-simhall/lycksele-simhall/",
+        "Vår simhall har en stor bassäng, barnbassäng och ett bubbelbad."
+      ]
+    ],
+    "guidance": "Lycksele simhalls officiella aktuella bild visar flera bord och stolar vid motionsbassängen. Uppgiften avser vanlig sittyta i inomhusbadet, inte en separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:07:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "mora-simhall",
+    "sectionId": "mora-simhall",
+    "destination": [
+      "Mora simhall",
+      "Mora kommun",
+      "2062",
+      "Mora simhall",
+      "Skeppshusvägen 4",
+      "indoor",
+      false
+    ],
+    "website": "https://morakommun.se/uppleva-och-gora/idrott-motion-och-aktiviteter/hallar-och-idrottsanlaggningar/mora-simhall/om-mora-simhall.html",
+    "url": "https://morakommun.se/uppleva-och-gora/idrott-motion-och-aktiviteter/hallar-och-idrottsanlaggningar/mora-simhall/om-mora-simhall.html",
+    "title": "Om Mora simhall - Mora kommun",
+    "canonical": "https://morakommun.se/uppleva-och-gora/idrott-motion-och-aktiviteter/hallar-och-idrottsanlaggningar/mora-simhall/om-mora-simhall.html",
+    "proof": "Simhallen erbjuder aktiviteter, morgonbad, djupvattenbassäng, bubbelpool, caféteria och mycket mer.",
+    "photo": "https://morakommun.se/images/18.29d320e1a25a4a6a1957087/1797261809606/mora%20simhall.webp",
+    "alt": "En stor simbassäng med en lång rad simbanor.",
+    "bytes": 72424,
+    "digest": "73aeb103e4bc49c7b19f4b2a1585158480fb2f6c9c0c78075a7bd6e185e46ff9",
+    "mime": "image/webp",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.visitdalarna.se/gora/aktiviteter/mora-simhall",
+        "Mora simhall | Visit Dalarna",
+        "https://www.visitdalarna.se/gora/aktiviteter/mora-simhall",
+        "Simhall med 25 meters bassäng, undervisningsbassäng, bubbelpool, gym, solarier, bastu samt cafeteria."
+      ]
+    ],
+    "guidance": "Mora kommuns aktuella bassängfoto visar möblerade bord och stolar längs motionsbassängen och vid den bortre kortsidan. Uppgiften avser vanlig sittyta i simhallen, inte separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:07:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "morbybadet",
+    "sectionId": "morbybadet",
+    "destination": [
+      "Mörbybadet",
+      "Actic",
+      "0162",
+      "Mörbybadet",
+      "Vendevägen 94B",
+      "indoor",
+      false
+    ],
+    "website": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/",
+    "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/",
+    "title": "Bad i Danderyd - Actic Mörbybadet",
+    "canonical": "",
+    "proof": "Actic Mörbybadet i Danderyd erbjuder ett roligt och tryggt bad för hela familjen",
+    "photo": "https://www.actic.se/wp-content/uploads/2024/05/morbybadet-simning.jpg",
+    "alt": "",
+    "bytes": 651727,
+    "digest": "fb886e52e977059e7065630d824f1368d1e338dec1ee3a5af730a61130ca11d3",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.danderydsim.se/om-foreningen/morbybadet/",
+        "Mörbybadet",
+        "",
+        "I badets 25m bassäng har vi tillgång till tre banor under veckorna"
+      ]
+    ],
+    "guidance": "Actics aktuella bild från Mörbybadet visar en lång träbänk vid motionsbassängens bortre sida, där besökare sitter. Uppgiften avser vanlig sittyta vid inomhusbadet, inte separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:07:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "nastegardsbadet",
+    "sectionId": "nastegardsbadet",
+    "destination": [
+      "Nästegårdsbadet",
+      "Vara kommun",
+      "1470",
+      "Nästegårdsbadet",
+      "Götgatan 9",
+      "indoor",
+      false
+    ],
+    "website": "https://vara.se/varabadhus/varabadhus/nastegardsbadet.1305.html",
+    "url": "https://vara.se/varabadhus/varabadhus/nastegardsbadet.1305.html",
+    "title": "Nästegårdsbadet - Vara kommun",
+    "canonical": "https://vara.se/varabadhus/varabadhus/nastegardsbadet.1305.html",
+    "proof": "Välkommen till Nästegårdsbadet i Kvänum!",
+    "photo": "https://vara.se/images/18.aecfdbe1a133ebd20d1ebe/1791976564291/N%C3%A4steg%C3%A5rdsbadet_1512x400.jpg",
+    "alt": "Två personer som simmar i bassängen på Nästegårdsbadet.",
+    "bytes": 304398,
+    "digest": "c1ccd983778588777f4174da451f815ccb26454e5a5a813009d2c27a21d0d673",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.vastsverige.com/vara/sportlov/vara-badhus/",
+        "Vara badhus",
+        "https://www.vastsverige.com/vara/sportlov/vara-badhus/",
+        "Nästegårdsbadet är vårt mindre familjebad i Kvänum"
+      ]
+    ],
+    "guidance": "Vara kommuns aktuella bassängbild visar flera orange stolar vid fönstren och en lång bänk vid bassängen. Uppgiften avser vanlig sittyta i Nästegårdsbadet, inte det separata Vara Badhus eller en spaavdelning.",
+    "checkedAt": "2027-01-02T14:07:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "pontusbadet",
+    "sectionId": "pontusbadet",
+    "destination": [
+      "Pontusbadet",
+      "Luleå kommun",
+      "2580",
+      "Pontusbadet",
+      "Bastugatan 6–8",
+      "indoor",
+      false
+    ],
+    "website": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
+    "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
+    "title": "Pontusbadet - Luleå kommun",
+    "canonical": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
+    "proof": "Pontusbadet är Luleås mest centrala badhus och en av stadens mest ikoniska byggnader.",
+    "photo": "https://www.lulea.se/images/18.70acc4a71932eb01fe8af4c/1732529563935/Pontusbadet-web--2.jpg",
+    "alt": "",
+    "bytes": 1036439,
+    "digest": "5d462a77fc82fc2f49dcee5f73492d719935dd06573c8050971c9693d521b18e",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.lansstyrelsen.se/norrbotten/besoksmal/kulturmiljoer/pontusbadet.html",
+        "Pontusbadet | Länsstyrelsen Norrbotten",
+        "https://www.lansstyrelsen.se/norrbotten/besoksmal/kulturmiljoer/pontusbadet.html",
+        "Pontusbadet används än idag och fasadens stora glasytor öppnar sig för de badande mot Lulefjärdens vattenspegel."
+      ]
+    ],
+    "guidance": "Luleå kommuns officiella bild av Pontusbadet visar fasta sittplatser i flera nivåer på båda långsidorna och stolar vid bassängen. Uppgiften avser vanlig sittyta vid inomhusbadet, inte separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:07:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "skarholmens-simhall",
+    "sectionId": "skarholmens-simhall",
+    "destination": [
+      "Skärholmens simhall",
+      "Stockholms stad",
+      "0180",
+      "Skärholmens simhall",
+      "Bodholmsgången 10",
+      "indoor",
+      false
+    ],
+    "website": "https://motionera.stockholm/trana-gymma-simma/skarholmens-simhall/",
+    "url": "https://motionera.stockholm/trana-gymma-simma/skarholmens-simhall/",
+    "title": "Skärholmens simhall - Stockholms stad",
+    "canonical": "https://motionera.stockholm/trana-gymma-simma/skarholmens-simhall/",
+    "proof": "Skärholmens simhall ligger mitt i Skärholmens centrum.",
+    "photo": "https://motionera.stockholm/optimized/c2x1_medium/siteassets/motionera-simma-och-trana/simhallar/skarholmenssimhall.jpg?format=jpeg",
+    "alt": "En simbassäng i Skärholmen simhall.",
+    "bytes": 183616,
+    "digest": "d7b445464e6cef389db6d91571298032c064a3bd1cc6c2f68f4942ab9a1ee804",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.brucestudios.com/studio/skarholmens-simhall-729",
+        "Skärholmens simhall | Bruce Studios",
+        "https://www.brucestudios.com/studio/skarholmens-simhall-729",
+        "Skärholmens sim- och idrottshall ligger precis vid Skärholmens centrum."
+      ]
+    ],
+    "guidance": "Stockholms Stads officiella bild av Skärholmens simhall visar långa bänkar längs väggen på bassängdäcket. Uppgiften avser vanlig sittyta i simhallen, inte sporthallens läktare eller separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:07:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "skonviks-varmbad",
+    "sectionId": "skonviks-varmbad",
+    "destination": [
+      "Skönviks varmbad",
+      "Säters kommun",
+      "2082",
+      "Skönviks varmbad",
+      "Jönshyttevägen 5",
+      "indoor",
+      true
+    ],
+    "website": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/skonviks-varmbad/",
+    "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/skonviks-varmbad/",
+    "title": "Njut av Skönviks varmbad | Säters kommun",
+    "canonical": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/skonviks-varmbad/",
+    "proof": "Skönviks varmbad erbjuder möjlighet till bad, skonsam vattenträning, vattengymnastik och rekreation i 34 grader varmt vatten.",
+    "photo": "https://sater.se/wp-content/uploads/2017/07/img_1489-1920x1440.webp",
+    "alt": "Skönvika varmbad.",
+    "bytes": 364186,
+    "digest": "dcdfbdd626b19f6862f3c61a15b04762d9e266f2644bb5a5a16cb4936782fa76",
+    "mime": "image/webp",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://etjanster.sater.se/oversikt/overview/59",
+        "Bokning idrottsanläggningar och hallar - Säters kommun",
+        "",
+        "Varmbadet erbjuder möjlighet till bad, skonsam vattenträning, vattengymnastik och rekreation i 34 grader varmt vatten."
+      ]
+    ],
+    "guidance": "Säters kommuns aktuella namngivna bild av Skönviks varmbad visar möblerade bord och stolar samt en bänk vid varmvattenbassängen. Uppgiften gäller varmbadets ordinarie besökssittyta, inte den separata Skönvikshallen eller en separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:07:00Z",
+    "validTo": "2027-06-30"
   }
 
 ];
@@ -534,7 +850,7 @@ export function verifyCurrentPhotoSeating160(url,owner,others){
  const base=$("base");
  // Göteborg's portal includes its own same-origin per-page routing base. The
  // exact root-relative DOM image must resolve to the pinned absolute image under it.
- const safeBase=base.length===0||(["askims-simhall","hammarbadet","karra-simhall"].includes(d.sectionId)&&base.length===1&&String(base.attr("href")).startsWith(d.url+"/!ut/p/")&&/^https:\/\/goteborg\.se\/wps\/portal\/enheter\/[a-z-]+\/!ut\/p\/z[01]\/[A-Za-z0-9_-]+\/$/u.test(base.attr("href")??"")&&String(n.attr("src")).startsWith("/dx/")&&absolute(n.attr("src"),base.attr("href"))===d.photo);
+ const safeBase=base.length===0||(d.sectionId==="larkans-familjebad"&&base.length===1&&base.attr("href")==="https://www.sala.se/"&&String(n.attr("src")).startsWith("/resources/files/")&&absolute(n.attr("src"),base.attr("href"))===d.photo)||(["askims-simhall","hammarbadet","karra-simhall"].includes(d.sectionId)&&base.length===1&&String(base.attr("href")).startsWith(d.url+"/!ut/p/")&&/^https:\/\/goteborg\.se\/wps\/portal\/enheter\/[a-z-]+\/!ut\/p\/z[01]\/[A-Za-z0-9_-]+\/$/u.test(base.attr("href")??"")&&String(n.attr("src")).startsWith("/dx/")&&absolute(n.attr("src"),base.attr("href"))===d.photo);
  if(!safeBase||$("meta[http-equiv=refresh i]").length||n.length!==1||(n.attr("alt")??"")!==d.alt||invisible($,n))throw Error("Changed current seating photo binding");
  const text=article(owner,url,d.title,d.canonical,d.proof);
  return [text,...d.other.map(([u,t,c,p],i)=>article(others[i],u,t,c,p))].join(" ");
@@ -542,7 +858,7 @@ export function verifyCurrentPhotoSeating160(url,owner,others){
 export function verifiedCurrentPhotoBytes160(url,bytes){
  const d=currentPhotoSeatingDossiers160.find(x=>x.url===url);
  if(!d||!(bytes instanceof Uint8Array))throw Error("Unknown current seating photograph");
- const sig=d.mime==="image/jpeg"?bytes.subarray(0,3).join(",")==="255,216,255":bytes.subarray(0,8).join(",")==="137,80,78,71,13,10,26,10";
+ const sig=d.mime==="image/jpeg"?bytes.subarray(0,3).join(",")==="255,216,255":d.mime==="image/png"?bytes.subarray(0,8).join(",")==="137,80,78,71,13,10,26,10":bytes.subarray(0,4).join(",")==="82,73,70,70"&&bytes.subarray(8,12).join(",")==="87,69,66,80";
  if(bytes.byteLength!==d.bytes||!sig||createHash("sha256").update(bytes).digest("hex")!==d.digest)throw Error("Changed current seating photo bytes");
  return d.digest;
 }
