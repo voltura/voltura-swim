@@ -1,3 +1,4 @@
+import {readBrolokkeGym132} from "./danish-brolokke-gym132.mjs";
 import {readBreivikbotnProgramme132} from "./norwegian-breivikbotn-programmes132.mjs";
 import {readNordnesOwnerTariff131,nordnesOwnerTariff131Url} from "./norwegian-nordnes-owner-tariff131.mjs";
 import {readNordnesGym131} from "./norwegian-nordnes-gym131.mjs";
@@ -219,6 +220,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.danishScopedPhysical129ValidTo!==undefined&&danishScopedPhysical129Readers.has(rule.sectionId))page.readDocument=danishScopedPhysical129Readers.get(rule.sectionId);
     if(rule.norwegianNewVenue129ValidTo!==undefined&&norwegianNewVenue129Readers.has(rule.sectionId))page.readDocument=norwegianNewVenue129Readers.get(rule.sectionId);
     if(rule.norwegianNewVenue130ValidTo!==undefined&&norwegianNewVenue130Readers.has(rule.sectionId))page.readDocument=norwegianNewVenue130Readers.get(rule.sectionId);
+    if(rule.brolokkeGym132===true)page.readDocument=readBrolokkeGym132;
     if(rule.breivikbotnProgramme132ValidTo!==undefined)page.readDocument=readBreivikbotnProgramme132;
     if(rule.norwegianBreivikRental130===true)page.readDocument=readNorwegianBreivikRental130;
     if(rule.nordnesGym131===true)page.readDocument=readNordnesGym131;

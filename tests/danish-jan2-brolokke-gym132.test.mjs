@@ -1,0 +1,28 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import seed from "../public/pilots/dk/catalog.v1.json" with {type:"json"};
+import {brolokkeGym132Review as r,brolokkeGym132Tuple,readBrolokkeGym132} from "../scripts/danish-brolokke-gym132.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {recordNordicVisitorFacts} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import {documentedAmenity} from "../src/model.ts";
+test("Broløkke current named spa building only has no equipment gym; yoga, other property, and existing facts left alone",async()=>{
+ const venue=structuredClone(seed.facilities.find(f=>f.id===r.sectionId)),s=venue.sections[0],at="2027-01-02T04:30:00Z";
+ const source={url:r.url,checkedAt:r.checkedAt};
+ s.amenities.gym={available:null};s.amenities.classes={available:true,source:{url:"https://brolokke.dk/tilbud/onsdagsyoga-og-spa/",checkedAt:"2027-01-01T05:09:14.096Z"}};
+ const before=structuredClone(venue);
+ const page=nordicReviewedArticles("dk",venue,at,true).find(p=>p.rules.includes(r));
+ assert.equal(page.readDocument,readBrolokkeGym132);
+ await assert.rejects(readBrolokkeGym132("https://other.invalid",()=>assert.fail("wrong route")));
+ await assert.rejects(readBrolokkeGym132(r.url,async()=>new Response("<main>Changed</main>",{status:200})));
+ assert.equal(recordNordicVisitorFacts({...s,address:"Another building"},r,source),false);
+ assert.equal(recordNordicVisitorFacts(s,r,source,false,r.until),false);
+ const bytes=Buffer.from(JSON.stringify(brolokkeGym132Tuple));assert.equal(createHash("sha256").update(bytes).digest("hex"),r.digest);
+ assert.throws(()=>applyNordicReviewedArticle(page,s,Buffer.from("other"),at));
+ applyNordicReviewedArticle(page,s,bytes,at);
+ before.sections[0].amenities.gym={available:false,source,validTo:r.validTo,guidance:r.amenityGuidance.gym};
+ assert.deepEqual(venue,before);assert.equal(documentedAmenity(s,"gym","2027-07-01").available,null);
+ assert.equal(recordNordicVisitorFacts(s,r,source),false);
+ const independent=structuredClone(s);independent.amenities.gym={available:true,source:{url:"https://example.invalid",checkedAt:r.checkedAt}};
+ const old=structuredClone(independent);assert.equal(recordNordicVisitorFacts(independent,r,source),false);assert.deepEqual(independent,old);
+});

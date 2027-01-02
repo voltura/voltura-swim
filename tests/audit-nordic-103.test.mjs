@@ -597,6 +597,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.danishScopedPhysical126ValidTo,"2027-06-30");
           assert.equal(review.until,"2027-06-30T22:00:00Z");
         }
+        if(review.brolokkeGym132===true){
+          assert.equal(name,"dk-brolokke.gym");
+          assert.ok(review.absent.includes(key));
+          assert.equal(review.validTo,"2027-06-30");
+          assert.equal(review.until,"2027-06-30T22:00:00Z");
+        }
         if(review.danishScopedPhysical129ValidTo!==undefined){
           assert.equal(name,"dk-bagsvaerd-svoemmehal.hotTub");
           assert.ok(review.absent.includes(key));
@@ -881,6 +887,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(review.danishScopedPhysical127ValidTo&&{validTo:review.danishScopedPhysical127ValidTo}),
           ...(review.danishScopedPhysical128ValidTo&&{validTo:review.danishScopedPhysical128ValidTo}),
           ...(review.danishScopedPhysical129ValidTo&&{validTo:review.danishScopedPhysical129ValidTo}),
+          ...(review.brolokkeGym132===true&&{validTo:review.validTo}),
           ...(review.danishScopedPhysical110ValidTo&&{validTo:"2027-06-30"}),
           ...(review.sofiebadetScopeValidTo&&{validTo:"2027-06-30"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),
