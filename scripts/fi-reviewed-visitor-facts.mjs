@@ -7,6 +7,7 @@ import {withReviewedSeparateIndoorWhirlpool,reviewedSeparateIndoorWhirlpoolAddit
 import {withKatariinaPoolScope} from "./fi-katariina-pool-scope.mjs";
 import {withMatinkylaPoolScope139} from "./fi-matinkyla-pool-scope139.mjs";
 import {withFiSpaPhysical121,fiSpaPhysical121AdditionalReviews} from "./fi-spa-physical121.mjs";
+import {fi151SourceReviews} from "./fi-winter-scope151-source.mjs";
 import {fi150SourceReviews} from "./fi-winter-scope150-source.mjs";
 import {fi149SecondReviews} from "./fi-winter-scope149-second.mjs";
 import {withFiSpaTowers121Extra} from "./fi-spa-towers121-extra.mjs";
@@ -8498,7 +8499,7 @@ function consolidateBatch149ExactReviews(reviews){
   // The next isolated source module uses the same canonical destination
   // rule automatically, but only where its explicit reviewed entry exists.
   const destinations=new Set(batch149ExactDestinationIds);
-  for(const r of reviews)if(r.entries.some(e=>e.scoped150Source))destinations.add(r.section);
+  for(const r of reviews)if(r.entries.some(e=>e.scoped150Source||e.scoped151Source))destinations.add(r.section);
   const found=new Map(),out=[];
   for(const r of reviews){
     if(!destinations.has(r.section)){out.push(r);continue;}
@@ -8535,6 +8536,7 @@ export const finnishVisitorReviews=consolidateBatch149ExactReviews([
   ...reviewedSeparateIndoorWhirlpoolAdditionalReviews,
   ...fi149SecondReviews,
   ...fi150SourceReviews,
+  ...fi151SourceReviews,
 ].map(withReviewedSeparateIndoorWhirlpool).map(withHarjavaltaTower146).map(withKatariinaPoolScope).map(withMatinkylaPoolScope139).map(withFiSpaPhysical121).concat(fiSpaPhysical121AdditionalReviews).map(withFiSpaTowers121Extra).map(r=>r.section==="fi-sarvijoen-maauimala"&&r.code==="301"&&r.address==="Eemelintie 1, 66340 Sarvijoki"&&r.environment==="outdoor"&&[
   "https://api.lipas.fi/v1/sports-places/98166",
   "https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/sarvijoen-maauimala/"
