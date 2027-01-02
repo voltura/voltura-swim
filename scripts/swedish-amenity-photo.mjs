@@ -477,7 +477,58 @@ export function verifiedSolvikenAerialBytes(bytes){
  if(bytes.byteLength!==2282062||digest!==solvikenPhotoDigest||bytes[0]!==0xff||bytes[1]!==0xd8||bytes[2]!==0xff)throw Error("Solviken aerial changed");
  return digest;
 }
-const photoReviews=[...solvikenPhotoReviews,...grodisPhotoReviews,helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews,rorholmsRelaxReview,ansiaRelaxReview,...ramselePhotoReviews];
+export const arildPoolArticle153="https://arild.se/bassangen/";
+export const arildPoolIndependent153="https://www.hssim.com/start/?ID=606510";
+export const arildPoolPhoto153="https://www-static.arild.se/wp-content/uploads/2020/06/AB_Bassangen_1200x300px_NY_2.jpg";
+export const arildPoolPhotoDigest153="379bced44a70eb6f229d94a6e840ef22d985382ddae6a0ef98f69a78d913ba94";
+const arildCommon153={
+ market:"se",facilityId:"arilds-utebassang",sectionId:"arilds-utebassang",
+ destination:["Arilds utebassäng","Arilds Byalag","1284","Arilds utebassäng","Badstigen","outdoor",false],
+ website:arildPoolArticle153,url:arildPoolArticle153,checkedAt:"2027-01-02T10:49:26.167Z",validTo:"2027-05-31",
+ digest:arildPoolPhotoDigest153,proof:"Dagsbiljett kan också lösas i hamnkiosken."
+};
+// The currently published owner header image shows the ordinary rectangular
+// pool, its 0.8/1.6 m depth marks and ordinary pool boundaries, not the
+// natural Klötet shore. The official current swimming school independently
+// distinguishes this outdoor basin from nearby Badhuset and natural shore.
+// Owner's day ticket outlet in the harbour is explicitly off-site.
+export const arildPoolReviews153=[
+ {...arildCommon153,key:"divingTower",available:false,guidance:"Arilds Byalags aktuella bild av den vanliga rektangulära utebassängen visar djupmarkeringarna 0,8 och 1,6 meter och ingen fast upphöjd hoppplattform vid bassängen. Helsingborgs Simsällskap bekräftar samma bassäng vid Klötet, skild från naturbadet. Uppgiften avser inte hoppregler eller klippbadet."},
+ {...arildCommon153,key:"cafe",available:false,guidance:"Arilds Byalag anger att dagsbiljett kan lösas i hamnkiosken; från hamnen går man vidare till den avgränsade utebassängen via Badstigen. Det dokumenterade poolområdet har ingen egen kaféservering. Hamnens kiosk och andra serveringar i Arild är separata och påverkas inte."}
+];
+export function verifyArildPhotoPages153(operator,independent){
+ const $=load(operator),target=$("#brxe-qxzzgg"),stylesheet=$('style[id="bricks-dynamic-data-inline-css"]'),meta=$('head meta[name="twitter:image"]');
+ const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike";
+ const css=stylesheet.text(),rules=[...css.matchAll(/#brxe-qxzzgg\s*\{([^}]*)\}/gu)];
+ const background=rules.length===1?rules[0][1].match(/background-image\s*:\s*url\("([^"]+)"\)/u)?.[1]:undefined;
+ if($("base,head meta[http-equiv=refresh i]").length||target.length!==1||stylesheet.length!==1||meta.length!==1||
+    background!==arildPoolPhoto153||meta.attr("content")!==arildPoolPhoto153||target.closest(hidden).length||
+    target.parents().addBack().toArray().some(n=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)/iu.test($(n).attr("style")??"")))throw Error("Arild pool image binding changed");
+ const a=nordicPageFingerprint(operator,arildPoolArticle153),d=nordicPageFingerprint(independent,arildPoolIndependent153);
+ if(a.title!=="Bassängen – arild.se"||a.canonical!==arildPoolArticle153||
+    a.digest!=="c887f6ae4e7777a889e265eb553dd7caa40d75130c6bd80861e054c57fdec746"||
+    !a.text.includes(arildCommon153.proof)||!a.text.includes("Badstigen till Klötet.")||
+    d.title!=="Helsingborgs Simsällskap — Sommarsimskola"||d.canonical!==arildPoolIndependent153||
+    !d.text.includes('Simskolan i Arild bedrivs i samarbete med Arilds byalag, i utomhusbassängen som ligger vid Klötet mellan Lockens grund och kommunala badplatsen "Badhuset".')||
+    !d.text.includes("Bassängen är endast uppvärmd av solens strålar"))throw Error("Arild exact pool identity changed");
+ return a.text;
+}
+export async function readArildPhoto153(url,fetchOfficial,fetchImpl=fetch){
+ if(url!==arildPoolArticle153)throw Error("Wrong Arild photograph publisher");
+ const [operator,independent]=await Promise.all([fetchOfficial(arildPoolArticle153),fetchOfficial(arildPoolIndependent153)]);
+ const text=verifyArildPhotoPages153(operator,independent);
+ const r=await fetchSourceResponse(arildPoolPhoto153,{redirect:"error",headers:{accept:"image/jpeg"},signal:AbortSignal.timeout(12000)},fetchImpl);
+ if(r.status!==200||r.redirected||r.url!==arildPoolPhoto153||r.headers.has("refresh")||!/^image\/jpeg(?:;|$)/iu.test(r.headers.get("content-type")??"")||
+  (r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==182977)){await r.body?.cancel();throw Error("Arild photograph unavailable or changed");}
+ const bytes=await readSourceResponse(r,"bytes"),digest=verifiedArildPhotoBytes153(bytes);
+ return {digest,text};
+}
+export function verifiedArildPhotoBytes153(bytes){
+ const digest=createHash("sha256").update(bytes).digest("hex");
+ if(bytes.byteLength!==182977||digest!==arildPoolPhotoDigest153||bytes[0]!==0xff||bytes[1]!==0xd8||bytes[2]!==0xff)throw Error("Arild photograph changed");
+ return digest;
+}
+const photoReviews=[...arildPoolReviews153,...solvikenPhotoReviews,...grodisPhotoReviews,helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews,rorholmsRelaxReview,ansiaRelaxReview,...ramselePhotoReviews];
 const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
  const review=photoReviews.find(r=>r.url===url);
  if(!review||article?.digest!==review.digest||typeof article.text!=="string")throw Error("Unverified Swedish photo review");
@@ -485,5 +536,5 @@ const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
 },"swedishAmenities");
 export const swedishPhotoAmenityPages=amenities.pages;
 export function refreshSwedishPhotoAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
- return amenities.refreshSweden(facilities,previousSections,url=>url===solvikenPhotoArticle?readSolvikenPhoto(url,fetchOfficial):url===grodisPhotoArticle?readGrodisPhoto(url,fetchOfficial):url===ramselePhotoArticle?readRamselePhoto(url,fetchOfficial):url===ansiaRelaxArticle?readAnsiaRelax(url,fetchOfficial):url===rorholmsRelaxArticle?readRorholmsRelax(url,fetchOfficial):url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
+ return amenities.refreshSweden(facilities,previousSections,url=>url===arildPoolArticle153?readArildPhoto153(url,fetchOfficial):url===solvikenPhotoArticle?readSolvikenPhoto(url,fetchOfficial):url===grodisPhotoArticle?readGrodisPhoto(url,fetchOfficial):url===ramselePhotoArticle?readRamselePhoto(url,fetchOfficial):url===ansiaRelaxArticle?readAnsiaRelax(url,fetchOfficial):url===rorholmsRelaxArticle?readRorholmsRelax(url,fetchOfficial):url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
 }
