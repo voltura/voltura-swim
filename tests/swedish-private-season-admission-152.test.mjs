@@ -10,7 +10,9 @@ const exact=id=>{
 };
 for(const [id,rule] of Object.entries(privateSeasonRules152)){
  test(id+" published seasonal admission uses precise normalized proof and scope",()=>{
-  assert.deepEqual(rules[id],[rule]);
+  if(id==="first-camp-orsa-utomhusbad"||id==="first-camp-sommarvik-utomhusbad"){
+   assert.equal(rules[id].length,2);assert.equal(rules[id][0].calendarYear,true);assert.deepEqual(rules[id][1],rule);
+  }else assert.deepEqual(rules[id],[rule]);
   assert.ok(isPrivateSeasonRule152(id==="gustavsvik-sommarbadet"?"gustavsvik":id,id,rule));
   assert.equal(isPrivateSeasonRule152("wrong",id,rule),false);
   assert.equal(isPrivateSeasonRule152(id,"wrong",rule),false);

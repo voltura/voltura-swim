@@ -1,4 +1,4 @@
-import {isPrivateSeasonRule152,parsePrivateSeasonAdmission152} from "./swedish-private-season-admission-152.mjs";
+import {isPrivateSeasonRule152,parsePrivateSeasonAdmission152,preferPrivateCurrentSeason152} from "./swedish-private-season-admission-152.mjs";
 import {isVarbergCalendar150,collectVarbergCalendar150,cachedVarbergCalendar150} from "./swedish-varberg-calendar150.mjs";
 import {isLandbadetStandingRule,collectLandbadetStanding} from "./swedish-landbadet-admission-144.mjs";
 import {isTjornbroStandingRule,parseTjornbroStanding} from "./swedish-tjornbro-admission-143.mjs";
@@ -796,6 +796,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
           (previous.prices.length === rule.requiredPriceRows || legacyTerms)) return previous;
       return previous && { ...previous, title: rule.title, prices: [], terms: [] };
     }));
-    section.admission = checked.some(Boolean) ? checked.filter(Boolean) : undefined;
+    const preferred = preferPrivateCurrentSeason152(facility.id,section.id,sources,checked);
+    section.admission = preferred.some(Boolean) ? preferred.filter(Boolean) : undefined;
   })));
 }

@@ -404,3 +404,25 @@ export function parsePrivateSeasonArticle152(article,rule,today){
 export function parsePrivateSeasonAdmission152(html,rule,today){
  return parsePrivateSeasonArticle152(swedishAmenityArticle(html,rule.url),rule,today);
 }
+
+
+// Retain the original dynamic First Camp current-year tariff parser and use
+// the reviewed standing pre-season receipt only as a fallback. A newly
+// published season wins, and an empty legacy entry must not shadow a
+// successful partial/standing offer for the same pool.
+const firstCampCurrentSeasonTitles152={
+ "first-camp-orsa-utomhusbad":"Säsongens publicerade badentré för dagbesökare",
+ "first-camp-sommarvik-utomhusbad":"Säsongens publicerade poolavgifter"
+};
+export function preferPrivateCurrentSeason152(facility,section,sources,checked){
+ const expected=firstCampCurrentSeasonTitles152[section];
+ if(facility!==section||!expected)return checked;
+ const standing=sources.findIndex(rule=>isPrivateSeasonRule152(facility,section,rule));
+ if(standing<0)return checked;
+ const current=sources.findIndex(rule=>rule.calendarYear===true&&rule.url===sources[standing].url&&rule.title===expected);
+ if(current<0)return checked;
+ const out=[...checked];
+ if(out[current]?.prices?.length)out[standing]=undefined;
+ else if(out[standing]?.prices?.length)out[current]=undefined;
+ return out;
+}

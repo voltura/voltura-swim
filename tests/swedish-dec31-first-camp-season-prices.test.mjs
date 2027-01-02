@@ -20,7 +20,7 @@ const sommarHtml = year => canonical(admissions[sommarvik][0].url) +
 
 async function admission(id, html, day, previous) {
   const section = { id, amenities: {} };
-  await refreshAdmission([{ name: id, sections: [section] }], { [id]: admissions[id] }, new Map([[id, previous]]),
+  await refreshAdmission([{ id, name: id, sections: [section] }], { [id]: admissions[id] }, new Map([[id, previous]]),
     async () => html, attempt, day + "T12:00:00Z", day);
   return section;
 }
@@ -64,4 +64,35 @@ test("First Camp separates Arcus spa access from open-air pools and qualifies R�
   assert.deepEqual((await filters(arcus, pages, "Other operator")).amenities, {});
   assert.deepEqual((await filters(arcus, pages, "First Camp", "https://firstcamp.se/destinationer/other/pool")).amenities, {});
   assert.equal((await filters(arcus, { ...pages, [relaxUrl]: relaxHtml.replace("First Camp Arcus - Luleå", "Another destination") })).amenities.hotTub, undefined);
+});
+
+import {privateSeasonRules152,privateSeasonReceipts152,parsePrivateSeasonArticle152,preferPrivateCurrentSeason152} from "../scripts/swedish-private-season-admission-152.mjs";
+test("First Camp standing pre-season receipts require exact destination and yield to a current-year tariff", async () => {
+  for (const [id, source, expected] of [[orsa, orsaHtml, ["Barn/senior: 70 kr", "Vuxen: 95 kr"]],
+    [sommarvik, sommarHtml, ["40 kr per person", "140 kr för familj"]]]) {
+    const rules=admissions[id],standing=privateSeasonRules152[id],receipt=privateSeasonReceipts152[id];
+    assert.equal(rules[0].calendarYear,true);
+    assert.deepEqual(rules[1],standing);
+    const article={canonical:standing.url,title:receipt.title,digest:receipt.digest,text:receipt.proofs.join(" ")};
+    const published=parsePrivateSeasonArticle152(article,standing,"2027-01-02");
+    assert.ok(published.prices.length>0);
+    assert.ok(published.terms.join(" ").includes("2027"));
+    assert.throws(()=>parsePrivateSeasonArticle152({...article,digest:"0".repeat(64)},standing,"2027-01-02"),/Changed/);
+    assert.throws(()=>parsePrivateSeasonArticle152(article,standing,"2026-12-31"),/period/);
+    assert.throws(()=>parsePrivateSeasonArticle152(article,standing,"2027-06-01"),/period/);
+    const prior={title:rules[0].title,url:rules[0].url,prices:[],terms:[]},fallback={title:standing.title,url:standing.url,...published};
+    assert.deepEqual(preferPrivateCurrentSeason152(id,id,rules,[prior,fallback]).filter(Boolean),[fallback]);
+    const current={...prior,prices:expected};
+    assert.deepEqual(preferPrivateCurrentSeason152(id,id,rules,[current,fallback]).filter(Boolean),[current]);
+    assert.deepEqual(preferPrivateCurrentSeason152("wrong",id,rules,[current,fallback]),[current,fallback]);
+    // Synthetic 2027 HTML with exact facility identity can satisfy the
+    // old current-year parser, but cannot forge the standing receipt.
+    const s={id,amenities:{}};
+    await refreshAdmission([{id,name:id,sections:[s]}],{[id]:rules},new Map(),async()=>source(2027),attempt,"2027-01-02T12:00:00Z","2027-01-02");
+    assert.equal(s.admission.length,1);
+    assert.deepEqual(s.admission[0].prices,expected);
+    const stale={id,amenities:{}};
+    await refreshAdmission([{id,name:id,sections:[stale]}],{[id]:rules},new Map(),async()=>source(2026),attempt,"2027-01-02T12:00:00Z","2027-01-02");
+    assert.ok(!stale.admission?.some(offer=>offer.prices.length));
+  }
 });

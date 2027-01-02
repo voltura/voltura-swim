@@ -3238,6 +3238,19 @@
   "first-camp-orsa-utomhusbad": [
     {
       "url": "https://firstcamp.se/destinationer/orsa-dalarna/aktiviteter",
+      "title": "Säsongens publicerade badentré för dagbesökare",
+      "selector": "html:has(head link[rel=canonical][href='https://firstcamp.se/destinationer/orsa-dalarna/aktiviteter']) li:has(h3:contains('Pool')):has(p:contains('Öppettider {year}')):has(p:contains('Poolentré ingår för alla boende gäster!'))",
+      "calendarYear": true,
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Barn/senior|Vuxen): \\d+ kr$",
+      "terms": "^Då är du välkommen i mån av plats, för att poolområdet och vår destination är och ska vara en trygg och säker plats för alla semesterfirare[.]$",
+      "requireTerms": true,
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://firstcamp.se/destinationer/orsa-dalarna/aktiviteter",
       "title": "Poolentré – ingår för boende",
       "format": "privateSeasonStanding152",
       "heading": "Boende och senast visade dagsbesöksvillkor",
@@ -3249,6 +3262,16 @@
     }
   ],
   "first-camp-sommarvik-utomhusbad": [
+    {
+      "url": "https://firstcamp.se/destinationer/sommarvik-arjang/pool",
+      "title": "Säsongens publicerade poolavgifter",
+      "selector": "html:has(head link[rel=canonical][href='https://firstcamp.se/destinationer/sommarvik-arjang/pool']) div.break-word:has(>p:contains('Öppettider {year}')):has(>p>strong:contains('Priser'))",
+      "calendarYear": true,
+      "rows": "p:contains('Priser') + p,p:contains('Priser') + p + p",
+      "prices": true,
+      "priceRows": "^\\d+ kr (?:per person|för familj)$",
+      "requiredPriceRows": 2
+    },
     {
       "url": "https://firstcamp.se/destinationer/sommarvik-arjang/pool",
       "title": "Senast publicerade poolavgifter – säsongsbad",
