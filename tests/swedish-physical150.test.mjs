@@ -4,7 +4,7 @@ import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
 import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
 import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
 const now="2027-01-02T12:30:00Z";
-const exact=[["midgardsbadet-outdoor","gym"],["storsjobadet-sommarbad","hotTub"],["storsjobadet-sommarbad","gym"],["storsjobadet-sommarbad","sauna"],["the-lamp-spa","divingTower"]];
+const exact=[["midgardsbadet-outdoor","gym"],["storsjobadet-sommarbad","hotTub"],["storsjobadet-sommarbad","gym"],["storsjobadet-sommarbad","sauna"],["the-lamp-spa","divingTower"],["trosa-stadshotell-spa","divingTower"],["trosa-stadshotell-spa","hotTub"],["sense-spa-lulea","divingTower"],["sense-spa-lulea","hotTub"],["kalk-spa-face-fairy","divingTower"],["kalk-spa-face-fairy","hotTub"]];
 for(const [id,key] of exact)test(id+" exact named aquatic section "+key,async()=>{
  const r=swedishAmenityReviews.find(r=>r.sectionId===id&&r.key===key);
  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
