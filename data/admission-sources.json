@@ -36,6 +36,19 @@
       }
     }
   ],
+  "riksgransen-spa": [
+    {
+      "url": "https://riksgransen.se/utbud-upplevelser/aktiviteter-aventyr/spa-wellness/",
+      "title": "Spaentré – yoga och privat badtunna",
+      "format": "riksgransenPartial157",
+      "heading": "Bokningsalternativ inför vintersäsongen 2027",
+      "prices": true,
+      "requiredPriceRows": 2,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-23"
+    }
+  ],
   "nattaro-stugby-bastu": [
     {
       "url": "https://online.bookvisit.com/extras/de8a4c1c-db6a-4515-965c-01bdc24d98a0?channelid=cdce2684-4f72-46e3-b2b8-e50b7a3d45cf",

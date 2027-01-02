@@ -1,3 +1,4 @@
+import {isRiksgransenRule157,collectRiksgransen157} from "./swedish-riksgransen-admission157.mjs";
 import {isNattaroRule157,collectNattaro157,cachedNattaro157} from "./swedish-nattaro-bookvisit157.mjs";
 import {isPiteIndoorRule157,collectPiteIndoor157} from "./swedish-pite-indoor-admission157.mjs";
 import {isArabadetRule155,collectArabadetAdmission155} from "./swedish-arabadet-admission155.mjs";
@@ -405,6 +406,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if(active) values=parseVenjanSpringAdmission(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "landbadetStanding144") {
     if(active)values=await collectLandbadetStanding(rule,fetchOfficial,today);
+  } else if (rule.format === "riksgransenPartial157") {
+    if(active)values=await collectRiksgransen157(rule,fetchOfficial,today);
   } else if (rule.format === "nattaroBooking157") {
     if(active)values=await collectNattaro157(rule,fetchOfficial,today);
   } else if (rule.format === "piteIndoorStanding157") {
@@ -671,6 +674,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       return;
     }
     const checked = await Promise.all(sources.map(async rule => {
+      if(rule.format==="riksgransenPartial157"&&(today<rule.validFrom||today>rule.validTo||!isRiksgransenRule157(facility.id,section.id,rule)))return undefined;
       if(rule.format==="nattaroBooking157"&&(today<rule.validFrom||today>rule.validTo||!isNattaroRule157(facility.id,section.id,rule)))return undefined;
       if(rule.format==="piteIndoorStanding157"&&(today<rule.validFrom||today>rule.validTo||!isPiteIndoorRule157(facility.id,section.id,rule)))return undefined;
       if(rule.format==="arabadetTally155"&&(today<rule.validFrom||today>rule.validTo||!isArabadetRule155(facility.id,section.id,rule)))return undefined;
@@ -798,6 +802,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         return verifiedAdmission(rule, read, stamp, today);
       });
       if (current !== undefined) return current;
+      if(rule.format==="riksgransenPartial157")return undefined;
       if(rule.format==="nattaroBooking157")return undefined;
       if(rule.format==="varbergCalendar150")return undefined;
       if(rule.format==="landbadetStanding144")return undefined;
