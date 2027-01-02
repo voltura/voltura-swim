@@ -1,3 +1,4 @@
+import {ramseleGeometryRoute159} from "./swedish-ramsele-pool-geometry159.mjs";
 import {arvidsjaurGeometryRoute158} from "./swedish-arvidsjaur-pool-geometry158.mjs";
 import {billingehusGeometryRoute155,vadstenaEntranceRoute155,lillhardalGeometryRoute155} from "./swedish-billingehus-vadstena-155.mjs";
 import {sliteGeometryRoute154} from "./swedish-slite-pool-geometry-154.mjs";
@@ -107,6 +108,8 @@ export async function collectionRoutes(catalogue, now, refresh) {
       if(sliteGeometry)plan(s.id,"dimensions","sliteOwnerQuestionnaireGeometry154",sliteGeometry,undefined,"2027-12-31");
       const billingGeometry=billingehusGeometryRoute155(f,s,today);
       if(billingGeometry)plan(s.id,"dimensions","billingehusCompletedOutdoorPair155",billingGeometry,undefined,"2027-12-31");
+      const ramseleGeometry=ramseleGeometryRoute159(f,s,today);
+      if(ramseleGeometry)plan(s.id,"dimensions","ramseleDocumentedOutdoorLength159",ramseleGeometry,undefined,"2027-12-31");
       const arvidsjaurGeometry=arvidsjaurGeometryRoute158(f,s,today);
       if(arvidsjaurGeometry)plan(s.id,"dimensions","arvidsjaurDocumentedOutdoorLength158",arvidsjaurGeometry,undefined,"2027-12-31");
       const lillhardalGeometry=lillhardalGeometryRoute155(f,s,today);
