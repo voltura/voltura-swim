@@ -1106,6 +1106,8 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-sipoonjoen-perinnesauna-sipoo","Sipoonjoen perinnesauna","https://saunotus.fi/","Hindsbyntie 124, 04130 Sipoo","indoor",false,"https://saunotus.fi/","3d9bc279ad640b5cde5369853d3c0c76cd4dccfbf83acd56ce4bdfef6eccacc8","2027-06-30",["gym"],[]],
+      ["fi-haikusauna-muurame","Haikusauna","https://kivitasku.com/haikusauna/yleisosauna/","Kivitaskuntie 48, 40950 Muurame","mixed",false,"https://kivitasku.com/saunat-haikusauna/","e4c94b151aad9aeea7fa5a5ded76d3b2bf1cdf2edf8adc407c55926d70eabf25","2027-06-30",["gym"],[]],
       ["fi-revontulen-saunamaailma-hankasalmi","Revontulen Saunamaailma","https://revontuli.fi/en/sauna-eng/","Revontulentie 1, 41500 Hankasalmi","mixed",false,"https://revontuli.fi/sauna/","4bba117b93695a29480a3479fb20cefe4f222820a5f07fb1e827c30882e3428b","2027-06-30",["gym"],[]],
       ["fi-roiske-arctic-sauna-retreat-rovaniemi","Roiske – Arctic Sauna Retreat","https://roiskeelle.fi/products/sauna-and-ice-swimming-basic-rovaniemi","Ounasjoen itäpuolentie 21, 96900 Rovaniemi","mixed",false,"https://roiskeelle.fi/pages/faq","164512153412192c238cd1011a048a14cae5fd8adc2e4aaf739761077eaa5ecb","2027-06-30",["gym","hotTub"],[]],
       ["fi-black-sauna-kempele","Black Sauna","https://blacksauna.fi/puusauna","Moottorikuja 2, Kempele","mixed",false,"https://blacksauna.fi/info/","bfa96f94e25cffcb065f4c2953658cd9dbede8ac6718ce69a061ee555080dd31","2027-06-30",["gym"],[]],

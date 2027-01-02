@@ -1956,6 +1956,8 @@ const reviewedVisitorFacts = [
   { section:"fi-sipoonjoen-perinnesauna-sipoo",name:"Sipoonjoen perinnesauna",code:"753",
     environment:"indoor",address:"Hindsbyntie 124, 04130 Sipoo",website:"https://saunotus.fi/",
     entries:[
+      // Current native owner explicitly describes ordinary public sauna, bathing pools and laavu, separate Rauni treatments. Independent actual first-hand whole July2026 open-air sauna compound with separate changing huts, single shower building/outdoor bucket, cold/hot tubs and laavu https://saunailta.blogspot.com/2026/07/sipoonjoen-perinnesauna.html at04:13:33.671Z SHAa0a841c0fef4ba78deaea803ce3e88a2db5cd1caa27fd98dd3e4e72e53ed874b. Older Johku410 excluded. Preserve cultural programme and other known data, no water/safety claims.
+      {"url":"https://saunotus.fi/","sectionId":"fi-sipoonjoen-perinnesauna-sipoo","checkedAt":"2027-01-02T04:13:36.792Z","digest":"3d9bc279ad640b5cde5369853d3c0c76cd4dccfbf83acd56ce4bdfef6eccacc8","scoped123Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Sipoonjoen perinnesaunan oma yleinen saunapalvelu sisältää perinnesaunan, kylmä- ja kuuma-altaat ja laavun sekä erilliset puku- ja pesutilat. Tässä rajatussa yleisessä saunapalvelussa ei ole erillistä kuntosalia. Erilliset saunahoidot ja muut varaukset eivät kuulu tähän rajaukseen."}},
       // Current exact public weekly programme and dated individual events.
       // https://saunotus.fi/saunavuorot/ 2027-01-01T18:04:34.515Z
       // cb9895dad8ed5e40902df9a526170f3bf698288531287f5f550f4ccb88dc7cc9.
@@ -2667,6 +2669,8 @@ const reviewedVisitorFacts = [
     code: "500", environment: "mixed", address: "Kivitaskuntie 48, 40950 Muurame",
     website: "https://kivitasku.com/haikusauna/yleisosauna/",
     entries: [
+      // Current owner actual sauna on rock with covered cooling terrace, optional tub. Independent current city owner interview https://www.muurame.fi/matkailu/tarinoita-muuramesta/ at 04:10:57.877Z SHA1216b9bca307156795b72429bfbadcfb840f85501c2d869b749f96376465fd9f explicitly names separate Villa and small cart sauna. Owner-attributed booking https://kokoustila.fi/kokoustilat/kokoustila-muurame-haikusau at04:10:59.476Z SHAbf27d6515b65f513daf47bb6e6e5412f07310462505ceda6dbbe6ba169c7d6a7 confirms own terrace and separate Villa 100m. No whole estate claim or changes to tub/cafe.
+      {"url":"https://kivitasku.com/saunat-haikusauna/","sectionId":"fi-haikusauna-muurame","checkedAt":"2027-01-02T04:10:55.557Z","digest":"e4c94b151aad9aeea7fa5a5ded76d3b2bf1cdf2edf8adc407c55926d70eabf25","scoped123Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Haikusaunan omaan yleiseen saunapalveluun kuuluvat käsin veistetty hirsisauna, katettu vilvoitteluterassi ja erikseen varattava palju. Tässä rajatussa saunapalvelussa ei ole erillistä kuntosalia. Villa, kärrysauna ja muut Kivitaskun palvelut ovat erillisiä kohteita."}},
       { url: "https://kivitasku.com/yleisosauna/",
         checkedAt: "2026-12-30T04:34:09.163Z",
         digest: "50d99abd4ee9053f9643bc14f6c898f8d71b125498676274f6e034c048e84643",
