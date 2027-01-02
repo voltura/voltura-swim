@@ -455,6 +455,25 @@ test("Österåsbadet follows the December 29 replacement table through January 1
   assert.throws(() => run(html.replace("28/12", "21/12")), /Unexpected date/u);
 });
 
+test("Österåsbadet January 26 delayed opening respects each ordinary closing time and exact source edition", () => {
+  const url = venue("osterasbadet").hoursUrl;
+  const panel = (label, close) => '<div class="sv-collapsible-content"><h3>Ordinarie öppettider: ' + label + '</h3><table>' +
+    weekdays.map(day => row(day, "11:00–" + close)).join("") + "</table></div>";
+  const html = '<head><link rel="canonical" href="' + url + '"></head><main><time datetime="2026-12-29T13:29:51+01:00">29 december 2026</time>' +
+    '<h2>Aktuellt på badet</h2><p>26 januari: Hela badet öppnar 15.00</p>' +
+    panel("Motionsbassängen", "21:30") + panel("Familjebadet", "19:00") + "</main>";
+  const indoor = parse("osterasbadet", html, {today:"2027-01-02"});
+  assert.deepEqual(spans(indoor, "2027-01-26", 0), [[900,1290]]);
+  assert.deepEqual(spans(indoor, "2027-01-26", 1), [[900,1140]]);
+  const terrace = parse("osterasbadet-utebadet", html, {today:"2027-01-02"});
+  assert.deepEqual(spans(terrace, "2027-01-26"), [[900,1140]]);
+  assert.deepEqual(spans(terrace, "2027-01-19"), [[660,1140]]);
+  assert.deepEqual(spans(terrace, "2027-02-02"), [[660,1140]]);
+  assert.deepEqual(spans(parse("osterasbadet-utebadet", html.replace("2026-12-29T13:29:51+01:00","2025-12-29T13:29:51+01:00"), {today:"2027-01-02"}), "2027-01-26"), [[660,1140]]);
+  assert.deepEqual(spans(parse("osterasbadet-utebadet", html.replace("Hela badet", "Relaxen"), {today:"2027-01-02"}), "2027-01-26"), [[660,1140]]);
+  assert.deepEqual(spans(parse("osterasbadet-utebadet", html, {today:"2027-01-27"}), "2027-01-26"), [[660,1140]]);
+});
+
 const syssleCutoff = row("Bassängerna stänger 30 minuter innan anläggningen stänger.", "");
 const syssleRegular = "<h3>Ordinarie öppettider 2027</h3><table>" + row("Dag", "Tid") +
   weekdays.map((day, i) => row(day, i === 6 ? "Stängt" : "16.00 - 20.00")).join("") +

@@ -5593,6 +5593,16 @@ function parseOsterasbadet($, venue, source, today) {
       addOverride(exceptions, group, "2026-12-15",
         poolHoursWithin(group.week[1] ?? [], [{ start: 14 * 60, end: 1440 }]));
     }
+    // The verified December 29 edition announces a single delayed opening
+    // on January 26; keep each ordinary section's own closing time.
+    const exactJanuaryEdition = source.url === "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/oppettider-och-entrepriser/aktuella-oppettider" &&
+      $("link[rel=canonical]").length === 1 && $("link[rel=canonical]").attr("href") === source.url &&
+      $("time[datetime]").first().attr("datetime") === "2026-12-29T13:29:51+01:00" &&
+      today >= "2026-12-29" && today <= "2027-01-26";
+    if (exactJanuaryEdition && general.includes("26 januari: Hela badet öppnar 15.00")) {
+      addOverride(exceptions, group, "2027-01-26",
+        poolHoursWithin(group.week[1] ?? [], [{ start: 15 * 60, end: 1440 }]));
+    }
     return group;
   });
   return { hours, exceptions };
