@@ -1098,6 +1098,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-keitelen-avantouintipaikka","Keiteleen avantouintipaikka","https://keitele.fi/hyvinvointi-ja-vapaa-aika/liikunta/liiku-ulkona/avantouinti/","Laituritie 4, 72600 Keitele","outdoor",false,"https://keitele.fi/hyvinvointi-ja-vapaa-aika/liikunta/liiku-ulkona/avantouinti/","5952ad215c31b7c953f7a724189e0d875dfd0f68cd254faeb55f09ca2cf45998","2027-04-30",["gym","hotTub","cafe"],[]],
       ["fi-hayrylan-avantouintipaikka","Häyrylän avantouintipaikka","https://konnevesi.fi/vapaa-aika-ja-kulttuuri/vapaa-aika/ulkoliikuntapaikat/","Satamatie 60, 44300 Konnevesi","outdoor",false,"https://konnevesi.fi/vapaa-aika-ja-kulttuuri/vapaa-aika/ulkoliikuntapaikat/","ffb5cf28e309ad7a0de91ddaef04cdb0c90965f8c0c4bf2d3142c9d857acb24f","2027-04-30",["gym","hotTub","cafe"],[["Luonnonveden yhdensuuntainen 25 m uintimatka (avantotilanne varmistettava)",null,1]]],
       ["fi-santtion-talviuintipaikka-uusikaupunki","Santtion talviuintipaikka","https://uudenkaupunginvesi.fi/fi/kohteet/santtion-laiturin-avanto","Kalalokkikuja 14, 23500 Uusikaupunki","outdoor",false,"https://www.suomi.fi/palvelut/palvelupiste/santtion-talviuintipaikka-uudenkaupungin-kaupunki/7a28e8e5-da27-42a5-a506-e2ff682e43c8","fc66ad88daf77ef3d61ce919ef10fa5ea3c3f69ef2614e50b29aeeb86319ba77","2027-04-16",["gym","hotTub","cafe"],[]],
       ["fi-furuvikin-rantasauna-helsinki","Furuvikin rantasauna","https://saunat.fi/public-sauna-shifts","Furuvikintie 5, 00870 Helsinki","indoor",true,"https://villafuruvik.fi/furuvikin-rantasauna/rantasauna_saapumisohjeet/","80e97881c6cd836219a50add18fa6e6b87d02fb9a80e6e93d874dde33388bb3b","2027-06-30",["divingTower"],[]],
@@ -1195,6 +1196,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped123Amenity&&(!scoped123Amenity||
+        section.id==="fi-keitelen-avantouintipaikka"&&!isDeepStrictEqual(section.location,[63.179488,26.356267])||
         section.id==="fi-hayrylan-avantouintipaikka"&&(!isDeepStrictEqual(section.location,[62.624874,26.344268])||section.pools[0]?.restricted!==true||section.pools[0]?.swimLength!==25)||
         section.id==="fi-santtion-talviuintipaikka-uusikaupunki"&&!isDeepStrictEqual(section.location,[60.80919832012793,21.394659247908407])||
         section.id==="fi-kallijarven-avantouintipaikka"&&!isDeepStrictEqual(section.location,[65.798737,24.534977])||

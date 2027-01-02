@@ -382,6 +382,18 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.equal(current.entries[0].negativeProofThrough,"2027-04-30");
       reviewId+=review.address===old.address?":old-address":":corrected-address";
     }
+    if(section.id==="fi-keitelen-avantouintipaikka"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      const old=modes.find(r=>r.address==="Laituritie 2, 72600 Keitele"),current=modes.find(r=>r.address==="Laituritie 4, 72600 Keitele");
+      assert.equal(old.entries[0].checkedAt,"2026-12-30T04:26:03.080Z");
+      assert.equal(old.entries[0].correctedAddress,current.address);
+      assert.equal(old.entries[1].amenities.sauna,true);
+      assert.equal(old.entries[2].amenities.relaxArea,true);
+      assert.equal(current.entries[0].checkedAt,"2027-01-02T03:08:26.054Z");
+      assert.deepEqual(current.entries[0].amenities,{gym:false,hotTub:false,cafe:false});
+      reviewId+=review.address===old.address?":old-address":":corrected-address";
+    }
     assert.ok(!ids.has(reviewId), reviewId);
     ids.add(reviewId);
     const pierBefore = section.id === "fi-muukonsaaren-sauna-lappeenranta" && review.entries.some(e => e.correctMuukonsaariPierVisit) ? structuredClone(section) : null;
@@ -669,6 +681,7 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       reviewId==="fi-loyly-helsinki:historical"?"2027-01-01T15:55:29.288Z":
       reviewId==="fi-luoto-kuopio:historical"?"2027-01-01T16:12:15.999Z":
       reviewId==="fi-ouluntullin-avantosaunat:old-address"?"2027-01-02T02:30:05.445Z":
+      reviewId==="fi-keitelen-avantouintipaikka:old-address"?"2027-01-02T03:08:26.053Z":
       ["fi-kotkan-uimala-katariina","fi-katariinan-maauimala"].includes(reviewId)?"2027-01-01T16:48:07.770Z":"2027-01-02T18:00:00Z");
     assert.deepEqual(catalogue, applied, section.id);
     if(["fi-kotkan-uimala-katariina","fi-katariinan-maauimala"].includes(reviewId)){
