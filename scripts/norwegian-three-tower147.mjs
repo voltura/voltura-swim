@@ -95,6 +95,22 @@ export const threeTower147=[
    {url:"https://norconsult.no/media/texlaucb/ortun-svoemmeanlegg_foto-hugo-lucherath_4.jpg?width=995&height=600&v=1d98fde07f63d30&format=webp",bytes:79644,sha256:"c13c82544e875fbe4655c6f578ec8686e87647f2c6bd4055be47cea7997a5df0"}],
   pools:[["Treningsbasseng","lap",25],["Opplæringsbasseng","teaching",16.75]],basinSource:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
   guidance:"Kommunen og totalentreprenøren dokumenterer de to bassengene i det nye Ortun svømmeanlegg, åpnet i 2022. Kommunens plantegning/snitt og bilder av de ferdige bassengrommene viser anlegget uten eget fast hevet stupetårn. Lave startpaller er ikke stupetårn. Gjelder bare Ortun, ikke tillatelse, regler eller sikkerhet ved hopping og stup, eller dagens drift. Ny kontroll senest 30. juni 2027."
+ },
+ {sectionId:"no-solabadet",website:"https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/solabadet/",
+  directory:"https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/",
+  destination:["Solabadet","Sola kommune","1124","Solabadet","Kornbergvegen 24, 4055 Sola","indoor",false],
+  url:"https://alexcoppo.com/portfolio/architecture-interior/solabadet",checkedAt:"2027-01-02T08:25:15.228Z",articleCheckedAt:"2027-01-02T08:25:00.313Z",digest:"201ff05d5a5e8b4172d2868920d2a42c48f3004b8fd5e6fda0fb53f8e22b0e89",
+  proof:"Inside are a 25-metre, eight-lane competition pool, a training pool with a movable floor, and a separate therapy pool.",
+  current:{checkedAt:"2027-01-02T08:24:49.457Z",digest:"9741f484b7e72c5080455958b41e98626bdaaafce01b5fdf031b1162da84ba83",proof:"Fasiliteter konkurransebasseng opplæringsbasseng terapibasseng innbydende foajé felles badstue moderne garderobeanlegg med egne familiegarderober",rule:"Det er kun tillatt å stupe fra startblokkene/pallene 5,6,7 og 8, om ikke annet er avtalt med betjeningen."},
+  opening:{url:"https://www.sola.kommune.no/aktuelt/solabadet-offisielt-opna.66990.aspx",checkedAt:"2027-01-02T08:23:52.630Z",digest:"e64d53a180654c234838d295a3029be31086c7ddf532a3e687d5f86f6074ed44"},
+  gallery:[
+   {url:"https://www.sola.kommune.no/handlers/bv.ashx/i08140856-fb29-434f-a951-eda913dfa828/w1200/q26145/k5dd2648b6ecf/20260618_081719927_ios-1.jpg",bytes:386308,sha256:"a6d75bce5654eb8afd9bb69e9d3e23763c504c251f7c2dae9b083f2e17b3d61c"},
+   {url:"https://www.sola.kommune.no/handlers/bv.ashx/i8e8a7d0a-fafe-4987-9295-c226ba2216ed/w1200/q26157/k8e62cfc10c37/20260618_082546757_ios-1.jpg",bytes:390033,sha256:"8a22921b0d04d07de109cd28b94986fc8fe5c89572b9eefb6da47b218444d341"},
+   {url:"https://www.sola.kommune.no/handlers/bv.ashx/ib426c86a-6eaf-454a-b25e-34e3096cbfb9/w1200/q26158/kf7a699420c00/20260618_081846707_ios.jpg",bytes:326734,sha256:"ee908e7c33c3573dc50f4d6169cdc99cfa58cb39b0b25f8f1c35a252cf53e0ca"},
+   {url:"https://images.squarespace-cdn.com/content/v1/68e5871d1ee26546b6eeb129/9b763dd2-551c-4821-9f32-a47004b0070f/Solabad_Microshade-alexcoppo-hi_res-0019_1600px.webp",bytes:384282,sha256:"57a2d89297b516174dd5ab44288fc36edea9a3334e742bac12ca3e4e6c5a50bf"},
+   {url:"https://images.squarespace-cdn.com/content/v1/68e5871d1ee26546b6eeb129/26fe56e3-2d00-48b1-813c-39a53a6516ef/Solabad_Microshade-alexcoppo-hi_res-0014_1600px.webp",bytes:391522,sha256:"a621da08a8ac1df88d24d1c23054f45c6575eaf2f2ccce302dced6385926ea01"}],
+  pools:[["Konkurransebasseng","lap",25],["Opplæringsbasseng",undefined,12.5],["Terapibasseng",undefined,12.5]],seedPools:[["Konkurransebasseng","lap",25],["Opplæringsbasseng",undefined,undefined],["Terapibasseng",undefined,undefined]],seedBasinSource:"https://rogalandkunstsenter.no/2025/12/04/kunstkonsulent-til-solabadet-sola-kommune/",basinSource:"https://nunoarkitektur.no/prosjekter/bad/Sola-sv%C3%B8mmehall",
+  guidance:"Kommunen dokumenterer tre basseng i nye Solabadet, opna i 2026. Kommunens og den uavhengige foto-dokumentasjonen av dei ferdige bassengromma viser badet utan eige fast heva stupetårn. Låge startpallar er ikkje stupetårn. Gjelder berre Solabadet, ikkje offentlege eller private bad i nærleiken, tillatelse, reglar eller tryggleik ved hopping og stup, eller dagens drift. Ny kontroll seinast 30. juni 2027."
  }
 ];
 function exactPools(s,r){
@@ -108,7 +124,7 @@ export function applyThreeTower147(market,f,s,entry,time){
  if(market!=="no"||!r||!Number.isFinite(at)||at<Date.parse(r.checkedAt)||at>=Date.parse("2027-07-01T00:00:00+02:00")||
     !isNordicReviewDestination(market,f,s,entry,r,time)||f.sections.length!==1||f.sections[0]!==s||
     f.directory!==r.directory||entry.facility.directory!==r.directory||!same(s.location,r.location)||!same(entry.section.location,r.location)||
-    !exactPools(s,r)||!(r.emptyReviewedPool&&entry.section.pools.length===0||exactPools(entry.section,r))||
+    !exactPools(s,r)||!(r.emptyReviewedPool&&entry.section.pools.length===0||r.seedPools&&entry.section.sources.poolMeasurements?.url===r.seedBasinSource&&exactPools(entry.section,{...r,pools:r.seedPools})||exactPools(entry.section,r))||
     (r.basinSource?s.sources.poolMeasurements?.url!==r.basinSource:s.sources.poolMeasurements!==undefined)||
     r.receiptAt&&s.sources.poolMeasurements?.checkedAt!==r.receiptAt&&s.sources.poolMeasurements?.checkedAt!==r.seedReceiptAt||
     s.amenities.divingTower!==undefined&&!same(s.amenities.divingTower,{available:null})||

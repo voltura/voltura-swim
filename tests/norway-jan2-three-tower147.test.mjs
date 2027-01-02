@@ -22,7 +22,7 @@ for(const r of threeTower147){
  }
  });
 }
-test("whole static review applies all six exact sites only",async()=>{
+test("whole static review applies all seven exact sites only",async()=>{
  const actual=await refreshNordicCatalogue(structuredClone(seed),{now:new Date(at),reviewedSeed:seed,report:()=>{},canStartSource:()=>false,fetchImpl:()=>{throw Error("unexpected fetch")},download:()=>{throw Error("unexpected download")}});
  validateMarketCatalogue("no",actual,true);
  for(const r of threeTower147){const s=actual.facilities.find(x=>x.id===r.sectionId).sections[0];assert.equal(s.amenities.divingTower.available,false,r.sectionId);assert.equal(s.amenities.divingTower.validTo,"2027-06-30");assert.deepEqual(s.pools,draft(r).s.pools);}
