@@ -156,6 +156,15 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
       if (section.id === "dk-universitetet-svoemmehal" && review.danishScopedPhysical116ValidTo)
         assert.ok(applyOdenseUniversityLocation(draft,section,entry,observed));
       publicDaySpaAccess(section);
+      if(section.id==="dk-snejbjerg-svoemmehal"&&review.danishSnejbjerg140ValidTo){
+        // Archived federation record is not the current verified address.
+        // Confirm the scope rejects it, then use actual collector identity.
+        assert.equal(section.address,"Skolesvinget 3, Snejbjerg, 7400 Herning");
+        const old=structuredClone(section);
+        assert.equal(recordNordicVisitorFacts(section,review,{url:review.url,checkedAt:review.checkedAt}),false);
+        assert.deepEqual(section,old);
+        section.address="Skolesvinget 1, 7400 Herning";
+      }
       if(section.id==="no-jessheimbadet"&&review.publicGymValidTo){
         // The archived address predates the independently verified
         // location correction. Reject it, then use the exact established
