@@ -22,3 +22,11 @@ for(const [id,key] of exact)test(id+" exact named aquatic section "+key,async()=
  const independent={available:!r.available,source:{url:"https://example.test/independent",checkedAt:now}};
  s.amenities[key]=independent;await a.refreshSweden([f],new Map(),assert.fail,skip,now,"2027-01-02");assert.deepEqual(s.amenities[key],independent);
 });
+
+test("Dorotea municipal pool duplicate title permits only the exact pool article",()=>{
+ const url="https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/simhall/";
+ const proof="I Medborgarhuset har vi en fräsch och fin simhall med 25-metersbassäng och svikt.";
+ const page=`<!DOCTYPE html><html><head><title>Simhall | Dorotea Kommun</title><title>Simhall</title><link rel="canonical" href="${url}"></head><body><main><h1>Simhall</h1><p>${proof}</p></main></body></html>`;
+ assert.ok(swedishAmenityArticle(page,url).text.includes(proof));
+ for(const html of [page.replace("<title>Simhall</title>","<title>Gym</title>"),page.replace("<h1>Simhall</h1>","<h1>Gym</h1>"),page.replace(url,"https://www.dorotea.se/")])assert.throws(()=>swedishAmenityArticle(html,url),/Unverified municipal/);
+});

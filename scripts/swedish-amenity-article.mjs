@@ -108,6 +108,7 @@ export function swedishAmenityArticle(html, url) {
     return a;
   }
   const municipalTitles = {
+    "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/simhall/": ["Simhall | Dorotea Kommun", "Simhall"],
     "https://www.dorotea.se/nyheter/seniordagen-2026/": ["Seniordagen 2026 | Dorotea Kommun", "Seniordagen 2026"],
     "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/grupptraningar/": ["Gruppträningar | Dorotea Kommun", "Gruppträningar"],
     "https://www.asele.se/fritid-turism-och-kultur/idrott-och-motion/schema-uthyrningar-simhall-sporthall-gym/": ["Schema uthyrningar simhall, sporthall, gym. | Åsele Kommun", "Schema uthyrningar simhall, sporthall, gym."],
@@ -117,7 +118,8 @@ export function swedishAmenityArticle(html, url) {
     const titles = $("head > title");
     const canonical = $('head link[rel~="canonical" i]');
     if (titles.length !== 2 || !municipalTitles[url].every((title, i) => titles.eq(i).text() === title) ||
-        canonical.length !== 1 || canonical.attr("href") !== url) {
+        canonical.length !== 1 || canonical.attr("href") !== url ||
+        (url === "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/simhall/" && ($("h1").length !== 1 || $("h1").text().trim() !== "Simhall"))) {
       throw new Error("Unverified municipal duplicate-title programme page");
     }
     titles.last().remove();
