@@ -692,6 +692,17 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.ok(modes.find(r=>r.name==="Lohja Spa").entries.some(e=>e.amenities?.classes===true));
       reviewId += review.name==="Lohja Spa"?":spa":":resort";
     }
+    if(section.id==="fi-nivalan-uimahalli-uikko"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(new Set(modes.map(r=>r.address)),new Set(["Kalliotie 59, 85500 Nivala","Kalliontie 59, 85500 Nivala"]));
+      assert.equal(modes[0].website,modes[1].website);
+      const old=modes.find(r=>r.address.startsWith("Kalliotie")),current=modes.find(r=>r.address.startsWith("Kalliontie"));
+      assert.equal(old.entries[0].correctedAddress,current.address);
+      assert.ok(modes.every(r=>r.entries.some(e=>e.amenities?.hotTub===false)));
+      assert.deepEqual(current.entries.find(e=>e.scoped159Source).amenities,{divingTower:false});
+      reviewId += review.address===old.address?":historical-address":":current-address";
+    }
     assert.ok(!ids.has(reviewId), reviewId);
     ids.add(reviewId);
     const pierBefore = section.id === "fi-muukonsaaren-sauna-lappeenranta" && review.entries.some(e => e.correctMuukonsaariPierVisit) ? structuredClone(section) : null;
@@ -1045,8 +1056,21 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       reviewId==="fi-keitelen-avantouintipaikka:old-address"?"2027-01-02T03:08:26.053Z":
       reviewId==="fi-alavuden-uimahalli:historical-address"?"2027-01-02T12:53:05.905Z":
       reviewId==="fi-niemenkylan-maauimala:historical-address"?"2027-01-02T13:17:10.513Z":
+      reviewId==="fi-nivalan-uimahalli-uikko:historical-address"?"2027-01-02T13:41:00.213Z":
       ["fi-kotkan-uimala-katariina","fi-katariinan-maauimala"].includes(reviewId)?"2027-01-01T16:48:07.770Z":"2027-01-02T18:00:00Z");
     assert.deepEqual(catalogue, applied, section.id);
+    if(reviewId==="fi-nivalan-uimahalli-uikko:historical-address"){
+      const successor=finnishVisitorReviews.find(r=>r.section===section.id&&r.address.startsWith("Kalliontie")).entries.find(e=>e.scoped159Source);
+      assert.equal(section.address,"Kalliontie 59, 85500 Nivala");
+      assert.deepEqual(section.amenities.divingTower,{available:null});
+      const expected=structuredClone(applied),dest=expected.facilities[0].sections.find(s=>s.id===section.id);
+      applyDecemberReview(catalogue,fi,"2027-01-02T18:00:00Z");
+      const actual=section.amenities.divingTower;
+      assert.equal(actual.available,false);
+      assert.deepEqual(actual.source,{url:successor.url,checkedAt:successor.checkedAt});
+      dest.amenities.divingTower=structuredClone(actual);
+      assert.deepEqual(catalogue,expected,section.id);
+    }
     if(reviewId==="fi-niemenkylan-maauimala:historical-address"){
       const successor=finnishVisitorReviews.find(r=>r.section===section.id&&r.address.startsWith("Uimalantie 14")).entries.find(e=>e.scoped158Source);
       assert.equal(section.address,"Uimalantie 14, 66300 Jurva");
