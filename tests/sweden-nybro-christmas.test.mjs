@@ -53,3 +53,25 @@ test("Nybro does not apply the reviewed edition if missing, shifted or expired",
   const out = parse(html, "2027-12-12").sections[0];
   assert.ok(!out.notices.some(n => n.text.startsWith("Bokningsbara badpass:")));
 });
+
+test("Nybro current holiday board permits only an elapsed prefix of the first surviving week", ()=>{
+ const row=holiday.match(/<p><span><strong>lördag 2\/1<\/strong><\/span><\/p>/iu);assert.ok(row);
+ const partial="<h2>Vecka 53</h2>"+holiday.slice(row.index);
+ const remaining=html.replace(holiday,partial);
+ const s=parse(remaining,"2027-01-02").sections[0];
+ assert.ok(s.notices.some(n=>n.from==="2027-01-02"&&n.text.includes("Bokningsbara badpass")));
+ assert.ok(s.notices.some(n=>n.from==="2027-01-10"&&n.text.includes("Bokningsbara badpass")));
+ assert.throws(()=>parse(remaining,"2027-01-01"),/Unexpected Nybro holiday date/);
+ const missing=remaining.replace(/<p><span><strong>söndag 3\/1<\/strong><\/span><\/p>.*?<hr>/iu,"");
+ assert.throws(()=>parse(missing,"2027-01-02"),/Unexpected Nybro holiday week|Unexpected Nybro holiday date/);
+});
+
+
+test("Nybro retains exact current early lap-only start as a dated visitor note, without inventing ending or walk-in",()=>{
+ const row=holiday.match(/<p><span><strong>lördag 2\/1<\/strong><\/span><\/p>/iu);assert.ok(row);
+ const partial="<h2>Vecka 53</h2>"+holiday.slice(row.index);
+ const remaining=html.replace(holiday,partial).replace(row[0],row[0]+"<p>Endast mottionssim från kl. 09:00</p>");
+ const s=parse(remaining,"2027-01-02").sections[0];
+ assert.ok(s.notices.some(n=>n.from==="2027-01-02"&&n.text.includes("Endast motionssim från kl. 09.00")));
+ assert.throws(()=>parse(remaining.replace("09:00","10:00"),"2027-01-02"),/Unrecognized Nybro holiday row/);
+});

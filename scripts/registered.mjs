@@ -20246,6 +20246,7 @@ function parseNybroHours($, _venue, source, today, _companion, prior) {
     const familyStartNotice = "Motionssim och frisim börjar 10.00. Familjebadet börjar 12.30 på grund av babysim. Sluttiderna för de enskilda aktiviteterna anges inte.";
     for (const [date, day] of detailed) {
       if (day.whirlpool) notices.push({ from: date, to: date, text: day.whirlpool, url: source.url });
+      if (day.earlyOnlyLap) notices.push({ from: date, to: date, text: "Endast motionssim från kl. 09.00. Sluttid för den separata aktiviteten och entrégränser anges inte.", url: source.url });
       const wasOpen = group => exactPrior?.exceptions?.some(item => item.from === date && item.to === date &&
         item.label === group.label && item.kind === group.kind && item.intervals?.length);
       // A printed closure supersedes prior times; an omitted paragraph does not.

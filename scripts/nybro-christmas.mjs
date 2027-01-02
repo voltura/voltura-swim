@@ -53,12 +53,12 @@ export function nybroChristmas($, source, today, { detailed, generic }) {
     detailed.length !== 1 || generic.children("h2").filter((_, node) => normal($(node).text()) === "2027").length !== 1) {
     throw new Error("Missing reviewed Nybro holiday timetable");
   }
-  // A completed week may disappear as a whole. A missing weekday in a
-  // retained week, or a gap before today, remains a collection failure.
+  // The owner removes elapsed programme rows. Allow only an elapsed prefix
+  // of the reviewed edition, never an omitted current/future day or an interior gap.
   const first = normal(detailed.children("h2").filter((_, node) => normal($(node).text())).first().text()).match(/^Vecka (\d{1,2})$/iu);
   const offset = first ? weeks.indexOf(first[1]) : -1;
   if (offset < 0 || offset > 0 && today < addDays(start, offset * 7)) throw Error("Unexpected Nybro holiday week");
-  let week = offset - 1;
+  let week = offset - 1, skipped = 0, sawDate = false;
   const days = new Map();
   let day;
   const finish = () => {
@@ -76,7 +76,7 @@ export function nybroChristmas($, source, today, { detailed, generic }) {
     if (node.tagName === "h2") {
       finish();
       const heading = text.match(/^Vecka (\d{1,2})$/iu);
-      if (!heading || heading[1] !== weeks[++week] || days.size !== (week - offset) * 7) throw new Error("Unexpected Nybro holiday week");
+      if (!heading || heading[1] !== weeks[++week] || days.size !== (week - offset) * 7 - skipped) throw new Error("Unexpected Nybro holiday week");
       continue;
     }
     if (node.tagName === "hr") { finish(); continue; }
@@ -84,9 +84,17 @@ export function nybroChristmas($, source, today, { detailed, generic }) {
     const dateRow = text.match(/^(.+) (\d{1,2})\/(12|1)$/u);
     if (dateRow) {
       finish();
-      const date = addDays(start, offset * 7 + days.size);
+      if (!sawDate) {
+        const firstWeek = Array.from({length:7},(_,i)=>addDays(start,offset*7+i));
+        const firstDay=firstWeek.findIndex(d=>Number(d.slice(8,10))===Number(dateRow[2])&&
+          Number(d.slice(5,7))===Number(dateRow[3])&&dateRow[1].toLowerCase()===(holidays.get(d)??weekdays[weekday(d)]));
+        if (firstDay<0 || firstDay>0 && firstWeek[firstDay]>today) throw Error("Unexpected Nybro holiday date: "+text);
+        skipped=firstDay;
+        sawDate=true;
+      }
+      const date = addDays(start, offset * 7 + skipped + days.size);
       const label = holidays.get(date) ?? weekdays[weekday(date)];
-      if (week !== offset + Math.floor(days.size / 7) || date > end || Number(dateRow[2]) !== Number(date.slice(8, 10)) ||
+      if (week !== offset + Math.floor((skipped + days.size) / 7) || date > end || Number(dateRow[2]) !== Number(date.slice(8, 10)) ||
         Number(dateRow[3]) !== Number(date.slice(5, 7)) || dateRow[1].toLowerCase() !== label) {
         throw new Error("Unexpected Nybro holiday date: " + text);
       }
@@ -100,6 +108,7 @@ export function nybroChristmas($, source, today, { detailed, generic }) {
     else if (drop) day.drop.push(clockRanges(drop[1])[0]);
     else if (day.date === "2026-12-22" && text === "Motionssim/frisim från kl. 10:00" && !day.earlyLap) day.earlyLap = true;
     else if (day.date === "2026-12-22" && text === "Familjebad öppnar 12:30 pga Babysim" && !day.lateFamily) day.lateFamily = true;
+    else if (["2027-01-02","2027-01-03","2027-01-09","2027-01-10"].includes(day.date) && text === "Endast mottionssim från kl. 09:00" && !day.earlyOnlyLap) day.earlyOnlyLap = true;
     else if (text === "Bubbelpoolen är i dag avstängd." && !day.whirlpool) day.whirlpool = text;
     else if (gap && !day.break) day.break = clockRanges(gap[1])[0];
     else if (/^Boka badpass$/iu.test(text) && !day.link && row.find("a[href]").length === 1 &&
@@ -107,6 +116,6 @@ export function nybroChristmas($, source, today, { detailed, generic }) {
     else throw new Error("Unrecognized Nybro holiday row: " + text);
   }
   finish();
-  if (days.size !== (3 - offset) * 7 || week !== 2) throw new Error("Incomplete Nybro holiday timetable");
+  if (days.size !== (3 - offset) * 7 - skipped || week !== 2) throw new Error("Incomplete Nybro holiday timetable");
   return days;
 }
