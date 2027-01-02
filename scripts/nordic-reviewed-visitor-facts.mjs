@@ -1,3 +1,4 @@
+import {applyStavangerSaunaNotice137} from "./norwegian-stavanger-sauna-notice137.mjs";
 import {applyVelledalenStatus137} from "./norwegian-velledalen-status137.mjs";
 import {applyThreePoolAbsence136} from "./norwegian-three-pool-absence136.mjs";
 import {recordHaraldslundAccess136} from "./danish-haraldslund-access136.mjs";
@@ -172,6 +173,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyBergenAbsence135(market,facility,section,entry,checkedAt))changed=true;
   if(applyThreePoolAbsence136(market,facility,section,entry,checkedAt))changed=true;
   if(applyVelledalenStatus137(market,facility,section,entry,checkedAt))changed=true;
+  if(applyStavangerSaunaNotice137(market,facility,section,entry,checkedAt))changed=true;
   if(market==="is"&&applyForestBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applySuldalBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applyFlakeDatePrice123(facility,section,entry,checkedAt))changed=true;
