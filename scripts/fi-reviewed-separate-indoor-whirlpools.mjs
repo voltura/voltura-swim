@@ -5,6 +5,14 @@
 import {isDeepStrictEqual} from "node:util";
 
 const inventory = [
+  // Current municipal inventory and regional municipal PTV same outdoor bathing basin, with 2025 completed renovation.
+  // https://pohde.fi/hyvinvoinnin-tueksi/uinti-uimaharrastajat-vesiliikunta/ native 2027-01-02T07:38:14.841Z SHA256 8a14cf8faa910b3d578763ba3bfc39f50fa45b9bd285e7b8a0e7288b5ce840c9.
+  // Active LIPAS98624 native 2027-01-02T07:38:14.932Z SHA256 c98de39b567e2bd195bc91b98c5d88a8e15f416074b489f70cfdff8fe335b411 exact one 55m outdoor pool.
+  // Municipal actual reopening 16 Oct 2025 https://siikalatva.fi/tapahtuma/uudistetun-maauimalan-avajaiset/ native SHA256 45f1a5f324fe8a1288b06f4510f1c70d243f38c63e77a80af3d3e21896bb3df4.
+  {section:"fi-keinonkankaan-maauimala",website:"https://www.suomi.fi/palvelut/palvelupiste/keinonkankaan-maauimala-rantsila-siikalatvan-kunta/900211d4-8a02-4c46-981d-3e813e17483f",address:"Teollisuustie 6, 92500 Rantsila",environment:"outdoor",
+    poolCount:undefined,shapes:[[["Pääallas",55,null]]],
+    url:"https://siikalatva.fi/vapaa-aika/liikuntapalvelut/uimapaikat/",checkedAt:"2027-01-02T07:38:13.402Z",digest:"62cb28e040b159e0730152f81243ee81fdce33bab5b0bbf90076efaeee456123",
+    note:"Siikalatvan kunnan nykyisen uimapaikkakuvauksen ja aktiivisen LIPAS-rekisterin (98624) mukaan vuonna 2025 uudistetussa Keinonkankaan maauimalassa on yksi 55 metrin ulkoallas, joka toimii talvisin avantouintipaikkana. Erillistä lämmintä poreallasta ei ole. Tieto ei koske muita liikunta- tai mahdollisia yksityisiä palveluja."},
   // Current municipal inventory and published site-specific complete safety document name one therapy pool, with distinct
   // operator photo https://www.kihnio.fi/media/vapaa-aika-ja-hyvinvointi/liikunta/terapia-allas.jpeg SHA256 167c00cc4442fb86bfb02a4aeadb72ce1c14d721ab7a16e804b9300df63c70cd.
   // Safety PDF https://www.kihnio.fi/media/vapaa-aika-ja-hyvinvointi/liikunta/kihnion-terveyskeskuksen-uima-allastilojen-turvallisuusasiaskirja.pdf checked 2027-01-02T07:29:11.356Z native SHA256 e0529047e6d826657d128e03e54a4af69fbe84b29490f7ec902fdd75670a74a7.
