@@ -87,6 +87,13 @@ function stripBrammingCover(facility, section, photos) {
 // fi-kuusijarven-talviuimapaikka 1200x630 SHA256 a4ebf90ab7d05feaf02ed71bf9c60fd7824acc3e35e02c5729a58ecc036eccb1
 // Höyry operator homepage 800x600 SHA256 e16f7c1d203433967476a863d7751bf92294ec6fbcB301d780619398bd73b4eb; same exact sauna photo on Visit Uusikaupunki.
 const exactPoolPhotoDestinations = {
+  // Exact Visit Salo destination photos, native and visually reviewed Jan2:
+  // Märynummi 1366x768 SHA256 6addd651cb68b6c77e24ff99df60cbaa5f5078f45cb45d2e5112e428308694f6
+  // Naarjärvi 1024x768 SHA256 77d3a015cd4feb70560d5c014e9e98e363e6e10071797f6a71b526e5ba158956
+  // Niksaari 1024x768 SHA256 0a5cb177ad2a4327179b6f5007fe301175521bda836fa62d930558b5934db1d5
+  "fi-marynummen-talviuintipaikka-salo":["Märynummen talviuintipaikka","Märynummen kyläyhdistys ry","734","Märynummen talviuintipaikka","Hirvitie 92, 25250 Märynummi","mixed",false,"https://salo.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/uimarannat/talviuinti/"],
+  "fi-naarjarven-talviuintipaikka-salo":["Naarjärven talviuintipaikka","Salon kaupungin talviuintipaikka","734","Naarjärven talviuintipaikka","Uimarannantie 245, 25540 Knaapila","mixed",false,"https://salo.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/uimarannat/talviuinti/"],
+  "fi-niksaaren-talviuintipaikka-salo":["Niksaaren talviuintipaikka","Temp ry","734","Niksaaren talviuintipaikka","Niksaarentie 340, 25640 Förby","mixed",false,"https://salo.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/uimarannat/talviuinti/"],
   // Exact Helsinki city listing image: winter jetty, native JPEG 1920×1080.
   // SHA256 9ccf43fddc70bc60b72415982f81d2b263affbabdcf2ff66eb14710d6aaad5a0.
   "fi-stansvikin-kartanon-rantasauna-helsinki":["Stansvikin kartanon rantasauna","Stansvikin kartano","091","Stansvikin kartanon rantasauna","Stansvikintie 1, 00590 Helsinki","mixed",false,"https://stansvikinkartano.fi/rantasauna/talvikausi"],

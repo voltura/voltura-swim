@@ -1,4 +1,28 @@
 {
+  "fi-marynummen-talviuintipaikka-salo": [
+    {
+      "url": "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2020/06/Uimaranta-M%C3%A4ry_-1366x768.jpg",
+      "source": "https://kohteet.visitsalo.fi/marynummen-uimaranta/",
+      "publisher": "Visit Salo",
+      "caption": "Märynummen uimaranta kesällä, Visit Salon kohdekuva."
+    }
+  ],
+  "fi-naarjarven-talviuintipaikka-salo": [
+    {
+      "url": "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2020/06/Nartsi-sauna-1024x768.jpg",
+      "source": "https://kohteet.visitsalo.fi/naarjarven-uimaranta/",
+      "publisher": "Visit Salo",
+      "caption": "Naarjärven uimarannan saunarakennus kesällä, Visit Salon kohdekuva."
+    }
+  ],
+  "fi-niksaaren-talviuintipaikka-salo": [
+    {
+      "url": "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2026/03/Niksaari-2-1024x768.jpg",
+      "source": "https://kohteet.visitsalo.fi/niksaaren-sauna/",
+      "publisher": "Visit Salo",
+      "caption": "Niksaaren saunan laituri ja kallioranta kesäisessä saaristomaisemassa."
+    }
+  ],
   "fi-stansvikin-kartanon-rantasauna-helsinki": [
     {
       "url": "https://tprimages.blob.core.windows.net/public/11845/4c7e7cd3-eff5-4f9c-b13f-3e0745124828.jpg",
