@@ -903,6 +903,27 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{relaxArea:"Á útisvæði sundlaugarinnar í Breiðdal sjást sérstakir sólbekkir til hvíldar við sundlaugina á birtu loftmynd af nákvæmlega sama stað. Þetta er útiaðstaða til hvíldar á sundlaugarsvæðinu, ekki staðfest sérstök inniseturstofa. Framboð sæta og opnun staðarins við tiltekna heimsókn eru óstaðfest."},
   },
 
+  // 132 owner's current public site explicitly embeds its photograph of
+  // the exact Jónasarlaug outdoor pool area with a row of reclining
+  // poolside loungers. Native exact linked JPEG 2659 × 984, checked
+  // 2027-01-02T01:37:10.420Z SHAd77b42505304e60a092a28de23ec2a886bdd83815af0d4e4e2c3ae7d3a6911d0.
+  // https://jonasarlaug.is/media/xnslanzw/j%C3%B3nasarlaug.jpg
+  // Current municipal identity and same physical aquatic description
+  // https://www.horgarsveit.is/is/thjonusta/ithrottir-og-tomstundarstarf/ithrottamidstodin-a-thelamork
+  // native 01:37:09.865Z SHAab6b53e4e6722576eed4d3f8b7637b6706031506124283d548978c67289c413d;
+  // independent current regional DMO https://www.northiceland.is/en/service/thelamork-swimming-pool
+  // native 01:37:10.147Z SHAb032b08a2721aa3927f17ca6c40455c0429568ce2555423d7976d6dc4b50e758.
+  {
+    sectionId:"is-thelamork",
+    destination:["Þelamörk","","6515","Þelamörk","Þelamerkurskóla, 604 Akureyri (dreifbýli)","mixed",false],
+    website:"https://jonasarlaug.is/yfirlit?code=ESUND",
+    url:"https://jonasarlaug.is/",
+    checkedAt:"2027-01-02T01:37:09.501Z",digest:"ad6814d8588704c79fc3e37f24a473a891fe05afa6aa35ac8103bb2f1b9d0ac5",
+    poolNames:["Sundlaug","Heitur pottur","Heitari pottur","Vaðlaug","Lendingarlaug rennibrautar"],scopedPhysical118:true,validTo,until,
+    prior:{relaxArea:undefined},amenities:{relaxArea:"Sundlaugin á Þelamörk, Jónasarlaug"},
+    amenityGuidance:{relaxArea:"Á núverandi vef rekstraraðila Jónasarlaugar á Þelamörk er mynd af sérstöku svæði með sólbekkjum við útisundlaugina. Þetta er útiaðstaða til hvíldar, ekki sérstök staðfest inniseturstofa; framboð bekkja og opnun við tiltekna heimsókn eru óstaðfest."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
