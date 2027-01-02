@@ -4737,6 +4737,13 @@ const reviewedVisitorFacts = [
           terms: ["Varaa vuoro tapahtumasivulta. Maksa Verstaan ravintolan tiskillä ennen vuoron alkua. Ilmoita peruutuksesta viimeistään 24 tuntia ennen vuoroa."],
         },
         retireNotes: ["Vuoropäiviä/kellonaikoja ei ole vahvistettu kunnan sivulla (lähteissä ristiriita) — tarkista ylläpitäjältä."] },
+      // Current exact owner full detached 2019 underground holvisauna, showers, takkatuva/WC (no separate changing), terrace/grill and optional tubs.
+      // Independent firsthand actual construction continuity 2020 owner interview https://kulttuuritoimitus.fi/artikkelit/artikkelit-musiikki/kustomkulttuuria-ja-klubi-iltoja-nakkilan-pyssykankaalla-verstas-tuo-ylpeytta-ja-pontta-pieneen-kylaan/
+      // SHA81c8d1b99a9e37f3a61d55f3943a3998702af018440b9741eee22660f7909db3 2027-01-02T03:58:44.347Z identifies same separate sauna behind main building.
+      // Independent municipal exact public room scope and separate restaurant https://nakkila.fi/tapahtuma/avanto-ja-savusauna-2/
+      // SHA303084cddd6af6c78f652dbeb02b29e2c561473bd03fa1c0f581adc0e65ebc49 at03:58:13.790Z. No event date/price inferred; expired event listing may still migrate only by prior exact guard.
+      // Thesis PDF403 not used/retried. No claim about present main exercise programmes. Existing hot tubs, cafes, lounge and access preserved.
+      {"url":"https://www.nakkilanverstas.fi/savusauna","sectionId":"fi-nakkilan-verstaan-avantosauna","checkedAt":"2027-01-02T03:58:12.212Z","digest":"8ec6f82791abe09e864b928b56bdc808c96f8ac3488d6d3ebab440e040f388ee","scoped123Amenity":true,"negativeProofThrough":"2027-03-31","amenities":{"gym":false},"amenityNotes":{"gym":"Nakkilan Verstaan tavallinen yleinen avantosaunapalvelu sijoittuu erilliseen vuonna 2019 valmistuneeseen holvisavusaunaan ja omiin suihkutiloihin sekä takkatupaan, WC:hen ja terassille. Tähän rajattuun saunamaailmaan ei kuulu erillistä kuntosalia. Yksityisvarauksiin erikseen varattavat paljut sekä päärakennuksen ravintola-, tapahtuma- ja muut palvelut ovat eri asia."}},
     ] },
   { section: "fi-narpion-uimahalli", name: "Närpiön uimahalli",
     code: "545", environment: "indoor", address: "Simhallsvägen 3, 64230 Närpiö as",
