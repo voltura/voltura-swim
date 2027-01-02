@@ -1670,6 +1670,16 @@ const reviewedVisitorFacts = [
       {url:"https://merarkkitehdit.fi/en/ajankohtainen/kuusijarvi-smoke-saunas/",checkedAt:"2027-01-01T10:24:44.992Z",
        digest:"5923a25b2c82a9947b982843163f4238d49de28424ce41fcc598873d6540fca2",
        amenities:{relaxArea:true},amenityNotes:{relaxArea:"Havu- ja Pihka-savusaunojen yhteydessä on maastoon sovitetut ulkovilvoitteluterassit. Tämä koskee savusaunojen asiakkaita, ei erillistä talviuintipaikkaa tai pelkkää sähkösaunalippua; ei erillistä sisätilojen relax-osastoa."}},
+      // Independent Finnish Sauna Society actual 2025 project-manager interview enumerates older exact
+      // Kuusi and two small smoke-sauna structures, and four electric saunas plus puku/pesu in main building:
+      // https://sauna.fi/kuusijarven-savusaunat-yhdistavat-ikiaikaisen-perinteen-ja-modernin-arkkitehtuurin-sauna-lehti/
+      // SHA0228586c8b5a6f4e9ebd6fa63202abc200597ae479c40b075c36ff26e1bbdab2 at 2027-01-02T03:36:54.745Z.
+      // Completed Havu/Pihka architecture and current operator exact named public modes above. City 2.10.2026
+      // renovation scope exactly sauna/pesu building and technical repairs; no separate new basin reported:
+      // https://www.vantaa.fi/fi/ajankohtaista/uutinen/kuusijarven-paarakennuksen-wc-tilat-kayttoon-lokakuussa-sahkosaunojen-remontti-valmistuu-marraskuun-lopulla
+      // SHAe04b30486f5d6b54004ab9983d41991cc988029a4c64844e9afb547c2f97d91d at03:36:58.305Z.
+      // Current exact operator explicitly electric-only access and separately public named smoke rooms plus Kaarna/Kuusi changing.
+      {"url":"https://www.cafekuusijarvi.fi/saunat","sectionId":"fi-kuusijarven-saunat-vantaa","checkedAt":"2027-01-02T03:36:56.361Z","digest":"ff4759ba09b89be3c665f33ddab712558ffdbb59f9f14e6bd2a1150372414ef5","scoped123Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"hotTub":false},"amenityNotes":{"hotTub":"Kuusijärven tavallisessa yleisessä saunapalvelussa ovat sähkösaunat ja niiden omat puku- ja pesutilat sekä erilliset savusaunat Kuusi, Havu ja Pihka ja niiden puku- ja pesutilat Kaarna tai Kuusi. Tässä rajatussa yleisessä saunapalvelussa ei ole erillistä lämmintä poreallasta. Uinti tapahtuu luonnonvedessä; tieto ei koske muita virkistysalueen toimintoja, yksityisiä palveluja tai yksittäisen saunan aukioloa."}},
     ] },
   { section:"fi-kuusijarven-talviuimapaikka",name:"Kuusijärven talviuimapaikka",code:"092",
     environment:"outdoor",address:"Kuusijärventie 3, 01260 Vantaa",

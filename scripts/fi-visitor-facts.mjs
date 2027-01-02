@@ -1098,6 +1098,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-kuusijarven-saunat-vantaa","Kuusijärven saunat","https://www.cafekuusijarvi.fi/saunat","Kuusijärventie 3, 01260 Vantaa","indoor",false,"https://www.cafekuusijarvi.fi/saunat","ff4759ba09b89be3c665f33ddab712558ffdbb59f9f14e6bd2a1150372414ef5","2027-06-30",["hotTub"],[]],
       ["fi-niemi-kapeen-savusauna-tampere","Niemi-Kapeen savusauna","https://www.niemikapee.fi/saunat/yleinen-saunavuoro/","Kapeenniementie 22, 34260 Terälahti","indoor",true,"https://www.niemikapee.fi/en/saunas/smoke-sauna/","2c1fad768e876ffba48e640b6b71e0684903d81583893422f55140db277f79da","2027-06-30",["gym"],[]],
       ["fi-harjun-portti-saunaranta-savonlinna","Harjun Portti Saunaranta","https://www.harjunportti.fi/saunaranta","Tuunaansaarentie 2, 58450 Punkaharju","mixed",false,"https://www.harjunportti.fi/saunaranta","1c86da12dac44a42f87f42ab45bb059dc868933d38ab0e3682ad5943bed8b475","2027-06-30",["gym"],[]],
       ["fi-hickaro-resort-kokkola","Hickarö Resort Sauna & Spa","https://www.hickaroresort.fi/saunat","Rantatie 263, 67800 Kokkola","mixed",false,"https://www.hickaroresort.fi/saunat","11af3290ecf8bf41dde82af2258f587fc9e5e4ec17d7bb5e9397c2a5acbb18a9","2027-06-30",["gym"],[]],
