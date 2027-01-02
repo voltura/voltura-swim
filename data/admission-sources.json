@@ -3737,6 +3737,17 @@
     {
       "url": "https://ulvohotell.se/sv/upptack-ulvon",
       "title": "Så köper du badband"
+    },
+    {
+      "url": "https://ulvohotell.se/sv/upptack-ulvon",
+      "title": "Badband – boende och dagsbesök",
+      "format": "outdoorStanding153",
+      "heading": "Badband till Gästhamnspoolen",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "genarpsbadet": [
@@ -15570,6 +15581,18 @@
       "title": "Poolentré – stående villkor för campinggäster",
       "format": "outdoorStanding153",
       "heading": "Campingbokning sju nätter och rabatterad entré",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
+    }
+  ],
+  "arabadet-lima": [
+    {
+      "url": "https://www.tallyweb.dk/arobadet/home/terms-and-conditions",
+      "title": "Fri badentré – Äråbadet",
+      "format": "arabadetTally155",
       "prices": true,
       "requiredPriceRows": 1,
       "requiredTermRows": 3,

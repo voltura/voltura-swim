@@ -1,3 +1,4 @@
+import {isArabadetRule155,collectArabadetAdmission155} from "./swedish-arabadet-admission155.mjs";
 import {isPrivateSeasonRule152,parsePrivateSeasonAdmission152,preferPrivateCurrentSeason152} from "./swedish-private-season-admission-152.mjs";
 import {isOutdoorStandingRule153,inactiveLegacyOutdoor153,parseOutdoorStandingAdmission153} from "./swedish-outdoor-standing-admission-153.mjs";
 import {isVarbergCalendar150,collectVarbergCalendar150,cachedVarbergCalendar150} from "./swedish-varberg-calendar150.mjs";
@@ -402,6 +403,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if(active) values=parseVenjanSpringAdmission(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "landbadetStanding144") {
     if(active)values=await collectLandbadetStanding(rule,fetchOfficial,today);
+  } else if (rule.format === "arabadetTally155") {
+    if(active)values=await collectArabadetAdmission155(rule,fetchOfficial,today);
   } else if (rule.format === "outdoorStanding153") {
     if(active)values=parseOutdoorStandingAdmission153(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "privateSeasonStanding152") {
@@ -662,6 +665,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       return;
     }
     const checked = await Promise.all(sources.map(async rule => {
+      if(rule.format==="arabadetTally155"&&(today<rule.validFrom||today>rule.validTo||!isArabadetRule155(facility.id,section.id,rule)))return undefined;
       if(rule.format==="outdoorStanding153"&&(today<rule.validFrom||today>rule.validTo||!isOutdoorStandingRule153(facility.id,section.id,rule)))return undefined;
       if(inactiveLegacyOutdoor153(facility.id,section.id,rule,today))return undefined;
       if(inactivePublicDayEdition(facility,section,rule,today))return undefined;
@@ -783,6 +787,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       if (current !== undefined) return current;
       if(rule.format==="varbergCalendar150")return undefined;
       if(rule.format==="landbadetStanding144")return undefined;
+      if(rule.format==="arabadetTally155")return undefined;
       if(rule.format==="outdoorStanding153")return undefined;
       if(rule.format==="privateSeasonStanding152")return undefined;
       if(rule.format==="tjornbroStanding143")return undefined;

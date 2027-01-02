@@ -320,6 +320,39 @@ Object.assign(outdoorStandingReceipts153, {
     ]
   }
 });
+// Wave155 exact standing partner accommodation condition, checked natively.
+Object.assign(outdoorStandingRules153, {
+  "gasthamnspoolen-ulvohamn": {
+    "url": "https://ulvohotell.se/sv/upptack-ulvon",
+    "title": "Badband – boende och dagsbesök",
+    "format": "outdoorStanding153",
+    "heading": "Badband till Gästhamnspoolen",
+    "prices": true,
+    "requiredPriceRows": 1,
+    "requiredTermRows": 3,
+    "validFrom": "2027-01-02",
+    "validTo": "2027-05-31"
+  }
+});
+Object.assign(outdoorStandingReceipts153, {
+  "gasthamnspoolen-ulvohamn": {
+    "title": "Upptäck Ulvön | Ulvö Hotell",
+    "digest": "9525bba9919d140c4173d6ad7466f5cd9d482cfb016be6bb164b18ac4e083369",
+    "proofs": [
+      "Gästhamnspoolen Den stora poolen ligger i Ulvöhamn, alldeles nedanför hotellet och sköts av Ulvö Lakeside Resort.",
+      "Du köper ditt badband i bageriet i den röda sjöboden bredvid poolen och Ulvö Hamnkrog.",
+      "Badband ingår för gäster som bor på Ulvö Hotell och hämtas ut i receptionen."
+    ],
+    "prices": [
+      "Badband till Gästhamnspoolen ingår för gäster på Ulvö Hotell"
+    ],
+    "terms": [
+      "Stående villkor på hotellets egen aktuella besöksinformation för den stora poolen vid hamnen. Kontrollera 2027 års öppning och tillgång.",
+      "Dagsbesökare köper badband i bageriet i röda sjöboden intill poolen; aktuellt belopp anges inte.",
+      "Hotellets gäster hämtar sitt inkluderade badband i receptionen. Uppgifterna avser Gästhamnspoolen, inte den mindre poolen uppe vid Ulvö Lakeside Resorts stugby."
+    ]
+  }
+});
 export function isOutdoorStandingRule153(facility,section,rule){
  const expected=outdoorStandingRules153[section];
  return facility===section&&Boolean(expected)&&Object.entries(expected).every(([key,v])=>rule?.[key]===v);
