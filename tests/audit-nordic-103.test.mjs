@@ -1,3 +1,4 @@
+import {registeredThermalPrior131} from "../scripts/norwegian-registered-pools.mjs";
 import {breivikRental130Links} from "../scripts/norwegian-breivikbotn-rental130.mjs";
 import {migrateNordicSite} from "../scripts/nordic-site-moves.mjs";
 import { isDeepStrictEqual } from "node:util";
@@ -1270,7 +1271,7 @@ for (const catalogue of [denmark, norway, iceland]) {
           assert.deepEqual(section,retained,id);
           continue;
         }
-        if(rule.andebuDetail130||rule.registryNominal130){
+        if(rule.andebuDetail130||rule.registryNominal130||rule.registryNominal131){
           // These exact newer observations extend the already attributed
           // width-only Andebu pool or named/blank registered school pool.
           // Preserve the historical generic test on each predecessor.
@@ -1278,6 +1279,8 @@ for (const catalogue of [denmark, norway, iceland]) {
             assert.equal(id,"no-andebu-svommehall");
             section.pools=[{name:"Svømmebasseng",width:10}];
             section.sources.poolMeasurements={url:rule.url,checkedAt:"2027-01-01T10:58:31.351Z"};
+          }else if(rule.registryNominal131){
+            const prior=registeredThermalPrior131(id);assert.ok(prior,id);section.pools=prior.pools;section.sources.poolMeasurements=prior.poolMeasurements;
           }else if(id==="no-oyatun-svommehall"){
             section.pools=[{name:"Opplæringsbasseng",kind:"teaching"}];
             section.sources.poolMeasurements={url:"https://www.kvinnherad.kommune.no/download/18.790e625d194d84c07a2153/1739189700392/Reglar_og_rutinar_i_symjebassenga_2024.pdf",checkedAt:"2027-01-01T17:33:20.837Z"};
@@ -1298,7 +1301,7 @@ for (const catalogue of [denmark, norway, iceland]) {
           assert.deepEqual(independent,preserved,id);
           assert.equal(applyNordicPoolReview(market,facility,section,entry,rule.checkedAt),true,id);
           const r=rule.pools[0];
-          const expected=rule.andebuDetail130?{name:r.name,width:r.width,length:r.measuredLength,temperatureRangeApproximate:r.temperatureRangeApproximate,temperatureSource:source}:
+          const expected=rule.registryNominal131?{...initial.pools[0],length:r.measuredLength,width:r.width}:rule.andebuDetail130?{name:r.name,width:r.width,length:r.measuredLength,temperatureRangeApproximate:r.temperatureRangeApproximate,temperatureSource:source}:
              {name:r.name,kind:r.kind,length:r.measuredLength,width:r.width};
           assert.deepEqual(section.pools,[expected],id);
           assert.deepEqual(section.sources.poolMeasurements,source,id);

@@ -20,6 +20,8 @@ export const norwegianRegistryPins=[
   ["8865","Eide ungdomsskole - opplæringsbasseng","Hustadvika","HUSTADVIKA KOMMUNE","62.919022, 7.44772",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:10,built:"1970",rebuilt:"2001"}],
   ["7751","Kirkelund skole - svømmebasseng","Skiptvet","SKIPTVET KOMMUNE","59.47063, 11.171058",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:10,built:"1975",rebuilt:"2002"}],
   ["38506","Lenangen svømmehall","Lyngen","LYNGEN KOMMUNE IVGU SUOHKAN YYKEÄN KUNTA","69.81253, 20.024025",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:8,built:"1977",rebuilt:null,end:"Kartkoordinater"}],
+  ["15131","Oltedal skole - svømmebassemg","Gjesdal","GJESDAL KOMMUNE","58.826295, 6.034908",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:10,built:"1981",rebuilt:"2012"}],
+  ["31689","Velledalen symjehall opplæringsbasseng","Sykkylven","SYKKYLVEN KOMMUNE","62.291429, 6.646298",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:8,built:"1980",rebuilt:null}],
   ["24797","Elvetun svømmebasseng","Dyrøy","DYRØY KOMMUNE","69.088095, 17.698103",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:8,built:"1969"}],
 ];
 export function registeredPoolProjection(pin, name, text){
@@ -225,5 +227,60 @@ export function recordRegisteredNominal130(section,review,source,rechecked){
  section.visit??={notes:[],links:[]};if(!section.visit.notes.includes(rule.nominalNote))section.visit.notes.push(rule.nominalNote);
  if(!section.visit.links.some(x=>x.url===rule.url))section.visit.links.push({title:rule.visitLinkTitle,url:rule.url});
  if(r.priorReceipt&&!section.visit.links.some(x=>x.url===r.priorReceipt.url))section.visit.links.push({title:"Kommunens reglement for dei fire eksisterande skulebassenga",url:r.priorReceipt.url});
+ return true;
+}
+
+// Current Oltedal municipal school pool: native 2027-01-02T00:49:46.694Z
+// https://www.gjesdal.kommune.no/aktuelt/status-algard-svommehall.534530.aspx
+// b323d98e3dfb48bb32e7df009362406cccd3ae8c4ccae9cc5e5ffdffff40ad8b.
+// Same school address from municipal organiser, native 00:49:47.180Z:
+// https://gjesdal.friskus.com/events/dd0f3ea5-2b74-4320-903e-6411771a67aa
+// 2503ad06122921e0ccc5dc10777fed3c6ef9a497e8f505fb7aebf9922f5b0f1c.
+// Both civic and register points on Kartverket parcel 1122-13/35, checked
+// 00:49:46.101Z. No current opening or programme inference.
+// Velledalen current own pool page, native 00:49:46.581Z:
+// 7accd7c5eee23febff27049310d63bd489a536b0dcc742f897a9413ab4e7bec4.
+// Both points on Kartverket parcel 1528-26/31 checked 00:49:46.102Z.
+const thermalNominalRows=[
+ {id:"no-oltedal-svommehall",name:"Oltedal svømmehall",operator:"Gjesdal kommune",code:"1122",address:"Bygdaveien 56, 4333 Oltedal",
+  website:"https://www.gjesdal.kommune.no/aktuelt/algard-svommehall-pusses-opp.533783.aspx",
+  pin:"15131",length:12,width:10,checkedAt:"2027-01-02T00:49:17.480Z",digest:"939d59cb4f7c2176f36bfaaf7d5f7e4106685f3d59d6970ae0beb29ffe4c39e8",
+  poolName:"Svømmebasseng",thermal:{temperature:[28,28]},priorReceipt:{url:"https://gjesdal.friskus.com/events/ca792295-3d3c-4151-a18f-0218811a57bf",checkedAt:"2026-12-10T21:46:19.214Z"},
+  location:[58.82645345414391,6.034775607867379]},
+ {id:"no-velledalen-symjehall",name:"Velledalen Symjehall",operator:"Driftsstyret Velledalen Symjehall",code:"1528",address:"Vallavegen 243, 6220 Straumgjerde",
+  website:"https://symjehall.satli.net/index.html",
+  pin:"31689",length:12,width:8,checkedAt:"2027-01-02T00:49:17.678Z",digest:"72460b992f7661f551903af6a04a46ee7378aa29a27a9b74cfafc5b6d263555b",
+  poolName:"Symjebasseng",thermal:{temperatureRangeApproximate:[28,32]},priorReceipt:{url:"https://symjehall.satli.net/index.html",checkedAt:"2026-12-31T23:49:40.881Z"},
+  location:[62.291492947374394,6.646217695234489]}
+];
+export const norwegianRegisteredNominal131=thermalNominalRows.map(r=>({
+ sectionId:r.id,website:r.website,url:norwegianRegistryUrl,registryId:r.pin,checkedAt:r.checkedAt,digest:r.digest,
+ destination:[r.name,r.operator,r.code,r.name,r.address,"indoor",false],registryNominal131:true,inventory:[r.poolName],
+ pools:[{name:r.poolName,measuredLength:r.length,width:r.width,proof:"Anleggsregisteret – anleggsnr. "+r.pin+"; Lengde: "+r.length+" m; Bredde: "+r.width+" m"}],
+ nominalNote:"Anleggsregisteret oppgir registrerte mål på "+r.length+" × "+r.width+" m for bassenget (anleggsnr. "+r.pin+"). Måla er registrerte i heile meter, ikkje ein ny kontrollmåling. Djupn, banetal og vasstemperatur er ikkje oppgitt i registeret. Tidlegare temperaturkjelde er uendra. Dette er ikkje stadfesting av dagens opning.",
+ visitLinkTitle:"Anleggsregisteret – søk på anleggsnr. "+r.pin,visitProof:"Offentleg register, anleggsnr. "+r.pin
+}));
+export function registeredThermalPrior131(id){
+ const r=thermalNominalRows.find(x=>x.id===id);
+ return r?{pools:[{name:r.poolName,...structuredClone(r.thermal),temperatureSource:{...r.priorReceipt}}],poolMeasurements:{...r.priorReceipt}}:undefined;
+}
+export function recordRegisteredNominal131(section,review,source,rechecked){
+ const r=thermalNominalRows.find(x=>x.id===section.id),rule=norwegianRegisteredNominal131.find(x=>x.sectionId===section.id);
+ if(!r||!rule||!isDeepStrictEqual(rule,review)||section.website!==r.website||section.name!==r.name||section.address!==r.address||
+  section.environment!=="indoor"||section.reservationOnly||section.poolCount!==undefined||!isDeepStrictEqual(section.location,r.location)||
+  source.url!==rule.url||!(Date.parse(source.checkedAt)>=Date.parse(rule.checkedAt)))return false;
+ const prior=registeredThermalPrior131(r.id),observed=section.pools?.[0]?.temperatureSource,receipt=section.sources?.poolMeasurements;
+ if(observed?.url!==r.priorReceipt.url||!(Date.parse(observed.checkedAt)>=Date.parse(r.priorReceipt.checkedAt))||
+  !(Date.parse(observed.checkedAt)<=Date.parse(source.checkedAt)))return false;
+ prior.pools[0].temperatureSource={...observed};
+ const pool={...prior.pools[0],length:r.length,width:r.width};
+ const blank=isDeepStrictEqual(section.pools,prior.pools)&&isDeepStrictEqual(receipt,observed);
+ const same=rechecked&&isDeepStrictEqual(section.pools,[pool])&&receipt?.url===source.url&&
+  Date.parse(receipt.checkedAt)>=Date.parse(rule.checkedAt)&&Date.parse(receipt.checkedAt)<=Date.parse(source.checkedAt);
+ if(!blank&&!same)return false;
+ section.pools=[pool];section.sources.poolMeasurements={...source};
+ section.visit??={notes:[],links:[]};if(!section.visit.notes.includes(rule.nominalNote))section.visit.notes.push(rule.nominalNote);
+ if(!section.visit.links.some(x=>x.url===rule.url))section.visit.links.push({title:rule.visitLinkTitle,url:rule.url});
+ if(!section.visit.links.some(x=>x.url===r.priorReceipt.url))section.visit.links.push({title:"Tidlegare kjelde for vasstemperatur",url:r.priorReceipt.url});
  return true;
 }
