@@ -1,6 +1,8 @@
 import {applyKlaustur162} from "./iceland-klaustur162.mjs";
 import {applyKastrupSauna162} from "./danish-kastrup-sauna162.mjs";
 import {applySeawest162} from "./danish-seawest162.mjs";
+import {applyBomloBaby162} from "./norwegian-bomlo-baby162.mjs";
+import {applyFurumoTower162} from "./norwegian-furumo-tower162.mjs";
 import {applySpaInventory161} from "./nordic-spa-inventory161.mjs";
 import {applyTommerup161} from "./danish-tommerup161.mjs";
 import {applyCapitalInventory161} from "./iceland-capital-inventory161.mjs";
@@ -437,6 +439,8 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyBookUpInventories155(market,facility,section,entry,checkedAt))changed=true;
   if(applyPoolTemperatures155(market,facility,section,entry,checkedAt))changed=true;
   if(applyPoolProgrammes155(market,facility,section,entry,checkedAt))changed=true;
+  if(applyBomloBaby162(market,facility,section,entry,checkedAt))changed=true;
+  if(applyFurumoTower162(market,facility,section,entry,checkedAt))changed=true;
   if(applyDyreparkenTower161(market,facility,section,entry,checkedAt))changed=true;
   if(applyPhysicalTour161(market,facility,section,entry,checkedAt))changed=true;
   if(applyPoolAdaptations155(market,facility,section,entry,checkedAt))changed=true;
