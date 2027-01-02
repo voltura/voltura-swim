@@ -121,7 +121,7 @@ export const norwegianRegisteredNominal129=nominalRows.map(r=>({
 // identify the same sole school teaching pool; registered whole-metre
 // values are not new physical measurements, and no depth is inferred from
 // the register's roof-height field. Native registry row observed Jan2 00:42.
-export const norwegianRegisteredNominal130={
+export const elvetunRegisteredNominal130={
   sectionId:"no-elvetun-svommebasseng",
   website:"https://www.dyroy.kommune.no/nyhetsarkiv/nyheter-forsiden/2026-11-30-bassengtrening",
   url:norwegianRegistryUrl,registryId:"24797",checkedAt:"2027-01-02T00:42:00Z",
@@ -134,7 +134,7 @@ export const norwegianRegisteredNominal130={
   nominalNote:"Anleggsregisteret oppgir registrerte mål på 12 × 8 m for Elvetun skoles opplæringsbasseng (anleggsnr. 24797). Målene er registrert i hele meter, ikke en ny kontrollmåling. Dybde, banetall og vanntemperatur er ikke oppgitt."
 };
 export function recordRegisteredNominal129(section,review,source,rechecked){
-  const r=[...norwegianRegisteredNominal129,norwegianRegisteredNominal130].find(r=>r.sectionId===section.id);
+  const r=[...norwegianRegisteredNominal129,elvetunRegisteredNominal130].find(r=>r.sectionId===section.id);
   if(!r||!isDeepStrictEqual(r,review)||section.website!==r.website||section.name!==r.destination[3]||
     section.address!==r.destination[4]||section.environment!=="indoor"||section.reservationOnly||section.poolCount!==undefined||
     source.url!==r.url||!(Date.parse(source.checkedAt)>=Date.parse(r.checkedAt)))return false;

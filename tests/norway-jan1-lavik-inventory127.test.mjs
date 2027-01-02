@@ -5,7 +5,6 @@ import {lavikId,lavikReviewedSeed,lavikVenue,lavikDue,lavikSources,applyLavikRec
 import {marketInventoryDigest,validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
 import {addReviewedVenues} from "../scripts/nordic-reviewed-sections.mjs";
 import {refreshNordicCatalogue} from "../scripts/prepare-nordic-catalogue.mjs";
-import reviewed from "../data/reviewed-photos.json" with {type:"json"};
 import {lavikOrdinaryUrl} from "../scripts/norwegian-lavik-ordinary130.mjs";
 import {collectionHealth} from "../scripts/collection-health.mjs";
 const at="2027-01-02T02:00:00Z";

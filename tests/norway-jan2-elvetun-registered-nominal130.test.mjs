@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
-import {norwegianRegistryUrl,norwegianRegistryPins,norwegianRegisteredNominal130 as r,registeredPoolProjection,registeredPoolDigest} from "../scripts/norwegian-registered-pools.mjs";
+import {norwegianRegistryUrl,norwegianRegistryPins,elvetunRegisteredNominal130 as r,registeredPoolProjection,registeredPoolDigest} from "../scripts/norwegian-registered-pools.mjs";
 import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
 const at="2027-01-02T03:30:00Z";
 const pin=norwegianRegistryPins.find(p=>p[0]===r.registryId);

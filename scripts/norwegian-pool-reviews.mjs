@@ -1,12 +1,12 @@
 import {andebuDetail130} from "./norwegian-andebu-detail130.mjs";
-import {norwegianRegisteredNominal129,norwegianRegisteredNominal130} from "./norwegian-registered-pools.mjs";
+import {norwegianRegisteredNominal129,norwegianRegisteredNominal130,elvetunRegisteredNominal130} from "./norwegian-registered-pools.mjs";
 import {solabadetGeometry129} from "./norwegian-solabadet-panels129.mjs";
 import { hitraNamedGeometry121, romskogNamedPartial121 } from "./norwegian-hitra-romskog-physical121.mjs";
 import {kvinnheradPhysicalReviews} from "./norwegian-kvinnherad-pool-inventory.mjs";
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
   ...norwegianRegisteredNominal129,
-  norwegianRegisteredNominal130,
+  elvetunRegisteredNominal130,
   solabadetGeometry129,
   ...kvinnheradPhysicalReviews, ...norwegianRegisteredNominal130, hitraNamedGeometry121, romskogNamedPartial121,
   // The regional federation's invitation for 25–26 April 2026 generally
