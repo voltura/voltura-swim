@@ -7030,3 +7030,35 @@ finnishTicketTables.push({...kaihu156Prior,retiredAt:undefined,checkedAt:kaihu15
       "Tarkemmat yksityisvarauksen ehdot: https://www.raflaamo.fi/fi/ravintola/mikkeli/saunaravintola-kaihu/sivu/varaa-yksityistilaisuus"
     ]}
   ]});
+
+// Current Finnish and English operator information explicitly includes both
+// separate 10-visit spa passes. FI 12:05:42.507Z byte SHA256
+// 5ff581faafde023e5c6d16c530571a0ac4195d3da3a23ce20596a607dc2a5656;
+// EN https://kakolaspa.fi/en/info/ 12:05:42.700Z SHA256
+// 435fe9841dab4a6da07e83d38996da7296334d38eadb9da1dba888e299aafa76.
+const kakola156Prior=finnishTicketTables.find(item=>item.section==="fi-kakola-spa");
+const kakola156At="2027-01-02T12:05:42.507Z";
+kakola156Prior.retiredAt=kakola156At;
+finnishTicketTables.push({...kakola156Prior,retiredAt:undefined,checkedAt:kakola156At,
+  evidence:[...kakola156Prior.evidence,
+    "10 x rajaton nautiskelija (10 spa-käyntiä ilman viikonpäivärajoituksia, ei sis. 10 € rannekemaksua.) Voimassa 12kk ostopäivästä. 300 €"],
+  offers:kakola156Prior.updated,updated:kakola156Prior.updated.map(row=>({...row,prices:[...row.prices,
+    "Rajaton nautiskelija 10 käyntiä ilman viikonpäivärajoituksia 300 €, uusi ranneke 10 €; voimassa 12 kk"]}))});
+
+// Current operator public product list, 12:07:26.185Z byte SHA256
+// 3b0c18d6bc30e48c843b133521d471aadc1fcbd043dd7a2158a83220126008c2.
+// Independent current regional Visit Rovaniemi exact booking card, native
+// 12:09:30.177Z SHA256 cc093086e5a0c00411774e8d04198a59cd97fa00b16929eb7b1656f8d0842641.
+// Its Jan–May availability supplies a bounded winter product, never a
+// generic individual admission or a guarantee of any particular date.
+const roiske156Prior=finnishTicketTables.find(item=>item.section==="fi-roiske-arctic-sauna-retreat-rovaniemi");
+const roiske156At="2027-01-02T12:09:30.177Z";
+roiske156Prior.retiredAt=roiske156At;
+finnishTicketTables.push({...roiske156Prior,retiredAt:undefined,checkedAt:roiske156At,
+  evidence:[...roiske156Prior.evidence,"Private Wood-Heated Sauna and Ice Swimming Regular price €275,00"],
+  offers:roiske156Prior.updated,updated:[...roiske156Prior.updated.map(row=>({...row,prices:row.prices.map(price=>
+    price==="Kausikortti 349 €"?"Saunan ja avantouinnin kausikortti 2026–2027 349 €":price)})),
+    {title:"Puulämmitteinen yksityissauna ja avanto",scope:"Yksityisryhmä 1–6 henkilöä, 1,5 h; ei yleisövuoron henkilöhinta",
+      prices:["Alkaen 275 € / ryhmä, 1,5 h"],terms:["Sisältää oman puusaunan sekä yhteiset saunat ja avannon, pyyhkeet, tossut ja juomatarjoilun.",
+        "Varaa viimeistään edellisenä päivänä, saavu 20 minuuttia ennen vuoroa. Alaikäiset vain aikuisen seurassa.",
+        "Varauspalvelu: https://www.visitrovaniemi.fi/activity-product/private-wooden-saunahut-with-ice-swimming-possibility/"]}]});
