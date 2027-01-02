@@ -111,6 +111,23 @@ export const threeTower147=[
    {url:"https://images.squarespace-cdn.com/content/v1/68e5871d1ee26546b6eeb129/26fe56e3-2d00-48b1-813c-39a53a6516ef/Solabad_Microshade-alexcoppo-hi_res-0014_1600px.webp",bytes:391522,sha256:"a621da08a8ac1df88d24d1c23054f45c6575eaf2f2ccce302dced6385926ea01"}],
   pools:[["Konkurransebasseng","lap",25],["Opplæringsbasseng",undefined,12.5],["Terapibasseng",undefined,12.5]],seedPools:[["Konkurransebasseng","lap",25],["Opplæringsbasseng",undefined,undefined],["Terapibasseng",undefined,undefined]],seedBasinSource:"https://rogalandkunstsenter.no/2025/12/04/kunstkonsulent-til-solabadet-sola-kommune/",basinSource:"https://nunoarkitektur.no/prosjekter/bad/Sola-sv%C3%B8mmehall",
   guidance:"Kommunen dokumenterer tre basseng i nye Solabadet, opna i 2026. Kommunens og den uavhengige foto-dokumentasjonen av dei ferdige bassengromma viser badet utan eige fast heva stupetårn. Låge startpallar er ikkje stupetårn. Gjelder berre Solabadet, ikkje offentlege eller private bad i nærleiken, tillatelse, reglar eller tryggleik ved hopping og stup, eller dagens drift. Ny kontroll seinast 30. juni 2027."
+ },
+ {sectionId:"no-fjellhamar",website:"https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/",
+  directory:"https://svom.no/svommehaller",
+  destination:["Fjellhamar","Lørenskog kommune","3222","Fjellhamar","Marcus Thranes vei 96, 1472 Fjellhamar","indoor",false],
+  location:[59.939926,10.9846963],
+  url:"https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/fasiliteter-pa-fjellhamar-arena/",checkedAt:"2027-01-02T08:27:29.282Z",articleCheckedAt:"2027-01-02T08:27:06.472Z",digest:"23fdfecec922401811cacd1d9beac9903795a3ad54fc08d91624de3eff13f35a",
+  proof:"Det er ikke badstue eller stupebrett på Fjellhamar arena. Dette finner du på Kjenn folkebad.",
+  current:{checkedAt:"2027-01-02T08:27:06.472Z",digest:"23fdfecec922401811cacd1d9beac9903795a3ad54fc08d91624de3eff13f35a",proof:"Konkurransebassenget er 25 x 21 meter. Opplæringsbassenget er 12 x 8,5 meter."},
+  completed:{url:"https://pob.no/alle-prosjekter/fjellhamar-skole-og-flerbrukshall/",checkedAt:"2027-01-02T08:27:06.244Z",digest:"34d52f701ef96e880876822e46c4bb8863a26f2db3fdbab783dc0673fc3ed6e0"},
+  opening:{url:"https://www.lorenskog.kommune.no/fjellhamar-nabo/fjellhamar-arena-er-overtatt-av-kommunen.145098.aspx",checkedAt:"2027-01-02T08:27:20.396Z",digest:"6c05c9d6edd56754ef9d37ce0cd46041af327ee3e07668070150b38a6feced5c"},
+  school:{url:"https://www.lorenskog.kommune.no/fjellhamar-skole/aktuelt/fjellhamar-arena.144349.aspx",checkedAt:"2027-01-02T08:27:20.301Z",digest:"9f221b00d2d5c4f9d79c38f7a3f947c5a519718bb4c8ff10ef37307cffbc76f6"},
+  gallery:[
+   {url:"https://www.lorenskog.kommune.no/handlers/bv.ashx/i4dec7486-744c-40a2-95cc-ff6937b5d603/w1200/q11229/k43dce1fab3bd/svommehall.JPG",bytes:71771,sha256:"fc7321113d31d4e25614e1005269530f49d03d7087ffce2bd88e577313424730"},
+   {url:"https://www.lorenskog.kommune.no/handlers/bv.ashx/i9b9b1d75-9d84-44db-8ffb-184fe8f10455/w1200/q11898/kc90a6dd411af/ferdig-svommehall-1.jpg",bytes:141063,sha256:"7e408ec682460ca63d3bd33b118b306fd2ad1215bcefa42b09a9070fab66a3f0"},
+   {url:"https://www.lorenskog.kommune.no/handlers/bv.ashx/i5322a7d5-0f29-4cd6-bbdf-da82303a2714/w1200/q11899/ke7df5a91b8fa/ferdig-svommehall-2.jpg",bytes:147601,sha256:"56a5f4dee29db730ebbe077ffa0654fcebf108e8346a4a3a1399bf8b8358c2eb"}],
+  pools:[["Konkurransebasseng","lap",25],["Opplæringsbasseng","teaching",12]],basinSource:"https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/ofte-stilte-sporsmal/",
+  guidance:"Kommunen oppgir at Fjellhamar arena har konkurransebasseng og opplæringsbasseng, og at stupebrett finnes på Kjenn folkebad, ikke Fjellhamar. Den ferdige anleggsbeskrivelsen og kommunens bilder viser de to bassengrommene uten eget fast hevet stupetårn. Lave startpaller er ikke stupetårn. Gjelder ikke Kjenn, regler, tillatelse eller sikkerhet ved stuping og hopping, eller dagens drift. Ny kontroll senest 30. juni 2027."
  }
 ];
 function exactPools(s,r){
