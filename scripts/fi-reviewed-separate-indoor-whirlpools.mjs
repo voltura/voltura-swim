@@ -5,6 +5,21 @@
 import {isDeepStrictEqual} from "node:util";
 
 const inventory = [
+  // Current municipal inventory and published site-specific complete safety document name one therapy pool, with distinct
+  // operator photo https://www.kihnio.fi/media/vapaa-aika-ja-hyvinvointi/liikunta/terapia-allas.jpeg SHA256 167c00cc4442fb86bfb02a4aeadb72ce1c14d721ab7a16e804b9300df63c70cd.
+  // Safety PDF https://www.kihnio.fi/media/vapaa-aika-ja-hyvinvointi/liikunta/kihnion-terveyskeskuksen-uima-allastilojen-turvallisuusasiaskirja.pdf checked 2027-01-02T07:29:11.356Z native SHA256 e0529047e6d826657d128e03e54a4af69fbe84b29490f7ec902fdd75670a74a7.
+  // Active exact LIPAS616997 has no typed count (not relied upon for count).
+  {section:"fi-kihnion-terapia-allas",website:"https://www.kihnio.fi/fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/sisaliikuntapaikat",address:"Kivinevantie 11-13, 39820 Kihniö",
+    poolCount:undefined,shapes:[[["Uima-allas",10,null]]],
+    url:"https://www.kihnio.fi/fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/sisaliikuntapaikat",checkedAt:"2027-01-02T07:28:36.500Z",digest:"4158e6dfc1bfd11f8b30f7630f4a3aa5e4c866bd37e6e770cae7e2d30dec25f1",
+    note:"Kihniön kunnan nykyisen terveyskeskuksen allaskuvauksen ja terapia-altaan turvallisuusasiakirjan mukaan uintivuorot järjestetään yhdessä 10 metrin terapia-altaassa, ei erillisessä lämpimässä porealtaassa. Tieto koskee vain tätä allasosastoa eikä muuta käyttöehtoja tai väitä mitään mahdollisista hierontatoiminnoista."},
+  // Current municipal owner explicitly describes one 15×5m basin with bubble bath/neck massage points and countercurrent.
+  // Active LIPAS505934 native https://api.lipas.fi/v2/sports-sites/505934 checked 2027-01-02T07:29:33.612Z
+  // SHA256 2ad88e4e6e3182def8a674724d3866d62c49a2b4569c6b334469c0531364c0a3 exact one 75m² basin.
+  {section:"fi-luumaen-palvelukeskuksen-allasosasto",website:"https://www.luumaki.fi/fi/palvelut/palvelukeskus/allasosasto",address:"Patteritie 7, 54500 Taavetti",
+    poolCount:undefined,shapes:[[["Pääallas",15,null]]],
+    url:"https://luumaki.fi/fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntapaikat/muut-liikuntapaikat",checkedAt:"2027-01-02T07:29:33.516Z",digest:"2ba21c653037192d6e8c05c8eba9599f056fabd42bd91c3cc492066fa89e5b53",
+    note:"Mäntykodin allasosastossa on kunnan ja aktiivisen LIPAS-rekisterin (505934) mukaan yksi 15 × 5 metrin allas. Altaassa on porekylpy- ja niskahierontapisteet sekä vastavirtalaite. Erillistä lämmintä poreallasta ei ole. Tieto ei kiistä altaan hierontatoimintoja."},
   // Current owner describes main, teaching, therapy and paddling pools; separate cold pool corroborated by
   // https://saunahaaste.fi/maakunnat/pohjois-pohjanmaa checked 2027-01-02T07:22:12.791Z SHA256 e2b244ade4d89c82ab3a06a8bfcb7cbcf7ac8b1a1f96e651186b5912ea81beee.
   // Complete historical five-basin engineering inventory https://uimahalliportaali.fi/SwimmingHalls/Details/87 checked 2027-01-02T07:22:12.270Z SHA256 a1e5d9024b18aaf699308b6c486477202b1978271d2ca9beb975b8dc54b24a91.
