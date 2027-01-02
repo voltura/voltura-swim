@@ -10091,13 +10091,13 @@
     {
       "url": "https://siljansnashotell.se/om-oss/",
       "title": "Dagspass för pool och gym",
-      "selector": "p:contains(\"Dagspass pool / gym\")",
-      "rows": "p",
-      "lineBreakRows": true,
+      "format": "siljansnasCombined137",
+      "heading": "Publicerat dagspass för pool/gym – poolen säsongsstängd",
       "prices": true,
-      "priceRows": "^Dagspass pool / gym \\d+:-$",
+      "validFrom": "2027-01-02",
+      "validTo": "2027-03-31",
       "requiredPriceRows": 1,
-      "validTo": "2026-12-31"
+      "requiredTermRows": 2
     }
   ],
   "simhallsbadet-malmo": [
