@@ -870,6 +870,10 @@ const specs =
     "url": "https://www.narpes.fi/fi/kulttuuri-vapaa-aika-ja-nuoriso/liikunta-ja-ulkoilu/uimahalli/",
     "title": "Uimahalli - Närpes stad / Närpiön kaupunki",
     "digest": "41217ebb76fb28d780d0bb411d54221418c66b1e1e85030204dde4f9347fbdb8",
+    // Exact Jan2 published programme has the same ordinary/holiday hours;
+    // the separate pool reservation list was revised for spring.
+    "currentDigest": "191decf0cdbe8059de732f6e088e956d66d96a1196162ff3a2c72647752f39a0",
+    "currentFrom": "2027-01-02",
     "priorHash": "9d3b19f07403ca674489c49b95b47ec99876b8f48ac4acfd736d5877c6f91c00",
     "through": "2027-01-31",
     "evidence": [
@@ -1298,7 +1302,8 @@ function verifyArticle(spec,html,source,id){
   if(id!==spec.id || source.url!==spec.url || day<"2026-12-31" || day>spec.through ||
     load(html)("[role=alert],meta[http-equiv=refresh i]").length)throw Error("January pool schedule identity/edition changed");
   const a=reviewedArticleFingerprint(html,spec.url);
-  if(a.digest!==spec.digest || a.title!==spec.title || !spec.evidence.every(x=>a.text.includes(x)))throw Error("January pool schedule edition changed");
+  const exact=a.digest===spec.digest || spec.currentFrom && day>=spec.currentFrom && a.digest===spec.currentDigest;
+  if(!exact || a.title!==spec.title || !spec.evidence.every(x=>a.text.includes(x)))throw Error("January pool schedule edition changed");
   const poster=spec.holidayPoster;
   if(poster && Date.parse(poster.checkedAt)<=Date.parse(source.checkedAt) && day<=poster.through &&
       !visibleHolidayPoster(html,poster))throw Error("Current Oulainen holiday poster link changed");
