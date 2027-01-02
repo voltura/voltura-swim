@@ -41,6 +41,13 @@ function snapshot(review) {
   if (section.id === "fi-satamosaaren-sauna-lappeenranta") section.name = "Satamosaaren sauna";
   if (section.id === "fi-pielaveden-rantasauna-pielavesi") section.name = "Pielaveden rantasauna";
   if (section.id === "fi-lainesauna") section.reservationOnly = false;
+  // The current BASE public bathhouse admission requires advance booking.
+  // Its archived seed predates the exact current reservation-only rule.
+  if (section.id === "fi-base-eat-heat-kuusamo") {
+    assert.equal(section.reservationOnly,undefined);
+    assert.equal(review.reservationOnly,true);
+    section.reservationOnly=true;
+  }
   // Koivuranta has two deliberately disjoint reviewed editions: the
   // old reserved/no-address relaxation and the current public adaptation.
   if (section.id === "fi-koivurannan-saunalautta-oulu") section.reservationOnly = Boolean(review.reservationOnly);
