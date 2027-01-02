@@ -23,6 +23,29 @@ import {swedishJobtechCafePages,refreshSwedishJobtechCafes} from "./swedish-jobt
 import {swedishTdFoodPages,refreshSwedishTdFood} from "./swedish-td-food-amenities.mjs";
 
 export function swedishAmenityArticle(html, url) {
+  if (url === "https://brahogsbadet.staffanstorp.se/om-brahogsbadet/inomhusbadet/") {
+    const $ = load(html);
+    const main = $("main");
+    const control = main.find("a.c-accordion__button[aria-controls][js-expand-button]").filter((_, node) => $(node).text().replace(/\s+/gu, " ").trim() === "Simhall och äventyrsbassäng");
+    const section = control.closest(".c-accordion__section");
+    const id = section.attr("id"), target = control.attr("aria-controls"), panel = section.children(".c-accordion__content");
+    const hidden = node => node.is("[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike") ||
+      /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse))\b/iu.test(node.attr("style") ?? "");
+    if (main.length !== 1 || $("head > title").length !== 1 || $("head > title").text().trim() !== "Inomhusbadet - Bråhögsbadet" ||
+        $('head link[rel~="canonical" i]').length !== 1 || $('head link[rel~="canonical" i]').attr("href") !== url ||
+        main.find("h1").length !== 1 || main.find("h1").text().trim() !== "Inomhusbadet" ||
+        control.length !== 1 || section.length !== 1 || section.children().length !== 2 ||
+        section.parent().parent().prev().text().trim() !== "Fakta om inomhusbadet" || !id || control.attr("href") !== "#" + id ||
+        control.attr("aria-expanded") !== "false" || !target || panel.length !== 1 || panel.attr("id") !== target ||
+        $('[id]').filter((_, node) => $(node).attr("id") === target).length !== 1 ||
+        panel.attr("aria-hidden") !== "true" || control.add(control.parents()).toArray().some(node => hidden($(node))) ||
+        panel.is("[hidden],[inert],[disabled],template,s,del,strike") ||
+        /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse))\b/iu.test(panel.attr("style") ?? ""))
+      throw Error("Unverified Bråhögsbadet indoor pool inventory");
+    // Open only the unique public indoor inventory disclosure, never other hidden content.
+    panel.removeAttr("aria-hidden");
+    return nordicPageFingerprint($.html(), url);
+  }
   if(url==="https://www.haninge.se/uppleva-och-gora/idrott-och-friluftsliv/utegym/"){
     const $=load(html),main=$("main"),canonical=$('head link[rel~="canonical" i]');
     const headings=main.find("h1").map((_,n)=>$(n).text().trim()).get();
