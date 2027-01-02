@@ -7,6 +7,41 @@ import {fetchSourceResponse,readSourceResponse} from "./source-response.mjs";
 // digests are retained. The photographs establish ordinary seating, not separate spa lounges.
 export const currentPhotoSeatingDossiers160=[
   {
+    "facilityId": "medley-nacka-simhall",
+    "sectionId": "medley-nacka-simhall",
+    "destination": [
+      "Nacka simhall",
+      "Medley",
+      "0182",
+      "Nacka simhall",
+      "Griffelvägen 11",
+      "indoor",
+      false
+    ],
+    "website": "https://www.medley.se/nacka-simhall/",
+    "url": "https://www.medley.se/nacka-simhall/bad/",
+    "title": "Bad i Nacka – Medley",
+    "canonical": "https://www.medley.se/nacka-simhall/bad/",
+    "proof": "Välkommen att bada och simma hos oss på Nacka simhall.",
+    "photo": "https://cdn.medley.se/uploads/c1af7c9c-f26c-41d5-a991-b9787f8cf63d__36ff3d2ec6e42fc137394a0d206c6d1b807d36e7.jpeg",
+    "alt": "null",
+    "bytes": 417510,
+    "digest": "baf84fddf80fc1b426aab4db47c90db2f9ba0ccb1b5b1cf5ca99e54d890d52e2",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.nacka.se/uppleva--gora/simhallar/nacka-simhall/",
+        "Nacka simhall | Nacka kommun",
+        "https://www.nacka.se/uppleva--gora/simhallar/nacka-simhall/",
+        "Simhallen drivs på uppdrag av Nacka kommun av företaget Medley."
+      ]
+    ],
+    "guidance": "Medleys aktuella namngivna Nacka-badgalleri visar en lång träbänk utmed glasväggen vid undervisningsbassängen; samma rum syns med sittande badgäst i en andra operatörsbild. Uppgiften avser vanlig sittyta vid inomhusbadet, inte separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:35:00Z",
+    "validTo": "2027-06-30"
+  },
+  {
     "facilityId": "ojeby-simhall",
     "sectionId": "ojeby-simhall",
     "destination": [
