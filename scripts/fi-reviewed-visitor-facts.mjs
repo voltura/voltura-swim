@@ -6566,6 +6566,8 @@ const reviewedVisitorFacts = [
       { url: "https://www.suomi.fi/palvelut/palvelupiste/valkjarven-talviuinti-hausjarven-kunta/6268aed0-8112-4c02-a66f-842369c0aaaf",
         checkedAt: "2026-12-30T04:22:40.467Z",
         correctedAddress: "Tulikalliontie 80, 12100 Oitti" },
+      // Municipal complete sauna building inventory and independent regional exact-site visitor scope.
+      {"url":"https://www.hausjarvi.fi/vapaa-aika-ja-matkailu/ulkoilu-ja-luontokohteet/valkjarven-leirialue/","sectionId":"fi-valkjarven-talviuinti-hausjarvi","checkedAt":"2027-01-02T07:50:00.000Z","digest":"d746c802be7efae5102980eea1d6cfd69e3b3bfdebe0c3a729afc73104d8b3c0","scoped123Amenity":true,"negativeProofThrough":"2027-05-31","amenities":{"hotTub":false,"gym":false},"amenityNotes":{"hotTub":"Kunnan syys–toukokuun yleisen talviuintiryhmän saunarakennuksessa on yhteinen puusauna, erilliset pukutilat ja peseytymistilat, ja uinti tapahtuu Valkjärven luonnonvedessä. Tähän saunapalveluun ei kuulu erillistä lämmintä poreallasta; erikseen vuokrattava päärakennus ei kuulu arvioon.","gym":"Kunnan tavallisen talviuintiryhmän saunarakennuksessa on sauna, puku- ja pesutilat; rakennuksessa ei ole sisäkuntosalia. Alueen ulkoliikunta ja erikseen vuokrattava päärakennus eivät kuulu tähän saunapalveluun."}},
     ] },
   { section: "fi-vallisaari-seaside-sauna-helsinki", name: "Vallisaari Seaside Sauna",
     code: "091", environment: "outdoor", address: "Torpedolahti, Vallisaari, Helsinki",
