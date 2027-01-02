@@ -1,3 +1,4 @@
+import {applyFrederik160} from "./danish-frederik160.mjs";
 import {applyVojens160} from "./danish-vojens160.mjs";
 import {applyGudskov160} from "./danish-gudskov160.mjs";
 import {applyRundforbi160} from "./danish-rundforbi160.mjs";
@@ -317,6 +318,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyHeydalur156(market,facility,section,entry,checkedAt))changed=true;
   if(applyBakkaflot156(market,facility,section,entry,checkedAt))changed=true;
   if(applyGrettislaug156(market,facility,section,entry,checkedAt))changed=true;
+  if(applyFrederik160(market,facility,section,entry,checkedAt))changed=true;
   if(applyVojens160(market,facility,section,entry,checkedAt))changed=true;
   if(applyGudskov160(market,facility,section,entry,checkedAt))changed=true;
   if(applyRundforbi160(market,facility,section,entry,checkedAt))changed=true;
