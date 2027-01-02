@@ -1170,6 +1170,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-lykynlammen-saunamaailma-kontiolahti","Lykynlammen saunamaailma","https://www.lykynlampi.fi/","Onttolantie 94, 80510 Onttola","mixed",false,"https://www.lykynlampi.fi/saunamaailma","a88affa14a58e6d3068a2dc57bd11c5879c49b0f93efabaf3a918899f31504b8","2027-04-30",["gym"],[]],
       ["fi-ukonlinnan-saunakyla-imatra","Ukonlinnan saunakylä","https://metsaterapiakeskus.fi/ukonlinna/ukonlinnan-saunakyla/","Ukonlinnanpolku 7, 55420 Imatra","mixed",false,"https://metsaterapiakeskus.fi/ukonlinna/ukonlinnan-saunakyla/","32f299374136e93180bfcdfb7d92e2f411eeb5df8fec26b4f3eb6653f4c09138","2027-06-30",["gym"],[]],
       ["fi-rukatonttu-kuusamo","Rukatonttu","https://rukatonttu.fi/sauna/","Hiihtostadionintie 1, 93825 Rukatunturi","indoor",false,"https://rukatonttu.fi/sauna/","c85ab774f9770ede31f6abc05bd06879690309cbc4c236eb2da55af2103a58db","2027-06-30",["gym"],[]],
       ["fi-varjolan-savusauna-laukaa","Varjolan savusauna","https://www.varjola.com/en/front-page","Vilppulantie 51, 41370 Kuusa","mixed",false,"https://www.varjola.com/sauna/avoimet-saunaillat","aec5bcccd62ad99e34bb4d72df0ee355f2db5f5d7377aacf3e46ce93d7d1dd5f","2027-06-30",["gym"],[]],
