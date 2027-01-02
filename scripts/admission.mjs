@@ -1,3 +1,4 @@
+import {isNattaroRule157,collectNattaro157,cachedNattaro157} from "./swedish-nattaro-bookvisit157.mjs";
 import {isPiteIndoorRule157,collectPiteIndoor157} from "./swedish-pite-indoor-admission157.mjs";
 import {isArabadetRule155,collectArabadetAdmission155} from "./swedish-arabadet-admission155.mjs";
 import {isPrivateSeasonRule152,parsePrivateSeasonAdmission152,preferPrivateCurrentSeason152} from "./swedish-private-season-admission-152.mjs";
@@ -404,6 +405,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if(active) values=parseVenjanSpringAdmission(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "landbadetStanding144") {
     if(active)values=await collectLandbadetStanding(rule,fetchOfficial,today);
+  } else if (rule.format === "nattaroBooking157") {
+    if(active)values=await collectNattaro157(rule,fetchOfficial,today);
   } else if (rule.format === "piteIndoorStanding157") {
     if(active)values=await collectPiteIndoor157(rule,fetchOfficial,today);
   } else if (rule.format === "arabadetTally155") {
@@ -668,6 +671,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       return;
     }
     const checked = await Promise.all(sources.map(async rule => {
+      if(rule.format==="nattaroBooking157"&&(today<rule.validFrom||today>rule.validTo||!isNattaroRule157(facility.id,section.id,rule)))return undefined;
       if(rule.format==="piteIndoorStanding157"&&(today<rule.validFrom||today>rule.validTo||!isPiteIndoorRule157(facility.id,section.id,rule)))return undefined;
       if(rule.format==="arabadetTally155"&&(today<rule.validFrom||today>rule.validTo||!isArabadetRule155(facility.id,section.id,rule)))return undefined;
       if(rule.format==="outdoorStanding153"&&(today<rule.validFrom||today>rule.validTo||!isOutdoorStandingRule153(facility.id,section.id,rule)))return undefined;
@@ -684,6 +688,11 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         }
       } : fetchOfficial;
       const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => {
+        if(rule.format==="nattaroBooking157"){
+          const matching=previousSections.get(section.id)?.admission?.filter(offer=>offer.url===rule.url&&offer.title===rule.title)??[];
+          const cached=matching.length===1?cachedNattaro157(rule,matching[0],stamp,today):undefined;
+          if(cached)return cached;
+        }
         if(rule.format==="varbergCalendar150"){
           if(!isVarbergCalendar150(facility.id,section.id,rule))throw Error("Incorrect Varberg day spa attachment");
           const matching=previousSections.get(section.id)?.admission?.filter(offer=>offer.url===rule.url&&offer.title===rule.title)??[];
@@ -789,6 +798,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         return verifiedAdmission(rule, read, stamp, today);
       });
       if (current !== undefined) return current;
+      if(rule.format==="nattaroBooking157")return undefined;
       if(rule.format==="varbergCalendar150")return undefined;
       if(rule.format==="landbadetStanding144")return undefined;
       if(rule.format==="piteIndoorStanding157")return undefined;

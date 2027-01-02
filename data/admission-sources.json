@@ -36,6 +36,19 @@
       }
     }
   ],
+  "nattaro-stugby-bastu": [
+    {
+      "url": "https://online.bookvisit.com/extras/de8a4c1c-db6a-4515-965c-01bdc24d98a0?channelid=cdce2684-4f72-46e3-b2b8-e50b7a3d45cf",
+      "title": "Stugbybastun – daterat bokningspris 2027",
+      "format": "nattaroBooking157",
+      "heading": "Stugby-bastu, kl. 13.00-14.30",
+      "prices": true,
+      "requiredPriceRows": 2,
+      "requiredTermRows": 2,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-01-31"
+    }
+  ],
   "nattaro-servicehus-bastu": [
     {
       "url": "https://nattaro.se/gasthamn/",
