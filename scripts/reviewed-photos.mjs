@@ -87,6 +87,10 @@ function stripBrammingCover(facility, section, photos) {
 // fi-kuusijarven-talviuimapaikka 1200x630 SHA256 a4ebf90ab7d05feaf02ed71bf9c60fd7824acc3e35e02c5729a58ecc036eccb1
 // Höyry operator homepage 800x600 SHA256 e16f7c1d203433967476a863d7751bf92294ec6fbcB301d780619398bd73b4eb; same exact sauna photo on Visit Uusikaupunki.
 const exactPoolPhotoDestinations = {
+  // Operator smoke-sauna gallery: verified exact pond and interior photos
+  // with native 1500x630 files; SHA256 cb6adcc45bf9586d4d71181d9e0ead7666d15ee14520664da88fcbd2c4cfad03
+  // and 83976af47abcbd28ad0645b552df526db4ff0876dd2bc4e9b3b5bb8e1849457f.
+  "fi-kavalton-tilan-savusauna-kaarina":["Kavalton tilan savusauna ja avanto","Kavalton Tila Oy","202","Kavalton tilan savusauna ja avanto","Saapumisreitin piste: Kavaltontie 11, 21500 Piikkiö (savusauna noin 700 m eteenpäin)","mixed",true,"https://www.kavaltontila.com/avoimet-savusauna-avantouinti-illat-talvi-2027/"],
   // Exact municipal article photo showing the light adjustable-floor
   // section in the new Våler hall. Native 586x330 SHA256
   // 0ab9ffc872429421f001120631b428d00b567e068050dec7a384d1a8914b4038.

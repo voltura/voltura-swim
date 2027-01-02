@@ -1,4 +1,18 @@
 {
+  "fi-kavalton-tilan-savusauna-kaarina": [
+    {
+      "url": "https://www.kavaltontila.com/wp-content/uploads/2018/03/savu_2-1500x630.jpg",
+      "source": "https://www.kavaltontila.com/savusauna/",
+      "publisher": "Kavalton Tila",
+      "caption": "Savusaunojen yhteinen lampimaisema talvella."
+    },
+    {
+      "url": "https://www.kavaltontila.com/wp-content/uploads/2018/03/savu_1-1500x630.jpg",
+      "source": "https://www.kavaltontila.com/savusauna/",
+      "publisher": "Kavalton Tila",
+      "caption": "Kavalton tilan savusaunan lauteet ja kiuas."
+    }
+  ],
   "no-valer-ostfold-svommehall": [
     {
       "url": "https://d3drm168xorg4j.cloudfront.net/assets/_article/625120/Sv%C3%B8mmehall-V%C3%A5ler-ungdomsskole-1.jpg",
