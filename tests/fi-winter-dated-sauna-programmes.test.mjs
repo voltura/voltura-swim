@@ -252,3 +252,22 @@ test("Laguuni separates mandatory public sauna reservation from season-pass swim
   assert.equal(dec31[1].unconfirmed,true);
   assert.match(dec31[1].label,/kausikortilla/);
 });
+
+test("Satamakonttori January 2 edition retires only elapsed New Year appointment and preserves all nine remaining dates",()=>{
+  const texts=["07.01.2027 kello 17:00 – 19:00","09.01.2027 kello 12:00 – 17:00","10.01.2027 kello 16:00 – 20:00","15.01.2027 kello 17:00 – 21:00","16.01.2027 kello 12:00 – 17:00","17.01.2027 kello 16:00 – 20:00"];
+  const button='<button class="single-event-page__infobox-show-more" aria-expanded="false">Näytä lisää</button>';
+  const list=rows=>doc('<aside class="single-event-page__infobox--upcoming-events"><ul>'+rows+'</ul>'+button+'</aside>');
+  const home=list(texts.map((text,i)=>i===5?'<li class="is-extra" hidden>'+text+'</li>':'<li>'+text+'</li>').join(""));
+  const old=list('<li class="is-extra" hidden>'+texts[4]+'</li><li class="is-extra" hidden>'+texts[5]+'</li>');
+  const candle=doc("Candle sauna"),epiphany=doc("Epiphany sauna");
+  const p={main:saunaDocument(old).digest,currentMain:saunaDocument(home).digest,candle:saunaDocument(candle).digest,epiphany:saunaDocument(epiphany).digest};
+  const r=satamakonttoriCurrentPool(p), previousSource={url:r.url,checkedAt:"2027-01-01T10:00:00Z"},source={url:r.url,checkedAt:"2027-01-02T10:00:00Z"};
+  const previous=r.parse(old,previousSource,r.id,{candle,epiphany}),result=r.parse(home,source,r.id,{candle,epiphany});
+  assert.equal(saunaTimetableKey(previous),"d8cbdd0f7796f62577eaefcbb7ee1a712c6ba196fa54da29ae8d10e7ea1a41d9");
+  assert.deepEqual(result.exceptions.map(({source:_source,...rest})=>rest),previous.exceptions.filter(row=>row.from!=="2027-01-01").map(({source:_source,...rest})=>rest));
+  assert.equal(result.exceptions.length,9);
+  const oldSection={...previous,sources:{hours:previousSource,hoursSupplement:previous.hoursSupplement}};
+  assert.ok(r.ownsPrevious(oldSection,result,source.checkedAt));
+  assert.throws(()=>r.parse(home.replace("17.01.2027 kello 16:00","17.01.2027 kello 15:00"),source,r.id,{candle,epiphany}));
+  assert.throws(()=>r.parse(old,source,r.id,{candle,epiphany}));
+});
