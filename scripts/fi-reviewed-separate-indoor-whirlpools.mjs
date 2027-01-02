@@ -5,6 +5,12 @@
 import {isDeepStrictEqual} from "node:util";
 
 const inventory = [
+  // Current owner complete therapy-pool inventory and active LIPAS505923 exact three basins.
+  // https://api.lipas.fi/v2/sports-sites/505923 checked 2027-01-02T07:17:31.801Z SHA256 bd777c93cd02a11081d5870a5baba43f5140978aaf7a329c9b76d6c2f005eb8c.
+  {section:"fi-lehtimaen-opiston-uimahalli",website:"https://www.lehtimaenopisto.fi/palvelut/",address:"Opistotie 1, 63500 Lehtimäki",reservationOnly:true,
+    poolCount:undefined,shapes:[[["Kuntouintiallas",null,"lap"],["Opetusallas",null,"teaching"],["Terapia-allas",null,"therapy"]]],
+    url:"https://www.lehtimaenopisto.fi/kelan-kurssit-ja-terapia/avoterapiapalveluista-selkokielella/",checkedAt:"2027-01-02T07:17:31.534Z",digest:"3a5f5e1eed30a5caaed038b1c59863ab2ac842527c27631c3c265e6da4ed3f3d",
+    note:"Opiston nykyisessä allasterapiakuvauksessa ja aktiivisessa LIPAS-rekisterissä (505923) on kolme allasta: kuntouinti-, opetus- ja terapia-allas. Erillistä lämmintä poreallasta ei ole. Tieto ei koske altaiden mahdollisia vesihierontatoimintoja eikä muuta nykyisiä käyttö- tai varausehtoja."},
   // Current hotel operator explicitly describes the sole 17 m pool and sauna;
   // independently active LIPAS505971 confirms exactly one basin (109 m²).
   // https://api.lipas.fi/v2/sports-sites/505971, checked 2027-01-02T07:02:19.970Z,
