@@ -701,6 +701,23 @@ export const nordicScopedPhysical118Reviews=[
   },
 
 
+  // 129: same current 109 built three-level bathing structure and original
+  // completed Basalt physical inventory. Exact municipal (English and
+  // Icelandic) and architect sources were already natively verified Jan1
+  // 17:17:36–37Z; no new observation date inferred. Distinct from adjacent
+  // sports centre, other beach activities and outdoor changing facilities.
+  {
+    sectionId:"is-gudlaug",
+    destination:["Guðlaug","","3000","Guðlaug","Langasandi, 300 Akranesi","outdoor",false],
+    website:"https://www.akranes.is/thjonusta/fristund/sundlaugar",
+    url:"https://www.akranes.is/is/english/sports-and-leisure-activities/swimming-pools",
+    checkedAt:"2027-01-01T17:17:36.864Z",digest:"4755cda19abddbad3da929d3f37f26ae31abe25d6323eefda1e192bd013eacfa",
+    poolNames:["Setlaug","Vaðlaug"],scopedPhysical118:true,validTo,until,prior:{sauna:blank},absent:["sauna"],
+    amenities:{sauna:"Guðlaug is a complex on three floors"},
+    amenityGuidance:{sauna:"Guðlaug er afmarkað þriggja hæða baðmannvirki við Langasand: útsýnispallur efst, heit setlaug með sturtum og tækjarými á miðhæð og grunn vaðlaug neðst. Engin sérstök þurr- eða innrauð sauna er hluti af þessu baðmannvirki. Búningsaðstaða við mannvirkið er áfram til staðar; þetta á ekki við aðliggjandi íþróttamannvirki eða aðra fjöruþjónustu."},
+  },
+
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
