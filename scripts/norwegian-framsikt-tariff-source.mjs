@@ -34,6 +34,8 @@ export const kongsbergTariffUrl=kongsbergPlan+"#/generic/summary/feesmanagemant?
 const kongsbergCase="https://prod02.elementscloud.no/publikum/Documents/ShowDmbHandlingDocument/5a1cf4db-7b4b-480a-93df-df86d6e6d6b3/14011/";
 const fredrikstadPlan="https://pub.framsikt.net/2027/fredrikstad/bm-2027-budsjettogokonomiplanfredrikstad2020_2030";
 export const kongstenAdultTariffUrl=fredrikstadPlan+"#/generic/summary/feesmanagemant?scrollTo=t-341";
+const ulsteinPlan="https://pub.framsikt.net/2027/ulstein/bm-2027-okonomiplan_2027_til_2030";
+export const ulsteinbadetTariffUrl=ulsteinPlan+"#/generic/summary/feesmanagemant";
 const heimPlan="https://pub.framsikt.net/2027/heim/bm-2027-geb-27";
 const heimRoute=heimPlan+"#/generic/summary/feesmanagemant?scrollTo=";
 const heimReturn="&returnScrollId=%23frontPageCentralChap0";
@@ -48,7 +50,25 @@ const fordeProfile={
   columns:["Gebyr","Eining","Sats 2026","Sats 2027","Endring i kr","Endring i %"],
 };
 const fordeOnlineScope=[["t-177","Symjehall, nettkjøp"],["t-172","Symjehall"],["t-169","Ekstrautstyr"],["t-167","Idrettsdel - Førdehuset"]];
-const profiles=new Map([[heimHalsaTariffUrl,{...heimProfile,section:"t-246",label:"Billettpriser svømmehallen Liabø - fritatt for MVA",table:"feemangementcitylevel-5852-16842"}],[heimKyrksaeteroraTariffUrl,{...heimProfile,section:"t-243",label:"Billettpriser svømmehallen Kyrksæterøra - fritatt for MVA",table:"feemangementcitylevel-5852-16841"}],[valleTariffUrl,{
+const profiles=new Map([[ulsteinbadetTariffUrl,{
+  plan:ulsteinPlan,municipal:"https://www.ulstein.kommune.no/tenester/organisasjon-og-tilsette/innsyn-postlister-hoyringar-og-kunngjeringar/hoyringar-og-kunngjeringar/no-kan-du-seie-di-meining-om-budsjett-og-okonomiplan-2027-2030.206178.aspx",
+  heading:"No kan du seie di meining om budsjett og økonomiplan 2027-2030",
+  adoption:'Ulstein kommunestyre godkjenner sektorane sine nye betalingssatsar for år 2027 slik det går fram av menypunkt "Gebyrliste".',
+  title:"Økonomiplan 2027-2030,  Årsbudsjett 2027",subtitle:"Ulstein kommune",
+  section:"t-35",label:"Ulstein Arena",table:"feemangementcitylevel-8298-25095",
+  tableSection:"t-37",trendColumn:6,
+  columns:["Gebyr","Eining","Sats 2026","Sats 2027","Endring i kr","Endring i %","Trendpil","Merknad"],
+  // The hearing links the proposed plan; the independently observed
+  // final public Kaukus decision PS112/26, 10 Dec 2026, expressly approves
+  // point 4, the new 2027 fees in that plan. No recurrent browser or
+  // invented fresh decision stamp. Revalidate the actual named table
+  // through ordinary public static data; the historical decision remains
+  // a dated observation. The operative majority amendment did not alter
+  // the named Ulsteinbadet rows. The exact table has unrelated arena fees;
+  // project only the 30 explicitly named rows observed in public UI.
+  adoptionObservation:{url:"https://app.kaukus.no/ulstein/cases/44712",checkedAt:"2027-01-02T03:13:54.085Z",digest:"f7ff288822aba11d4d23c8b2c86cebc63468284755eaf9987ff2b57c3715f53b",case:"PS 112/26 · Vedtak 10.12.2026 · punkt 4",proof:'Ulstein kommunestyre godkjenner sektorane sine nye betalingssatsar for år 2027 slik det går fram av menypunkt "Gebyrliste".'},
+  rowPrefix:"Ulsteinbadet ",expectedRows:30
+}],[heimHalsaTariffUrl,{...heimProfile,section:"t-246",label:"Billettpriser svømmehallen Liabø - fritatt for MVA",table:"feemangementcitylevel-5852-16842"}],[heimKyrksaeteroraTariffUrl,{...heimProfile,section:"t-243",label:"Billettpriser svømmehallen Kyrksæterøra - fritatt for MVA",table:"feemangementcitylevel-5852-16841"}],[valleTariffUrl,{
   plan:vallePlan,planLink:vallePlan,municipal:"https://www.valle.kommune.no/tenester/tekniske-tenester/prisar-og-gebyr/",
   heading:"Prisar og gebyr",adoption:"Gebyrregulativ 2026 og 2027",
   linkText:"Her finn du gebyrlista for 2026 og 2027",title:"Gebyrliste 2027",subtitle:"",
@@ -224,11 +244,19 @@ export function framsiktTariffEvidence(url,municipalHtml,title,chapterHtml,table
      section.find("[role=heading]").filter((_,n)=>clean(c(n).text())===clean(p.label)).length!==1||
      reference.length!==1||hidden(c,reference[0])||
      reference.attr("dataid")!=="/summary/feesmanagemant/"+p.table||
+     (p.tableSection&&(!reference.closest("section").is("section#"+p.tableSection)||reference.closest("section").parent()[0]!==section[0]))||
      c("meta[http-equiv=refresh i]").length||table?.caption!==(p.caption??"Gebyrliste")||table?.tableName!==p.table||table?.type!=="table"||
      !Array.isArray(table.column)||table.column.length!==p.columns.length||
      !same(table.column.map(x=>[x.title,x.field]),p.columns.map((x,i)=>[x,"column"+i]))||
      !Array.isArray(table.data)||!table.data.length||table.data.length>100)reject();
-  const rows=table.data.map((row,rowIndex)=>p.columns.map((_,i)=>{
+  const selected=p.rowPrefix?table.data.filter(row=>{
+    if(typeof row?.column0!=="string"||row.column0.length>2000)reject();
+    // Select only the published named row labels. A malformed matching
+    // cell is rejected by the normal strict visible-cell parser below.
+    return clean(load(row.column0,null,false).root().text()).startsWith(p.rowPrefix);
+  }):table.data;
+  if(p.expectedRows&&selected.length!==p.expectedRows)reject();
+  const rows=selected.map((row,rowIndex)=>p.columns.map((_,i)=>{
     const html=row?.["column"+i];
     if(typeof html!=="string"||html.length>2000)reject();
     const cell=load(html,null,false);
@@ -265,6 +293,7 @@ export function framsiktTariffEvidence(url,municipalHtml,title,chapterHtml,table
   const evidence=[url,p.municipal,p.heading,p.adoption,p.title,p.subtitle,p.label,p.table,p.columns,rows];
   if(p.adoptionPdf)evidence.push([p.adoptionPdf.url,p.adoptionPdf.digest]);
   if(p.supportingPdf)evidence.push([p.supportingPdf.url,p.supportingPdf.digest]);
+  if(p.adoptionObservation)evidence.push(p.adoptionObservation);
   return Buffer.from(JSON.stringify(evidence));
 }
 export async function readFramsiktTariff(url,fetchImpl=globalThis.fetch){

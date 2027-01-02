@@ -17,11 +17,30 @@ import {saudaAdmissionUrl,saudaAdmissionProofs} from "./norwegian-sauda-admissio
 import {senjaAdmissionUrl,senjaAdmissionProofs} from "./norwegian-senja-admission.mjs";
 import {melkarnTariffUrl} from "./norwegian-melkarn-tariff.mjs";
 import {kippermoenAdmissionUrl} from "./norwegian-kippermoen-admission.mjs";
-import {heimHalsaTariffUrl,heimKyrksaeteroraTariffUrl,valleTariffUrl,surnadalTariffUrl,bomloTariffUrl,nesTariffUrl,rakkestadTariffUrl,vardoTariffUrl,sunndalTariffUrl,bjorkebadetTariffUrl,voldabadetTariffUrl,fordeOnlineTariffUrl,kongsbergTariffUrl,kongstenAdultTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
+import {ulsteinbadetTariffUrl,heimHalsaTariffUrl,heimKyrksaeteroraTariffUrl,valleTariffUrl,surnadalTariffUrl,bomloTariffUrl,nesTariffUrl,rakkestadTariffUrl,vardoTariffUrl,sunndalTariffUrl,bjorkebadetTariffUrl,voldabadetTariffUrl,fordeOnlineTariffUrl,kongsbergTariffUrl,kongstenAdultTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.mjs";
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  // Adopted by Ulstein council on 10 December 2026, PS112/26 point 4.
+  // The actual public rendered 2027 Gebyrliste (30 venue-specific rows)
+  // was verified before using the public static source reader. The
+  // separate operator page explicitly says 2026; no extrapolation of
+  // its omitted family-7 categories, prices or age bands.
+  {sectionId:"no-ulsteinbadet",website:"https://www.ulsteinarena.no/ulsteinbadet",
+    destination:["Ulsteinbadet","Ulstein kommune","1516","Ulsteinbadet","Vikemyra 2, 6065 Ulsteinvik","indoor",false],
+    url:ulsteinbadetTariffUrl,checkedAt:"2027-01-02T03:17:23.267Z",until:"2027-12-31T23:00:00Z",framsiktTariff:true,
+    digest:"4523e0402cbf9c20195dc3f31a252d7343a35ed96558ad92c1f3e435273d0447",
+    proofs:["Ulstein Arena","Sats 2027","Ulsteinbadet helg billett barn","Ulsteinbadet kvardag billett vaksen","Ulsteinbadet årskort vaksen","PS 112/26"],
+    offer:{title:"Vedtekne billettprisar 2027",scope:"Ulsteinbadet · ordinære kvardags-/helgebillettar og kort",
+      prices:["Kvardag: vaksen 160 kr · barn 130 kr","Helg: vaksen 170 kr · barn 150 kr",
+        "Familie 2/3/4/5/6 personar kvardag: 255/360/455/555/660 kr",
+        "Familie 2/3/4/5/6 personar helg: 295/400/520/620/720 kr",
+        "10 klipp: vaksen 1 300 kr · barn 1 200 kr",
+        "Kvartalskort: vaksen 1 600 kr · barn 1 250 kr · familie 2/3/4/5/6 personar 2 200/2 400/2 600/2 800/3 000 kr",
+        "Årskort: vaksen 4 200 kr · barn 3 250 kr · familie 2/3/4/5/6 personar 6 350/6 850/7 400/8 000/8 600 kr"],
+      terms:["Kommunestyret vedtok gebyrlista 10. desember 2026, PS112/26 punkt 4. Dette er 2027-satsane i dei 30 namna Ulsteinbadet-radene, ikkje den eldre 2026-prislista på anleggsnettsida.",
+        "Aldersgrenser, familiesamansetjing og pris for 7 personar er ikkje oppgitt i 2027-tabellen; avklar med Ulsteinbadet. Ingen påstand om ferie-/heilagdagstakst eller andre produkt."]}},
   solabadetTicket129,
   {sectionId:"no-kyrksaeterora-svommehall",website:"https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/svommehall-kyrksaeterora",
     destination:["Svømmehall Kyrksæterøra","Heim kommune","5055","Svømmehall Kyrksæterøra","Trondheimsveien 22B, 7200 Kyrksæterøra","indoor",false],
