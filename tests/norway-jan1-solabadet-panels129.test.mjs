@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
-import {solabadetPublicUrl,solabadetPublicPanelDigest,solabadetTicket129 as r,solabadetGeometry129 as geometry} from "../scripts/norwegian-solabadet-panels129.mjs";
+import {solabadetPublicUrl,solabadetPublicPanelDigest,solabadetTicket129 as r,solabadetGeometry129 as geometry,retireSolabadetTariff145,solabadetHistoricalTariff145,solabadetTariffCaptionObserved145} from "../scripts/norwegian-solabadet-panels129.mjs";
 import {norwegianOrdinaryPoolReviews,recordNorwegianOrdinaryPoolAbsence} from "../scripts/norwegian-ordinary-pool-inventory.mjs";
 import {recordNordicPoolReview} from "../scripts/nordic-reviewed-pools.mjs";
 import {reviewedArticleFingerprint} from "../scripts/nordic-review-article-source.mjs";
@@ -42,6 +42,7 @@ test("Solabadet exact current ordinary public tariff uses only named public pane
     assert.deepEqual(s,prior);
   }
   assert.throws(()=>solabadetPublicPanelDigest(html,"https://www.sola.kommune.no/other/"));
+  assert.throws(()=>solabadetPublicPanelDigest(html.replace("<table>","<table><caption>Billettpriser Solabadet svømmehall 2026</caption>"),r.url));
 });
 
 test("Solabadet independently measured two named basins preserve main lane evidence and support same exact ordinary whirlpool scope",()=>{
@@ -63,4 +64,27 @@ test("Solabadet independently measured two named basins preserve main lane evide
  }
  const wrong=structuredClone(before);wrong.sources.poolMeasurements.url="https://example.test/other";
  const exact=structuredClone(wrong);assert.equal(recordNordicPoolReview(wrong,geometry,src),false);assert.deepEqual(wrong,exact);
+});
+
+test("Solabadet 2026 caption retires only exact legacy offer after observed time, preserves historical guidance and independent evidence",()=>{
+  const f=structuredClone(seed.facilities.find(f=>f.id===r.sectionId)),s=f.sections[0];
+  const old={...r.offer,url:r.url,checkedAt:"2027-01-02T02:15:13.561Z"};
+  const independent={title:"Independent later ticket",scope:"Different current product",prices:["100 kr"],url:"https://example.test/ticket",checkedAt:"2027-01-02T07:00:00Z",terms:[]};
+  s.admission=[old,independent];
+  const candidate={market:"no",facilities:[f]};
+  assert.equal(retireSolabadetTariff145(candidate,"2027-01-02T06:59:30.526Z"),false);
+  const before=structuredClone(s);
+  assert.equal(retireSolabadetTariff145(candidate,"2027-01-02T10:00:00Z"),true);
+  assert.deepEqual(s.admission,[independent]);
+  assert.ok(s.visit.notes.includes(solabadetHistoricalTariff145));
+  assert.ok(solabadetHistoricalTariff145.length<=500);
+  assert.deepEqual({...s,admission:before.admission,visit:before.visit},before);
+  assert.equal(retireSolabadetTariff145(candidate,"2027-01-02T10:00:00Z"),false);
+  assert.equal(r.until,solabadetTariffCaptionObserved145);
+  const current=nordicReviewedArticles("no",f,"2027-01-02T10:00:00Z",true);
+  assert.ok(!current.some(page=>page.rules.includes(r)));
+  const wrong=structuredClone(candidate);wrong.facilities[0].sections[0].address="Other";wrong.facilities[0].sections[0].admission=[old];
+  const snapshot=structuredClone(wrong);
+  assert.equal(retireSolabadetTariff145(wrong,"2027-01-02T10:00:00Z"),false);
+  assert.deepEqual(wrong,snapshot);
 });

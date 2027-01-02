@@ -2,6 +2,7 @@ import {isDeepStrictEqual} from "node:util";
 import {createHash} from "node:crypto";
 import {load} from "cheerio";
 import {nordicPageFingerprint} from "./nordic-page-fingerprint.mjs";
+import {matchesNordicReviewPin,matchesReviewWebsite} from "./nordic-review-destination.mjs";
 
 export const solabadetPublicUrl="https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/solabadet/";
 const normalize=s=>s.normalize("NFC").replace(/\s+/gu," ").trim();
@@ -44,7 +45,9 @@ export function solabadetPublicPanelDigest(html,url,panel="Billettpriser"){
     return hash(panel,found);
   }
   const table=answer.find("table");
-  if(table.length!==1||!visible(table))reject();
+  // A nonempty caption can restrict the tariff to a specific year. The
+  // legacy receipt reviewed rows alone; it must never accept a dated table.
+  if(table.length!==1||!visible(table)||table.children("caption").length)reject();
   const found=table.find("tr").toArray().map(e=>{
     const row=$(e),cells=row.children("th,td");
     if(cells.length!==2||row.children().length!==2||!visible(row)||cells.toArray().some(n=>!visible($(n))||$(n).find(hidden).length))reject();
@@ -56,13 +59,39 @@ export function solabadetPublicPanelDigest(html,url,panel="Billettpriser"){
 export const solabadetTicket129={
   sectionId:"no-solabadet",website:solabadetPublicUrl,url:solabadetPublicUrl,
   destination:["Solabadet","Sola kommune","1124","Solabadet","Kornbergvegen 24, 4055 Sola","indoor",false],
-  checkedAt:"2027-01-01T23:56:23.894Z",until:"2027-06-30T22:00:00Z",solabadetPanel129:"Billettpriser",
+  checkedAt:"2027-01-01T23:56:23.894Z",until:"2027-01-02T06:59:30.527Z",solabadetPanel129:"Billettpriser",
   digest:hash("Billettpriser",rows),proofs:rows.map(r=>r.join(" ")),
   offer:{title:"Publiserte billettpriser",scope:"Solabadet – ordinære inngangsbilletter og periodekort",
     prices:["Enkeltbillett 85 kr; student/honnør/barn 45 kr","10 klipp voksen 560 kr; student/honnør/barn 295 kr","Halvårskort 1 410 kr; student/honnør/barn 675 kr","Helårskort 2 525 kr; student/honnør/barn 1 130 kr"],
     terms:["Armbånd til kort: separat engangskjøp 100 kr.","Billettprisene oppgis samlet for student, honnør og barn; nøyaktige kategori- og aldersvilkår er ikke angitt i pristabellen.","Billetter kjøpes i resepsjonen. Leie for bedrifter, lag og organisasjoner har separat pris. Publisert pristabell uten angitt årgang; sjekk aktuelle vilkår hos kommunen før besøk."]}
 };
 
+
+// Public ordinary accordion opened with only necessary cookies on 2 Jan
+// 2027 at 06:59:30.527Z. Its visible table caption explicitly named 2026;
+// normalized caption-and-rows receipt SHA256:
+// 2a50889846aa9afcb2e72ee640722a7ddc807c01057f067dc78af10c352ab5eb.
+// The exact numeric rows above were unchanged. Do not refresh this dated
+// offer as 2027, but retain the historical tariff as scoped visitor advice.
+export const solabadetTariffCaptionObserved145="2027-01-02T06:59:30.527Z";
+export const solabadetHistoricalTariff145="Billettpristabellen på kommunens nettside, kontrollert 2. januar 2027, er merket 2026. Historiske 2026-priser: enkeltbillett 85/45 kr; 10 klipp 560/295 kr; halvårskort 1 410/675 kr; helårskort 2 525/1 130 kr (voksen / student, honnør eller barn). Separat engangskjøp av armbånd til kort 100 kr. Ordinære priser for 2027 er ikke bekreftet; spør hallen før besøk.";
+export function retireSolabadetTariff145(candidate,checkedAt){
+  const at=Date.parse(checkedAt);
+  if(candidate.market!=="no"||!Number.isFinite(at)||at<Date.parse(solabadetTariffCaptionObserved145))return false;
+  const facility=candidate.facilities.find(f=>f.id===solabadetTicket129.sectionId);
+  if(facility?.sections.length!==1)return false;
+  const [section]=facility.sections;
+  if(section.id!==facility.id||!matchesNordicReviewPin(facility,section,solabadetTicket129.destination)||
+    !matchesReviewWebsite(section,solabadetPublicUrl))return false;
+  const owned=offer=>isDeepStrictEqual(offer,{...solabadetTicket129.offer,url:solabadetPublicUrl,checkedAt:offer.checkedAt})&&
+    Date.parse(offer.checkedAt)>=Date.parse(solabadetTicket129.checkedAt)&&Date.parse(offer.checkedAt)<=at;
+  if(!section.admission?.some(owned))return false;
+  section.admission=section.admission.filter(offer=>!owned(offer));
+  section.visit??={notes:[],links:[]};
+  if(!section.visit.notes.includes(solabadetHistoricalTariff145))section.visit.notes.push(solabadetHistoricalTariff145);
+  if(!section.visit.links.some(link=>link.url===solabadetPublicUrl))section.visit.links.push({title:"Kommunens 2026-prisliste – kontroller 2027-priser",url:solabadetPublicUrl});
+  return true;
+}
 const oldGeometry={url:"https://rogalandkunstsenter.no/2025/12/04/kunstkonsulent-til-solabadet-sola-kommune/",checkedAt:"2026-12-07T23:42:31.283Z"};
 const architect="https://nunoarkitektur.no/prosjekter/bad/Sola-sv%C3%B8mmehall";
 const proof="Ny svømmehall med 3 bassenger, et 8 baners konkurransebasseng på 25 meter med tribune for 250 mennesker, opplæringsbasseng på 12,5 x 9,6 meter og et terapi/varmtvannsbasseng med mål på 12,5 x 9,6 meter.";

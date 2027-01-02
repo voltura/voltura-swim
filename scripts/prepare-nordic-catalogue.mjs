@@ -10,6 +10,7 @@ import {applyReviewedOrimattilaProgramme} from "./fi-orimattila-2027-hours.mjs";
 import { migrateNautholsvikAddress, needsNautholsvikAddressCorrection } from "./iceland-nautholsvik-address.mjs";
 import {migrateHiltonSpaOperator,matchesFormerHilton,hiltonId,hiltonTransitionAt} from "./iceland-hilton-transition.mjs";
 import {parseAdlonGuestHours,ownsAdlonGuestHours,adlonTicket} from "./aland-adlon-guest-hours.mjs";
+import {retireSolabadetTariff145} from "./norwegian-solabadet-panels129.mjs";
 import {recordNordicTicket, retireExpiredNorwegianYearTickets, retirePublishedBomloPriceNote, retirePublishedRakkestadPriceNote, retirePublishedSaudaPriceNote, retirePublishedKongsbergPriceNote} from "./nordic-reviewed-tickets.mjs";
 import { reviewedVantaaCurrentCalendar, applyVantaaCurrentDetails } from "./fi-vantaa-current-calendar.mjs";
 import { reviewedEspooCurrentCalendar } from "./fi-espoo-current-calendar.mjs";
@@ -1540,6 +1541,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (reviewedSeed && applyLipasReviews(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyNordicVisitorCopy(candidate, reviewedSeed, checkedAt)) candidate.generatedAt = checkedAt;
   if (retireExpiredNorwegianYearTickets(candidate, checkedAt)) candidate.generatedAt = checkedAt;
+  if (retireSolabadetTariff145(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (retirePublishedBomloPriceNote(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (retirePublishedRakkestadPriceNote(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (retirePublishedSaudaPriceNote(candidate, checkedAt)) candidate.generatedAt = checkedAt;
