@@ -87,6 +87,13 @@ function stripBrammingCover(facility, section, photos) {
 // fi-kuusijarven-talviuimapaikka 1200x630 SHA256 a4ebf90ab7d05feaf02ed71bf9c60fd7824acc3e35e02c5729a58ecc036eccb1
 // Höyry operator homepage 800x600 SHA256 e16f7c1d203433967476a863d7751bf92294ec6fbcB301d780619398bd73b4eb; same exact sauna photo on Visit Uusikaupunki.
 const exactPoolPhotoDestinations = {
+  // Current municipal Service Map exact named unit photos, Jan2 visual review:
+  // Hanikka 4000x3000 SHA256 eb2cd62c2847b4749848d36b4541e3760999e4b091c2c473642feca6f22b5cb5
+  // Kivenlahti 4000x3012 SHA256 cdd8efb68f4e7695ccba86f45a04c5306fd9b14a20d5a2b1eb2c65907c8d28cb
+  // Laajalahti 4000x3012 SHA256 db33a6069c5cd907046cdf10f0c3fae8924e9b1de2766a9f0aadb7b91115db5b
+  "fi-hanikan-talviuintipaikka-espoo":["Hanikan talviuintipaikka","Espoon kaupunki","049","Hanikan talviuintipaikka","Suvisaarentie 9, 02380 Espoo","outdoor",false,"https://www.espoo.fi/fi/toimipisteet/73337"],
+  "fi-kivenlahden-talviuintipaikka-espoo":["Kivenlahden talviuintipaikka","Espoon kaupunki","049","Kivenlahden talviuintipaikka","Merivalkama 11, 02320 Espoo","outdoor",false,"https://www.espoo.fi/fi/toimipisteet/44545"],
+  "fi-laajalahden-talviuintipaikka-espoo":["Laajalahden talviuintipaikka","Espoon kaupunki","049","Laajalahden talviuintipaikka","Ruukinrannantie 29, 02600 Espoo","outdoor",false,"https://www.espoo.fi/fi/toimipisteet/39627"],
   // The municipal article's exact lead photo, 1200x675 SHA256
   // 4fb029bfe85c747cea618add0be84f750fd8f7c7c6deb513174717869b1bcee8.
   // Distinctive wall lighting matches the municipality's safety booklet.

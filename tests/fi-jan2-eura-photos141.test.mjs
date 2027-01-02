@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import catalogue from "../public/pilots/fi/catalog.v1.json" with {type:"json"};
 import photos from "../data/reviewed-photos.json" with {type:"json"};
 import {applyReviewedPhotos} from "../scripts/reviewed-photos.mjs";
-for(const id of ["fi-kiperin-talviuintipaikka-eura","fi-turarannan-rantasauna-eura","fi-harjanvatsan-talviuintipaikka-salo","fi-stansvikin-kartanon-rantasauna-helsinki","fi-marynummen-talviuintipaikka-salo","fi-naarjarven-talviuintipaikka-salo","fi-niksaaren-talviuintipaikka-salo"])test(id+" exact named area image fills blank cover without altering facts",()=>{
+for(const id of ["fi-kiperin-talviuintipaikka-eura","fi-turarannan-rantasauna-eura","fi-harjanvatsan-talviuintipaikka-salo","fi-stansvikin-kartanon-rantasauna-helsinki","fi-marynummen-talviuintipaikka-salo","fi-naarjarven-talviuintipaikka-salo","fi-niksaaren-talviuintipaikka-salo","fi-hanikan-talviuintipaikka-espoo","fi-kivenlahden-talviuintipaikka-espoo","fi-laajalahden-talviuintipaikka-espoo"])test(id+" exact named area image fills blank cover without altering facts",()=>{
   const f=structuredClone(catalogue.facilities.find(f=>f.id===id)),s=f.sections[0];
   const prior=structuredClone(f);
   assert.equal(applyReviewedPhotos([f]),1);
