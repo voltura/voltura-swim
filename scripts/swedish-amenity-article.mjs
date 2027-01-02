@@ -23,6 +23,19 @@ import {swedishJobtechCafePages,refreshSwedishJobtechCafes} from "./swedish-jobt
 import {swedishTdFoodPages,refreshSwedishTdFood} from "./swedish-td-food-amenities.mjs";
 
 export function swedishAmenityArticle(html, url) {
+  if(url==="https://gottsundabadet.se/bad/kiosk/"){
+    const $=load(html),titles=$("head > title"),canonical=$('head link[rel~="canonical" i]'),main=$("main");
+    const name="Vår kiosk i simhallen med barnens favoriter | Gottsundabadet";
+    const hs=main.find("h1").map((_,n)=>$(n).text().trim()).get();
+    if(titles.length!==2||titles.toArray().some(n=>$(n).text().trim()!==name)||canonical.length!==1||canonical.attr("href")!==url||
+       $("base,head meta[http-equiv=refresh i]").length||main.length!==1||hs.join("|")!=="Bad|Simhallens kiosk|Instagram")
+      throw Error("Unverified exact Gottsundabadet duplicate-title kiosk identity");
+    // Its theme emits two identical title elements. Normalize only this precise
+    // article with both observed titles and unique canonical/main headings.
+    titles.eq(1).remove();
+    return nordicPageFingerprint($.html(),url);
+  }
+
   if (url === "https://brahogsbadet.staffanstorp.se/om-brahogsbadet/inomhusbadet/") {
     const $ = load(html);
     const main = $("main");

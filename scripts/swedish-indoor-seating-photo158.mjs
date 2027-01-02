@@ -719,6 +719,70 @@ const dossiers = [
     {
       "checkedAt": "2027-01-02T13:10:00Z"
     }
+  ],
+  [
+    "edsbyns-simhall",
+    [
+      "Edsbyns simhall",
+      "Ovanåkers kommun",
+      "2121",
+      "Edsbyns simhall",
+      "Sporthallsvägen 9",
+      "indoor",
+      false
+    ],
+    "https://www.ovanaker.se/kulturochfritid/simhallar/edsbynssimhall.335.html",
+    "https://www.ovanaker.se/kulturochfritid/simhallar/edsbynssimhall.335.html",
+    "Edsbyns simhall - Ovanåkers kommun",
+    "Simhallen i Edsbyn är centralt placerad med två bassänger samt bastu.",
+    "https://www.ovanaker.se/images/18.46b641141a042285fe712d93/1788955169529/Edsbyns_simhall_260901_24_webb.jpg",
+    "",
+    253284,
+    "41ab47fdbd2f4d48a5aa73fbeb355786bffb569f184072a3d20eec60147a4cab",
+    "image/jpeg",
+    [
+      "https://badplats.nu/ovanaker/edsbyns-simhall/",
+      "Edsbyns simhall i Edsbyn",
+      true,
+      "Edsbyns simhall Sporthallsvägen 9 828 33 Edsbyn"
+    ],
+    "Ovanåkers kommuns aktuella bild från hösten 2026 visar bord och stolar med parasoll vid den stora bassängen i Edsbyns simhall. Uppgiften avser vanlig sittyta vid inomhusbadet, inte separat relaxavdelning.",
+    null,
+    {
+      "checkedAt": "2027-01-02T13:14:00Z"
+    }
+  ],
+  [
+    "eksjo-simhall",
+    [
+      "Eksjö simhall",
+      "Eksjö kommun",
+      "0686",
+      "Eksjö simhall",
+      "Storegårdsgatan 3B",
+      "indoor",
+      false
+    ],
+    "https://eksjo.se/kultur-och-fritid/idrott-och-motion/simhall",
+    "https://visiteksjo.se/upplev/artikelarkiv/upplev/2025-06-11-prastangshallens-simhall",
+    "Prästängshallens simhall - Visit Eksjö",
+    "Prästängens simhall i Eksjö har en 25-metersbassäng med sex banor, en undervisningsbassäng samt en plaskpool för de minsta barnen.",
+    "https://visiteksjo.se/images/200.125a99701a186a35a1e178a/1793344422520/Simhallen-9683.jpg",
+    "Prästängshallens simhall",
+    92434,
+    "063cefa94f0ca64acc0defdd0354d7fe707202cecab36d4799f0fa83dc7292a1",
+    "image/jpeg",
+    [
+      "https://eksjo.se/kultur-och-fritid/idrott-och-motion/simhall",
+      "Simhall - Eksjö kommun",
+      true,
+      "Simhallen i Eksjö är en inomhusanläggning där allmänhet, skolor och föreningar erbjuds undervisning, avkoppling och träning i en trygg miljö."
+    ],
+    "Visit Eksjös aktuella bild av Prästängshallens simhall visar bord och röda stolar samt bänkar på bassängdäcket. Kommunen bekräftar samma inomhusbad. Uppgiften avser vanlig sittyta, inte en separat spaavdelning.",
+    null,
+    {
+      "checkedAt": "2027-01-02T13:14:00Z"
+    }
   ]
 ];
 const checkedAt="2027-01-02T12:56:30Z";
