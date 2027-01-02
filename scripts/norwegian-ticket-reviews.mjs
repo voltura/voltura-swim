@@ -1,3 +1,4 @@
+import {daleCurrentTariff143,daleTariffObserved143} from "./norwegian-dale-current-tariff143.mjs";
 import {jessheimCurrentTariff140,moldeCurrentTariff140,jessheimTariffObserved140,moldeTariffObserved140} from "./norwegian-urban-tariffs140.mjs";
 import {nordnesOwnerTariff131Review} from "./norwegian-nordnes-owner-tariff131.mjs";
 import {solabadetTicket129} from "./norwegian-solabadet-panels129.mjs";
@@ -23,6 +24,7 @@ import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  daleCurrentTariff143,
   jessheimCurrentTariff140,moldeCurrentTariff140,
   // Adopted by Ulstein council on 10 December 2026, PS112/26 point 4.
   // The actual public rendered 2027 Gebyrliste (30 venue-specific rows)
@@ -598,7 +600,7 @@ export const norwegianTicketReviews = [
     offer:{title:"Prisar",scope:"Østersund folkebad",prices:["Vaksne 30 kr","Barn og honnør 20 kr","Familie inntil fem personar 70 kr"],terms:["Føresette som berre sit på kanten og fører tilsyn treng ikkje billett. Bruk av berre badstue og dusj kostar full billett."]} },
 
   { sectionId:"no-dalebadet",destination:["Dalebadet","Vaksdal kommune","4628","Dalebadet","Dalseidvegen 7, 5722 Dalekvam","indoor",false],
-    url:"https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule",checkedAt:"2026-12-31T12:08:53.673Z",digest:"9800d62dcebf78dcbd2f26ca48bc4c93c898e2e28ccbc1d8f8d256db876e198a",
+    url:"https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule",checkedAt:"2026-12-31T12:08:53.673Z",until:daleTariffObserved143,digest:"9800d62dcebf78dcbd2f26ca48bc4c93c898e2e28ccbc1d8f8d256db876e198a",
     proofs:["0-11 år. Gratis. Kan ha med ein vaksen gratis. 12-18 år Gratis Vaksne Kr. 90,- Honnør/student Kr. 50,-","Har du ledsagarbevis, får ledsagaren din gratis inngang på Dalebadet."],
     offer:{title:"Prisar",scope:"Publikumsbading",prices:["Vaksne 90 kr","Honnør/student 50 kr","Barn 0–11 år gratis, kan ha med éin vaksen gratis","Ungdom 12–18 år gratis","Ledsagar gratis med ledsagarbevis"],terms:["Badetid 45 minutt i vatnet og 15 minutt til garderobe."]} },
 
@@ -2199,6 +2201,7 @@ export const norwegianTicketReviews = [
     website: "https://www.tromsobadet.no/",
     url: "https://www.tromsobadet.no/prices",
     checkedAt: "2026-12-30T04:55:48.408Z",
+    until: "2026-12-31T23:00:00Z",
     proofs: ["Weekend rates also apply during Norwegian school holidays and public holidays. Adult admission (18+): NOK 213 on weekdays and NOK 250 on weekends and holidays. Youth admission (12–17): NOK 177 on weekdays and NOK 198 on weekends and holidays. Child admission (4–11): NOK 172 on weekdays and NOK 193 on weekends and holidays. Baby admission (0–3): NOK 88 on weekdays and NOK 99 on weekends and holidays."],
     destination: ["Tromsøbadet","Tromsøbadet","5501","Tromsøbadet","Templarheimvegen 35, 9010 Tromsø","indoor",false],
     digest: "3c643bc86f8fbdc80bf3d74529f5edfae38e729f016dac3b72dc9c274f749faa",

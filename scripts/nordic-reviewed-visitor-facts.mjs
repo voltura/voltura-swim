@@ -1,3 +1,4 @@
+import {applyTromsoObservedTariff143} from "./norwegian-tromso-observed-tariff143.mjs";
 import {applyAnkerskogenTower141,applyAnkerskogenTherapy141} from "./norwegian-ankerskogen-tower141.mjs";
 import {applyOrlandClasses142} from "./norwegian-orland-classes142.mjs";
 import {applyValerPhysical143} from "./norwegian-valer-physical143.mjs";
@@ -226,6 +227,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if (recoverSkeidalaugTemperature(market, facility, section, entry, checkedAt)) changed = true;
   if (retireExpiredIcelandicPriceNotes(market, facility, section, entry, checkedAt)) changed = true;
   if (applyKlausturHotTubNotice(market, facility, section, entry, checkedAt)) changed = true;
+  if(applyTromsoObservedTariff143(market,facility,section,entry,checkedAt))changed=true;
   if (applyNordicTicketReview(market, facility, section, entry, checkedAt)) changed = true;
   const board = danishBoardReviews[section.id];
   const tower = section.amenities.divingTower;
