@@ -210,7 +210,7 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
     const { facility, section, catalogue } = snapshot(review);
     // Rukatonttu's current scoped gym fact is pinned to the exact migrated
     // street address; the historical missing-address tariff fixture stays.
-    if(section.id==="fi-rukatonttu-kuusamo"){
+    if(section.id==="fi-rukatonttu-kuusamo"&&review.address===null){
       assert.equal(section.address,undefined);
       assert.equal(review.address,null);
       assert.ok(review.entries.some(e=>e.scoped123Amenity&&e.amenities?.gym===false));
@@ -225,6 +225,17 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
     const links = structuredClone(section.visit.links);
     const notes = [...section.visit.notes];
     let reviewId=section.id;
+    if(section.id==="fi-rukatonttu-kuusamo"){
+      const current=review.entries.some(e=>e.scoped153Source);
+      assert.equal(review.address,current?"Hiihtostadionintie 1, 93825 Rukatunturi":null);
+      if(current)assert.deepEqual(review.entries.find(e=>e.scoped153Source).amenities,{hotTub:false,divingTower:false});
+      reviewId+=current?":exact-address":":historical-addressless";
+    }
+    if(section.id==="fi-naisvuoren-uimahalli"){
+      const proof=review.entries.find(e=>e.scoped153Source);
+      if(proof)assert.deepEqual(proof.amenities,{babysim:false});
+      reviewId+=review.website.startsWith("https://api.lipas.fi/")?":lipas":":owner";
+    }
     if(section.id==="fi-ilmajoen-uimahalli"){
       const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
       assert.equal(modes.length,2);
@@ -868,6 +879,7 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       reviewId==="fi-loyly-helsinki:historical"?"2027-01-01T15:55:29.288Z":
       reviewId==="fi-luoto-kuopio:historical"?"2027-01-01T16:12:15.999Z":
       reviewId==="fi-teivaan-hehku-lahti:historical-addressless"?"2027-01-02T10:09:22.070Z":
+      reviewId==="fi-rukatonttu-kuusamo:historical-addressless"?"2027-01-02T10:52:41.546Z":
       reviewId==="fi-lainesauna:historical-address"?"2027-01-02T09:44:00.000Z":
       reviewId==="fi-sinetan-saunahuone-rovaniemi:addressless"?"2027-01-02T10:31:48.522Z":
       reviewId==="fi-kokemaen-uimahalli:old-address"?"2027-01-02T10:28:00.532Z":
