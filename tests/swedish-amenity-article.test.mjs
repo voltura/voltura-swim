@@ -951,3 +951,20 @@ test("Ystad separately priced familybad warm hydromassage is scoped and expires"
   await refreshSweden([venue],new Map(),assert.fail,read,"2027-07-01T00:00:00Z","2027-07-01");
   assert.deepEqual(section.amenities.hotTub,{available:null});
 });
+
+test("Himlabadet ordinary outdoor pool inventory does not include separate relax whirlpool", async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="himlabadet-utebad"&&row.key==="hotTub");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const pools=[{name:"Motionsbassäng",length:50,temperature:[28,28]},{name:"Mellanbassäng"},{name:"Plaskbassäng"}];
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{hotTub:{available:null}},pools:structuredClone(pools)};
+  const sibling={...structuredClone(section),id:"himlabadet",environment:"indoor",amenities:{hotTub:{available:true}}};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {pages,refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-02T12:05:00Z";
+  assert.ok(pages(venue,section,at.slice(0,10)).some(x=>x.url===review.url));
+  assert.deepEqual(pages(venue,sibling,at.slice(0,10)),[]);
+  await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10));
+  assert.equal(section.amenities.hotTub.available,false);
+  assert.equal(sibling.amenities.hotTub.available,true);
+  assert.deepEqual(section.pools,pools);
+});
