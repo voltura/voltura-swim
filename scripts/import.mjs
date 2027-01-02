@@ -430,7 +430,7 @@ applyReviewedPhotos(facilities);
 const [cityClasses, medleyClasses] = await Promise.all([
   trySource("Stockholm City group training", () => importCityClasses(fetchOfficial, facilities, today, stamp)),
   trySource("Medley group training", () => importMedleyClasses(fetchOfficial, trySource, facilities, today, stamp)),
-  refreshAdmission(facilities, admissionSources, previousSections, fetchOfficial, trySource, stamp, today),
+  refreshAdmission(facilities, admissionSources, previousSections, fetchOfficial, trySource, stamp, today, {bookVisitPace:bookingPace}),
   refreshReviewedAccessibility(facilities, accessibilitySources, previousSections, fetchOfficial, trySource, stamp),
 ]);
 sourceTiming.phase("classAdmissionAccessibility");

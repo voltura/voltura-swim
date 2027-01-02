@@ -1,4 +1,4 @@
-import {sourceDownloadError,isTransientSourceError} from "./source-response.mjs";
+import {sourceDownloadError,isTransientSourceError,bookVisitPacing,retryAfterMilliseconds} from "./source-response.mjs";
 import {load} from "cheerio";
 import {bookVisitProductRows} from "./swedish-day-pass-hours.mjs";
 const venue="varbergs-kusthotell-spa",owner="https://varbergskusthotell.se/spa-varberg/";
@@ -57,7 +57,7 @@ function validVarbergObservation(rule,previous,stamp,today,maxAge){
 export function cachedVarbergCalendar150(rule,previous,stamp,today){return validVarbergObservation(rule,previous,stamp,today,2*60*60*1000);}
 // Only invoked on typed transport failure; the normal two-hour fresh probe remains mandatory.
 export function retainedVarbergCalendar150(rule,previous,stamp,today){return validVarbergObservation(rule,previous,stamp,today,6*60*60*1000);}
-export async function collectVarbergCalendar150(rule,fetchOfficial,today){
+export async function collectVarbergCalendar150(rule,fetchOfficial,today,pace=bookVisitPacing()){
  if(!isVarbergCalendar150(venue,venue,rule)||today<rule.validFrom||today>rule.validTo)throw Error("Unexpected Varberg tariff rule");
  const o=await fetchOfficial(owner);verifyVarbergOwner(o);
  const c=await fetchOfficial(category);verifyVarbergCategory(c);
@@ -65,21 +65,21 @@ export async function collectVarbergCalendar150(rule,fetchOfficial,today){
  const {chromium}=await import("playwright"),b=await chromium.launch({headless:true,timeout:15000});
  try{
   const page=await b.newPage({locale:"en-US",timezoneId:"Europe/Stockholm",serviceWorkers:"block"});let calls=0,requests=0,failed=false,calendarFailure,permanentCalendarFailure=false;
-  await page.route("**/*",route=>{
+  await page.route("**/*",async route=>{
    const r=route.request(),u=new URL(r.url());
    if(u.protocol!=="https:"||u.username||u.password||r.redirectedFrom()||++requests>90)return route.abort();
    if(r.isNavigationRequest()&&r.frame()===page.mainFrame()&&r.url()===url&&r.method()==="GET")return route.fulfill({status:200,contentType:"text/html; charset=utf-8",body:p});
    if(!r.isNavigationRequest()&&u.origin===origin&&u.pathname.startsWith("/_next/static/")&&r.method()==="GET"&&["script","stylesheet"].includes(r.resourceType()))return route.continue();
-   if(r.url()===calendar&&r.method()==="POST"&&["xhr","fetch"].includes(r.resourceType()))try{
+   if(!failed&&r.url()===calendar&&r.method()==="POST"&&["xhr","fetch"].includes(r.resourceType()))try{
     const q=r.postDataJSON();
-    if(++calls<=4&&q.addOnPackageIds?.length===1&&q.addOnPackageIds[0]===id&&q.addonIds?.length===0&&q.requiredAvailabilityNumber===1&&q.year===2027&&[1,2].includes(q.month)&&typeof q.channelId==="string"&&q.firstDayOfWeek==="Monday")return route.continue();
-   }catch{}
+    if(++calls<=4&&q.addOnPackageIds?.length===1&&q.addOnPackageIds[0]===id&&q.addonIds?.length===0&&q.requiredAvailabilityNumber===1&&q.year===2027&&[1,2].includes(q.month)&&typeof q.channelId==="string"&&q.firstDayOfWeek==="Monday"){await pace.beforeRequest(calendar);if(!failed)return route.continue();}
+   }catch(e){if(isTransientSourceError(e))calendarFailure=e;else permanentCalendarFailure=true;failed=true;}
    return route.abort();
   });
-  page.on("response",r=>{if(r.url()===calendar&&!r.ok()){failed=true;const e=sourceDownloadError({status:r.status()},"Varberg public calendar transport failed: HTTP "+r.status());if(isTransientSourceError(e))calendarFailure=e;else permanentCalendarFailure=true;}});
+  page.on("response",r=>{if(r.url()===calendar&&!r.ok()){failed=true;if(r.status()===429)pace.throttle(retryAfterMilliseconds(r.headers()["retry-after"]));const e=sourceDownloadError({status:r.status()},"Varberg public calendar transport failed: HTTP "+r.status());if(isTransientSourceError(e))calendarFailure=e;else permanentCalendarFailure=true;}});
   await page.goto(url,{waitUntil:"domcontentloaded",timeout:20000});
   const grid='[role="gridcell"][data-testid="calendar_day_available"][aria-disabled=false]';
-  try{await page.locator(grid+' time[datetime]').first().waitFor({state:"attached",timeout:20000});}catch(e){if(calendarFailure&&!permanentCalendarFailure)throw calendarFailure;throw e;}
+  try{await page.locator(grid+' time[datetime]').first().waitFor({state:"attached",timeout:45000});await page.waitForLoadState("networkidle",{timeout:45000});}catch(e){if(calendarFailure&&!permanentCalendarFailure)throw calendarFailure;throw e;}
   const data=await page.evaluate(({today,last,grid})=>{
    const visible=n=>!!(n.getClientRects().length&&getComputedStyle(n).visibility==="visible"&&!n.closest("[hidden],[inert],[aria-hidden=true i]"));
    const h=[...document.querySelectorAll("h1")].filter(visible);

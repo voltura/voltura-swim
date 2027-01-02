@@ -1,3 +1,4 @@
+import {bookvisitVenue158,collectBookvisit158,cachedBookvisit158,retainedBookvisit158} from "./swedish-bookvisit-calendar158.mjs";
 import {spaTransportVenue158,retainedSpaTransport158,currentSpaAuthority158} from "./swedish-spa-transport158.mjs";
 import {isClarionGrandRule158,collectClarionGrand158} from "./swedish-clarion-grand-admission158.mjs";
 import {isRiksgransenRule157,collectRiksgransen157} from "./swedish-riksgransen-admission157.mjs";
@@ -373,7 +374,7 @@ function completeNamedPriceRows(rule, prices) {
       prices.filter(price => price.startsWith(label)).length === 1);
 }
 
-async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
+async function verifiedAdmission(rule, fetchOfficial, stamp, today, bookVisitPace) {
   rule = currentCalendarTariff(rule, today);
   let values = { prices: [], terms: [] };
   const pdf = rule.format === "pdf";
@@ -408,6 +409,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if(active) values=parseVenjanSpringAdmission(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "landbadetStanding144") {
     if(active)values=await collectLandbadetStanding(rule,fetchOfficial,today);
+  } else if (rule.format === "bookvisitCalendar158") {
+    if(active)values=await collectBookvisit158(rule,fetchOfficial,today,bookVisitPace);
   } else if (rule.format === "clarionGrandGuest158") {
     if(active)values=await collectClarionGrand158(rule,fetchOfficial,today);
   } else if (rule.format === "riksgransenPartial157") {
@@ -431,7 +434,7 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
   } else if (rule.format === "torebodaAnnual138") {
     if(active) values=parseTorebodaAnnual(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "varbergCalendar150") {
-    if(active) values=await collectVarbergCalendar150(rule,fetchOfficial,today);
+    if(active) values=await collectVarbergCalendar150(rule,fetchOfficial,today,bookVisitPace);
   } else if (rule.format === "siljansnasCombined137") {
     if(active) values=parseSiljansnasCombined(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "sonjasCamping2027") {
@@ -670,7 +673,7 @@ function inactivePublicDayEdition(facility,section,rule,today) {
   return (historical||current)&&Boolean(rule.validFrom&&today<rule.validFrom||rule.validTo&&today>rule.validTo);
 }
 
-export async function refreshAdmission(facilities, rules, previousSections, fetchOfficial, trySource, stamp, today) {
+export async function refreshAdmission(facilities, rules, previousSections, fetchOfficial, trySource, stamp, today,{bookVisitPace}={}) {
   await Promise.all(facilities.flatMap(facility => facility.sections.map(async section => {
     const sources = rules[section.id];
     if (!sources?.length) {
@@ -678,6 +681,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       return;
     }
     const checked = await Promise.all(sources.map(async rule => {
+      if(rule.format==="bookvisitCalendar158"&&(today<rule.validFrom||today>rule.validTo||!bookvisitVenue158(facility.id,section.id,rule)))return undefined;
       if(rule.format==="clarionGrandGuest158"&&(today<rule.validFrom||today>rule.validTo||!isClarionGrandRule158(facility.id,section.id,rule)))return undefined;
       if(rule.format==="riksgransenPartial157"&&(today<rule.validFrom||today>rule.validTo||!isRiksgransenRule157(facility.id,section.id,rule)))return undefined;
       if(rule.format==="nattaroBooking157"&&(today<rule.validFrom||today>rule.validTo||!isNattaroRule157(facility.id,section.id,rule)))return undefined;
@@ -687,6 +691,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       if(inactiveLegacyOutdoor153(facility.id,section.id,rule,today))return undefined;
       if(inactivePublicDayEdition(facility,section,rule,today))return undefined;
       const scopedSpa=spaTransportVenue158(facility.id,section.id,rule);
+      const scopedBookvisit=bookvisitVenue158(facility.id,section.id,rule);
       let scopedSpaTransient=false,scopedSpaAmount;
       let firstReadFailed = false, reads = 0;
       const read = rule.transportLastGood ? async (...args) => {
@@ -704,6 +709,11 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         return raw;
       } : fetchOfficial;
       const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => {
+        if(rule.format==="bookvisitCalendar158"){
+          const matching=previousSections.get(section.id)?.admission?.filter(offer=>offer.url===rule.url&&offer.title===rule.title)??[];
+          const cached=matching.length===1?cachedBookvisit158(rule,matching[0],stamp,today):undefined;
+          if(cached)return cached;
+        }
         if(rule.format==="nattaroBooking157"){
           const matching=previousSections.get(section.id)?.admission?.filter(offer=>offer.url===rule.url&&offer.title===rule.title)??[];
           const cached=matching.length===1?cachedNattaro157(rule,matching[0],stamp,today):undefined;
@@ -811,17 +821,18 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
           const cached = matching.length === 1 ? cachedBorasApprovedAdmission(section.id, rule, matching[0], stamp, today) : undefined;
           if (cached) return cached;
         }
-        if(scopedSpa)return verifiedAdmission(rule,read,stamp,today).catch(error=>{scopedSpaTransient=isTransientSourceError(error);throw error;});
-        return verifiedAdmission(rule, read, stamp, today);
+        if(scopedSpa||scopedBookvisit)return verifiedAdmission(rule,read,stamp,today,bookVisitPace).catch(error=>{scopedSpaTransient=isTransientSourceError(error);throw error;});
+        return verifiedAdmission(rule, read, stamp, today, bookVisitPace);
       });
       if (current !== undefined) return current;
-      if(scopedSpa&&scopedSpaTransient){
+      if((scopedSpa||scopedBookvisit)&&scopedSpaTransient){
         const matching=previousSections.get(section.id)?.admission?.filter(offer=>offer.url===rule.url&&offer.title===rule.title)??[];
         if(matching.length===1&&sources.filter(other=>other.url===rule.url&&other.title===rule.title).length===1){
-          const retained=retainedSpaTransport158(scopedSpa,rule,matching[0],stamp,today,scopedSpaAmount);
+          const retained=scopedSpa?retainedSpaTransport158(scopedSpa,rule,matching[0],stamp,today,scopedSpaAmount):retainedBookvisit158(rule,matching[0],stamp,today);
           if(retained)return retained;
         }
       }
+      if(rule.format==="bookvisitCalendar158")return undefined;
       if(rule.format==="clarionGrandGuest158")return undefined;
       if(rule.format==="riksgransenPartial157")return undefined;
       if(rule.format==="nattaroBooking157")return undefined;

@@ -1512,6 +1512,16 @@
   "astad-vingard-sinnenas-spa": [
     {
       "url": "https://boka.astadvingard.se/extras/2fb2af42-3352-4513-91df-6b1f0edff9a2?langid=1",
+      "title": "Dagspa – daterade kalenderpriser",
+      "format": "bookvisitCalendar158",
+      "heading": "Fyra timmars dagspa utan övernattning",
+      "prices": true,
+      "requiredTermRows": 2,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-01-31"
+    },
+    {
+      "url": "https://boka.astadvingard.se/extras/2fb2af42-3352-4513-91df-6b1f0edff9a2?langid=1",
       "title": "Boka dagspa och se pris",
       "prices": false,
       "advertisedAt": "https://astadvingard.se/sinnenas-spa/dagspa/"
@@ -2459,6 +2469,16 @@
     }
   ],
   "carlia-spa-club-lagoon": [
+    {
+      "url": "https://booking.carlia.com/extras?channelid=d4ef2834-3082-4790-a6ba-9b3a8c903e30&langid=1",
+      "title": "Spa Club Lagoon – daterade kalenderpriser",
+      "format": "bookvisitCalendar158",
+      "heading": "Daypass Weekend och Weekday",
+      "prices": true,
+      "requiredTermRows": 2,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-01-31"
+    },
     {
       "url": "https://booking.carlia.com/extras?channelid=d4ef2834-3082-4790-a6ba-9b3a8c903e30&langid=1",
       "title": "Boka spaentré och se priser",
@@ -7734,6 +7754,16 @@
     }
   ],
   "maryhill-estate-pool-club": [
+    {
+      "url": "https://booking.maryhillestate.com/extras?category=Daypass",
+      "title": "Pool Club – daterade kalenderpriser",
+      "format": "bookvisitCalendar158",
+      "heading": "Dagpass utan övernattning",
+      "prices": true,
+      "requiredTermRows": 2,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-01-31"
+    },
     {
       "url": "https://booking.maryhillestate.com/se/extras/5d842aee-4d82-44a5-accf-aeae148d7204",
       "title": "Pool Club Morning Pass",
