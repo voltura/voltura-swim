@@ -7,6 +7,11 @@ import { marketInventoryDigest, validateMarketCatalogue } from "./market-catalog
 const markets = ["ax", "dk", "fi", "is", "no"];
 const origin = "https://swim.voltura.se";
 const releaseId = /^\d{8}T\d{9}Z$/u;
+// Normal collectors start every 30 minutes with up to 2 minutes jitter
+// and 12 minutes of source work before publication. A release activated
+// just after a run started can therefore legitimately need over 25 minutes
+// for its exact inventory to be hosted. Do not waive the equality gate.
+export const HOSTED_PUBLICATION_WAIT_MS = 45 * 60_000;
 const transientNetworkCodes = new Set(["UND_ERR_CONNECT_TIMEOUT", "UND_ERR_HEADERS_TIMEOUT", "UND_ERR_BODY_TIMEOUT",
   "UND_ERR_SOCKET", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "EAI_AGAIN"]);
 class HostedPublicationPendingError extends Error {}
@@ -118,7 +123,7 @@ export async function awaitHostedMarkets(expected, { staging = false, waitMs = 0
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const staging = process.argv.includes("--staging");
-  const waitMs = process.argv.includes("--wait-for-publication") ? 25 * 60_000 : 0;
+  const waitMs = process.argv.includes("--wait-for-publication") ? HOSTED_PUBLICATION_WAIT_MS : 0;
   const configured = process.env.VITE_SWIM_PUBLISHED_MARKETS;
   const requested = configured === undefined && staging ? markets : (configured ?? "").split(",").filter(Boolean);
   if (requested.some(market => !markets.includes(market)) || new Set(requested).size !== requested.length) {

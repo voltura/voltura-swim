@@ -5,7 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { brotliDecompressSync } from "node:zlib";
 import { expired, inspectRelease, nextRelease, publish, publishWithRetry, sftpRequest, verifyHttps } from "../deploy/lenovo-refresh/publish-release.mjs";
-import { awaitHostedMarkets, verifyHostedMarket } from "../scripts/check-nordic-publication.mjs";
+import { awaitHostedMarkets, verifyHostedMarket, HOSTED_PUBLICATION_WAIT_MS } from "../scripts/check-nordic-publication.mjs";
 import { facilityThumbnails } from "../src/photos.ts";
 
 test("an Åland candidate is isolated from Sweden and staging keeps the production review gate", async t => {
@@ -110,6 +110,19 @@ test("Pages waits for a consistent previous catalogue, never accepts a wrong inv
   assert.equal(pending.length, 1);
   assert.match(pending[0][1], /inventory differs/u);
   assert.deepEqual(errors, []);
+
+  // A normal collector that began immediately before activation can only
+  // publish the matching inventory on the next 30-minute cycle. Preserve
+  // the exact inventory gate, but allow that cycle plus its source work.
+  clock = 0; delays.length = 0; verified.length = 0; pending.length = 0; errors.length = 0;
+  assert.equal(await awaitHostedMarkets(expected, { ...opts, waitMs: HOSTED_PUBLICATION_WAIT_MS,
+    pause: async ms => { clock += ms; },
+    request: request(() => clock < 38 * 60_000 ? old : catalogue),
+  }), true);
+  assert.equal(clock, 38 * 60_000);
+  assert.equal(pending.length, 38);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(verified, [["fi", catalogue.facilities.length]]);
 
   // If a later publication supersedes the verified inventory after the wait,
   // the final gate catches it rather than deploying the obsolete inventory.

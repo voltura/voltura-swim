@@ -14,7 +14,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # Leave room for setup, all tests, a full normal catalogue refresh, and Pages build.
+    timeout-minutes: 70
     permissions:
       contents: read
       pages: read
