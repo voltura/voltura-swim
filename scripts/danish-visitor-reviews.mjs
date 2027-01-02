@@ -1,3 +1,4 @@
+import {oebroKurbadGym132Review} from "./danish-oebro-kurbad-gym132.mjs";
 import {brolokkeGym132Review} from "./danish-brolokke-gym132.mjs";
 import {danishScopedPhysical111Reviews} from "./danish-scoped-physical111.mjs";
 import {danishScopedPhysical112Reviews} from "./danish-scoped-physical112.mjs";
@@ -4019,6 +4020,8 @@ export const danishVisitorReviews = [
     amenities:{accessible:"Elevator; Toilet og handicaptoilet"},
     amenityGuidance:{accessible:"Kommunens aktuelt linkede kort over Øbro-Hallens Kurbad markerer en elevator samt handicaptoiletter ved de angivne omklædnings- og adgangsområder. Kontakt receptionen om den aktuelle adgangsvej, elevatorens drift og toiletternes placering. Kortet dokumenterer ikke en sammenhængende trinløs rute, selvstændig adgang til vandet eller adgang til alle kurbadsfaciliteter."},
   },
+
+  oebroKurbadGym132Review,
 
   // Exact current location cards and separately named published Apr 2026
   // pool/sauna deck photos, reviewed in memory. The standing programme

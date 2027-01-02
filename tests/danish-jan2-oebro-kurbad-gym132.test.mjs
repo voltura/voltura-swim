@@ -1,0 +1,28 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/dk/catalog.v1.json" with {type:"json"};
+import {oebroKurbadGym132Review as r} from "../scripts/danish-oebro-kurbad-gym132.mjs";
+import {oebroKurbadMap,readOebroKurbadMap} from "../scripts/danish-oebro-kurbad-map.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {recordNordicVisitorFacts} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import {documentedAmenity} from "../src/model.ts";
+test("Øbro Kurbad's exact map is shared with the existing access proof, not with ordinary swimming hall gym or access",()=>{
+ const venue=structuredClone(seed.facilities.find(f=>f.id===r.facilityId)),s=venue.sections.find(s=>s.id===r.sectionId),at="2027-01-02T04:30:00Z";
+ const main=venue.sections.find(s=>s.id===r.facilityId),source={url:r.url,checkedAt:r.checkedAt};
+ s.amenities.gym={available:null};const before=structuredClone(venue);
+ assert.equal(recordNordicVisitorFacts(main,r,source),false);
+ assert.equal(recordNordicVisitorFacts({...s,reservationOnly:false},r,source),false);
+ assert.equal(recordNordicVisitorFacts({...s,address:"Elsewhere"},r,source),false);
+ assert.equal(recordNordicVisitorFacts(s,r,source,false,r.until),false);
+ const page=nordicReviewedArticles("dk",venue,at,true).find(p=>p.rules.includes(r));
+ assert.equal(page.url,oebroKurbadMap);assert.equal(page.readDocument,readOebroKurbadMap);
+ assert.ok(page.rules.some(x=>x.amenities?.accessible&&x.digest===r.digest));
+ assert.throws(()=>applyNordicReviewedArticle(page,s,Buffer.from("changed PDF"),at));
+ assert.equal(recordNordicVisitorFacts(s,r,source),true);
+ before.sections.find(s=>s.id===r.sectionId).amenities.gym={available:false,source,validTo:r.validTo,guidance:r.amenityGuidance.gym};
+ assert.deepEqual(venue,before);assert.equal(documentedAmenity(s,"gym","2027-07-01").available,null);
+ assert.equal(recordNordicVisitorFacts(s,r,source),false);
+ const independent=structuredClone(s);independent.amenities.gym={available:true,source:{url:"https://example.invalid",checkedAt:r.checkedAt}};
+ const old=structuredClone(independent);assert.equal(recordNordicVisitorFacts(independent,r,source),false);assert.deepEqual(independent,old);
+ assert.ok(!nordicReviewedArticles("dk",venue,r.until,true).some(p=>p.rules.includes(r)));
+});
