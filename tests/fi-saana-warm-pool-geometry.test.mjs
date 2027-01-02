@@ -46,7 +46,7 @@ test("Saana supplier cannot alter a changed prior inventory or overwrite newer g
 });
 
 test("AISTI current named heated infinity pool receives completed supplier geometry only",()=>{
-  const id="fi-aisti-sauna-spa",review=finnishVisitorReviews.find(r=>r.section===id),entry=review.entries[0];
+  const id="fi-aisti-sauna-spa",review=finnishVisitorReviews.find(r=>r.section===id),entry=review.entries.find(e=>e.geometryPrior&&e.geometryPriorSource);
   const priorSource=structuredClone(entry.geometryPriorSource);
   const priorPool={...entry.geometryPrior[0],temperature:[29,29],temperatureSource:structuredClone(priorSource)};
   const section={id,name:review.name,website:review.website,environment:review.environment,address:review.address,reservationOnly:true,

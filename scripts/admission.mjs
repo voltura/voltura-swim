@@ -593,6 +593,11 @@ function inactivePublicDayEdition(facility,section,rule,today) {
       (jonkoping.heading?rule.heading===jonkoping.heading:rule.caption===jonkoping.caption);
     if(old||current)return old?today>rule.validTo:today<rule.validFrom;
   }
+  // This separately labelled historical summer offer belongs only to its
+  // reviewed 2027 context. Never emit an empty offer or fetch before/after it.
+  if(section.id==="cape-east-utomhuspool"&&rule.format==="capeEastPriorSeason139"&&
+      rule.url==="https://capeeast.se/sv/activities/"&&rule.title==="Senast publicerade sommarpriser – ej bekräftade 2027"&&
+      rule.validFrom==="2027-01-01"&&rule.validTo==="2027-05-31")return today<rule.validFrom||today>rule.validTo;
   if(isSonjasPreviousRule(facility.id,section.id,rule)||isSonjasCampingRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isVenjanSpringRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isHoganasFamilyLoanRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import rules from "../data/admission-sources.json" with {type:"json"};
+import {refreshAdmission} from "../scripts/admission.mjs";
 import {collectCapeEastPriorSeason139} from "../scripts/cape-east-prior-season-139.mjs";
 const rule=rules["cape-east-utomhuspool"].at(-1),hours="https://capeeast.se/sv/oppettider/",day="2027-01-02";
 const published="Under sommaren öppnar vi vår utomhuspool så den är tillgänglig för alla som är sugna på att bada. Entré till vår pool inkluderar inte spa-entré. Åldersgräns 7 år.";
@@ -17,4 +18,13 @@ test("Cape East last seasonal rates are explicit prior-season only and keep spa 
  await assert.rejects(collectCapeEastPriorSeason139(rule,async url=>url,day,u=>({...articles[u],digest:"changed"})),/Unverified/);
  await assert.rejects(collectCapeEastPriorSeason139(rule,async url=>url,day,u=>({...articles[u],text:articles[u].text.replace("Åldersgräns 7 år","Åldersgräns 3 år")})),/Unverified/);
  await assert.rejects(collectCapeEastPriorSeason139({...rule,heading:"Ordinarie spa"},assert.fail,day),/Unexpected/);
+});
+
+test("Inactive Cape East prior-season edition cannot create an empty offer or trigger reads",async()=>{
+ const id="cape-east-utomhuspool";
+ for(const day of ["2026-12-31","2027-06-01"]){
+  const section={id};
+  await refreshAdmission([{id,name:"Cape East",sections:[section]}],{[id]:[rule]},new Map(),assert.fail,assert.fail,day+"T01:00:00Z",day);
+  assert.equal(section.admission,undefined);
+ }
 });
