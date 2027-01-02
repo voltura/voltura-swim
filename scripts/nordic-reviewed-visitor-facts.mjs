@@ -22,6 +22,7 @@ import {applyHatlestrandPhoto150} from "./norwegian-hatlestrand-photo150.mjs";
 import {applyFordehusetCafe150} from "./norwegian-fordehuset-cafe150.mjs";
 import {applySkuretScope150} from "./norwegian-skuret-scope150.mjs";
 import {applyTwoSaunaScope150} from "./norwegian-two-sauna-scope150.mjs";
+import {applySykkylvenTower150} from "./norwegian-sykkylven-tower150.mjs";
 import {applyStovnerTower147} from "./norwegian-stovner-tower147.mjs";
 import {applyAustevollTower147} from "./norwegian-austevoll-tower147.mjs";
 import {applyAustrattTower146} from "./norwegian-austratt-tower146.mjs";
@@ -265,6 +266,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyFordehusetCafe150(market,facility,section,entry,checkedAt))changed=true;
   if(applySkuretScope150(market,facility,section,entry,checkedAt))changed=true;
   if(applyTwoSaunaScope150(market,facility,section,entry,checkedAt))changed=true;
+  if(applySykkylvenTower150(market,facility,section,entry,checkedAt))changed=true;
   if(applyStandaloneTower147(market,facility,section,entry,checkedAt))changed=true;
   if(applyValerPhysical143(market,facility,section,entry,checkedAt))changed=true;
   if(applyRoykenEvidence142(market,facility,section,entry,checkedAt))changed=true;
