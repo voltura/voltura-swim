@@ -1,3 +1,4 @@
+import {refreshHammarGeometry162} from "./swedish-hammar-pool-geometry162.mjs";
 import {hudikBabyPages161,refreshHudikBaby161} from "./swedish-hudik-baby161.mjs";
 import {carliaAgePages161,refreshCarliaAge161} from "./swedish-carlia-age161.mjs";
 import {refreshVittangiGeometry161} from "./swedish-vittangi-pool-geometry161.mjs";
@@ -315,6 +316,7 @@ export async function refreshSwedishAmenities(...args) {
   const billingGeometry=await refreshBillingehus155(...args);
   const vadstenaEntrance=await refreshVadstenaEntrance155(...args);
   const lillhardal=await refreshLillhardal155(...args);
+  const hammarGeometry=await refreshHammarGeometry162(...args);
   const vittangiGeometry=await refreshVittangiGeometry161(...args);
   const strandangsGeometry=await refreshStrandangsGeometry161(...args);
   const parkenGeometry=await refreshParkenGeometry161(...args);
@@ -323,5 +325,5 @@ export async function refreshSwedishAmenities(...args) {
   const scopedHotelAccess=correctScopedHotelBuildingAccess(args[0],args[4]);
   const firstCampMaps=await refreshFirstCampMap154(...args);
   const campingMaps=await refreshCampingMap155(...args);
-  return hudikBaby||carliaAge||sundsta||changed||noted||visitorNoted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||tdFood||tdSeating||hofors||lannalodge||outdoorWater||sliteGeometry||firstCampMaps||billingGeometry||vadstenaEntrance||lillhardal||scopedHotelAccess||campingMaps||arvidsjaurGeometry||ramseleGeometry||parkenGeometry||strandangsGeometry||vittangiGeometry||tjarnhedenPlan;
+  return hudikBaby||carliaAge||sundsta||changed||noted||visitorNoted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||farna||kosta||jobtech||tdFood||tdSeating||hofors||lannalodge||outdoorWater||sliteGeometry||firstCampMaps||billingGeometry||vadstenaEntrance||lillhardal||scopedHotelAccess||campingMaps||arvidsjaurGeometry||ramseleGeometry||parkenGeometry||strandangsGeometry||vittangiGeometry||hammarGeometry||tjarnhedenPlan;
 }

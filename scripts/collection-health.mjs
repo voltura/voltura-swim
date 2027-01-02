@@ -1,3 +1,4 @@
+import {hammarGeometryRoute162} from "./swedish-hammar-pool-geometry162.mjs";
 import {vittangiGeometryRoute161} from "./swedish-vittangi-pool-geometry161.mjs";
 import {strandangsGeometryRoute161} from "./swedish-strandangs-pool-geometry161.mjs";
 import {parkenGeometryRoute161} from "./swedish-parken-pool-geometry161.mjs";
@@ -111,6 +112,8 @@ export async function collectionRoutes(catalogue, now, refresh) {
       if(sliteGeometry)plan(s.id,"dimensions","sliteOwnerQuestionnaireGeometry154",sliteGeometry,undefined,"2027-12-31");
       const billingGeometry=billingehusGeometryRoute155(f,s,today);
       if(billingGeometry)plan(s.id,"dimensions","billingehusCompletedOutdoorPair155",billingGeometry,undefined,"2027-12-31");
+      const hammarGeometry=hammarGeometryRoute162(f,s,today);
+      if(hammarGeometry)plan(s.id,"dimensions","hammarDocumentedIndoorLength162",hammarGeometry,undefined,"2027-12-31");
       const vittangiGeometry=vittangiGeometryRoute161(f,s,today);
       if(vittangiGeometry)plan(s.id,"dimensions","vittangiDocumentedIndoorLength161",vittangiGeometry,undefined,"2027-12-31");
       const strandangsGeometry=strandangsGeometryRoute161(f,s,today);
