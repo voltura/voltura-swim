@@ -1098,6 +1098,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122Amenity&&!scoped122Amenity)continue;
     const scoped123Amenity=entry.scoped123Amenity===true && [
+      ["fi-kallijarven-avantouintipaikka","Kallijärven avantouintipaikka","https://www.keminmaa.fi/vapaa-aika/liikunta-ja-luonto/uinti/avantouinti/","Järventaustantie 10, Keminmaa","outdoor",false,"https://www.keminmaa.fi/vapaa-aika/liikunta-ja-luonto/uinti/avantouinti/","477de7b2b58e53c0f38148deaa042b0ffe9f92f22c4c183e111324b96eaf7a3a","2027-05-31",["sauna","hotTub","gym","cafe"],[]],
       ["fi-inra-majan-sauna-hausjarvi","INRA-majan sauna","https://www.rinva.fi/inra-maja/","Uimalantie 27, 12310 Ryttylä","mixed",false,"https://www.rinva.fi/inra-maja/","c6b88069b8f977393cef40ce01e089bc93ec6a3c92923d04ffd4fd37bd94bece","2027-06-30",["gym"],[]],
       ["fi-elonkierron-savusauna-jokioinen","Elonkierron savusauna","https://www.elonkierto.fi/2026/11/26/savusaunailta-6/","Ojaistentie 40, 31600 Jokioinen","mixed",false,"https://www.elonkierto.fi/savusauna-2/","fb13a468df5c81d5c63b9f15d591002384c4e7c1a915fe0fe1a2fe020416e158","2027-06-30",["gym","hotTub"],[]],
       ["fi-pereensaaren-sauna-pirkkala","Pereensaaren sauna","https://pereensaarensauna.fi/","Pereensaarentie 43, 33950 Pirkkala","mixed",false,"https://pereensaarensauna.fi/info/","579e7ebdaabe4db3346d763c43d5fb41ae015027e0d8e5ae616971e4cff0eaed","2027-06-30",["divingTower"],[]],
@@ -1189,6 +1190,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped123Amenity&&(!scoped123Amenity||
+        section.id==="fi-kallijarven-avantouintipaikka"&&!isDeepStrictEqual(section.location,[65.798737,24.534977])||
         section.id==="fi-kokemaen-uimahalli"&&key==="hotTub"&&
           (!entry.namedPhysicalInventory||section.poolCount!==undefined||section.sources.poolMeasurements||
            !isDeepStrictEqual(section.pools,[...namedPhysicalInventoryRules[section.id].existing,...namedPhysicalInventoryRules[section.id].extra]))))continue;
