@@ -424,6 +424,22 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.deepEqual(current.entries[0].amenities,{gym:false,hotTub:false,cafe:false});
       reviewId+=review.address===old.address?":old-address":":corrected-address";
     }
+    if(section.id==="fi-palojarven-sauna-vihti"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(new Set(modes.map(r=>r.address)),new Set([null,"Palojärven ranta, Vihti"]));
+      assert.deepEqual(modes[0].entries,modes[1].entries);
+      assert.deepEqual(review.entries[0].amenities,{gym:false,hotTub:false});
+      reviewId+=review.address===null?":retained-addressless":":exact-seed-address";
+    }
+    if(section.id==="fi-savusauna-alavieska"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      const old=modes.find(r=>r.address===null),current=modes.find(r=>r.address==="Taluskyläntie 660, 85230 Talus");
+      assert.deepEqual(old.entries[0].amenities,{hotTub:true});
+      assert.deepEqual(current.entries.map(e=>e.amenities),[{cafe:false},{gym:false}]);
+      reviewId+=review.address===null?":historical-addressless":":exact-address";
+    }
     assert.ok(!ids.has(reviewId), reviewId);
     ids.add(reviewId);
     const pierBefore = section.id === "fi-muukonsaaren-sauna-lappeenranta" && review.entries.some(e => e.correctMuukonsaariPierVisit) ? structuredClone(section) : null;
