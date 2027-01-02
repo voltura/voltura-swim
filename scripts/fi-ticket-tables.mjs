@@ -6966,3 +6966,40 @@ finnishTicketTables.push({section:"fi-kruunupuiston-kylpyla",owner:"Kruunupuisto
   checkedAt:"2027-01-02T11:51:22.671Z",digest:"149cec50f295a2a5461545635f8090a0b4e53f4f37d0cb582f09188381813c56",
   evidence:["Kylpylässä on huoltotauko 4. - 10.1.2027. Kylpylä on tällöin kokonaan suljettu!","Pääsyliput Aikuinen 19 € Eläkeläinen/opiskelija 15 € Lapsi 4-12v 10 € Perhelippu (2 aik. + 2 lasta (4-12v)) 50 € alle 4 v. veloituksetta aikuisen seurassa"],
   offers:[kruunu155Offer],updated:[kruunu155Offer]});
+
+// Both public language editions of each exact operator card observed on
+// 2 January 2027 agree on the new lower ranges. These are published hourly
+// ranges, not inferred day prices or promises of availability. Only the
+// previously authored exact row may migrate; preserve earlier rules for
+// historical as-of dates and never re-date an independently edited offer.
+const loylykontti156 = [
+  {section:"fi-loylykontti-laaksolahti",checkedAt:"2027-01-02T11:59:11.314Z",
+    // EN byte SHA 47d129cdc1023ad1604b4f88d583dd04d0a32403657ecfb4487bf9a2c0eae2cc;
+    // FI 11:59:11.630Z SHA 3e0a172d97a9a1b28064215c33c006c91cf32e18e6624bd807a4f5e91f6c9004.
+    digest:"8774c062204a53f0e1868a52e5068a8c1c616d2719103e65839240cc61b8a492",
+    evidence:["7.00 – 12.00 € / person / hour","22.00 – 99.00 € / hour"],
+    capacity:10,prices:["Yleisövuoro 7–12 €/henkilö/tunti","Koko sauna 22–99 €/tunti"]},
+  {section:"fi-loylykontti-tuira-oulu",checkedAt:"2027-01-02T11:59:11.846Z",
+    // EN byte SHA 2a637248ffc7bb1cbac3fedca3947628b908ddac87141a1923a35c94a73df342;
+    // FI 11:59:11.994Z SHA 1f3f0f6334349443648f8d8424b588f764960fed0ed9393eb64c2553a40f5340.
+    digest:"b1135f08eb43448efb8e6c31c6b167aae37a811ab274ca0918bb4a30d0acb20f",
+    evidence:["8.00 – 12.00 € / person / hour","39.00 – 119.00 € / hour"],
+    capacity:10,prices:["Yhteissauna 8,00–12,00 € / hlö / h","Yksityissauna 39,00–119,00 € / h"]},
+  {section:"fi-loylykontti-matinkyla-espoo",checkedAt:"2027-01-02T11:59:12.219Z",
+    // EN byte SHA 6ce2e2944bdb95d3d9e2128a3a0dd88f3e140b64ac2d43c26fb967048b7a9e1f;
+    // FI 11:59:12.464Z SHA 0af2656145914d955254adb369797420bf886e7de0f0743f245061392bcfc8b0.
+    digest:"5405d65502388d795008323433270fee08da35000959498678a924c6949eee9b",
+    evidence:["8.00 – 13.00 € / person / hour","22.00 – 89.00 € / hour"],
+    capacity:8,prices:["Yleisövuoro 8–13 €/henkilö/tunti","Koko sauna 22–89 €/tunti"]},
+];
+for(const revision of loylykontti156){
+  const predecessor=finnishTicketTables.filter(item=>item.section===revision.section).at(-1);
+  predecessor.retiredAt=revision.checkedAt;
+  // Same exact prior row, terms and reservation classification.
+  finnishTicketTables.push({...predecessor,retiredAt:undefined,checkedAt:revision.checkedAt,
+    currentProof:undefined,digest:revision.digest,
+    evidence:[...revision.evidence,"The sauna fits Maximum on a single shift. "+revision.capacity+" people Sauna time You can book several hours in a row. 1 hour",
+      "Every shift is mixed. A swimsuit is required.","The exact price and open times are in the calendar, before you pay."],
+    offers:predecessor.updated,updated:predecessor.updated.map(row=>({...row,prices:revision.prices}))
+  });
+}
