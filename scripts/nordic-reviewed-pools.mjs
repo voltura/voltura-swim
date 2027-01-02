@@ -1,4 +1,4 @@
-import {recordRegisteredNominal129} from "./norwegian-registered-pools.mjs";
+import {recordRegisteredNominal129,recordRegisteredNominal130} from "./norwegian-registered-pools.mjs";
 import {norwegianSpaInventory126,recordNorwegianSpaInventory126} from "./norwegian-spa-pool-inventory126.mjs";
 import { recordRomskogNamedPartial121 } from "./norwegian-hitra-romskog-physical121.mjs";
 import {recordKvinnheradNamedPool} from "./norwegian-kvinnherad-pool-inventory.mjs";
@@ -366,6 +366,7 @@ function recordFordeNamedExpansion116(section,review,source){
 
 export function recordNordicPoolReview(section, review, source, rechecked = false) {
   if(review.registryNominal129===true)return recordRegisteredNominal129(section,review,source,rechecked);
+  if(review.registryNominal130===true)return recordRegisteredNominal130(section,review,source,rechecked);
   if(review.norwegianSpaInventory126)return recordNorwegianSpaInventory126(section,review,source,rechecked);
   if(review.romskogPartialInventory121)return recordRomskogNamedPartial121(section,review,source,rechecked);
   if(review.fordehusetNamedExpansion116)return recordFordeNamedExpansion116(section,review,source);

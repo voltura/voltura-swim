@@ -1,4 +1,4 @@
-import {norwegianRegisteredNominal129} from "./norwegian-registered-pools.mjs";
+import {norwegianRegisteredNominal129,norwegianRegisteredNominal130} from "./norwegian-registered-pools.mjs";
 import {solabadetGeometry129} from "./norwegian-solabadet-panels129.mjs";
 import { hitraNamedGeometry121, romskogNamedPartial121 } from "./norwegian-hitra-romskog-physical121.mjs";
 import {kvinnheradPhysicalReviews} from "./norwegian-kvinnherad-pool-inventory.mjs";
@@ -6,7 +6,7 @@ import {kvinnheradPhysicalReviews} from "./norwegian-kvinnherad-pool-inventory.m
 export const norwegianPoolReviews = [
   ...norwegianRegisteredNominal129,
   solabadetGeometry129,
-  ...kvinnheradPhysicalReviews, hitraNamedGeometry121, romskogNamedPartial121,
+  ...kvinnheradPhysicalReviews, ...norwegianRegisteredNominal130, hitraNamedGeometry121, romskogNamedPartial121,
   // The regional federation's invitation for 25–26 April 2026 generally
   // describes the same 25m main basin and approximate water temperature,
   // not a real-time measure or the warmer small basins. Current municipal

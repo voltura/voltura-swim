@@ -15,6 +15,8 @@ export const norwegianRegistryPins=[
   ["14374","Odda folkebad 25m basseng","Ullensvang","ULLENSVANG KOMMUNE","60.065729, 6.546111"],
   ["7584","Jondal skule symjebasseng","Ullensvang","ULLENSVANG KOMMUNE","60.278669, 6.253522",undefined,{type:"Opplæringsbasseng (inne)",length:17,width:10,built:"1983",rebuilt:"2023"}],
   ["7530","Kinsarvik skule symjebasseng","Ullensvang","ULLENSVANG KOMMUNE","60.373648, 6.718777",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:8,built:"1971",rebuilt:"2011"}],
+  ["38036","Øyatun skule, symjehall","Kvinnherad","KVINNHERAD KOMMUNE","59.793305, 5.704491",undefined,{type:"Opplæringsbasseng (inne)",length:17,width:10,built:"1990",rebuilt:"1990"}],
+  ["36290","Tingvoll barne-og ungdomsskole - svømmebasseng","Tingvoll","TINGVOLL KOMMUNE","62.914643, 8.197605",undefined,{type:"Opplæringsbasseng (inne)",length:17,width:8,built:"1971",rebuilt:"2000"}],
 ];
 export function registeredPoolProjection(pin, name, text){
   const [id,expectedName,municipality,owner,coordinates,drifter=owner,nominal]=pin;
@@ -124,4 +126,57 @@ export function recordRegisteredNominal129(section,review,source,rechecked){
   if(!section.visit.notes.includes(r.nominalNote))section.visit.notes.push(r.nominalNote);
   if(!section.visit.links.some(l=>l.url===r.url))section.visit.links.push({title:r.visitLinkTitle,url:r.url});
   return true;
+}
+
+// Two distinct current ordinary municipal teaching pools. The source is
+// the same official registry's visible active rows. Øyatun's current
+// school identity and exact school address (native 00:39:15.079Z,
+// ebe01e17011b86d9916c41569e555d187627bddfabd2464860f56304be4d83e4)
+// and current municipal bath season (00:38:49.501Z,
+// 5e5855ddf13fa15dde5889a51b80e113a25f852c4011920d5d2b0a8dde51c212)
+// corroborate the exact registry row on parcel 4617-192/105 (both civic
+// and registered pins, Kartverket public point lookup 00:38:48–49Z).
+// Tingvoll current municipality explicitly locates its public pool
+// in the school at Skolevegen 28 (native 00:38:49.624Z,
+// f022f1bf2ea0225af0170217bfeb048fd4ad25bac4000c8c65586faeb66a17ad).
+// Both official civic and registry coordinates are on exact parcel
+// 1560-51/1/5 (Kartverket public point lookup 00:39:14–20Z).
+// The current closure/status and all hours/temperature facts are
+// independent and untouched. No precise measurement or roof-height claim.
+const oyatunOwner="https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar";
+const oyatunSafety="https://www.kvinnherad.kommune.no/download/18.790e625d194d84c07a2153/1739189700392/Reglar_og_rutinar_i_symjebassenga_2024.pdf";
+const existingNominalRows=[
+ {id:"no-oyatun-svommehall",name:"Øyatun svømmehall",operator:"Kvinnherad kommune",code:"4617",address:"Steinavegen 5",website:oyatunOwner,
+  pin:"38036",length:17,width:10,checkedAt:"2027-01-02T00:38:28.953Z",digest:"e924efe72514a64578fa5102eda25eb9d64790659dc268b92ace3b579786fed4",
+  priorPool:[{name:"Opplæringsbasseng",kind:"teaching"}],priorReceipt:{url:oyatunSafety,checkedAt:"2027-01-01T17:33:20.837Z"},
+  location:[59.7932564,5.7044347]},
+ {id:"no-tingvoll-svommehall",name:"Tingvoll svømmehall",operator:"Tingvoll Røde Kors",code:"1560",address:"Skolevegen 28, Tingvoll",
+  website:"https://www.tingvoll.kommune.no/tjenester/natur-kultur-og-fritid/idrettshaller-og-svommehall/tingvoll-svommehall/",
+  pin:"36290",length:17,width:8,checkedAt:"2027-01-02T00:38:29.110Z",digest:"a0fc1c6767c9413acf2af5a61b15a201b4cb38b2b6db56f3c375e4f80c350f00",
+  priorPool:[],priorReceipt:undefined,location:undefined,civicPoint:[62.914508091083384,8.1975043801285]}
+];
+export const norwegianRegisteredNominal130=existingNominalRows.map(r=>({
+ sectionId:r.id,website:r.website,url:norwegianRegistryUrl,registryId:r.pin,checkedAt:r.checkedAt,digest:r.digest,
+ destination:[r.name,r.operator,r.code,r.name,r.address,"indoor",false],registryNominal130:true,inventory:[],
+ pools:[{name:"Opplæringsbasseng",kind:"teaching",add:true,measuredLength:r.length,width:r.width,proof:"Anleggsregisteret – anleggsnr. "+r.pin+"; Lengde: "+r.length+" m; Bredde: "+r.width+" m"}],
+ nominalNote:"Anleggsregisteret oppgir registrerte mål på "+r.length+" × "+r.width+" m for skulen sitt opplæringsbasseng (anleggsnr. "+r.pin+"). Måla er registrerte i heile meter, ikkje ein ny kontrollmåling. Djupn, banetal og vasstemperatur er ikkje oppgitt i registeret. Dette er ikkje stadfesting av dagens opning.",
+ visitLinkTitle:"Anleggsregisteret – søk på anleggsnr. "+r.pin,visitProof:"Offentleg register, anleggsnr. "+r.pin
+}));
+export function recordRegisteredNominal130(section,review,source,rechecked){
+ const r=existingNominalRows.find(x=>x.id===section.id),rule=norwegianRegisteredNominal130.find(x=>x.sectionId===section.id);
+ if(!r||!rule||!isDeepStrictEqual(rule,review)||section.website!==r.website||section.name!==r.name||section.address!==r.address||
+   section.environment!=="indoor"||section.reservationOnly||section.poolCount!==undefined||
+   (r.location!==undefined&&!isDeepStrictEqual(section.location,r.location))||
+   (r.civicPoint&&section.location!==undefined&&!isDeepStrictEqual(section.location,r.civicPoint))||
+   source.url!==rule.url||!(Date.parse(source.checkedAt)>=Date.parse(rule.checkedAt)))return false;
+ const pool={name:"Opplæringsbasseng",kind:"teaching",length:r.length,width:r.width},prior=section.sources?.poolMeasurements;
+ const blank=isDeepStrictEqual(section.pools,r.priorPool)&&isDeepStrictEqual(prior,r.priorReceipt);
+ const same=rechecked&&isDeepStrictEqual(section.pools,[pool])&&prior?.url===source.url&&
+   Date.parse(prior.checkedAt)>=Date.parse(rule.checkedAt)&&Date.parse(prior.checkedAt)<=Date.parse(source.checkedAt);
+ if(!blank&&!same)return false;
+ section.pools=[pool];section.sources.poolMeasurements={...source};
+ section.visit??={notes:[],links:[]};if(!section.visit.notes.includes(rule.nominalNote))section.visit.notes.push(rule.nominalNote);
+ if(!section.visit.links.some(x=>x.url===rule.url))section.visit.links.push({title:rule.visitLinkTitle,url:rule.url});
+ if(r.priorReceipt&&!section.visit.links.some(x=>x.url===r.priorReceipt.url))section.visit.links.push({title:"Kommunens reglement for dei fire eksisterande skulebassenga",url:r.priorReceipt.url});
+ return true;
 }
