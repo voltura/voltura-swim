@@ -1183,6 +1183,26 @@ const reviewedVisitorFacts = [
         digest:"1293d40fc332bef0b5d4ff7e69d111ace60d199872642e22ff56fd62dec30286",
         completeCoolInventory:true,negativeProofThrough:"2027-06-30",amenities:{hotTub:false},
         amenityNotes:{hotTub:"Ulvilan kaupungin 24.7.2026 päivittämän palvelukuvauksen sekä saman päivän LIPASin nykyisen allasluettelon (tarkistettu 1.1.2027) mukaan Kaskelotissa on neljä allasta: 25 m:n pääallas, 25 m:n monitoimiallas, opetusallas sekä pieni kahluuallas. Rekisterin mukaan altaiden lämpötila on 28 °C. Erillistä lämmintä poreallasta tai poreammetta ei ole."}},
+      // Current exact four-basin owner/registry inventory above and actual
+      // published municipal main pool deep-end photograph match the independent
+      // April 2025 race photograph, whose public caption identifies Kaskelotti.
+      // https://ulvila.fi/wp-content/uploads/Kaskelotti-2-768x1024.jpeg
+      // native 2027-01-02T07:32:02.874Z SHA256 b711d7a07d3e14b49f22befc1f789fb3d41f8849a3d84b1710bbc3413825893a.
+      // https://www.ulvilanseutu.fi/ulvila/uimahalli-raikasi-kun-lapset-uivat-kilpaa-6.246.174193.3b799bb2cb
+      // public caption native 07:32:12.305Z SHA256 038e2eeb5012a32ec9903130440b18110ca8eb128ffb7e317b9ef196930a1df9.
+      // https://www.ulvilanseutu.fi/image-3.87779.155235.20250417053810.2e0c0ec0d8
+      // native 07:32:02.973Z SHA256 9960e2b6f1f82df926549d4918640c6fb9f8c62dfbc236d9afb1ae7ec256924a.
+      // Independent October 2025 visible publication excerpt confirms no large
+      // repairs after the 2007 completion except water pipes; native
+      // https://www.ulvilanseutu.fi/ulvila/ulvilan-kaskelotin-kayttoika-lahenee-loppuaan-6.246.178104.cc482cfea2
+      // 07:32:12.353Z SHA256 d453e300a2864e9295172f1aac712817e6cc22ee4c1146ffcb59e6918472f564.
+      // Historical engineering hall card (2012, p201; prior verified same
+      // published PDF) four basins corroborates physical continuity, not
+      // absence inferred from the blank platform field or historic depths.
+      {url:"https://www.suomi.fi/palvelut/palvelupiste/ulvilan-uimahalli-ulvilan-kaupunki/4e384366-ead5-44d9-8899-376af04ecb8f",
+        sectionId:"fi-ulvilan-uimahalli",checkedAt:"2027-01-01T12:29:16.174Z",digest:"1293d40fc332bef0b5d4ff7e69d111ace60d199872642e22ff56fd62dec30286",
+        scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{divingTower:false},
+        amenityNotes:{divingTower:"Kaskelotin nykyisen neljän sisäaltaan luettelon, kaupungin pääaltaan kuvan ja 17.4.2025 julkaistun saman altaan kilpailukuvan perusteella pääaltaan päädyssä on tavalliset lähtökorokkeet; kiinteää kerroshyppytornia ei ole. Monitoimialtaan vesiliukumäki on erillinen varuste. Tieto ei koske hyppäämisen sallittavuutta tai turvallisuutta."}},
     ]},
 
   {section:"fi-jakomaen-uimahalli",name:"Jakomäen uimahalli",code:"091",environment:"indoor",
