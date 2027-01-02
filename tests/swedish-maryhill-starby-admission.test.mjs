@@ -6,7 +6,7 @@ import { refreshAdmission } from "../scripts/admission.mjs";
 
 const rules = JSON.parse(await readFile(new URL("../data/admission-sources.json", import.meta.url), "utf8"));
 const maryhill = "maryhill-estate-pool-club", starby = "starby-spa";
-const passes = rules[maryhill], addon = rules[starby].find(rule => rule.format === "starbyDepartureAddon");
+const passes = rules[maryhill].filter(rule => rule.format === "maryhillPassTerms"), addon = rules[starby].find(rule => rule.format === "starbyDepartureAddon");
 const conditions = [
   ["Morning Pass är bokningsbart i mån av plats, alla dagar kl 08:15-11:15",
     "Vi har 16-års åldersgräns i Pool Club i målsmans sällskap. Barn är dock välkomna under höstlov (v 42 + 44), jullov, sportlov (v 6-9) samt påsklov på morgonpasset."],
@@ -33,6 +33,7 @@ const spaPage = '<html><head><link rel="canonical" href="' + addon.url +
   '</p></div></div></div></main></body></html>';
 
 test("Maryhill passes preserve individually published clocks, conditions and no selected or fixed price", () => {
+  assert.deepEqual(passes.map(rule => rule.pass), ["morning", "day", "evening"]);
   const products = passes.map((rule, i) => parseMaryhillPassTerms(productPage(i), rule));
   assert.deepEqual(products.map(p => p.prices), [[], [], []]);
   assert.match(products[0].terms[0], /08.15–11.15.*vecka 42 och 44.*vecka 6–9.*påsklov/);
@@ -63,6 +64,8 @@ test("Starby departure supplement needs an exact visible-controlled public FAQ a
 });
 
 test("admission collector attaches only exact facilities and preserves existing hours; no price for Maryhill or Starby ordinary pass", async () => {
+  assert.equal(rules[maryhill].filter(rule => rule.format === "bookvisitCalendar158").length, 1);
+  assert.ok(rules[maryhill].find(rule => rule.format === "bookvisitCalendar158").validFrom > "2027-01-01");
   const hours = [{label:"Pool Club",kind:"swim",week:[null,null,null,null,null,null,null]}];
   const facilities = [{id:maryhill,sections:[{id:maryhill,hours:structuredClone(hours)}]},
     {id:starby,sections:[{id:starby}]}, {id:"wrong",sections:[{id:maryhill}]}];
