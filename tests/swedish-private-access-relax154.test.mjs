@@ -1,0 +1,30 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {reviewedFilterArticles} from "../scripts/reviewed-filter-articles.mjs";
+import {swedishAmenityArticle} from "../scripts/swedish-amenity-article.mjs";
+import {swedishAmenityReviews} from "../scripts/swedish-amenity-reviews.mjs";
+import {sonjasRelaxReview154,sonjasRelaxArticle154,sonjasRelaxPool154,sonjasRelaxIndependent154,sonjasRelaxPhoto154,verifySonjasRelaxPages154,verifiedSonjasRelaxBytes154,readSonjasRelax154} from "../scripts/swedish-amenity-photo.mjs";
+const html=(url,title,body)=>`<!doctype html><html><head><title>${title}</title><link rel="canonical" href="${url}"></head><body><main>${body}</main></body></html>`;
+const operator=html(sonjasRelaxArticle154,"Sol & Bad - Sonjas Camping - En familjecamping på norra Öland",`<div class="entry-content"><p>${sonjasRelaxReview154.proof}</p><div class="gallery galleryid-150"><a href="${sonjasRelaxPhoto154}"><img src="${sonjasRelaxPhoto154}"></a></div></div>`);
+const pool=html(sonjasRelaxPool154,"Pool & Bad på Norra Öland | Sonjas Camping & Stugor","<p>hela området inhägnat med passage från receptionen.</p>");
+const independent=html(sonjasRelaxIndependent154,"Sonjas Camping & Stugor | Öland","<p>pool, jacuzzi, tvättstuga</p>");
+test("Exact Sonjas pool photo binding and independent scope must survive",async()=>{
+ assert.ok(verifySonjasRelaxPages154(operator,pool,independent).includes(sonjasRelaxReview154.proof));
+ assert.throws(()=>verifySonjasRelaxPages154(operator.replace('<img','<img hidden'),pool,independent),/binding/);
+ assert.throws(()=>verifySonjasRelaxPages154(operator.replace(sonjasRelaxPhoto154,"https://wrong.test/photo.jpg"),pool,independent),/binding/);
+ assert.throws(()=>verifySonjasRelaxPages154(operator,pool.replace("hela området","annan plats"),independent),/identity/);
+ assert.throws(()=>verifySonjasRelaxPages154(operator,pool,independent.replace("pool, jacuzzi","utan pool")),/identity/);
+ assert.throws(()=>verifiedSonjasRelaxBytes154(new Uint8Array(272199)),/photograph/);
+ await assert.rejects(readSonjasRelax154("https://wrong.test",assert.fail),/Wrong/);
+});
+for(const r of [sonjasRelaxReview154,...swedishAmenityReviews.filter(x=>x.sectionId==="skrea-camping-pool"&&x.key==="accessible")])test(r.sectionId+" scoped visitor review preserves all other answers",async()=>{
+ const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
+ const s={id:r.sectionId,name:sName,address,environment,reservationOnly,website:r.website,amenities:{babysim:{available:true}},hours:[],pools:[{name:"Bassäng"}],visit:{notes:[],links:[]},sources:{}};
+ const f={id:r.facilityId,name,operator,municipalityCode,sections:[s]},before=structuredClone(f);
+ const a=reviewedFilterArticles([r],swedishAmenityArticle,"swedishAmenities"),safe=async()=>undefined,stamp="2027-01-02T12:30:00Z",today="2027-01-02";
+ await a.refreshSweden([f],new Map(),assert.fail,safe,stamp,today);assert.equal(s.amenities[r.key].available,true);delete s.amenities[r.key];assert.deepEqual(f,before);
+ await a.refreshSweden([f],new Map(),assert.fail,safe,"2027-06-01T04:30:00Z","2027-06-01");assert.deepEqual(f,before);
+ const conflicting={available:false,source:{url:"https://other.test",checkedAt:stamp}};s.amenities[r.key]=conflicting;
+ await a.refreshSweden([f],new Map(),assert.fail,safe,stamp,today);assert.deepEqual(s.amenities[r.key],conflicting);
+ const wrong=structuredClone(before);wrong.sections[0].address="Annan plats";await a.refreshSweden([wrong],new Map(),assert.fail,safe,stamp,today);assert.deepEqual(wrong.sections[0].amenities,before.sections[0].amenities);
+});

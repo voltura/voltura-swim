@@ -528,7 +528,52 @@ export function verifiedArildPhotoBytes153(bytes){
  if(bytes.byteLength!==182977||digest!==arildPoolPhotoDigest153||bytes[0]!==0xff||bytes[1]!==0xd8||bytes[2]!==0xff)throw Error("Arild photograph changed");
  return digest;
 }
-const photoReviews=[...arildPoolReviews153,...solvikenPhotoReviews,...grodisPhotoReviews,helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews,rorholmsRelaxReview,ansiaRelaxReview,...ramselePhotoReviews];
+
+export const sonjasRelaxArticle154="https://sonjascamping.se/bad/";
+export const sonjasRelaxPool154="https://sonjascamping.se/pool/";
+export const sonjasRelaxIndependent154="https://www.oland.se/sonjas-camping-stugor";
+export const sonjasRelaxPhoto154="https://sonjascamping.se/wp-content/uploads/2023/12/002.jpg";
+export const sonjasRelaxDigest154="b53d665fb3bdd35a9e95dc7b9689506509435eed487035da71c8f5cd82ef1b59";
+// The exact currently linked complete photo shows a row of reclining
+// loungers on the grass behind the centre pool, distinct from the restaurant
+// tables on the left. Both outdoor basins and the deck are in frame.
+export const sonjasRelaxReview154={
+ market:"se",facilityId:"sonjas-camping-pool",sectionId:"sonjas-camping-pool",key:"relaxArea",available:true,
+ destination:["Sonjas Campings pool","Sonjas Camping & Stugor","0885","Sonjas Campings pool","John Emils gata 43","outdoor",false],
+ website:sonjasRelaxPool154,url:sonjasRelaxArticle154,checkedAt:"2027-01-02T11:25:13.824Z",validTo:"2027-05-31",
+ digest:sonjasRelaxDigest154,proof:"ett poolområde på campingen där du också hittar en babypool för de minsta.",
+ guidance:"Sonjas Campings officiella bild visar en särskild rad liggstolar på gräsytan vid den stora bassängen, skild från restaurangens bord. Den egna poolinformationen och regionala besöksorganisationen bekräftar samma poolområde. Avser utemiljön vid badet; ledig stol eller inomhusrelax garanteras inte."
+};
+export function verifySonjasRelaxPages154(operator,pool,independent){
+ const $=load(operator),photo=$('.entry-content .gallery.galleryid-150 a[href="'+sonjasRelaxPhoto154+'"] img[src="'+sonjasRelaxPhoto154+'"]');
+ const invisible=node=>node.closest("[hidden],[inert],[disabled],[aria-hidden=true i],template,s,del,strike").length||
+  node.parents().addBack().toArray().some(n=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)/iu.test($(n).attr("style")??""));
+ if(photo.length!==1||invisible(photo))throw Error("Changed Sonjas photo gallery binding");
+ const a=nordicPageFingerprint(operator,sonjasRelaxArticle154),b=nordicPageFingerprint(pool,sonjasRelaxPool154),c=nordicPageFingerprint(independent,sonjasRelaxIndependent154);
+ if(a.title!=="Sol & Bad - Sonjas Camping - En familjecamping på norra Öland"||a.canonical!==sonjasRelaxArticle154||!a.text.includes(sonjasRelaxReview154.proof)||
+    b.title!=="Pool & Bad på Norra Öland | Sonjas Camping & Stugor"||b.canonical!==sonjasRelaxPool154||!b.text.includes("hela området inhägnat med passage från receptionen.")||
+    c.title!=="Sonjas Camping & Stugor | Öland"||c.canonical!==sonjasRelaxIndependent154||!c.text.includes("pool, jacuzzi, tvättstuga"))
+ throw Error("Changed Sonjas exact pool identity");
+ return a.text;
+}
+export async function readSonjasRelax154(url,fetchOfficial,fetchImpl=fetch){
+ if(url!==sonjasRelaxArticle154)throw Error("Wrong Sonjas pool photo URL");
+ const [operator,pool,independent]=await Promise.all([fetchOfficial(url),fetchOfficial(sonjasRelaxPool154),fetchOfficial(sonjasRelaxIndependent154)]);
+ const text=verifySonjasRelaxPages154(operator,pool,independent);
+ const r=await fetchSourceResponse(sonjasRelaxPhoto154,{redirect:"error",headers:{accept:"image/jpeg"},signal:AbortSignal.timeout(12000)},fetchImpl);
+ if(r.status!==200||r.redirected||r.url!==sonjasRelaxPhoto154||r.headers.has("refresh")||
+  !/^image\/jpeg(?:;|$)/iu.test(r.headers.get("content-type")??"")||
+  (r.headers.has("content-length")&&Number(r.headers.get("content-length"))!==272199)){await r.body?.cancel();throw Error("Sonjas pool photograph unavailable");}
+ const bytes=await readSourceResponse(r,"bytes"),digest=verifiedSonjasRelaxBytes154(bytes);
+ return {digest,text};
+}
+export function verifiedSonjasRelaxBytes154(bytes){
+ const digest=createHash("sha256").update(bytes).digest("hex");
+ if(bytes.byteLength!==272199||digest!==sonjasRelaxDigest154||bytes[0]!==255||bytes[1]!==216||bytes[2]!==255)
+ throw Error("Changed Sonjas pool photograph");
+ return digest;
+}
+const photoReviews=[sonjasRelaxReview154,...arildPoolReviews153,...solvikenPhotoReviews,...grodisPhotoReviews,helsingborgTowerReview,kramforsRelaxReview,siljansnasRelaxReview,vitaSandarRelaxReview,molleRelaxReview,...tosselillaMapReviews,rorholmsRelaxReview,ansiaRelaxReview,...ramselePhotoReviews];
 const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
  const review=photoReviews.find(r=>r.url===url);
  if(!review||article?.digest!==review.digest||typeof article.text!=="string")throw Error("Unverified Swedish photo review");
@@ -536,5 +581,5 @@ const amenities=reviewedFilterArticles(photoReviews,(article,url)=>{
 },"swedishAmenities");
 export const swedishPhotoAmenityPages=amenities.pages;
 export function refreshSwedishPhotoAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
- return amenities.refreshSweden(facilities,previousSections,url=>url===arildPoolArticle153?readArildPhoto153(url,fetchOfficial):url===solvikenPhotoArticle?readSolvikenPhoto(url,fetchOfficial):url===grodisPhotoArticle?readGrodisPhoto(url,fetchOfficial):url===ramselePhotoArticle?readRamselePhoto(url,fetchOfficial):url===ansiaRelaxArticle?readAnsiaRelax(url,fetchOfficial):url===rorholmsRelaxArticle?readRorholmsRelax(url,fetchOfficial):url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
+ return amenities.refreshSweden(facilities,previousSections,url=>url===sonjasRelaxArticle154?readSonjasRelax154(url,fetchOfficial):url===arildPoolArticle153?readArildPhoto153(url,fetchOfficial):url===solvikenPhotoArticle?readSolvikenPhoto(url,fetchOfficial):url===grodisPhotoArticle?readGrodisPhoto(url,fetchOfficial):url===ramselePhotoArticle?readRamselePhoto(url,fetchOfficial):url===ansiaRelaxArticle?readAnsiaRelax(url,fetchOfficial):url===rorholmsRelaxArticle?readRorholmsRelax(url,fetchOfficial):url===tosselillaMapArticle?readTosselillaMap(url,fetchOfficial):url===kramforsRelaxArticle?readKramforsRelax(url,fetchOfficial):url===siljansnasRelaxArticle?readSiljansnasRelax(url,fetchOfficial):url===vitaSandarRelaxArticle?readVitaSandarRelax(url,fetchOfficial):url===molleRelaxArticle?readMolleRelax(url,fetchOfficial):readHelsingborgTower(url,fetchOfficial),trySource,stamp,today);
 }
