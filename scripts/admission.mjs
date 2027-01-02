@@ -1,3 +1,4 @@
+import {isNynasRule160,collectNynas160,cachedNynas160} from "./swedish-nynas-booking160.mjs";
 import {scopedAdmissionVenue159,collectScopedAdmission159} from "./swedish-scoped-admission159.mjs";
 import {isClarionArlandaRule158,collectClarionArlanda158} from "./swedish-clarion-arlanda-admission158.mjs";
 import {bookvisitVenue158,collectBookvisit158,cachedBookvisit158,retainedBookvisit158} from "./swedish-bookvisit-calendar158.mjs";
@@ -411,6 +412,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today, bookVisitPac
     if(active) values=parseVenjanSpringAdmission(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "landbadetStanding144") {
     if(active)values=await collectLandbadetStanding(rule,fetchOfficial,today);
+  } else if (rule.format === "nynasBooking160") {
+    if(active)values=await collectNynas160(rule,fetchOfficial,today);
   } else if (rule.format === "swedishScopedAdmission159") {
     if(active)values=await collectScopedAdmission159(rule,fetchOfficial,today);
   } else if (rule.format === "bookvisitCalendar158") {
@@ -687,6 +690,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       return;
     }
     const checked = await Promise.all(sources.map(async rule => {
+      if(rule.format==="nynasBooking160"&&(today<rule.validFrom||today>rule.validTo||!isNynasRule160(facility.id,section.id,rule)))return undefined;
       if(rule.format==="swedishScopedAdmission159"&&(today<rule.validFrom||today>rule.validTo||!scopedAdmissionVenue159(facility.id,section.id,rule)))return undefined;
       if(rule.format==="bookvisitCalendar158"&&(today<rule.validFrom||today>rule.validTo||!bookvisitVenue158(facility.id,section.id,rule)))return undefined;
       if(rule.format==="clarionArlandaGuest158"&&(today<rule.validFrom||today>rule.validTo||!isClarionArlandaRule158(facility.id,section.id,rule)))return undefined;
@@ -717,6 +721,11 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         return raw;
       } : fetchOfficial;
       const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => {
+        if(rule.format==="nynasBooking160"){
+          const matching=previousSections.get(section.id)?.admission?.filter(offer=>offer.url===rule.url&&offer.title===rule.title)??[];
+          const cached=matching.length===1?cachedNynas160(rule,matching[0],stamp,today):undefined;
+          if(cached)return cached;
+        }
         if(rule.format==="bookvisitCalendar158"){
           const matching=previousSections.get(section.id)?.admission?.filter(offer=>offer.url===rule.url&&offer.title===rule.title)??[];
           const cached=matching.length===1?cachedBookvisit158(rule,matching[0],stamp,today):undefined;
@@ -840,6 +849,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
           if(retained)return retained;
         }
       }
+      if(rule.format==="nynasBooking160")return undefined;
       if(rule.format==="swedishScopedAdmission159")return undefined;
       if(rule.format==="bookvisitCalendar158")return undefined;
       if(rule.format==="clarionArlandaGuest158")return undefined;

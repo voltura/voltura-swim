@@ -9019,6 +9019,17 @@
   "nynas-havsbad-spa": [
     {
       "url": "https://snh-bookyourstay.bookyourstay.eu/booking/11639/seating",
+      "title": "Sopplunch och dagspa – daterat bokningspris 2027",
+      "format": "nynasBooking160",
+      "heading": "Nynäs Havsbad, sopplunch och dagspa på vardagar",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 2,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-04-07"
+    },
+    {
+      "url": "https://snh-bookyourstay.bookyourstay.eu/booking/11639/seating",
       "title": "Boka dagspa och se priser"
     }
   ],
