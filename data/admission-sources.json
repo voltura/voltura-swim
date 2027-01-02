@@ -9023,6 +9023,28 @@
       "requiredPriceRows": 3,
       "validFrom": "2026-01-01",
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.visittingsryd.se/utomhusbassang-ormobadet-konga",
+      "title": "Senast publicerade badentré – Örmobadet",
+      "format": "ormobadetStanding143",
+      "heading": "Publicerad ordinarie badavgift; stängt för säsongen",
+      "prices": true,
+      "requiredPriceRows": 3,
+      "requiredTermRows": 1,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
+    },
+    {
+      "url": "https://tingsryd.se/badplatser/ormobadet/",
+      "title": "Separat hyra av Örmobadet",
+      "format": "ormobadetStanding143",
+      "heading": "Privat uthyrning utanför ordinarie badtid",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 1,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "ornahallens-halsocenter": [
