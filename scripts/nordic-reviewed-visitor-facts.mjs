@@ -96,6 +96,7 @@ import {applyKippermoen154} from "./norwegian-kippermoen154.mjs";
 import {applyBookUpInventories155} from "./norwegian-bookup-inventories155.mjs";
 import {applyPoolTemperatures155} from "./norwegian-pool-temperatures155.mjs";
 import {applyPoolProgrammes155} from "./norwegian-pool-programmes155.mjs";
+import {applyDyreparkenTower161} from "./norwegian-attraction161.mjs";
 import {applyPoolAdaptations155} from "./norwegian-pool-adaptations155.mjs";
 import {applyMappedEntrances156} from "./norwegian-mapped-entrances156.mjs";
 import { applyVerifiedAccess156 } from "./norwegian-verified-access156.mjs";
@@ -429,6 +430,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyBookUpInventories155(market,facility,section,entry,checkedAt))changed=true;
   if(applyPoolTemperatures155(market,facility,section,entry,checkedAt))changed=true;
   if(applyPoolProgrammes155(market,facility,section,entry,checkedAt))changed=true;
+  if(applyDyreparkenTower161(market,facility,section,entry,checkedAt))changed=true;
   if(applyPoolAdaptations155(market,facility,section,entry,checkedAt))changed=true;
   if(applyMappedEntrances156(market,facility,section,entry,checkedAt))changed=true;
   if(applyVerifiedAccess156(market,facility,section,entry,checkedAt))changed=true;
