@@ -1,3 +1,4 @@
+import {refreshMoaOwner139} from "./norwegian-moa-gullbring139.mjs";
 import {refreshStrynMainRegistry138} from "./norwegian-stryn-inventory138.mjs";
 import {recordAndebuDetail130} from "./norwegian-andebu-detail130.mjs";
 import {recordRegisteredNominal129,recordRegisteredNominal130,recordRegisteredNominal131} from "./norwegian-registered-pools.mjs";
@@ -398,6 +399,7 @@ export function recordNordicPoolReview(section, review, source, rechecked = fals
   if (review.liveOnly && !rechecked) return false;
   if(review.compositeFrederiksberg)return recordFrederiksbergLayout(section,review,source,rechecked);
   if (review.geometryPrior) return recordGeometryEdition(section, review, source, rechecked);
+  if (refreshMoaOwner139(section,review,source,rechecked)) return true;
   if (refreshStrynMainRegistry138(section,review,source,rechecked)) return true;
   if (review.inventory?.length === 0) return recordFirstLayout(section, review, source, rechecked);
   // A new basin may be appended only to the reviewed layout. A renamed or
