@@ -3901,6 +3901,14 @@ export const finnishTicketTables = [
     url: "https://www.siuntio.fi/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli/",
     checkedAt: "2026-12-30T09:23:36.988Z",
     digest: "428f0b07b32524691877cb0c7e34431bd9ca82fece8ba5de148c7daa76dfd347",
+    // Current direct municipal table independently re-read 2 January at
+    // 04:18:50 and 04:19:00 UTC. Same exact owned ordinary prices and
+    // categories; no inferred expiry, new effective date, or other products.
+    currentProof:{checkedAt:"2027-01-02T04:19:00.356Z",
+      digest:"b0d72ab5e723a2235f3fb5591db63e4eeae4b36173d54a4dbad5fb01f55a9791",
+      evidence:["Aikuiset lapset 0-5 v. lapset 6-17 v. alennus-ryhmät",
+        "Uinti Kertalippu 6,50 – 3,25 3,25","Kuntosali Kertalippu 5,40 – 2,70 2,70",
+        "Uinti + kuntosali Kertalippu 8,50 – 4,25 4,25"]},
     evidence: ["Uinti Kertalippu 6,50 – 3,25 3,25", "Uinti + kuntosali Kertalippu 8,50 – 4,25 4,25"],
     offers: [{ title: "Uimahallin hinnat", prices: ["Aikuinen 6,50 €", "6–17-vuotiaat ja alennettu 3,25 €", "Kuntosali 5,40 / 2,70 €", "Uintia + kuntosali 8,50 / 4,25 €"], terms: [] }],
   },
