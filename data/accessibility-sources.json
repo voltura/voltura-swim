@@ -1,4 +1,12 @@
 {
+  "framnasbadet": {
+    "url": "https://www.t-d.se/sv/TD4/Avtal/Lidkopings-kommun/Framnas-utomhusbad/",
+    "inventory": [
+      { "path": ["Rullstolstoalett (RWC) - Dam"], "evidence": ["Fri dörrbredd: 88 cm", "Armstöd: vänster och höger sida"] },
+      { "path": ["Bassäng"], "evidence": ["Trappa för att komma i och ur bassäng: ja", "Personlyft: saknas"] }
+    ],
+    "summary": "Kommunens inventering i juni 2026 anger att den anpassade damtoaletten har 88 cm fri dörrbredd och armstöd på båda sidor. Den inventerade bassängen har trappa och saknar personlyft. Uppgiften avser dessa anpassningar, inte stegfri tillgång till alla bassänger."
+  },
   "kalix-sportcity": {
     "url": "https://www.kalix.se/Uppleva/SportCity/Bad/hjalpmedel/",
     "selector": "main h1, title",

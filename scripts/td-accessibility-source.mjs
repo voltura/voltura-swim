@@ -3,6 +3,7 @@ import { load } from "cheerio";
 const origin = "https://www.t-d.se";
 const inventoryOrigin = "https://td.azure-api.net";
 const facilities = new Map([
+  ["/sv/TD4/Avtal/Lidkopings-kommun/Framnas-utomhusbad/", { record: "2026/3086", name: "Framnäs utomhusbad", address: "Framnäsvägen 2", issuer: "Lidköpings kommun", published: "22 juni 2026" }],
   // The issuer's displayed spelling in this inventory is "Vänerborgs".
   ["/sv/TD4/Avtal/Vanersborgs-kommun/Bralandabadet/", { record: "2011/3299", name: "Brålandabadet", address: "Skolgatan 1", issuer: "Vänerborgs kommun", published: "18 december 2026" }],
   ["/sv/TD3/Avtal/Goteborgs-stad/Lundbybadet/Lundby-utomhusbad/", { record: "1003/8912", name: "Lundby utomhusbad", address: "Lantmannagatan 5", issuer: "Göteborgs stad", published: "12 oktober 2021" }],
