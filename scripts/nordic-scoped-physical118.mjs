@@ -18,6 +18,38 @@ const vessel=(sectionId,destination,website,url,checkedAt,digest,proof,scope)=>(
   },
 });
 export const nordicScopedPhysical118Reviews=[
+  // 148 exact current municipal aquatic inventory; completed separate architectural projects 2021 Dalslaug (SHA256 4341ba2adc4d56977ad2c454877f86d8010549cbd4630a8614a34c1a556af394) and 2022 Fram sports centre (SHA256 8a4811571c0efce937c5b5ed0ad2f584f1e02863eb0d84b404936e0c61cb0809) show the connected but separate sports/exercise building.
+  // https://vaarkitektar.is/project/dalslaug-i-ulfarsardal/ and https://vaarkitektar.is/project/ithrottamidstod-fram-i-ulfarsardal/ native 2027-01-02.
+  {
+    sectionId:"is-dalslaug",destination:["Dalslaug","Reykjavíkurborg","0000","Dalslaug","Úlfarsbraut 128, 113 Reykjavík","mixed",false],
+    website:"https://reykjavik.is/dalslaug",url:"https://reykjavik.is/en/dalslaug/about-dalslaug",
+    checkedAt:"2027-01-02T08:38:44.384Z",digest:"611e70911e12ad1975b21c5fb22992b540cd53161f22d5116fcdd5290e32b99d",
+    poolNames:["25 m laug","Innilaug","Barnalaug","Vaðlaug"],scopedPhysical118:true,validTo,until,
+    prior:{gym:{available:null,source:{url:"https://reykjavik.is/dalslaug",checkedAt:"2026-12-10T21:26:00.000Z"}}},absent:["gym"],
+    amenities:{gym:"25-meter six-lane outdoor pool, hot tubs, a cold tub, a wading pool, and a steam room"},
+    amenityGuidance:{gym:"Í afmarkaðri almenningssundlaug Dalslaugar er ekki sérstök líkamsræktarstöð. Íþróttamiðstöð Fram er sérstakt tengt hús með æfingasölum; aðgangur að þeirri þjónustu er ekki staðfestur með sundmiða. Þetta útilokar ekki aðra starfsemi í miðstöðinni."},
+  },
+  // Direct current operator whole summer operation, current pool page SHA256 ef366e4df67614bdd1a5ea6c9d9b39e544e24ca27f141028fd2b80f4c2be8417; independent municipal exact whole lease description 2021 SHA256 89a1ac9498a2ffc326bc02cc35aeade15649f12859d8b3eeaec7398828379b94. No winter opening inference.
+  {
+    sectionId:"is-heidarbaer",destination:["Heiðarbær","","6100","Heiðarbær","Heiðarbæ, 641 Húsavík (dreifbýli)","outdoor",false],
+    website:"https://www.heidarbaer.is/sundlaug",url:"https://www.heidarbaer.is/um-okkur",
+    checkedAt:"2027-01-02T08:38:44.341Z",digest:"e29d25dcf729a4716671f6871480465e9ac70fd4bf52e1bea0495efc0837a0bf",
+    poolNames:["Sundlaug"],scopedPhysical118:true,validTo,until,
+    prior:{gym:{available:null,source:{url:"https://www.heidarbaer.is/sundlaug",checkedAt:"2026-12-10T21:30:00.000Z"}}},absent:["gym"],
+    amenities:{gym:"Heiðarbær er tjaldsvæði, sundlaug og matsölustaður"},
+    amenityGuidance:{gym:"Í afmarkaðri sundlaugarþjónustu Heiðarbæjar er lítil sundlaug, heitur pottur, sólbekkir og sunddót, ekki sérstök líkamsræktarstöð. Tjaldsvæðið og matsölustaðurinn eru aðrar þjónustur; þetta er ekki staðfesting á vetraropnun."},
+  },
+  // Current owner + March 2026 municipal permit case for exact existing beach-bath decks/seats/tubs and proposed service premises (SHA256 bafb9e58514d93ac102fdf629d49794139b824ad2efc12753d549d592e5d1de4);
+  // current DMO exact hot tubs, sauna and beach SHA256 6396d9d4a3ad89c8d71113b7f4c76eb43e9e80fb88b37e2f97ca0faea9a560f8. No denial of separate café or proposed property.
+  {
+    sectionId:"is-fjorubodin",destination:["Fjöruböðin á Hauganesi","Ektaböð","6400","Fjöruböðin á Hauganesi","Hauganes, 621 Dalvík","outdoor",false],
+    website:"https://www.fjorubodin.is/hauganes-beach",url:"https://www.fjorubodin.is/",
+    checkedAt:"2027-01-02T08:38:44.510Z",digest:"eaeec3af6fc32830593ed0eec67aedae3a7b3dbb0c9180e13ba464eda99508df",
+    poolNames:["Heitir pottar (sameiginlegt hitabil)"],scopedPhysical118:true,validTo,until,
+    prior:{gym:{available:null,source:{url:"https://www.fjorubodin.is/hauganes-beach",checkedAt:"2026-12-10T21:30:00.000Z"}}},absent:["gym"],
+    amenities:{gym:"Unique experience in our hot tubs and sauna by a black sand beach"},
+    amenityGuidance:{gym:"Fjöruböðin við ströndina á Hauganesi eru núverandi heitir pottar, sauna og setusvæði við sjóinn. Innan þessa afmarkaða baðsvæðis er ekki sérstök líkamsræktarstöð. Þetta á ekki við aðra þjónustu, kaffihús eða framtíðarbyggingar."},
+  },
   // The exact current owner and independently corroborated complete built
   // bath inventory were already reviewed in 110. Reuse dates, never restamp.
   from110("is-krauma","divingTower",undefined,
