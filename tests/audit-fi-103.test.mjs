@@ -231,6 +231,15 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       if(current)assert.deepEqual(review.entries.find(e=>e.scoped153Source).amenities,{hotTub:false,divingTower:false});
       reviewId+=current?":exact-address":":historical-addressless";
     }
+    if(["fi-rautalammin-uimahalli","fi-vihdin-uimahalli","fi-sysman-uimahalli"].includes(section.id)){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      const proof=review.entries.find(e=>e.scoped153Source);
+      assert.ok(proof);
+      assert.deepEqual(modes[0].entries.find(e=>e.scoped153Source),modes[1].entries.find(e=>e.scoped153Source));
+      assert.deepEqual(proof.amenities,section.id==="fi-rautalammin-uimahalli"?{hotTub:false,divingTower:false}:section.id==="fi-vihdin-uimahalli"?{divingTower:false}:{sauna:true});
+      reviewId+=":"+review.website;
+    }
     if(section.id==="fi-naisvuoren-uimahalli"){
       const proof=review.entries.find(e=>e.scoped153Source);
       if(proof)assert.deepEqual(proof.amenities,{babysim:false});
