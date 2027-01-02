@@ -174,13 +174,20 @@ function vida($, venue, source, today) {
   const exceptions = [];
   if (today >= "2026-12-28" && today <= "2027-01-03") {
     const card = lines($, visible($, 'main section:has(h2:contains("Öppettider jul & nyår"))'));
-    if (summary.slice(6).join("|") !== "Nyårsafton 31 december|11.00 – 01.00|Söndag 3 januari|11.00 – 22.00" ||
-        card.length !== 5 || card[2] !== summary[6] + summary[7] || card[3] !== summary[8] + summary[9] ||
-        card[4] !== "Övriga dagar gäller ordinarie öppettider.") throw Error("Missing VIDA Spa holiday hours");
+    const full=summary.slice(6).join("|")==="Nyårsafton 31 december|11.00 – 01.00|Söndag 3 januari|11.00 – 22.00" &&
+      card.length===5&&card[2]===summary[6]+summary[7]&&card[3]===summary[8]+summary[9]&&card[4]==="Övriga dagar gäller ordinarie öppettider.";
+    // The live owner removes the elapsed NYE entry from both views.
+    // Accept only the exact independently visible Sunday override once
+    // January 1 has passed; never infer or restamp the omitted NYE event.
+    const remaining=today>="2027-01-02"&&summary.slice(6).join("|")==="Söndag 3 januari|11.00 – 22.00" &&
+      card.length===4&&card[2]===summary[6]+summary[7]&&card[3]==="Övriga dagar gäller ordinarie öppettider.";
+    if(!full&&!remaining)throw Error("Missing VIDA Spa holiday hours");
     const note = "Avvikande öppettider. Kontrollera lediga spapass i bokningen.";
-    addOverride(exceptions, group, "2026-12-31", [{ start: 660, end: 1440, restricted: true, publicBookable: true, note }]);
-    // The operator's extension does not establish a new 00:00 admission.
-    addOverride(exceptions, group, "2027-01-01", [{ start: 0, end: 60, restricted: true, note: "Fortsättning från nyårsafton." }, ...weekend]);
+    if(full){
+      addOverride(exceptions, group, "2026-12-31", [{ start: 660, end: 1440, restricted: true, publicBookable: true, note }]);
+      // The operator's extension does not establish a new 00:00 admission.
+      addOverride(exceptions, group, "2027-01-01", [{ start: 0, end: 60, restricted: true, note: "Fortsättning från nyårsafton." }, ...weekend]);
+    }
     addOverride(exceptions, group, "2027-01-03", [{ start: 660, end: 1320, restricted: true, publicBookable: true, note }]);
   } else if (summary.length !== 6) {
     throw Error("Unreviewed VIDA Spa special hours");

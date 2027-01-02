@@ -2288,6 +2288,14 @@ test("VIDA checks both New Year notices before extending past midnight and reope
   assert.equal(on(section, "2027-01-01")[0].publicBookable, undefined);
   assert.deepEqual(spans(section, "2027-01-03"), [[660, 1320]]);
   assert.throws(() => parse(vidaId, vidaPage.replace("11.00 – 01.00", "11.00 – 23.00")), /holiday hours/u);
+  const remaining=vidaPage.replace("<p>Nyårsafton 31 december11.00 – 01.00</p>","").replace("<span>Nyårsafton 31 december</span><span>11.00 – 01.00</span>","");
+  const current=parse(vidaId,remaining,{today:"2027-01-02"});
+  assert.deepEqual(spans(current,"2027-01-02"),[[660,900],[900,1140],[1140,1380]]);
+  assert.deepEqual(spans(current,"2027-01-03"),[[660,1320]]);
+  assert.ok(!current.exceptions.some(r=>r.from==="2026-12-31"||r.from==="2027-01-01"));
+  assert.throws(()=>parse(vidaId,remaining,{today:"2027-01-01"}),/holiday hours/u);
+  assert.throws(()=>parse(vidaId,remaining.replace("Söndag 3 januari11.00 – 22.00","Söndag 3 januari11.00 – 19.00"),{today:"2027-01-02"}),/holiday hours/u);
+
 });
 
 test("Burgsvik reads the three common Wednesday public sauna sessions without guessing the Sunday season", () => {
