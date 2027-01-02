@@ -106,11 +106,13 @@ export function finnishYearEndPool(spec) {
       const today = dateIn(source);
       if (id === "fi-ikaalisten-kylpyla") html = html.replace(ikaalinenClock, "");
       const digest = winterDocument(html, { allowRepeatedTitle: spec.repeatedTitle }).digest;
-      const reviewed = digest === spec.proof || digest === spec.alternate &&
+      const alternate = digest === spec.alternate &&
         (!spec.alternateFrom || Date.parse(source.checkedAt) >= Date.parse(spec.alternateFrom));
+      const reviewed = digest === spec.proof || alternate;
+      const extraProof = alternate && spec.alternateExtraProof ? spec.alternateExtraProof : spec.extraProof;
       if (key !== id || source.url !== url || today < (spec.from ?? from) || today > (spec.through ?? through) ||
         !reviewed ||
-        extraUrl && (!extraHtml || winterDocument(extraHtml).digest !== spec.extraProof)) {
+        extraUrl && (!extraHtml || winterDocument(extraHtml).digest !== extraProof)) {
         throw Error(id + " published Finnish holiday timetable or notices need review");
       }
       return project(spec, source);
@@ -1243,6 +1245,11 @@ export const finnishYearEndEditions = [
   { id: "fi-seinajoen-uimahalli", code: "743", name: "Seinäjoen uimahalli",
     url: "https://www.seinajoki.fi/kulttuuri-ja-liikunta/liikunta/liikunta-ja-ulkoilupaikat/liikuntahallit-ja-uimahalli/uimahalli-urheilutalo/",
     proof: "8bdbecc141fea4d595105206dc21ec444dad5e342797f134b9836c8d6287408f",
+    // Exact current municipal main and visitor rules independently
+    // retain the same public week, holiday schedule and admission/exit.
+    alternate: "3cb5187e960de10af793e6e4ddd4b25e159398737bc01b684dbba25274bda8fb",
+    alternateFrom: "2027-01-02T06:03:41.385Z",
+    alternateExtraProof: "0f6dc71daab8519731e2532f095bb66387452a1a8371f555335de73c096a5adb",
     extraUrl: "https://www.seinajoki.fi/kulttuuri-ja-liikunta/liikunta/liikunta-ja-ulkoilupaikat/liikuntahallit-ja-uimahalli/uimahalli-urheilutalo/ohjeita-uimahalliin/",
     extraProof: "96c4e22ebcbf37b2ac519d1ce30cc1372db6e2df347424b2e1553c605da3ff9b",
     previous: "9e2387245390096e3ace540f94ae784743117b2e79304d168fde0a22be3efbe5",

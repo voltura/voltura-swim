@@ -1419,6 +1419,22 @@ function yearEndFinland(key) {
   return { spec, entry, result, rows, other, source };
 }
 
+test("Seinäjoki current exact main and visitor instructions must remain a matched pair",()=>{
+  const spec=finnishYearEndEditions.find(r=>r.id==="fi-seinajoen-uimahalli");
+  const main2=winterFixture+"<p>New reviewed article edition</p>";
+  const extra1="<title>Public visitor rules</title><p>Verified previous rules</p>";
+  const extra2=extra1+"<p>New reviewed rules edition</p>";
+  const pool=finnishYearEndPool({...spec,proof:winterDocument(winterFixture).digest,
+    extraProof:winterDocument(extra1).digest,alternate:winterDocument(main2).digest,
+    alternateExtraProof:winterDocument(extra2).digest});
+  const old={url:pool.url,checkedAt:"2026-12-31T12:00:00Z"};
+  const current={url:pool.url,checkedAt:"2027-01-02T06:04:00Z"};
+  const prior=pool.parse(winterFixture,old,pool.id,extra1),next=pool.parse(main2,current,pool.id,extra2);
+  assert.equal(finnishPreviousProgramme(prior),finnishPreviousProgramme(next));
+  assert.throws(()=>pool.parse(main2,old,pool.id,extra2));
+  assert.throws(()=>pool.parse(main2,current,pool.id,extra1));
+  assert.throws(()=>pool.parse(winterFixture,current,pool.id,extra2));
+});
 test("Finnish holiday changes require both the exact preceding programme and unchanged visible notices", () => {
   for (const spec of finnishYearEndEditions) {
     const { entry, result, source, other } = yearEndFinland(spec.id.slice(3));
