@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
 import { finnishPreviousProgramme } from "./finnish-year-end-hours.mjs";
 import { load } from "cheerio";
+import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 import { asDate, assertEdition, dateIn, finHolidayDays, hoursEntry, normalized, parseInterval, parseClock, weekdayOf } from "./finnish-pool-hours-shared.mjs";
 
 const renewal = "2026-12-30";
@@ -179,6 +180,30 @@ function rokua({ body }, _extra, source) {
 // week containing today, a stale or future week throws, and the
 // 7-day pin below stops a multi-week header (e.g. 7.12.2026-
 // 31.1.2027) from emitting validity past the printed week.
+const sunbornSelectedWeekFrom = "2027-01-02";
+export function sunbornWeekPage(url, source) {
+  // The unqualified owner URL jumped a full year on 2 Jan 2027. Its
+  // public week selector accepts the ISO week-year, not the calendar year.
+  const day = new Date(dateIn(source) + "T00:00:00Z");
+  day.setUTCDate(day.getUTCDate() + 3 - weekdayOf(dateIn(source)));
+  const year = day.getUTCFullYear();
+  const week = Math.ceil(((day - Date.UTC(year, 0, 1)) / 86400000 + 1) / 7);
+  const target = new URL(url);
+  target.searchParams.set("week", year + "-" + String(week).padStart(2, "0"));
+  return target.href;
+}
+function sunbornReadOptions(url, extraUrl) {
+  return {...(extraUrl && {extraUrl}), async readPages({source,fetchImpl,priorPage,canStartSource}) {
+    const read = async address => {
+      const cached = await priorPage?.(address);
+      if (typeof cached === "string") return cached;
+      if (!canStartSource()) throw Error("Sunborn current week check deferred");
+      return fetchNordicSource(address,{fetchImpl});
+    };
+    const address = dateIn(source) >= sunbornSelectedWeekFrom ? sunbornWeekPage(url,source) : url;
+    return [await read(address), extraUrl ? await read(extraUrl) : undefined];
+  }};
+}
 function sunbornWeek(body, source) {
   const matches = [...body.matchAll(/(?:(\d{1,2})\.(\d{1,2})\.(\d{4})|(\d{1,2})\.) ?- ?(\d{1,2})\.(\d{1,2})\.(\d{4}) \(vko \d{1,2}\)/gu)];
   if (matches.length !== 1) throw new Error("Sunborn week header changed");
@@ -373,9 +398,11 @@ function kruunupuisto({ body, $ }, extraHtml, source) {
     // The operator now separates pre-maintenance opening from the
     // programme starting on 11 January. New Year and the entire closure
     // period below override the weekly hours in either edition.
-    const reopens = body.includes("Aukioloajat 3.1.2027 saakka");
+    // January 2 owner revision omits years in these two labels, while the
+    // dated maintenance announcement and linked holiday programme still pin 2027.
+    const reopens = /Aukioloajat 3\.1\.(?:2027)? saakka/u.test(body);
     const [mf,sa,su] = requireOne(body, reopens
-      ? /Aukioloajat 3\.1\.2027 saakka Ma-pe: 15\.00-20\.00 La: 12\.00-20\.00 Su: 12\.00-19\.00 👉 Klikkaa tästä ja katso poikkeavat aukioloajat 20\.12\.-10\.1\. HUOM\. Kylpylässä on huoltotauko 4\.-10\.1\.2027\. Kylpylä on tällöin kokonaan suljettu! 11\.1\.2027 alkaen Ma-to: ([\d.-]+) Pe,la: ([\d.-]+) Su: ([\d.-]+) Pääsyliput Aikuinen 19 €/u
+      ? /Aukioloajat 3\.1\.(?:2027)? saakka Ma-pe: 15\.00-20\.00 La: 12\.00-20\.00 Su: 12\.00-19\.00 👉 Klikkaa tästä ja katso poikkeavat aukioloajat 20\.12\.-10\.1\. HUOM\. Kylpylässä on huoltotauko 4\.-10\.1\.2027\. Kylpylä on tällöin kokonaan suljettu! 11\.1\.(?:2027)? alkaen Ma-to: ([\d.-]+) Pe,la: ([\d.-]+) Su: ([\d.-]+) Pääsyliput Aikuinen 19 €/u
       : /Aukioloajat Ma-pe: ([\d.-]+) La: ([\d.-]+) Su: ([\d.-]+) 👉 Klikkaa tästä ja katso poikkeavat aukioloajat 20\.12\.-10\.1\. HUOM\. Kylpylässä on huoltotauko 4\.-10\.1\.2027\. Kylpylä on tällöin kokonaan suljettu! Pääsyliput Aikuinen 19 €/u);
     if (!$('a[href]').toArray().some(el => $(el).attr("href") === kruunuNotice)) throw Error("Kruunupuisto holiday link changed");
     const notice = spaPage(extraHtml, kruunuNotice, "Poikkeavat aukioloaikamme - Kruunupuisto");
@@ -745,7 +772,8 @@ function adapter(id, url, title, through, read, options = {}) {
         // The weekly page only confirms this week's ordinary opening.
         // Keep reviewed holiday hours and the pending Epiphany question.
         for (const prior of section.exceptions ?? []) {
-          if (prior.from !== prior.to || prior.to < today || !["entry","swim"].includes(prior.kind)) continue;
+          if (prior.from !== prior.to || (prior.to < today && prior.to < result.hours[0].validFrom) ||
+              !["entry","swim"].includes(prior.kind)) continue;
           if (prior.from === "2027-01-06" && prior.unconfirmed && prior.from > result.hours[0].validTo)
             result.exceptions.push({...prior});
           const end = {"2026-12-31":1260,"2027-01-01":1320}[prior.from];
@@ -788,6 +816,11 @@ function adapter(id, url, title, through, read, options = {}) {
       assertEdition(source, through);
       if (dateIn(source) < "2026-12-11" || source.url !== url || facilityId !== id) throw new Error("Unexpected spa source or date");
       const schedule = read(spaPage(html, url, title, options.pageOptions), extraHtml, source);
+      // Keep canonical source ownership for the venue, with the exact
+      // selected dated page as additional provenance beside it.
+      if ((id==="fi-ruissalon-kylpyla"||id==="fi-naantalin-kylpyla") &&
+          dateIn(source)>=sunbornSelectedWeekFrom)
+        schedule.hoursSupplement={url:sunbornWeekPage(url,source),checkedAt:source.checkedAt};
       if (id==="fi-regatta-spa" && dateIn(source)>="2026-12-31" &&
           schedule.exceptions.some(e=>e.from==="2026-12-31" && !e.unconfirmed) &&
           reviewedArticleFingerprint(html,url).digest!=="add173c5e80410c6ed9aeb7f3a9d1ab7fed4b14949110062badbcedf85cd8ed5")
@@ -822,9 +855,10 @@ export const spaAdditions = [
   adapter("fi-rokuan-kylpyla", "https://www.rokua.com/aukioloajat/", "Aukioloajat - Rokua", "2027-01-31", rokua),
   adapter("fi-naantalin-kylpyla", "https://www.naantalispa.fi/info/aukioloajat/",
     "Aukioloajat - Naantalin Kylpylä - Naantali Spa & Hotel", "2027-01-31", naantali,
-    { extraUrl: "https://www.naantalispa.fi/kylpylan-altaat/" }),
+    sunbornReadOptions("https://www.naantalispa.fi/info/aukioloajat/","https://www.naantalispa.fi/kylpylan-altaat/")),
   adapter("fi-ruissalon-kylpyla", "https://ruissalospa.fi/info/aukioloajat/",
-    "Aukioloajat - Ruissalon Kylpylä - Ruissalo Spa Hotel", "2027-01-31", ruissalo),
+    "Aukioloajat - Ruissalon Kylpylä - Ruissalo Spa Hotel", "2027-01-31", ruissalo,
+    sunbornReadOptions("https://ruissalospa.fi/info/aukioloajat/")),
   adapter("fi-saaristokylpyla-kasnas", "https://kasnas.com/fi/spa/aukioloajat-ja-ajankohtaista-kylpyla",
     "Kasnäs", "2027-01-31", kasnas, { pageOptions: { canonicalOptional: true } }),
 adapter("fi-scandic-aulangon-kylpyla", "https://www.scandichotels.com/fi/hotellit/scandic-aulanko/kylpyla",

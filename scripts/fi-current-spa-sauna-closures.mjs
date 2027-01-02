@@ -18,9 +18,9 @@ export const spaSaunaClosureSpecs=[
   priorGeneratedNote:saarOldNote,
   note:"Kylpylän altaat ovat suljettuina toistaiseksi peruskorjauksen vuoksi; hotelli tiedottaa avaamisajankohdasta aikataulun tarkentuessa. Hotellivieraiden sauna-, pesu- ja pukuhuonetilat avattiin 18.12.2026; hotellivieraille saunat päivittäin klo 16–21, 10 €/henkilö, ei uintia. Ulkopuolisten saunavuoroja ei ole vahvistettu. Aurora Spa -hoito-osasto palvelee erikseen; hoidot eivät ole uintia."},
  {id:"fi-rauhaniemen-kansankylpyla-tampere",name:"Rauhaniemen kansankylpylä",operators:["","TaTU Tampere Ry"],code:"837",facts:rauhaOld,address:"Rauhaniementie 24, Tampere",environment:"indoor",
-  website:rauhaOld,url:"https://rauhaniemi.net/",title:"Etusivu - Rauhaniemen kansankylpylä",digest:"db3774c88a3494e9536275adbc82628fcef53b4d26d6776933dfe356313c9752",through:"2027-02-28",saunaOnly:true,
+  website:rauhaOld,url:"https://rauhaniemi.net/",title:"Etusivu - Rauhaniemen kansankylpylä",digest:["db3774c88a3494e9536275adbc82628fcef53b4d26d6776933dfe356313c9752","26ac5271cf2eb246d07bca6c0a7fb066b0da1ccbf1af2abca71558b8eb1103e4"],through:"2027-02-28",saunaOnly:true,
   evidence:["Rauhaniemen Kansankylpylä on sulkeutunut remontin vuoksi!","Maanantai – perjantai: Suljettu Lauantai: Suljettu Sunnuntai: Suljettu"],
-  extraUrl:rauhaNews,extraTitle:"Rauhaniemen kansankylpylä on sulkeutunut remontin ajaksi 22.3.2026 alkaen - Rauhaniemen kansankylpylä",extraDigest:"87cd49964130a8f7d76a847a49ef01f1af44d154845e5847d402d9a1ca3069f1",
+  extraUrl:rauhaNews,extraTitle:"Rauhaniemen kansankylpylä on sulkeutunut remontin ajaksi 22.3.2026 alkaen - Rauhaniemen kansankylpylä",extraDigest:["87cd49964130a8f7d76a847a49ef01f1af44d154845e5847d402d9a1ca3069f1","43fa5eda748356f0760b7ac8e3862c6035e89cfb0d9861c740bec280ce57b2d8"],
   extraEvidence:["Tavoitteena on, että uudistunut kokonaisuus valmistuu maaliskuussa 2027","jonka jälkeen rakennus päästään kalustamaan ja ottamaan käyttöön."],
   previous:[{text:"Saunat on suljettu remontin vuoksi. Arvioitu avaus on keväällä 2027.",url:rauhaOld}],
   priorNotes:["Saunat on suljettu remontin vuoksi. Arvioitu avaus on keväällä 2027.","Suljettu remontin vuoksi 22.3.2026 alkaen; avautumispäivää ei ole julkaistu (tarkistettu 12.12.2026)."],
@@ -45,7 +45,7 @@ function result(s,source,note=s.note){
 }
 function proof(html,url,title,digest,evidence){
   const p=winterDocument(html);
-  return p.title===title&&p.digest===digest&&evidence.every(x=>p.text.includes(x))&&typeof p.canonical==="string"&&new URL(p.canonical,url).href===url;
+  return p.title===title&&[].concat(digest).includes(p.digest)&&evidence.every(x=>p.text.includes(x))&&typeof p.canonical==="string"&&new URL(p.canonical,url).href===url;
 }
 export function spaSaunaClosurePool(s,digests={}){
   return {id:s.id,url:s.url,extraUrl:s.extraUrl,through:s.through,

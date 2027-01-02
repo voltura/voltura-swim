@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { spaAdditions } from "../scripts/fi-spa-additions.mjs";
+import { spaAdditions, sunbornWeekPage } from "../scripts/fi-spa-additions.mjs";
 import { spaFilterSources, applySpaFilters } from "../scripts/fi-spa-filters.mjs";
 
 const checkedAt = "2026-12-11T12:00:00Z";
@@ -129,6 +129,35 @@ test("Sunborn weekly pages carry their stated validity; holidays unconfirmed", (
   assert.equal(n.ownsPrevious({ exceptions: [{ from: "2027-01-01", to: "2027-01-01", intervals: [] }] }, parsed, "2026-12-28T12:00:00Z"), false);
 });
 
+test("Sunborn selects the explicit current ISO week across the New Year", async () => {
+  const r=venue("ruissalon"),n=venue("naantalin");
+  const source={url:r.url,checkedAt:"2027-01-02T05:30:00Z"};
+  const next={url:r.url,checkedAt:"2027-01-04T05:30:00Z"};
+  assert.equal(sunbornWeekPage(r.url,source),r.url+"?week=2026-53");
+  assert.equal(sunbornWeekPage(r.url,next),r.url+"?week=2027-01");
+  const main=html(r,"28.12.2026-3.1.2027 (vko 53) Kylpylän altaat ja saunat Ma-La 8-21 Su 9-21");
+  const visited=[];
+  const opts={source,priorPage:async address=>{visited.push(address);return main;},canStartSource:()=>true};
+  const pages=await r.readPages(opts);
+  assert.deepEqual(visited,[r.url+"?week=2026-53"]);
+  const result=r.parse(pages[0],source,r.id,pages[1]);
+  assert.equal(result.hours[0].validTo,"2027-01-03");
+  assert.equal(result.hoursSupplement.url,visited[0]);
+  assert.throws(()=>r.parse(main.replace("28.12.2026-3.1.2027 (vko 53)","3.-9.1.2028 (vko 1)"),source,r.id));
+  visited.length=0;
+  await n.readPages({...opts,source:{...source,url:n.url}});
+  assert.deepEqual(visited,[n.url+"?week=2026-53",n.extraUrl]);
+  const nSource={...source,url:n.url};
+  const rows="Saunat ja altaat Pe-la klo 20-22 ikäraja 18 vuotta Ma-To 8-20.45 Pe-La 8-21.45 Su 8-20.45 Kassa ja info: Spa & Wellness Center Ma-To 8-19.45 Pe-La 8-20.45 Su 8-19.45";
+  const nPage=html(n,"28.12.2026-3.1.2027 (vko 53) "+rows);
+  const extra=html({url:n.extraUrl,title:"Kylpylän altaat - saunat ja altaat | Naantalin Kylpylä - Naantali Spa & Hotel"},rows);
+  const priorSource={url:n.url,checkedAt:"2026-12-12T23:35:00.000Z"};
+  const previous={sources:{hours:priorSource},hours:[{kind:"swim",source:priorSource}],exceptions:[
+    {from:"2027-01-01",to:"2027-01-01",kind:"swim",intervals:[{start:480,end:1320}],source:priorSource}]};
+  const now=n.parse(nPage,nSource,n.id,extra);
+  assert.ok(n.ownsPrevious(previous,now,new Date(nSource.checkedAt)));
+  assert.deepEqual(now.exceptions.find(e=>e.from==="2027-01-01"&&e.kind==="swim"),previous.exceptions[0]);
+});
 test("Naantali dated Christmas seeds cannot be overwritten in weeks 52/53", () => {
   // Current catalogue seed exceptions (C 1017 r2, verified programme
   // pages): confirmed dated rows + 6.1 unconfirmed. The collector only

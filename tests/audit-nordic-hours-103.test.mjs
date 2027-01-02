@@ -1865,6 +1865,10 @@ test("Kruunupuisto separates New Year, maintenance and the longer Friday and Sat
   assert.deepEqual(get("2027-01-15"),[{start:720,end:1260}]);
   assert.deepEqual(get("2027-01-16"),[{start:720,end:1260}]);
   assert.deepEqual(get("2027-01-17"),[{start:720,end:1140}]);
+  const yearless = text.replace("3.1.2027 saakka","3.1. saakka").replace("11.1.2027 alkaen","11.1. alkaen");
+  assert.deepEqual(parseSpa(pool,yearless,extra),parseSpa(pool,text,extra));
+  assert.throws(() => parseSpa(pool,yearless,extra.replace("3.1.2027","3.1.2028")));
+  assert.throws(() => parseSpa(pool,yearless.replace("11.1. alkaen","12.1. alkaen"),extra));
   assert.throws(() => parseSpa(pool,text.replace("11.1.2027","12.1.2027"),extra));
   assert.throws(() => parseSpa(pool,text,extra.replace("4.-10.1.2027","4.-11.1.2027")));
 });
