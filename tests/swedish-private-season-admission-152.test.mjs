@@ -43,3 +43,16 @@ test("Ursand partial current child waiver is not free public pool admission",()=
  assert.ok(a.terms[0].includes("Vuxen- och övriga entrépriser är inte publicerade"));
  assert.ok(a.terms[1].includes("Poolentré ingår inte"));
 });
+test("Standing lodging inclusion does not publish the old 2026 day tariff as current",()=>{
+ for(const id of ["first-camp-orsa-utomhusbad","rostanga-friluftsbad"]){
+  const a=parsePrivateSeasonArticle152(exact(id),privateSeasonRules152[id],today);
+  assert.equal(a.prices.length,1);assert.ok(a.prices[0].includes("ingår"));
+  assert.ok(a.terms[1].includes("2026"));assert.ok(a.terms[1].includes("inte bekräftade 2027"));
+  assert.ok(!a.prices.some(p=>/\d+ kr/u.test(p)));
+ }
+ for(const id of ["dafto-resort-poolomrade","raa-vallar"]){
+  const a=parsePrivateSeasonArticle152(exact(id),privateSeasonRules152[id],today);
+  assert.equal(a.prices.length,1);assert.ok(a.prices[0].includes("ingår"));
+  assert.ok(a.terms.some(t=>t.includes("dagsbesökare")));
+ }
+});

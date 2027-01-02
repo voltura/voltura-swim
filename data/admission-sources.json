@@ -2415,7 +2415,14 @@
   "dafto-resort-poolomrade": [
     {
       "url": "https://www.dafto.se/gora/poolomrade",
-      "title": "Priser och badentré"
+      "title": "Poolentré 2027 – ingår för boende",
+      "format": "privateSeasonStanding152",
+      "heading": "Boende och begränsade dagsbesök",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "dalbybadet": [
@@ -3219,16 +3226,14 @@
   "first-camp-orsa-utomhusbad": [
     {
       "url": "https://firstcamp.se/destinationer/orsa-dalarna/aktiviteter",
-      "title": "Säsongens publicerade badentré för dagbesökare",
-      "selector": "html:has(head link[rel=canonical][href='https://firstcamp.se/destinationer/orsa-dalarna/aktiviteter']) li:has(h3:contains('Pool')):has(p:contains('Öppettider {year}')):has(p:contains('Poolentré ingår för alla boende gäster!'))",
-      "calendarYear": true,
-      "rows": "p",
-      "lineBreakRows": true,
+      "title": "Poolentré – ingår för boende",
+      "format": "privateSeasonStanding152",
+      "heading": "Boende och senast visade dagsbesöksvillkor",
       "prices": true,
-      "priceRows": "^(?:Barn/senior|Vuxen): \\d+ kr$",
-      "terms": "^Då är du välkommen i mån av plats, för att poolområdet och vår destination är och ska vara en trygg och säker plats för alla semesterfirare[.]$",
-      "requireTerms": true,
-      "requiredPriceRows": 2
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "first-camp-sommarvik-utomhusbad": [
@@ -9515,7 +9520,14 @@
   "raa-vallar": [
     {
       "url": "https://firstcamp.se/destinationer/raa-vallar-helsingborg/aktiviteter",
-      "title": "Priser och badentré"
+      "title": "Poolentré – ingår för boende",
+      "format": "privateSeasonStanding152",
+      "heading": "Poolentré för boende och dagsbesökare",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "vinslovs-friluftsbad": [
@@ -9822,14 +9834,14 @@
   "rostanga-friluftsbad": [
     {
       "url": "https://firstcamp.se/destinationer/rostanga-soderasen/aktiviteter",
-      "title": "Priser och badentré",
+      "title": "Poolentré – ingår för boende",
+      "format": "privateSeasonStanding152",
+      "heading": "Boende och senast visade dagsbesöksvillkor",
       "prices": true,
-      "heading": "Pool",
-      "selector": ".group:has(h3:contains(Pool)):has(p:contains(Priser för allmänheten))",
-      "rows": "p",
-      "lineBreakRows": true,
-      "priceRows": "^(?:Barn upp till 2 år|Barn 2 till 14 år|Från 14 år|Familj)",
-      "validTo": "2026-12-31"
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "ryssby-simhall": [
