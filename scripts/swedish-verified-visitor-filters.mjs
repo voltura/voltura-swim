@@ -16,6 +16,7 @@ import { collectUppsalaLiftNotice } from "./swedish-uppsala-lift-notice.mjs";
 import { collectParkmollanCourseAccess } from "./swedish-parkmollan-course-access.mjs";
 import { collectDjuronasetInventory } from "./swedish-djuronaset-inventory.mjs";
 import { collectLognasInventory } from "./swedish-lognas-inventory.mjs";
+import { collectBalstaRehabWhirlpool } from "./swedish-balsta-rehab-whirlpool.mjs";
 import { collectAdditionalHotelBuildingAccess } from "./swedish-additional-hotel-building-access.mjs";
 import { collectVoteBuildingAccess } from "./swedish-vote-building-access.mjs";
 import { collectElementsStockholmWater } from "./swedish-elements-stockholm-water.mjs";
@@ -1187,6 +1188,7 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectFilbornaWater(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectDjuronasetInventory(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectLognasInventory(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectBalstaRehabWhirlpool(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectSanktJorgenPoolWater(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectVitaNetworkWater(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectSnackvikenWater(facility, previous, stamp, fetchOfficial, tryOptional);
