@@ -14588,6 +14588,17 @@
       "priceRows": "^Dagsentré för (?:vuxen|barn)",
       "validTo": "2026-12-31",
       "requiredPriceRows": 2
+    },
+    {
+      "url": "https://www.uddevalla.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/landbadet.html",
+      "title": "Senast publicerade badentré – Landbadet",
+      "format": "landbadetStanding144",
+      "heading": "Publicerade entréavgifter för säsongsbad",
+      "prices": true,
+      "requiredPriceRows": 6,
+      "requiredTermRows": 1,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "hafstens-poolomrade": [
