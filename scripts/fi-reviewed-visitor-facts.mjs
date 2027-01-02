@@ -1240,6 +1240,18 @@ const reviewedVisitorFacts = [
         checkedAt:"2027-01-01T11:53:57.111Z",digest:"3c8d35aad595517081020b059e5b92db7653e80d1c4f3efb2d892bce9238ee7a",
         negativeProofThrough:"2027-06-30",amenities:{hotTub:false},
         amenityNotes:{hotTub:"FitPitin nykyisen tilojen ja varusteiden kuvauksen sekä LIPASin 1.1.2027 tarkistetun allasmäärän mukaan Kilon uimahallissa on yksi neliratainen, vajaan 25 m:n uima-allas (27–28 °C). Erillistä lämmintä poreallasta tai poreammetta ei ole. Tieto koskee ennakkoon varattavaa Kilon allastilaa."}},
+      // FitPit describes the entire reserved wet-area offer; retain its actual
+      // 1 Jan direct receipt above. The property owner and leasing agent
+      // independently confirm the office lunch restaurant is distinct from
+      // the adjacent hobby building with pool, gym and club rooms.
+      // https://sponda.fi/en/property/espoo-kilo-kutojantie-2/
+      // reviewed 2027-01-02T07:17:34.463Z SHA256 3b206dbc1cec8382f71680cb6adfe7e7436947ee5ba3aed5424c04a07813d450.
+      // https://finland.cushmanwakefield.com/toimitilat/espoo/nihtisilta/kutojantie%2B2/22213/
+      // reviewed 2027-01-02T07:17:35.062Z SHA256 56010536bb13938b0f8b63bea770bc2527dd11d70a6c6cba3235dc85d424825e.
+      {url:"https://www.fitpit.fi/fi/kilon-uimahalli",sectionId:"fi-kilon-uimahalli",
+        checkedAt:"2027-01-01T11:53:57.111Z",digest:"3c8d35aad595517081020b059e5b92db7653e80d1c4f3efb2d892bce9238ee7a",
+        scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{cafe:false},
+        amenityNotes:{cafe:"FitPitin ennakkoon varattava Kilon uimahalli (Kutojantie 2E) käsittää yhden uima-altaan ja kaksi saunallista pukuhuonetta; omaa kahvilaa tai kioskia ei ole tässä allastilapalvelussa. Spondan kiinteistön ja sen vuokrausedustajan 2.1.2027 tarkistetut tiedot erottavat toimistorakennuksen Compass Groupin henkilöstöravintolan viereisestä harrastetalosta, jossa on lisäksi kuntosali ja kerhotiloja. Näiden palvelujen käyttöoikeutta ei ole vahvistettu uimavaraukselle."}},
     ]},
   {section:"fi-imatran-uimahalli",name:"Imatran uimahalli",address:"Kotipolku 2, 55120 IMATRA",code:"153",
     environment:"indoor",website:"https://www.imatra.fi/kulttuuri-ja-liikunta/liikunta/sisaliikuntapaikat/uimahalli-ja-urheilutalo",
