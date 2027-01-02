@@ -6894,3 +6894,15 @@ finnishTicketTables.push({section:"fi-monninkylan-maauimala",facility:"fi-monnin
     "Kausikortit Perhekausikortti 120 € Lapsi 45 € Eläkeläiset, työttömät, varushenkilöt, opiskelijat ja erityisryhmäläiset (henkilökohtainen) 50 € Aikuinen 85 €"],
   offers:[monninkylaPrior142],updated:[{...monninkylaPrior142,terms:["Kunnan sivun 2.1.2027 tarkistettu julkaistu hinnasto 1.6.2026 alkaen. Kesäkauden 2027 aukioloa tai lopullisia hintoja ei ole vahvistettu; tarkista ennen käyntiä.","Maksutavat: kortti, käteinen, Smartum ja Epassi; korttimaksua suositellaan."]},
     {title:"Maauimalan kausikortit (julkaistu hinnasto 1.6.2026 alkaen)",prices:["Aikuinen 85 €","Lapsi 45 €","Eläkeläiset, työttömät, varushenkilöt, opiskelijat ja erityisryhmäläiset (henkilökohtainen) 50 €","Perhekausikortti 120 €"],terms:["Kesäkauden 2027 korttimyyntiä tai lopullisia hintoja ei ole vahvistettu."]}],through:"2027-03-31"});
+
+// The current designated operator's standing outdoor admission table remains
+// published independently of its withdrawn ordinary summer opening hours.
+// Two identical native reads 2027-01-02T05:54:12.438Z and 05:54:24.757Z,
+// byte SHA 7a633fcc8091397f98c9bfa88a4547eed50c9e8ccc6b1b30b3a8589e45e0c0da.
+// Municipality directs current pool pricing to this precise operator:
+// https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/uinti/ahveniston-maauimala/
+const ahvenistoPrior142={title:"Maauimalan hinnasto, yksittäisliput",prices:["Aikuiset 5,10 €","Lapset/opiskelijat 3,50 €","Alle 4-vuotiaat ilmaiseksi aikuisen seurassa","Perhelippu (2 aikuista + 2 lasta) 15 €","Eläkeläiset (klo 8–16) 3,50 €","Varusmiehet, työttömät 3,50 €","Saattaja 2 €","Sarjakortti 10x: aikuiset 45 €, lapset ja alennusryhmät 30 €"],terms:["Vesiesterata 5 €/päivä maauimalalipun lisäksi.","Kausikohde; hinnasto päiväämätön, tarkista ennen kesää 2027."]};
+finnishTicketTables.push({section:"fi-ahveniston-maauimala",facility:"fi-ahveniston-maauimala",owner:"Ahveniston maauimala",operator:"Hämeenlinna",code:"109",name:"Ahveniston maauimala",website:"https://api.lipas.fi/v1/sports-places/515409",address:"Olympiakatu 18-20, 13130 Hämeenlinna",environment:"outdoor",
+  url:"https://www.appara.fi/ahveniston-maauimala",checkedAt:"2027-01-02T05:54:24.757Z",digest:"dc15ddd403f212f0b5cd414834ea8c525f07d8466044442236956d962a6781ce",
+  evidence:["Ahveniston maauimalassa on yksi suuri allas","Maauimalan hinnasto Yksittäisliput Tyyppi Hinta Aikuiset 5,10€ Lapset/Opiskelijat 3,5€ Alle 4v lapset Ilmaiseksi aikuisen seurassa Perhelippu (2aik + 2 lasta) 15€ Eläkeläiset (klo 8-16) 3,5€ Varusmiehet, työttömät 3,5€ Saattaja 2€ Sarjakortit (10x) Tyyppi Hinta Aikuiset 45€ Lapset ja alennusryhmät 30€","Pääset vesiesterataan 5e/päivä hintaan, normaalin maauimalalipun lisäksi."],
+  offers:[ahvenistoPrior142],updated:[{...ahvenistoPrior142,terms:["Vesiesterata 5 €/päivä maauimalalipun lisäksi.","Kausikohde. Operaattorin 2.1.2027 tarkistettu julkaistu, päiväämätön hinnasto; kesäkauden 2027 lopullisia hintoja eikä aukioloa ole vahvistettu. Tarkista ennen käyntiä."]}],through:"2027-03-31"});

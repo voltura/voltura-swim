@@ -19,3 +19,10 @@ test("Monninkylä proof requires full exact current named standing article",()=>
  assert.throws(()=>applyFinnishTicketPage({sectionId:s.id,url:item.url,item:synthetic},s,html.replace("Aikuinen 6 €","Aikuinen 7 €"),at),/conditions changed/);
  assert.equal(applyFinnishTicketPage({sectionId:s.id,url:item.url,item:synthetic},s,html,at),true);
 });
+
+test("Ahvenisto current published undated outdoor tariff retains seasonal uncertainty",()=>{
+ const row=finnishTicketTables.find(r=>r.section==="fi-ahveniston-maauimala");const s={id:row.section,name:row.name,address:row.address,website:row.website,environment:row.environment,admission:row.offers.map(r=>({...structuredClone(r),url:row.url,checkedAt:"2026-12-12T04:04:00.000Z"})),hours:[{notes:["known closed season"]}]};const f={id:row.facility,name:row.owner,operator:row.operator,municipalityCode:row.code,sections:[s]},c={market:"fi",facilities:[f]},before=structuredClone(s);
+ assert.equal(finnishTicketPages("fi",f,new Date(Date.parse(row.checkedAt)-1).toISOString(),true).some(p=>p.item===row),false);
+ assert.equal(applyReviewedFinnishTickets(c,row.checkedAt),true);assert.deepEqual(s.admission,row.updated.map(r=>({...r,url:row.url,checkedAt:row.checkedAt})));assert.deepEqual(s.admission[0].prices,before.admission[0].prices);assert.match(s.admission[0].terms[1],/lopullisia hintoja eikä aukioloa ole vahvistettu/);assert.deepEqual({...s,admission:before.admission},before);
+ const html="<title>Ahveniston maauimala</title><main>"+row.evidence.map(v=>"<p>"+v+"</p>").join("")+"</main>";const synthetic={...row,digest:finnishTicketArticle(html,row.url).digest};assert.throws(()=>applyFinnishTicketPage({sectionId:s.id,url:row.url,item:synthetic},s,html.replace("Aikuiset 5,10€","Aikuiset 6,10€"),row.checkedAt),/conditions changed/);
+});
