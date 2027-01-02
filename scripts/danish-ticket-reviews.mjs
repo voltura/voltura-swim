@@ -5886,3 +5886,27 @@ danishTicketReviews.push({
     previousAlternatives:structuredClone(old.previousAlternatives),
   });
 }
+
+// Romulus publishes a complete ordinary guest tariff on its current Danish
+// spa page, independently distinct from lunch bundles and overnight stays.
+// The exact former receipt was just a "from" amount for lunch, and the specific
+// current meal page has changed (native exact reviewed digest
+// f88a05b3b1d77aee53cab603b4a81ab25a13a4c59ae6a7503500c017eba73794).
+// Do not label meal prices as ordinary entrance or extend an undated tariff.
+{
+ const old=danishTicketReviews.find(r=>r.sectionId==="dk-romulus"&&r.digest==="0460b8320bf8d1fcdf6fb6d250b2d9da52198f4cef8395154aba1eac67d3dbbc");
+ if(!old)throw Error("Missing exact prior Romulus lunch teaser");
+ const checkedAt="2027-01-02T02:34:30Z";
+ old.until=checkedAt;
+ danishTicketReviews.push({
+  sectionId:old.sectionId,url:old.url,destination:old.destination,checkedAt,
+  until:"2027-04-30T22:00:00Z",digest:"cf1991f89bf95ba67806fe3e0dd7ad3a247380f4a0b0b102233f6c0a84341fe6",
+  proofs:["Pris for entré til Romulus Boende gæster: Alle dage DKK 200 Øvrige gæster: Mandag - torsdag DKK 400 (Helligdage DKK 500) Fredag - søndag DKK 500","Aldersgrænse minimum 16 år. Entré til Romulus kan ikke forudbestilles. I sjældne tilfælde kan der forekomme ventetid."],
+  previous:{url:old.url,checkedAt:"2027-01-01T05:15:56.714Z",...structuredClone(old.offer)},
+  previousAlternatives:[{url:old.url,checkedAt:old.checkedAt,...structuredClone(old.offer)}],
+  offer:{title:"Entré til Romulus",scope:"Operatørens aktuelt viste almindelige spaentré, uden frokost",
+   prices:["Boende gæster: 200 kr. alle dage.","Øvrige gæster: 400 kr. mandag–torsdag; 500 kr. på helligdage og fredag–søndag."],
+   terms:["Minimum 16 år for denne entré. Købes ved ankomst; kan ikke forudbestilles, og ventetid kan forekomme. Behandlinger aftales særskilt.","Den viste almindelige prisliste er udateret. Kontrollér aktuelle priser og adgang hos Romulus. Særlige familieaftener, frokostpakker og overnatningspriser følger særskilte vilkår."]
+  },
+ });
+}

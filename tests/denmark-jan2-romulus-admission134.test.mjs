@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/dk/catalog.v1.json" with {type:"json"};
+import {applyNordicTicketReview,recordNordicTicket,nordicTicketReviews} from "../scripts/nordic-reviewed-tickets.mjs";
+const id="dk-romulus",at="2027-01-02T05:30:00Z";
+const old=nordicTicketReviews.get(id)[0],r=nordicTicketReviews.get(id).at(-1);
+test("Ordinary Romulus guest tariff replaces only the exact old owned lunch teaser",()=>{
+ const f=seed.facilities.find(x=>x.id===id),s=f.sections.find(x=>x.id===id),e={facility:f,section:s};
+ const d=structuredClone(s);d.admission=[structuredClone(r.previous)];
+ assert.equal(applyNordicTicketReview("dk",f,d,e,at),true);
+ assert.deepEqual(d.admission,[{url:r.url,checkedAt:r.checkedAt,...r.offer}]);
+ assert.match(d.admission[0].prices[0],/200 kr/);
+ assert.match(d.admission[0].prices[1],/400 kr.*500 kr/);
+ assert.ok(d.admission[0].terms.some(x=>x.includes("Minimum 16 år")));
+ const unrelated=structuredClone(s);unrelated.admission=[{...r.previous,title:"Independent other offer"}];
+ assert.equal(applyNordicTicketReview("dk",f,unrelated,e,at),false);
+ const wrong=structuredClone(s);wrong.address="Incorrect address";
+ assert.equal(applyNordicTicketReview("dk",f,wrong,e,at),false);
+ const stale=structuredClone(s);stale.admission=[structuredClone(r.previous)];
+ assert.equal(recordNordicTicket(stale,r,{url:r.url,checkedAt:"2026-12-31T22:00:00Z"},true),false);
+ assert.equal(recordNordicTicket(stale,r,{url:r.url,checkedAt:r.until},true),false);
+ assert.equal(recordNordicTicket(stale,r,{url:r.url,checkedAt:at},true),true);
+ assert.equal(old.until,r.checkedAt);
+});
