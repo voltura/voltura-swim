@@ -460,6 +460,23 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.equal(review.entries[0].url,"https://ikikiuas.fi/portfolio/kiulu-otalammen-rantasauna/");
       reviewId+=review.reservationOnly?":reserved":":public";
     }
+    if(section.id==="fi-kokemaen-uimahalli"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      const old=modes.find(r=>r.address==="Haapionkatu 13, 32800 KOKEMÄKI");
+      const current=modes.find(r=>r.address==="Koulupolku 5, 32800 Kokemäki");
+      assert.equal(old.entries[0].correctedAddress,current.address);
+      assert.deepEqual(current.entries[0].amenities,{gym:false});
+      reviewId+=review.address===old.address?":old-address":":corrected-address";
+    }
+    if(section.id==="fi-pitkajarven-sauna-kokemaki"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(modes.map(r=>r.address),[null,"Urheilutie 15, 32810 Peipohja"]);
+      assert.deepEqual(modes[0].entries,modes[1].entries);
+      assert.deepEqual(review.entries[0].amenities,{gym:false,hotTub:false,divingTower:false});
+      reviewId+=review.address===null?":addressless":":addressed";
+    }
     if(section.id==="fi-ouluntullin-avantosaunat"){
       const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
       assert.equal(modes.length,2);
@@ -836,6 +853,7 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       reviewId==="fi-luoto-kuopio:historical"?"2027-01-01T16:12:15.999Z":
       reviewId==="fi-teivaan-hehku-lahti:historical-addressless"?"2027-01-02T10:09:22.070Z":
       reviewId==="fi-lainesauna:historical-address"?"2027-01-02T09:44:00.000Z":
+      reviewId==="fi-kokemaen-uimahalli:old-address"?"2027-01-02T10:28:00.532Z":
       reviewId==="fi-ouluntullin-avantosaunat:old-address"?"2027-01-02T02:30:05.445Z":
       reviewId==="fi-keitelen-avantouintipaikka:old-address"?"2027-01-02T03:08:26.053Z":
       ["fi-kotkan-uimala-katariina","fi-katariinan-maauimala"].includes(reviewId)?"2027-01-01T16:48:07.770Z":"2027-01-02T18:00:00Z");
