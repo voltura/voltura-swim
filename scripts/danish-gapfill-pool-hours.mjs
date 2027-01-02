@@ -1005,7 +1005,12 @@ export function parseMariboPool(html, source, id) {
   const holidayFrom = "2026-12-28";
   const holidayTo = "2027-01-03";
   const localDay = dateIn(source, "Europe/Copenhagen");
-  const holidayWeek = localDay >= holidayFrom && localDay <= holidayTo;
+  const holidayWindow = localDay >= holidayFrom && localDay <= holidayTo;
+  const holidayWeek = holidayWindow && normalized($(rows[4]).text()).includes("Lukket 31. december");
+  // The operator restored its ordinary table on 2 January. The weekend
+  // hours match the previous holiday table exactly. Never accept this
+  // substitution before the holiday closures have passed.
+  if (holidayWindow && !holidayWeek && localDay < "2027-01-02") throw Error("Maribo New Year week programme changed");
   // The operator replaces the ordinary timetable with week 53, identifying
   // Thursday 31 December and Friday 1 January in the weekday rows.
   // Never apply those dates to the recurring January timetable.
@@ -1016,6 +1021,15 @@ export function parseMariboPool(html, source, id) {
     ["Lukket 31. december"],["Lukket 1. januar"],
     ["Kl. 7.00 – 9.00*","Kl. 11.00 – 14.00"],
     ["Kl. 7.00 -9.00*","Kl. 11.00 – 14.00"],
+  ];
+  const reviewedOrdinaryLines = [
+    ["Kl. 6.00 – 8.00*","Kl. 18.30 – 21.00"],
+    ["Kl. 6.00 – 8.00*","Kl. 13.30 – 16.00"],
+    ["Kl. 6.00 – 8.00*","Sauna Gus aften***","18.00 – 19.00***","19.00 – 20.00***"],
+    ["Kl. 6.00 – 8.00*","Kl. 10.00 – 12.00**","Kl. 13.30 – 16.00","Kl. 18.00 – 21.00"],
+    ["Kl. 6.00 – 8.00*","Kl. 15.00 – 18.00"],
+    ["Kl. 7.00 – 9.00*","Kl. 11.00 – 14.00"],
+    ["Kl. 7.00 – 9.00*","Kl. 11.00 – 14.00"],
   ];
   const week = Array(7).fill(null);
   rows.slice(1).forEach((row, index) => {
@@ -1034,6 +1048,7 @@ export function parseMariboPool(html, source, id) {
         return;
       }
     }
+    if (holidayWindow && !holidayWeek && JSON.stringify(lines.map(line => line.replace("7.00 -9.00", "7.00 – 9.00"))) !== JSON.stringify(reviewedOrdinaryLines[index])) throw Error("Maribo ordinary programme needs review");
     const slots = [];
     for (const line of lines) {
       if (/^Sauna Gus aften\*{3}$/u.test(line)) continue; // SaunaGus label: no swimming.
@@ -1075,11 +1090,34 @@ export function parseMariboPool(html, source, id) {
   const entryWeek = week.map(slots => slots.map(({ start, end }) => ({ start, end: end - 45 })).filter(slot => slot.start < slot.end));
   return {
     hours: [
-      regularHours("Offentlig svømning", "swim", week, editionStart, editionUntil, source),
-      regularHours("Sidste indgang", "entry", entryWeek, editionStart, editionUntil, source),
+      regularHours("Offentlig svømning", "swim", week, localDay >= "2027-01-02" ? "2027-01-02" : editionStart, editionUntil, source),
+      regularHours("Sidste indgang", "entry", entryWeek, localDay >= "2027-01-02" ? "2027-01-02" : editionStart, editionUntil, source),
     ],
     exceptions: [],
   };
+}
+
+// Keep the verified holiday data through the last exceptional day; the
+// operator's current ordinary weekend has exactly the same published slots.
+export function retainMariboHoliday(section, next) {
+  if (next.hours[0]?.validFrom !== "2027-01-02") return next;
+  if (!section.exceptions.length) return next;
+  const exceptions = [closedDay("2026-12-31"), closedDay("2027-01-01")];
+  const previous = section.hours.filter(row => row.validFrom === "2026-12-28");
+  const actual = JSON.stringify(section.exceptions);
+  const oldWeek = [
+    [[360,480],[1110,1260]], [[420,540],[540,780]], [[420,540],[540,780]], [], [],
+    [[420,540],[660,840]], [[420,540],[660,840]],
+  ];
+  const expected = [oldWeek,oldWeek.map(day=>day.map(([start,end])=>[start,end-45]))];
+  if (actual !== JSON.stringify(exceptions) || previous.length !== 2 ||
+      previous.some((row,i)=>row.kind !== ["swim","entry"][i] ||
+        !["2027-01-01","2027-01-03"].includes(row.validTo) ||
+        row.source.url !== mariboPoolUrl("dk-maribo-svoemmehal") ||
+        JSON.stringify(row.week) !== JSON.stringify(expected[i].map(day=>day.map(([start,end])=>({start,end})))))) {
+    throw Error("Independent Maribo holiday programme needs review");
+  }
+  return {...next,hours:[...previous.map(row=>({...row,validTo:"2027-01-01"})),...next.hours],exceptions:section.exceptions};
 }
 
 // ------------------------------------------------- Registry + batch runner

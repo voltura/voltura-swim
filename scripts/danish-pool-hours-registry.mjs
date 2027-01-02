@@ -78,7 +78,7 @@ import { lyngbyPool } from "./danish-gapfill-round5-pool-hours.mjs";
 // preserved verbatim and spa bathing is not presented as lap swimming.
 import { parseEsbjergPool, parseHjoerringPool, parseSonderborgPool, parseViborgPool } from "./danish-municipal-pool-hours.mjs";
 import { parseAlsikPool, parseDurupPool, parseErritsoePool, parseFredericiaPool, parseHaderslevPool,
-  parseKcsBadeland, parseKurbadLimfjorden, parseMariboPool, parseStribPool, parseTangsoePool } from "./danish-gapfill-pool-hours.mjs";
+  parseKcsBadeland, parseKurbadLimfjorden, parseMariboPool, retainMariboHoliday, parseStribPool, parseTangsoePool } from "./danish-gapfill-pool-hours.mjs";
 import { parseFladsaaPool } from "./danish-gapfill-round2-pool-hours.mjs";
 
 import {
@@ -217,6 +217,6 @@ export const danishPools = [
   { id: "dk-strib-svoemme-og-motionscenter", url: "https://lsok.dk/lsok-sport-kultur/organisation/aabningstider/", parse: parseStribPool },
   { id: "dk-alsik", url: "https://alsik.dk/alsik-spa/aabningstider/", parse: parseAlsikPool },
   { id: "dk-haderslev-svoemmehal", url: "https://www.haderslevic.dk/faciliteter/haderslev-svoemmehal", parse: parseHaderslevPool },
-  { id: "dk-maribo-svoemmehal", url: "https://maribohallerne.dk/svoemmehallen/", parse: parseMariboPool },
+  { id: "dk-maribo-svoemmehal", url: "https://maribohallerne.dk/svoemmehallen/", parse: parseMariboPool, retainRegular: retainMariboHoliday },
   { id: "dk-fladsaa-svoemmehal", url: "https://fladsaahallen.dk/", parse: parseFladsaaPool },
 ];

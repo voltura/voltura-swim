@@ -8,7 +8,7 @@ import {
   gapfillVenues, haderslevPoolUrl, hasleVandlandUrl, kcsBadelandUrl, kurbadLimfjordenUrl,
   mariboPoolUrl, oerestadPoolUrl, parseAlsikPool, parseBorupPool, parseDurupPool,
   parseErritsoePool, parseFredericiaPool, parseHaderslevPool, parseHasleVandland,
-  parseKcsBadeland, parseKurbadLimfjorden, parseMariboPool, parseOerestadPool,
+  parseKcsBadeland, parseKurbadLimfjorden, parseMariboPool, retainMariboHoliday, parseOerestadPool,
   parseStribPool, parseTangsoePool, refreshDanishGapfillPools, stribPoolUrl, tangsoePoolUrl,
 } from "../scripts/danish-gapfill-pool-hours.mjs";
 
@@ -443,4 +443,18 @@ test("Maribo New Year week is dated only, closes Dec 31 and Jan 1, and excludes 
   assert.throws(()=>parseMariboPool(mariboHtml,holidaySource,"dk-maribo-svoemmehal"));
   assert.throws(()=>parseMariboPool(html,{...holidaySource,checkedAt:"2027-01-04T10:00:00Z"},"dk-maribo-svoemmehal"));
   assert.ok(parseMariboPool(mariboHtml,{...holidaySource,checkedAt:"2027-01-04T10:00:00Z"},"dk-maribo-svoemmehal").hours.length===2);
+});
+
+test("Maribo ordinary schedule can return on January 2 with unchanged historical closures", async()=>{
+  const past={url:mariboPoolUrl("dk-maribo-svoemmehal"),checkedAt:"2027-01-01T10:00:00Z"};
+  const holiday=parseMariboPool(await readFile(new URL("./fixtures/maribo-new-year-2026-12-31.html",import.meta.url),"utf8"),past,"dk-maribo-svoemmehal");
+  const current={...past,checkedAt:"2027-01-02T04:49:48.887Z"};
+  const ordinary=parseMariboPool(mariboHtml,current,"dk-maribo-svoemmehal");
+  assert.deepEqual(ordinary.hours.map(row=>row.validFrom),["2027-01-02","2027-01-02"]);
+  assert.deepEqual(ordinary.hours.map(row=>row.week.slice(5)),holiday.hours.map(row=>row.week.slice(5)));
+  const combined=retainMariboHoliday(holiday,ordinary);
+  assert.deepEqual(combined.exceptions,holiday.exceptions);
+  assert.deepEqual(combined.hours.slice(0,2),holiday.hours.map(row=>({...row,validTo:"2027-01-01"})));
+  assert.deepEqual(retainMariboHoliday(combined,ordinary),combined);
+  assert.throws(()=>parseMariboPool(mariboHtml.replace("Kl. 15.00 – 18.00","Kl. 15.00 – 19.00"),current,"dk-maribo-svoemmehal"));
 });
