@@ -4906,6 +4906,8 @@ const reviewedVisitorFacts = [
         digest: "2cf56f938d0c3aed97e444311abea5da555ab320ec089dfd4b3d54313da2be70",
         classGuidance: "Voit seurata virtuaalivesijumppaa 25 metrin altaan näytöltä vesijumpparyhmien vuorojen ulkopuolella.",
         amenities: { classes: true } },
+      // Current municipal six named wet pools, separately owned hotel gym basement; current hotel explicitly separate pool access extra cost; municipal legal building scope confirms distinction.
+      {"url":"https://mustasaari.fi/hyvinvointi/uimahalli","sectionId":"fi-mustasaaren-uimahalli","checkedAt":"2027-01-02T08:06:00.000Z","digest":"e01f3eb8f7ace4731e4e22b99c3bfe269497700923d12fd2a1ca3cb09442ad20","scoped123Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Mustasaaren kunnan yleisen uimahallin oma allasosasto ei sisällä kuntosalia. Samassa rakennuksessa toimivan erillisen Hotel Vallonian kuntosali sijaitsee hotellin kellarikerroksessa; käyttöehdot tarkistetaan hotellista. Kunnan uimahallilippu ja hotellin palvelut ovat erillisiä."}},
     ] },
   { section: "fi-muuramen-uimahalli", name: "Muuramen uimahalli",
     code: "500", environment: "indoor", address: "Mäkeläntie 10, 40950 Muurame",
@@ -6922,6 +6924,8 @@ const reviewedVisitorFacts = [
         vierumakiAccessibility: true,
         amenities: { accessible: false },
         amenityNotes: { accessible: "Allasalueelle pääsee esteettömästi, mutta kaikkiin altaisiin kuljetaan portaita pitkin eikä esteetöntä saunomismahdollisuutta ole. Allasalueella voi käyttää suihkupyörätuolia ja rollaattoria." } },
+      // Current operator explicitly places both gyms at Urheiluhalli, outdoor gym beside it; separate combo ticket for swimming hall; campus map independently verifies separate building.
+      {"url":"https://vierumaki.fi/liikuntapalveluiden-paasivu/sisaliikunta-vierumaella/kuntosaliharjoittelu","sectionId":"fi-vierumaen-uimahalli","checkedAt":"2027-01-02T08:06:00.000Z","digest":"107d9b70983a4551d0388487b715802d4f61909a35c65a85ada406631f37ce26","scoped123Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Vierumäen varsinaisessa uimahallin ja kylpylän allasosastossa ei ole omaa sisäkuntosalia. Alueen sisäkuntosalit ja erillinen ulkotreenisali ovat Urheiluhallilla. Uimahalliin ja Urheiluhallin kuntosaleille on tarjolla yhdistelmälippu; muut Vierumäen majoitus- ja kylpyläpalvelut ovat erillisiä."}},
     ] },
   { section: "fi-viihdeuimala-rantakeidas", name: "Viihdeuimala Rantakeidas",
     code: "491", environment: "indoor", address: "Kunnanmäki 3, 50600 Mikkeli",
