@@ -6787,6 +6787,26 @@
       "terms": "^(?:Gratis, ingen anmälan|Fredagar kl[.] 17[.]00–18[.]00)$"
     }
   ],
+  "voco-stockholm-kista-spa": [
+    {
+      "url": "https://stockholmkistahotel.com/spa-etiquette",
+      "title": "Spaentré – barn 0–3 år",
+      "heading": "Åldersregler för spaentré",
+      "format": "vocoPartialSpa131",
+      "vocoProduct": "child",
+      "requiredPriceRows": 1,
+      "requiredTermRows": 2
+    },
+    {
+      "url": "https://www.stockholmkista.com/sv/spas/spa-visit",
+      "title": "Spaentré – hotellgästens tillägg",
+      "heading": "Hotellgäster – tilläggsentré och helgdag",
+      "format": "vocoPartialSpa131",
+      "vocoProduct": "hotel",
+      "requiredPriceRows": 2,
+      "requiredTermRows": 2
+    }
+  ],
   "lilla-sauna-sodermalm": [
     {
       "url": "https://lillasauna.se/bastu-stockholm",
