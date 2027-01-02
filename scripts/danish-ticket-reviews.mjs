@@ -5910,3 +5910,16 @@ danishTicketReviews.push({
   },
  });
 }
+
+// A fresh anonymous public shop observation of the exact holiday/weekend
+// products. Preserve the historical dated receipt; no 2027 year-wide tariff.
+{
+ const old=danishTicketReviews.find(r=>r.sectionId==="dk-koege-svoemmeland"&&r.digest==="359773ed08b06a10e423205fd0c85769929df742fc600ce018ca5100ffcc32ca");
+ if(!old)throw Error("Missing exact prior Køge web ticket receipt");
+ const checkedAt="2027-01-02T03:16:00Z";
+ old.until=checkedAt;
+ danishTicketReviews.push({...old,checkedAt,until:"2027-04-30T22:00:00Z",
+  digest:"a591c7ec2df619de5a208a27c66df8427439550233f9da14bbab15be2e4dba6e",
+  previous:{url:old.url,checkedAt:old.checkedAt,...structuredClone(old.offer)}
+ });
+}

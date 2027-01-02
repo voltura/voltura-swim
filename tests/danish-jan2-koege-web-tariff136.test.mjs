@@ -1,0 +1,25 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/dk/catalog.v1.json" with {type:"json"};
+import {applyNordicTicketReview,recordNordicTicket,nordicTicketReviews} from "../scripts/nordic-reviewed-tickets.mjs";
+import {nordicReviewedArticles} from "../scripts/nordic-reviewed-articles.mjs";
+const id="dk-koege-svoemmeland",at="2027-01-02T06:30:00Z";
+const old=nordicTicketReviews.get(id).find(x=>x.digest==="359773ed08b06a10e423205fd0c85769929df742fc600ce018ca5100ffcc32ca");
+const rule=nordicTicketReviews.get(id).at(-1);
+test("Køge renewed exact web weekend ticket, no ordinary tariff extrapolation",()=>{
+ const f=seed.facilities.find(x=>x.id===id),s=f.sections.find(x=>x.id===id),e={facility:f,section:s};
+ const d=structuredClone(s);d.admission=[structuredClone(rule.previous)];
+ assert.equal(applyNordicTicketReview("dk",f,d,e,at),true);
+ assert.deepEqual(d.admission,[{url:rule.url,checkedAt:rule.checkedAt,...rule.offer}]);
+ assert.deepEqual(rule.offer,old.offer);assert.equal(old.until,rule.checkedAt);
+ assert.match(rule.offer.scope,/ferietid eller weekend/);
+ assert.equal(nordicReviewedArticles("dk",f,at,true).find(p=>p.url===rule.url).rules.filter(r=>r.offer).length,1);
+ const unrelated=structuredClone(s);unrelated.admission=[{...rule.previous,title:"Independent other offer"}];
+ assert.equal(applyNordicTicketReview("dk",f,unrelated,e,at),false);
+ const wrong=structuredClone(s);wrong.address="Incorrect address";
+ assert.equal(applyNordicTicketReview("dk",f,wrong,e,at),false);
+ const stale=structuredClone(s);stale.admission=[structuredClone(rule.previous)];
+ assert.equal(recordNordicTicket(stale,rule,{url:rule.url,checkedAt:"2026-12-31T22:00:00Z"},true),false);
+ assert.equal(recordNordicTicket(stale,rule,{url:rule.url,checkedAt:rule.until},true),false);
+ assert.equal(recordNordicTicket(stale,rule,{url:rule.url,checkedAt:at},true),true);
+});
