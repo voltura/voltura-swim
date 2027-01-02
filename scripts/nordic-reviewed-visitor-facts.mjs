@@ -1,3 +1,5 @@
+import {applyKastrupSauna162} from "./danish-kastrup-sauna162.mjs";
+import {applySeawest162} from "./danish-seawest162.mjs";
 import {applySpaInventory161} from "./nordic-spa-inventory161.mjs";
 import {applyTommerup161} from "./danish-tommerup161.mjs";
 import {applyCapitalInventory161} from "./iceland-capital-inventory161.mjs";
@@ -540,6 +542,8 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if (recordNordicVisitorFacts(section, review, source, false, checkedAt)) changed = true;
   }
   if(applySpaInventory161(market,facility,section,entry,checkedAt))changed=true;
+  if(applySeawest162(market,facility,section,entry,checkedAt))changed=true;
+  if(applyKastrupSauna162(market,facility,section,entry,checkedAt))changed=true;
   return changed;
 }
 
