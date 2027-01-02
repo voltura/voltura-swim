@@ -1,3 +1,4 @@
+import {applyKaringsund158} from "./aland-karingsund158.mjs";
 import {applyNibe158} from "./danish-nibe158.mjs";
 import {applyUrrida158} from "./iceland-urrida158.mjs";
 import {applyHladir158} from "./iceland-hladir158.mjs";
@@ -304,6 +305,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyHeydalur156(market,facility,section,entry,checkedAt))changed=true;
   if(applyBakkaflot156(market,facility,section,entry,checkedAt))changed=true;
   if(applyGrettislaug156(market,facility,section,entry,checkedAt))changed=true;
+  if(applyKaringsund158(market,facility,section,entry,checkedAt))changed=true;
   if(applyNibe158(market,facility,section,entry,checkedAt))changed=true;
   if(applyUrrida158(market,facility,section,entry,checkedAt))changed=true;
   if(applyHladir158(market,facility,section,entry,checkedAt))changed=true;
