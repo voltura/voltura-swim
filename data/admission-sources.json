@@ -15777,5 +15777,31 @@
       "validFrom": "2027-01-02",
       "validTo": "2027-05-31"
     }
+  ],
+  "sarohus-saro-kalla-spa": [
+    {
+      "url": "https://sarohus.se/saro-kalla-spa/",
+      "title": "Särö Källa – spaentré för hotellgäster",
+      "format": "swedishScopedAdmission159",
+      "heading": "Säröhus hotellgästers spaentré",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-06-30"
+    }
+  ],
+  "paloma-pool-club-spa": [
+    {
+      "url": "https://www.thedockhotel.se/paket/day-spa",
+      "title": "Paloma Day Spa – aktuellt annonserat erbjudande",
+      "format": "swedishScopedAdmission159",
+      "heading": "Paloma Pool Club & Spa – utvald dagspa",
+      "prices": true,
+      "requiredPriceRows": 2,
+      "requiredTermRows": 2,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-01-31"
+    }
   ]
 }

@@ -1,6 +1,9 @@
 import {load} from "cheerio";
 import {nordicPageFingerprint} from "./nordic-page-fingerprint.mjs";
 const acticId="actic-friskvagen-varberg",rbuId="sundinska-vreten",obbolaId="obbolabadet";
+const saroId="sarohus-saro-kalla-spa",palomaId="paloma-pool-club-spa";
+const saro="https://sarohus.se/saro-kalla-spa/",saroPackages="https://sarohus.se/spapaket/",saroDay="https://sarohus.se/dagspa/";
+const paloma="https://www.thedockhotel.se/spa",palomaDay="https://www.thedockhotel.se/paket/day-spa",palomaBook="https://book.thedockhotel.se/?wid=f6aee12c-7782-4441-afab-4a21d947a71f";
 const city="https://www.actic.se/hitta-gym/gym-i-varberg/",venue=city+"varberg-friskvagen/",bath=venue+"bad/";
 const rbu="https://vastmanland.rbu.se/bad/",rbuAbout="https://vastmanland.rbu.se/om-oss/";
 const buddy="https://www.umea.se/omsorgochstod/funktionsnedsattning/fritidsaktiviteterochmotesplatser/kompiskortet.4.1c16b00a1742340e02e2446.html";
@@ -14,6 +17,8 @@ const exact=($,sel,v)=>$(sel).filter((_,e)=>shownText($(e))===v&&visible($(e)));
 export const scopedAdmissionRules159={
  [acticId]:{url:city,title:"Plus-medlemskap – gym och bad i Varberg",format:"swedishScopedAdmission159",heading:"Actic Varberg Plus – bad på Friskvågen",prices:true,requiredPriceRows:1,requiredTermRows:2,validFrom:"2027-01-02",validTo:"2027-05-31"},
  [rbuId]:{url:rbu,title:"RBU:s familjebad – två kostnadsfria provtillfällen",format:"swedishScopedAdmission159",heading:"Föranmälda provbad med RBU Västerås",prices:true,requiredPriceRows:1,requiredTermRows:3,validFrom:"2027-01-02",validTo:"2027-05-31"},
+ [saroId]:{url:saro,title:"Särö Källa – spaentré för hotellgäster",format:"swedishScopedAdmission159",heading:"Säröhus hotellgästers spaentré",prices:true,requiredPriceRows:1,requiredTermRows:3,validFrom:"2027-01-02",validTo:"2027-06-30"},
+ [palomaId]:{url:palomaDay,title:"Paloma Day Spa – aktuellt annonserat erbjudande",format:"swedishScopedAdmission159",heading:"Paloma Pool Club & Spa – utvald dagspa",prices:true,requiredPriceRows:2,requiredTermRows:2,validFrom:"2027-01-02",validTo:"2027-01-31"},
  [obbolaId]:{url:buddy,title:"Kompiskortet – medföljande kompis utan extra entréavgift",format:"swedishScopedAdmission159",heading:"Giltigt Kompiskort på Obbolabadet",prices:true,requiredPriceRows:1,requiredTermRows:3,validFrom:"2027-01-02",validTo:"2027-06-30"}
 };
 export function scopedAdmissionVenue159(f,s,r){return f===s&&Object.hasOwn(scopedAdmissionRules159,f)&&Object.entries(scopedAdmissionRules159[f]).every(([k,v])=>r?.[k]===v)?f:undefined;}
@@ -90,9 +95,42 @@ export function parseObbolaBuddy159(cardHtml,faqHtml,venueHtml){
    "Förmånen ändrar inte eventuella befintliga avtal om ledsagare eller assistans. Aktuellt ordinarie entrépris och säsongens öppettider behöver kontrolleras med badet."
  ]};
 }
+export function parseSaroStay159(spaHtml,packagesHtml,dayHtml){
+ // Native normalized 2027-01-02: spa fee9e373eba424f90a05bddd836a368418e49d14a6f6ae5f97949356583d82d3;
+ // packages 983bbf56f786532301fd5a14bedf80cc147e048f6e40bf17998283bac82cd1d9;
+ // day b2fcd4e2c641c2882439b39e911c476cf364f7d8d1bdc4d06e331c0c56f27962.
+ const {$}=page(spaHtml,saro,"Säröhus","Spa & relax – Särö Källa",true);
+ const {$:p}=page(packagesHtml,saroPackages,"Alla paket - Säröhus","Spapaket, golfpaket, weekend på västkusten",true);
+ const {a:d}=page(dayHtml,saroDay,"Dagspa på Säröhus","Dagspa & Kvällspa",true);
+ const included="1 spaentré per bokat dygn ingår. Kan infalla på ankomst eller avresedagen. I mån av plats kan mer tid bokas på hotellet.";
+ if($("p").filter((_,e)=>visible($(e))&&shownText($(e)).includes("Gäller endast övernattande gäster")&&shownText($(e)).includes(included)).length!==1||
+    p("p").filter((_,e)=>visible(p(e))&&shownText(p(e)).includes("Som boende gäst har du tillgång till Särö Källa Spa.")&&shownText(p(e)).includes(included)).length!==1||
+    !d.text.includes("Åldersgränsen för Dagspa är 18 år."))throw Error("Changed exact Särö Källa included hotel spa admission");
+ return {prices:["Övernattande gäster: en spaentré per bokat dygn ingår"],terms:[
+   "Spatiden bokas i förväg. Entrén kan infalla på ankomst- eller avresedagen.",
+   "Mer spatid kan bokas på hotellet i mån av plats; avgift för extra tid är inte bekräftad.",
+   "Dagspa och kvällsspa är separata produkter för besökare. Dagspa har 18-årsgräns; pris för ordinarie dag- och kvällsentré är inte bekräftat."
+ ]};
+}
+export function parsePalomaOffer159(spaHtml,dayHtml){
+ // Native normalized 2027-01-02: spa fad7b8973b519fe47dc9af2e7408fdb3102ed0151bd6a3b8c459bfd2c9a4c105;
+ // Day Spa 67c0a3cd0d812038730d8d42608386220f6cd8f1d4140793ae3ddc08c9f676be.
+ const {$,a}=page(spaHtml,paloma,"Spa i Södertälje | Paloma Pool Club & Spa på The Dock öppnar 3 juli 2026","Palomapool club & Spa",false);
+ const {$:d}=page(dayHtml,palomaDay,"Day Spa","Day Spa",false);
+ const link=(q,label)=>q("a[href]").filter((_,e)=>visible(q(e))&&shownText(q(e))===label&&q(e).attr("href")===palomaBook);
+ if(!a.text.includes("spaentré 2 för 1 på utvalda datum.")||!a.text.includes("Spaentrén ger tillgång till hela spaområdet under den bokade tiden")||
+    !link($,"2 för 1 på Spaentré").length||!link(d,"Boka dagsspa").length||
+    d("p").filter((_,e)=>visible(d(e))&&shownText(d(e)).includes("Tre timmar av stillhet, rörelse och återhämtning på Paloma Pool Club & Spa.")&&shownText(d(e)).includes("Måndag–torsdag kl. 15.00–18.00 med en exklusiv prisförmån på 50 %. Med koden WELLNESS50.")).length!==1)throw Error("Changed exact Paloma selected spa offer");
+ return {prices:["Spaentré: 2 för 1 på utvalda datum (annonserat erbjudande)","Day Spa: annonserat 50 % prisavdrag med WELLNESS50 måndag–torsdag kl. 15.00–18.00"],terms:[
+   "Day Spa är en tre timmar lång vistelse på Paloma Pool Club & Spa. Kontrollera erbjudandets datum, tillgänglighet och giltighet i bokningen.",
+   "Ingen ordinarie spaentréavgift eller kombination av erbjudandena är bekräftad. Hotellpaketens priser är separata."
+ ]};
+}
 export async function collectScopedAdmission159(rule,fetchOfficial,today){
  const id=Object.keys(scopedAdmissionRules159).find(id=>scopedAdmissionVenue159(id,id,rule));
  if(!id||today<rule.validFrom||today>rule.validTo)throw Error("Unexpected scoped admission period");
+ if(id===saroId)return parseSaroStay159(...await Promise.all([saro,saroPackages,saroDay].map(u=>fetchOfficial(u))));
+ if(id===palomaId)return parsePalomaOffer159(...await Promise.all([paloma,palomaDay].map(u=>fetchOfficial(u))));
  if(id===acticId)return parseActicFriskvagen159(...await Promise.all([city,venue,bath].map(u=>fetchOfficial(u))));
  if(id===obbolaId)return parseObbolaBuddy159(...await Promise.all([buddy,buddyFaq,obbola].map(u=>fetchOfficial(u))));
  return parseSundinskaRbu159(...await Promise.all([rbu,rbuAbout].map(u=>fetchOfficial(u))));

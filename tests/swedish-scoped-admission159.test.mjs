@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {parseActicFriskvagen159,parseSundinskaRbu159,parseObbolaBuddy159,scopedAdmissionRules159,scopedAdmissionVenue159,collectScopedAdmission159} from "../scripts/swedish-scoped-admission159.mjs";
+import {parseActicFriskvagen159,parseSundinskaRbu159,parseObbolaBuddy159,parseSaroStay159,parsePalomaOffer159,scopedAdmissionRules159,scopedAdmissionVenue159,collectScopedAdmission159} from "../scripts/swedish-scoped-admission159.mjs";
 const actic="actic-friskvagen-varberg",rbu="sundinska-vreten",city="https://www.actic.se/hitta-gym/gym-i-varberg/",local=city+"varberg-friskvagen/",bath=local+"bad/";
 const html=(title,heading,body,canonical="")=>"<html><head><title>"+title+"</title>"+(canonical?"<link rel='canonical' href='"+canonical+"'>":"")+"</head><body><main><h1>"+heading+"</h1>"+body+"</main></body></html>";
 const cityHtml=amount=>html("Gym i Varberg - Träna på Actic gym i Varberg - Actic","Träna i hela Varberg","<a href='"+local+"'>Varberg Friskvågen</a><p>Fri tillgång till simning och bad på Friskvågen</p><div class='col-md-10'><h2>Träna i hela Varberg med Plus-medlemskapet</h2><p>1 Bad &amp; simhall</p><a href='https://www.actic.se/bli-medlem/'>"+amount+" kr/mån</a></div>");
@@ -51,4 +51,25 @@ test("Kompiskort benefit only applies to exact named listed Obbolabadet and paid
  assert.throws(()=>parseObbolaBuddy159(buddyHtml,faqHtml.replace("kompis gratis","kompis mot avgift"),obbolaHtml));
  assert.throws(()=>parseObbolaBuddy159(buddyHtml,faqHtml,obbolaHtml.replace("Linjevägen 96","Other road")));
  await assert.rejects(collectScopedAdmission159(rule,async()=>buddyHtml,"2027-07-01"));
+});
+
+const saro="https://sarohus.se/saro-kalla-spa/",saroPackages="https://sarohus.se/spapaket/",saroDay="https://sarohus.se/dagspa/";
+const included="1 spaentré per bokat dygn ingår. Kan infalla på ankomst eller avresedagen. I mån av plats kan mer tid bokas på hotellet.";
+const saroHtml=html("Säröhus","Spa &amp; relax – Särö Källa","<p>Gäller endast övernattande gäster "+included+"</p>",saro);
+const packagesHtml=html("Alla paket - Säröhus","Spapaket, golfpaket, weekend på västkusten","<p>Som boende gäst har du tillgång till Särö Källa Spa. "+included+"</p>",saroPackages);
+const dayHtml=html("Dagspa på Säröhus","Dagspa &amp; Kvällspa","<p>Åldersgränsen för Dagspa är 18 år.</p>",saroDay);
+test("Särö Källa includes only one spa entry per booked hotel night, not general public admission",()=>{
+ const r=parseSaroStay159(saroHtml,packagesHtml,dayHtml);assert.match(r.prices[0],/Övernattande gäster: en spaentré per bokat dygn ingår/);
+ assert.match(r.terms[2],/ordinarie dag- och kvällsentré är inte bekräftat/);
+ for(const changed of [saroHtml.replace("1 spaentré","2 spaentréer"),saroHtml.replace("övernattande gäster","alla gäster"),saroHtml.replace("<p>","<p hidden>")])assert.throws(()=>parseSaroStay159(changed,packagesHtml,dayHtml));
+ assert.throws(()=>parseSaroStay159(saroHtml,packagesHtml.replace("Som boende gäst","Som besökande gäst"),dayHtml));
+});
+const palomaBook="https://book.thedockhotel.se/?wid=f6aee12c-7782-4441-afab-4a21d947a71f";
+const palomaHtml=html("Spa i Södertälje | Paloma Pool Club &amp; Spa på The Dock öppnar 3 juli 2026","Palomapool club &amp; Spa","<p>Just nu erbjuder vi Spapaket från 950 kr per person samt spaentré 2 för 1 på utvalda datum.</p><p>Spaentrén ger tillgång till hela spaområdet under den bokade tiden.</p><a href='"+palomaBook+"'>2 för 1 på Spaentré</a>");
+const palomaDayHtml=html("Day Spa","Day Spa","<p>Tre timmar av stillhet, rörelse och återhämtning på Paloma Pool Club &amp; Spa. Måndag–torsdag kl. 15.00–18.00 med en exklusiv prisförmån på 50 %. Med koden WELLNESS50.</p><a href='"+palomaBook+"'>Boka dagsspa</a>");
+test("Paloma selected spa discounts require exact named venue, day, time, offer and booking route, no hotel package rate",async()=>{
+ const r=parsePalomaOffer159(palomaHtml,palomaDayHtml);assert.equal(r.prices.length,2);assert.match(r.prices[1],/50 %.*WELLNESS50.*15.00–18.00/);assert.doesNotMatch(JSON.stringify(r),/950/);
+ for(const changed of [palomaHtml.replace("spaentré 2 för 1","spaentré 3 för 2"),palomaHtml.replace("<a href=","<a hidden href="),palomaHtml.replace(palomaBook,"https://www.thedockhotel.se/other")])assert.throws(()=>parsePalomaOffer159(changed,palomaDayHtml));
+ assert.throws(()=>parsePalomaOffer159(palomaHtml,palomaDayHtml.replace("50 %","25 %")));
+ await assert.rejects(collectScopedAdmission159(scopedAdmissionRules159["paloma-pool-club-spa"],async()=>palomaHtml,"2027-02-01"));
 });
