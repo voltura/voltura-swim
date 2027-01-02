@@ -8,6 +8,7 @@ import {withKatariinaPoolScope} from "./fi-katariina-pool-scope.mjs";
 import {withMatinkylaPoolScope139} from "./fi-matinkyla-pool-scope139.mjs";
 import {withFiSpaPhysical121,fiSpaPhysical121AdditionalReviews} from "./fi-spa-physical121.mjs";
 import {fi157SourceReviews} from "./fi-winter-scope157-source.mjs";
+import {fi162SourceReviews} from "./fi-winter-scope162-source.mjs";
 import {fi161SourceReviews} from "./fi-winter-scope161-source.mjs";
 import {fi160SourceReviews} from "./fi-winter-scope160-source.mjs";
 import {fi159SourceReviews} from "./fi-winter-scope159-source.mjs";
@@ -8507,7 +8508,7 @@ function consolidateBatch149ExactReviews(reviews){
   // The next isolated source module uses the same canonical destination
   // rule automatically, but only where its explicit reviewed entry exists.
   const destinations=new Set(batch149ExactDestinationIds);
-  for(const r of reviews)if(r.entries.some(e=>e.scoped150Source||e.scoped151Source||e.scoped152Source||e.scoped153Source||e.scoped154Source||e.scoped157Source||e.scoped158Source||e.scoped159Source||e.scoped160Source||e.scoped161Source))destinations.add(r.section);
+  for(const r of reviews)if(r.entries.some(e=>e.scoped150Source||e.scoped151Source||e.scoped152Source||e.scoped153Source||e.scoped154Source||e.scoped157Source||e.scoped158Source||e.scoped159Source||e.scoped160Source||e.scoped161Source||e.scoped162Source))destinations.add(r.section);
   const found=new Map(),out=[];
   for(const r of reviews){
     if(!destinations.has(r.section)){out.push(r);continue;}
@@ -8549,6 +8550,7 @@ export const finnishVisitorReviews=consolidateBatch149ExactReviews([
   ...fi158SourceReviews,
   ...fi159SourceReviews,
   ...fi160SourceReviews,
+  ...fi162SourceReviews,
   ...fi161SourceReviews,
   ...fi154SourceReviews,
   ...fi153SourceReviews,
