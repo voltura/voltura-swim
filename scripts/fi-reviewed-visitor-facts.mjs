@@ -3630,6 +3630,25 @@ const reviewedVisitorFacts = [
       {"url":"https://kokemaki.fi/vapaa-aika/uimahalli/","sectionId":"fi-kokemaen-uimahalli","checkedAt":"2027-01-01T21:35:57.170Z","digest":"eddf5c40c67c657b751ea72f520f6ea01faa4be7084ca00678a6c0d85f264528","scoped123Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Kokemäen nykyisessä uimahallissa (Koulupolku 5) ei ole omaa varsinaista kahvilaa. Keskustan kahvilat ja muut palvelut ovat erillisiä kohteita; mahdollisista myyntiautomaateista ei ole vahvistettua tietoa."}},
       // Exact current three-basin city inventory; active LIPAS https://api.lipas.fi/v2/sports-sites/505853 SHA 9b3e81c2dbe605c6aa762c3d58940d93f208f56bc6df68c24bf964df5e90c474 (active update 2024-09-11) corroborates complete 250 m² and scope; current city 13°C supersedes registry nominal 7°C.
       {"url":"https://kokemaki.fi/vapaa-aika/uimahalli/","sectionId":"fi-kokemaen-uimahalli","checkedAt":"2027-01-01T21:35:57.170Z","digest":"eddf5c40c67c657b751ea72f520f6ea01faa4be7084ca00678a6c0d85f264528","namedPhysicalInventory":true,"scoped123Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"hotTub":false},"amenityNotes":{"hotTub":"Kokemäen nykyisessä uimahallissa on kolme allasta: iso allas, lastenallas ja 13 °C kylmävesiallas. Neljä vesihierontasuihkua ovat käytettävissä; erillistä lämmintä poreallasta ei ole. Kylmävesialtaan mitat perustuvat LIPASin nykyiseen allasinventaarioon (505853), lämpötila kaupungin ilmoitukseen."}},
+      // Current exact owner whole three-pool service inventory and rule
+      // "reunoilta hyppiminen ... kielletty", native 2027-01-02T06:56:32.759Z
+      // SHA 84076fe8e025d5880a531adfd54b678c028ed3c59e2c2e8e6afc53212e41d5d3.
+      // Current official actual main hall image uploaded May2025:
+      // https://kokemaki.fi/wp-content/uploads/2025/05/Uimahalli-1-768x576.jpg
+      // native 06:56:33.620Z SHA c3583102f030cb82b7042dd38635d70d482da5596061cec52a72debde71e2b43.
+      // Independent city sports director interview May11 2021 documents
+      // completed entire 2005 3-basin transformation and installed features
+      // https://alueviesti.fi/2021/05/11/kokemaellakin-on-se-mika-sastamalasta-puuttuu-uimahalli-se-on-tarkea-hyvinvointipalvelu/
+      // native 06:56:32.983Z SHA 293c6c26e9705316f4d132d955c4a5655efd9f443dffb8b0ba38576213b26979.
+      // Its actual opposite main-end photo https://alueviesti.fi/files/2021/05/uimahalli2-660x428.jpg
+      // native 06:57:01.389Z SHA 824cd1283d71d20a990ce1610383194e91be69d6d598f6473cc1f07d5cd473fe,
+      // and actual child pool https://alueviesti.fi/files/2021/05/lasten_allas-538x660.jpg
+      // native 06:57:01.433Z SHA e1f25d3fffebd4823659db0fc5babdb67337fc2b45f7bcf0ca8a5b3beb126bde.
+      // Both main ends with starting blocks and low ceiling, child small slide;
+      // existing separate cold basin and exact active registry inventory preserved.
+      // No fixed elevated platform, no claim of general jumping authorization.
+      {url:"https://kokemaki.fi/vapaa-aika/uimahalli/",sectionId:"fi-kokemaen-uimahalli",checkedAt:"2027-01-02T06:56:32.759Z",digest:"eddf5c40c67c657b751ea72f520f6ea01faa4be7084ca00678a6c0d85f264528",scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{divingTower:false},amenityNotes:{divingTower:"Kokemäen nykyisessä uimahallissa on 25 m kuntouintiallas, lastenallas liukumäkineen ja kylmävesiallas. Hallissa ei ole kiinteää kerroshyppytornia; kuntouintialtaan lähtökorokkeet eivät ole hyppytorni. Uimahallin järjestyssäännöt kieltävät altaan reunoilta hyppimisen. Noudata henkilökunnan ohjeita."}},
+
     ] },
   { section: "fi-koli-relax-spa", name: "Koli Relax Spa",
     code: "422", environment: "indoor", address: "Ylä-Kolintie 39, 83960 Lieksa",
