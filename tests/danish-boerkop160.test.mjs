@@ -1,0 +1,10 @@
+import test from "node:test";import assert from "node:assert/strict";
+import seed from "../public/pilots/dk/catalog.v1.json" with {type:"json"};
+import {isCatalogue} from "../src/catalogue-schema.mjs";
+import {applyBoerkop160 as apply,boerkop160 as r} from "../scripts/danish-boerkop160.mjs";
+const now="2027-01-02T13:50:00Z",f=seed.facilities.find(f=>f.id===r.sectionId),entry={facility:f,section:f.sections[0]};
+function draft(){const v=structuredClone(f);v.sections[0].pools=[{name:"25 m bassin",kind:"lap",length:25,temperatureApproximate:28,temperatureSource:{url:"https://vejlesvommeklub.dk/team/751",checkedAt:"2026-12-31T15:44:56.199Z"}}];return v;}
+test("preserves lap and existing schedule, restores two exact documented pools and distinguishes boards from tower",()=>{const v=draft(),s=v.sections[0],before=structuredClone(s);assert.equal(apply("dk",v,s,entry,now),true);assert.equal(apply("dk",v,s,entry,now),false);assert.deepEqual(s.pools[0],before.pools[0]);assert.deepEqual(s.pools.slice(1),[{name:"Børnebassin",kind:"leisure"},{name:"Varmtvandsbassin",kind:"teaching",temperature:[32,32],temperatureSource:{url:r.url,checkedAt:r.checkedAt}}]);assert.deepEqual(s.sources.poolInventory,{url:r.url,checkedAt:r.checkedAt});assert.equal(s.amenities.divingTower.available,false);assert.equal(s.amenities.hotTub.available,null);assert.deepEqual(s.hours,before.hours);assert.deepEqual(s.exceptions,before.exceptions);assert.equal(isCatalogue({...seed,facilities:[v]}),true);
+for(const [mut,time] of [[v=>{v.name="Wrong"},now],[v=>{v.sections[0].location=[1,2]},now],[v=>{v.sections[0].pools[0].name="Other"},now],[()=>{},"2027-01-02T13:40:00Z"],[()=>{},"2027-07-01T00:00:00Z"]]){const n=draft();mut(n);const original=structuredClone(n);assert.equal(apply("dk",n,n.sections[0],entry,time),false);assert.deepEqual(n,original);}
+const n=draft();n.sections[0].amenities.divingTower={available:true,source:{url:r.website,checkedAt:now}};assert.equal(apply("dk",n,n.sections[0],entry,now),true);assert.equal(n.sections[0].amenities.divingTower.available,true);
+});
