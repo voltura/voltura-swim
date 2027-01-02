@@ -1182,6 +1182,22 @@ const reviewedVisitorFacts = [
   {section:"fi-jakomaen-uimahalli",name:"Jakomäen uimahalli",code:"091",environment:"indoor",
     address:"Somerikkopolku 6, 00770 Helsinki",website:"https://palvelukartta.hel.fi/fi/unit/40838",
     entries:[
+      // Exact current city TPR inventory: school basement, 2010 complete
+      // renovation, two pools, sauna and gym. Native 2027-01-02T06:46:14.131Z
+      // SHA 7319e6b81eb5cbb37c34db6f04648b19b8ae6f056b5bd723918c206cad52c626.
+      // City photographer Ari Rask exact whole swimming room image
+      // https://tprimages.blob.core.windows.net/public/3082/2bc312ad-28e3-4ba1-a73c-df9b3d237609.jpg
+      // native 06:46:14.454Z SHA ba25b3cef0d58788353c37305b904f74895bcd92ad4c6eaaaf6d6d6b1bb3f642.
+      // The shallow-ceiling basement pool hall shows its two basins,
+      // ordinary deck, no elevated fixed tower. Independent post-2010
+      // physical inventory https://uimahalliportaali.fi/SwimmingHalls/Details/30
+      // native 06:46:13.903Z SHA 2be8841ebbaf594ad8df595e780cc9a1223ddd066187dc0ce635ee55a6e45466,
+      // two basins only and current LIPAS505827/owner same precise identity.
+      // Current exact public pool guide explicitly says no diving tower
+      // https://uimaradat.fi/uimahalli/jakomaki native 06:46:14.009Z
+      // SHA f384fef5e6581bada05e08bda4a149c5a7582a138580983d90814bcd3c7feb09;
+      // its inferred depth-based statement is corroboration only, not primary.
+      {url:"https://tpr.hel.fi/TPRalusta/notification/info/3082/",sectionId:"fi-jakomaen-uimahalli",checkedAt:"2027-01-02T06:46:14.131Z",digest:"6b6cec6ee74a13e63cb0713efd1f2fa61ca4a6d5a9fea3ed862d8190473a07a2",scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{divingTower:false},amenityNotes:{divingTower:"Jakomäen koulurakennuksen kellarikerroksen uimahallissa on vuonna 2010 uudistettu 25 m uima-allas ja opetusallas, ei kiinteää kerroshyppytornia. Tämä tieto koskee vain uimahallin omaa allasosastoa. Noudata uimahallin henkilökunnan ohjeita."}},
       // City PTV explicitly counts two swimming pools. Current
       // operator profiles specify lap 25m/28°C and teaching
       // 14.5m/30°C; active LIPAS505827 (2026-12-02) independently
