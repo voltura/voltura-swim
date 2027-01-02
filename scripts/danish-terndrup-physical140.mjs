@@ -13,7 +13,7 @@ const row={
  destination:["Svømmecenter Terndrup","","840","Svømmecenter Terndrup","Terndrup Halvej 5, 9575 Terndrup","indoor",false],
  poolNames:["25 m bassin","Varmtvandsbassin"],
  url:"https://rebild.dk/sites/default/files/2026-12/Tilskudsregler%20for%20de%20selvejende%20haller.pdf",
- checkedAt:"2027-01-02T04:54:00Z",
+ checkedAt:"2027-01-02T04:51:19Z",
  validTo:"2027-06-30",
  pages:[
  ["https://www.terndrupby.dk/tic/svoemmehallen/","570289172519aa8e227ccaeafe53990e01c71db8f2b19f635ee038490e3c0a1d"],
