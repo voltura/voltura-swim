@@ -552,6 +552,10 @@ const reviewedVisitorFacts = [
       // Current distinct exact named winter public heated changing container, independently regulated exact Lamminjärvi beach current equipment and physical scope,
       // address Hyvänmielentie9.
       {"url":"https://kirkkonummi.fi/liikunta/ulkoilu-ja-virkistys/avantouintipaikat/","sectionId":"fi-lamminjarven-talviuintipaikka-kirkkonummi","checkedAt":"2027-01-01T19:25:00.000Z","digest":"0076dd3504e10b50d0e669f619966fb76809ffda9622316aec7fa53a7f6b6402","scoped117Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Tämän nimenomaisen kaupungin tai kunnan talviuintipaikan tavallisessa omatoimisessa pukutilapalvelussa ei ole omaa kahvilapalvelua. Kesärannan muut palvelut ovat erillisiä."}},
+      // Same exact native current municipal changing-only winter service and
+      // separately reviewed comprehensive regulated physical scope above;
+      // no transfer of the other site's or surrounding summer facilities.
+      {url:"https://kirkkonummi.fi/liikunta/ulkoilu-ja-virkistys/avantouintipaikat/",sectionId:"fi-lamminjarven-talviuintipaikka-kirkkonummi",checkedAt:"2027-01-01T15:21:51.117Z",digest:"0076dd3504e10b50d0e669f619966fb76809ffda9622316aec7fa53a7f6b6402",scoped123Amenity:true,negativeProofThrough:"2027-04-30",amenities:{hotTub:false},amenityNotes:{hotTub:"Kunnan Lamminjärven tavallisessa yleisessä talviuintipalvelussa on lämmitettävä pukukontti ja luonnonvesiuinti; ei erillistä lämmintä poreallasta tai poreammetta. Lamminjärven vuoden 2025 uimavesiprofiili kuvaa kaksi laituria, pukutilan, WC:n ja pelastusveneen. Tieto koskee vain tätä talviuintipalvelua, ei kesärannan muita toimintoja tai muita palveluntarjoajia."}},
     ]},
   {section:"fi-hietamaan-talviuintipaikka",name:"Hietamaan talviuintipaikka",code:"748",environment:"outdoor",
     address:"Hietamaantie 96, 92400 Ruukki",website:"https://www.siikajoki.fi/talviuinti",entries:[
@@ -6101,6 +6105,10 @@ const reviewedVisitorFacts = [
       // Current exact winter changing container; completed June11 2026 renovation with future possible mobile sauna space, not current commercial scope. Current
       // regulated exact Syväjärvi public beach and independent municipal construction project.
       {"url":"https://kirkkonummi.fi/liikunta/ulkoilu-ja-virkistys/avantouintipaikat/","sectionId":"fi-syvajarven-talviuintipaikka-kirkkonummi","checkedAt":"2027-01-01T19:25:00.000Z","digest":"0076dd3504e10b50d0e669f619966fb76809ffda9622316aec7fa53a7f6b6402","scoped117Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Tämän nimenomaisen kaupungin tai kunnan talviuintipaikan tavallisessa omatoimisessa pukutilapalvelussa ei ole omaa kahvilapalvelua. Kesärannan muut palvelut, ulkokuntoiluvälineet ja mahdolliset tulevat palvelut ovat erillisiä."}},
+      // Same exact native current municipal changing-only winter service and
+      // separately reviewed comprehensive regulated physical scope above;
+      // no transfer of the other site's or surrounding summer facilities.
+      {url:"https://kirkkonummi.fi/liikunta/ulkoilu-ja-virkistys/avantouintipaikat/",sectionId:"fi-syvajarven-talviuintipaikka-kirkkonummi",checkedAt:"2027-01-01T15:21:51.117Z",digest:"0076dd3504e10b50d0e669f619966fb76809ffda9622316aec7fa53a7f6b6402",scoped123Amenity:true,negativeProofThrough:"2027-04-30",amenities:{hotTub:false},amenityNotes:{hotTub:"Kunnan Syväjärven tavallisessa yleisessä talviuintipalvelussa on lämmitettävä pukukontti ja luonnonvesiuinti; ei erillistä lämmintä poreallasta tai poreammetta. Syväjärven vuoden 2025 uimavesiprofiilia täydentää kesäkuussa 2026 valmistunut kunnostus; mahdollisen siirrettävän saunan tila on vasta varaus. Tieto koskee vain tätä talviuintipalvelua, ei kesärannan muita toimintoja tai muita palveluntarjoajia."}},
     ] },
   { section: "fi-tahko-spa", name: "Tahko Spa",
     code: "297", environment: "indoor", address: "Keitaankatu 1, 73310 Tahkovuori",
