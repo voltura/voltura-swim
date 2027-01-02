@@ -1224,6 +1224,36 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{sauna:"Við Ylströndina í Nauthólsvík er gufubað, ekki sérstök þurr- eða innrauð sauna. Fyrirhuguð sauna var felld niður í þágu gufubaðs, sem var tekið í notkun 2012. Núverandi lýsing borgarinnar staðfestir gufubaðið. Gufubaðið er áfram sérstök baðaðstaða; sjá skráð aðgengisskilyrði. Þetta á aðeins við þjónustusvæði Ylstrandarinnar, ekki nálæga starfsemi."},
   },
 
+
+  // 144: July2026 expanded Earth Lagoon's current wet steam, not a dry sauna.
+  // Independent completed project:
+  // https://www.basalt.is/news/earth-lagoon-m%C3%BDvatn-opens-its-expanded-geothermal-spa
+  // native 2027-01-01T18:30:05.787Z
+  // SHA9b86d49d596560b5289d30d278f7e26d1df353f1ddbe93ad735aa05b6b2ed501
+  // and https://www.basalt.is/projects/earth-lagoon-myvatn
+  // native 2027-01-01T18:30:06.034Z
+  // SHAb6859e5db201635abea37b13028341ea3c66bd1a2ef48ee859595a5928b6e952.
+  // Current specialist description explicitly distinguishes the steam cave
+  // from a Finnish dry sauna, with the completed 2026 facility identity:
+  // https://www.spamag.eu/earth-lagoon-myvatn/
+  // 2027-01-02T06:44:08.905Z SHA1d40dbcd26e00e9b78daabb11e87476f4b863e2f43e94b51aed43283b30a8dfe.
+  // Corporate affiliate current precise geothermal steam scope:
+  // https://www.blaalonidhf.is/en/portfolio/affiliates
+  // 2027-01-02T06:44:09.025Z SHA04c3388d5f518066b25891dffa6b43eba0b2eda1efedbcea125a8ae60810d89b.
+  // Owner identifies its wooden-room picture as Steam baths, and its
+  // complete visitor inventory confirms natural steam at 100% humidity.
+  // Preserve all independent existing geothermal pools and steam guidance.
+  {
+    sectionId:"is-myvatn-nature-baths",
+    destination:["Earth Lagoon Mývatn","","6613","Earth Lagoon Mývatn","Jarðbaðshólum, 660 Mývatni","mixed",false],
+    website:"https://www.earthlagoon.is/is",url:"https://www.earthlagoon.is/lagoon",
+    checkedAt:"2027-01-02T06:44:08.620Z",digest:"a0c7cbeaf60ffcbfa4ce231752372d5cca400bc9bc065b4177f8450e460cc8b4",
+    poolNames:["Lón"],scopedPhysical118:true,validTo,until,
+    prior:{sauna:{available:null,source:{url:"https://www.earthlagoon.is/is",checkedAt:"2026-12-31T11:43:27.553Z"}}},
+    absent:["sauna"],amenities:{sauna:"Natural Steam Bath"},
+    amenityGuidance:{sauna:"Í endurbyggðum Earth Lagoon Mývatn við Jarðbaðshóla er náttúrulegt gufubað og gufuhellir sem gengið er í úr vatninu; rakinn er uppgefinn 100%. Í auglýstri baðaðstöðu er ekki sérstök þurr- eða innrauð sauna. Þetta segir ekkert um hitastig laugarinnar, framboð einstakra þjónustuþátta eða aðra baðstaði."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
