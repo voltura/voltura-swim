@@ -373,6 +373,33 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
 
   if(entry.katariinaPoolScope&&recordKatariinaPoolScope(section,entry,checkedAt))changed=true;
 
+  // Current ordinary Kaihu floating facility: one independently confirmed
+  // constructed heated outdoor basin. Its nominal owner-published 28 C
+  // is not the temperature of the adjacent natural lake or avanto.
+  if(entry.kaihuPool131){
+    if(entry.kaihuPool131!==true||entry.sectionId!=="fi-saunaravintola-kaihu-mikkeli"||
+        section.id!==entry.sectionId||section.name!=="Saunaravintola Kaihu"||
+        section.website!=="https://mikkelipuisto.fi/saunaravintola-kaihu/"||
+        section.address!=="Pursialankatu 5, 50100 Mikkeli"||section.environment!=="mixed"||
+        Boolean(section.reservationOnly)||section.poolCount!==undefined||
+        entry.url!=="https://www.raflaamo.fi/fi/ravintola/mikkeli/saunaravintola-kaihu"||
+        entry.checkedAt!=="2027-01-02T00:48:28.453Z"||
+        entry.digest!=="1e6a615c01001425c921a67fa2c130f70df1db0f3a9d2fe60d09446acac37315"||dateIn({checkedAt})>"2027-06-30")return false;
+    const proof={url:entry.url,checkedAt:entry.checkedAt};
+    const name="Vilvoitteluallas (ulkoallas)";
+    if(section.pools?.length===0&&!section.sources.poolMeasurements){
+      section.pools.push({name,kind:"leisure",temperature:[28,28],temperatureSource:proof});return true;
+    }
+    // Preserve independently supplied measurements or temperatures. This
+    // exact source may only fill the genuinely missing named basin reading.
+    const pool=section.pools?.length===1?section.pools[0]:null;
+    if(pool?.name===name&&pool.kind==="leisure"&&(pool.quantity??1)===1&&
+        pool.temperature===undefined&&!pool.temperatureSource&&pool.temperatureMinimum===undefined&&!pool.temperatureMinimumSource){
+      pool.temperature=[28,28];pool.temperatureSource=proof;return true;
+    }
+    return false;
+  }
+
   const physicalInventory=namedPhysicalInventoryRules[section.id];
   if(entry.namedPhysicalInventory&&physicalInventory&&entry.sectionId===section.id&&
       (section.id!=="fi-kokemaen-uimahalli"||section.name==="Kokemäen uimahalli")&&
@@ -878,6 +905,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     // Exact public self-service/non-gym scopes, separate neighbouring facilities.
     const scoped112Amenity=entry.scoped112Amenity===true && [
       ["fi-saunaravintola-kaihu-mikkeli","Saunaravintola Kaihu","https://mikkelipuisto.fi/saunaravintola-kaihu/","Pursialankatu 5, 50100 Mikkeli","mixed",false,"https://mikkelipuisto.fi/saunaravintola-kaihu/","5fc2210190a05b5646ad96719cb631e7688ad543d20b410d2e25a6954977c73b","2027-06-30",["gym"],[]],
+      ["fi-saunaravintola-kaihu-mikkeli","Saunaravintola Kaihu","https://mikkelipuisto.fi/saunaravintola-kaihu/","Pursialankatu 5, 50100 Mikkeli","mixed",false,"https://mikkelipuisto.fi/saunaravintola-kaihu/","5fc2210190a05b5646ad96719cb631e7688ad543d20b410d2e25a6954977c73b","2027-06-30",["gym"],[["Vilvoitteluallas (ulkoallas)","leisure",1]]],
       ["fi-kankaan-sauna-jyvaskyla","Kankaan sauna","https://kankaansauna.fi/info/","Kympinkatu 3, 40320 Jyväskylä","indoor",false,"https://kankaansauna.fi/info/","8b68990b2d34510b3f6a6dbdfc5eded1a39d7c956796089dc5c3fd376f67ce25","2027-06-30",["gym"],[["Avantoallas","leisure",1]]],
       ["fi-vanai-bastu-hameenlinna","Vanai Bistro & Bastu","https://vanai.fi/sauna-ja-poreet/","Mensanaukio 4, 13200 Hämeenlinna","mixed",false,"https://vanai.fi/sauna-ja-poreet/","472e4c549deb1c26083a33fee9ac8b9e639a613996d8e4730a89bb2ebae168b2","2027-06-30",["gym"],[]],
       ["fi-saunaravintola-kaarna-kaarina","Saunaravintola Kaarna","https://saunaravintolakaarna.fi/sauna/","Uimarannantie 58, 20780 Kaarina","mixed",false,"https://saunaravintolakaarna.fi/sauna/","e9ddd6727b922c069ec3815360d95999882059551b761014870743148663007a","2027-06-30",["gym"],[]],
