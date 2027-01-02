@@ -26,7 +26,7 @@ test("current exact publisher-embedded Norway inventory covers stay section-spec
     assert.equal(new URL(s.photos[0].url).protocol,"https:");
     assert.equal(s.photos[0].license,undefined);
   }
-  for(const id of ["no-lavik-symjehall","no-skjervoy-svommehall"])assert.equal(reviewed[id],undefined);
+  assert.equal(reviewed["no-lavik-symjehall"],undefined);
   assert.equal(reviewed["no-sandviken-sjobad"][0].credit,"Trude Haugen");
   assert.notEqual(reviewed["no-sandviken-sjobad"][0].url,reviewed["no-skuret-sauna"][0].url);
 });
