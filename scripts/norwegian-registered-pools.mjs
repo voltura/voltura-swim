@@ -21,6 +21,7 @@ export const norwegianRegistryPins=[
   ["7751","Kirkelund skole - svømmebasseng","Skiptvet","SKIPTVET KOMMUNE","59.47063, 11.171058",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:10,built:"1975",rebuilt:"2002"}],
   ["38506","Lenangen svømmehall","Lyngen","LYNGEN KOMMUNE IVGU SUOHKAN YYKEÄN KUNTA","69.81253, 20.024025",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:8,built:"1977",rebuilt:null,end:"Kartkoordinater"}],
   ["15131","Oltedal skole - svømmebassemg","Gjesdal","GJESDAL KOMMUNE","58.826295, 6.034908",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:10,built:"1981",rebuilt:"2012"}],
+  ["35483","Stordal skule, opplæringsbasseng","Fjord","FJORD KOMMUNE","62.38220016507614, 7.008174595629382",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:8,built:"1970",rebuilt:"2024"}],
   ["31689","Velledalen symjehall opplæringsbasseng","Sykkylven","SYKKYLVEN KOMMUNE","62.291429, 6.646298",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:8,built:"1980",rebuilt:null}],
   ["24797","Elvetun svømmebasseng","Dyrøy","DYRØY KOMMUNE","69.088095, 17.698103",undefined,{type:"Opplæringsbasseng (inne)",length:12,width:8,built:"1969"}],
 ];
@@ -251,28 +252,42 @@ const thermalNominalRows=[
   website:"https://symjehall.satli.net/index.html",
   pin:"31689",length:12,width:8,checkedAt:"2027-01-02T00:49:17.678Z",digest:"72460b992f7661f551903af6a04a46ee7378aa29a27a9b74cfafc5b6d263555b",
   poolName:"Symjebasseng",thermal:{temperatureRangeApproximate:[28,32]},priorReceipt:{url:"https://symjehall.satli.net/index.html",checkedAt:"2026-12-31T23:49:40.881Z"},
-  location:[62.291492947374394,6.646217695234489]}
+  location:[62.291492947374394,6.646217695234489]},
+ // Stordal's current school identity and civic address (Stordalsvegen 669)
+ // https://www.fjord.kommune.no/tenester/barnehage-og-skule/skule/skular-i-kommunen/stordal-skule/kontakt-oss/
+ // native 01:06:28.869Z 5caa76267c7ce2a410c035a50f544e2942502a002dacb6879bd2a038aae18085.
+ // Current operator's separate school rental page names the same pool,
+ // native 01:06:29.125Z 4d7a44178d7a9725e926210ceabd8a2212543028a6d485d664d050d1dab35f2b.
+ // Kartverket current civic and registry points both on exact combined
+ // parcel 1578-129/6,130/5,130/9, native 01:06:42.665/.932Z.
+ {id:"no-stordal-skule-symjebasseng",name:"Stordal skule symjebasseng",operator:"Fjord kommune",code:"1578",address:"Stordal skule, 6250 Stordal",
+  website:"https://www.fjord.kommune.no/sjolvbetening/betalingssatsar/barnehage-og-skule/stordal-skule-leigeprisar.64991.aspx",
+  pin:"35483",length:12,width:8,checkedAt:"2027-01-02T01:05:29.874Z",digest:"32fd996d7d6f96146c4d21bd74b908644801d307968d2fb3cb8e875d8535b33e",
+  poolName:"Symjebasseng",unmeasured:{kind:"leisure"},civicPoint:[62.382263374043944,7.0078674566183885]}
+
 ];
 export const norwegianRegisteredNominal131=thermalNominalRows.map(r=>({
  sectionId:r.id,website:r.website,url:norwegianRegistryUrl,registryId:r.pin,checkedAt:r.checkedAt,digest:r.digest,
  destination:[r.name,r.operator,r.code,r.name,r.address,"indoor",false],registryNominal131:true,inventory:[r.poolName],
  pools:[{name:r.poolName,measuredLength:r.length,width:r.width,proof:"Anleggsregisteret – anleggsnr. "+r.pin+"; Lengde: "+r.length+" m; Bredde: "+r.width+" m"}],
- nominalNote:"Anleggsregisteret oppgir registrerte mål på "+r.length+" × "+r.width+" m for bassenget (anleggsnr. "+r.pin+"). Måla er registrerte i heile meter, ikkje ein ny kontrollmåling. Djupn, banetal og vasstemperatur er ikkje oppgitt i registeret. Tidlegare temperaturkjelde er uendra. Dette er ikkje stadfesting av dagens opning.",
+ nominalNote:"Anleggsregisteret oppgir registrerte mål på "+r.length+" × "+r.width+" m for bassenget (anleggsnr. "+r.pin+"). Måla er registrerte i heile meter, ikkje ein ny kontrollmåling. Djupn, banetal og vasstemperatur er ikkje oppgitt i registeret. "+(r.priorReceipt?"Tidlegare temperaturkjelde er uendra. ":"")+"Dette er ikkje stadfesting av dagens opning.",
  visitLinkTitle:"Anleggsregisteret – søk på anleggsnr. "+r.pin,visitProof:"Offentleg register, anleggsnr. "+r.pin
 }));
 export function registeredThermalPrior131(id){
  const r=thermalNominalRows.find(x=>x.id===id);
- return r?{pools:[{name:r.poolName,...structuredClone(r.thermal),temperatureSource:{...r.priorReceipt}}],poolMeasurements:{...r.priorReceipt}}:undefined;
+ return r?{pools:[r.priorReceipt?{name:r.poolName,...structuredClone(r.thermal),temperatureSource:{...r.priorReceipt}}:{name:r.poolName,...structuredClone(r.unmeasured)}],poolMeasurements:r.priorReceipt?{...r.priorReceipt}:undefined}:undefined;
 }
 export function recordRegisteredNominal131(section,review,source,rechecked){
  const r=thermalNominalRows.find(x=>x.id===section.id),rule=norwegianRegisteredNominal131.find(x=>x.sectionId===section.id);
  if(!r||!rule||!isDeepStrictEqual(rule,review)||section.website!==r.website||section.name!==r.name||section.address!==r.address||
-  section.environment!=="indoor"||section.reservationOnly||section.poolCount!==undefined||!isDeepStrictEqual(section.location,r.location)||
+  section.environment!=="indoor"||section.reservationOnly||section.poolCount!==undefined||(r.location!==undefined&&!isDeepStrictEqual(section.location,r.location))||(r.civicPoint&&section.location!==undefined&&!isDeepStrictEqual(section.location,r.civicPoint))||
   source.url!==rule.url||!(Date.parse(source.checkedAt)>=Date.parse(rule.checkedAt)))return false;
  const prior=registeredThermalPrior131(r.id),observed=section.pools?.[0]?.temperatureSource,receipt=section.sources?.poolMeasurements;
- if(observed?.url!==r.priorReceipt.url||!(Date.parse(observed.checkedAt)>=Date.parse(r.priorReceipt.checkedAt))||
-  !(Date.parse(observed.checkedAt)<=Date.parse(source.checkedAt)))return false;
- prior.pools[0].temperatureSource={...observed};
+ if(r.priorReceipt){
+  if(observed?.url!==r.priorReceipt.url||!(Date.parse(observed.checkedAt)>=Date.parse(r.priorReceipt.checkedAt))||
+   !(Date.parse(observed.checkedAt)<=Date.parse(source.checkedAt)))return false;
+  prior.pools[0].temperatureSource={...observed};
+ }else if(observed)return false;
  const pool={...prior.pools[0],length:r.length,width:r.width};
  const blank=isDeepStrictEqual(section.pools,prior.pools)&&isDeepStrictEqual(receipt,observed);
  const same=rechecked&&isDeepStrictEqual(section.pools,[pool])&&receipt?.url===source.url&&
@@ -281,6 +296,6 @@ export function recordRegisteredNominal131(section,review,source,rechecked){
  section.pools=[pool];section.sources.poolMeasurements={...source};
  section.visit??={notes:[],links:[]};if(!section.visit.notes.includes(rule.nominalNote))section.visit.notes.push(rule.nominalNote);
  if(!section.visit.links.some(x=>x.url===rule.url))section.visit.links.push({title:rule.visitLinkTitle,url:rule.url});
- if(!section.visit.links.some(x=>x.url===r.priorReceipt.url))section.visit.links.push({title:"Tidlegare kjelde for vasstemperatur",url:r.priorReceipt.url});
+ if(r.priorReceipt&&!section.visit.links.some(x=>x.url===r.priorReceipt.url))section.visit.links.push({title:"Tidlegare kjelde for vasstemperatur",url:r.priorReceipt.url});
  return true;
 }

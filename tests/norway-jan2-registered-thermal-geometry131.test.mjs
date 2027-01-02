@@ -13,8 +13,10 @@ const rows=pins.map(pin=>registeredPoolProjection(pin,pin[1],texts(pin))),data=n
 function fixture(id){
  const original=seed.facilities.find(f=>f.id===id),f=structuredClone(original),s=f.sections[0],entry={facility:original,section:original.sections[0]};
  applyNordicPoolReview("no",f,s,entry,"2027-01-01T22:00:00Z");
- const prior=registeredThermalPrior131(id);s.pools=prior.pools;s.sources.poolMeasurements=prior.poolMeasurements;
- s.location=id==="no-oltedal-svommehall"?[58.82645345414391,6.034775607867379]:[62.291492947374394,6.646217695234489];
+ const prior=registeredThermalPrior131(id);s.pools=prior.pools;if(prior.poolMeasurements)s.sources.poolMeasurements=prior.poolMeasurements;else delete s.sources.poolMeasurements;
+ if(id==="no-oltedal-svommehall")s.location=[58.82645345414391,6.034775607867379];
+ else if(id==="no-velledalen-symjehall")s.location=[62.291492947374394,6.646217695234489];
+ else delete s.location;
  return {f,s,original,entry};
 }
 test("exact existing public school basins gain registered nominal dimensions, preserve all independent known evidence and status",()=>{
