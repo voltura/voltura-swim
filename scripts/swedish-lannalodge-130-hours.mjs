@@ -42,7 +42,7 @@ export async function refreshLannalodge130Hours(facilities,previous,fetchOfficia
  const previousOwned=fits(f,prior)?groups(prior):[];
  const at=[...groups(s),...previousOwned].map(checked).filter(t=>Date.parse(t)>=Date.parse(receipt)&&Date.parse(t)<=now).sort().at(-1)??receipt;
  let verifiedAt=at;
- if(now-Date.parse(at)>=23*3600000){
+ if(now-Date.parse(at)>=2*3600000){
   let mismatch=false;
   const confirmed=await trySource(url,async()=>{
    const html=await fetchOfficial(url);

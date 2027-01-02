@@ -19,6 +19,7 @@ import { ornskoldsvikProgrammeRoute } from "./swedish-ornskoldsvik-programmes.mj
 import admissions from "../data/admission-sources.json" with { type: "json" };
 import accessibility from "../data/accessibility-sources.json" with { type: "json" };
 import { swedishAmenityPages } from "./swedish-amenity-article.mjs";
+import {lannalodgeHoursPages} from "./swedish-lannalodge-130-hours.mjs";
 import { swimOrganiserPages } from "./swim-organisers.mjs";
 import { trampoolinSource } from "./trampoolin-application.mjs";
 import { copperhillEntrance } from "./copperhill-adult-day-slots.mjs";
@@ -63,6 +64,7 @@ export async function collectionRoutes(catalogue, now, refresh) {
       for (const page of swedishAmenityPages(f, s, today)) {
         plan(s.id, "filters", "swedishAmenities", page.url, page.keys);
       }
+      for(const page of lannalodgeHoursPages(f,s,today))plan(s.id,"hours","lannalodge130Hours",page.url,page.keys,page.validTo);
       const visitorGuidance=publicVisitorGuidanceRoute(f,s);
       if(visitorGuidance)plan(s.id,"visitor","publicVisitorGuidance",visitorGuidance);
       const askimNotice=askimCompetitionNoticeRoute(f,s,today);
