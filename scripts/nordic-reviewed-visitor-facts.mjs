@@ -2,6 +2,7 @@ import {applyOsloTwoTower144} from "./norwegian-oslo-two-tower144.mjs";
 import {applyBolerTower143} from "./norwegian-boler-tower143.mjs";
 import {applyOkernScope143} from "./norwegian-okern-scope143.mjs";
 import {applyMeetWater143} from "./norwegian-meet-water143.mjs";
+import {applyHolstebroPhysical151} from "./danish-holstebro-physical151.mjs";
 import {applyRuralPools151} from "./iceland-rural-pools151.mjs";
 import {applyNordhavnPhysical151} from "./danish-nordhavn-physical151.mjs";
 import {applyFjorubodinPhysical151} from "./iceland-fjorubodin-physical151.mjs";
@@ -234,6 +235,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyFjorubodinPhysical151(market,facility,section,entry,checkedAt))changed=true;
   if(applyNordhavnPhysical151(market,facility,section,entry,checkedAt))changed=true;
   if(applyRuralPools151(market,facility,section,entry,checkedAt))changed=true;
+  if(applyHolstebroPhysical151(market,facility,section,entry,checkedAt))changed=true;
   if(applyHoersholmWater149(market,facility,section,entry,checkedAt))changed=true;
   if(applyOkernScope143(market,facility,section,entry,checkedAt))changed=true;
   if(applyBolerTower143(market,facility,section,entry,checkedAt))changed=true;
