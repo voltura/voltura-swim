@@ -254,6 +254,7 @@ const inventory = [
 // Only separately named omitted basins proven by the same completed
 // inventories. Do not assign nominal temperature or dimensions.
 const separateNamedInventorySections = {
+  "fi-harjavallan-uimahalli":[["Opetusallas",null,"teaching"],["Tenava-allas",null,"leisure"],["Kylmävesiallas",null,"leisure"],["Liukumäen pysäytysallas",null,"leisure"]],
   "fi-seinajoen-uimahalli":[["Kylmäallas",null,"leisure"]],
   "fi-oriveden-uimahalli":[["Kylmävesiallas",null,"leisure"]],
   "fi-outokummun-uimahalli":[["Kylmäallas",null,"leisure"]],

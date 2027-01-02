@@ -131,6 +131,15 @@ function appendCoolInventoryBasins(section,entry,source,checkedAt) {
 // the exact existing configuration; do not duplicate seeded records,
 // claim temperatures, alter admission or imply a new amenity.
 const namedPhysicalInventoryRules = {
+  // Current owner DataHub and independent installed supplier describe six
+  // exact named types. Keep both existing rows unchanged and do not infer
+  // geometry, nominal temperatures or operating availability.
+  "fi-harjavallan-uimahalli":{
+    url:"https://www.visitfinland.com/en/product/0f8f693a-0479-4981-9568-c6f8fb0abcdc/harjavalta-sports-and-swimming-hall/",digest:"15fa0999d89c9d78f0df4433ed7e29181b42dd9f55019dc3f0542742806d0cb9",
+    website:"https://www.harjavalta.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-uimahalli/",address:"Yhdyskatu 2, 29200 Harjavalta",
+    existing:[{name:"Iso allas",kind:"lap"},{name:"Monitoimiallas",kind:"leisure"}],
+    extra:[{name:"Opetusallas",kind:"teaching"},{name:"Tenava-allas",kind:"leisure"},{name:"Kylmävesiallas",kind:"leisure"},{name:"Liukumäen pysäytysallas",kind:"leisure"}],
+  },
   // Current owner three distinct basins and active exact LIPAS505853 row (geometry only; older registry temperature superseded by city).
   "fi-kokemaen-uimahalli":{"url":"https://kokemaki.fi/vapaa-aika/uimahalli/","digest":"eddf5c40c67c657b751ea72f520f6ea01faa4be7084ca00678a6c0d85f264528","website":"https://kokemaki.fi/vapaa-aika/uimahalli/","address":"Koulupolku 5, 32800 Kokemäki","existing":[{"name":"Pääallas","length":25,"kind":"lap","temperature":27,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505853","checkedAt":"2026-12-07T17:43:22.149Z"},"lanes":4,"lanesSource":{"url":"https://kokemaki.fi/vapaa-aika/uimahalli/","checkedAt":"2026-12-07T22:48:28.115Z"}},{"name":"Allas 2","length":8,"temperature":30,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505853","checkedAt":"2026-12-07T17:43:22.149Z"}}],"extra":[{"name":"Kylmävesiallas","kind":"leisure","length":2,"width":1,"depth":[1.35,1.35],"temperature":13,"temperatureSource":{"url":"https://kokemaki.fi/vapaa-aika/uimahalli/","checkedAt":"2027-01-01T21:35:57.170Z"},"note":"Mitat: LIPAS 505853 (11.9.2024 päivitetty allastieto); kaupungin nykyinen ilmoitus 13 °C, aiempi LIPASin nimellisarvo 7 °C."}]},
   // Current owner complete six named physical basins, corroborated active full LIPAS505782.

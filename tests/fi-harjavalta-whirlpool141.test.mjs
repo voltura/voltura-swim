@@ -23,7 +23,9 @@ test("Harjavalta complete six-basin owner and installed inventory establish no s
  assert.match(s.amenities.hotTub.note,/Monitoimialtaan hierontapisteet kuuluvat samaan altaaseen/u);
  assert.ok(!(await collectionHealth(cat,new Date(at))).queue.some(q=>q.section===id&&q.field==="hotTub"));
  assert.ok((await collectionHealth(cat,new Date("2027-07-01T00:00:00Z"))).queue.some(q=>q.section===id&&q.field==="hotTub"));
- for(const key of ["pools","hours","admission","address","reservationOnly","sources"])assert.deepEqual(s[key],before[key],key);
+ assert.deepEqual(s.pools.slice(0,2),before.pools);
+ assert.deepEqual(s.pools.slice(2),[{name:"Opetusallas",kind:"teaching"},{name:"Tenava-allas",kind:"leisure"},{name:"Kylmävesiallas",kind:"leisure"},{name:"Liukumäen pysäytysallas",kind:"leisure"}]);
+ for(const key of ["hours","admission","address","reservationOnly","sources"])assert.deepEqual(s[key],before[key],key);
 });
 test("Harjavalta separate whirlpool evidence cannot touch alternate section, geometry, other identity or newer independent evidence",()=>{
  const {s}=seed(),before=structuredClone(s);
@@ -38,4 +40,15 @@ test("Harjavalta separate whirlpool evidence cannot touch alternate section, geo
  recordFinnishVisitorFacts(s,entry,"2027-07-01T00:00:00Z");assert.equal(s.amenities.hotTub.available,null);
  s.amenities.hotTub={available:true,source:{url:"https://example.com/new",checkedAt:"2027-01-02T07:00:00Z"}};
  recordFinnishVisitorFacts(s,entry,at,true);assert.equal(s.amenities.hotTub.available,true);
+});
+
+test("Harjavalta named physical inventory only appends four exact unmeasured categories",()=>{
+ const {s}=seed(),before=structuredClone(s),review=finnishVisitorReviews.find(r=>r.section===id).entries.find(e=>e.namedPhysicalInventory&&e.checkedAt===checkedAt);
+ assert.ok(review);
+ for(const alter of [x=>{x.pools[0].length=25;},x=>{x.pools.push({name:"New independent pool"});},x=>{x.website="https://example.com/other";},x=>{x.sources.poolMeasurements={url:"https://example.com/other",checkedAt};},x=>{x.reservationOnly=true;}]){
+  const bad=structuredClone(s);alter(bad);const old=structuredClone(bad);recordFinnishVisitorFacts(bad,review,at);assert.deepEqual(bad,old);
+ }
+ recordFinnishVisitorFacts(s,review,at);assert.deepEqual(s.pools.slice(0,2),before.pools);assert.equal(s.pools.length,6);
+ const once=structuredClone(s);recordFinnishVisitorFacts(s,review,at);assert.deepEqual(s,once);
+ const undone=structuredClone(s);undone.pools=before.pools;assert.deepEqual(undone,before);
 });
