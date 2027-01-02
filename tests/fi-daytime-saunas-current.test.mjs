@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {hoursFor} from "../src/availability.ts";
 import {saunaHours,saunaDocument,saunaTimetableKey} from "../scripts/fi-sauna-hours.mjs";
 import {saunaReviews} from "../scripts/fi-reviewed-sauna-hours.mjs";
+import {winterDocument} from "../scripts/nordic-winter-document.mjs";
 import {saunaRenewals} from "../scripts/fi-winter-sauna-renewals.mjs";
 
 const stamp="2026-12-31T12:00:00Z";
@@ -87,4 +88,19 @@ test("Liinalammin seasonal changing-room wristband access is separate from ticke
   assert.equal(rows(label,"2027-05-24"),null);
   assert.equal(rows(result.hours[1].label,"2027-01-01"),null);
   assert.match(result.hours[0].notes.join(" "),/Rannekkeita saa pääkirjastosta/u);
+});
+
+test("Löyly exact seven-template edition uses independent weekly programme, not hidden current-day banners",()=>{
+  const review=programmes("fi-loyly-helsinki");
+  const template='<title>Yleinen Sauna Helsinki | Löyly</title><div class="opening-hours_lines">'+
+    Array.from({length:7},()=>'<div class="opening-hours_item is-pink is-hidden"><div class="opening-hours_text">SAUNA AVOINNA TÄNÄÄN</div></div>').join("")+'</div><p>Public sauna</p>';
+  const changed=template.replace("Public sauna","Closed for repairs");
+  const primary="<title>Public sauna weekly</title><article>Independent full timetable</article>";
+  const source={url:review.url,checkedAt:"2027-01-02T05:11:00Z"};
+  const scoped={...review,january2Proof:saunaDocument(primary).digest,january2TemplateProof:winterDocument(template).digest};
+  const pool=saunaHours(scoped),out=pool.parse(primary,source,pool.id,template);
+  assert.deepEqual(out.hours[0].week[5],[window(540,660),window(780,1380)]);
+  assert.throws(()=>pool.parse(primary,source,pool.id,changed),/review/u);
+  assert.throws(()=>pool.parse(primary,{...source,checkedAt:stamp},pool.id,template));
+  assert.throws(()=>pool.parse(primary.replace("Independent","Conflicting"),source,pool.id,template));
 });

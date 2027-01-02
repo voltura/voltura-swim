@@ -177,8 +177,17 @@ export function saunaDocument(html, review, source) {
   // with that reviewed day; retain every other notice and admission term.
   if (review?.id === "fi-loyly-helsinki" && source &&
       $("head title").text().trim() === "Yleinen Sauna Helsinki | Löyly") {
-    const banner = $(".opening-hours_item.is-pink.w-dyn-item[role=listitem] > .opening-hours_text");
     const day = dateIn(source);
+    if (day >= "2027-01-02" && review.january2TemplateProof) {
+      const templates = $(".opening-hours_lines > .opening-hours_item.is-pink.is-hidden > .opening-hours_text");
+      if (templates.length === 7 && templates.toArray().every(el=>$(el).is("div") && !$(el).children().length &&
+        $(el).text().trim()==="SAUNA AVOINNA TÄNÄÄN")) {
+        const doc = winterDocument(html);
+        if (doc.digest === review.january2TemplateProof) return doc;
+        throw Error("Löyly full January template needs review");
+      }
+    }
+    const banner = $(".opening-hours_item.is-pink.w-dyn-item[role=listitem] > .opening-hours_text");
     const expected = (review.changes?.[day] ?? review.sessions[0].times.split(" ")[weekdayOf(day)]).replaceAll("+"," & ");
     if (banner.length !== 1 || !banner.is("div") || banner.children().length ||
         banner.parents().add(banner).toArray().some(el => $(el).is("[hidden],[inert],[aria-hidden=true i]") ||
@@ -236,9 +245,12 @@ export function saunaHours(review) {
     },
     parse(html, source, key, extraHtml) {
       const today = dateIn(source);
+      const currentLoyly = id === "fi-loyly-helsinki" && today >= "2027-01-02";
+      const primaryProofs = [review.proof,...(currentLoyly && review.january2Proof ? [review.january2Proof] : [])];
+      const extraProofs = [supplement?.proof,...(currentLoyly && review.january2TemplateProof ? [review.january2TemplateProof] : [])];
       if (key !== id || source.url !== url || today < from || today > through ||
-          saunaDocument(html, review).digest !== review.proof ||
-          supplement && (!extraHtml || saunaDocument(extraHtml, id === "fi-loyly-helsinki" ? review : undefined, source).digest !== supplement.proof)) {
+          !primaryProofs.includes(saunaDocument(html, review).digest) ||
+          supplement && (!extraHtml || !extraProofs.includes(saunaDocument(extraHtml, id === "fi-loyly-helsinki" ? review : undefined, source).digest))) {
         throw Error(id + " public sauna programme needs review");
       }
       const bookable=intervals=>{

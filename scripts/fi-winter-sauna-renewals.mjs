@@ -162,6 +162,12 @@ export const saunaRenewals = [
     url: "https://www.loylyhelsinki.fi/info",
     website: "https://www.loylyhelsinki.fi/yleinensauna",
     proof: "a587e87ab1f039c39665dbc1740197c708165200d0dd51c80d8f5e12da12bc70",
+    // January 2 native weekly timetable retains every current slot.
+    // The other page now delivers seven hidden Webflow templates rather
+    // than one server-selected current-day banner; independent /info is
+    // the complete public timetable, never the unrendered templates.
+    january2Proof: "60b1de96645854c494cf8058ae46c0a3a1eafaaac14aabc558ce82e832cbbc1f",
+    january2TemplateProof: "ded3c7c3cdbd798863ab2cc1042032dd702ec22ac8c7664783e18aa520673a55",
     prior: "ddc3865cd09c331d299b2104eb22087203191401bfa624842d3bc2a1444db271",
     through: "2027-01-31",
     supplement: { url: "https://www.loylyhelsinki.fi/yleinensauna", proof: "7f1bcb6bc32cc24471cd4c5649743e79e75dcf16afd75ceb3bef195b8e0e2ba4" },
@@ -249,7 +255,7 @@ export const saunaRenewals = [
     proof: "51a12e8c3589490e58c1c5acf17c510092d3a948fd1874b8e9b398cecb7a584d",
     prior: "d364db7d0e92b5f03d0be1d0575c119232cccb80143dc6b8768b5d61137269c5",
     additionalPrior:["ab3e10ee96df75443c922ab6d67884043cc4613cc820ecd585bd9d7c0c12c340"],
-    currentPrior:["e52fb8287d4224dde0d76e7c26189ca977c89f98e88aafe4b26c6374d7b485e9"],
+    currentPrior:["e52fb8287d4224dde0d76e7c26189ca977c89f98e88aafe4b26c6374d7b485e9","6d9dad3de4411fe8a0672524b331c511e15a41374ddb27a85c5aacb89e722d6e"],
     through: "2027-01-31",
     booking: true,
     bookablePublic: true,
@@ -414,9 +420,15 @@ function culturalSauna(review) {
     parse(html, source, key) {
       const first = prior.parse(html, source, key);
       const later = updated.parse(html, source, key);
+      const exceptions=first.exceptions.filter(e => e.to < calendar);
+      // The publisher explicitly preserves the unconfirmed entry exception
+      // for Epiphany. The same current owner page confirms ordinary sessions,
+      // not a special January 6 gate; retain that exact unknown on rechecks.
+      if (exceptions.some(e=>e.from==="2027-01-06"&&e.to==="2027-01-06"&&e.unconfirmed===true&&!e.kind)) {
+        exceptions.push({from:"2027-01-06",to:"2027-01-06",kind:"entry",unconfirmed:true});
+      }
       return { hours: [...first.hours.map(h => ({...h, validTo: "2027-01-12"})),
-        ...later.hours.map(h => ({...h, validFrom: calendar}))],
-        exceptions: first.exceptions.filter(e => e.to < calendar) };
+        ...later.hours.map(h => ({...h, validFrom: calendar}))],exceptions };
     },
     applyDetails(_facility, section) {
       section.reservationOnly = false;

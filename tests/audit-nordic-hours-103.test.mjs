@@ -1756,6 +1756,11 @@ test("Kulttuurisauna allows walk-in mornings only and changes sessions and entry
   pool.applyDetails(facility,section);
   assert.equal(section.reservationOnly,false);
   assert.ok(pool.matches(facility,section));
+  assert.ok(result.exceptions.some(e=>e.from==="2027-01-06"&&e.to==="2027-01-06"&&e.kind==="entry"&&e.unconfirmed===true));
+  assert.ok(pool.ownsPrevious(section,result,new Date(checkedAt)));
+  const independent=structuredClone(section);
+  independent.exceptions.push({from:"2027-01-05",to:"2027-01-05",kind:"entry",unconfirmed:true});
+  assert.equal(pool.ownsPrevious(independent,result,new Date(checkedAt)),false);
   const when = (date, minute) => availability(facility,new Date(checkedAt),true,[section],{date,minute,localToday:date}).kind;
   assert.equal(when("2027-01-02",540),"open");
   assert.notEqual(when("2027-01-02",640),"open");
