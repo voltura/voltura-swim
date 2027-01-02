@@ -1,12 +1,23 @@
 """Download one bounded public HTTPS photo for the isolated thumbnail encoder."""
 import http.client
 import ipaddress
+import re
 import socket
 import ssl
 import sys
 from urllib.parse import urljoin, urlsplit
 
 MAX_BYTES = 12 * 1024 * 1024
+IMAGE_ACCEPT = "image/avif,image/webp,image/*"
+
+
+def photo_accept(target):
+    # Helsinki's public Service Map picture endpoint negotiates the API
+    # representation, then returns JPEG bytes; an image-only Accept yields 406.
+    if (target.hostname == "api.hel.fi" and not target.query
+            and re.fullmatch(r"/servicemap/v2/unit/[1-9][0-9]*/picture/", target.path)):
+        return "*/*"
+    return IMAGE_ACCEPT
 
 
 class PublicHTTPSConnection(http.client.HTTPSConnection):
@@ -38,13 +49,15 @@ def download(url):
             if target.query:
                 path += "?" + target.query
             connection.request("GET", path, headers={"User-Agent": "Voltura-Swim-Photo-Publisher/1",
-                                                       "Accept": "image/avif,image/webp,image/*"})
+                                                       "Accept": photo_accept(target)})
             with connection.getresponse() as response:
                 if response.status in (301, 302, 303, 307, 308) and response.getheader("Location"):
                     url = urljoin(url, response.getheader("Location"))
                     continue
                 if response.status != 200:
                     raise ValueError(f"HTTP {response.status} for {url}")
+                if photo_accept(target) == "*/*" and not (response.getheader("Content-Type") or "").lower().startswith("image/"):
+                    raise ValueError("Service Map picture endpoint did not return an image")
                 length = response.getheader("Content-Length")
                 if length and int(length) > MAX_BYTES:
                     raise ValueError(f"Photo exceeds {MAX_BYTES} bytes")
