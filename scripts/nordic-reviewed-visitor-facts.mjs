@@ -1,3 +1,4 @@
+import {applyCapitalInventory161} from "./iceland-capital-inventory161.mjs";
 import {applyFrederik160} from "./danish-frederik160.mjs";
 import {applyVojens160} from "./danish-vojens160.mjs";
 import {applyGudskov160} from "./danish-gudskov160.mjs";
@@ -322,6 +323,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   if(applyVojens160(market,facility,section,entry,checkedAt))changed=true;
   if(applyGudskov160(market,facility,section,entry,checkedAt))changed=true;
   if(applyRundforbi160(market,facility,section,entry,checkedAt))changed=true;
+  if(applyCapitalInventory161(market,facility,section,entry,checkedAt))changed=true;
   if(applySudur160(market,facility,section,entry,checkedAt))changed=true;
   if(applyBoerkop160(market,facility,section,entry,checkedAt))changed=true;
   if(applyProgramme159(market,facility,section,entry,checkedAt))changed=true;
