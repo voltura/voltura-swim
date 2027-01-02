@@ -1,0 +1,25 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {reviewedArticleFingerprint} from "../scripts/nordic-review-article-source.mjs";
+import {norwegianTicketReviews} from "../scripts/norwegian-ticket-reviews.mjs";
+import {recordNordicTicket} from "../scripts/nordic-reviewed-tickets.mjs";
+import {applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+for(const [id,slug] of [["no-holmen-svommehall","holmen-svommehall"],["no-risenga-svommehall","risenga-svommehall"]])test(id+" exact Jan2 single admission tariff replaces only owned former prices",async()=>{
+ const rule=norwegianTicketReviews.find(r=>r.sectionId===id&&r.checkedAt.startsWith("2027-01-02T03:42"));
+ const page=await readFile(new URL("./fixtures/asker-public-hours/jan2-visible-"+slug+".html",import.meta.url),"utf8");
+ const fp=reviewedArticleFingerprint(page,rule.url);assert.equal(fp.digest,rule.digest);
+ for(const proof of rule.proofs)assert.ok(fp.text.includes(proof),proof);
+ const section={id,website:rule.url,admission:[structuredClone(rule.previous)]};
+ assert(recordNordicTicket(section,rule,{url:rule.url,checkedAt:rule.checkedAt}));
+ assert.deepEqual(section.admission,[{url:rule.url,checkedAt:rule.checkedAt,...rule.offer}]);
+ const external={url:"https://example.test/other",checkedAt:rule.checkedAt,title:"Independent",prices:["1 kr"],terms:[]};
+ section.admission.push(external);
+ assert(!recordNordicTicket(section,rule,{url:rule.url,checkedAt:rule.checkedAt},true));
+ assert.deepEqual(section.admission[1],external);
+ const renewed={id,website:rule.url,admission:[structuredClone(rule.previous)]};
+ const source={sectionId:id,url:rule.url,rules:[rule]};
+ assert.throws(()=>applyNordicReviewedArticle(source,renewed,page.replace("Voksen","Adult"),"2027-01-02T05:30:00Z"));
+ applyNordicReviewedArticle(source,renewed,page,"2027-01-02T05:30:00Z");
+ assert.deepEqual(renewed.admission[0].prices,rule.offer.prices);
+});

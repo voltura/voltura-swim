@@ -85,7 +85,19 @@ test("standard NO collector retains entire last-good Asker hall on either source
 const [currentHoliday,currentHolmen,currentRisenga] = await Promise.all(
   ["avvikende-apningstider-askerbadene","holmen-svommehall","risenga-svommehall"].map(name=>
     readFile(new URL(`./fixtures/asker-public-hours/current-${name}.html`,import.meta.url),"utf8")));
+const [jan2Holmen,jan2Risenga]=await Promise.all(["holmen-svommehall","risenga-svommehall"].map(name=>
+  readFile(new URL(`./fixtures/asker-public-hours/jan2-visible-${name}.html`,import.meta.url),"utf8")));
 const updated = new Date("2026-12-31T01:49:00Z");
+test("Asker Jan2 owner edition changes admission prices, not ordinary hours or cutoff",()=>{
+ const now=new Date("2027-01-02T03:45:00Z");
+ for(const [pool,html,close] of [[hol,jan2Holmen,1065],[ris,jan2Risenga,1050]]){
+   const data=getHours(pool,html,currentHoliday,now);
+   assert.deepEqual(hoursFor(data,data.hours[0],"2027-01-02","no"),window(540,close));
+   assert.deepEqual(hoursFor(data,data.hours[1],"2027-01-02","no"),window(540,close-45));
+   assert.throws(()=>getHours(pool,html.replace("45 minutter","30 minutter"),currentHoliday,now),/edition/u);
+ }
+ assert.throws(()=>getHours(hol,currentHolmen,currentHoliday,now),/edition/u);
+});
 test("Current Asker operator notices agree on 45-minute entry cutoff and ordinary hours from January 2",()=>{
   const r=getHours(ris,currentRisenga,currentHoliday,updated),h=getHours(hol,currentHolmen,currentHoliday,updated);
   for(const [data,newYearEnd] of [[r,930],[h,945]]){
@@ -110,7 +122,7 @@ test("Asker collector publishes both gates and current ordinary week while keepi
   snapshot.facilities=snapshot.facilities.filter(f=>f.id===ris.id||f.id===hol.id);
   delete snapshot.cardThumbnails;
   const old=await refreshNordicCatalogue(snapshot,{now:at,report(){},fetchImpl:async address=>new Response(address===url?holiday:address===ris.extraUrl?risenga:holmen,{headers:{"content-type":"text/html"}})});
-  const run=(input,now,risHtml)=>refreshNordicCatalogue(input,{now,report(){},fetchImpl:async address=>new Response(address===url?currentHoliday:address===ris.extraUrl?risHtml:currentHolmen,{headers:{"content-type":"text/html"}})});
+  const run=(input,now,risHtml)=>refreshNordicCatalogue(input,{now,report(){},fetchImpl:async address=>new Response(address===url?currentHoliday:address===ris.extraUrl?risHtml:(now>=new Date("2027-01-02T00:00:00Z")?jan2Holmen:currentHolmen),{headers:{"content-type":"text/html"}})});
   const healthy=await run(old,updated,currentRisenga);
   for(const pool of [ris,hol]){
     const s=section(healthy,pool);

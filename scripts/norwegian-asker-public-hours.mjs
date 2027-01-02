@@ -158,12 +158,21 @@ const currentProofs = {
   [base+"holmen-svommehall/"]: "c6fbe27755ca0576121a72ef41059f4cfa0a7d3cd0193dce7130e480a055f162",
   [base+"risenga-svommehall/"]: "e2345379014e356fcb21473da0519c92a3289f4df660c9e7c88bc967516568a4",
 };
-function currentPage(html, title, url) {
+// Jan2 current owner pages changed only tariff tables and removed elapsed
+// lane-plan links. The shared holiday article, ordinary hours and published
+// 45-minute entry cutoff remain identical. Keep the historical edition
+// available for its own dates; do not renew it as the new edition.
+const januaryProofs={
+  ...currentProofs,
+  [base+"holmen-svommehall/"]:"785371a2f3718bd6d34de8a8b32f0251ab67d7751ea8a70899121f649cbcc0df",
+  [base+"risenga-svommehall/"]:"44f74cce5864cef16a0bdd92f27b0a08d2c79bf7c3b1d8a5b99a8c65ca9905a3",
+};
+function currentPage(html, title, url, day) {
   const view = inspect(html,title,url);
   let proof;
   try { proof=reviewedArticleFingerprint(html,url); }
   catch { fail("current edition identity"); }
-  if(proof.title!==title+" | Asker kommune"||proof.canonical!==url||proof.digest!==currentProofs[url])
+  if(proof.title!==title+" | Asker kommune"||proof.canonical!==url||proof.digest!==(day>="2027-01-02"?januaryProofs:currentProofs)[url])
     fail("current edition");
   // The full visible article fingerprint covers the whole pool page. An
   // operational alert outside it must still invalidate the reviewed edition.
@@ -184,8 +193,9 @@ const currentDated = {
   ],
 };
 function currentProgramme(id, spec, source, canonical, holidayHtml, ordinaryHtml) {
-  currentPage(holidayHtml,"Avvikende åpningstider Askerbadene",holidayUrl);
-  currentPage(ordinaryHtml,spec.name,canonical);
+  const day=oslo.format(new Date(source.checkedAt));
+  currentPage(holidayHtml,"Avvikende åpningstider Askerbadene",holidayUrl,day);
+  currentPage(ordinaryHtml,spec.name,canonical,day);
   const minute = time => time.slice(0,2) * 60 + Number(time.slice(3));
   const week = spec.week.map(row => {
     const [start,end]=row.split(" - ").map(minute);
