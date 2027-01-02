@@ -882,6 +882,27 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{gym:"Í afmarkaðri sundlaugaraðstöðu Urriðaholts er innilaug, búningsaðstaða, innrauð sauna, vaðlaug og heitur pottur, en ekki sérstakur tækjasalur. Íþróttasalur er sérstök aðstaða skólans og íþróttafélaga samkvæmt verktaka. Þetta á aðeins við sundlaugina, ekki aðra starfsemi, og staðfestir ekki opnun eða aðgang að íþróttasalnum."},
   },
 
+  // 132 exact current site and outdoor bathing footprint corroborated by
+  // municipal operator (native 2027-01-02T01:34:00.739Z
+  // SHAc90b6ff7e9c2840b6798c5232ce4dc59ba43242dc7da2993892f80855b02293a).
+  // Independent published Breiðdalsvík pool aerial on Campsire's venue page
+  // https://www.campsire.com/fr/swimming-pools-in-iceland/breiddalsvik-swimming-pool
+  // visibly shows dedicated poolside reclining loungers. Exact linked photo
+  // native 2027-01-02T01:34:09.248Z SHA5f982012d4d47d973bc468722fdd18cdafbdd4e5aee038a253a9eceef0348b00.
+  // The article transport itself failed; only its independently verified
+  // published photo and current precise facility description support this
+  // outdoor resting scope. No guaranteed seating, indoor lounge or opening.
+  {
+    sectionId:"is-sundlaugin-breiddalsvik",
+    destination:["Sundlaugin í Breiðdal","","7300","Sundlaugin í Breiðdal","Selnes 25, 760 Breiðdalsvík","mixed",false],
+    website:"https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
+    url:"https://laug.is/en/laug/sundlaugin-breiddalsvik",
+    checkedAt:"2027-01-02T01:34:01.320Z",digest:"99a4e53d536d55b1d77667f073a57dab65c9d9a54e56cfda9c6e997697f7c664",
+    poolNames:["Útilaug"],scopedPhysical118:true,validTo,until,
+    prior:{relaxArea:undefined},amenities:{relaxArea:"small outdoor pool and a hot tub in a shared outdoor area"},
+    amenityGuidance:{relaxArea:"Á útisvæði sundlaugarinnar í Breiðdal sjást sérstakir sólbekkir til hvíldar við sundlaugina á birtu loftmynd af nákvæmlega sama stað. Þetta er útiaðstaða til hvíldar á sundlaugarsvæðinu, ekki staðfest sérstök inniseturstofa. Framboð sæta og opnun staðarins við tiltekna heimsókn eru óstaðfest."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
