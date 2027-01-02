@@ -22,11 +22,11 @@ test("Arena child pool expires before full renovation and guards siblings and pr
  const s={id:r.sectionId,name:sName,address,environment,reservationOnly,website:r.website,amenities:{},hours:[],pools:[{name:"Pool"}],visit:{notes:[],links:[]},sources:{}};
  const sibling={...structuredClone(s),id:"another-pool"};
  const f={id:r.facilityId,name,operator,municipalityCode,sections:[s,sibling]},prior=structuredClone(f);
- await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T14:45:00Z","2027-01-02");
+ await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T15:15:00Z","2027-01-02");
  assert.equal(s.amenities.relaxArea?.available,true);delete s.amenities.relaxArea;assert.deepEqual(f,prior);
- const old={available:false,source:{url:"https://example.test/other",checkedAt:"2027-01-02T14:45:00Z"}};
- s.amenities.relaxArea=old;await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T14:45:00Z","2027-01-02");assert.deepEqual(s.amenities.relaxArea,old);
- delete s.amenities.relaxArea;await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T14:45:00Z","2027-01-02");
+ const old={available:false,source:{url:"https://example.test/other",checkedAt:"2027-01-02T15:15:00Z"}};
+ s.amenities.relaxArea=old;await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T15:15:00Z","2027-01-02");assert.deepEqual(s.amenities.relaxArea,old);
+ delete s.amenities.relaxArea;await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,"2027-01-02T15:15:00Z","2027-01-02");
  const expiry=r.sectionId==="arena-skovde-barnbassang"?"2027-02-22":"2027-07-01";
  await collector.refreshSweden([f],new Map(),assert.fail,async()=>undefined,expiry+"T14:00:00Z",expiry);assert.deepEqual(s.amenities.relaxArea,{available:null});
  }

@@ -7,6 +7,111 @@ import {fetchSourceResponse,readSourceResponse} from "./source-response.mjs";
 // digests are retained. The photographs establish ordinary seating, not separate spa lounges.
 export const currentPhotoSeatingDossiers160=[
   {
+    "facilityId": "fagerstahallen",
+    "sectionId": "fagerstahallen",
+    "destination": [
+      "Fagerstahallen",
+      "Fagersta kommun",
+      "1982",
+      "Fagerstahallen",
+      "Risbrovägen 2",
+      "indoor",
+      false
+    ],
+    "website": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen",
+    "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/sportcafeet",
+    "title": "Sportcaféet",
+    "canonical": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/sportcafeet",
+    "proof": "Här kan du njuta av såväl mat som dryck från både inom- och utomhusbadet samt idrottshallen.",
+    "photo": "https://fagersta.se/images/18.1b36391b176339e297313913/1607418077458/FAG_KOMMUNALA_VERKSAMHETER_FAGERSTAHALLEN_03.jpg",
+    "alt": "Bord och stolar inne på Sportcaféet",
+    "bytes": 203080,
+    "digest": "8612502db76fb382e7f17c819c7d8a19c8c747852222b0d7a7214445475ff693",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/simhall",
+        "Simhall",
+        "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/simhall",
+        "I Fagerstahallen kan vi erbjuda både inom- och utomhusbad."
+      ]
+    ],
+    "guidance": "Kommunens namngivna Sportcafébild och besöksinformation visar bord och stolar i kaféet som nås från badet. Uppgiften avser kaféets sittyta för anläggningens besökare, inte bassängkanten eller en separat spaavdelning.",
+    "checkedAt": "2027-01-02T14:41:30Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "folkhalsocentrum-laholm",
+    "sectionId": "folkhalsocentrum-laholm",
+    "destination": [
+      "Folkhälsocentrum",
+      "Laholms kommun",
+      "1381",
+      "Folkhälsocentrum",
+      "Bättringsvägen 4",
+      "indoor",
+      false
+    ],
+    "website": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall",
+    "url": "https://laholmstidning.se/samhalle/nytt-morgoncafe-ska-skapa-gemenskap/6148",
+    "title": "Nytt morgoncafé ska skapa gemenskap » laholmstidning.se",
+    "canonical": "https://laholmstidning.se/samhalle/nytt-morgoncafe-ska-skapa-gemenskap/6148",
+    "proof": "Här kan besökare slå sig ner för en kopp kaffe och samtal med andra",
+    "photo": "https://laholmstidning.se/nonsec/media/2026/03/28786-2.jpg?w=730",
+    "alt": "Maria Vacilcin, Johnny Mellberg och Leif Sunesson är trogna morgonbesökare på Folkhälsocentrum. Men fikat ihop har de inte gjort förrän nu. Foto: Johan Jönsson",
+    "bytes": 96397,
+    "digest": "af59675ca1443aa1bbff47f4979bb4a59dde9dd7062b9cb54741c0504b0ed6c3",
+    "mime": "image/jpeg",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall",
+        "Simhall - Laholms kommun",
+        "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall",
+        "Tisdagar klockan 7-8 har vi morgoncafé hos oss på Folkhälsocentrum."
+      ]
+    ],
+    "guidance": "Laholms kommuns aktuella besöksinformation bekräftar kaféet och morgonkaféet, vars lokala reportagebild visar besökare vid bord. Morgonkaféet har juluppehåll och startar igen vecka 3. Uppgiften avser kaféets sittyta, inte bassängkanten eller separat spaavdelning; kontrollera aktuella kafétider.",
+    "checkedAt": "2027-01-02T14:41:30Z",
+    "validTo": "2027-06-30"
+  },
+  {
+    "facilityId": "karlsrobadet",
+    "sectionId": "karlsrobadet",
+    "destination": [
+      "Karlsrobadet",
+      "Eslövs kommun",
+      "1285",
+      "Karlsrobadet",
+      "Västergatan 54",
+      "indoor",
+      false
+    ],
+    "website": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/",
+    "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/",
+    "title": "Karlsrobadet — Eslövs kommun",
+    "canonical": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/",
+    "proof": "På Karlsrobadet finns något för hela familjen.",
+    "photo": "https://eslov.se/wp-content/uploads/karlsrobadet-simhall-3-1024x681.webp",
+    "alt": "Stora inomhusbassängen",
+    "bytes": 117978,
+    "digest": "47da83582bc1409c933de8c9d304d7a9aefb8a00e76ce789c6b1a6dfa8d32d06",
+    "mime": "image/webp",
+    "photoAttr": "src",
+    "other": [
+      [
+        "https://www.actic.se/hitta-gym/gym-i-eslov/eslov-karlsrobadet/",
+        "Gym & bad i Eslöv - Actic Karlsrobadet",
+        "",
+        "Som medlem får du även tillgång till bad och simträning"
+      ]
+    ],
+    "guidance": "Kommunens aktuella namngivna bild av stora inomhusbassängen visar en lång läktare utmed bassängsidan. Omklädningsrum och en större relaxavdelning byggs om; uppgiften avser befintlig läktare vid motionsbassängen, inte den kommande spaavdelningen.",
+    "checkedAt": "2027-01-02T14:41:30Z",
+    "validTo": "2027-06-30"
+  },
+  {
     "facilityId": "medley-nacka-simhall",
     "sectionId": "medley-nacka-simhall",
     "destination": [
