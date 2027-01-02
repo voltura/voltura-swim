@@ -65,9 +65,13 @@ export function scopeBohusgardenSection($,venue,section,source,today) {
     "För övernattande konferensgäster ingår entré till båda avdelningarna. Lån av badrock till vuxna ingår; ta med egna rena tofflor. Hotellgymmet finns separat i byggnad Nansen.",
   ],links:[{title:"Bokning och gästinformation",url:"https://bohusgarden.se/sv/gastinformation"}]};
   if(!edition.hasNotice)section.visit.notes.splice(2,1);
-  // Only separately named physical waters; the plural outdoor sources have no
-  // published count, so leave them in the descriptive note rather than invent rows.
-  section.pools=spa?[{name:"Grundare relaxpool",kind:"leisure"},{name:"Varm källa",kind:"leisure"},{name:"Kall källa",kind:"leisure"}]:[{name:"Stor pool",kind:"leisure"},{name:"Jacuzzi",kind:"leisure"}];
+  // The explicitly named outdoor hot springs/rooftop tubs belong to the pool
+  // area, not the separate spa. Current owner Swedish/English pages and independent
+  // spa guide corroborate this plural group; do not assign a quantity or any dimensions.
+  // Owner https://bohusgarden.se/sv/spa verified 2027-01-02T02:16:03.495Z article SHA e68575523a409e038a6a99a73e4758a824c9cd574ce8fdabd4ab9950437220bd;
+  // https://bohusgarden.se/en/spa 2027-01-02T02:16:03.823Z SHA 90434a754e3b35791bf88bb88451d0ba1a5b0851eb03f7fef94117fc6848e90a;
+  // https://spabadguide.se/spa/bohusgarden/ 2027-01-02T02:16:04.881Z SHA b7d955ef61414fbb6b234425f22e68bb094540a711c3fe0818296bd81c79996e.
+  section.pools=spa?[{name:"Grundare relaxpool",kind:"leisure"},{name:"Varm källa",kind:"leisure"},{name:"Kall källa",kind:"leisure"}]:[{name:"Stor pool",kind:"leisure"},{name:"Jacuzzi",kind:"leisure"},{name:"Varma utomhuskällor / takbaljor (antal ej angivet)",kind:"leisure"}];
   for (const key of ["sauna","relaxArea"]) section.amenities[key]={available:true,source};
   if(!spa)section.amenities.hotTub={available:true,source,guidance:edition.hasNotice?"Jacuzzi i poolområdet dokumenterad; tillfälligt stängd under underhåll 16 december 2026–31 januari 2027. Kontrollera aktuell drift före besök.":"Jacuzzi i poolområdet dokumenterad; kontrollera aktuell tillgång."};
 }

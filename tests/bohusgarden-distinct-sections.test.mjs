@@ -36,7 +36,9 @@ test("exact Bohusgården two hotel-only sections, three discrete passes and no i
  }
  assert.equal(spa.environment,"indoor");assert.equal(pool.environment,"mixed");
  assert.deepEqual(spa.pools.map(p=>p.name),["Grundare relaxpool","Varm källa","Kall källa"]);
- assert.deepEqual(pool.pools.map(p=>p.name),["Stor pool","Jacuzzi"]);
+ assert.deepEqual(pool.pools.map(p=>p.name),["Stor pool","Jacuzzi","Varma utomhuskällor / takbaljor (antal ej angivet)"]);
+ assert.deepEqual(pool.pools[2],{name:"Varma utomhuskällor / takbaljor (antal ej angivet)",kind:"leisure"});
+ assert.ok(!pool.pools[2].quantity&&!pool.pools[2].temperature&&!pool.poolCount);
  assert.equal(spa.amenities.hotTub?.available??null,null);
  assert.equal(pool.amenities.hotTub.available,true);
  assert.equal(sectionAmenity(pool,"hotTub",day).available,false);
