@@ -1,3 +1,4 @@
+import {isPrivateSeasonRule152,parsePrivateSeasonAdmission152} from "./swedish-private-season-admission-152.mjs";
 import {isVarbergCalendar150,collectVarbergCalendar150,cachedVarbergCalendar150} from "./swedish-varberg-calendar150.mjs";
 import {isLandbadetStandingRule,collectLandbadetStanding} from "./swedish-landbadet-admission-144.mjs";
 import {isTjornbroStandingRule,parseTjornbroStanding} from "./swedish-tjornbro-admission-143.mjs";
@@ -400,6 +401,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if(active) values=parseVenjanSpringAdmission(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "landbadetStanding144") {
     if(active)values=await collectLandbadetStanding(rule,fetchOfficial,today);
+  } else if (rule.format === "privateSeasonStanding152") {
+    if(active)values=parsePrivateSeasonAdmission152(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "tjornbroStanding143") {
     if(active)values=parseTjornbroStanding(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "ormobadetStanding143") {
@@ -621,6 +624,7 @@ function inactivePublicDayEdition(facility,section,rule,today) {
   if(facility.id==="landbadet-uddevalla"&&section.id===facility.id&&rule.url==="https://www.uddevallasim.se/sida/?ID=498060"&&rule.title==="Dagsentré (2026)"&&rule.validTo==="2026-12-31")return today>rule.validTo;
   if(isVarbergCalendar150(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isLandbadetStandingRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
+  if(isPrivateSeasonRule152(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isTjornbroStandingRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isOrmobadetStandingRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isFalsterboStandingRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
@@ -674,6 +678,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
           if(cached)return cached;
         }
         if(rule.format==="landbadetStanding144"&&!isLandbadetStandingRule(facility.id,section.id,rule))throw Error("Incorrect Landbadet tariff attachment");
+        if(rule.format==="privateSeasonStanding152"&&!isPrivateSeasonRule152(facility.id,section.id,rule))throw Error("Incorrect private seasonal tariff attachment");
         if(rule.format==="tjornbroStanding143"&&!isTjornbroStandingRule(facility.id,section.id,rule))throw Error("Incorrect Tjörnbro tariff attachment");
         if(rule.format==="ormobadetStanding143"&&!isOrmobadetStandingRule(facility.id,section.id,rule))throw Error("Incorrect Örmobadet tariff attachment");
         if(rule.format==="falsterboStanding142"&&!isFalsterboStandingRule(facility.id,section.id,rule))throw Error("Incorrect Falsterbo seasonal tariff attachment");
@@ -773,6 +778,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       if (current !== undefined) return current;
       if(rule.format==="varbergCalendar150")return undefined;
       if(rule.format==="landbadetStanding144")return undefined;
+      if(rule.format==="privateSeasonStanding152")return undefined;
       if(rule.format==="tjornbroStanding143")return undefined;
       if(rule.format==="ormobadetStanding143")return undefined;
       if(rule.format==="falsterboStanding142")return undefined;

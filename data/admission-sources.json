@@ -12137,15 +12137,14 @@
   "vattenlekpark-grodis": [
     {
       "url": "https://www.bjorkbacken.se/sv/vattenlekpark-grodis-i-vimmerby",
-      "title": "Heldagsbad 2026",
-      "selector": "main p:has(strong:contains(\"Heldagsbad\"))",
-      "rows": "p",
-      "lineBreakRows": true,
+      "title": "Senast publicerade badentré – säsongsbad",
+      "format": "privateSeasonStanding152",
+      "heading": "Heldagsbad, kvällsdopp och boende",
       "prices": true,
-      "priceRows": "^(?:Under 2 år:|2 år och uppåt:|Pensionär:|4–5 personer:)",
-      "requiredPriceRows": 4,
-      "validFrom": "2026-01-01",
-      "validTo": "2026-12-31"
+      "requiredPriceRows": 12,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-05-31"
     }
   ],
   "willow-noory-spa": [
@@ -12233,8 +12232,15 @@
   ],
   "ursands-poolomrade": [
     {
-      "url": "https://www.ursand.se/pooler#anchor1",
-      "title": "Priser och badentré"
+      "url": "https://www.ursand.se/pooler",
+      "title": "Senast publicerade badentré – barnavgift",
+      "format": "privateSeasonStanding152",
+      "heading": "Barn under 3 år och separat poolentré",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "requiredTermRows": 3,
+      "validFrom": "2027-01-02",
+      "validTo": "2027-04-30"
     }
   ],
   "utebadet-kungalv": [
