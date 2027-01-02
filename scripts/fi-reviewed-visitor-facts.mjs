@@ -8479,7 +8479,32 @@ function withHarjavaltaTower146(r){
  return r.section==="fi-harjavallan-uimahalli"&&r.code==="079"&&r.address==="Yhdyskatu 2, 29200 Harjavalta"&&r.environment==="indoor"&&!r.reservationOnly&&r.website==="https://www.harjavalta.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-uimahalli/"&&r.entries.some(e=>e.namedPhysicalInventory&&e.digest===harjavaltaTower146.digest)?{...r,entries:[...r.entries,harjavaltaTower146]}:r;
 }
 
-export const finnishVisitorReviews=[
+// Batch 149 has additional source entries for already-reviewed identical
+// destinations. Keep a single review row per exact destination so older
+// source-date tests and normal review lookup exercise all its evidence.
+// Deliberately disjoint historical admission/address modes are not merged.
+const batch149ExactDestinationIds=new Set([
+  "fi-verkkorannan-rantasauna-eurajoki",
+  "fi-rantakylan-talviuintipaikka-liminka",
+  "fi-jollasrannan-sauna-ja-avanto-helsinki",
+  "fi-mustajarven-rantasauna",
+  "fi-ruuhijarven-talviuintipaikka",
+  "fi-pihlajasaaren-rantasauna-helsinki",
+  "fi-ruostejarven-sauna-tammela",
+  "fi-aurajarvi-sastamala",
+]);
+function consolidateBatch149ExactReviews(reviews){
+  const found=new Map(),out=[];
+  for(const r of reviews){
+    if(!batch149ExactDestinationIds.has(r.section)){out.push(r);continue;}
+    const key=JSON.stringify([r.section,r.facility??r.section,r.name,r.code,r.website,r.address??null,r.environment,Boolean(r.reservationOnly)]);
+    if(found.has(key)){const index=found.get(key);out[index]={...out[index],entries:[...out[index].entries,...r.entries]};}
+    else{found.set(key,out.length);out.push(r);}
+  }
+  return out;
+}
+
+export const finnishVisitorReviews=consolidateBatch149ExactReviews([
   ...reviewedVisitorFacts.map(r=>{
     const a=adaptedBySection.get(r.section);
     if(!a)return r;
@@ -8507,4 +8532,4 @@ export const finnishVisitorReviews=[
 ].map(withReviewedSeparateIndoorWhirlpool).map(withHarjavaltaTower146).map(withKatariinaPoolScope).map(withMatinkylaPoolScope139).map(withFiSpaPhysical121).concat(fiSpaPhysical121AdditionalReviews).map(withFiSpaTowers121Extra).map(r=>r.section==="fi-sarvijoen-maauimala"&&r.code==="301"&&r.address==="Eemelintie 1, 66340 Sarvijoki"&&r.environment==="outdoor"&&[
   "https://api.lipas.fi/v1/sports-places/98166",
   "https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/sarvijoen-maauimala/"
-].includes(r.website)&&r.entries.some(e=>e.amenities?.hotTub===false&&e.checkedAt==="2027-01-01T16:39:00.946Z")?{...r,entries:[...r.entries,sarvijokiTower141]}:r);
+].includes(r.website)&&r.entries.some(e=>e.amenities?.hotTub===false&&e.checkedAt==="2027-01-01T16:39:00.946Z")?{...r,entries:[...r.entries,sarvijokiTower141]}:r));

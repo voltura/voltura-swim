@@ -293,9 +293,27 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         reviewId+=":historical";
       }else{
         assert.equal(review.address,"Aurajärventie 757, 32740 Sastamala");
-        assert.equal(review.entries.length,1);
+        assert.equal(review.entries.length,2);
         assert.deepEqual(review.entries[0].amenities,{accessible:true});
+        assert.equal(review.entries[1].scoped149Second,true);
+        assert.deepEqual(review.entries[1].amenities,{gym:false,hotTub:false,cafe:false});
         reviewId+=":adapted";
+      }
+    }
+    if(section.id==="fi-merimaskun-rantamakasiini-naantali"){
+      // The former addressless visitor listing and the exact addressed
+      // physical inventory remain distinct; neither widens the other.
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(modes.map(r=>r.address),[null,"Paltteentie 13, 21130 Merimasku"]);
+      assert.equal(review.entries.length,1);
+      if(review.address===null){
+        assert.deepEqual(review.entries[0].amenities,{cafe:true,relaxArea:true});
+        reviewId+=":historical";
+      }else{
+        assert.equal(review.entries[0].scoped149Second,true);
+        assert.deepEqual(review.entries[0].amenities,{gym:false,hotTub:false});
+        reviewId+=":addressed";
       }
     }
     if (section.id === "fi-loyly-helsinki") {
@@ -835,6 +853,17 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       const expected=structuredClone(applied),dest=expected.facilities[0].sections.find(s=>s.id===section.id);
       const note="Miesten saunaosaston puku- ja pesutilan sekä pesutilan ja saunan väliset ovet levennettiin keväällä 2025 ja turvallisuutta lisättiin kaiteilla. Äetsän Kunto 81 ry vahvistaa nykyisellä sivullaan miesten saunaosaston toteutuneen remontin. Varmista juuri sinulle sopiva kulkureitti ja tilojen nykyinen saatavuus ylläpitäjältä; naisten tilojen, koko rakennuksen tai veteenmenon esteettömyyttä ei ole tällä tiedolla vahvistettu.";
       dest.amenities.accessible={available:true,source:{url:"https://aetsankunto81.fi/aurajarven-rantasauna/",checkedAt:"2027-01-01T14:04:39.880Z"},note,guidance:note};
+      applyDecemberReview(catalogue,fi,"2027-01-01T14:04:39.881Z");
+      assert.deepEqual(catalogue,expected,section.id);
+      // The next dated whole-sauna evidence adds three independent fields;
+      // neither the original migration nor the accessibility proof changes.
+      const later=finnishVisitorReviews.find(r=>r.section===section.id&&r.address==="Aurajärventie 757, 32740 Sastamala").entries.find(e=>e.scoped149Second);
+      assert.equal(later.checkedAt,"2027-01-02T09:07:06.675Z");
+      assert.deepEqual(later.amenities,{gym:false,hotTub:false,cafe:false});
+      for(const field of ["gym","hotTub","cafe"]){
+        assert.equal(dest.amenities[field].available,null);
+        dest.amenities[field]={available:false,source:{url:later.url,checkedAt:later.checkedAt},validTo:"2027-06-30",note:later.amenityNotes[field],guidance:later.amenityNotes[field]};
+      }
       applyDecemberReview(catalogue,fi,"2027-01-02T18:00:00Z");
       assert.deepEqual(catalogue,expected,section.id);
     }
