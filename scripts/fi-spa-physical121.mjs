@@ -47,6 +47,15 @@ const xoEntry=entry("fi-xo-center-spa","xoTower","https://xocenter.fi/palvelut/s
   "4ad4fdf52071014c73e93fab25f3c04ff3f21b4d881c344c27d6a010f0f98ced",{
     amenities:{divingTower:false},negativeProofThrough:"2027-06-30",
     amenityNotes:{divingTower:"XO Centerin erillinen spa-osasto koostuu pore- ja kylmäaltaista sekä höyry- ja perinteisistä saunoista. Tähän rajattuun allasalueeseen ei kuulu erillistä kiinteää hyppytornia tai hyppytasoa. Tämä ei koske muita kohteita eikä vahvista turvallista hyppäämistä tai veteenmenoa."}});
+// 145: current exact spa inventory, former rehabilitation pool has been converted.
+// Direct operator current spa listing, and its 25 November 2026 explicit totals:
+// https://hotellilahde.fi/missa-voi-yhdistaa-hotelliyon-ja-kylpylakaynnin-lappeenrannassa/
+// native 2027-01-02T07:10:46.514Z SHA8f7e8a92627703317eb83086b1c081f6ec5e0b616df5d677f0282f06faeda889.
+// Two whirlpools, two warm-water pools and original natural cold spring; no
+// old rehabilitation pool geometry, foot baths as swim pools, or temperature claim.
+// The direct owner URL already has an established visitor collection slot.
+const lahdeEntry=entry("fi-hotelli-lahteen-kylpyla","lahde","https://hotellilahde.fi/kylpyla/",
+  "2027-01-02T07:10:46.531Z","09ff5e7505b3007465e7cc28303e5bd14500c59c035256a90c19466b8895d1a8");
 const regattaOld=[{name:"Pääallas",length:25,kind:"lap",temperature:27,temperatureSource:ref("https://api.lipas.fi/v1/sports-places/609408","2026-12-07T17:43:22.149Z")}];
 const jarviOld=[temp("Kiertovesiallas",31,jarviUrl,oldTime),temp("Lastenallas",31,jarviUrl,oldTime)];
 const naantaliOld=[temp("Ulkoallas",30,naantaliUrl,oldTime),temp("Roomalainen allas",35,naantaliUrl,oldTime),
@@ -62,6 +71,7 @@ const jarviNew=[{...jarviOld[0],depth:[1.3,1.3]},{...jarviOld[1],depth:[0.3,0.3]
 const kakolaNew=[leisure("Pääallas"),leisure("Suola-allas"),leisure("Kylmävesiallas"),leisure("Lämminvesiallas")];
 const naantaliNew=[...naantaliOld,leisure("Poreallas",{temperature:[35,35],temperatureSource:ref(naantaliUrl,naantaliEntry.checkedAt)})];
 const ikaNew=[...ikaOldRows,leisure("Poreallas",{quantity:2}),leisure("Ulkoallas")];
+const lahdeNew=[leisure("Porealtaat",{quantity:2}),leisure("Lämminvesialtaat",{quantity:2}),leisure("Lähde – luonnonlähde")];
 // Independent completed Regatta architecture and current Hanko destination:
 // https://www.helinco.com/fi/yhteison-identiteetti/regatta-spa
 // 2027-01-01T20:27:09.006Z ae5eb7469bd7b8cdd920c296c979708ca401da16df0941f54914f0652b54c2c0
@@ -96,6 +106,7 @@ export const fiSpaPhysical121Reviews=[
   venue("fi-kakola-spa","Kakola Spa","853","indoor","Graniittilinnankatu 2 F, 20100 Turku","https://kakolaspa.fi/info/",[kakolaEntry]),
   venue("fi-naantalin-kylpyla","Naantalin kylpylä","529","mixed","Matkailijantie 2, 21100 Naantali",naantaliUrl,[naantaliEntry]),
   venue("fi-ikaalisten-kylpyla","Ikaalisten kylpylä","143","mixed","Huvilatie 2, 39500 Ikaalinen","https://ikaalinenspa.fi/",[ikaEntry,ikaPaddlingEntry]),
+  venue("fi-hotelli-lahteen-kylpyla","Hotelli Lähteen kylpylä","405","indoor","Ainonkatu 17, 53100 LAPPEENRANTA","https://hotellilahde.fi/kylpyla/",[lahdeEntry]),
   venue("fi-xo-center-spa","XO Center Spa","245","indoor","Keinukalliontie 2, 04220 Kerava","https://xocenter.fi/palvelut/spa/",[xoEntry]),
 ];
 const reviewById=new Map(fiSpaPhysical121Reviews.map(r=>[r.section,r]));
@@ -111,6 +122,7 @@ const rules={
   regatta:{before:regattaOld,after:regattaNew},
   jarvi:{before:jarviOld,after:jarviNew,priorMeasurements:ref(jarviUrl,oldTime),newMeasurements:ref(jarviUrl,jarviEntry.checkedAt)},
   kakola:{before:[],after:kakolaNew},
+  lahde:{before:[],after:lahdeNew},
   naantali:{before:naantaliOld,after:naantaliNew,priorMeasurements:ref(naantaliUrl,oldTime)},
   ikaalinen:{before:ikaOldRows,after:ikaNew,priorMeasurements:ref(ikaOld,oldTime)},
 };

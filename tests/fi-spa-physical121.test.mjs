@@ -12,6 +12,7 @@ const fFor=id=>structuredClone(catalogue.facilities.find(f=>f.id===id));
 const entries=id=>reviews.find(r=>r.section===id).entries;
 const qkey=(q,id,field)=>q.section===id&&q.field===field;
 for(const r of reviews){
+  const now=r.section==="fi-hotelli-lahteen-kylpyla"?"2027-01-02T11:00:00Z":"2027-01-01T22:30:00Z";
   test(r.section+" exact current evidence is limited to this named physical inventory or tower",()=>{
     const f=fFor(r.section),s=f.sections[0],before=structuredClone(s),cat={...catalogue,facilities:[f]};
     for(const entry of r.entries){
@@ -95,4 +96,17 @@ test("Ikaalinen physical groups preserve previous two-child row; paddling depth 
   assert.deepEqual(s.pools.slice(0,2),old);
   assert.deepEqual(s.pools.slice(2),[{name:"Poreallas",kind:"leisure",quantity:2},{name:"Ulkoallas",kind:"leisure"}]);
   assert.ok(s.visit.notes.some(n=>n.includes("25 cm")));assert.ok(s.visit.links.some(l=>l.url===entries(s.id)[1].url));
+});
+
+test("Hotelli Lähde current five separate bathing places only, no old measurements or foot-bath transfer",async()=>{
+  const f=fFor("fi-hotelli-lahteen-kylpyla"),s=f.sections[0],cat={...catalogue,facilities:[f]};
+  const now="2027-01-02T11:00:00Z",before=structuredClone(s);
+  assert.ok(!recordFiSpaPhysical121(s,entries(s.id)[0],"2027-01-02T07:10:46.500Z"));
+  assert.ok(recordFiSpaPhysical121(s,entries(s.id)[0],now));
+  assert.deepEqual(s.pools,[{name:"Porealtaat",kind:"leisure",quantity:2},{name:"Lämminvesialtaat",kind:"leisure",quantity:2},{name:"Lähde – luonnonlähde",kind:"leisure"}]);
+  assert.equal(s.pools.reduce((n,p)=>n+(p.quantity??1),0),5);
+  assert.ok(isCatalogue(cat));
+  const q=(await collectionHealth(cat,new Date(now))).queue;
+  assert.ok(q.some(v=>qkey(v,s.id,"temperature"))&&q.some(v=>qkey(v,s.id,"dimensions")));
+  s.pools=before.pools;assert.deepEqual(s,before);
 });
